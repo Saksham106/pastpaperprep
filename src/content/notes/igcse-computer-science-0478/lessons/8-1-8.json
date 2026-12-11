@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.8",
+  "slug": "writing-maintainable-programs",
+  "title": "Writing maintainable programs",
+  "level": "0478",
+  "topic": 8,
+  "summary": "A [[maintainable-program|maintainable program]] is one that another programmer can read, understand and update. You make one with meaningful [[identifier|identifiers]], [[comment|comments]], and [[procedure|procedures]] and [[function|functions]]. Paper 2 asks you to name and explain these techniques, rename single-letter identifiers, and use them in your own code.",
+  "goals": [
+    {
+      "text": "Explain what makes a program maintainable and why it matters when someone else has to update it.",
+      "bullets": [
+        "8.1.8-1"
+      ]
+    },
+    {
+      "text": "Choose meaningful identifiers for [[variable|variables]], [[constant|constants]], arrays, procedures and functions, and rename single-letter identifiers in a given algorithm.",
+      "bullets": [
+        "8.1.8-1"
+      ]
+    },
+    {
+      "text": "Write relevant comments with `//` that explain what code is for, rather than repeating its syntax.",
+      "bullets": [
+        "8.1.8-1"
+      ]
+    },
+    {
+      "text": "Explain how procedures and functions make a program easier to maintain, and write a maintainable function.",
+      "bullets": [
+        "8.1.8-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.2.2",
+    "8.1.1",
+    "8.1.4",
+    "8.1.7"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "maintainable program",
+    "meaningful identifiers",
+    "comments in pseudocode",
+    "how to make a program easy to maintain",
+    "commenting code in python",
+    "identifier naming rules"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mod",
+      "prompt": "What value does `MOD(29, 4)` return?",
+      "hint": "Divide 29 by 4 and look at what is left over.",
+      "answer": {
+        "value": 1,
+        "tolerance": 0
+      },
+      "explain": "4 goes into 29 seven times ($7 \\times 4 = 28$), with 1 left over, so MOD returns 1. `DIV(29, 4)` would return the 7. Revise it in {{lesson:8.1.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Mod(29, 4)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-constant",
+      "prompt": "A program uses the number of minutes in an hour, 60, in several calculations. How should 60 be stored?",
+      "hint": "Ask whether the value could ever change while the program runs.",
+      "options": [
+        {
+          "text": "as a constant, because its value stays fixed while the program runs",
+          "correct": true
+        },
+        {
+          "text": "as a variable, because it is used in many calculations",
+          "correct": false
+        },
+        {
+          "text": "as an array, because the same value is used in several places",
+          "correct": false
+        }
+      ],
+      "explain": "A constant holds a value that is set once and stays fixed while the program runs, which fits 60 minutes. Being used in calculations doesn't make it a variable: a variable is for a value that changes. An array holds many values, not one value used often. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "as a constant, because its value stays fixed while the program runs"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "identifiers",
+      "heading": "Maintainable programs and meaningful identifiers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You wrote a program for a bakery last term. Now a box holds 8 cupcakes, not 6, so you open the code to change it. It says `Y ← DIV(X, 6)`, and you can't remember what X and Y hold."
+        },
+        {
+          "type": "definition",
+          "term": "maintainable program",
+          "statement": "A program that another programmer can easily read, understand and update, for example to correct an error, add a feature or change a rule. It is written with meaningful identifiers, comments, and procedures and functions, and is laid out clearly.",
+          "plain": "Code that someone else can pick up and change safely."
+        },
+        {
+          "type": "text",
+          "text": "Most programs are changed long after they are written. Errors are corrected, features are added, and prices and rules are updated, often by a different programmer. A [[maintainable-program|maintainable program]] lets them find the right line quickly and change it without breaking anything else."
+        },
+        {
+          "type": "text",
+          "text": "Meaningful identifiers. An [[identifier|identifier]] is the name of a variable, constant, array, procedure or function. A meaningful one says what the item stores or does, so the reader doesn't have to work it out."
+        },
+        {
+          "type": "text",
+          "text": "Examples. A [[variable|variable]]: `SeatsLeft`. A constant: `CONSTANT MaxTeamSize ← 11`. An array: `LapTimes`. A procedure: `ShowMenu`. A function: `CalculateFee`. Single letters are kept only where they are the usual name, such as `X` and `Y` for coordinates."
+        },
+        {
+          "type": "text",
+          "text": "Cambridge pseudocode writes identifiers in Pascal case: each word starts with a capital letter, and only letters and digits are used. So there are no spaces or underscores, and the first character is a capital letter, never a digit. Python writes the same names in snake_case, such as `seats_left`."
+        },
+        {
+          "type": "text",
+          "text": "A named [[constant|constant]] helps too. If the number 6 appears in five places, changing the box size means finding all five, and missing one gives wrong results. With `CONSTANT BoxSize ← 6`, you change one line."
+        },
+        {
+          "type": "code",
+          "id": "code-boxes",
+          "pseudocode": "DECLARE X : INTEGER\nDECLARE Y : INTEGER\nDECLARE Z : INTEGER\nINPUT X\nY ← DIV(X, 6)\nZ ← MOD(X, 6)\nOUTPUT Y\nOUTPUT Z",
+          "python": "x = int(input())\ny = x // 6\nz = x % 6\nprint(y)\nprint(z)",
+          "caption": "Part of the bakery program, written with single-letter identifiers."
+        },
+        {
+          "type": "check",
+          "id": "check-boxes-output",
+          "prompt": "The baker types 45 into the algorithm above. What does it output?",
+          "hint": "Work out each assignment in turn, then write the outputs in the order the OUTPUT lines run.",
+          "options": [
+            {
+              "text": "7 3",
+              "correct": true
+            },
+            {
+              "text": "3 7",
+              "correct": false
+            },
+            {
+              "text": "7.5 3",
+              "correct": false
+            },
+            {
+              "text": "8 3",
+              "correct": false
+            }
+          ],
+          "explain": "`DIV(45, 6)` is 7 and `MOD(45, 6)` is 3, and Y is output first. Swapping DIV and MOD gives 3 7. Dividing with `/` gives 7.5, and rounding up gives 8. You can trace the code, but nothing in it says what 7 and 3 mean.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-boxes",
+            "input": "45"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-rename-boxes",
+          "question": "The algorithm above inputs the number of cupcakes baked. It works out how many boxes of 6 can be filled and how many cupcakes are left over. (a) Explain why the identifiers X, Y and Z make the algorithm hard to maintain. [2] (b) Suggest a meaningful identifier for X, for Y and for Z, and one for a constant to replace the number 6. [4]",
+          "steps": [
+            "(a) X, Y and Z are single letters, so they give no clue to what each variable stores. (1 mark)",
+            "(a) A programmer updating the algorithm has to trace it to find each one's purpose, which is slow and leads to mistakes. (1 mark)",
+            "(b) X holds the number of cupcakes baked, so call it `CupcakesBaked`. (1 mark)",
+            "(b) Y is the whole-number part of the division, which is the number of full boxes: `FullBoxes`. (1 mark)",
+            "(b) Z is the remainder, the cupcakes that don't fill a box: `LeftOver`. (1 mark)",
+            "(b) 6 is the number of cupcakes in a box: `CONSTANT BoxSize ← 6`, then `FullBoxes ← DIV(CupcakesBaked, BoxSize)`. (1 mark)"
+          ],
+          "answer": "(a) X, Y and Z are single letters, so they don't show what each variable stores. A programmer updating the algorithm has to trace it to find out, which is slow and leads to mistakes. (b) X: CupcakesBaked; Y: FullBoxes; Z: LeftOver; the constant: BoxSize.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "single letters give no clue to what is stored; a programmer must trace the code to find out; CupcakesBaked, FullBoxes, LeftOver, BoxSize",
+            "requires": [
+              [
+                "single letters"
+              ],
+              [
+                "trace"
+              ],
+              [
+                "CupcakesBaked"
+              ],
+              [
+                "FullBoxes"
+              ],
+              [
+                "LeftOver"
+              ],
+              [
+                "BoxSize"
+              ]
+            ],
+            "forbids": [
+              "faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-name-function",
+          "prompt": "A function works out the delivery charge for an order from an online shop. Which identifier should it have in Cambridge pseudocode?",
+          "hint": "Test each option against the rules for identifiers, then ask what a new programmer would learn from it.",
+          "options": [
+            {
+              "text": "DeliveryCharge",
+              "correct": true
+            },
+            {
+              "text": "Delivery Charge",
+              "correct": false
+            },
+            {
+              "text": "DelChg",
+              "correct": false
+            },
+            {
+              "text": "Function1",
+              "correct": false
+            }
+          ],
+          "explain": "DeliveryCharge is in Pascal case and says what the function returns. Delivery Charge contains a space, so it would be read as two names. DelChg is allowed but has to be decoded. Function1 is allowed but says nothing about the task.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DeliveryCharge"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Reading a variable's job. Paper 2 often prints an algorithm with single-letter names and asks for a meaningful name for each. Look at what each variable is given: 1 more each time, a value from an array, or a position in it."
+        },
+        {
+          "type": "code",
+          "id": "code-rounds",
+          "pseudocode": "// G[1:6] already holds the six scores\nDECLARE K : INTEGER\nDECLARE H : INTEGER\nDECLARE W : INTEGER\n// starting values\nH ← 0\nW ← 1\nFOR K ← 2 TO 6\n    IF G[K] > G[K - 1]\n      THEN\n        H ← H + 1\n    ENDIF\n    IF G[K] > G[W]\n      THEN\n        W ← K\n    ENDIF\nNEXT K",
+          "python": "# g already holds the six scores\n# starting values\nh = 0\nw = 0\nfor k in range(1, 6):\n    if g[k] > g[k - 1]:\n        h = h + 1\n    if g[k] > g[w]:\n        w = k",
+          "caption": "A quiz game has stored a player's score for each of 6 rounds in G. (The Python list indexes from 0, so its positions are one less.)"
+        },
+        {
+          "type": "check",
+          "id": "check-rounds-names",
+          "prompt": "Which pair of meaningful identifiers fits H and W in the algorithm above?",
+          "hint": "Trace two or three passes with scores you make up, and note what each variable is set to.",
+          "options": [
+            {
+              "text": "ImprovedRounds and TopRound",
+              "correct": true
+            },
+            {
+              "text": "ImprovedRounds and TopScore",
+              "correct": false
+            },
+            {
+              "text": "TotalScore and TopRound",
+              "correct": false
+            },
+            {
+              "text": "TotalScore and TopScore",
+              "correct": false
+            }
+          ],
+          "explain": "H goes up by 1 each time a round beats the round before, so it counts improved rounds; a total would add `G[K]`. W is set to K, a position, so it holds the number of the top-scoring round. TopScore is the tempting slip: it would need `W ← G[K]`, and the comparison would then be `G[K] > W`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ImprovedRounds and TopRound"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rounds-value",
+          "prompt": "G holds the scores 8, 11, 11, 6, 14, 15 for rounds 1 to 6. What value does H hold when the loop ends?",
+          "hint": "Compare each round with the one before it, one pass at a time.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "H goes up in rounds 2 (11 > 8), 5 (14 > 6) and 6 (15 > 14), so it ends at 3. Round 3 doesn't count: 11 > 11 is FALSE. Answering 4 treats `>` as `>=`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-rounds",
+            "setup": "DECLARE G : ARRAY[1:6] OF INTEGER\nG[1] ← 8\nG[2] ← 11\nG[3] ← 11\nG[4] ← 6\nG[5] ← 14\nG[6] ← 15",
+            "pythonSetup": "g = [8, 11, 11, 6, 14, 15]",
+            "pseudocode": "OUTPUT H",
+            "python": "print(h)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "heading": "Comments and layout",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe line such as \"chill the dough for an hour so it keeps its shape\" tells you why, not just what. Good comments do the same for code."
+        },
+        {
+          "type": "definition",
+          "term": "comment",
+          "statement": "Text written in a program to explain what a section of code does or why. The translator ignores it, so it doesn't change what the program does. In pseudocode a comment starts with //; in Python it starts with #.",
+          "plain": "A note for the next programmer that the computer skips."
+        },
+        {
+          "type": "text",
+          "text": "Where comments go. A [[comment|comment]] runs from `//` to the end of the line. Put it on its own line just before the code it describes, at the same indentation. A longer comment takes several lines, each starting with `//`. A short comment about one line may go at the end of that line."
+        },
+        {
+          "type": "text",
+          "text": "Relevant comments. Say what a section is for, why a value or condition was chosen, and what a procedure or function needs and returns. Don't repeat the syntax: `// add 1 to Count` above `Count ← Count + 1` tells the reader nothing new."
+        },
+        {
+          "type": "text",
+          "text": "Keep comments up to date. A comment that no longer matches its code misleads the next programmer, which is worse than having no comment."
+        },
+        {
+          "type": "text",
+          "text": "Layout. Indentation shows which statements sit inside a loop, an IF or a [[subroutine|subroutine]], and blank lines separate the sections of a program. Many [[ide|IDEs]] [[prettyprint|prettyprint]] code to show this structure ({{lesson:4.2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "In the Python tab below, a comment starts with `#`. Python writes constants in capitals, such as `LESSON_PRICE`. Python doesn't stop them changing, so the capitals are a signal to other programmers."
+        },
+        {
+          "type": "code",
+          "id": "code-swim",
+          "pseudocode": "// Swimming club: works out the cost of a block of lessons\nCONSTANT LessonPrice ← 7\nDECLARE Lessons : INTEGER\nDECLARE Cost : INTEGER\nINPUT Lessons\nCost ← Lessons * LessonPrice\n// a block of 10 or more lessons gets 2 lessons free\nIF Lessons >= 10\n  THEN\n    Cost ← Cost - 2 * LessonPrice\nENDIF\nOUTPUT Cost",
+          "python": "# Swimming club: works out the cost of a block of lessons\nLESSON_PRICE = 7\nlessons = int(input())\ncost = lessons * LESSON_PRICE\n# a block of 10 or more lessons gets 2 lessons free\nif lessons >= 10:\n    cost = cost - 2 * LESSON_PRICE\nprint(cost)",
+          "caption": "A commented algorithm for a swimming club."
+        },
+        {
+          "type": "check",
+          "id": "check-swim-cost",
+          "prompt": "A parent books a block of 10 lessons. What number does the algorithm above output?",
+          "hint": "Read the comments to see what each section is for, then follow each line with `Lessons` holding 10.",
+          "answer": {
+            "value": 56,
+            "tolerance": 0
+          },
+          "explain": "`Cost` starts as $10 \\times 7 = 70$. $10 \\ge 10$ is TRUE, so 2 lessons ($2 \\times 7 = 14$) come off: $70 - 14 = 56$. Answering 70 treats `>=` as `>`; the comment's \"10 or more\" confirms that 10 lessons qualify.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-swim",
+            "input": "10"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-comment-points",
+          "prompt": "A football league program contains `Points ← Points + 3` in the branch that runs when a team wins. Which comment text above that line is the most relevant?",
+          "hint": "Ask which comment tells a new programmer something the code itself doesn't.",
+          "options": [
+            {
+              "text": "a win earns a team 3 points",
+              "correct": true
+            },
+            {
+              "text": "add 3 to Points",
+              "correct": false
+            },
+            {
+              "text": "Points is an INTEGER variable",
+              "correct": false
+            },
+            {
+              "text": "this line is an assignment",
+              "correct": false
+            }
+          ],
+          "explain": "It states the league rule the line puts into code, so a programmer changing the scoring knows where to look. \"add 3 to Points\" only repeats the syntax. The other two are true but say nothing about why the line is there.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a win earns a team 3 points"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-features-quiz",
+          "question": "A student's revision-quiz program will be updated next year by a classmate. State two features, other than procedures and functions, that the student should use to make the program maintainable. Give a reason for each. [4]",
+          "steps": [
+            "Feature 1: meaningful identifiers for variables, constants and arrays, such as `QuestionsAsked`. (1 mark)",
+            "Reason: the classmate can see what each item stores and follow it from line to line. (1 mark)",
+            "Feature 2: comments that explain what each section of code does. (1 mark)",
+            "Reason: the classmate can find and understand the section to change without working it out from scratch. (1 mark)"
+          ],
+          "answer": "Meaningful identifiers, such as QuestionsAsked, because the classmate can see what each item stores and follow it from line to line. Comments that explain each section of code, because the classmate can find and understand the section to change without working it out from scratch.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "meaningful identifiers show what each item stores; comments explain each section so it can be found and understood",
+            "requires": [
+              [
+                "meaningful identifiers"
+              ],
+              [
+                "stores"
+              ],
+              [
+                "comments"
+              ],
+              [
+                "section"
+              ]
+            ],
+            "forbids": [
+              "faster",
+              "procedures"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "subroutines",
+      "heading": "Procedures and functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone has one routine that saves a photo. The camera, the screenshot tool and the photo editor all call it, so a fix to saving is made once and works everywhere."
+        },
+        {
+          "type": "text",
+          "text": "[[procedure|Procedures]] and [[function|functions]] ({{lesson:8.1.7}}) are the third technique. Each one is a named block of code that does one task, and the program calls it by its name."
+        },
+        {
+          "type": "text",
+          "text": "They help in four ways. Each routine is short and has a meaningful name, so the program is easier to read. Code written once can be called many times, so an update means editing a single routine, and no copy is missed. Each routine can be tested on its own, and different programmers can work on different routines."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-grade",
+          "question": "A school's report program turns a mark into a grade in three places, and the same nine lines are copied into each place. Explain how replacing the copies with a function `MarkToGrade(Mark)` makes the program easier to maintain. [3]",
+          "steps": [
+            "The grade code is written once, inside the function, and each of the three places calls it. (1 mark)",
+            "When the grade boundaries change, the programmer edits only the function, so no copy can be missed and give a different grade. (1 mark)",
+            "The function can be tested on its own, and its name tells a reader what each call does. (1 mark)"
+          ],
+          "answer": "The grade code is written once, inside the function, and the three places call MarkToGrade. When the grade boundaries change, only the function is edited, so no copy can be missed. The function can be tested on its own, and its name tells a reader what each call does.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "code written once and called from three places; a boundary change is one edit so no copy is missed; tested on its own and the name says what it does",
+            "requires": [
+              [
+                "written once"
+              ],
+              [
+                "boundaries"
+              ],
+              [
+                "missed"
+              ],
+              [
+                "tested on its own"
+              ]
+            ],
+            "forbids": [
+              "runs faster"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Putting it together. Paper 2 can ask you to write a routine that another programmer could maintain: named constants for fixed values, a comment for the routine and its [[parameter|parameter]], and meaningful identifiers."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-arcade",
+          "question": "An arcade charges 3 dollars for each game, but nobody pays more than 15 dollars in a day. Write the pseudocode for a function `ArcadeCost` that takes the number of games played as its parameter and returns the amount to pay. Make it maintainable: use constants for the price and the cap, comments, and meaningful identifiers. [5]",
+          "steps": [
+            "Declare the fixed values as constants with meaningful names, `GamePrice` and `DayCap`, so a price change is one edit. (1 mark)",
+            "Write a comment above the function saying what it returns and what its parameter means. (1 mark)",
+            "Write the header `FUNCTION ArcadeCost(Games : INTEGER) RETURNS INTEGER`, then work out `Cost ← Games * GamePrice`. (1 mark)",
+            "If `Cost > DayCap`, set `Cost` to `DayCap`, so the cap is applied. (1 mark)",
+            "Return `Cost` and close the function with `ENDFUNCTION`. (1 mark)"
+          ],
+          "answer": "The answer declares the constants GamePrice and DayCap under a comment, then a commented function ArcadeCost(Games : INTEGER) RETURNS INTEGER. It multiplies Games by GamePrice, replaces the cost with DayCap if it is greater, and returns Cost. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "constants GamePrice and DayCap; comment on the function; Cost is Games times GamePrice; capped at DayCap; RETURN Cost",
+            "requires": [
+              [
+                "GamePrice"
+              ],
+              [
+                "DayCap"
+              ],
+              [
+                "comment"
+              ],
+              [
+                "multiplies Games by GamePrice"
+              ],
+              [
+                "returns Cost"
+              ]
+            ],
+            "forbids": [
+              "Games * 3",
+              "PROCEDURE"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-arcade",
+          "pseudocode": "// Arcade: the price of one game and the most anyone pays in a day\nCONSTANT GamePrice ← 3\nCONSTANT DayCap ← 15\n\n// Returns the cost of playing a number of games in one day,\n// never more than the day cap\nFUNCTION ArcadeCost(Games : INTEGER) RETURNS INTEGER\n    DECLARE Cost : INTEGER\n    Cost ← Games * GamePrice\n    IF Cost > DayCap\n      THEN\n        Cost ← DayCap\n    ENDIF\n    RETURN Cost\nENDFUNCTION",
+          "python": "# Arcade: the price of one game and the most anyone pays in a day\nGAME_PRICE = 3\nDAY_CAP = 15\n\n\n# Returns the cost of playing a number of games in one day,\n# never more than the day cap\ndef arcade_cost(games):\n    cost = games * GAME_PRICE\n    if cost > DAY_CAP:\n        cost = DAY_CAP\n    return cost",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-arcade-output",
+          "prompt": "Using the answer above, what number does `OUTPUT ArcadeCost(2) + ArcadeCost(8)` output?",
+          "hint": "Work out each call on its own, comparing each cost with the cap, then add the two results.",
+          "answer": {
+            "value": 21,
+            "tolerance": 0
+          },
+          "explain": "`ArcadeCost(2)` is $2 \\times 3 = 6$, under the cap. `ArcadeCost(8)` works out $8 \\times 3 = 24$, which is over 15, so it returns 15. $6 + 15 = 21$. Forgetting the cap gives $6 + 24 = 30$.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-arcade",
+            "pseudocode": "OUTPUT ArcadeCost(2) + ArcadeCost(8)",
+            "python": "print(arcade_cost(2) + arcade_cost(8))"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A maintainable program is easy for another programmer to read, understand and update. Make one with meaningful identifiers, comments, procedures and functions, and a clear layout (indentation and blank lines)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A meaningful identifier says what a variable, constant or array stores, or what a procedure or function does: `TotalCost`, not `X`. Cambridge pseudocode uses Pascal case: letters and digits only, starting with a capital letter."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A comment explains what a section of code does or why. The translator ignores it, so it doesn't change what the program does. It starts with `//` in pseudocode and `#` in Python."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Procedures and functions make a program easier to maintain: each named routine does one task and can be tested on its own, and code written once and called many times needs a change in only one place."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing only \"it is easier to understand\" with no technique named. Start with the technique (meaningful identifiers, comments, procedures and functions), then say how it helps the next programmer.",
+    "Writing comments that repeat the code, such as `// add 1 to Count`. A comment should say what the code is for or why it is there.",
+    "Breaking the identifier rules in pseudocode: `Total Cost` (a space), `Total_Cost` (an underscore) or `2ndScore` (a digit first). Write `TotalCost` and `SecondScore`.",
+    "Saying that meaningful names or comments make a program run faster. They help the people who read and change the code; the program's results are the same.",
+    "Leaving single-letter names such as `T` and `C` in your own Paper 2 answers. Use names that say what each item holds, such as `Total` and `Count`."
+  ],
+  "examTips": [
+    "Paper 2 asks you to give, state, outline or explain ways to make a program maintainable. For \"Give\", name the techniques; for \"Outline\" or \"Explain\", add what each technique does and why it helps the next programmer.",
+    "When Paper 2 asks for meaningful names for an algorithm's single-letter identifiers, work out what each one holds from the code first, then name it after that job (`Total`, `Average`, `Index`).",
+    "In the Paper 2 scenario question, use the identifiers the question gives, choose meaningful names for the rest, and put a short `//` comment above each section, so your answer is easy to follow."
+  ],
+  "readingMinutes": 23
+}

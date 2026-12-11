@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.13",
+  "slug": "definite-integrals-and-areas",
+  "title": "Definite integrals and areas",
+  "level": "0606",
+  "topic": 14,
+  "summary": "A [[definite-integral|definite integral]] has numbers on the [[integral|integral]] sign, and its answer is a single number. Use it to find areas under a curve, areas bounded by a line and a curve or by two curves, and regions you split into two parts. Most exam questions give a diagram and ask for an exact area.",
+  "goals": [
+    {
+      "text": "Evaluate a definite integral exactly by hand, and find an unknown limit from the integral's value.",
+      "bullets": [
+        "14.13-s1"
+      ]
+    },
+    {
+      "text": "Find the area between a curve and the $x$-axis, splitting at each root where the curve crosses the axis.",
+      "bullets": [
+        "14.13-s1",
+        "14.13-n1"
+      ]
+    },
+    {
+      "text": "Find the area bounded by a curve and a line, or by two curves, as $\\int (\\text{upper} - \\text{lower})\\,\\mathrm{d}x$.",
+      "bullets": [
+        "14.13-s1",
+        "14.13-n1"
+      ]
+    },
+    {
+      "text": "Split a region whose boundary changes partway into a sum of two areas.",
+      "bullets": [
+        "14.13-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "14.10",
+    "14.11",
+    "14.12"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "area under a curve",
+    "definite integration",
+    "area between two curves",
+    "area between a line and a curve",
+    "integral with limits",
+    "shaded region area"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-integrate-powers",
+      "prompt": "Find $\\int \\left(6x^2 - \\frac{4}{x^3}\\right)\\mathrm{d}x$.",
+      "hint": "Write $\\frac{4}{x^3}$ as $4x^{-3}$. Add one to each power, then divide by the new power.",
+      "options": [
+        {
+          "text": "$2x^3 + \\frac{2}{x^2} + c$",
+          "correct": true
+        },
+        {
+          "text": "$2x^3 - \\frac{2}{x^2} + c$",
+          "correct": false
+        },
+        {
+          "text": "$3x^3 + \\frac{2}{x^2} + c$",
+          "correct": false
+        },
+        {
+          "text": "$2x^3 + \\frac{1}{x^4} + c$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "antiderivative",
+        "truth": "6*x**2 - 4/x**3"
+      },
+      "explain": "$6x^2 \\to \\frac{6x^3}{3} = 2x^3$ and $-4x^{-3} \\to \\frac{-4x^{-2}}{-2} = 2x^{-2}$. Two negatives make the second term positive. Revise it in {{lesson:14.11}}."
+    },
+    {
+      "type": "check",
+      "id": "before-integrate-reciprocal",
+      "prompt": "Find $\\int \\frac{6}{3x + 1}\\,\\mathrm{d}x$, for $x > -\\frac{1}{3}$.",
+      "hint": "The answer is a multiple of $\\ln(3x + 1)$. Differentiate your answer to check the multiple.",
+      "options": [
+        {
+          "text": "$6\\ln(3x + 1) + c$",
+          "correct": false
+        },
+        {
+          "text": "$2\\ln(3x + 1) + c$",
+          "correct": true
+        },
+        {
+          "text": "$18\\ln(3x + 1) + c$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "antiderivative",
+        "truth": "6/(3*x + 1)"
+      },
+      "explain": "Divide by the $3$ in front of $x$: $\\frac{6}{3}\\ln(3x + 1) = 2\\ln(3x + 1)$. Differentiating $6\\ln(3x + 1)$ gives $\\frac{18}{3x + 1}$, three times too big. Revise it in {{lesson:14.11}}."
+    },
+    {
+      "type": "check",
+      "id": "before-integrate-cos",
+      "prompt": "Find $\\int \\cos 4x\\,\\mathrm{d}x$.",
+      "hint": "Integrate $\\cos$ to $\\sin$, then deal with the $4$ inside.",
+      "options": [
+        {
+          "text": "$4\\sin 4x + c$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{1}{4}\\sin 4x + c$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{1}{4}\\sin 4x + c$",
+          "correct": true
+        },
+        {
+          "text": "$\\sin 4x + c$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "antiderivative",
+        "truth": "cos(4*x)"
+      },
+      "explain": "$\\cos 4x$ integrates to $\\frac{1}{4}\\sin 4x + c$: differentiating $\\sin 4x$ gives $4\\cos 4x$, so divide by $4$. The minus sign belongs to integrating $\\sin$, not $\\cos$. Revise it in {{lesson:14.12}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "evaluate",
+      "heading": "Evaluating a definite integral",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:14.10}} an integral gave a whole family of functions, $\\mathrm{F}(x) + c$. Put a number at the bottom and top of the integral sign and the answer becomes one number."
+        },
+        {
+          "type": "definition",
+          "term": "definite integral",
+          "statement": "If $\\mathrm{F}'(x) = \\mathrm{f}(x)$ and $\\mathrm{f}$ is continuous for $a \\leqslant x \\leqslant b$, the definite integral of $\\mathrm{f}$ from $a$ to $b$ is $\\int_a^b \\mathrm{f}(x)\\,\\mathrm{d}x = \\mathrm{F}(b) - \\mathrm{F}(a)$.",
+          "plain": "Integrate, put in the top number, put in the bottom number, subtract."
+        },
+        {
+          "type": "text",
+          "text": "The numbers $a$ and $b$ are the [[limits-of-integration|limits of integration]]: $b$ is the upper limit and $a$ the lower limit. The working is written with square brackets: $\\big[\\mathrm{F}(x)\\big]_a^b$ means $\\mathrm{F}(b) - \\mathrm{F}(a)$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\int_a^b \\mathrm{f}(x)\\,\\mathrm{d}x = \\Big[\\mathrm{F}(x)\\Big]_a^b = \\mathrm{F}(b) - \\mathrm{F}(a)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "There is no $+\\,c$. Any constant cancels: $\\big(\\mathrm{F}(b) + c\\big) - \\big(\\mathrm{F}(a) + c\\big) = \\mathrm{F}(b) - \\mathrm{F}(a)$."
+        },
+        {
+          "type": "text",
+          "text": "1. Integrate each term and write the result in square brackets with the limits."
+        },
+        {
+          "type": "text",
+          "text": "2. Substitute the upper limit, then the lower limit, in brackets. Remember $\\mathrm{e}^0 = 1$, $\\ln 1 = 0$ and $\\cos 0 = 1$: a lower limit of $0$ does not always give $0$."
+        },
+        {
+          "type": "text",
+          "text": "3. Subtract the whole lower value from the whole upper value."
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-powers",
+          "question": "Evaluate $\\int_1^4 \\left(3\\sqrt{x} - \\frac{4}{x^2}\\right)\\mathrm{d}x$.",
+          "steps": [
+            "Write each term as a power of $x$: $3x^{\\frac{1}{2}} - 4x^{-2}$.",
+            "Integrate: $3x^{\\frac{1}{2}} \\to \\frac{3x^{\\frac{3}{2}}}{\\frac{3}{2}} = 2x^{\\frac{3}{2}}$ and $-4x^{-2} \\to \\frac{-4x^{-1}}{-1} = \\frac{4}{x}$. So the integral is $\\left[2x^{\\frac{3}{2}} + \\frac{4}{x}\\right]_1^4$.",
+            "Upper limit: $2(4)^{\\frac{3}{2}} + \\frac{4}{4} = 2 \\times 8 + 1 = 17$.",
+            "Lower limit: $2(1)^{\\frac{3}{2}} + \\frac{4}{1} = 2 + 4 = 6$.",
+            "Subtract: $17 - 6 = 11$."
+          ],
+          "answer": "$\\int_1^4 \\left(3\\sqrt{x} - \\frac{4}{x^2}\\right)\\mathrm{d}x = 11$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(3*sqrt(x) - 4/x**2, (x, 1, 4))"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-evaluate-exact",
+          "question": "Find the exact value of $\\int_0^1 \\left(\\mathrm{e}^{2x} + \\frac{4}{2x + 1}\\right)\\mathrm{d}x$.",
+          "steps": [
+            "Integrate $\\mathrm{e}^{2x}$: divide by the $2$ in front of $x$ to get $\\frac{1}{2}\\mathrm{e}^{2x}$.",
+            "Integrate $\\frac{4}{2x + 1}$: $4 \\times \\frac{1}{2}\\ln(2x + 1) = 2\\ln(2x + 1)$. No modulus is needed, because $2x + 1 > 0$ for $0 \\leqslant x \\leqslant 1$.",
+            "So the integral is $\\left[\\frac{1}{2}\\mathrm{e}^{2x} + 2\\ln(2x + 1)\\right]_0^1$.",
+            "Upper limit: $\\frac{1}{2}\\mathrm{e}^{2} + 2\\ln 3$.",
+            "Lower limit: $\\frac{1}{2}\\mathrm{e}^{0} + 2\\ln 1 = \\frac{1}{2} + 0 = \\frac{1}{2}$.",
+            "Subtract, and leave $\\mathrm{e}^2$ and $\\ln 3$ as they are: that is what \"exact\" means."
+          ],
+          "answer": "$\\int_0^1 \\left(\\mathrm{e}^{2x} + \\frac{4}{2x + 1}\\right)\\mathrm{d}x = \\frac{1}{2}\\mathrm{e}^{2} + 2\\ln 3 - \\frac{1}{2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(exp(2*x) + 4/(2*x + 1), (x, 0, 1))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-evaluate-cos",
+          "prompt": "Find the exact value of $\\int_0^{\\frac{\\pi}{6}} 3\\cos 2x\\,\\mathrm{d}x$.",
+          "hint": "Integrate first, then substitute both limits using exact trig values.",
+          "options": [
+            {
+              "text": "$\\frac{3\\sqrt{3}}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3\\sqrt{3}}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{3\\sqrt{3}}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$3\\sqrt{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(3*cos(2*x), (x, 0, pi/6))"
+          },
+          "explain": "$\\left[\\frac{3}{2}\\sin 2x\\right]_0^{\\frac{\\pi}{6}} = \\frac{3}{2} \\times \\frac{\\sqrt{3}}{2} - 0 = \\frac{3\\sqrt{3}}{4}$. Forgetting to divide by $2$ gives $\\frac{3\\sqrt{3}}{2}$; integrating $\\cos$ to $-\\sin$ gives the negative."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 a calculator can do the arithmetic, but still write the integrated bracket and the substitution. For sin, cos or tan, set your calculator to radians first: calculus with trig functions only works in radians."
+        },
+        {
+          "type": "check",
+          "id": "check-radians-sin",
+          "prompt": "Find $\\int_0^3 5\\sin\\left(\\frac{x}{2}\\right)\\mathrm{d}x$, giving your answer to 3 significant figures.",
+          "hint": "Integrate by hand first. Then check your calculator's angle mode before you substitute.",
+          "answer": {
+            "value": 9.29,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "integrate(5*sin(x/2), (x, 0, 3))",
+            "sf": 3
+          },
+          "explain": "$\\left[-10\\cos\\left(\\frac{x}{2}\\right)\\right]_0^3 = -10\\cos 1.5 + 10\\cos 0 = 10 - 10\\cos 1.5 \\approx 9.29$. In degree mode you would get about $0.00343$."
+        },
+        {
+          "type": "text",
+          "text": "Exams also ask the reverse question: you are told the value of the integral and must find a limit or a constant. Integrate with the unknown in place, set the result equal to the value, and solve."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-upper-limit",
+          "question": "Given that $\\int_1^k (2x + 1)\\,\\mathrm{d}x = 18$, where $k > 1$, find the value of $k$.",
+          "steps": [
+            "Integrate: $\\big[x^2 + x\\big]_1^k$.",
+            "Substitute the limits: $(k^2 + k) - (1^2 + 1) = k^2 + k - 2$.",
+            "Set it equal to $18$ and rearrange: $k^2 + k - 20 = 0$.",
+            "Factorise: $(k + 5)(k - 4) = 0$, so $k = -5$ or $k = 4$.",
+            "The question says $k > 1$, so reject $k = -5$.",
+            "Check: $4^2 + 4 - 2 = 18$. ✓"
+          ],
+          "answer": "$k = 4$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(integrate(2*x + 1, (x, 1, k)), 18), k, Interval.open(1, oo))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-limit-exp",
+          "prompt": "Given that $\\int_0^k 4\\mathrm{e}^{2x}\\,\\mathrm{d}x = 10$, find the exact value of $k$.",
+          "hint": "Integrate, substitute both limits, then make $\\mathrm{e}^{2k}$ the subject before taking $\\ln$.",
+          "options": [
+            {
+              "text": "$k = \\frac{1}{2}\\ln 5$",
+              "correct": false
+            },
+            {
+              "text": "$k = \\frac{1}{2}\\ln \\frac{7}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$k = \\frac{1}{2}\\ln 6$",
+              "correct": true
+            },
+            {
+              "text": "$k = \\frac{1}{2}\\ln \\frac{9}{4}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(integrate(4*exp(2*x), (x, 0, k)), 10), k, S.Reals)"
+          },
+          "explain": "$\\big[2\\mathrm{e}^{2x}\\big]_0^k = 2\\mathrm{e}^{2k} - 2 = 10$, so $\\mathrm{e}^{2k} = 6$ and $k = \\frac{1}{2}\\ln 6$. Taking the lower limit as $0$ instead of $2\\mathrm{e}^0 = 2$ gives $\\mathrm{e}^{2k} = 5$, so $\\frac{1}{2}\\ln 5$."
+        }
+      ]
+    },
+    {
+      "id": "area-axis",
+      "heading": "Area between a curve and the x-axis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cut the region under a curve into thin vertical strips. A strip at $x$ is about $y$ tall and $\\delta x$ wide, so its area is about $y\\,\\delta x$. Adding the strips and letting $\\delta x \\to 0$ gives the integral $\\int_a^b y\\,\\mathrm{d}x$."
+        },
+        {
+          "type": "definition",
+          "term": "area under a curve",
+          "statement": "If $y \\geqslant 0$ for $a \\leqslant x \\leqslant b$, the [[area-under-a-curve|area]] of the region bounded by the curve, the lines $x = a$ and $x = b$, and the $x$-axis is $\\int_a^b y\\,\\mathrm{d}x$.",
+          "plain": "The integral adds up the heights of thin strips."
+        },
+        {
+          "type": "text",
+          "text": "Below the $x$-axis $y$ is negative, so each strip counts as negative. The integral over a region below the axis is minus its area. Take its size as the area."
+        },
+        {
+          "type": "example",
+          "id": "ex-area-below",
+          "question": "Find the area of the region enclosed by the curve $y = x^2 - x - 6$ and the $x$-axis.",
+          "steps": [
+            "The limits are the roots: $x^2 - x - 6 = (x + 2)(x - 3) = 0$ gives $x = -2$ and $x = 3$.",
+            "Check the side: at $x = 0$, $y = -6$, so the region is below the axis and the integral will be negative.",
+            "Integrate: $\\left[\\frac{x^3}{3} - \\frac{x^2}{2} - 6x\\right]_{-2}^{3}$.",
+            "Upper limit: $9 - \\frac{9}{2} - 18 = -\\frac{27}{2}$. Lower limit: $-\\frac{8}{3} - 2 + 12 = \\frac{22}{3}$.",
+            "Subtract: $-\\frac{27}{2} - \\frac{22}{3} = -\\frac{81}{6} - \\frac{44}{6} = -\\frac{125}{6}$.",
+            "The area is the size of this value."
+          ],
+          "answer": "$\\text{Area} = \\frac{125}{6}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Abs(integrate(x**2 - x - 6, (x, -2, 3)))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "When a curve crosses the $x$-axis between the limits, the positive and negative parts cancel. Split at each root, integrate each part on its own, and add their sizes. This is a sum of two areas."
+        },
+        {
+          "type": "figure",
+          "id": "14-13-cubic-two-regions",
+          "alt": "The curve y equals x cubed minus 2 x squared minus 3 x crosses the x-axis at x equals minus 1, 0 and 3. The region from x equals minus 1 to 0 is above the axis and is labelled 7 over 12. The region from x equals 0 to 3 is below the axis and is labelled 45 over 4.",
+          "caption": "One region above the axis and one below: integrate each separately."
+        },
+        {
+          "type": "example",
+          "id": "ex-area-split",
+          "question": "The diagram shows the curve $y = x^3 - 2x^2 - 3x$. Find the total area of the two regions enclosed by the curve and the $x$-axis.",
+          "steps": [
+            "Factorise to find the roots: $x(x^2 - 2x - 3) = x(x + 1)(x - 3)$, so $x = -1$, $0$ and $3$.",
+            "Integrate: $\\mathrm{F}(x) = \\frac{x^4}{4} - \\frac{2x^3}{3} - \\frac{3x^2}{2}$. Then $\\mathrm{F}(-1) = \\frac{1}{4} + \\frac{2}{3} - \\frac{3}{2} = -\\frac{7}{12}$, $\\mathrm{F}(0) = 0$ and $\\mathrm{F}(3) = \\frac{81}{4} - 18 - \\frac{27}{2} = -\\frac{45}{4}$.",
+            "From $-1$ to $0$: $\\mathrm{F}(0) - \\mathrm{F}(-1) = \\frac{7}{12}$, positive, as the region is above the axis.",
+            "From $0$ to $3$: $\\mathrm{F}(3) - \\mathrm{F}(0) = -\\frac{45}{4}$, negative, as the region is below the axis. Its area is $\\frac{45}{4}$.",
+            "Add the sizes: $\\frac{7}{12} + \\frac{45}{4} = \\frac{7}{12} + \\frac{135}{12} = \\frac{142}{12} = \\frac{71}{6}$."
+          ],
+          "answer": "$\\text{Area} = \\frac{71}{6}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(x**3 - 2*x**2 - 3*x, (x, -1, 0)) - integrate(x**3 - 2*x**2 - 3*x, (x, 0, 3))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Integrating straight across a root. Here $\\int_{-1}^{3} (x^3 - 2x^2 - 3x)\\,\\mathrm{d}x = -\\frac{32}{3}$: the two parts partly cancel. Split at $x = 0$ first."
+        },
+        {
+          "type": "check",
+          "id": "check-trig-split",
+          "prompt": "For $0 \\leqslant x \\leqslant \\frac{2\\pi}{3}$, find the total area between the curve $y = \\sin 2x$ and the $x$-axis.",
+          "hint": "Find any root of $\\sin 2x = 0$ between the limits, and integrate each part separately.",
+          "options": [
+            {
+              "text": "$\\frac{3}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{2}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(sin(2*x), (x, 0, pi/2)) - integrate(sin(2*x), (x, pi/2, 2*pi/3))"
+          },
+          "explain": "The curve crosses the axis at $x = \\frac{\\pi}{2}$. $\\left[-\\frac{1}{2}\\cos 2x\\right]_0^{\\frac{\\pi}{2}} = 1$ and $\\left[-\\frac{1}{2}\\cos 2x\\right]_{\\frac{\\pi}{2}}^{\\frac{2\\pi}{3}} = -\\frac{1}{4}$, so the area is $1 + \\frac{1}{4} = \\frac{5}{4}$. Integrating straight from $0$ to $\\frac{2\\pi}{3}$ gives $\\frac{3}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "between",
+      "heading": "Area between a line and a curve, or two curves",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Between two graphs, a thin strip at $x$ runs from the lower graph up to the upper graph. Its height is (upper $y$) $-$ (lower $y$)."
+        },
+        {
+          "type": "definition",
+          "term": "area between two graphs",
+          "statement": "If $\\mathrm{f}(x) \\geqslant \\mathrm{g}(x)$ for $a \\leqslant x \\leqslant b$, the [[area-between-two-graphs|area between the graphs]] of $y = \\mathrm{f}(x)$ and $y = \\mathrm{g}(x)$ from $x = a$ to $x = b$ is $\\int_a^b \\big(\\mathrm{f}(x) - \\mathrm{g}(x)\\big)\\,\\mathrm{d}x$.",
+          "plain": "Integrate upper minus lower."
+        },
+        {
+          "type": "text",
+          "text": "The limits are usually the $x$-coordinates where the graphs meet: solve the two equations simultaneously. Upper minus lower stays positive even where both graphs are below the $x$-axis, so you split only where the graphs cross each other."
+        },
+        {
+          "type": "interactive",
+          "widget": "area-between-curves",
+          "props": {
+            "pair": "x+2-x2",
+            "b": 0.5
+          },
+          "alt": "The line y equals x plus 2 lies above the parabola y equals x squared between their crossing points at x equals minus 1 and x equals 2. The region between them is shaded from x equals minus 1 up to a dashed vertical line at x equals b. A slider moves b, and the shaded area is shown as a number."
+        },
+        {
+          "type": "text",
+          "text": "Slide $b$ to $2$: the shaded area becomes the whole region between the line and the curve, $\\int_{-1}^{2} \\big((x + 2) - x^2\\big)\\,\\mathrm{d}x$."
+        },
+        {
+          "type": "figure",
+          "id": "14-13-line-parabola",
+          "alt": "The parabola y equals 2 x squared minus 5 x plus 3 and the line y equals x plus 3 meet at the points (0, 3) and (3, 6). The region between them is shaded. The line is above the parabola there, and the parabola dips just below the x-axis between x equals 1 and x equals 1.5."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-parabola",
+          "question": "In the diagram, the curve $y = 2x^2 - 5x + 3$ and the line $y = x + 3$ meet at two points. Calculate the shaded area between them.",
+          "steps": [
+            "Find where they meet: $2x^2 - 5x + 3 = x + 3$, so $2x^2 - 6x = 0$, which is $2x(x - 3) = 0$. The limits are $x = 0$ and $x = 3$.",
+            "Decide which is on top: at $x = 1$ the line gives $4$ and the curve gives $0$, so the line is the upper graph.",
+            "Upper minus lower: $(x + 3) - (2x^2 - 5x + 3) = 6x - 2x^2$.",
+            "Integrate: $\\left[3x^2 - \\frac{2x^3}{3}\\right]_0^3 = (27 - 18) - 0 = 9$.",
+            "The curve dips below the axis between $x = 1$ and $x = 1.5$, but no split is needed: the height $6x - 2x^2$ is positive for $0 < x < 3$.",
+            "Another way: the area under the line is a trapezium, $\\frac{1}{2}(3 + 6)(3) = \\frac{27}{2}$, and $\\int_0^3 (2x^2 - 5x + 3)\\,\\mathrm{d}x = \\frac{9}{2}$. Then $\\frac{27}{2} - \\frac{9}{2} = 9$."
+          ],
+          "answer": "$\\text{Area} = 9$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate((x + 3) - (2*x**2 - 5*x + 3), (x, 0, 3))"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "The diagram shows which graph is on top and where the region starts and stops. Find the meeting points by algebra, though: never read them off the diagram."
+        },
+        {
+          "type": "figure",
+          "id": "14-13-sin-cos",
+          "alt": "The graphs of y equals sin x and y equals cos x for x from 0 to 2 pi. They cross at x equals pi over 4 and x equals 5 pi over 4. The region between them from pi over 4 to 5 pi over 4, where sin x is above cos x, is shaded."
+        },
+        {
+          "type": "example",
+          "id": "ex-sin-cos",
+          "question": "The curves $y = \\sin x$ and $y = \\cos x$ are drawn for $0 \\leqslant x \\leqslant 2\\pi$. Find, in exact form, the area of the region the two curves enclose.",
+          "steps": [
+            "Where they meet, $\\sin x = \\cos x$. Where $\\cos x = 0$, $\\sin x = \\pm 1$, so those points are not solutions, and you may divide by $\\cos x$: $\\tan x = 1$.",
+            "In the domain, $x = \\frac{\\pi}{4}$ or $x = \\frac{5\\pi}{4}$. The enclosed region lies between these.",
+            "Decide which is on top: at $x = \\frac{\\pi}{2}$, $\\sin x = 1$ and $\\cos x = 0$, so $\\sin x$ is the upper curve.",
+            "Integrate: $\\int_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}} (\\sin x - \\cos x)\\,\\mathrm{d}x = \\big[-\\cos x - \\sin x\\big]_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}}$.",
+            "Upper limit: $-\\left(-\\frac{\\sqrt{2}}{2}\\right) - \\left(-\\frac{\\sqrt{2}}{2}\\right) = \\sqrt{2}$. Lower limit: $-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2} = -\\sqrt{2}$.",
+            "Subtract: $\\sqrt{2} - (-\\sqrt{2}) = 2\\sqrt{2}$. Part of the region is below the $x$-axis, but upper minus lower handles that."
+          ],
+          "answer": "$\\text{Area} = 2\\sqrt{2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(sin(x) - cos(x), (x, pi/4, 5*pi/4))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-two-curves",
+          "prompt": "The curves $y = x^2$ and $y = \\sqrt{8x}$ meet at two points. Find the area between them.",
+          "hint": "Square both sides of $x^2 = \\sqrt{8x}$ to find where they meet. Then integrate upper minus lower.",
+          "options": [
+            {
+              "text": "$\\frac{16}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{28}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{4}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{8}{3}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(sqrt(8*x) - x**2, (x, 0, 2))"
+          },
+          "explain": "$x^4 = 8x$ gives $x = 0$ or $x = 2$, and $\\sqrt{8x}$ is on top. $\\sqrt{8x} = 2\\sqrt{2}\\,x^{\\frac{1}{2}}$, so the area is $\\left[\\frac{4\\sqrt{2}}{3}x^{\\frac{3}{2}} - \\frac{x^3}{3}\\right]_0^2 = \\frac{16}{3} - \\frac{8}{3} = \\frac{8}{3}$. Forgetting to subtract the lower curve leaves $\\frac{16}{3}$."
+        },
+        {
+          "type": "text",
+          "text": "Sometimes the top edge of a region changes partway: a curve, then a line. Split at the $x$-value where it changes and add the two areas. A part under a straight line can be a triangle or a trapezium."
+        },
+        {
+          "type": "figure",
+          "id": "14-13-cubic-line-axis",
+          "alt": "The curve y equals x cubed and the line y equals 10 minus x meet at (2, 8). The line meets the x-axis at x equals 10. The region enclosed by the curve, the line and the x-axis is shaded in two parts: A under the curve from x equals 0 to 2, and B under the line from x equals 2 to 10."
+        },
+        {
+          "type": "example",
+          "id": "ex-sum-two-areas",
+          "question": "The curve $y = x^3$ and the line $y = 10 - x$ meet at $P(2, 8)$. The region $R$ is enclosed by the curve, the line and the $x$-axis. Show that the area of $R$ is $36$.",
+          "steps": [
+            "Check $P$: $2^3 = 8$ and $10 - 2 = 8$, so both graphs pass through $(2, 8)$. The line meets the $x$-axis where $10 - x = 0$, at $x = 10$.",
+            "The top edge is the curve from $x = 0$ to $x = 2$, then the line from $x = 2$ to $x = 10$. Split $R$ into $A$ and $B$ at $x = 2$.",
+            "Area $A = \\int_0^2 x^3\\,\\mathrm{d}x = \\left[\\frac{x^4}{4}\\right]_0^2 = 4 - 0 = 4$.",
+            "Area $B$ is a triangle with base $10 - 2 = 8$ and height $8$: $\\frac{1}{2} \\times 8 \\times 8 = 32$. (Or $\\int_2^{10} (10 - x)\\,\\mathrm{d}x = 50 - 18 = 32$.)",
+            "Add: $4 + 32 = 36$, as required."
+          ],
+          "answer": "$\\text{Area of } R = 36$",
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(x**3, (x, 0, 2)) + integrate(10 - x, (x, 2, 10))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-line-then-curve",
+          "prompt": "The line $y = x$ and the curve $y = \\sqrt{12 - 4x}$ meet at $P(2, 2)$. Find the area of the region that the line, the curve and the $x$-axis enclose.",
+          "hint": "Sketch both graphs and find where the curve meets the $x$-axis. Split the region where its top edge changes.",
+          "options": [
+            {
+              "text": "$\\frac{22}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{10}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{2}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{16}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(x, (x, 0, 2)) + integrate(sqrt(12 - 4*x), (x, 2, 3))"
+          },
+          "explain": "The curve meets the $x$-axis where $12 - 4x = 0$, at $x = 3$. From $0$ to $2$ the top edge is the line: a triangle of area $\\frac{1}{2} \\times 2 \\times 2 = 2$. From $2$ to $3$ it is the curve: $\\left[-\\frac{(12 - 4x)^{\\frac{3}{2}}}{6}\\right]_2^3 = 0 + \\frac{8}{6} = \\frac{4}{3}$. Total $2 + \\frac{4}{3} = \\frac{10}{3}$. Dividing by $+4$ instead of $-4$ gives $2 - \\frac{4}{3} = \\frac{2}{3}$; not dividing by $4$ at all gives $\\frac{22}{3}$."
+        },
+        {
+          "type": "check",
+          "id": "check-curves-cross",
+          "prompt": "The curve $y = x^3 - 3x$ and the line $y = x$ enclose two regions. Find the total area of the two regions, as an exact integer.",
+          "hint": "Find all three points where the graphs meet. Then decide which graph is on top in each part.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "integrate((x**3 - 3*x) - x, (x, -2, 0)) + integrate(x - (x**3 - 3*x), (x, 0, 2))",
+            "dp": 0
+          },
+          "explain": "$x^3 - 3x = x$ gives $x(x^2 - 4) = 0$, so $x = -2$, $0$, $2$. The curve is on top from $-2$ to $0$ and the line from $0$ to $2$; each region has area $4$, so the total is $8$. One integral from $-2$ to $2$ gives $0$, because the graphs swap over at $x = 0$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Definite integral: $\\int_a^b \\mathrm{f}(x)\\,\\mathrm{d}x = \\mathrm{F}(b) - \\mathrm{F}(a)$, where $\\mathrm{F}'(x) = \\mathrm{f}(x)$ and $\\mathrm{f}$ is continuous for $a \\leqslant x \\leqslant b$. There is no $+\\,c$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Substitute the upper limit, then the lower limit, and subtract the whole lower value. A lower limit of $0$ can still give a value: $\\mathrm{e}^0 = 1$, $\\cos 0 = 1$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Area between $y = \\mathrm{f}(x)$, the $x$-axis and $x = a$, $x = b$: $\\int_a^b y\\,\\mathrm{d}x$ when $y \\geqslant 0$ throughout. A part below the axis gives a negative integral, so split at each root between $a$ and $b$ and add the sizes.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Area between two graphs: $\\int_a^b (\\text{upper} - \\text{lower})\\,\\mathrm{d}x$, with one graph on top for all of $a \\leqslant x \\leqslant b$. This works below the $x$-axis too; if the graphs cross between $a$ and $b$, split there and add.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "If a region's top edge changes partway (a curve, then a line), split at that $x$-value and add the two areas. A part under a straight line can be found as a triangle or trapezium.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Integrals of $\\sin$, $\\cos$ and $\\sec^2$ need $x$ in radians: set your calculator to radians before you substitute.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Subtracting the wrong way round. Lower minus upper gives a negative \"area\". Split at every point where the graphs cross between the limits; in each part, test one $x$-value to see which graph is on top, then integrate upper minus lower and add the parts.",
+    "Forgetting to divide by the coefficient of $x$. For $x > -\\frac{5}{2}$, $\\int \\frac{6}{2x + 5}\\,\\mathrm{d}x = 3\\ln(2x + 5) + c$, not $6\\ln(2x + 5) + c$; the same goes for $\\mathrm{e}^{ax + b}$, $\\sin(ax + b)$ and $\\cos(ax + b)$.",
+    "Using the wrong limits. Integrate between the $x$-values where the boundaries meet, or where the curve meets the $x$-axis, not automatically from $x = 0$.",
+    "Integrating only the curve. When a line or a second curve forms the other edge, subtract its area too, or the answer includes space outside the region.",
+    "Losing a sign when substituting a negative limit. Bracket it: at $x = -2$, $\\frac{x^3}{3} = -\\frac{8}{3}$ but $-6x = +12$."
+  ],
+  "examTips": [
+    "**Show that** an area equals a given value: the answer is given, so every mark is for working. Write the integral with its limits, the integrated bracket, both substituted values and the subtraction, and end on the given value.",
+    "When a question asks for an **exact** area, leave $\\ln$, $\\mathrm{e}$, $\\pi$ and surds in the answer, simplified. When it doesn't, Paper 2 answers go to 3 significant figures.",
+    "Write the area as an integral with its limits, and upper minus lower, before you integrate. That line shows the examiner your method even if a later step slips."
+  ],
+  "readingMinutes": 23
+}

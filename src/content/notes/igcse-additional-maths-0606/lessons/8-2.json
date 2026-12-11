@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "8.2",
+  "slug": "circle-line-intersections",
+  "title": "Circle–line intersections",
+  "level": "0606",
+  "topic": 8,
+  "summary": "Where a straight line meets a circle, both equations are true at once. Substitute the line into the circle and you get a quadratic: its roots give the meeting points, and its [[discriminant|discriminant]] tells you whether the line cuts a [[chord|chord]], is a [[tangent|tangent]] or misses the circle.",
+  "goals": [
+    {
+      "text": "Find the points where a line meets a circle by substituting the line into the circle's equation.",
+      "bullets": [
+        "8.2-s1",
+        "8.2-n1"
+      ]
+    },
+    {
+      "text": "Find the length of the chord that a line cuts from a circle, exactly or to 3 significant figures.",
+      "bullets": [
+        "8.2-s1",
+        "8.2-n1"
+      ]
+    },
+    {
+      "text": "Use the discriminant to decide whether a line is a tangent, cuts a chord or does not meet a circle, and show that a given line is a tangent.",
+      "bullets": [
+        "8.2-n2"
+      ]
+    },
+    {
+      "text": "Find an unknown constant, or the set of values it can take, so that a line touches, cuts or misses a circle.",
+      "bullets": [
+        "8.2-s1",
+        "8.2-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "2.5",
+    "5.1",
+    "7.1",
+    "8.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "line and circle intersection",
+    "where does a line meet a circle",
+    "show that a line is a tangent to a circle",
+    "chord length circle and line",
+    "line does not meet circle discriminant",
+    "find k tangent to circle"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-discriminant",
+      "prompt": "Find the value of $b^2 - 4ac$ for the equation $3x^2 - 5x + 4 = 0$, as an exact integer.",
+      "hint": "Read off $a$, $b$ and $c$, keeping their signs.",
+      "answer": {
+        "value": -23,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "discriminant(3*x**2 - 5*x + 4, x)",
+        "dp": 0
+      },
+      "explain": "$a = 3$, $b = -5$, $c = 4$, so $b^2 - 4ac = 25 - 48 = -23$. It is negative, so the equation has no [[real-roots|real roots]]. Revise it in {{lesson:2.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-substitute",
+      "prompt": "Substitute $y = 2x + 1$ into $x^2 + y^2 = 10$. Which quadratic do you get?",
+      "hint": "Write $(2x + 1)^2$ as $(2x + 1)(2x + 1)$ and expand all four products.",
+      "options": [
+        {
+          "text": "$5x^2 - 9 = 0$",
+          "correct": false
+        },
+        {
+          "text": "$5x^2 + 4x - 9 = 0$",
+          "correct": true
+        },
+        {
+          "text": "$3x^2 + 4x - 9 = 0$",
+          "correct": false
+        },
+        {
+          "text": "$5x^2 + 2x - 9 = 0$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "equation",
+        "truth": "Eq(x**2 + (2*x + 1)**2, 10)"
+      },
+      "explain": "$(2x + 1)^2 = 4x^2 + 4x + 1$, so $x^2 + 4x^2 + 4x + 1 = 10$ and $5x^2 + 4x - 9 = 0$. Losing the middle term gives $5x^2 - 9 = 0$, and $2x$ instead of $4x$ counts the cross term once. Revise it in {{lesson:5.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-inequality",
+      "prompt": "Solve $k^2 - 4k - 12 < 0$.",
+      "hint": "Factorise to find the critical values, then sketch the parabola.",
+      "options": [
+        {
+          "text": "$k < -2 \\text{ or } k > 6$",
+          "correct": false
+        },
+        {
+          "text": "$-6 < k < 2$",
+          "correct": false
+        },
+        {
+          "text": "$-2 < k < 6$",
+          "correct": true
+        },
+        {
+          "text": "$-2 \\leqslant k \\leqslant 6$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "inequality",
+        "var": "k",
+        "truth": "solveset(k**2 - 4*k - 12 < 0, k, S.Reals)"
+      },
+      "explain": "$(k - 6)(k + 2) < 0$. The parabola is below the axis between its roots, so $-2 < k < 6$. The outside region solves $> 0$, the strict sign rules out the ends, and $-6 < k < 2$ has the signs of the factors flipped. Revise it in {{lesson:2.5}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "points",
+      "heading": "Where a line meets a circle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A point where a line meets a circle lies on both. So its coordinates satisfy both equations at once: you solve them as [[simultaneous-equations|simultaneous equations]] ({{lesson:5.1}})."
+        },
+        {
+          "type": "text",
+          "text": "1. Rearrange the line to make $y$ (or $x$) the subject. Pick whichever avoids fractions."
+        },
+        {
+          "type": "text",
+          "text": "2. Substitute it into the [[equation-of-a-circle|equation of the circle]]. Expand the squared bracket carefully and collect terms into a quadratic equal to $0$."
+        },
+        {
+          "type": "text",
+          "text": "3. Solve the quadratic. Then put each root back into the line, not the circle, to find its partner coordinate."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-points",
+          "question": "Find the coordinates of the points where the line $y = x - 4$ meets the circle $(x - 3)^2 + (y + 2)^2 = 25$.",
+          "steps": [
+            "The line already has $y$ as the subject. Substitute $y = x - 4$, so $y + 2 = x - 2$: $(x - 3)^2 + (x - 2)^2 = 25$.",
+            "Expand: $x^2 - 6x + 9 + x^2 - 4x + 4 = 25$, so $2x^2 - 10x - 12 = 0$.",
+            "Divide by $2$ and factorise: $x^2 - 5x - 6 = 0$, so $(x - 6)(x + 1) = 0$ and $x = 6$ or $x = -1$.",
+            "Use the line for each $y$: $x = 6$ gives $y = 2$, and $x = -1$ gives $y = -5$.",
+            "Check one point in the circle: $(6 - 3)^2 + (2 + 2)^2 = 9 + 16 = 25$."
+          ],
+          "answer": "$(-1, -5) \\text{ and } (6, 2)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, x - 4), Eq((x - 3)**2 + (y + 2)**2, 25)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Squaring a bracket term by term. $(3 - 4x)^2$ is $9 - 24x + 16x^2$, not $9 - 16x^2$ or $9 + 16x^2$: write it as $(3 - 4x)(3 - 4x)$ and expand all four products."
+        },
+        {
+          "type": "check",
+          "id": "check-points",
+          "prompt": "Find the points where the line $5x + y = 10$ meets the circle $(x + 1)^2 + (y - 2)^2 = 13$.",
+          "hint": "Make $y$ the subject of the line, then substitute it into the circle.",
+          "options": [
+            {
+              "text": "$(-1, 15) \\text{ and } (-2, 20)$",
+              "correct": false
+            },
+            {
+              "text": "$(1, -5) \\text{ and } (2, 0)$",
+              "correct": false
+            },
+            {
+              "text": "$(1, 5) \\text{ and } (2, 0)$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(5*x + y, 10), Eq((x + 1)**2 + (y - 2)**2, 13)], [x, y], dict=True)"
+          },
+          "explain": "$y = 10 - 5x$, so $y - 2 = 8 - 5x$ and $(x + 1)^2 + (8 - 5x)^2 = 13$. That gives $26x^2 - 78x + 52 = 0$, so $x^2 - 3x + 2 = 0$ and $x = 1$ or $2$, with $y = 5$ or $0$. Writing the line as $y = 5x - 10$ at the last step gives $(1, -5)$, and factorising as $(x + 1)(x + 2)$ gives the negative $x$ values."
+        },
+        {
+          "type": "text",
+          "text": "The two meeting points are the ends of a [[chord|chord]]. Its length comes from Pythagoras on the two points ({{lesson:7.1}}), and its midpoint is the average of their coordinates."
+        },
+        {
+          "type": "example",
+          "id": "ex-chord-length",
+          "question": "The line $x + 3y = 4$ meets the circle $x^2 + y^2 - 4x + 2y - 20 = 0$ at $A$ and $B$. Find the coordinates of $A$ and $B$, and the exact length of $AB$.",
+          "steps": [
+            "Making $y$ the subject gives fractions, so make $x$ the subject: $x = 4 - 3y$.",
+            "Substitute: $(4 - 3y)^2 + y^2 - 4(4 - 3y) + 2y - 20 = 0$.",
+            "Expand: $16 - 24y + 9y^2 + y^2 - 16 + 12y + 2y - 20 = 0$, so $10y^2 - 10y - 20 = 0$.",
+            "Divide by $10$: $y^2 - y - 2 = 0$, so $(y - 2)(y + 1) = 0$ and $y = 2$ or $y = -1$.",
+            "Use $x = 4 - 3y$: $y = 2$ gives $x = -2$, and $y = -1$ gives $x = 7$.",
+            "$AB = \\sqrt{(7 - (-2))^2 + (-1 - 2)^2} = \\sqrt{81 + 9} = \\sqrt{90} = 3\\sqrt{10}$."
+          ],
+          "answer": "$(-2, 2)$ and $(7, -1)$; $AB = 3\\sqrt{10}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-chord-surd",
+          "prompt": "The line $y = 2x - 1$ meets the circle $x^2 + y^2 - 2x + 6y - 15 = 0$ at $P$ and $Q$. Find the length $PQ$, to 3 significant figures.",
+          "hint": "This quadratic doesn't factorise: use the quadratic formula, and keep the roots exact until the end.",
+          "answer": {
+            "value": 9.34,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((1 + 2**2)*(solve(x**2 + (2*x - 1)**2 - 2*x + 6*(2*x - 1) - 15, x)[0] - solve(x**2 + (2*x - 1)**2 - 2*x + 6*(2*x - 1) - 15, x)[1])**2)",
+            "sf": 3
+          },
+          "explain": "Substituting gives $5x^2 + 6x - 20 = 0$, so $x = \\frac{-3 \\pm \\sqrt{109}}{5}$. The $x$ values differ by $\\frac{2\\sqrt{109}}{5} \\approx 4.18$, and on this line $y$ changes by twice that. So $PQ = \\sqrt{5} \\times \\frac{2\\sqrt{109}}{5} \\approx 9.34$. Stopping at the change in $x$ gives $4.18$."
+        }
+      ]
+    },
+    {
+      "id": "discriminant",
+      "heading": "Tangent, chord or no meeting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Slide a line across a circle and you see three cases. It can cut the circle at two points, touch it at one, or miss it."
+        },
+        {
+          "type": "text",
+          "text": "Substituting the line into the circle always gives a quadratic. Each real root is one meeting point, so the [[discriminant|discriminant]] $b^2 - 4ac$ of that quadratic decides the case ({{lesson:2.3}})."
+        },
+        {
+          "type": "result",
+          "statement": "Substitute the line into the circle to get a quadratic $ax^2 + bx + c = 0$ (or one in $y$). If $b^2 - 4ac > 0$, there are two meeting points and the line cuts a [[chord|chord]]. If $b^2 - 4ac = 0$, the line is a [[tangent-to-a-circle|tangent]]: it touches the circle at one [[point-of-contact|point of contact]]. If $b^2 - 4ac < 0$, the line does not meet the circle.",
+          "why": "Each real root of the quadratic gives one point that lies on both the line and the circle. Two distinct roots, one repeated root or no real roots means two, one or no meeting points."
+        },
+        {
+          "type": "examTip",
+          "text": "Use the discriminant of the quadratic you get after substituting, not anything from the circle's own equation. A vertical line $x = p$ works the same way: substitute $x = p$ and you get a quadratic in $y$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-tangent",
+          "question": "Show that $3x + y = 5$ touches the circle $(x + 2)^2 + (y - 1)^2 = 10$ at exactly one point, so it is a tangent. Find the coordinates of the point of contact.",
+          "steps": [
+            "Make $y$ the subject: $y = 5 - 3x$, so $y - 1 = 4 - 3x$.",
+            "Substitute: $(x + 2)^2 + (4 - 3x)^2 = 10$, so $x^2 + 4x + 4 + 16 - 24x + 9x^2 = 10$.",
+            "Collect terms: $10x^2 - 20x + 10 = 0$. Divide by $10$: $x^2 - 2x + 1 = 0$.",
+            "Here $a = 1$, $b = -2$, $c = 1$, so $b^2 - 4ac = 4 - 4 = 0$.",
+            "The discriminant is $0$, so the line meets the circle at exactly one point: it is a tangent. Write this conclusion; the marks need it.",
+            "The repeated root: $(x - 1)^2 = 0$, so $x = 1$ and $y = 5 - 3(1) = 2$.",
+            "Check: $(1 + 2)^2 + (2 - 1)^2 = 9 + 1 = 10$, so $(1, 2)$ is on the circle."
+          ],
+          "answer": "$b^2 - 4ac = 0$, so the line is a tangent; point of contact $(1, 2)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Finding $b^2 - 4ac = 0$ and stopping. In a \"show that\", the last mark is for the conclusion: say that the discriminant is $0$, so the line is a tangent."
+        },
+        {
+          "type": "example",
+          "id": "ex-chord-or-miss",
+          "question": "Two parallel lines, (a) $y = x + 2$ and (b) $y = x - 6$, are drawn near the circle $(x - 1)^2 + (y + 3)^2 = 8$. For each line, determine whether it cuts the circle in a chord, is a tangent, or does not meet the circle.",
+          "steps": [
+            "(a) Substitute $y = x + 2$, so $y + 3 = x + 5$: $(x - 1)^2 + (x + 5)^2 = 8$.",
+            "Expand: $2x^2 + 8x + 26 = 8$, so $2x^2 + 8x + 18 = 0$. Divide by $2$: $x^2 + 4x + 9 = 0$.",
+            "$b^2 - 4ac = 16 - 36 = -20 < 0$. No real roots, so the line does not meet the circle.",
+            "(b) Substitute $y = x - 6$, so $y + 3 = x - 3$: $(x - 1)^2 + (x - 3)^2 = 8$.",
+            "Expand: $2x^2 - 8x + 10 = 8$, so $2x^2 - 8x + 2 = 0$. Divide by $2$: $x^2 - 4x + 1 = 0$.",
+            "$b^2 - 4ac = 16 - 4 = 12 > 0$. Two distinct roots, so the line cuts the circle in a chord."
+          ],
+          "answer": "(a) does not meet the circle ($b^2 - 4ac = -20$); (b) cuts the circle in a chord ($b^2 - 4ac = 12$)",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "8-2-three-lines",
+          "alt": "The circle with centre 1, minus 3 and radius root 8, with three parallel lines of gradient 1. The line y = x + 2 passes above the circle and misses it. The line y = x touches the circle at the single point minus 1, minus 1, so it is a tangent. The line y = x minus 6 crosses the circle at two points, so it cuts a chord.",
+          "caption": "The middle line, $y = x$, gives $x^2 + 2x + 1 = 0$ with $b^2 - 4ac = 0$: a tangent at $(-1, -1)$."
+        },
+        {
+          "type": "check",
+          "id": "check-classify",
+          "prompt": "Determine how the line $y = 3x + 21$ meets the circle $x^2 + y^2 + 8x - 2y + 7 = 0$.",
+          "hint": "Substitute for $y$ in every $y$ term, including $-2y$, and collect a quadratic in $x$.",
+          "options": [
+            {
+              "text": "Tangent: it touches the circle once",
+              "correct": false
+            },
+            {
+              "text": "Chord: it crosses the circle twice",
+              "correct": true
+            },
+            {
+              "text": "Neither: it never reaches the circle",
+              "correct": false
+            }
+          ],
+          "explain": "Substituting gives $10x^2 + 128x + 406 = 0$, so $5x^2 + 64x + 203 = 0$ and $b^2 - 4ac = 4096 - 4060 = 36 > 0$: a chord. Squaring $(3x + 21)$ as $9x^2 + 441$ drops the $126x$ term, gives $10x^2 + 2x + 406 = 0$ with a negative discriminant, and wrongly says the line misses."
+        }
+      ]
+    },
+    {
+      "id": "unknowns",
+      "heading": "Lines with an unknown constant",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions often put an unknown, such as $k$, in the line or the circle. Substitute as before: the quadratic's coefficients now contain $k$."
+        },
+        {
+          "type": "text",
+          "text": "Then turn the condition into a statement about $b^2 - 4ac$. \"Is a tangent\" means $b^2 - 4ac = 0$, an equation for $k$. \"Meets at two points\", \"meets\" and \"does not meet\" mean $> 0$, $\\geqslant 0$ and $< 0$: a [[quadratic-inequality|quadratic inequality]] in $k$ ({{lesson:2.5}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-tangent-values",
+          "question": "For two values of $k$, the line $y = x + k$ touches the circle $x^2 + y^2 - 8x + 2y + 9 = 0$. Find both values of $k$ and, for each, the point of contact.",
+          "steps": [
+            "Substitute $y = x + k$: $x^2 + (x + k)^2 - 8x + 2(x + k) + 9 = 0$.",
+            "Expand and collect: $2x^2 + (2k - 6)x + (k^2 + 2k + 9) = 0$. So $a = 2$, $b = 2k - 6$ and $c = k^2 + 2k + 9$.",
+            "Tangent, so $b^2 - 4ac = 0$: $(2k - 6)^2 - 8(k^2 + 2k + 9) = 0$.",
+            "Expand: $4k^2 - 24k + 36 - 8k^2 - 16k - 72 = 0$, so $-4k^2 - 40k - 36 = 0$. Divide by $-4$: $k^2 + 10k + 9 = 0$.",
+            "Factorise: $(k + 9)(k + 1) = 0$, so $k = -9$ or $k = -1$.",
+            "$k = -9$: the quadratic is $2x^2 - 24x + 72 = 0$, so $(x - 6)^2 = 0$, $x = 6$ and $y = 6 - 9 = -3$.",
+            "$k = -1$: the quadratic is $2x^2 - 8x + 8 = 0$, so $(x - 2)^2 = 0$, $x = 2$ and $y = 2 - 1 = 1$."
+          ],
+          "answer": "$k = -9$, touching at $(6, -3)$; $k = -1$, touching at $(2, 1)$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "When $b^2 - 4ac = 0$, the repeated root is $x = -\\frac{b}{2a}$. That gives the point of contact quickly, as a check on your factorising."
+        },
+        {
+          "type": "check",
+          "id": "check-circle-constant",
+          "prompt": "The circle $x^2 + y^2 + 2x - 8y + k = 0$ has the line $y = x + 1$ as a tangent. Find $k$, as an exact integer.",
+          "hint": "Substitute the line into the circle, then write the tangent condition for the quadratic in $x$.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(discriminant(expand(x**2 + (x + 1)**2 + 2*x - 8*(x + 1) + k), x), k)[0]",
+            "dp": 0
+          },
+          "explain": "Substituting gives $2x^2 - 4x + (k - 7) = 0$. A tangent needs $16 - 8(k - 7) = 0$, so $k = 9$. Using $4ac$ with $a = 1$ instead of $2$ gives $16 - 4(k - 7) = 0$ and $k = 11$. With $k = 9$ the radius is $\\sqrt{1 + 16 - 9} = \\sqrt{8}$, so it is a real circle."
+        },
+        {
+          "type": "text",
+          "text": "For a range of values, solve the quadratic inequality and sketch it. The ends of the range are the tangent cases."
+        },
+        {
+          "type": "example",
+          "id": "ex-gradient-range",
+          "question": "Find the set of values of $m$ for which the line $y = mx$ meets the circle $(x - 5)^2 + (y - 5)^2 = 1$ at two distinct points.",
+          "steps": [
+            "Substitute $y = mx$: $(x - 5)^2 + (mx - 5)^2 = 1$, so $x^2 - 10x + 25 + m^2x^2 - 10mx + 25 = 1$.",
+            "Collect terms in $x$: $(1 + m^2)x^2 - 10(1 + m)x + 49 = 0$.",
+            "Two distinct points, so $b^2 - 4ac > 0$: $100(1 + m)^2 - 196(1 + m^2) > 0$.",
+            "Expand: $100 + 200m + 100m^2 - 196 - 196m^2 > 0$, so $-96m^2 + 200m - 96 > 0$.",
+            "Divide by $-8$, which reverses the sign: $12m^2 - 25m + 12 < 0$, so $(3m - 4)(4m - 3) < 0$.",
+            "The critical values are $\\frac{3}{4}$ and $\\frac{4}{3}$. The parabola $12m^2 - 25m + 12$ is below the axis between them."
+          ],
+          "answer": "$\\frac{3}{4} < m < \\frac{4}{3}$",
+          "verify": {
+            "kind": "inequality",
+            "var": "m",
+            "truth": "solveset(discriminant(expand((x - 5)**2 + (m*x - 5)**2 - 1), x) > 0, m, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "8-2-lines-through-origin",
+          "alt": "The circle with centre 5, 5 and radius 1, and lines through the origin O. The line with gradient 4 over 3 touches the circle at 4.2, 5.6. The line with gradient 3 over 4 touches it at 5.6, 4.2. A dashed line with gradient 1, between them, passes through the centre and cuts a chord.",
+          "caption": "Gradients strictly between $\\frac{3}{4}$ and $\\frac{4}{3}$ cut a chord; the two end values give tangents."
+        },
+        {
+          "type": "mistake",
+          "text": "Mixing up the region. If the question says the line does not meet the circle, you need $b^2 - 4ac < 0$. Writing the region where it does meet answers the opposite question."
+        },
+        {
+          "type": "check",
+          "id": "check-meets-range",
+          "prompt": "Find the set of values of $k$ for which the line $x + y = k$ meets the circle $(x - 2)^2 + (y + 1)^2 = 18$.",
+          "hint": "Substitute for $y$, then turn the word in the question into a condition on $b^2 - 4ac$ before you solve.",
+          "options": [
+            {
+              "text": "$-5 < k < 7$",
+              "correct": false
+            },
+            {
+              "text": "$-3 \\leqslant k \\leqslant 9$",
+              "correct": false
+            },
+            {
+              "text": "$k \\leqslant -5 \\text{ or } k \\geqslant 7$",
+              "correct": false
+            },
+            {
+              "text": "$-5 \\leqslant k \\leqslant 7$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "inequality",
+            "var": "k",
+            "truth": "solveset(discriminant(expand((x - 2)**2 + (k - x + 1)**2 - 18), x) >= 0, k, S.Reals)"
+          },
+          "explain": "With $y = k - x$, the quadratic is $2x^2 - (2k + 6)x + k^2 + 2k - 13 = 0$. Meeting needs $b^2 - 4ac \\geqslant 0$: $-4k^2 + 8k + 140 \\geqslant 0$, so $(k - 7)(k + 5) \\leqslant 0$. The strict range leaves out the two tangents. Reading $(y + 1)$ as $(y - 1)$ gives $-3 \\leqslant k \\leqslant 9$."
+        },
+        {
+          "type": "check",
+          "id": "check-misses-range",
+          "prompt": "Lines through the point $(0, -1)$ have equations $y = mx - 1$. Find the set of values of $m$ for which the line does not meet the circle $x^2 + y^2 + 4x - 2y + 3 = 0$. Give exact values.",
+          "hint": "Substitute for $y$, collect the quadratic in $x$, write the condition for no meeting points, then solve the inequality in $m$.",
+          "options": [
+            {
+              "text": "$-2 - \\sqrt{3} < m < -2 + \\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$m < -2 - \\sqrt{3} \\text{ or } m > -2 + \\sqrt{3}$",
+              "correct": true
+            },
+            {
+              "text": "$1 - \\frac{\\sqrt{6}}{2} < m < 1 + \\frac{\\sqrt{6}}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$m \\leqslant -2 - \\sqrt{3} \\text{ or } m \\geqslant -2 + \\sqrt{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "inequality",
+            "var": "m",
+            "truth": "solveset(discriminant(expand(x**2 + (m*x - 1)**2 + 4*x - 2*(m*x - 1) + 3), x) < 0, m, S.Reals)"
+          },
+          "explain": "Substituting gives $(1 + m^2)x^2 + (4 - 4m)x + 6 = 0$. No meeting points needs $16(1 - m)^2 - 24(1 + m^2) < 0$, so $-8m^2 - 32m - 8 < 0$. Dividing by $-8$ reverses the sign: $m^2 + 4m + 1 > 0$, with critical values $-2 \\pm \\sqrt{3}$, and $> 0$ is outside them. Keeping $<$ after dividing gives the region between; $\\leqslant$ and $\\geqslant$ let in the two tangents; taking $a = 1$ gives $1 \\pm \\frac{\\sqrt{6}}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find where a line meets a circle: make $y$ (or $x$) the subject of the line, substitute into the circle's equation, solve the quadratic, then put each root back into the line for the other coordinate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Substitute the line into the circle to get a quadratic $ax^2 + bx + c = 0$. Then $b^2 - 4ac > 0$: the line cuts a chord (two points); $b^2 - 4ac = 0$: the line is a tangent (one point of contact); $b^2 - 4ac < 0$: the line does not meet the circle."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unknown constant $k$ in the line or circle: \"tangent\" means $b^2 - 4ac = 0$; \"meets\" means $b^2 - 4ac \\geqslant 0$; \"two distinct points\" means $> 0$; \"does not meet\" means $< 0$, where $b^2 - 4ac$ is the discriminant of the quadratic you get after substituting."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "At a tangent, the repeated root of the substituted quadratic $ax^2 + bx + c = 0$ is $x = -\\frac{b}{2a}$; put it into the line for the $y$-coordinate of the point of contact."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Expanding a squared bracket badly after substituting. $(7 - 2y)^2 = 49 - 28y + 4y^2$: the middle term is doubled and $(-2y)^2$ is $+4y^2$, not $-4y^2$.",
+    "Finding the $y$ values from the circle instead of the line. The circle can give two $y$ values for one $x$, and only one of them is on the line; use the line.",
+    "Stopping at $b^2 - 4ac = 0$ in a \"show that\". Finish with the conclusion: the discriminant is $0$, so the line is a tangent.",
+    "Answering the opposite question with a range. \"Does not meet\" is $b^2 - 4ac < 0$; giving the values where the line does meet loses the final mark.",
+    "Keeping a value of $k$ that the question rules out. If $k$ is stated to be positive, reject the other root and say why."
+  ],
+  "examTips": [
+    "\"Show that\" a line is a tangent: substitute, simplify to a quadratic, work out $b^2 - 4ac$ with its numbers shown, and end with \"$= 0$, so the line is a tangent\". The answer is given, so every line of working earns the marks.",
+    "\"Determine whether\" a line is a tangent, a chord or misses: the marks are for the substituted quadratic, the value of $b^2 - 4ac$, and a conclusion that names the case.",
+    "For \"the set of values\", decide strict or not from the words before you solve: \"two distinct points\" and \"does not meet\" are strict, \"meets\" includes the tangent values. Write two regions as \"$k < p$ or $k > q$\", never as one double inequality.",
+    "Questions asking for an \"exact\" chord length want a simplified surd, such as $3\\sqrt{10}$. On P2, a calculator may give the decimal to 3 significant figures, but keep the roots exact or stored until the last step."
+  ],
+  "readingMinutes": 20
+}

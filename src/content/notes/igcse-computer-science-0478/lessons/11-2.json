@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "11.2",
+  "slug": "paper-2-algorithms-programming-and-logic",
+  "title": "Paper 2: Algorithms, Programming and Logic",
+  "level": "0478",
+  "topic": 11,
+  "summary": "Paper 2 is 1 hour 45 minutes and 75 marks of [[algorithm|algorithms]], programming, [[database|databases]] and logic, ending with a 15-mark scenario program. Its marks go to correct logic more than perfect syntax. This lesson gives you a time plan, an answer plan for each question type and a way to plan the scenario answer.",
+  "goals": [
+    {
+      "text": "State what Paper 2 is: its time, marks and topics, and which questions accept program code.",
+      "bullets": [
+        "11.2-1"
+      ]
+    },
+    {
+      "text": "Plan your time so the 15-mark scenario question gets its 30 minutes.",
+      "bullets": [
+        "11.2-1"
+      ]
+    },
+    {
+      "text": "Answer the structured questions with a plan for each type: [[trace-table|trace tables]], errors, [[truth-table|truth tables]] and SQL.",
+      "bullets": [
+        "11.2-1"
+      ]
+    },
+    {
+      "text": "Plan and write the scenario answer the way its marks are given, and pick up partial credit.",
+      "bullets": [
+        "11.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "8.2.2",
+    "9.2",
+    "10.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "igcse computer science paper 2 tips",
+    "0478 paper 2",
+    "how to answer the scenario question",
+    "15 mark programming question",
+    "paper 2 time plan",
+    "paper 2 mark scheme"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-outside-range",
+      "prompt": "A program must reject any `Level` outside 1 to 10. Which condition is TRUE exactly when `Level` should be rejected?",
+      "hint": "Test a value below the range, one inside it and one above it in each condition.",
+      "options": [
+        {
+          "text": "Level < 1 OR Level > 10",
+          "correct": true
+        },
+        {
+          "text": "Level < 1 AND Level > 10",
+          "correct": false
+        },
+        {
+          "text": "Level <= 1 OR Level >= 10",
+          "correct": false
+        },
+        {
+          "text": "Level > 1 AND Level < 10",
+          "correct": false
+        }
+      ],
+      "explain": "A value is outside the range if it is below 1 or above 10, so the tests are joined with OR. With AND no number passes both tests, so nothing is rejected. `<= 1 OR >= 10` also rejects 1 and 10, which are valid. The last option is TRUE for values inside the range. Revise it in {{lesson:7.11}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Level < 1 OR Level > 10"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sql-where",
+      "prompt": "A [[table|table]] SONGS has the [[field|fields]] Title, Artist and Minutes. Which query outputs only the title of every song by the artist Mira?",
+      "hint": "Check three things in each query: the fields after SELECT, the field tested in WHERE, and how a text value is written.",
+      "options": [
+        {
+          "text": "SELECT Title FROM SONGS WHERE Artist = \"Mira\";",
+          "correct": true
+        },
+        {
+          "text": "SELECT * FROM SONGS WHERE Artist = \"Mira\";",
+          "correct": false
+        },
+        {
+          "text": "SELECT Title FROM SONGS WHERE Artist = Mira;",
+          "correct": false
+        },
+        {
+          "text": "SELECT Artist FROM SONGS WHERE Title = \"Mira\";",
+          "correct": false
+        }
+      ],
+      "explain": "SELECT names only the field to show, and WHERE tests the Artist field against the text \"Mira\", in quotes. `SELECT *` outputs every field, not only the title. Without quotes, Mira is read as a field name, which SONGS doesn't have. The last query swaps the two fields. Revise it in {{lesson:9.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "SELECT Title FROM SONGS WHERE Artist = \"Mira\";"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-paper",
+      "heading": "What Paper 2 is and how its marks are given",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A driving test checks that you can drive, not that you can name the parts of the engine. Paper 2 is like that: about 60% of its marks are for applying what you know to a problem you haven't seen before, and 20% each for recall and for building and judging solutions."
+        },
+        {
+          "type": "text",
+          "text": "The paper. Paper 2 lasts 1 hour 45 minutes and has 75 marks, half of your IGCSE. Every question is compulsory and you answer on the question paper. There is no calculator, so the arithmetic in its algorithms is chosen to be done by hand. The questions cover topics 7 to 10: writing algorithms, programming, databases and logic."
+        },
+        {
+          "type": "text",
+          "text": "Code answers. Every code answer must be [[pseudocode|pseudocode]], except in the final 15-mark scenario question, where you may also write Python, Visual Basic or Java. Program code earns no marks in any other question. The paper prints its algorithms in Cambridge pseudocode ({{lesson:7.4}}): `←` is assignment, and an [[array|array]] starts at the [[index|index]] in its DECLARE, usually 1."
+        },
+        {
+          "type": "text",
+          "text": "Logic over syntax. The syllabus says knowledge of a programming language's syntax isn't examined: the logic matters more. Recent scenario mark schemes tell examiners to ignore minor [[syntax-error|syntax errors]]. Marks are lost for wrong logic: a condition the wrong way round, a total reset inside its loop, a result output in the wrong place."
+        },
+        {
+          "type": "text",
+          "text": "Time plan. 1 hour 45 minutes is 105 minutes. Give the scenario question its 30 minutes, which leaves 75 minutes for the other 60 marks: about 1¼ minutes per mark. So a 4-mark question gets about 5 minutes. Note the clock time 75 minutes after the start, and move on to the scenario question when you reach it."
+        },
+        {
+          "type": "text",
+          "text": "Command words. Complete: fill every row and column of a trace table or truth table. Identify: give the line number or name, not a description. Write: give pseudocode, SQL or a [[logic-expression|logic expression]] in its own notation, such as `Age >= 16` rather than \"age is at least 16\". State, describe or explain the purpose: say what the algorithm does overall, not what each line does. Suggest: a sensible answer that fits this algorithm, such as [[test-data|test data]] or meaningful [[identifier|identifiers]]. Explain: add the reason, with \"because\" or \"so\". Draw: a circuit or [[flowchart|flowchart]] with the standard symbols."
+        },
+        {
+          "type": "check",
+          "id": "check-which-language",
+          "prompt": "Arun writes his answer to Question 3 (write an algorithm to validate a PIN, 5 marks) in Python, and his answer to the final 15-mark scenario question in Java. Both programs work. Which marks can he earn?",
+          "hint": "Ask which questions accept program code at all.",
+          "options": [
+            {
+              "text": "only the scenario question's marks",
+              "correct": true
+            },
+            {
+              "text": "the marks for both questions",
+              "correct": false
+            },
+            {
+              "text": "only the marks for Question 3",
+              "correct": false
+            },
+            {
+              "text": "neither, as both must be pseudocode",
+              "correct": false
+            }
+          ],
+          "explain": "Program code is accepted only in the scenario question, in Python, Visual Basic or Java, so his Java answer can earn full marks. Question 3 must be answered in pseudocode, so working Python there earns nothing. \"Both questions\" is the common slip of thinking any working code counts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "only the scenario question's marks"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-time-plan",
+          "prompt": "You use the time plan above: 30 minutes for the scenario question, and the rest of the 105 minutes shared evenly over the other 60 marks. How many minutes should a 12-mark question get? Give a whole number.",
+          "hint": "Work out the minutes left for the other questions, then the minutes per mark.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "105 − 30 = 75 minutes for 60 marks is 75 ÷ 60 = 1¼ minutes per mark, and 12 × 1¼ = 15 minutes. Sharing all 105 minutes over all 75 marks gives 1.4 minutes per mark, and 12 × 1.4 = 16.8 minutes, which leaves the scenario question short.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(105 - 30) / 60 * 12",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "structured-questions",
+      "heading": "Answer plans for the structured questions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pilot runs the same checklist before every flight, whatever the weather. Each kind of Paper 2 question has a checklist like that, and most marks are lost by skipping a step on it."
+        },
+        {
+          "type": "text",
+          "text": "Trace table ({{lesson:7.9}}). Use the columns printed; mark schemes usually give a mark for each correct column. Start a new row for each pass of a loop, cross off each input value as it is used, rejected ones included, and copy every output exactly, prompts included."
+        },
+        {
+          "type": "text",
+          "text": "Find and correct the errors ({{lesson:7.10}}). Mark schemes give one mark for each error identified and corrected. Give the line number and the whole corrected line. Change only lines that are wrong, then dry-run your corrected version."
+        },
+        {
+          "type": "text",
+          "text": "Write or amend an algorithm ({{lesson:7.11}}). Turn each requirement into a construct, with a prompt for the input and a message with each output. [[test-data|Test data]] ({{lesson:7.8}}): give a value, its type and a reason that uses the limits in the question."
+        },
+        {
+          "type": "text",
+          "text": "Truth table or circuit ({{lesson:10.2}}). Write the rows in binary order, 000 to 111, with a working column for each bracket. Draw the circuit exactly as the expression gives it, every gate with at most two inputs (NOT has one)."
+        },
+        {
+          "type": "text",
+          "text": "SQL ({{lesson:9.2}}). Select only the [[field|fields]] asked for, in the order asked, and pick the [[record|records]] with WHERE. Use the [[table|table]] and field names as printed. Put text values in quotes, and add ORDER BY only when the question asks for an order."
+        },
+        {
+          "type": "text",
+          "text": "This algorithm should input the number of push-ups in each of 6 sets, input any value outside 1 to 50 again, then output the total and the best set."
+        },
+        {
+          "type": "code",
+          "id": "code-pushups-faulty",
+          "pseudocode": "DECLARE SetNumber : INTEGER\nDECLARE Reps : INTEGER\nDECLARE Total : INTEGER\nDECLARE Best : INTEGER\nTotal ← 0\nBest ← 0\nOUTPUT \"Push-ups per set, 1 to 50:\"\nFOR SetNumber ← 1 TO 5\n    REPEAT\n        INPUT Reps\n    UNTIL Reps >= 1 OR Reps <= 50\n    Total ← Total + SetNumber\n    IF Reps > Best\n      THEN\n        Best ← Reps\n    ENDIF\nNEXT SetNumber\nOUTPUT \"Total: \", Total\nOUTPUT \"Best set: \", Best",
+          "numbered": true,
+          "caption": "The push-ups algorithm, with three errors."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-errors",
+          "question": "Identify the three errors in the push-ups algorithm above and write a correction for each. [3]",
+          "steps": [
+            "List what it must do: 6 sets, values from 1 to 50 accepted, a total of the push-ups, the best set. Check each line against that list.",
+            "Line 8 runs `FOR SetNumber ← 1 TO 5`, so only 5 sets are input. Correction: `FOR SetNumber ← 1 TO 6`. (1 mark)",
+            "Line 11 joins the tests with OR. Every number is at least 1 or at most 50, so 64 is accepted. Correction: `UNTIL Reps >= 1 AND Reps <= 50`. (1 mark)",
+            "Line 12 adds the set number, not the push-ups. Correction: `Total ← Total + Reps`. (1 mark)",
+            "Line 6 is correct: every valid set is at least 1, so the first set replaces the starting 0. Changing a correct line earns nothing."
+          ],
+          "answer": "Line 8 becomes `FOR SetNumber ← 1 TO 6`. Line 11 becomes `UNTIL Reps >= 1 AND Reps <= 50`. Line 12 becomes `Total ← Total + Reps`. Each error with its correction earns 1 mark.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "line 8 FOR 1 TO 6; line 11 UNTIL Reps >= 1 AND Reps <= 50; line 12 Total ← Total + Reps",
+            "requires": [
+              [
+                "Line 8"
+              ],
+              [
+                "1 TO 6"
+              ],
+              [
+                "Line 11"
+              ],
+              [
+                "Reps >= 1 AND Reps <= 50"
+              ],
+              [
+                "Line 12"
+              ],
+              [
+                "Total + Reps"
+              ]
+            ],
+            "forbids": [
+              "Line 6 becomes",
+              "Reps > 1 AND"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-pushups",
+          "pseudocode": "DECLARE SetNumber : INTEGER\nDECLARE Reps : INTEGER\nDECLARE Total : INTEGER\nDECLARE Best : INTEGER\nTotal ← 0\nBest ← 0\nOUTPUT \"Push-ups per set, 1 to 50:\"\nFOR SetNumber ← 1 TO 6\n    REPEAT\n        INPUT Reps\n    UNTIL Reps >= 1 AND Reps <= 50\n    Total ← Total + Reps\n    IF Reps > Best\n      THEN\n        Best ← Reps\n    ENDIF\nNEXT SetNumber\nOUTPUT \"Total: \", Total\nOUTPUT \"Best set: \", Best",
+          "caption": "Answer to the example above: the corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-pushups-output",
+          "prompt": "The corrected algorithm is given the input data 14, 64, 33, 21, 50, 8, 26. What does it output?",
+          "hint": "Follow each value through the REPEAT loop, and cross it off as it is used.",
+          "options": [
+            {
+              "text": "Push-ups per set, 1 to 50: Total: 152 Best set: 50",
+              "correct": true
+            },
+            {
+              "text": "Push-ups per set, 1 to 50: Total: 190 Best set: 64",
+              "correct": false
+            },
+            {
+              "text": "Push-ups per set, 1 to 50: Total: 126 Best set: 50",
+              "correct": false
+            },
+            {
+              "text": "Push-ups per set, 1 to 50: Total: 152 Best set: 26",
+              "correct": false
+            }
+          ],
+          "explain": "64 is rejected and input again, so the 6 sets are 14, 33, 21, 50, 8 and 26: total 152, best 50. Total 190 with best 64 is the old OR test accepting 64 and using up a set; 126 stops after 5 sets; 26 is the last set, not the best.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-pushups",
+            "input": "14\n64\n33\n21\n50\n8\n26"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trace-column",
+          "prompt": "The corrected algorithm runs with the input 20, 72, 35, 10, 40, 25, 30. Below is a student's trace table; each correct column earns one mark. Which column loses its mark?\n\n$\\begin{array}{c|c|c|c|c} \\text{Total} & \\text{Best} & \\text{SetNumber} & \\text{Reps} & \\text{OUTPUT} \\\\ \\hline 0 & 0 &  &  & \\text{\"Push-ups per set, 1 to 50:\"} \\\\ 20 & 20 & 1 & 20 &  \\\\ 55 & 35 & 2 & 35 &  \\\\ 65 &  & 3 & 10 &  \\\\ 105 & 40 & 4 & 40 &  \\\\ 130 &  & 5 & 25 &  \\\\ 160 &  & 6 & 30 & \\text{\"Total: 160\"} \\\\  &  &  &  & \\text{\"Best set: 40\"} \\end{array}$",
+          "hint": "Trace the algorithm yourself, one input at a time, then compare your table with the student's column by column.",
+          "options": [
+            {
+              "text": "the Reps column, as 72 is missing",
+              "correct": true
+            },
+            {
+              "text": "the SetNumber column, as 2 must appear twice",
+              "correct": false
+            },
+            {
+              "text": "the Best column, as it should reach 72",
+              "correct": false
+            },
+            {
+              "text": "none, as a rejected value is not recorded",
+              "correct": false
+            }
+          ],
+          "explain": "INPUT stores 72 in `Reps` before the UNTIL test rejects it, so the Reps column needs 72 after 20; the other columns are right. `SetNumber` isn't assigned again while REPEAT asks again, and `Best` never takes 72, as the IF runs only after a valid value. \"None\" is the slip of leaving rejected inputs out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Reps column, as 72 is missing"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-error-answer",
+          "prompt": "An algorithm should count the marks of 40 or more. Its line 6 is `IF Mark > 40` and its line 8 is `Count ← Count + 1`. A question asks you to identify the error and correct it. Which answer earns the mark?",
+          "hint": "Ask what the question tells you to do, then test any changed line with a boundary mark.",
+          "options": [
+            {
+              "text": "Line 6: IF Mark >= 40",
+              "correct": true
+            },
+            {
+              "text": "Line 6 is wrong because a mark of 40 is missed",
+              "correct": false
+            },
+            {
+              "text": "Line 6: IF Mark < 40",
+              "correct": false
+            },
+            {
+              "text": "Line 8: Count ← Count + Mark",
+              "correct": false
+            }
+          ],
+          "explain": "`>=` counts a mark of exactly 40, so the corrected line does what the algorithm should. The second answer finds the error but gives no correction, so it doesn't earn the mark. `< 40` counts the wrong marks, and line 8 was already correct.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Line 6: IF Mark >= 40"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A climbing centre stores its bookings in a table called BOOKINGS. Climbers is the number of people in the booking."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|r|l} \\text{BookingID} & \\text{Surname} & \\text{Session} & \\text{Climbers} & \\text{Paid} \\\\ \\hline \\text{B01} & \\text{Okafor} & \\text{Evening} & 4 & \\text{TRUE} \\\\ \\text{B02} & \\text{Lindqvist} & \\text{Morning} & 6 & \\text{FALSE} \\\\ \\text{B03} & \\text{Haddad} & \\text{Evening} & 2 & \\text{TRUE} \\\\ \\text{B04} & \\text{Moreau} & \\text{Evening} & 7 & \\text{FALSE} \\\\ \\text{B05} & \\text{Tanaka} & \\text{Morning} & 3 & \\text{TRUE} \\\\ \\text{B06} & \\text{Silva} & \\text{Evening} & 5 & \\text{TRUE} \\\\ \\text{B07} & \\text{Novak} & \\text{Morning} & 2 & \\text{FALSE} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-write-sql",
+          "question": "Write an SQL query to output the surname and the number of climbers for every evening booking of 4 or more climbers, with the largest group first. [4]",
+          "steps": [
+            "List the parts of the question: which fields to show, which table, which records, and what order. A 4-mark query is often marked one mark per correct line.",
+            "SELECT lists only the fields asked for, in that order: `SELECT Surname, Climbers`.",
+            "FROM names the table exactly as printed: `FROM BOOKINGS`.",
+            "WHERE needs both conditions, so they are joined with AND. \"4 or more\" includes 4: `WHERE Session = \"Evening\" AND Climbers >= 4`.",
+            "\"Largest group first\" is descending order: `ORDER BY Climbers DESC;`."
+          ],
+          "answer": "The query is `SELECT Surname, Climbers`, `FROM BOOKINGS`, `WHERE Session = \"Evening\" AND Climbers >= 4`, `ORDER BY Climbers DESC;`, one line for each part of the question, for 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SELECT Surname, Climbers FROM BOOKINGS WHERE Session = \"Evening\" AND Climbers >= 4 ORDER BY Climbers DESC",
+            "requires": [
+              [
+                "SELECT Surname, Climbers"
+              ],
+              [
+                "FROM BOOKINGS"
+              ],
+              [
+                "Session = \"Evening\" AND Climbers >= 4"
+              ],
+              [
+                "ORDER BY Climbers DESC"
+              ]
+            ],
+            "forbids": [
+              "SELECT *",
+              "Climbers > 4",
+              " OR Climbers"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-bookings",
+          "sql": "SELECT Surname, Climbers\nFROM BOOKINGS\nWHERE Session = \"Evening\" AND Climbers >= 4\nORDER BY Climbers DESC;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-bookings-output",
+          "prompt": "What does the answer to the example output when it is run on the BOOKINGS table?",
+          "hint": "Apply WHERE to each record first, then sort what is left.",
+          "options": [
+            {
+              "text": "Moreau 7; Silva 5; Okafor 4",
+              "correct": true
+            },
+            {
+              "text": "Okafor 4; Silva 5; Moreau 7",
+              "correct": false
+            },
+            {
+              "text": "Moreau 7; Silva 5",
+              "correct": false
+            },
+            {
+              "text": "Moreau 7; Lindqvist 6; Silva 5; Okafor 4; Haddad 2",
+              "correct": false
+            }
+          ],
+          "explain": "Moreau, Silva and Okafor are the evening bookings of 4 or more, and DESC puts 7 first. The reverse order is ascending; leaving out Okafor treats \"4 or more\" as more than 4; the five-row list joins the conditions with OR, adding Lindqvist's morning booking and Haddad's group of 2.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bookings",
+            "setup": "CREATE TABLE BOOKINGS (BookingID TEXT, Surname TEXT, Session TEXT, Climbers INTEGER, Paid BOOLEAN);\nINSERT INTO BOOKINGS VALUES\n('B01', 'Okafor', 'Evening', 4, TRUE),\n('B02', 'Lindqvist', 'Morning', 6, FALSE),\n('B03', 'Haddad', 'Evening', 2, TRUE),\n('B04', 'Moreau', 'Evening', 7, FALSE),\n('B05', 'Tanaka', 'Morning', 3, TRUE),\n('B06', 'Silva', 'Evening', 5, TRUE),\n('B07', 'Novak', 'Morning', 2, FALSE);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-truth-column",
+          "prompt": "Complete the truth table for X = (A OR C) AND (NOT B). Which is the X column, for the rows 000 to 111?",
+          "hint": "Add a working column for each bracket, then combine them row by row.",
+          "options": [
+            {
+              "text": "$0\\ 1\\ 0\\ 0\\ 1\\ 1\\ 0\\ 0$",
+              "correct": true
+            },
+            {
+              "text": "$1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0\\ 0$",
+              "correct": false
+            },
+            {
+              "text": "$1\\ 1\\ 0\\ 1\\ 1\\ 1\\ 1\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 1\\ 1$",
+              "correct": false
+            }
+          ],
+          "explain": "X is 1 when A or C is 1 and B is 0: rows 001, 100 and 101. $1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0\\ 0$ applies NOT to the whole of (A OR C) AND B; $1\\ 1\\ 0\\ 1\\ 1\\ 1\\ 1\\ 1$ uses OR for the last gate; $0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 1\\ 1$ leaves out the NOT.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR C) AND (NOT B)",
+            "column": true,
+            "vars": "A B C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "heading": "The 15-mark scenario question",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A baking judge scores a cake on two cards: one for what is in it, one for how well it is made. The scenario question is marked the same way, on two scales."
+        },
+        {
+          "type": "text",
+          "text": "The question. It describes a task, names the arrays to use and lists the requirements as bullet points. You may answer in pseudocode, Python, Visual Basic or Java. Some questions say the arrays and [[variable|variables]] are already declared; others ask you to declare them, so check which."
+        },
+        {
+          "type": "text",
+          "text": "How it is marked (recent mark schemes). AO2, up to 9 marks: have you used the right techniques (input, output, loops, [[selection|selection]], [[totalling|totalling]], [[counting|counting]], [[validation|validation]]) and data structures for every requirement? AO3, up to 6 marks: is the program commented, are the names meaningful, is it in a logical order, and does it perform the tasks accurately? The examiner puts the answer in a band on each scale, by best fit, and adds the two."
+        },
+        {
+          "type": "text",
+          "text": "1. Read and label. Number the bullet points R1, R2, R3 and underline every name, limit and rounding instruction."
+        },
+        {
+          "type": "text",
+          "text": "2. Plan. Beside each requirement, list the techniques it needs: a loop, validation, a total or count, an IF, an output with a message."
+        },
+        {
+          "type": "text",
+          "text": "3. Write one requirement at a time under a [[comment|comment]] that names it, such as `// R2: count the late returns`. Use the array names exactly as given, and set totals and counters to 0 before their loop."
+        },
+        {
+          "type": "text",
+          "text": "4. Check. Keep 3 to 4 minutes to dry-run the answer with a few values, one of them invalid, and tick off each requirement."
+        },
+        {
+          "type": "text",
+          "text": "Partial credit. The bands reward each requirement attempted with suitable techniques. A short attempt at every requirement scores more than a perfect R1 alone."
+        },
+        {
+          "type": "example",
+          "id": "ex-scenario-seedlings",
+          "question": "A science club grows 3 bean seedlings. The array `SeedlingName[1:3]` already holds their names, and the array `Height[1:3, 1:2]` is declared. Write a program that: R1 inputs each seedling's height in millimetres on day 1 and on day 14 into `Height`, rejecting any value outside 0 to 400 and asking again; R2 outputs each seedling's name and its growth (day 14 height minus day 1 height) with a message; R3 outputs how many seedlings grew 100 mm or more, and the name of the seedling that grew most (assume no two tie). Comment your code. [15]",
+          "steps": [
+            "Label the requirements. R1: nested loops (3 seedlings, 2 days), input with a prompt, REPEAT validation. R2: a calculation, output with a message. R3: counting with selection, finding a largest value, output.",
+            "R1: one instruction is output, then `FOR Seedling ← 1 TO 3` with `FOR Day ← 1 TO 2` inside it. A REPEAT loop inputs `Height[Seedling, Day]`, outputs an error message when it is outside 0 to 400, and ends when it is inside.",
+            "R2: in a second loop, `Growth ← Height[Seedling, 2] - Height[Seedling, 1]`, then the name and growth are output with a message.",
+            "R3: in the same loop, `IF Growth >= 100` adds 1 to `BigGrowers`, set to 0 before the loop. \"100 mm or more\" includes 100, so the operator is `>=`.",
+            "R3: `MostGrowth` starts at the first seedling's growth, not 0, since a seedling could shrink. A greater growth replaces it and its name is kept. After the loop the count and the name are output with messages.",
+            "AO3: comments label each requirement, every name says what it holds, and the parts run in a logical order."
+          ],
+          "answer": "The program uses nested FOR loops and a REPEAT loop that rejects heights outside 0 to 400. It works out `Height[Seedling, 2] - Height[Seedling, 1]` for each seedling and outputs it with the name. It counts growth with `>= 100`, starts `MostGrowth` at the first seedling's growth and keeps the name of the largest. It outputs both results with messages, and comments label R1 to R3. It covers every requirement with suitable techniques (AO2) and is commented, clearly named and logical (AO3), so it reaches the top band on both.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "nested loops; REPEAT validation 0 to 400; growth = day 14 minus day 1; count with >= 100; MostGrowth starts at the first growth; outputs with messages; comments; AO2 and AO3 covered",
+            "requires": [
+              [
+                "REPEAT"
+              ],
+              [
+                "0 to 400"
+              ],
+              [
+                "Height[Seedling, 2] - Height[Seedling, 1]"
+              ],
+              [
+                ">= 100"
+              ],
+              [
+                "first seedling"
+              ],
+              [
+                "comments"
+              ],
+              [
+                "AO2"
+              ],
+              [
+                "AO3"
+              ]
+            ],
+            "forbids": [
+              "MostGrowth` at 0",
+              "> 100`"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-seedlings",
+          "pseudocode": "// SeedlingName[1:3] holds the names and Height[1:3, 1:2] is declared\nDECLARE Seedling : INTEGER\nDECLARE Day : INTEGER\nDECLARE Growth : INTEGER\nDECLARE BigGrowers : INTEGER\nDECLARE MostGrowth : INTEGER\nDECLARE MostName : STRING\n// R1: input both heights for each seedling, rejecting values outside 0 to 400\nOUTPUT \"Enter each height in mm (0 to 400)\"\nFOR Seedling ← 1 TO 3\n    FOR Day ← 1 TO 2\n        REPEAT\n            INPUT Height[Seedling, Day]\n            IF Height[Seedling, Day] < 0 OR Height[Seedling, Day] > 400\n              THEN\n                OUTPUT \"Out of range, re-enter\"\n            ENDIF\n        UNTIL Height[Seedling, Day] >= 0 AND Height[Seedling, Day] <= 400\n    NEXT Day\nNEXT Seedling\n// R2 and R3: output each growth, count growth of 100 mm or more, find the most\nBigGrowers ← 0\nMostGrowth ← Height[1, 2] - Height[1, 1]\nMostName ← SeedlingName[1]\nFOR Seedling ← 1 TO 3\n    Growth ← Height[Seedling, 2] - Height[Seedling, 1]\n    OUTPUT SeedlingName[Seedling], \" grew \", Growth, \" mm\"\n    IF Growth >= 100\n      THEN\n        BigGrowers ← BigGrowers + 1\n    ENDIF\n    IF Growth > MostGrowth\n      THEN\n        MostGrowth ← Growth\n        MostName ← SeedlingName[Seedling]\n    ENDIF\nNEXT Seedling\n// R3: output the count and the seedling that grew most\nOUTPUT BigGrowers, \" seedlings grew at least 100 mm\"\nOUTPUT \"Most growth: \", MostName",
+          "python": "# seedling_name holds the 3 names and height is a 3 x 2 list (indexes start at 0)\n# R1: input both heights for each seedling, rejecting values outside 0 to 400\nprint(\"Enter each height in mm (0 to 400)\")\nfor seedling in range(3):\n    for day in range(2):\n        while True:\n            height[seedling][day] = int(input())\n            if height[seedling][day] < 0 or height[seedling][day] > 400:\n                print(\"Out of range, re-enter\")\n            if height[seedling][day] >= 0 and height[seedling][day] <= 400:\n                break\n# R2 and R3: output each growth, count growth of 100 mm or more, find the most\nbig_growers = 0\nmost_growth = height[0][1] - height[0][0]\nmost_name = seedling_name[0]\nfor seedling in range(3):\n    growth = height[seedling][1] - height[seedling][0]\n    print(f\"{seedling_name[seedling]} grew {growth} mm\")\n    if growth >= 100:\n        big_growers = big_growers + 1\n    if growth > most_growth:\n        most_growth = growth\n        most_name = seedling_name[seedling]\n# R3: output the count and the seedling that grew most\nprint(f\"{big_growers} seedlings grew at least 100 mm\")\nprint(f\"Most growth: {most_name}\")",
+          "caption": "Answer to the example above, in pseudocode or Python. Python lists start at index 0, so `height[0][1]` is the first seedling's day 14 height."
+        },
+        {
+          "type": "check",
+          "id": "check-seedlings-output",
+          "prompt": "The seedlings are Red, Blue and Green, in that order. The heights typed in are 30, 130, −5, 42, 98, 50, 160. Which shows everything the answer outputs?",
+          "hint": "Follow each value through the REPEAT loop, then work out each growth in turn.",
+          "options": [
+            {
+              "text": "Enter each height in mm (0 to 400) Out of range, re-enter Red grew 100 mm Blue grew 56 mm Green grew 110 mm 2 seedlings grew at least 100 mm Most growth: Green",
+              "correct": true
+            },
+            {
+              "text": "Enter each height in mm (0 to 400) Out of range, re-enter Red grew 100 mm Blue grew 56 mm Green grew 110 mm 1 seedlings grew at least 100 mm Most growth: Green",
+              "correct": false
+            },
+            {
+              "text": "Enter each height in mm (0 to 400) Out of range, re-enter Red grew 100 mm Blue grew 56 mm Green grew 110 mm 2 seedlings grew at least 100 mm Most growth: Blue",
+              "correct": false
+            },
+            {
+              "text": "Enter each height in mm (0 to 400) Red grew 100 mm Blue grew 56 mm Green grew 110 mm 2 seedlings grew at least 100 mm Most growth: Green",
+              "correct": false
+            }
+          ],
+          "explain": "−5 is rejected and replaced by 42, so the growths are 130 − 30 = 100, 98 − 42 = 56 and 160 − 50 = 110. Two are 100 or more, and Green grew most. A count of 1 is what `> 100` gives; Blue comes from `<` in the largest test; the last option forgets the error message.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-seedlings",
+            "input": "30\n130\n-5\n42\n98\n50\n160",
+            "setup": "DECLARE SeedlingName : ARRAY[1:3] OF STRING\nDECLARE Height : ARRAY[1:3, 1:2] OF INTEGER\nSeedlingName[1] ← \"Red\"\nSeedlingName[2] ← \"Blue\"\nSeedlingName[3] ← \"Green\"",
+            "pythonSetup": "seedling_name = [\"Red\", \"Blue\", \"Green\"]\nheight = [[0, 0], [0, 0], [0, 0]]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-partial-credit",
+          "prompt": "Five minutes remain in a scenario question. Your answer covers R1 and R2 fully, but R3 (count the late returns and output the count) isn't started. Which use of the time is likely to add the most marks?",
+          "hint": "Look at what each scale rewards, and which part still has marks open.",
+          "options": [
+            {
+              "text": "write R3's loop, IF and count under a comment",
+              "correct": true
+            },
+            {
+              "text": "check R1 and R2 again for small syntax slips",
+              "correct": false
+            },
+            {
+              "text": "rewrite R1 more neatly, as it already works",
+              "correct": false
+            },
+            {
+              "text": "describe R3 in a sentence of plain English",
+              "correct": false
+            }
+          ],
+          "explain": "The top AO2 band needs every requirement covered by suitable techniques, and AO3 rewards attempting the tasks, so R3 is where marks are still open. Minor syntax errors are ignored, so hunting for slips gains little. Tidying working code adds nothing, and a sentence in English shows no technique.",
+          "verify": {
+            "kind": "choice",
+            "truth": "write R3's loop, IF and count under a comment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 2: 1 hour 45 minutes, 75 marks, topics 7 to 10, no calculator. Code answers are pseudocode, except the final 15-mark scenario question, which also accepts Python, Visual Basic or Java."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 2 time plan: 30 minutes for the scenario question leaves 75 minutes for the other 60 marks, about 1¼ minutes per mark."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Scenario question (recent mark schemes): up to 9 marks (AO2) for techniques and data structures that cover every requirement, and up to 6 (AO3) for comments, meaningful names, logical order and accuracy. Minor syntax errors are ignored."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Find-and-correct questions on Paper 2: each error earns its mark with the line number and a corrected line."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Scenario plan: label the requirements R1, R2, R3; list the techniques each needs; write each under a comment, with the array names as given; dry-run with an invalid value."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using test data the algorithm never reads. When a loop ends, for example at the value that stops the input, the values left over are not used: cross off each value as it is input.",
+    "Naming a correct line as an error, or rewriting one. Only the faulty lines earn marks, so test each line you change with a value whose result you know.",
+    "Writing an impossible range test such as `Score < 0 AND Score > 100`. No number is both, so nothing is rejected: use OR for outside a range and AND for inside it.",
+    "Starting a largest-so-far at 0 when every value could be negative, or a smallest-so-far at 0 when every value could be above 0: it stays 0, which is wrong. Start it at the first value; 0 suits a largest only when no valid value is below 0.",
+    "Writing `SELECT *` or adding fields the question didn't ask for, or leaving a text value without quotes. List exactly the fields asked for, and write text values in quotes, such as `Colour = \"Red\"`.",
+    "Simplifying a circuit or drawing a three-input gate. Draw it exactly as the expression gives it, each gate with at most two inputs."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to \"Describe the purpose\" of an algorithm, finish the trace first, then say what the outputs tell you about the inputs, such as \"it outputs the number of days above the target\", not what each line does.",
+    "In a Paper 2 \"Complete\" question, write each output exactly as the algorithm prints it, message text included, in the row where it happens.",
+    "In the Paper 2 scenario question, copy every limit and rounding into your code exactly as given: leaving out a \"to 2 decimal places\" or using 0 to 40 for \"0 to 400\" loses the marks for that requirement."
+  ],
+  "readingMinutes": 29
+}

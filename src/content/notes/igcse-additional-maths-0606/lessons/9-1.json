@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "9.1",
+  "slug": "radians-arc-lengths-and-sector-areas",
+  "title": "Radians, arc lengths and sector areas",
+  "level": "0606",
+  "topic": 9,
+  "summary": "A [[radian|radian]] measures an angle by the arc it cuts off: $\\pi$ radians is $180^{\\circ}$. With $\\theta$ in radians, an arc of a circle is $r\\theta$ long and a [[sector|sector]] has area $\\frac{1}{2}r^2\\theta$. Exam questions combine these with triangles to find the perimeter and area of [[segment|segments]] and compound shapes, and the formulas are not printed, so learn them.",
+  "goals": [
+    {
+      "text": "Convert between degrees and radians, using exact multiples of $\\pi$ for the common angles.",
+      "bullets": [
+        "9.1-s1"
+      ]
+    },
+    {
+      "text": "Find [[arc-length|arc lengths]], sector areas and sector perimeters from formulas you have learnt, and work back from them to a radius or an angle.",
+      "bullets": [
+        "9.1-s1",
+        "9.1-n2"
+      ]
+    },
+    {
+      "text": "Find the area and perimeter of a segment from the sector and the triangle inside it.",
+      "bullets": [
+        "9.1-s1",
+        "9.1-n1"
+      ]
+    },
+    {
+      "text": "Split a compound shape into sectors, triangles and other pieces to find its perimeter and area, with every angle in radians.",
+      "bullets": [
+        "9.1-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "8.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "radian measure",
+    "circular measure",
+    "arc length formula",
+    "area of a sector",
+    "area of a segment",
+    "degrees to radians"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-arc-fraction",
+      "prompt": "A circle has radius $9$ cm. Find, in terms of $\\pi$, the length of the arc that an angle of $40^{\\circ}$ at the centre cuts off.",
+      "hint": "What fraction of a full turn is $40^{\\circ}$? Take that fraction of the circumference.",
+      "options": [
+        {
+          "text": "$9\\pi\\text{ cm}$",
+          "correct": false
+        },
+        {
+          "text": "$2\\pi\\text{ cm}$",
+          "correct": true
+        },
+        {
+          "text": "$4\\pi\\text{ cm}$",
+          "correct": false
+        },
+        {
+          "text": "$\\pi\\text{ cm}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "Rational(40, 360) * 2 * pi * 9"
+      },
+      "explain": "$\\frac{40}{360} \\times 2\\pi \\times 9 = \\frac{1}{9} \\times 18\\pi = 2\\pi$ cm. Taking the fraction of the area $\\pi r^2 = 81\\pi$ instead gives $9\\pi$; using $\\frac{40}{180}$ gives $4\\pi$."
+    },
+    {
+      "type": "check",
+      "id": "before-cosine-rule-angle",
+      "prompt": "A triangle has sides $5$ cm, $6$ cm and $8$ cm. Find its largest angle, to 1 decimal place.",
+      "hint": "The largest angle is opposite the longest side. Rearrange the cosine rule for $\\cos C$.",
+      "options": [
+        {
+          "text": "$C \\approx 87.1^{\\circ}$",
+          "correct": false
+        },
+        {
+          "text": "$C \\approx 48.5^{\\circ}$",
+          "correct": false
+        },
+        {
+          "text": "$C \\approx 92.9^{\\circ}$",
+          "correct": true
+        },
+        {
+          "text": "$C \\approx 38.6^{\\circ}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "angle",
+        "truth": "acos(Rational(5**2 + 6**2 - 8**2, 2*5*6)) * 180/pi",
+        "dp": 1
+      },
+      "explain": "$\\cos C = \\frac{5^2 + 6^2 - 8^2}{2 \\times 5 \\times 6} = \\frac{-3}{60}$, so $C \\approx 92.9^{\\circ}$. Losing the minus sign gives $87.1^{\\circ}$; the other two options are the angles opposite the $6$ cm and $5$ cm sides."
+    },
+    {
+      "type": "check",
+      "id": "before-triangle-area",
+      "prompt": "Two sides of a triangle are $6$ cm and $10$ cm, and the angle between them is $60^{\\circ}$. Find the exact area of the triangle.",
+      "hint": "Use half the product of two sides and the sine of the angle between them.",
+      "options": [
+        {
+          "text": "$15\\sqrt{3}\\text{ cm}^{2}$",
+          "correct": true
+        },
+        {
+          "text": "$15\\text{ cm}^{2}$",
+          "correct": false
+        },
+        {
+          "text": "$30\\sqrt{3}\\text{ cm}^{2}$",
+          "correct": false
+        },
+        {
+          "text": "$30\\text{ cm}^{2}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "Rational(1, 2) * 6 * 10 * sin(pi/3)"
+      },
+      "explain": "$\\frac{1}{2} \\times 6 \\times 10 \\times \\sin 60^{\\circ} = 30 \\times \\frac{\\sqrt{3}}{2} = 15\\sqrt{3}$. Using $\\cos 60^{\\circ} = \\frac{1}{2}$ instead gives $15$; leaving out the $\\frac{1}{2}$ gives $30\\sqrt{3}$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "radians",
+      "heading": "Radian measure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Degrees split a full turn into $360$ parts, a number picked long ago for convenience. Radians measure an angle by the arc it cuts off instead. That choice makes the formulas for arcs and sectors short."
+        },
+        {
+          "type": "definition",
+          "term": "radian",
+          "statement": "An angle of one radian at the centre of a circle cuts off an arc exactly as long as the radius.",
+          "plain": "Bend one radius round the edge of the circle: the angle it covers at the centre is $1$ radian, about $57.3^{\\circ}$."
+        },
+        {
+          "type": "text",
+          "text": "The whole circumference is $2\\pi r$, so $2\\pi$ radius-lengths fit round the circle. A full turn is $2\\pi$ radians, and a half turn is $\\pi$ radians."
+        },
+        {
+          "type": "formula",
+          "tex": "\\pi \\text{ radians} = 180^{\\circ}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "To change degrees to radians, multiply by $\\frac{\\pi}{180}$. To change radians to degrees, multiply by $\\frac{180}{\\pi}$."
+        },
+        {
+          "type": "text",
+          "text": "Learn the common angles as exact values: $30^{\\circ} = \\frac{\\pi}{6}$, $45^{\\circ} = \\frac{\\pi}{4}$, $60^{\\circ} = \\frac{\\pi}{3}$, $90^{\\circ} = \\frac{\\pi}{2}$ and $360^{\\circ} = 2\\pi$. Paper 1 has no calculator, so its angles usually come in this form."
+        },
+        {
+          "type": "text",
+          "text": "An angle written with no degree sign is in radians. Papers sometimes add \"rad\", as in $1.2$ rad."
+        },
+        {
+          "type": "example",
+          "id": "ex-degrees-to-radians",
+          "question": "Write $225^{\\circ}$ in radians, in terms of $\\pi$.",
+          "steps": [
+            "Multiply by $\\frac{\\pi}{180}$: $225 \\times \\frac{\\pi}{180} = \\frac{225\\pi}{180}$.",
+            "Simplify the fraction. $225$ and $180$ share the factor $45$, so $\\frac{225}{180} = \\frac{5}{4}$.",
+            "Check with known angles: $225^{\\circ} = 180^{\\circ} + 45^{\\circ}$, which is $\\pi + \\frac{\\pi}{4} = \\frac{5\\pi}{4}$. ✓"
+          ],
+          "answer": "$225^{\\circ} = \\frac{5\\pi}{4}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "225*pi/180"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-radians-to-degrees",
+          "prompt": "Convert $2.2$ radians to degrees, giving your answer to 1 decimal place.",
+          "hint": "Start from $\\pi$ radians $= 180^{\\circ}$ and decide which way the fraction goes.",
+          "answer": {
+            "value": 126.1,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(22, 10) * 180/pi",
+            "dp": 1
+          },
+          "explain": "$2.2 \\times \\frac{180}{\\pi} = 126.05\\ldots \\approx 126.1^{\\circ}$. Multiplying by $\\frac{\\pi}{180}$ instead gives $0.0384$, far too small for an angle of more than $2$ radians."
+        }
+      ]
+    },
+    {
+      "id": "arc-sector",
+      "heading": "Arc length and sector area",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sector with angle $\\theta$ at the centre is the fraction $\\frac{\\theta}{2\\pi}$ of the whole circle. Its arc is that fraction of the circumference $2\\pi r$, and its area is that fraction of $\\pi r^2$."
+        },
+        {
+          "type": "text",
+          "text": "So the arc is $\\frac{\\theta}{2\\pi} \\times 2\\pi r = r\\theta$ and the area is $\\frac{\\theta}{2\\pi} \\times \\pi r^2 = \\frac{1}{2}r^2\\theta$. The $2\\pi$ cancels, which is why radians give such short formulas."
+        },
+        {
+          "type": "formula",
+          "tex": "s = r\\theta \\qquad A = \\tfrac{1}{2}r^2\\theta",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $s$ is the [[arc-length|arc length]], $A$ the sector area, $r$ the radius and $\\theta$ the angle at the centre in radians. The exam does not print these formulas: you must learn them."
+        },
+        {
+          "type": "text",
+          "text": "The perimeter of a sector is the arc plus two radii: $P = 2r + r\\theta$. Forgetting the two straight sides is a common slip."
+        },
+        {
+          "type": "interactive",
+          "widget": "radian-arc",
+          "props": {
+            "theta": 1,
+            "r": 2
+          },
+          "alt": "A sector of a circle with radius r and angle theta at the centre, with its arc s highlighted. Sliders change theta from 0 to 2 pi radians and r from 0.5 to 3. Readouts show theta in degrees, the arc length r theta and the sector area one half r squared theta."
+        },
+        {
+          "type": "text",
+          "text": "At $\\theta = 1$ the arc is exactly as long as the radius. Push $\\theta$ past $\\pi$ and you get a major sector, whose area is still $\\frac{1}{2}r^2\\theta$."
+        },
+        {
+          "type": "example",
+          "id": "ex-sector-135",
+          "question": "A sector of a circle has radius $14$ cm and angle $135^{\\circ}$ at the centre. Find, in terms of $\\pi$, the arc length, the area and the perimeter of the sector.",
+          "steps": [
+            "Change the angle to radians first: $135 \\times \\frac{\\pi}{180} = \\frac{3\\pi}{4}$.",
+            "Arc length: $s = r\\theta = 14 \\times \\frac{3\\pi}{4} = \\frac{21\\pi}{2}$ cm.",
+            "Area: $A = \\frac{1}{2} \\times 14^2 \\times \\frac{3\\pi}{4} = 98 \\times \\frac{3\\pi}{4} = \\frac{147\\pi}{2}$ cm$^2$.",
+            "Perimeter: two radii plus the arc, $P = 2 \\times 14 + \\frac{21\\pi}{2} = 28 + \\frac{21\\pi}{2}$ cm.",
+            "Check the area another way: $135^{\\circ}$ is $\\frac{3}{8}$ of a turn, and $\\frac{3}{8} \\times \\pi \\times 14^2 = \\frac{147\\pi}{2}$. ✓"
+          ],
+          "answer": "$s = \\frac{21\\pi}{2}\\text{ cm}, \\; A = \\frac{147\\pi}{2}\\text{ cm}^{2}, \\; P = \\left(28 + \\frac{21\\pi}{2}\\right)\\text{ cm}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Putting degrees into $r\\theta$. With $\\theta = 135$ you would get an arc of $1890$ cm on a circle of radius $14$ cm: change to radians first."
+        },
+        {
+          "type": "text",
+          "text": "Exams also work backwards: you are given a length or an area and must find $r$ or $\\theta$. Write one equation for each fact you are given, then solve them together."
+        },
+        {
+          "type": "example",
+          "id": "ex-perimeter-area",
+          "question": "A sector has perimeter $22$ cm and area $30$ cm$^2$. Its radius is $r$ cm and its angle is $\\theta$ radians. Find every possible pair of values of $r$ and $\\theta$.",
+          "steps": [
+            "Perimeter: $2r + r\\theta = 22$, so $r\\theta = 22 - 2r$.",
+            "Area: $\\frac{1}{2}r^2\\theta = 30$. Write $r^2\\theta$ as $r \\times r\\theta$ and substitute: $\\frac{1}{2}r(22 - 2r) = 30$.",
+            "Expand: $11r - r^2 = 30$, so $r^2 - 11r + 30 = 0$.",
+            "Factorise: $(r - 5)(r - 6) = 0$, so $r = 5$ or $r = 6$.",
+            "Find each angle from $r\\theta = 22 - 2r$. If $r = 5$, $5\\theta = 12$ and $\\theta = \\frac{12}{5}$. If $r = 6$, $6\\theta = 10$ and $\\theta = \\frac{5}{3}$.",
+            "Both angles lie between $0$ and $2\\pi$, so both sectors exist. Check $r = 6$: $12 + 10 = 22$ and $\\frac{1}{2} \\times 36 \\times \\frac{5}{3} = 30$. ✓"
+          ],
+          "answer": "$r = 5, \\; \\theta = \\frac{12}{5} \\text{ or } r = 6, \\; \\theta = \\frac{5}{3}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-sector-perimeter",
+          "prompt": "A sector of a circle with radius $5$ cm has area $20$ cm$^2$. Find the perimeter of the sector.",
+          "hint": "Find the angle from the area first, then the arc.",
+          "options": [
+            {
+              "text": "$8\\text{ cm}$",
+              "correct": false
+            },
+            {
+              "text": "$14\\text{ cm}$",
+              "correct": false
+            },
+            {
+              "text": "$18\\text{ cm}$",
+              "correct": true
+            },
+            {
+              "text": "$13\\text{ cm}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "2*5 + 5*Rational(2*20, 5**2)"
+          },
+          "explain": "$\\frac{1}{2} \\times 25 \\times \\theta = 20$ gives $\\theta = 1.6$, so the arc is $5 \\times 1.6 = 8$ cm and the perimeter is $8 + 2 \\times 5 = 18$ cm. $8$ cm is the arc alone, and $13$ cm adds only one radius. Dropping the $\\frac{1}{2}$ gives $\\theta = 0.8$ and $14$ cm."
+        }
+      ]
+    },
+    {
+      "id": "segments",
+      "heading": "Triangles and segments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Draw the [[chord|chord]] $AB$ across a sector $OAB$. It cuts the sector into two pieces: the triangle $OAB$ and a [[segment|segment]], the region between the chord and the arc."
+        },
+        {
+          "type": "figure",
+          "id": "9-1-segment",
+          "alt": "Circle centre O, radius r. Points A and B on the circle make angle theta at O. The chord AB splits the sector OAB into two pieces: the triangle OAB, next to O, and the segment between the chord and the arc AB. M is the midpoint of AB, joined to O by a dashed line.",
+          "caption": "Segment $=$ sector $-$ triangle."
+        },
+        {
+          "type": "text",
+          "text": "The triangle has two sides of length $r$ with the angle $\\theta$ between them. The formula for the area of a triangle, on the List of formulas, gives its area."
+        },
+        {
+          "type": "formula",
+          "tex": "\\Delta = \\tfrac{1}{2}ab\\sin C",
+          "tag": "booklet",
+          "bookletId": "triangle-area"
+        },
+        {
+          "type": "text",
+          "text": "With $a = b = r$ and $C = \\theta$, the triangle's area is $\\frac{1}{2}r^2\\sin\\theta$. Subtract it from the sector to get the minor segment, the smaller of the two pieces a chord cuts a circle into."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{minor segment area} = \\tfrac{1}{2}r^2\\theta - \\tfrac{1}{2}r^2\\sin\\theta = \\tfrac{1}{2}r^2(\\theta - \\sin\\theta)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The perimeter of a segment is its arc plus the chord. Find the chord with the cosine rule (on the List of formulas), or split the triangle at $M$: $AB = 2r\\sin\\frac{\\theta}{2}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-segment-exact",
+          "question": "A sector $OAB$ has radius $8$ cm and angle $AOB = \\frac{3\\pi}{4}$. Find the exact area of the segment cut off by the chord $AB$.",
+          "steps": [
+            "Sector: $\\frac{1}{2} \\times 8^2 \\times \\frac{3\\pi}{4} = 32 \\times \\frac{3\\pi}{4} = 24\\pi$.",
+            "Triangle: $\\frac{1}{2} \\times 8^2 \\times \\sin\\frac{3\\pi}{4}$. The angle $\\frac{3\\pi}{4}$ is $135^{\\circ}$, and $\\sin 135^{\\circ} = \\sin 45^{\\circ} = \\frac{\\sqrt{2}}{2}$.",
+            "So the triangle's area is $32 \\times \\frac{\\sqrt{2}}{2} = 16\\sqrt{2}$.",
+            "Segment $=$ sector $-$ triangle $= 24\\pi - 16\\sqrt{2}$ cm$^2$, about $52.8$ cm$^2$."
+          ],
+          "answer": "$\\text{Area} = (24\\pi - 16\\sqrt{2})\\text{ cm}^{2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(1, 2)*8**2*(3*pi/4) - Rational(1, 2)*8**2*sin(3*pi/4)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 the angle is often a decimal such as $1.2$. Set your calculator to radians before you find $\\sin 1.2$: degree mode gives a wrong value with no warning."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-chord-angle",
+          "question": "A circle has centre $O$ and radius $17$ cm. The chord $AB$ has length $16$ cm. (a) Show that angle $AOB$ is $0.980$ radians, correct to 3 significant figures. (b) Find the area of the minor segment cut off by $AB$.",
+          "steps": [
+            "(a) Triangle $OAB$ is isosceles, with $OA = OB = 17$. Join $O$ to $M$, the midpoint of $AB$: $OM$ meets $AB$ at a right angle and splits angle $AOB$ into two equal parts. In triangle $OMA$ the hypotenuse is $17$ and $AM = 8$.",
+            "Let $\\theta = $ angle $AOB$. Then $\\sin\\left(\\frac{1}{2}\\theta\\right) = \\frac{8}{17}$, so $\\theta = 2\\sin^{-1}\\left(\\frac{8}{17}\\right) = 0.97991\\ldots$ (calculator in radians).",
+            "Show the extra figures, then round: $0.97991\\ldots = 0.980$ to 3 s.f., as required.",
+            "(b) Keep the unrounded $\\theta$. Sector: $\\frac{1}{2} \\times 17^2 \\times \\theta = 144.5\\theta = 141.597\\ldots$",
+            "Triangle: $OM = \\sqrt{17^2 - 8^2} = 15$, so its area is $\\frac{1}{2} \\times 16 \\times 15 = 120$. ($\\frac{1}{2} \\times 17^2 \\times \\sin\\theta$ gives the same.)",
+            "Segment: $141.597\\ldots - 120 = 21.597\\ldots \\approx 21.6$ cm$^2$."
+          ],
+          "answer": "$\\theta \\approx 0.980, \\; A \\approx 21.6\\text{ cm}^{2}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-major-segment",
+          "prompt": "A circle has centre $O$ and radius $12$ cm. A chord $AB$ makes angle $AOB = \\frac{\\pi}{6}$. Find the exact area of the major segment: the larger of the two pieces the chord cuts the circle into.",
+          "hint": "Find the angle at the centre for the major arc, then decide where triangle $OAB$ sits.",
+          "options": [
+            {
+              "text": "$(132\\pi - 36)\\text{ cm}^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$(132\\pi + 72)\\text{ cm}^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$(12\\pi - 36)\\text{ cm}^{2}$",
+              "correct": false
+            },
+            {
+              "text": "$(132\\pi + 36)\\text{ cm}^{2}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "pi*12**2 - (Rational(1, 2)*12**2*(pi/6) - Rational(1, 2)*12**2*sin(pi/6))"
+          },
+          "explain": "The major sector is $\\frac{1}{2} \\times 144 \\times \\frac{11\\pi}{6} = 132\\pi$. Triangle $OAB$, area $\\frac{1}{2} \\times 144 \\times \\frac{1}{2} = 36$, lies on the major side of the chord, so add it: $132\\pi + 36$. Subtracting it gives $132\\pi - 36$, and $12\\pi - 36$ is the minor segment."
+        },
+        {
+          "type": "check",
+          "id": "check-exact-chord-angle",
+          "prompt": "A circle has centre $O$ and radius $10$ cm. The chord $AB$ has length $10\\sqrt{2}$ cm. Without a calculator, find the exact perimeter of the minor segment cut off by $AB$.",
+          "hint": "Join $O$ to $M$, the midpoint of $AB$, and find angle $AOB$ exactly from the right-angled triangle $OMA$.",
+          "options": [
+            {
+              "text": "$\\left(\\frac{5\\pi}{2} + 10\\sqrt{2}\\right)\\text{ cm}$",
+              "correct": false
+            },
+            {
+              "text": "$(5\\pi + 10\\sqrt{2})\\text{ cm}$",
+              "correct": true
+            },
+            {
+              "text": "$(5\\pi + 20)\\text{ cm}$",
+              "correct": false
+            },
+            {
+              "text": "$(15\\pi + 10\\sqrt{2})\\text{ cm}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "10*2*asin((10*sqrt(2)/2)/10) + 10*sqrt(2)"
+          },
+          "explain": "$\\sin(\\text{angle } AOM) = \\frac{5\\sqrt{2}}{10} = \\frac{\\sqrt{2}}{2}$, so angle $AOM = \\frac{\\pi}{4}$ and angle $AOB = \\frac{\\pi}{2}$. The arc is $10 \\times \\frac{\\pi}{2} = 5\\pi$; add the chord: $5\\pi + 10\\sqrt{2}$ cm. Not doubling the angle gives an arc of $\\frac{5\\pi}{2}$; two radii instead of the chord give $5\\pi + 20$; the major arc gives $15\\pi$."
+        }
+      ]
+    },
+    {
+      "id": "compound",
+      "heading": "Compound shapes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A compound shape is built from sectors, segments, triangles and rectangles. Split it into pieces you can find, then add or subtract their areas."
+        },
+        {
+          "type": "text",
+          "text": "1. Mark every length and angle you know on the diagram. Angles at the centre of a sector must be in radians."
+        },
+        {
+          "type": "text",
+          "text": "2. Find missing lengths and angles with Pythagoras, right-angled triangle trigonometry, or the sine and cosine rules. A tangent meets the radius at a right angle ({{lesson:8.3}})."
+        },
+        {
+          "type": "text",
+          "text": "3. For the area, add and subtract whole pieces. For the perimeter, add only the edges on the outside of the shape: a line drawn inside the region is not part of its perimeter."
+        },
+        {
+          "type": "text",
+          "text": "Two sectors with the same centre and angle but different radii leave a curved band between them. Its area is the difference of the two sector areas."
+        },
+        {
+          "type": "figure",
+          "id": "9-1-wiper",
+          "alt": "A wiper pivots at O. The cleaned region is shaded: it lies between an arc of radius 20 cm and an arc of radius 50 cm, both centred at O, and two straight edges 30 cm long. The angle at O is 2 pi over 3 radians."
+        },
+        {
+          "type": "example",
+          "id": "ex-wiper",
+          "question": "A car's rear wiper turns about a pivot $O$ through $\\frac{2\\pi}{3}$ radians. Its blade cleans the glass from $20$ cm to $50$ cm from $O$, as shown. Find, in terms of $\\pi$, the area of the cleaned region and its perimeter.",
+          "steps": [
+            "The cleaned region is the sector of radius $50$ minus the sector of radius $20$, both with angle $\\frac{2\\pi}{3}$.",
+            "Area: $\\frac{1}{2} \\times 50^2 \\times \\frac{2\\pi}{3} - \\frac{1}{2} \\times 20^2 \\times \\frac{2\\pi}{3} = \\frac{2500\\pi}{3} - \\frac{400\\pi}{3} = 700\\pi$ cm$^2$.",
+            "Perimeter: the outer arc is $50 \\times \\frac{2\\pi}{3} = \\frac{100\\pi}{3}$, the inner arc is $20 \\times \\frac{2\\pi}{3} = \\frac{40\\pi}{3}$, and each straight edge is $50 - 20 = 30$ cm.",
+            "Add the four edges: $\\frac{100\\pi}{3} + \\frac{40\\pi}{3} + 60 = 60 + \\frac{140\\pi}{3}$ cm. The dashed lines from $O$ are not edges of the region."
+          ],
+          "answer": "$A = 700\\pi\\text{ cm}^{2}, \\; P = \\left(60 + \\frac{140\\pi}{3}\\right)\\text{ cm}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-pizza-perimeter",
+          "prompt": "A round pizza has radius $9$ cm. A slice with angle $0.8$ radians at the centre is cut out and taken away. Find the perimeter of the rest of the pizza, in cm, to 3 significant figures.",
+          "hint": "Work out the angle at the centre of the piece that is left first.",
+          "answer": {
+            "value": 67.3,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*9 + 9*(2*pi - Rational(8, 10))",
+            "sf": 3
+          },
+          "explain": "The angle left is $2\\pi - 0.8$, so its arc is $9(2\\pi - 0.8) = 49.34\\ldots$ cm. Add the two cut edges: $49.34\\ldots + 18 = 67.34\\ldots \\approx 67.3$ cm. Writing $2\\pi - 0.8$ without multiplying by $9$ gives an arc of only $5.48$ cm."
+        },
+        {
+          "type": "text",
+          "text": "Often a right-angled triangle gives you the angle at the centre. In the next example the depth of water fixes the distance from the centre to the surface."
+        },
+        {
+          "type": "figure",
+          "id": "9-1-pipe",
+          "alt": "Cross-section of a pipe: a circle with centre O and radius 40 cm. Water fills the shaded segment below the chord AB, the water surface. M is the midpoint of AB. OM is 25 cm and the water is 15 cm deep below M. OA and OB are radii of 40 cm, and theta is angle AOB."
+        },
+        {
+          "type": "example",
+          "id": "ex-pipe",
+          "question": "A pipe has a circular cross-section with centre $O$ and radius $40$ cm. The water in it is $15$ cm deep at the deepest point, and $AB$ is the water surface, as shown. Find (a) angle $AOB$ and (b) the area of the cross-section of the water, each to 3 significant figures.",
+          "steps": [
+            "(a) The centre is $40 - 15 = 25$ cm above the surface, so $OM = 25$, where $M$ is the midpoint of $AB$.",
+            "In the right-angled triangle $OMA$, $\\cos(\\text{angle } AOM) = \\frac{25}{40}$. With the calculator in radians, angle $AOM = 0.89566\\ldots$",
+            "Angle $AOB$ is twice this: $\\theta = 1.79133\\ldots \\approx 1.79$ radians.",
+            "(b) The water is a minor segment. Use the unrounded angle: $\\frac{1}{2} \\times 40^2 \\times (\\theta - \\sin\\theta) = 800(1.79133\\ldots - 0.97578\\ldots)$.",
+            "So the area is $652.43\\ldots \\approx 652$ cm$^2$.",
+            "Check: half the pipe would be $\\frac{1}{2}\\pi \\times 40^2 \\approx 2510$ cm$^2$. Water $15$ cm deep fills well under half, so $652$ cm$^2$ is sensible."
+          ],
+          "answer": "$\\theta \\approx 1.79, \\; A \\approx 652\\text{ cm}^{2}$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "9-1-triangle-arc",
+          "alt": "Triangle OAB with OA = 10 cm along the bottom, OB = 6 cm, and angle AOB = 0.9 radians. An arc with centre O and radius 6 cm runs from B down to C on OA. The shaded region is bounded by the arc BC, the line CA and the line AB."
+        },
+        {
+          "type": "check",
+          "id": "check-triangle-arc",
+          "prompt": "In the diagram, triangle $OAB$ has $OA = 10$ cm, $OB = 6$ cm and angle $AOB = 0.9$ radians. The arc $BC$ has centre $O$ and radius $6$ cm, and $C$ lies on $OA$. Find the perimeter of the shaded region, to 3 significant figures.",
+          "hint": "Trace the boundary of the shaded region and find the length of each edge on it. The cosine rule gives a side you can't read off.",
+          "options": [
+            {
+              "text": "$P \\approx 13.2\\text{ cm}$",
+              "correct": false
+            },
+            {
+              "text": "$P \\approx 17.2\\text{ cm}$",
+              "correct": true
+            },
+            {
+              "text": "$P \\approx 23.2\\text{ cm}$",
+              "correct": false
+            },
+            {
+              "text": "$P \\approx 20.8\\text{ cm}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "rounded",
+            "truth": "6*Rational(9, 10) + (10 - 6) + sqrt(10**2 + 6**2 - 2*10*6*cos(Rational(9, 10)))",
+            "sf": 3
+          },
+          "explain": "Arc $BC = 6 \\times 0.9 = 5.4$, $CA = 10 - 6 = 4$, and $AB^2 = 10^2 + 6^2 - 2(10)(6)\\cos 0.9$, so $AB = 7.836\\ldots$ The perimeter is $5.4 + 4 + 7.836\\ldots \\approx 17.2$ cm. Leaving out $CA$ gives $13.2$; counting $OB$ as an edge gives $23.2$; using radius $10$ for the arc gives $20.8$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "$\\pi$ radians $= 180^{\\circ}$. Multiply by $\\frac{\\pi}{180}$ to change degrees to radians, and by $\\frac{180}{\\pi}$ to change radians to degrees.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "For a circle of radius $r$ and an angle $\\theta$ at the centre in radians: arc length $s = r\\theta$ and sector area $A = \\frac{1}{2}r^2\\theta$. These formulas are not given in the exam.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Perimeter of a sector with radius $r$ and angle $\\theta$ radians: $2r + r\\theta$, the arc plus two radii.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Minor segment with radius $r$ and angle $\\theta$ radians at the centre: area $= \\frac{1}{2}r^2(\\theta - \\sin\\theta)$, the sector minus the triangle; perimeter $=$ arc $+$ chord. A major segment is the circle minus the minor segment.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Compound shapes: split into sectors, triangles and other known pieces, then add or subtract areas. A perimeter counts only the outside edges.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Set your calculator to radians before finding $\\sin$, $\\cos$ or $\\tan$ of an angle in radians, and before using $\\sin^{-1}$, $\\cos^{-1}$ or $\\tan^{-1}$ to find an angle in radians.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving the calculator in degree mode. $\\sin 1.2$ in degree mode is about $0.0209$ instead of $0.932$, and every later answer is wrong: switch to radians before any trig on a radian angle.",
+    "Using the major arc's angle without the radius. The major arc is $r(2\\pi - \\theta)$, not $2\\pi - \\theta$.",
+    "Using the sector alone for a segment. A segment is the sector minus triangle $OAB$; leaving the triangle in counts space outside the segment.",
+    "Getting the perimeter's edges wrong: adding lines drawn inside the region, or missing a straight edge. Trace the boundary of the shaded region and add only those edges.",
+    "Taking the acute angle when the diagram shows an obtuse one. $\\sin\\theta = \\frac{1}{2}$ has two solutions between $0$ and $\\pi$, $\\frac{\\pi}{6}$ and $\\frac{5\\pi}{6}$: check which one fits the diagram and the data."
+  ],
+  "examTips": [
+    "**Show that** an angle equals a given decimal: write it to more figures than the target (for example $0.97991\\ldots$) before rounding. The given answer earns no marks on its own; the working does.",
+    "When a question asks for an **exact** answer, or one \"in terms of $\\pi$\", leave $\\pi$ and surds in it, as in $24\\pi - 16\\sqrt{2}$. On Paper 1 the angles are often fractions of $\\pi$, so exact values of $\\sin$ and $\\cos$ do the work.",
+    "Later parts often use an earlier answer, such as an angle. Use its unrounded value. If that answer was wrong, using it correctly can still earn the later method marks.",
+    "Give units: cm for lengths, cm$^2$ for areas. Answers that are not exact go to 3 significant figures (angles in radians too), but angles in degrees go to 1 decimal place, unless the question says otherwise."
+  ],
+  "readingMinutes": 24
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-labelledby="t">
+  <title id="t">Chromatogram run in water. The solvent front is 8.0 cm above the pencil baseline. Dye 1 gives one spot 6.4 cm up. Dye 2 gives one spot 2.4 cm up. Dye 3 gives one spot 4.0 cm up. Dye 4 gives two spots, 2.4 cm and 5.2 cm up. Hair colouring H gives three spots: one still on the baseline, one 2.4 cm up and one 6.4 cm up.</title>
+  <rect x="120" y="20" width="390" height="340" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M120,60 L510,60" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <path d="M120,320 L510,320" stroke="var(--muted)" stroke-width="1.6"/>
+  <g font-size="13" fill="currentColor" font-family="inherit" text-anchor="end">
+    <text x="112" y="64">solvent front</text>
+    <text x="112" y="324">baseline</text>
+  </g>
+  <!-- 8.0 cm = 260 px; 1 cm = 32.5 px -->
+  <!-- dye 1: 6.4 cm -> y=112 -->
+  <ellipse cx="175" cy="112" rx="10" ry="7" fill="var(--t5-ink)"/>
+  <!-- dye 2: 2.4 cm -> y=242 -->
+  <ellipse cx="245" cy="242" rx="10" ry="7" fill="var(--t1-ink)"/>
+  <!-- dye 3: 4.0 cm -> y=190 -->
+  <ellipse cx="315" cy="190" rx="10" ry="7" fill="var(--t3-ink)"/>
+  <!-- dye 4: 2.4 cm and 5.2 cm -> y=242, y=151 -->
+  <ellipse cx="385" cy="242" rx="10" ry="7" fill="var(--t1-ink)"/>
+  <ellipse cx="385" cy="151" rx="10" ry="7" fill="var(--t4-ink)"/>
+  <!-- H: baseline, 2.4 cm, 6.4 cm -->
+  <ellipse cx="455" cy="320" rx="10" ry="7" fill="currentColor"/>
+  <ellipse cx="455" cy="242" rx="10" ry="7" fill="var(--t1-ink)"/>
+  <ellipse cx="455" cy="112" rx="10" ry="7" fill="var(--t5-ink)"/>
+  <!-- dimension line -->
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <path d="M540,60 L540,320"/>
+    <path d="M532,60 L548,60"/>
+    <path d="M532,320 L548,320"/>
+  </g>
+  <text x="552" y="195" font-size="13" fill="currentColor" font-family="inherit">8.0 cm</text>
+  <g font-size="15" font-weight="bold" fill="currentColor" font-family="inherit" text-anchor="middle">
+    <text x="175" y="348">1</text>
+    <text x="245" y="348">2</text>
+    <text x="315" y="348">3</text>
+    <text x="385" y="348">4</text>
+    <text x="455" y="348">H</text>
+  </g>
+</svg>

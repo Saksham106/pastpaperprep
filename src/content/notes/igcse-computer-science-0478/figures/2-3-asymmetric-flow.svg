@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="t" font-family="inherit" font-size="15">
+  <title id="t">Flow diagram of asymmetric encryption. A dashed frame on the left is labelled Sender and a dashed frame on the right is labelled Receiver. In the Receiver frame are two key boxes side by side: Receiver&#x27;s public key and Receiver&#x27;s private key, never sent. An arrow labelled public key shared openly points left from the Receiver&#x27;s public key box to a box in the Sender frame labelled Copy of receiver&#x27;s public key. In the Sender frame, an arrow points right from a box labelled Plaintext to a box labelled Encrypt with the public key, and an arrow points down into the Encrypt box from the Copy of receiver&#x27;s public key box. Between the frames, an arrow points right from the Encrypt box to a box labelled Ciphertext, sent over the network, and an arrow points right from the Ciphertext box to a box in the Receiver frame labelled Decrypt with the private key. An arrow points down and left from the Receiver&#x27;s private key box into the Decrypt box. An arrow points right from the Decrypt box to a box labelled Plaintext at the receiver. No arrow leads out of the Receiver frame from the private key.</title>
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 z" fill="var(--bg, #fff)" stroke="currentColor" stroke-width="1.2"/></marker></defs>
+  <rect x="15" y="30" width="285" height="240" rx="10" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="25" y="48" fill="var(--muted)" font-weight="600">Sender</text>
+  <rect x="490" y="30" width="300" height="240" rx="10" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.4"/>
+  <text x="500" y="48" fill="var(--muted)" font-weight="600">Receiver</text>
+  <path d="M500.0 80.0 L290.0 80.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="395.0" y="72.0" text-anchor="middle" fill="var(--muted)" font-size="13">public key shared openly</text>
+  <path d="M125.0 220.0 L150.0 220.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M215.0 106.0 L215.0 192.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M280.0 220.0 L340.0 220.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M450.0 220.0 L520.0 220.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M677.6 112.0 L609.0 192.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <path d="M650.0 220.0 L680.0 220.0" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="25.0" y="198.0" width="100.0" height="44.0" rx="6" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="75.0" y="225.2">Plaintext</tspan></text>
+  <rect x="150.0" y="192.0" width="130.0" height="56.0" rx="6" fill="var(--t1-ink)" fill-opacity="0.12" stroke="var(--t1-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="215.0" y="215.8">Encrypt with</tspan><tspan x="215.0" y="234.8">the public key</tspan></text>
+  <rect x="140.0" y="54.0" width="150.0" height="52.0" rx="6" fill="var(--t2-ink)" fill-opacity="0.12" stroke="var(--t2-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="215.0" y="75.8">Copy of receiver&#x27;s</tspan><tspan x="215.0" y="94.8">public key</tspan></text>
+  <rect x="340.0" y="188.0" width="110.0" height="64.0" rx="6" fill="var(--t3-ink)" fill-opacity="0.12" stroke="var(--t3-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="395.0" y="206.2">Ciphertext,</tspan><tspan x="395.0" y="225.2">sent over</tspan><tspan x="395.0" y="244.2">the network</tspan></text>
+  <rect x="500.0" y="54.0" width="120.0" height="52.0" rx="6" fill="var(--t2-ink)" fill-opacity="0.12" stroke="var(--t2-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="560.0" y="75.8">Receiver&#x27;s</tspan><tspan x="560.0" y="94.8">public key</tspan></text>
+  <rect x="645.0" y="48.0" width="120.0" height="64.0" rx="6" fill="var(--t4-ink)" fill-opacity="0.12" stroke="var(--t4-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="705.0" y="66.2">Receiver&#x27;s</tspan><tspan x="705.0" y="85.2">private key,</tspan><tspan x="705.0" y="104.2">never sent</tspan></text>
+  <rect x="520.0" y="192.0" width="130.0" height="56.0" rx="6" fill="var(--t1-ink)" fill-opacity="0.12" stroke="var(--t1-ink)" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="585.0" y="215.8">Decrypt with</tspan><tspan x="585.0" y="234.8">the private key</tspan></text>
+  <rect x="680.0" y="198.0" width="100.0" height="44.0" rx="6" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.6"/>
+  <text text-anchor="middle" font-size="15" fill="currentColor"><tspan x="730.0" y="225.2">Plaintext</tspan></text>
+</svg>

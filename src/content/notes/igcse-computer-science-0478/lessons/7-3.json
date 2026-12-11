@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.3",
+  "slug": "flowcharts",
+  "title": "Flowcharts",
+  "level": "0478",
+  "topic": 7,
+  "summary": "A [[flowchart|flowchart]] sets out an [[algorithm|algorithm]] as a diagram: each kind of step has its own standard shape, and arrows show the order. Paper 2 asks you to name the symbols, complete or trace a flowchart, and draw one from a list of requirements.",
+  "goals": [
+    {
+      "text": "Name and draw the six standard flowchart symbols, and choose the right one for each step.",
+      "bullets": [
+        "7.3-1"
+      ]
+    },
+    {
+      "text": "Use decision boxes with labelled exits to show selection and loops.",
+      "bullets": [
+        "7.3-1"
+      ]
+    },
+    {
+      "text": "Trace a flowchart with given inputs, including a loop that runs at least once.",
+      "bullets": [
+        "7.3-1"
+      ]
+    },
+    {
+      "text": "Draw a flowchart from a list of requirements, with prompts, starting values, decisions and a loop.",
+      "bullets": [
+        "7.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "flowchart symbols",
+    "igcse flowchart",
+    "how to draw a flowchart",
+    "flowchart decision box",
+    "complete the flowchart",
+    "terminator process input output decision"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-design-stage",
+      "prompt": "A team is planning an app that logs how long pupils spend reading. Before any code is written, they draw a flowchart of its steps. Which stage of the [[program-development-life-cycle|program development life cycle]] are they in?",
+      "hint": "Ask whether the solution is being planned, written or run with test data.",
+      "options": [
+        {
+          "text": "design",
+          "correct": true
+        },
+        {
+          "text": "analysis",
+          "correct": false
+        },
+        {
+          "text": "coding",
+          "correct": false
+        },
+        {
+          "text": "testing",
+          "correct": false
+        }
+      ],
+      "explain": "Setting out a solution with flowcharts, pseudocode and structure diagrams happens in [[design|design]]. Analysis comes first and identifies the problem and its requirements; nothing is coded or tested yet. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "design"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-process-part",
+      "prompt": "A treadmill reads the speed a runner types on its keypad, works out the distance covered each minute and shows it on its display. It keeps the runner's last speed for next time. Which part of the system is a process?",
+      "hint": "Sort each part into input, process, output or storage.",
+      "options": [
+        {
+          "text": "working out the distance covered each minute",
+          "correct": true
+        },
+        {
+          "text": "reading the speed typed on the keypad",
+          "correct": false
+        },
+        {
+          "text": "showing the distance on the display",
+          "correct": false
+        },
+        {
+          "text": "keeping the last speed for next time",
+          "correct": false
+        }
+      ],
+      "explain": "Working out the distance changes data the treadmill already has, so it is a process. The typed speed is an input, the display is an output, and keeping the last speed is storage. Revise it in {{lesson:7.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "working out the distance covered each minute"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "symbols",
+      "heading": "The flowchart symbols",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Road signs use shape as well as words, so you know what kind of sign it is before you read it. A [[flowchart|flowchart]] works the same way: each kind of step has its own shape."
+        },
+        {
+          "type": "definition",
+          "term": "flowchart",
+          "statement": "A diagram that shows the steps of an algorithm in order, using standard symbols (terminator, process, input/output, decision and subroutine) joined by flow lines, arrows that show the order in which the steps are carried out.",
+          "plain": "A map of an algorithm: shapes for the steps, arrows for the route."
+        },
+        {
+          "type": "text",
+          "text": "Flowcharts are drawn in the [[design|design]] stage of the [[program-development-life-cycle|program development life cycle]], to plan an [[algorithm|algorithm]] before it is coded. Paper 2 asks you to draw them, complete them and trace them, using the six symbols below."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-symbols",
+          "alt": "The five flowchart symbols, each with its name written inside. Top row, left to right: a terminator, a rectangle with fully rounded ends; a process, a plain rectangle; an input/output, a parallelogram with its sides slanting. Bottom row, left to right: a decision, a diamond standing on one corner; a subroutine, a rectangle with an extra vertical line just inside each side.",
+          "caption": "The five box symbols. The sixth symbol, the flow line, is an arrow."
+        },
+        {
+          "type": "text",
+          "text": "Terminator. A rectangle with rounded ends. It marks where the flowchart begins (START) and where it ends (STOP)."
+        },
+        {
+          "type": "text",
+          "text": "Process. A plain rectangle. It holds something being done, such as a calculation stored in a variable: `Total ← Total + Price`."
+        },
+        {
+          "type": "text",
+          "text": "Input/Output. A parallelogram. Every INPUT and every OUTPUT goes in one, prompts included: `INPUT Price`, `OUTPUT \"Total: \", Total`."
+        },
+        {
+          "type": "text",
+          "text": "Decision. A diamond holding a question with a Yes or No answer, such as `Price > 20?`. Exactly two flow lines leave it, labelled Yes and No (or True and False)."
+        },
+        {
+          "type": "text",
+          "text": "Subroutine. A rectangle with a double line down each side. It runs a [[subroutine|subroutine]], whose own steps are in a separate flowchart ({{lesson:8.1.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Flow line. An arrow from one symbol to the next, showing where control passes. Every box except START has an arrow in, and every box except STOP has an arrow out."
+        },
+        {
+          "type": "text",
+          "text": "Write the text in each box in pseudocode style, with the variable names: `Speed > 70?`, not \"is the speed too high?\"."
+        },
+        {
+          "type": "text",
+          "text": "A school charges nothing for a print job of up to 30 pages, then 4 pence for every page over 30. This flowchart works out the charge, and uses every symbol."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-print-charge",
+          "alt": "Flowchart. START leads down to an input box: INPUT Pages. Next comes a decision diamond: Pages > 30? The Yes exit goes right and down to a process box: Charge ← (Pages − 30) * 4. The No exit goes down to a process box: Charge ← 0. Charge ← 0 leads down into a subroutine box: CALL SendToPrinter. The arrow from Charge ← (Pages − 30) * 4 runs down and then left into the same subroutine box. CALL SendToPrinter leads down to an output box: OUTPUT \"Charge: \", Charge, and then down to STOP.",
+          "caption": "The print charge. SendToPrinter is a subroutine: its steps are in a separate flowchart."
+        },
+        {
+          "type": "text",
+          "text": "Follow the arrows from START. After the decision, only one of the two process boxes runs. The two paths then join again at the subroutine box. A decision that chooses which boxes run next, like this one, is [[selection|selection]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-symbols-lift",
+          "question": "A lift's overload algorithm has these four steps: `INPUT Weight`, `Spare ← MaxLoad - Weight`, `Spare < 0?` and `CALL SoundAlarm`. State the flowchart symbol each step is drawn in. [4]",
+          "steps": [
+            "`INPUT Weight` takes data in, so it goes in an input/output symbol: a parallelogram.",
+            "`Spare ← MaxLoad - Weight` works out a value and stores it, so it is a process: a rectangle.",
+            "`Spare < 0?` asks a question with a Yes or No answer, so it is a decision: a diamond.",
+            "`CALL SoundAlarm` runs a separate routine, so it goes in a subroutine symbol: a rectangle with a double line down each side."
+          ],
+          "answer": "INPUT Weight: a parallelogram (input/output). Spare ← MaxLoad - Weight: a rectangle (process). Spare < 0?: a diamond (decision). CALL SoundAlarm: a rectangle with a double line down each side (subroutine).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "parallelogram for the input; rectangle for the process; diamond for the decision; double-sided rectangle for the subroutine",
+            "requires": [
+              "parallelogram",
+              "rectangle (process)",
+              "diamond",
+              [
+                "double line",
+                "subroutine"
+              ]
+            ],
+            "forbids": [
+              "INPUT Weight: a rectangle"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wrong-symbol",
+          "prompt": "A student draws a flowchart for a theme park's ride-photo kiosk. Which box is drawn in the wrong symbol?",
+          "hint": "For each box, ask whether it moves data in or out, works out a value, or asks a question.",
+          "options": [
+            {
+              "text": "OUTPUT Fee in a rectangle",
+              "correct": true
+            },
+            {
+              "text": "INPUT Photos in a parallelogram",
+              "correct": false
+            },
+            {
+              "text": "Fee ← Photos * 3 in a rectangle",
+              "correct": false
+            },
+            {
+              "text": "Photos > 4? in a diamond",
+              "correct": false
+            }
+          ],
+          "explain": "OUTPUT sends data out of the algorithm, so it needs a parallelogram. A rectangle is only for a process, such as `Fee ← Photos * 3`, which is drawn correctly. An input in a parallelogram and a question in a diamond are right too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "OUTPUT Fee in a rectangle"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-print-charge",
+          "prompt": "A student sends a print job of 47 pages. Follow the print-charge flowchart. What charge, in pence, does it output? Give a whole number.",
+          "hint": "Answer the decision's question for 47 first, then follow only that exit.",
+          "answer": {
+            "value": 68,
+            "tolerance": 0
+          },
+          "explain": "47 > 30 is true, so the Yes exit runs: (47 − 30) × 4 = 17 × 4 = 68. 188 charges all 47 pages (47 × 4). 0 comes from the No exit, which only a job of 30 pages or fewer takes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(47 - 30)*4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "heading": "Decisions that loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A runner keeps doing laps until the coach says stop. In a flowchart, a loop is a decision with one exit that leads back up to an earlier box, so those boxes run again. Repeating steps like this is [[iteration|iteration]]."
+        },
+        {
+          "type": "text",
+          "text": "The decision is the loop's stop test. Each time control reaches it, the question is answered with the current values. One exit leaves the loop and the other goes back round."
+        },
+        {
+          "type": "text",
+          "text": "Where the decision sits matters. If it comes before the boxes that repeat, they may not run at all, as in a WHILE loop. If it comes after them, they always run at least once, as in a REPEAT … UNTIL loop. {{lesson:8.1.3}} covers both in pseudocode."
+        },
+        {
+          "type": "text",
+          "text": "A dropped ball bounces back to half the height of the bounce before. This flowchart counts the bounces until one is lower than 10 cm."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-bounce-loop",
+          "alt": "Flowchart. START leads down to a process box: Bounces ← 0. Next comes an input box: INPUT Height. Then a process box: Height ← Height / 2 and Bounces ← Bounces + 1. Then a decision diamond: Height < 10? The No exit runs out to the left and back up into the box Height ← Height / 2 and Bounces ← Bounces + 1, so that box runs again. The Yes exit goes down to an output box: OUTPUT Bounces, which leads down to STOP.",
+          "caption": "The bouncing-ball counter. The decision comes after the box that repeats."
+        },
+        {
+          "type": "text",
+          "text": "To trace a flowchart, follow the arrows and record each new value in a [[trace-table|trace table]] ({{lesson:7.9}}). Start a new row each time the loop-back arrow takes you round again."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-bounce",
+          "question": "The bouncing-ball flowchart is given the input 120. Complete a trace table with the columns Bounces, Height and OUTPUT, and state the output. [4]",
+          "steps": [
+            "Row 1: `Bounces ← 0`, then `INPUT Height` reads 120. Both share the first row, as they come before the loop.",
+            "Pass 1: Height becomes 120 / 2 = 60 and Bounces becomes 1. Is 60 < 10? No, so the arrow goes back up to the box.",
+            "Passes 2 and 3 halve Height to 30, then 15. Each is still 10 or more, so the No exit sends control round again.",
+            "Pass 4: Height is 7.5 and Bounces is 4. Now 7.5 < 10, so the Yes exit leads to `OUTPUT Bounces`.",
+            "$\\begin{array}{c|c|c} \\text{Bounces} & \\text{Height} & \\text{OUTPUT} \\\\ \\hline 0 & 120 &  \\\\ 1 & 60 &  \\\\ 2 & 30 &  \\\\ 3 & 15 &  \\\\ 4 & 7.5 & 4 \\end{array}$"
+          ],
+          "answer": "It outputs 4",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-bounce",
+            "input": "120"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-bounce",
+          "pseudocode": "DECLARE Height : REAL\nDECLARE Bounces : INTEGER\nBounces ← 0\nINPUT Height\nREPEAT\n    Height ← Height / 2\n    Bounces ← Bounces + 1\nUNTIL Height < 10\nOUTPUT Bounces",
+          "caption": "The same algorithm in pseudocode. The decision comes after the loop body, so it is a REPEAT … UNTIL loop."
+        },
+        {
+          "type": "check",
+          "id": "check-bounce-low",
+          "prompt": "The bouncing-ball flowchart is given the input 9. What does it output?",
+          "hint": "Follow the arrows from INPUT Height one box at a time.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "The halving box comes before the decision, so it runs once: Height 4.5 and Bounces 1. Then 4.5 < 10 is Yes, so 1 is output. 0 would come from a loop that tests first, with the decision before the box.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bounce",
+            "input": "9"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bounce-reverse",
+          "prompt": "The bouncing-ball flowchart outputs 3. What is the smallest whole-number height that could have been input?",
+          "hint": "Work backwards: what must Height be after the second pass for the No exit to send it round a third time?",
+          "answer": {
+            "value": 40,
+            "tolerance": 0
+          },
+          "explain": "For a third pass, Height after two passes must not be below 10, so the input ÷ 4 must be at least 10: 40. Then 40, 20, 10, 5, and 5 < 10 stops it at 3. 39 gives 9.75 after two passes, so it outputs 2. 80 is the smallest input that gives 4.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10*2*2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "designing",
+      "heading": "Drawing a flowchart from requirements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A builder works from a plan that shows every part in order. Paper 2 gives you a list of requirements and asks you to draw that plan as a flowchart."
+        },
+        {
+          "type": "text",
+          "text": "1. Begin with START. Put starting values, such as a count set to 0, in a process box."
+        },
+        {
+          "type": "text",
+          "text": "2. Output a prompt, then input the data, each in a parallelogram. Use the variable names the question gives."
+        },
+        {
+          "type": "text",
+          "text": "3. Put each calculation in a rectangle and each test in a diamond, with both exits labelled."
+        },
+        {
+          "type": "text",
+          "text": "4. For a loop, draw the flow line from a decision back up to the first box that must run again, often the prompt."
+        },
+        {
+          "type": "text",
+          "text": "5. End every path at STOP. Then check that each requirement has its box, and that every arrow points the way control moves."
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-guess",
+          "question": "A number-guessing game is being tested, so its secret number is fixed at 6. Draw a flowchart for the game, using the variables Secret, Tries and Guess. It must: set Secret to 6 and Tries to 0; output the prompt \"Guess?\" and input Guess; add 1 to Tries; if the guess is right, output \"Correct\" and stop; if not, output \"Out of tries\" and stop after the third guess, or else ask again. [6]",
+          "steps": [
+            "START, then a process box: `Secret ← 6` and `Tries ← 0`. It sits above the loop, so Tries is set to 0 only once.",
+            "An output box, `OUTPUT \"Guess?\"`, then an input box, `INPUT Guess`.",
+            "A process box, `Tries ← Tries + 1`, so each guess is counted.",
+            "A decision, `Guess = Secret?`. Its Yes exit leads to `OUTPUT \"Correct\"`, then STOP.",
+            "Its No exit leads to a second decision, `Tries = 3?`. Its Yes exit leads to `OUTPUT \"Out of tries\"`, then STOP.",
+            "The No exit of `Tries = 3?` loops back up to the prompt, so the player is asked again. Every exit is labelled Yes or No."
+          ],
+          "answer": "The flowchart below: START; a process box Secret ← 6 and Tries ← 0; OUTPUT \"Guess?\"; INPUT Guess; a process box Tries ← Tries + 1; a decision Guess = Secret? whose Yes exit outputs \"Correct\" and stops; a No exit to a decision Tries = 3? whose Yes exit outputs \"Out of tries\" and stops, and whose No exit loops back to the prompt.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise Secret and Tries, prompt and input Guess, increment Tries, test the guess, test for three tries, loop back to the prompt, two outputs, STOP",
+            "requires": [
+              "Tries ← 0",
+              "INPUT Guess",
+              "Tries ← Tries + 1",
+              "Guess = Secret?",
+              "Tries = 3?",
+              "Out of tries",
+              "loops back to the prompt"
+            ],
+            "forbids": [
+              "loops back to START"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "7-3-guess-game",
+          "alt": "Flowchart. START leads down to a process box: Secret ← 6 and Tries ← 0. Next an output box: OUTPUT \"Guess?\", then an input box: INPUT Guess, then a process box: Tries ← Tries + 1. Then a decision diamond: Guess = Secret? Its Yes exit goes right to an output box, OUTPUT \"Correct\", which leads down to STOP. Its No exit goes down to a second decision diamond: Tries = 3? The No exit of Tries = 3? runs out to the left and back up into the OUTPUT \"Guess?\" box, so the player is asked again. The Yes exit of Tries = 3? goes down to an output box, OUTPUT \"Out of tries\", which leads right to the same STOP.",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "text",
+          "text": "Here is the same design in [[pseudocode|pseudocode]], so you can check a trace against it. Either decision's Yes exit leaves the loop, so the UNTIL tests both conditions."
+        },
+        {
+          "type": "code",
+          "id": "code-guess",
+          "pseudocode": "DECLARE Secret : INTEGER\nDECLARE Tries : INTEGER\nDECLARE Guess : INTEGER\nSecret ← 6\nTries ← 0\nREPEAT\n    OUTPUT \"Guess?\"\n    INPUT Guess\n    Tries ← Tries + 1\nUNTIL Guess = Secret OR Tries = 3\nIF Guess = Secret\n  THEN\n    OUTPUT \"Correct\"\n  ELSE\n    OUTPUT \"Out of tries\"\nENDIF",
+          "caption": "The guessing game in pseudocode."
+        },
+        {
+          "type": "check",
+          "id": "check-guess-output",
+          "prompt": "The guessing game is played with the inputs 9, 1, 3, 6. What does it output?",
+          "hint": "Cross off each input as it is read, and answer both decisions after each guess.",
+          "options": [
+            {
+              "text": "Guess? Guess? Guess? Out of tries",
+              "correct": true
+            },
+            {
+              "text": "Guess? Guess? Guess? Guess? Correct",
+              "correct": false
+            },
+            {
+              "text": "Guess? Guess? Out of tries",
+              "correct": false
+            },
+            {
+              "text": "Out of tries",
+              "correct": false
+            }
+          ],
+          "explain": "After 9, 1 and 3, Tries is 3 and no guess matched, so `Tries = 3?` is Yes: Out of tries, then STOP. The 6 is never read, so Correct is wrong. Stopping after two prompts starts Tries at 1 instead of 0, and leaving out the prompts misses three outputs.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-guess",
+            "input": "9\n1\n3\n6"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-guess-reset",
+          "prompt": "A student's version moves `Tries ← 0` into its own box straight after `OUTPUT \"Guess?\"`, inside the loop. Nothing else changes. It is played with the inputs 1, 2, 3, 4, 5, 6, 7. How many times does it output Guess?",
+          "hint": "Trace Tries through two passes of the student's version.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "Tries is reset to 0 on every pass, so it is 1 at every test and `Tries = 3?` is never Yes. The game only stops when a guess is 6, the sixth input, so Guess? is output 6 times, then Correct. 3 is what the correct flowchart gives.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 often prints a flowchart with empty boxes for you to complete. Each box's shape tells you what kind of step goes in it, and a decision's exit labels tell you which way round its condition must be written."
+        },
+        {
+          "type": "figure",
+          "id": "7-3-battery-blank",
+          "alt": "Flowchart with one empty box. START leads down to a process box: Steps ← 0. Next comes an input box: INPUT Battery. Then a decision diamond with nothing written in it. Its Yes exit goes right to an output box, OUTPUT Steps, which leads down to STOP. Its No exit goes down to a process box: Battery ← Battery + 15 and Steps ← Steps + 1. The arrow from that box runs out to the left and back up into the empty decision diamond, so the question is asked again.",
+          "caption": "A flowchart to complete: the decision box is empty."
+        },
+        {
+          "type": "check",
+          "id": "check-battery-blank",
+          "prompt": "Each 10-minute charging step adds 15 to a phone's battery percentage. The flowchart should output how many steps the input percentage needs to reach at least 90 (0 if it is already 90 or more). Which condition completes the empty box?",
+          "hint": "Test each option with a normal starting value and a boundary one, following the labelled exits.",
+          "options": [
+            {
+              "text": "Battery >= 90?",
+              "correct": true
+            },
+            {
+              "text": "Battery > 90?",
+              "correct": false
+            },
+            {
+              "text": "Battery < 90?",
+              "correct": false
+            },
+            {
+              "text": "Battery = 90?",
+              "correct": false
+            }
+          ],
+          "explain": "Yes leaves the loop, so the box needs the stop condition. From 30: 45, 60, 75, 90, Yes, so 4. `Battery > 90?` goes round again at exactly 90 and outputs 5. `Battery < 90?` sends a phone on 30 out at once with 0. `Battery = 90?` never stops from 40 (55, 70, 85, 100 …).",
+          "verify": {
+            "kind": "choice",
+            "truth": "Battery >= 90?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Flowchart symbols: terminator (rectangle with rounded ends) for START and STOP; process (rectangle) for calculations and assignments; input/output (parallelogram) for every INPUT and OUTPUT; decision (diamond) for a Yes/No question; subroutine (rectangle with a double line down each side) to run a separate flowchart; flow line (arrow) for the order of steps."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A decision has exactly two exits, labelled Yes and No (or True and False). A decision that chooses which boxes run next is selection; a decision with an exit that leads back up to an earlier box makes a loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a flowchart loop, the boxes between the point the loop-back arrow returns to and the decision run at least once (like REPEAT … UNTIL); boxes that come only after the decision, on its loop-back path, may run zero times (like WHILE)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Write box text in pseudocode style with the question's variable names (`INPUT Mark`, `Total ← Total + Mark`, `Mark >= 50?`), and end every path at STOP."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting an INPUT or OUTPUT in a rectangle. A rectangle is only for a process; every input and output, prompts included, goes in a parallelogram.",
+    "Leaving a decision's exits unlabelled, or drawing only one exit. A diamond always has two exits, and each needs Yes or No written on it.",
+    "Writing a decision in words, such as \"is the mark good enough?\". Write a condition with the variable name: `Mark >= 50?`.",
+    "Using the wrong comparison at a boundary. If marks of 50 and over pass, the test is `Mark >= 50?`; `Mark > 50?` fails a mark of exactly 50.",
+    "Taking the loop-back arrow too high. If it returns above the box that sets a counter or total to 0, the value restarts on every pass."
+  ],
+  "examTips": [
+    "\"Complete\" a flowchart on Paper 2: let each empty box's shape tell you what goes in it. A parallelogram needs INPUT or OUTPUT, a diamond a condition, a rectangle an assignment, and the question's variable names go in all of them.",
+    "\"Draw\" a flowchart on Paper 2: tick off each requirement as you draw its box. Marks go to the parts the requirements list, such as the prompt and input, the starting values, each decision, the loop and each output.",
+    "When asked to draw or identify a symbol, draw the shape clearly (a diamond on its point, not a square) and use its syllabus name: terminator, process, input/output, decision, subroutine or flow line."
+  ],
+  "readingMinutes": 21
+}

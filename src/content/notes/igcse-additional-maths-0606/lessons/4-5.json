@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "4.5",
+  "slug": "cubic-inequalities",
+  "title": "Cubic inequalities",
+  "level": "0606",
+  "topic": 4,
+  "summary": "A [[cubic-inequality|cubic inequality]] such as $(x + 5)(x - 2)(3x - 1) < 0$ asks where a [[cubic|cubic]] graph is below (or above) a level. Sketch the curve, find where it meets the $x$-axis or the line $y = d$, and read off the $x$-values. The answer is usually two separate pieces.",
+  "goals": [
+    {
+      "text": "Solve $\\mathrm{f}(x) > 0$, $\\mathrm{f}(x) \\leqslant 0$ and the like, for a cubic given as three [[linear-factor|linear factors]], by reading where its sketch is above or below the $x$-axis.",
+      "bullets": [
+        "4.5-s1"
+      ]
+    },
+    {
+      "text": "Solve $\\mathrm{f}(x) > d$ or $\\mathrm{f}(x) \\leqslant d$ from a graph, using the points where the curve meets the line $y = d$.",
+      "bullets": [
+        "4.5-s1"
+      ]
+    },
+    {
+      "text": "Decide whether the end values are included, and write a two-piece answer correctly.",
+      "bullets": [
+        "4.5-s1"
+      ]
+    },
+    {
+      "text": "Handle a squared factor, and work back from a graph or a solution to the cubic: its factors and the number in front.",
+      "bullets": [
+        "4.5-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.5",
+    "3.2",
+    "4.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "cubic inequality",
+    "solve a cubic inequality graphically",
+    "f(x) > 0 for a cubic",
+    "cubic inequality with a line y = k",
+    "inequality with three linear factors"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-quadratic-inequality",
+      "prompt": "Solve $(x - 1)(x + 6) \\geqslant 0$.",
+      "hint": "Sketch $y = (x - 1)(x + 6)$ and look for where it is on or above the $x$-axis.",
+      "options": [
+        {
+          "text": "$x \\leqslant -6 \\text{ or } x \\geqslant 1$",
+          "correct": true
+        },
+        {
+          "text": "$-6 \\leqslant x \\leqslant 1$",
+          "correct": false
+        },
+        {
+          "text": "$x \\leqslant -1 \\text{ or } x \\geqslant 6$",
+          "correct": false
+        },
+        {
+          "text": "$x < -6 \\text{ or } x > 1$",
+          "correct": false
+        }
+      ],
+      "explain": "The [[root|roots]] are $-6$ and $1$, and the parabola opens upwards, so it is on or above the axis outside them. $-6 \\leqslant x \\leqslant 1$ is where it is on or below; $x < -6$ or $x > 1$ wrongly leaves out the roots. Revise it in {{lesson:2.5}}.",
+      "verify": {
+        "kind": "inequality",
+        "truth": "solveset((x - 1)*(x + 6) >= 0, x, S.Reals)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-leading-coefficient",
+      "prompt": "What is the coefficient of $x^3$ when $(x + 3)(1 - 2x)(x - 4)$ is multiplied out?",
+      "hint": "Multiply the $x$-terms of the three brackets, signs included.",
+      "options": [
+        {
+          "text": "$2$",
+          "correct": false
+        },
+        {
+          "text": "$-2$",
+          "correct": true
+        },
+        {
+          "text": "$-12$",
+          "correct": false
+        }
+      ],
+      "explain": "The $x$-terms are $x$, $-2x$ and $x$, so the $x^3$ term is $-2x^3$. Dropping the minus sign gives $2$, and $(3)(1)(-4) = -12$ is the constant term. A negative value means the curve starts top left. Revise it in {{lesson:4.4}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "Poly((x + 3)*(1 - 2*x)*(x - 4), x).LC()"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "against-zero",
+      "heading": "Comparing a cubic with zero",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[cubic-inequality|cubic inequality]] compares a [[cubic|cubic]] with a number. Take $\\mathrm{f}(x) = (x + 5)(x - 2)(3x - 1)$. Then $\\mathrm{f}(x) < 0$ asks: for which $x$ is the curve $y = \\mathrm{f}(x)$ below the $x$-axis?"
+        },
+        {
+          "type": "text",
+          "text": "The curve is one unbroken line, so it can only pass from above the axis to below it at a [[root|root]]. The roots split the $x$-axis into pieces, and on each piece $\\mathrm{f}(x)$ keeps one sign. They are the [[critical-values|critical values]], as for a quadratic inequality in {{lesson:2.5}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Set each [[linear-factor|linear factor]] equal to $0$ to find the roots, and put them in order."
+        },
+        {
+          "type": "text",
+          "text": "2. Sketch $y = \\mathrm{f}(x)$ through them, the right way up. The sign of the [[leading-coefficient|leading coefficient]] decides, as in {{lesson:4.4}}."
+        },
+        {
+          "type": "text",
+          "text": "3. For $\\mathrm{f}(x) > 0$ or $\\mathrm{f}(x) \\geqslant 0$, take the pieces of the $x$-axis where the curve is above it. For $< 0$ or $\\leqslant 0$, take the pieces where it is below."
+        },
+        {
+          "type": "text",
+          "text": "4. With $<$ or $>$ the roots are left out. With $\\leqslant$ or $\\geqslant$ they are included. Write each piece as its own inequality, and join them with “or”."
+        },
+        {
+          "type": "example",
+          "id": "ex-positive-below",
+          "question": "Solve $(x + 5)(x - 2)(3x - 1) < 0$.",
+          "steps": [
+            "Roots: $x + 5 = 0$ gives $x = -5$, $x - 2 = 0$ gives $x = 2$, and $3x - 1 = 0$ gives $x = \\frac{1}{3}$. In order: $-5$, $\\frac{1}{3}$, $2$.",
+            "Leading coefficient: $1 \\times 1 \\times 3 = 3$, which is positive. So the curve starts bottom left and ends top right. At $x = 0$, $y = (5)(-2)(-1) = 10$.",
+            "Sketch: from bottom left, rise through $(-5, 0)$ to a maximum point, fall through $(0, 10)$ and $\\left(\\frac{1}{3}, 0\\right)$ to a minimum point, then rise through $(2, 0)$.",
+            "$< 0$ means below the $x$-axis: to the left of $-5$, and between $\\frac{1}{3}$ and $2$. The sign is strict, so the roots themselves are left out."
+          ],
+          "answer": "$x < -5 \\text{ or } \\frac{1}{3} < x < 2$",
+          "video": null,
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((x + 5)*(x - 2)*(3*x - 1) < 0, x, S.Reals)"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "4-5-below-axis",
+          "alt": "Sketch of the positive cubic y = (x + 5)(x − 2)(3x − 1). Its roots are −5, 1/3 and 2, and its y-intercept is 10. The parts of the curve below the x-axis, for x less than −5 and for x between 1/3 and 2, are highlighted, and those x-values are marked on the x-axis with open circles at −5, 1/3 and 2.",
+          "caption": "The highlighted parts of the curve are below the axis. The open circles show that $-5$, $\\frac{1}{3}$ and $2$ are not included."
+        },
+        {
+          "type": "example",
+          "id": "ex-negative-inclusive",
+          "question": "Solve $(6 - x)(x + 2)(2x + 3) \\geqslant 0$.",
+          "steps": [
+            "Roots: $6 - x = 0$ gives $x = 6$, $x + 2 = 0$ gives $x = -2$, and $2x + 3 = 0$ gives $x = -\\frac{3}{2}$. In order: $-2$, $-\\frac{3}{2}$, $6$.",
+            "Leading coefficient: the $x$-terms are $-x$, $x$ and $2x$, so it is $(-1)(1)(2) = -2$. It is negative, so the curve starts top left and ends bottom right. At $x = 0$, $y = (6)(2)(3) = 36$.",
+            "Sketch: from top left, fall through $(-2, 0)$ to a minimum point, rise through $\\left(-\\frac{3}{2}, 0\\right)$ and $(0, 36)$ to a maximum point, then fall through $(6, 0)$.",
+            "$\\geqslant 0$ means on or above the axis. That is every $x$ up to $-2$, and every $x$ from $-\\frac{3}{2}$ to $6$. Include the roots, because $\\mathrm{f}(x) = 0$ there.",
+            "Check one value: at $x = 10$, $(-4)(12)(23) < 0$, so the far right is below the axis, as the sketch says."
+          ],
+          "answer": "$x \\leqslant -2 \\text{ or } -\\frac{3}{2} \\leqslant x \\leqslant 6$",
+          "video": null,
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((6 - x)*(x + 2)*(2*x + 3) >= 0, x, S.Reals)"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Joining the pieces into one inequality. In the last example, $-2 \\leqslant x \\leqslant 6$ would include $x = -\\frac{7}{4}$, where the curve is below the axis. Keep each piece separate."
+        },
+        {
+          "type": "text",
+          "text": "A squared factor needs care. In $\\mathrm{g}(x) = (x + 1)^2(x - 4)$ the curve touches the axis at $x = -1$ without crossing (see {{lesson:4.4}}). So $\\mathrm{g}(x) < 0$ on both sides of $-1$, while $\\mathrm{g}(-1) = 0$."
+        },
+        {
+          "type": "text",
+          "text": "That means $\\mathrm{g}(x) < 0$ gives $x < -1$ or $-1 < x < 4$: the touching point is cut out. But $\\mathrm{g}(x) \\leqslant 0$ gives the single piece $x \\leqslant 4$, because $x = -1$ now counts."
+        },
+        {
+          "type": "check",
+          "id": "check-repeated-root",
+          "prompt": "Solve $(x - 2)^2(3x + 7) \\leqslant 0$.",
+          "hint": "Find both roots and sketch the curve. Decide which root is a touch, then check each root against the sign.",
+          "options": [
+            {
+              "text": "$x \\leqslant -\\frac{7}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant -\\frac{7}{3} \\text{ or } x \\geqslant 2$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant -\\frac{7}{3} \\text{ or } x = 2$",
+              "correct": true
+            },
+            {
+              "text": "$x \\leqslant -\\frac{3}{7} \\text{ or } x = 2$",
+              "correct": false
+            }
+          ],
+          "explain": "$y = (x - 2)^2(3x + 7)$ is a positive cubic that crosses at $x = -\\frac{7}{3}$ and touches at $x = 2$. It is below the axis only for $x < -\\frac{7}{3}$, but it equals $0$ at $x = 2$ too, so that single value joins the answer. Assuming the sign changes at every root gives the slip $x \\geqslant 2$."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-find-cubic",
+          "alt": "Sketch of a cubic curve y = f(x) that starts at the top left and ends at the bottom right. It meets the x-axis where x = −5, x = 1 and x = 4, and passes through the marked point (5, −10). It has a minimum point between −5 and 1, below the x-axis, and a maximum point between 1 and 4, above it.",
+          "caption": "The graph of $y = \\mathrm{f}(x)$ for the next example."
+        },
+        {
+          "type": "example",
+          "id": "ex-graph-to-cubic",
+          "question": "The cubic curve $y = \\mathrm{f}(x)$ in the diagram meets the $x$-axis where $x = -5$, $x = 1$ and $x = 4$, and passes through the point $(5, -10)$. (a) Find $\\mathrm{f}(x)$. (b) Solve $\\mathrm{f}(x) > 0$.",
+          "steps": [
+            "Each $x$-intercept gives a linear factor: $-5$ gives $(x + 5)$, $1$ gives $(x - 1)$ and $4$ gives $(x - 4)$. A number in front stretches the curve but keeps the same roots, so $\\mathrm{f}(x) = k(x + 5)(x - 1)(x - 4)$ for some constant $k$.",
+            "Substitute the known point, $x = 5$ and $y = -10$: $k(10)(4)(1) = -10$, so $40k = -10$ and $k = -\\frac{1}{4}$. Any point on the curve that is not a root works; here it is not the $y$-intercept.",
+            "Check the shape: $k < 0$, so the leading coefficient is negative and the curve should start top left and end bottom right, as it does. Leaving out $k$ would put the curve through $(5, 40)$ instead.",
+            "$\\mathrm{f}(x) > 0$ where the curve is above the $x$-axis: for $x < -5$, and for $x$ between $1$ and $4$. The sign is strict, so the roots are left out."
+          ],
+          "answer": "(a) $\\mathrm{f}(x) = -\\frac{1}{4}(x + 5)(x - 1)(x - 4)$ (b) $x < -5 \\text{ or } 1 < x < 4$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-factors",
+          "prompt": "$\\mathrm{f}(x) = (x + p)(qx - 1)(x - 5)$, where $p$ and $q$ are constants. The solution of $\\mathrm{f}(x) < 0$ is $x < -3$ or $\\frac{1}{2} < x < 5$. Find $p$ and $q$.",
+          "hint": "The end values of the solution are the roots of $\\mathrm{f}(x) = 0$. Match each one to a bracket.",
+          "options": [
+            {
+              "text": "$p = -3, \\; q = 2$",
+              "correct": false
+            },
+            {
+              "text": "$p = 3, \\; q = \\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$p = 3, \\; q = -2$",
+              "correct": false
+            },
+            {
+              "text": "$p = 3, \\; q = 2$",
+              "correct": true
+            }
+          ],
+          "explain": "The roots are $-3$, $\\frac{1}{2}$ and $5$. $x + p = 0$ at $x = -3$ gives $p = 3$, and $qx - 1 = 0$ at $x = \\frac{1}{2}$ gives $q = 2$. The leading coefficient is then $2 > 0$, so $\\mathrm{f}(x) < 0$ on the far left, as stated. Solving $qx - 1 = 0$ as $x = -\\frac{1}{q}$ gives the slip $q = -2$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(-p, -3), Eq(1/q, Rational(1, 2))], [p, q], dict=True)[0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "against-a-line",
+      "heading": "Comparing a cubic with a horizontal line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now compare with a constant $d$ that is not $0$. $\\mathrm{f}(x) > d$ asks where the curve $y = \\mathrm{f}(x)$ is above the horizontal line $y = d$."
+        },
+        {
+          "type": "text",
+          "text": "The end values now come from the $x$-coordinates where the curve meets the line, not from the roots. A line can cross a cubic once or three times, or touch it at a turning point, so the answer may have one piece or two (a touch can also add a single value, as a squared factor does)."
+        },
+        {
+          "type": "text",
+          "text": "1. Draw the line $y = d$ across the graph."
+        },
+        {
+          "type": "text",
+          "text": "2. Read the $x$-coordinate of each point where it meets the curve."
+        },
+        {
+          "type": "text",
+          "text": "3. For $>$ or $\\geqslant$, take the pieces where the curve is above the line; for $<$ or $\\leqslant$, where it is below. Include the end values only for $\\geqslant$ or $\\leqslant$."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-line-grid",
+          "alt": "Graph of y = (x + 4)(x − 2)(x − 5) on a grid for x from −4.5 to 6.5, with small squares 0.2 wide and 2 high. Its roots are −4, 2 and 5, and its y-intercept is 40. It has a maximum point near (−1.6, 57) and a minimum point near (3.6, −17). The line y = 40 meets the curve at x = −3, 0 and 6. The line y = 10 meets it three times, near x = −3.8, 1.5 and 5.3.",
+          "caption": "$y = (x + 4)(x - 2)(x - 5)$ with the lines $y = 40$ and $y = 10$. Each small square is $0.2$ wide."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-exact",
+          "question": "The diagram shows the curve $y = (x + 4)(x - 2)(x - 5)$ and the line $y = 40$. Use it to solve $(x + 4)(x - 2)(x - 5) \\geqslant 40$.",
+          "steps": [
+            "Read where the line meets the curve: $x = -3$, $x = 0$ and $x = 6$.",
+            "These land on grid lines, so confirm them by substitution, which works without a calculator: $(1)(-5)(-8) = 40$, $(4)(-2)(-5) = 40$ and $(10)(4)(1) = 40$.",
+            "$\\geqslant 40$ means on or above the line. The curve is below it to the left of $-3$. Between $-3$ and $0$ it rises above the line (its maximum is about $57$). From $0$ to $6$ it is below again, then above for $x > 6$.",
+            "The sign is $\\geqslant$, so include $-3$, $0$ and $6$."
+          ],
+          "answer": "$-3 \\leqslant x \\leqslant 0 \\text{ or } x \\geqslant 6$",
+          "video": null,
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((x + 4)*(x - 2)*(x - 5) >= 40, x, S.Reals)"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Answering with the roots. For $\\mathrm{f}(x) \\geqslant 40$ above, the end values are $-3$, $0$ and $6$, where the curve meets $y = 40$. The roots $-4$, $2$ and $5$ belong to $\\mathrm{f}(x) \\geqslant 0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-line-ten",
+          "question": "Use the same diagram to solve $(x + 4)(x - 2)(x - 5) < 10$. Give each end value to 1 decimal place.",
+          "steps": [
+            "The line $y = 10$ meets the curve three times. Read each $x$-coordinate from the grid, where a small square is $0.2$ wide: $x \\approx -3.8$, $x \\approx 1.5$ and $x \\approx 5.3$.",
+            "These are not whole numbers, so a reading within half a small square ($0.1$) either way is fine.",
+            "$< 10$ means below the line: to the left of $-3.8$, and between $1.5$ and $5.3$ (the dip).",
+            "The sign is strict, so the end values are left out."
+          ],
+          "answer": "$x < -3.8 \\text{ or } 1.5 < x < 5.3$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "When the question gives a grid, draw the line $y = d$ on it with a ruler and mark each crossing before you read it. Give the values to the precision the question asks for."
+        },
+        {
+          "type": "check",
+          "id": "check-line-once",
+          "prompt": "Use the graph of $y = (x + 4)(x - 2)(x - 5)$ above to solve $(x + 4)(x - 2)(x - 5) > -20$. Give the end value to 1 decimal place.",
+          "hint": "Picture the line $y = -20$ across the grid, then find where the curve is above it.",
+          "options": [
+            {
+              "text": "$x > -4.3$",
+              "correct": true
+            },
+            {
+              "text": "$x < -4.3$",
+              "correct": false
+            },
+            {
+              "text": "$x > -4$",
+              "correct": false
+            },
+            {
+              "text": "$x \\geqslant -4.3$",
+              "correct": false
+            }
+          ],
+          "explain": "The line $y = -20$ is below the minimum point (about $-17$), so it meets the curve only once, near $x = -4.3$; a reading within half a small square ($0.1$) either way is fine. The curve is above the line everywhere to the right. $x > -4$ uses the root, where the curve meets the $x$-axis instead of the line."
+        },
+        {
+          "type": "check",
+          "id": "check-line-negative-cubic",
+          "prompt": "The line $y = -12$ meets the curve $y = (2 - x)(x + 2)(x - 3)$ where $x = -1$, $x = 0$ and $x = 4$. Solve $(2 - x)(x + 2)(x - 3) > -12$.",
+          "hint": "Sketch the cubic the right way up, then add the line through those three points.",
+          "options": [
+            {
+              "text": "$-1 < x < 0 \\text{ or } x > 4$",
+              "correct": false
+            },
+            {
+              "text": "$x < -1 \\text{ or } 0 < x < 4$",
+              "correct": true
+            },
+            {
+              "text": "$x < -2 \\text{ or } 2 < x < 3$",
+              "correct": false
+            },
+            {
+              "text": "$x \\leqslant -1 \\text{ or } 0 \\leqslant x \\leqslant 4$",
+              "correct": false
+            }
+          ],
+          "explain": "The $x$-terms give a leading coefficient of $(-1)(1)(1) = -1$, so the curve starts top left. It is above the line left of $-1$, below it between $-1$ and $0$, above it from $0$ to $4$, then below. Drawing a positive cubic gives $-1 < x < 0$ or $x > 4$. The roots $-2$, $2$ and $3$ answer $(2 - x)(x + 2)(x - 3) > 0$ instead.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((2 - x)*(x + 2)*(x - 3) > -12, x, S.Reals)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a cubic $\\mathrm{f}(x)$ given as three linear factors: $\\mathrm{f}(x) > 0$ where the curve $y = \\mathrm{f}(x)$ is above the $x$-axis, $\\mathrm{f}(x) < 0$ where it is below. Find the roots from the factors, and draw the curve the right way up by the sign of the leading coefficient."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a constant $d$: $\\mathrm{f}(x) > d$ where the curve $y = \\mathrm{f}(x)$ is above the line $y = d$, $\\mathrm{f}(x) < d$ where it is below. The end values come from the $x$-coordinates where the curve meets the line, not from the roots."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With $<$ or $>$ the end values are left out; with $\\leqslant$ or $\\geqslant$ they are included. Write each piece of the solution as its own inequality, joined by “or”."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If a cubic has a squared factor $(x - a)^2$ and a different third factor, its curve touches the $x$-axis at $x = a$, so $\\mathrm{f}(x)$ has the same sign just either side of $a$. For $\\mathrm{f}(x) \\leqslant 0$ or $\\mathrm{f}(x) \\geqslant 0$, $x = a$ is always in the solution, even as a single value."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using $<$ when the question has $\\leqslant$, or the other way round. With $\\leqslant$ or $\\geqslant$ the points where the curve meets the axis or the line are included; with $<$ or $>$ they are not.",
+    "Drawing the cubic the wrong way up. A bracket such as $(4 - x)$, or a negative number in front, can make the leading coefficient negative, so the curve starts top left. Multiply the $x$-terms, signs included, first.",
+    "Writing one combined inequality, such as $-1 < x < 5$, for two separate pieces. Give each piece on its own, joined by “or”.",
+    "Stopping at the $x$-values where the curve meets the line. Those are only the end values: the answer is the inequalities that describe the pieces between and beyond them.",
+    "Using the roots of $\\mathrm{f}(x)$ for $\\mathrm{f}(x) > d$ when $d$ is not $0$. Read where the curve meets the line $y = d$ instead."
+  ],
+  "examTips": [
+    "A part that says “hence” after a sketch wants you to use that sketch. Read the answer to $\\mathrm{f}(x) \\geqslant 0$ (or similar) straight from your graph of $y = \\mathrm{f}(x)$, drawn as in {{lesson:4.4}}.",
+    "Write the answer as separate inequalities, one for each piece. One correct piece on its own earns only part of the marks.",
+    "Paper 1 has no calculator. When the line seems to meet the curve on a grid line, substitute that $x$-value into $\\mathrm{f}(x)$ to confirm it gives $d$ exactly."
+  ],
+  "readingMinutes": 18
+}

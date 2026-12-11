@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.2.3",
+  "slug": "fiscal-policy",
+  "title": "Fiscal policy",
+  "level": "0455",
+  "topic": 4,
+  "summary": "[[fiscal-policy|Fiscal policy]] is the government changing its spending and its [[tax|taxes]] to steer [[total-demand|total demand]]. You'll learn the measures, follow each one through to output, jobs and prices, and judge when it helps the six aims and when it misfires.",
+  "goals": [
+    {
+      "text": "Define fiscal policy and tell expansionary measures from contractionary ones.",
+      "bullets": [
+        "4.2.4-1",
+        "4.2.5-1"
+      ]
+    },
+    {
+      "text": "Describe the tax and spending measures a government can change, and trace how each one affects total demand.",
+      "bullets": [
+        "4.2.5-1"
+      ]
+    },
+    {
+      "text": "Calculate how a fiscal package changes the budget balance and a household's [[disposable-income|disposable income]].",
+      "bullets": [
+        "4.2.5-1"
+      ]
+    },
+    {
+      "text": "Explain how fiscal measures can help each of the six aims, and why they may fall short.",
+      "bullets": [
+        "4.2.6-1"
+      ]
+    },
+    {
+      "text": "Discuss whether a fiscal measure will work, saying what the answer depends on.",
+      "bullets": [
+        "4.2.6-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.2",
+    "4.1",
+    "4.2.1",
+    "4.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "expansionary fiscal policy",
+    "contractionary fiscal policy",
+    "government spending and taxes policy",
+    "tax cuts and total demand",
+    "budget policy economics",
+    "fiscal policy macroeconomic aims"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-budget-balance",
+      "prompt": "Maltara's government collects 47 billion dollars in revenue this year and spends 52.5 billion dollars. Calculate its budget balance in billion dollars, to 1 decimal place. Use a minus sign for a deficit.",
+      "hint": "Start from revenue and take away spending.",
+      "answer": {
+        "value": -5.5,
+        "tolerance": 0
+      },
+      "explain": "$47 - 52.5 = -5.5$ billion dollars: spending is greater than revenue, so this is a deficit. Revise it in {{lesson:4.2.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "47-52.5",
+        "dp": 1,
+        "signed": true
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-direct-tax",
+      "prompt": "Which of these is a [[direct-tax|direct tax]]?",
+      "hint": "Ask whether the tax is paid out of a person's income or wealth, or is added to the price of something bought.",
+      "options": [
+        {
+          "text": "a tax on workers' wages",
+          "correct": true
+        },
+        {
+          "text": "a sales tax added to the price of clothes",
+          "correct": false
+        },
+        {
+          "text": "a tax on each litre of petrol sold",
+          "correct": false
+        },
+        {
+          "text": "a tax on cars brought in from abroad",
+          "correct": false
+        }
+      ],
+      "explain": "A tax on wages is taken from income, so it is direct. The other three are paid when goods are bought, so they are indirect; a tax on imported cars is a tariff. Revise it in {{lesson:4.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a tax on workers' wages"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-total-demand",
+      "prompt": "Which change raises a country's total demand?",
+      "hint": "List the parts of total spending on the country's own goods and services, then see which one goes up.",
+      "options": [
+        {
+          "text": "firms order new machinery from factories in the country",
+          "correct": true
+        },
+        {
+          "text": "households save a larger share of their income",
+          "correct": false
+        },
+        {
+          "text": "households switch from local food to imported food",
+          "correct": false
+        },
+        {
+          "text": "the government raises the rate of income tax",
+          "correct": false
+        }
+      ],
+      "explain": "Investment in home-made machinery is part of total demand. Saving more cuts household spending, switching to imports moves spending abroad, and a tax rise leaves households less to spend. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "firms order new machinery from factories in the country"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "heading": "What fiscal policy is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A finance minister stands up to give the yearly budget speech. She announces a lower tax on wages and a new railway line. Both are fiscal policy decisions."
+        },
+        {
+          "type": "definition",
+          "term": "fiscal policy",
+          "statement": "Fiscal policy is the use of changes in [[government-spending|government spending]] and taxation to influence total demand and to achieve the government's [[macroeconomic-aims|macroeconomic aims]].",
+          "plain": "The government changes what it spends and what it taxes, to steer the whole economy."
+        },
+        {
+          "type": "text",
+          "text": "A full definition has two parts. The tools: government spending and taxes. The purpose: to influence total demand and reach the government's macroeconomic aims. Each part earns a mark."
+        },
+        {
+          "type": "text",
+          "text": "The government decides fiscal policy, usually in its yearly [[government-budget|budget]]. That is where it sets out how much it plans to spend and to raise in taxes."
+        },
+        {
+          "type": "text",
+          "text": "Expansionary fiscal policy means cutting taxes, raising government spending, or both. It raises total demand. Governments use it when the economy is weak and unemployment is rising. Other things equal, it moves the budget towards a [[government-budget-deficit|deficit]]."
+        },
+        {
+          "type": "text",
+          "text": "Contractionary fiscal policy means raising taxes, cutting government spending, or both. It lowers total demand. Governments use it when spending is growing too fast and prices are rising. Other things equal, it moves the budget towards a [[government-budget-surplus|surplus]]."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Expansionary} & \\text{Contractionary} \\\\ \\hline \\text{Taxes} & \\text{cut} & \\text{raised} \\\\ \\text{Government spending} & \\text{raised} & \\text{cut} \\\\ \\text{Total demand} & \\text{rises} & \\text{falls} \\\\ \\text{Budget balance} & \\text{towards deficit} & \\text{towards surplus} \\\\ \\text{Used against} & \\text{recession, unemployment} & \\text{rising prices} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Fiscal policy is one of three toolkits. [[monetary-policy|Monetary policy]] changes interest rates, the money supply or the exchange rate, and is usually run by the central bank ({{lesson:4.3}}). [[supply-side-policy|Supply-side policy]] aims to raise the economy's capacity to produce ({{lesson:4.4}})."
+        },
+        {
+          "type": "text",
+          "text": "One measure can belong to two toolkits. Government spending on schools is fiscal policy, because it is spending. It is also supply-side policy, because it raises workers' skills."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a cut in interest rates expansionary fiscal policy. Interest rates are monetary policy; fiscal policy is only government spending and taxation."
+        },
+        {
+          "type": "example",
+          "id": "ex-define-fiscal",
+          "question": "Define fiscal policy. [2]",
+          "steps": [
+            "One mark is for the tools: changes in government spending and taxation.",
+            "The other mark is for the purpose: influencing total demand to reach the government's aims. Naming an aim makes the purpose clear."
+          ],
+          "answer": "Fiscal policy is the use of changes in government spending and taxation by a government to influence total demand, in order to achieve its macroeconomic aims, such as low unemployment or stable prices.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "changes in government spending and taxation; to influence total demand and achieve macroeconomic aims",
+            "requires": [
+              "government spending",
+              [
+                "taxation",
+                "taxes"
+              ],
+              "total demand",
+              [
+                "macroeconomic aims",
+                "aims"
+              ]
+            ],
+            "forbids": [
+              "interest rates",
+              "money supply"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-budget-stance",
+          "prompt": "Selvana's government changed its tax rates and spending plans between Year 1 and Year 2. Total income in the economy hardly changed, so the changes below come from these decisions. Which statement is correct?\n\n$\\begin{array}{l|c|c} \\text{Billion crowns} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Tax revenue} & 62 & 58 \\\\ \\text{Government spending} & 60 & 67 \\end{array}$",
+          "hint": "Work out revenue minus spending for each year, then ask which way each change pushes total demand.",
+          "options": [
+            {
+              "text": "expansionary: the budget moved from a surplus of 2 billion crowns to a deficit of 9 billion crowns",
+              "correct": true
+            },
+            {
+              "text": "contractionary: the budget moved from a surplus of 2 billion crowns to a deficit of 9 billion crowns",
+              "correct": false
+            },
+            {
+              "text": "expansionary: the budget moved from a deficit of 2 billion crowns to a surplus of 9 billion crowns",
+              "correct": false
+            },
+            {
+              "text": "contractionary: the budget moved from a deficit of 2 billion crowns to a surplus of 9 billion crowns",
+              "correct": false
+            }
+          ],
+          "explain": "Year 1: $62 - 60 = 2$, a surplus. Year 2: $58 - 67 = -9$, a deficit. Lower taxes and higher spending both add to total demand, so the policy is expansionary. Taking spending minus revenue flips both signs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "expansionary: the budget moved from a surplus of 2 billion crowns to a deficit of 9 billion crowns"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measures",
+      "heading": "The measures: taxes and government spending",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A government wants to put 5 billion dollars back into a weak economy. It could cut taxes, or build roads and schools. Both are fiscal measures, but they reach total demand through different spenders."
+        },
+        {
+          "type": "text",
+          "text": "Tax measures. A government can change the rate of income tax, or the amount people can earn before they pay any. It can change the [[tax|tax]] on firms' profits (corporation tax). It can change indirect taxes on spending, such as a sales tax or a tax on petrol."
+        },
+        {
+          "type": "text",
+          "text": "A cut in income tax leaves workers more [[disposable-income|disposable income]]. So households spend more, and [[consumption|consumption]] rises. Firms sell more, so they raise output and may hire more workers."
+        },
+        {
+          "type": "text",
+          "text": "A cut in corporation tax leaves firms more profit after tax. So they have more funds, and more reason, to buy new machinery and buildings. Investment rises, and investment is part of total demand."
+        },
+        {
+          "type": "text",
+          "text": "A cut in a sales tax lowers prices in the shops. So households can buy more with the same income, and consumption rises."
+        },
+        {
+          "type": "text",
+          "text": "Spending measures. A government can change what it spends on [[infrastructure|infrastructure]] such as roads and railways, on education and healthcare, on [[state-benefits|state benefits]] and pensions, on [[subsidy|subsidies]] to firms, and on defence."
+        },
+        {
+          "type": "text",
+          "text": "[[government-spending|Government spending]] is itself part of total demand, so a rise adds to it directly. The builders and nurses it employs earn wages and spend them, so other firms sell more too."
+        },
+        {
+          "type": "text",
+          "text": "Higher state benefits raise the disposable income of poorer households. They tend to spend most of any extra income, so consumption rises."
+        },
+        {
+          "type": "text",
+          "text": "Every fiscal measure also changes the budget balance. A tax cut lowers revenue and extra spending raises spending, so both push the balance down."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{Budget balance} = \\text{government revenue} - \\text{government spending} \\quad (\\text{a negative balance is a deficit})"
+        },
+        {
+          "type": "example",
+          "id": "ex-budget-package",
+          "question": "Delmora's government expects revenue of 84 billion dollars and spending of 90 billion dollars this year. To fight a recession, it cuts income tax, which lowers revenue by 3.5 billion dollars, and spends 4.2 billion dollars more on railways. Calculate the new budget balance. [2]",
+          "steps": [
+            "New revenue: $84 - 3.5 = 80.5$ billion dollars.",
+            "New spending: $90 + 4.2 = 94.2$ billion dollars.",
+            "Budget balance: $80.5 - 94.2 = -13.7$ billion dollars. The minus sign shows a deficit.",
+            "Check: the deficit was $90 - 84 = 6$ billion dollars, and the package adds $3.5 + 4.2 = 7.7$, so $6 + 7.7 = 13.7$."
+          ],
+          "answer": "$\\text{Budget balance} = -13.7 \\text{ billion dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(84-3.5)-(90+4.2)",
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-package-household",
+          "prompt": "Noor earns 30,000 dollars a year and pays income tax on all of it. Each year she buys 18,000 dollars of goods before sales tax, and she keeps buying the same goods. The government's budget changes both taxes, as the table shows. By how many dollars does the package change what Noor has left each year after both taxes? Use a minus sign if she is left with less.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Income tax rate} & 22\\% & 20\\% \\\\ \\text{Sales tax rate} & 10\\% & 15\\% \\end{array}$",
+          "hint": "Find how much less income tax she pays and how much more sales tax she pays, then combine them.",
+          "answer": {
+            "value": -300,
+            "tolerance": 0
+          },
+          "explain": "Income tax falls from $0.22 \\times 30\\,000 = 6600$ to $0.20 \\times 30\\,000 = 6000$ dollars, so she saves 600. Sales tax rises from $0.10 \\times 18\\,000 = 1800$ to $0.15 \\times 18\\,000 = 2700$ dollars, so she pays 900 more. Overall $600 - 900 = -300$: she is 300 dollars worse off. Counting only the income-tax cut gives +600, which misses the sales-tax rise pulling the other way.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.22-0.20)*30000-(0.15-0.10)*18000",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-cut",
+          "prompt": "The table shows Halvenia's budget plan. The government wants to bring its deficit down to 1.5 billion dollars. It will raise taxes to bring in 2.5 billion dollars more. By how many billion dollars must it cut its spending? Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c} & \\text{Billion dollars} \\\\ \\hline \\text{Tax revenue} & 61.3 \\\\ \\text{Government spending} & 68.5 \\end{array}$",
+          "hint": "Find the deficit now, then how much of it must go and how much the tax rise already removes.",
+          "answer": {
+            "value": 3.2,
+            "tolerance": 0
+          },
+          "explain": "The deficit is $68.5 - 61.3 = 7.2$ billion dollars. It must fall by $7.2 - 1.5 = 5.7$, and the tax rise covers 2.5, so spending must fall by $5.7 - 2.5 = 3.2$. Forgetting the target gives 4.7, which would balance the budget fully.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(68.5-61.3)-1.5-2.5",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-raises-demand",
+          "prompt": "Which change in a government's budget raises total demand?",
+          "hint": "For each change, ask whether households, firms or the government end up with more or less to spend.",
+          "options": [
+            {
+              "text": "raising state pensions",
+              "correct": true
+            },
+            {
+              "text": "raising the rate of sales tax",
+              "correct": false
+            },
+            {
+              "text": "cutting spending on school buildings",
+              "correct": false
+            },
+            {
+              "text": "raising the tax rate on company profits",
+              "correct": false
+            }
+          ],
+          "explain": "Higher pensions raise retired people's disposable income, so consumption rises. A higher sales tax raises prices, a cut in school building lowers government spending, and a higher profits tax leaves firms less to invest: all three are contractionary.",
+          "verify": {
+            "kind": "choice",
+            "truth": "raising state pensions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aims",
+      "heading": "How fiscal policy can help each aim",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two countries hold budget speeches on the same day. One is in a recession with 11% unemployment; the other has prices rising fast. Their ministers announce opposite policies, and both can be right."
+        },
+        {
+          "type": "text",
+          "text": "Fiscal policy reaches the aims in two ways. In the short run, it changes total demand. In the long run, spending on education, healthcare and infrastructure raises the quantity and quality of resources, so [[productive-capacity|productive capacity]] grows."
+        },
+        {
+          "type": "text",
+          "text": "Economic growth. Lower taxes or higher spending raise total demand, so firms produce more and real GDP rises, as long as there are idle resources. Spending on roads, schools and research raises capacity, so [[economic-growth|economic growth]] can last."
+        },
+        {
+          "type": "text",
+          "text": "Low unemployment. More total demand means firms need more workers, so [[cyclical-unemployment|cyclical unemployment]] falls. Spending on training and on information about vacancies can also cut other types of unemployment ({{lesson:4.6.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Low and stable inflation. Contractionary policy works against [[demand-pull-inflation|demand-pull inflation]]. Higher income tax cuts disposable income, and lower government spending cuts demand directly. Total demand grows more slowly, so firms find it harder to raise prices."
+        },
+        {
+          "type": "text",
+          "text": "Balance of payments stability. When a [[current-account|current account]] deficit comes from strong spending at home, higher taxes cut household spending, including spending on imports. Over time, subsidies and infrastructure that lower firms' costs can make exports more competitive."
+        },
+        {
+          "type": "text",
+          "text": "Redistribution of income. A [[progressive-tax|progressive]] income tax takes a larger percentage of higher incomes. State benefits and free education and healthcare help lower-income households most. Together they make incomes more equal."
+        },
+        {
+          "type": "text",
+          "text": "Environmental sustainability. Taxes on polluting goods, such as petrol or plastic packaging, raise their prices, so people buy less of them. Grants and spending on clean energy, home insulation and public transport make greener choices cheaper."
+        },
+        {
+          "type": "text",
+          "text": "Why fiscal policy may fall short. Time lags: a new railway takes years to plan and build. Information: the government may misjudge how strong the economy is. Leakages: some extra income is saved or spent on imports. Confidence: worried households may save a tax cut."
+        },
+        {
+          "type": "text",
+          "text": "Conflicts. Expansionary policy that cuts unemployment can push up inflation and worsen the current account ({{lesson:4.1}}). It also widens the budget deficit, so the government borrows more and may have to raise taxes later."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-environment",
+          "question": "Explain two fiscal policy measures that could help a government achieve environmental sustainability. [4]",
+          "steps": [
+            "Each measure earns 1 mark for naming it and 1 for explaining how it protects the environment.",
+            "Pick one tax and one kind of spending, so the two points are clearly different."
+          ],
+          "answer": "First, the government could put a tax on petrol and diesel. This raises their price, so people drive less or switch to cleaner transport, which cuts carbon emissions and air pollution.\n\nSecond, it could spend more on grants that pay part of the cost of solar panels and home insulation. Households then burn less fossil fuel for energy, so emissions fall and fewer finite resources are used up.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tax on petrol raises its price so people drive less and emissions fall; grants for solar panels and insulation cut fossil-fuel use so emissions fall and finite resources last",
+            "requires": [
+              "tax on petrol",
+              "raises their price",
+              "drive less",
+              [
+                "carbon emissions",
+                "emissions"
+              ],
+              "grants",
+              [
+                "solar panels",
+                "insulation"
+              ],
+              "fossil fuel",
+              "finite resources"
+            ],
+            "forbids": [
+              "interest rate",
+              "lowers their price"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-redistribution",
+          "question": "Analyse how fiscal policy can make the distribution of income more equal. [6]",
+          "steps": [
+            "Plan three chains: a more progressive tax, higher state benefits, free education and healthcare.",
+            "Write one link per sentence: the measure, what it does to someone's income, then what happens to the gap."
+          ],
+          "answer": "The government can make income tax more progressive, for example by raising the rate on the highest incomes. High earners then pay a larger percentage of their income in tax, so their disposable income falls. The gap between high and low disposable incomes narrows.\n\nIt can raise spending on state benefits, such as unemployment pay and pensions. This adds to the disposable income of the poorest households, who have little other income, so the gap narrows further.\n\nIt can spend more on free education and healthcare. Children from low-income families gain skills and stay healthier, so they can get better-paid jobs as adults. This reduces inequality in the long run.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more progressive income tax cuts high earners' disposable income; higher state benefits raise the poorest households' income; free education and healthcare give skills and better-paid jobs later",
+            "requires": [
+              "progressive",
+              "larger percentage",
+              "disposable income",
+              "gap",
+              "state benefits",
+              "poorest",
+              [
+                "education",
+                "healthcare"
+              ],
+              "skills",
+              "better-paid jobs"
+            ],
+            "forbids": [
+              "regressive tax narrows",
+              "cut the rate on the highest incomes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stance-scenario",
+          "prompt": "In Kalvia, prices are rising by 11% a year and almost everyone who wants a job has one. Which budget is its government most likely to announce?",
+          "hint": "Decide which aim is most at risk, then which way total demand needs to move.",
+          "options": [
+            {
+              "text": "higher taxes or lower spending, to reduce total demand",
+              "correct": true
+            },
+            {
+              "text": "lower taxes or higher spending, to reduce total demand",
+              "correct": false
+            },
+            {
+              "text": "higher taxes or lower spending, to raise output",
+              "correct": false
+            },
+            {
+              "text": "lower taxes or higher spending, to create more jobs",
+              "correct": false
+            }
+          ],
+          "explain": "With prices rising fast and few people out of work, inflation is the problem, so the government wants total demand to grow more slowly. Tax cuts and extra spending raise total demand, and there are few idle workers to create jobs for.",
+          "verify": {
+            "kind": "choice",
+            "truth": "higher taxes or lower spending, to reduce total demand"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-income-gap",
+          "prompt": "The table shows two households in Trevia before and after a budget. The poorer household pays no income tax. Disposable income is income before tax, minus tax, plus benefits. After the budget, how many times larger is the richer household's disposable income than the poorer one's? Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Richer: income before tax (crowns)} & 90{,}000 & 90{,}000 \\\\ \\text{Richer: share of income paid in tax} & 30\\% & 35\\% \\\\ \\text{Poorer: income before tax (crowns)} & 15{,}000 & 15{,}000 \\\\ \\text{Poorer: state benefits (crowns)} & 0 & 2{,}500 \\end{array}$",
+          "hint": "Find each household's disposable income after the budget, then divide the larger by the smaller.",
+          "answer": {
+            "value": 3.3,
+            "tolerance": 0
+          },
+          "explain": "Richer: $90\\,000 \\times 0.65 = 58\\,500$ crowns. Poorer: $15\\,000 + 2\\,500 = 17\\,500$ crowns. So $58\\,500 \\div 17\\,500 \\approx 3.3$, down from 4.2 before. Leaving out the benefit gives 3.9.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(90000*(1-0.35))/(15000+2500)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leakages",
+          "prompt": "Three governments each cut income tax by the same amount. The table shows what households in each country do with each extra 100 dollars of disposable income. Whatever they don't save or spend on imports, they spend on goods made in their own country. In which country does the tax cut raise total demand the most?\n\n$\\begin{array}{l|c|c} \\text{Country} & \\text{Saved (dollars)} & \\text{Spent on imports (dollars)} \\\\ \\hline \\text{Aldon} & 4 & 54 \\\\ \\text{Cassel} & 12 & 20 \\\\ \\text{Dorvan} & 44 & 6 \\end{array}$",
+          "hint": "Decide which uses of the extra income add to total demand, then compare the countries.",
+          "options": [
+            {
+              "text": "Cassel",
+              "correct": true
+            },
+            {
+              "text": "Aldon",
+              "correct": false
+            },
+            {
+              "text": "Dorvan",
+              "correct": false
+            }
+          ],
+          "explain": "Total demand is spending on the country's own output, so saving and imports both leak out. Per 100 dollars: Aldon $100 - 4 - 54 = 42$, Cassel $100 - 12 - 20 = 68$, Dorvan $100 - 44 - 6 = 50$. Aldon saves least, but more than half goes on imports; Dorvan buys fewest imports, but saves 44.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Cassel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 (d) can ask whether a fiscal measure will help one aim, or harm another. A full answer gives the case for, the case against, then a judgement that says what the answer depends on."
+        },
+        {
+          "type": "text",
+          "text": "The case that a measure works is its chain: the tax or spending change, then disposable income or spending, then total demand, then output, jobs or prices. Spending on skills and infrastructure adds a long-run chain through capacity."
+        },
+        {
+          "type": "text",
+          "text": "The case against comes from the limits: the change may be too small, time lags delay it, some income leaks into savings and imports, low confidence blunts it, and it may clash with another aim. A wider deficit has an opportunity cost: more borrowing now, or higher taxes later."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The state of the economy (recession or boom, spare capacity). Which measure is used. Its size. How it is paid for. The time period. Name the one or two that matter most."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-contractionary-growth",
+          "question": "Discuss whether or not contractionary fiscal policy will reduce a country's economic growth rate. [8]",
+          "steps": [
+            "Plan: for (higher taxes and lower spending cut total demand, so output falls; cuts to capital spending slow capacity); against (in a boom the cut mainly lowers inflation; steadier prices and a smaller deficit support investment); judgement (depends on the state of the economy and which measures are cut).",
+            "Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
+          ],
+          "answer": "Case for (analysis). Contractionary fiscal policy means higher taxes or lower government spending. A rise in income tax cuts households' disposable income, so consumption falls. Lower government spending cuts demand directly, and firms that supplied the government sell less. Total demand falls, so firms cut output and may lay off workers, and real GDP grows more slowly. If the cuts fall on roads, schools and training, productive capacity also grows more slowly, so growth is lower in the long run too.\n\nCase against (analysis). However, in a boom with little spare capacity, extra demand was mainly raising prices, not output. Cutting total demand then lowers inflation with little loss of real output. Steadier prices make it easier for firms to plan, so they may invest more. A smaller budget deficit means less government borrowing, so taxes may not need to rise later, which can lift business confidence. If spending on education and infrastructure is protected, capacity keeps growing.\n\nJudgement (evaluation). It depends on the state of the economy and on which measures are cut. In a recession, contractionary fiscal policy is likely to cut growth sharply. In a boom, with capital spending protected, it may slow growth only slightly in the short run and support steadier growth in the long run.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: higher taxes cut disposable income and consumption, lower spending cuts demand, total demand falls, output falls, capital cuts slow capacity; against: in a boom with little spare capacity the cut mainly lowers inflation, steadier prices and a smaller deficit support investment and confidence; judgement: depends on state of the economy and which measures are cut",
+            "requires": [
+              "higher taxes",
+              "disposable income",
+              "consumption falls",
+              "total demand falls",
+              "cut output",
+              "productive capacity",
+              "However",
+              "spare capacity",
+              "inflation",
+              "invest more",
+              "Judgement",
+              "depends",
+              "recession",
+              "boom"
+            ],
+            "forbids": [
+              "total demand rises",
+              "means lower taxes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-funding",
+          "prompt": "Four governments each spend 3 billion dollars more on new roads. The table shows how each pays for it. In which country is the extra spending likely to raise total demand the least?\n\n$\\begin{array}{l|l} \\text{Country} & \\text{How the roads are paid for} \\\\ \\hline \\text{Arvia} & \\text{income tax is raised to bring in the same amount} \\\\ \\text{Belmar} & \\text{the government borrows from banks at home} \\\\ \\text{Corin} & \\text{the government uses a surplus saved in earlier years} \\\\ \\text{Dalby} & \\text{the government borrows from lenders abroad} \\end{array}$",
+          "hint": "For each country, trace where the money comes from and what that does to other spending now.",
+          "options": [
+            {
+              "text": "Arvia",
+              "correct": true
+            },
+            {
+              "text": "Belmar",
+              "correct": false
+            },
+            {
+              "text": "Corin",
+              "correct": false
+            },
+            {
+              "text": "Dalby",
+              "correct": false
+            }
+          ],
+          "explain": "In Arvia the tax rise cuts households' disposable income, so their consumption falls and offsets much of the extra spending. In the other three, nobody's income is cut now, so total demand rises by more. Borrowing at home may leave banks a little less to lend to others, but that is a far smaller offset.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Arvia"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-analysis-sentence",
+          "prompt": "A student is answering: Discuss whether or not raising the tax on company profits will reduce income inequality. Which sentence is developed analysis rather than a bare statement?",
+          "hint": "Developed analysis links a cause to an effect through at least one step.",
+          "options": [
+            {
+              "text": "Higher profits tax cuts the income shareholders receive, and they tend to be richer, so the income gap narrows.",
+              "correct": true
+            },
+            {
+              "text": "Higher profits tax is a change in taxation, so it counts as one type of fiscal policy measure.",
+              "correct": false
+            },
+            {
+              "text": "Higher profits tax will reduce inequality, and this is the main reason governments decide to use it.",
+              "correct": false
+            },
+            {
+              "text": "Higher profits tax brings some advantages and some disadvantages for different groups in the economy.",
+              "correct": false
+            }
+          ],
+          "explain": "It traces the tax to lower income for richer shareholders, then to a narrower gap. The second is true but doesn't answer the question, the third asserts the result with no link, and the fourth names no effect.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Higher profits tax cuts the income shareholders receive, and they tend to be richer, so the income gap narrows."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fiscal policy: changes in government spending and taxation to influence total demand and achieve the macroeconomic aims. Expansionary = lower taxes and/or higher spending; contractionary = higher taxes and/or lower spending."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Other things equal, expansionary fiscal policy moves the budget balance towards a deficit (or a smaller surplus) and contractionary policy towards a surplus (or a smaller deficit)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Chain: income tax cut → more disposable income → more consumption → total demand rises → firms raise output and hire, if there are idle resources. Spending on roads, schools and training also raises productive capacity in the long run."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Aims: expansionary for growth and lower cyclical unemployment; contractionary against demand-pull inflation and a current account deficit caused by strong spending at home; progressive taxes and benefits for redistribution; taxes on polluting goods and green spending for sustainability."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Whether fiscal policy works depends on the state of the economy, the size of the change, time lags, leakages into savings and imports, confidence and how it is paid for."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling interest-rate changes fiscal policy. Fiscal policy is only government spending and taxation; interest rates, the money supply and the exchange rate are monetary policy.",
+    "Saying expansionary fiscal policy reduces a budget deficit. Lower taxes and higher spending widen a deficit, or shrink a surplus, other things equal.",
+    "Writing that a tax rise raises total demand because the government has more to spend. On its own a tax rise cuts disposable income, so it is contractionary.",
+    "Stopping at \"total demand rises\". Paper 2 rewards each link: disposable income or spending, total demand, then output, jobs or prices.",
+    "Defining fiscal policy by its tools alone. Add its purpose, influencing total demand to reach the aims, for the second mark."
+  ],
+  "examTips": [
+    "Identify two fiscal policy measures (2 marks): government spending and taxation, or two kinds of either. The November 2025 scheme looked at only the first three answers, so give two clear ones.",
+    "Analyse how fiscal policy can … (6 marks): recent mark schemes give a mark for each link, from the measure through total demand to firms' output and jobs. Write two or three chains, one link per sentence.",
+    "Discuss (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards. The June 2024 scheme gave no credit for simply reversing the 'might' points on the 'might not' side, so bring new reasons."
+  ],
+  "readingMinutes": 29
+}

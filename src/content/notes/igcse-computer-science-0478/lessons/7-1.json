@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.1",
+  "slug": "program-development-life-cycle",
+  "title": "The program development life cycle",
+  "level": "0478",
+  "topic": 7,
+  "summary": "Every program is made in the four stages of the [[program-development-life-cycle|program development life cycle]]: find out what it must do, plan it, write it, then check it. Each stage has its own tasks, and Paper 2 asks you to name the stages in order, describe them and match tasks to them.",
+  "goals": [
+    {
+      "text": "Name the four stages of the [[program-development-life-cycle|program development life cycle]] in order, and say which stage a task belongs to.",
+      "bullets": [
+        "7.1-1"
+      ]
+    },
+    {
+      "text": "Describe the [[analysis|analysis]] stage: identifying the problem and its requirements, and simplifying the problem.",
+      "bullets": [
+        "7.1-1"
+      ]
+    },
+    {
+      "text": "Apply [[abstraction|abstraction]] and [[decomposition|decomposition]] to a new problem.",
+      "bullets": [
+        "7.1-1"
+      ]
+    },
+    {
+      "text": "Describe the [[design|design]] stage and the three ways a design is set out: structure diagrams, flowcharts and pseudocode.",
+      "bullets": [
+        "7.1-1"
+      ]
+    },
+    {
+      "text": "Describe the [[coding|coding]] stage with iterative [[testing|testing]], and the testing stage with test data.",
+      "bullets": [
+        "7.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "program development life cycle",
+    "analysis design coding testing",
+    "stages of developing a program",
+    "what is abstraction",
+    "decomposition in computer science",
+    "iterative testing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-tables-needed",
+      "prompt": "A café's tables each seat 4 people. A group of 18 friends arrives. How many tables are needed so that everyone has a seat? Give a whole number.",
+      "hint": "Work out how many tables the group fills completely, then deal with anyone left over.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "18 ÷ 4 is 4 remainder 2. Four tables seat 16 people, so the 2 left over need a fifth table. An answer of 4 leaves two friends standing.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "ceiling(18/4)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-parking-output",
+      "prompt": "A parking meter program reads how many hours a driver wants to stay and shows the price to pay. Which of these is the program's output?",
+      "hint": "Sort each part into input, processing, output or storage.",
+      "options": [
+        {
+          "text": "the price shown on the screen",
+          "correct": true
+        },
+        {
+          "text": "the hours the driver types in",
+          "correct": false
+        },
+        {
+          "text": "the rule used to work out the price",
+          "correct": false
+        },
+        {
+          "text": "the list of prices kept in the meter",
+          "correct": false
+        }
+      ],
+      "explain": "The output is what the program gives back: the price on the screen. The hours typed in are input, the rule is processing, and the list of prices is storage.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the price shown on the screen"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stages-analysis",
+      "heading": "The four stages and analysis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before you build a garden shed, you find out what it must hold, draw a plan, build it, then check that the door shuts. Programs are made in the same order."
+        },
+        {
+          "type": "definition",
+          "term": "program development life cycle",
+          "statement": "The stages followed to develop a program. In 0478 there are four, in this order: analysis, design, coding and testing.",
+          "plain": "Find out, plan, build, check."
+        },
+        {
+          "type": "figure",
+          "id": "7-1-four-stages",
+          "alt": "Four rounded boxes in a row from left to right, each joined to the next by an arrow pointing right. Box 1, Analysis: identify the problem and requirements; abstraction; decomposition. Box 2, Design: decomposition; structure diagrams; flowcharts; pseudocode. Box 3, Coding: write the program code; iterative testing. Box 4, Testing: test the finished program using test data.",
+          "caption": "Learn the four stages in order, with the tasks in each box. Errors found in testing are fixed in the code, and the program is tested again."
+        },
+        {
+          "type": "text",
+          "text": "Exam questions give a task and ask for its stage, or name a stage and ask for its tasks. So learn the tasks in each box, not just the four names."
+        },
+        {
+          "type": "text",
+          "text": "This lesson follows one problem through the [[program-development-life-cycle|program development life cycle]]. A school wants a program that tells a trip organiser how many minibuses to book. Each minibus seats 16 pupils."
+        },
+        {
+          "type": "definition",
+          "term": "analysis",
+          "statement": "The first stage, in which the problem and its requirements are identified: what the finished program must do. Abstraction and decomposition are used to understand the problem.",
+          "plain": "Work out exactly what the program must do."
+        },
+        {
+          "type": "text",
+          "text": "In [[analysis|analysis]], identifying the requirements means writing down exactly what the program must do. For the minibus program: read the number of pupils, accept only 1 to 200, and output how many minibuses give every pupil a seat."
+        },
+        {
+          "type": "definition",
+          "term": "abstraction",
+          "statement": "Removing the details of a problem that are not relevant to solving it, and keeping only the details that are needed. This gives a simpler version of the problem.",
+          "plain": "Ignore what doesn't matter."
+        },
+        {
+          "type": "text",
+          "text": "For the minibus program, the pupils' names, the trip's destination and the colour of the minibuses don't change the answer. [[abstraction|Abstraction]] removes them. The number of pupils and the 16 seats per minibus are kept."
+        },
+        {
+          "type": "definition",
+          "term": "decomposition",
+          "statement": "Splitting a problem into smaller sub-problems, each of which is simpler to understand and to solve. A problem is often decomposed into its inputs, processes, outputs and storage.",
+          "plain": "Split a big problem into small ones."
+        },
+        {
+          "type": "text",
+          "text": "[[decomposition|Decomposition]] of the minibus problem: the input is the number of pupils, the process shares the pupils between minibuses, and the output is the number of minibuses. Nothing needs to be stored. You'll decompose larger systems in {{lesson:7.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-analysis-minibus",
+          "question": "Describe what happens in the analysis stage for the minibus program. [3]",
+          "steps": [
+            "The programmer identifies the problem and lists its requirements.",
+            "Abstraction removes details that don't affect the answer and keeps those that do.",
+            "Decomposition splits the problem into its inputs, processes and outputs."
+          ],
+          "answer": "The programmer identifies the problem and lists its requirements: the program must read the number of pupils, accept 1 to 200, and output enough minibuses to seat everyone. Abstraction removes details that don't affect the answer, such as the pupils' names, and keeps the number of pupils and the 16 seats per minibus. Decomposition splits the problem into smaller parts: the input is the number of pupils, the process works out the minibuses, and the output is the number of minibuses.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "requirements identified; abstraction removes irrelevant details and keeps needed ones; decomposition into inputs, processes, outputs",
+            "requires": [
+              "requirements",
+              "abstraction",
+              [
+                "removes",
+                "removing"
+              ],
+              "decomposition",
+              [
+                "smaller parts",
+                "inputs"
+              ]
+            ],
+            "forbids": [
+              "flowchart",
+              "pseudocode",
+              "structure diagram"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-next-stage",
+          "prompt": "A sports club has listed what its new score-keeping app must do. It has also decided which details about its players the app can ignore. Which stage of the program development life cycle should the club move on to next?",
+          "hint": "Work out which stage the club's two tasks belong to, then use the order of the stages.",
+          "options": [
+            {
+              "text": "design, where the solution is planned",
+              "correct": true
+            },
+            {
+              "text": "coding, where the program is written",
+              "correct": false
+            },
+            {
+              "text": "testing, where the program is run with test data",
+              "correct": false
+            },
+            {
+              "text": "analysis, where the problem is identified",
+              "correct": false
+            }
+          ],
+          "explain": "Listing requirements and ignoring details (abstraction) are analysis tasks, so analysis is finished and design comes next. Coding skips the plan: code written with no design is harder to get right. Analysis is the stage the club has just done.",
+          "verify": {
+            "kind": "choice",
+            "truth": "design, where the solution is planned"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-abstraction-detail",
+          "prompt": "A program will warn a gardener when a plant pot needs water, using readings from a soil-moisture sensor. During analysis, which detail would abstraction remove?",
+          "hint": "For each detail, ask whether the program's warning would change without it.",
+          "options": [
+            {
+              "text": "the colour of the plant pot",
+              "correct": true
+            },
+            {
+              "text": "the reading that counts as dry soil",
+              "correct": false
+            },
+            {
+              "text": "how often the sensor takes a reading",
+              "correct": false
+            },
+            {
+              "text": "the message shown to the gardener",
+              "correct": false
+            }
+          ],
+          "explain": "Abstraction removes only details that don't affect the solution. The pot's colour never changes when the warning appears. The dry-soil reading decides when to warn, the reading interval decides when the program checks, and the message is the output itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the colour of the plant pot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "heading": "The design stage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An architect draws plans before any brick is laid, because a mistake on paper is cheaper to fix than one in a wall. Programmers plan in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "design",
+          "statement": "The second stage, in which the solution is planned before any code is written. The problem is decomposed into sub-problems, and the solution is set out using structure diagrams, flowcharts and pseudocode.",
+          "plain": "Plan the solution before writing code."
+        },
+        {
+          "type": "definition",
+          "term": "algorithm",
+          "statement": "A sequence of precise steps that solves a problem. It can be written as a flowchart, in pseudocode or in program code.",
+          "plain": "Step-by-step instructions that solve a problem."
+        },
+        {
+          "type": "text",
+          "text": "In [[design|design]], three methods set out the solution."
+        },
+        {
+          "type": "text",
+          "text": "[[structure-diagram|Structure diagram]]. Shows how a system is decomposed into [[sub-system|sub-systems]], level by level. It doesn't show the order in which the steps run."
+        },
+        {
+          "type": "text",
+          "text": "[[flowchart|Flowchart]]. Shows the steps of an [[algorithm|algorithm]] and its decisions, in order, as standard symbols joined by flow lines ({{lesson:7.3}})."
+        },
+        {
+          "type": "text",
+          "text": "[[pseudocode|Pseudocode]]. Writes the steps in order as structured, code-like statements, in the layout exam papers use ({{lesson:7.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Decomposition happens in both analysis and design. In analysis it splits the problem so you understand it. In design it splits the solution into sub-systems that can each be planned and coded."
+        },
+        {
+          "type": "figure",
+          "id": "7-1-minibus-structure",
+          "alt": "Structure diagram. The top box, Minibus planner, is joined by lines to three boxes below it, from left to right: Input pupils, Work out minibuses and Output result. Input pupils is joined to two boxes below it: Read the number, and Check it is 1 to 200. Work out minibuses is joined to two boxes below it: Divide by 16, and Add 1 if any are left over. Output result has no boxes below it.",
+          "caption": "The minibus planner decomposed into sub-systems. {{lesson:7.2}} shows how to draw these."
+        },
+        {
+          "type": "text",
+          "text": "The same design in pseudocode sets out every step in order. `DIV(35, 16)` gives 2, the whole number of times 16 goes into 35. `MOD(35, 16)` gives 3, the remainder ({{lesson:8.1.4}}). The REPEAT loop asks again until the number is from 1 to 200."
+        },
+        {
+          "type": "code",
+          "id": "code-minibus",
+          "pseudocode": "DECLARE Pupils : INTEGER\nDECLARE Buses : INTEGER\nREPEAT\n    INPUT Pupils\nUNTIL Pupils >= 1 AND Pupils <= 200\nBuses ← DIV(Pupils, 16)\nIF MOD(Pupils, 16) > 0\n  THEN\n    Buses ← Buses + 1\nENDIF\nOUTPUT \"Minibuses: \", Buses",
+          "caption": "The minibus planner's design in pseudocode."
+        },
+        {
+          "type": "text",
+          "text": "Here is a trace of the design with the inputs 0, then 35. The 0 is rejected, so the loop reads again. 35 gives 2 full minibuses with 3 pupils left over, so the IF adds a third."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Pupils} & \\text{Buses} & \\text{OUTPUT} \\\\ \\hline 0 &  &  \\\\ 35 & 2 &  \\\\  & 3 & \\text{\"Minibuses: 3\"} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-why-pseudocode",
+          "question": "The designer of the minibus planner has drawn the structure diagram above. Explain why they also write the design in pseudocode before coding starts. [3]",
+          "steps": [
+            "A structure diagram shows the sub-systems, but not the order the steps run in.",
+            "Pseudocode gives every step in order, with its decisions and loops.",
+            "Each line can then be turned into program code."
+          ],
+          "answer": "The structure diagram shows only how the planner is split into sub-systems, not the order in which the steps run. Pseudocode sets out every step in order, including the decision to add a minibus when pupils are left over and the loop that asks again for the number. Each line of pseudocode can then be turned into program code in the coding stage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "structure diagram shows sub-systems but not order; pseudocode gives each step in order with decisions and loops; lines turned into program code",
+            "requires": [
+              "sub-systems",
+              [
+                "not the order",
+                "no order"
+              ],
+              "in order",
+              "decision",
+              "program code"
+            ],
+            "forbids": [
+              "structure diagram shows the order",
+              "structure diagram shows every step"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-design-run",
+          "prompt": "The minibus design is run, and the user types 250, then 64. What does it output?",
+          "hint": "Follow the REPEAT loop for each value typed, then the DIV, MOD and IF lines.",
+          "options": [
+            {
+              "text": "Minibuses: 4",
+              "correct": true
+            },
+            {
+              "text": "Minibuses: 16",
+              "correct": false
+            },
+            {
+              "text": "Minibuses: 5",
+              "correct": false
+            },
+            {
+              "text": "Minibuses: 15",
+              "correct": false
+            }
+          ],
+          "explain": "250 is above 200, so the loop asks again. 64 is accepted: DIV(64, 16) = 4 and MOD(64, 16) = 0, so no minibus is added. 16 comes from accepting 250 (15 full minibuses and 10 pupils left over); 5 adds a minibus even when nobody is left over.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-minibus",
+            "input": "250\n64"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-library-stage",
+          "prompt": "A library wants a program that works out the fine for a late book. Which of these tasks happens in the design stage?",
+          "hint": "Decide what each task produces: requirements, a plan, working code or test results.",
+          "options": [
+            {
+              "text": "drawing a flowchart of how the fine is worked out",
+              "correct": true
+            },
+            {
+              "text": "asking the librarian how fines are charged",
+              "correct": false
+            },
+            {
+              "text": "typing the fine calculation into an editor and running it",
+              "correct": false
+            },
+            {
+              "text": "running the finished program with a list of test returns",
+              "correct": false
+            }
+          ],
+          "explain": "Drawing a flowchart is planning, done before anyone writes code, so it belongs to design. Asking the librarian identifies the requirements, which is analysis. Typing and running the calculation is coding, and running the finished program with test data is testing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "drawing a flowchart of how the fine is worked out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coding-testing",
+      "heading": "Coding and testing",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cook tastes the sauce while making it, then tastes the whole meal before serving it. Programs are checked both ways too."
+        },
+        {
+          "type": "definition",
+          "term": "coding",
+          "statement": "The third stage, in which the design is written as program code in a programming language. Each part is tested as soon as it is written (iterative testing), and errors are fixed before the next part is added.",
+          "plain": "Write the program, testing as you go."
+        },
+        {
+          "type": "text",
+          "text": "Iterative testing means test, fix, test again, one small part at a time. An error is easier to find when only a few new lines could have caused it."
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 shows code as pseudocode, so this lesson does too. In the [[coding|coding]] stage the programmer types it in a language such as Python."
+        },
+        {
+          "type": "text",
+          "text": "The programmer codes the calculation part first and tests it before adding the input check. Their first attempt leaves out the IF from the design."
+        },
+        {
+          "type": "code",
+          "id": "code-minibus-draft",
+          "pseudocode": "DECLARE Pupils : INTEGER\nDECLARE Buses : INTEGER\nINPUT Pupils\nBuses ← DIV(Pupils, 16)\nOUTPUT \"Minibuses: \", Buses",
+          "caption": "First attempt at the calculation part."
+        },
+        {
+          "type": "example",
+          "id": "ex-draft-35",
+          "question": "The programmer tests the first attempt with 35 pupils. What does it output?",
+          "steps": [
+            "`DIV(35, 16)` is 2, so Buses becomes 2.",
+            "Nothing adds a minibus for the 3 pupils left over, because the IF is missing.",
+            "The requirement needs 3 minibuses, so the test fails. This is a [[logic-error|logic error]], found while coding ({{lesson:7.10}}).",
+            "The programmer adds the IF from the design, runs the test with 35 again and gets Minibuses: 3, then moves on to the next part."
+          ],
+          "answer": "It outputs Minibuses: 2",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-minibus-draft",
+            "input": "35"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-draft-reveal",
+          "prompt": "Which of these test values would also show the error in the first attempt?",
+          "hint": "For each value, compare what the first attempt outputs with the number of minibuses really needed.",
+          "options": [
+            {
+              "text": "70 pupils",
+              "correct": true
+            },
+            {
+              "text": "48 pupils",
+              "correct": false
+            },
+            {
+              "text": "64 pupils",
+              "correct": false
+            },
+            {
+              "text": "32 pupils",
+              "correct": false
+            }
+          ],
+          "explain": "70 is 4 × 16 + 6, so the first attempt outputs 4 and leaves 6 pupils without a seat: 5 are needed. 48, 64 and 32 are exact multiples of 16, so DIV alone gives the right answer and the error stays hidden.",
+          "verify": {
+            "kind": "choice",
+            "truth": "70 pupils"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "testing",
+          "statement": "The fourth stage, in which the whole program is run with test data. Each actual result is compared with the expected result, to check the program meets its requirements and rejects invalid data.",
+          "plain": "Run the finished program to prove it works."
+        },
+        {
+          "type": "text",
+          "text": "[[test-data|Test data]] is chosen before [[testing|testing]], each value with its expected result ({{lesson:7.8}} covers the types). Here is part of a test plan for the minibus planner."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l} \\text{Test data} & \\text{Type} & \\text{Expected result} \\\\ \\hline 35 & \\text{normal} & \\text{Minibuses: 3} \\\\ 48 & \\text{normal} & \\text{Minibuses: 3} \\\\ 1 & \\text{extreme} & \\text{Minibuses: 1} \\\\ 0 & \\text{boundary} & \\text{rejected; asked again} \\\\ 250 & \\text{abnormal} & \\text{rejected; asked again} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "If an actual result differs from the expected one, the error is fixed in the code and the program is tested again."
+        },
+        {
+          "type": "check",
+          "id": "check-plan-200",
+          "prompt": "Complete the test plan. The tester adds a row for 200 pupils. What is the expected result?",
+          "hint": "Check whether 200 passes the REPEAT condition, then work through DIV, MOD and the IF.",
+          "options": [
+            {
+              "text": "Minibuses: 13",
+              "correct": true
+            },
+            {
+              "text": "Minibuses: 12",
+              "correct": false
+            },
+            {
+              "text": "Minibuses: 12.5",
+              "correct": false
+            },
+            {
+              "text": "no output, as 200 is rejected",
+              "correct": false
+            }
+          ],
+          "explain": "200 passes `Pupils <= 200`, so it is accepted: it is the largest value allowed, the other extreme value. DIV(200, 16) = 12 and MOD(200, 16) = 8, so one more minibus is added. 12 forgets the 8 pupils left over, 12.5 divides with / instead of DIV, and rejecting 200 misreads <= as <.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-minibus",
+            "input": "200"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-if",
+          "prompt": "A second programmer writes a different IF line in the minibus design. Their test results are below. $\\begin{array}{c|l} \\text{Test data} & \\text{Actual result} \\\\ \\hline 35 & \\text{Minibuses: 3} \\\\ 48 & \\text{Minibuses: 4} \\\\ 1 & \\text{Minibuses: 1} \\end{array}$ Which IF line did they write?",
+          "hint": "Work through each IF line with all three test values, and compare what it outputs with the actual results.",
+          "options": [
+            {
+              "text": "IF MOD(Pupils, 16) >= 0",
+              "correct": true
+            },
+            {
+              "text": "IF DIV(Pupils, 16) > 0",
+              "correct": false
+            },
+            {
+              "text": "IF MOD(Pupils, 16) > 0",
+              "correct": false
+            },
+            {
+              "text": "IF MOD(Pupils, 16) = 0",
+              "correct": false
+            }
+          ],
+          "explain": "A remainder is never negative, so `MOD(Pupils, 16) >= 0` is always true and a minibus is always added: 3, 4, 1. `DIV(Pupils, 16) > 0` gives 0 for 1 pupil, as DIV(1, 16) is 0. The design's `> 0` gives 3 for 48, and `= 0` gives 2 for 35.",
+          "verify": {
+            "kind": "choice",
+            "truth": "IF MOD(Pupils, 16) >= 0"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-iterative-vs-final",
+          "question": "Explain the difference between the iterative testing done in the coding stage and the testing stage. [4]",
+          "steps": [
+            "When: while the program is being written, whereas the testing stage comes after it is finished.",
+            "How much: one small part at a time, whereas the testing stage runs the complete program.",
+            "Iterative testing: each error is fixed straight away, before the next part is coded.",
+            "Testing stage: planned test data with expected results checks the whole program against its requirements."
+          ],
+          "answer": "Iterative testing is done while the program is being written, whereas the testing stage comes after the whole program is finished. Iterative testing runs one small part at a time, whereas the testing stage runs the complete program. In iterative testing each error is fixed straight away, before the next part is coded, so it is easy to find. The testing stage uses planned test data with expected results, to check the whole program meets its requirements.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "iterative: during coding, one part at a time, errors fixed straight away; testing stage: after completion, whole program, test data with expected results against requirements",
+            "requires": [
+              "while the program is being written",
+              "whole program is finished",
+              "one small part",
+              "complete program",
+              "test data",
+              "expected results",
+              "requirements"
+            ],
+            "forbids": [
+              "testing only happens at the end"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The program development life cycle in 0478 has four stages, in order: analysis, design, coding, testing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Analysis: identify the problem and its requirements, abstraction, decomposition. Design: decomposition, structure diagrams, flowcharts, pseudocode. Coding: write the program code, with iterative testing. Testing: test the finished program using test data and expected results."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Abstraction removes details that don't affect the solution and keeps the ones that do. Decomposition breaks a problem into smaller parts, such as its inputs, processes, outputs and storage."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A structure diagram shows how a system is split into sub-systems, not the order of the steps. A flowchart or pseudocode shows the steps in order."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Iterative testing tests each part while the program is being coded. The testing stage runs the whole finished program with test data and compares actual results with expected results."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting flowcharts or pseudocode in the analysis stage. They plan the solution, so they belong to design; analysis identifies the problem and its requirements.",
+    "Calling the stage that finds and fixes errors \"evaluation\". In 0478 it is testing: the program is run with test data, and errors are fixed and tested again.",
+    "Mixing up abstraction and decomposition. Abstraction removes details that don't matter; decomposition splits the problem into smaller parts.",
+    "Giving decomposition, pseudocode or a flowchart as a stage. They are tasks or methods inside a stage; the four stages are analysis, design, coding and testing.",
+    "Thinking a program is only tested at the end. Each part is also tested while it is coded (iterative testing).",
+    "Saying a structure diagram shows the order of the steps. It shows how the system is split into sub-systems; a flowchart or pseudocode shows the order."
+  ],
+  "examTips": [
+    "\"Identify\" stages or tasks (Paper 2): give the names only, such as analysis, design, testing. If the question names one stage and asks for the others, don't repeat the one it names.",
+    "\"Describe\" a stage (Paper 2): one task per sentence. For analysis: requirements, abstraction, decomposition. For design: decomposition, structure diagrams, flowcharts, pseudocode.",
+    "Matching descriptions to stages (Paper 2): ask what each description produces, such as requirements, a plan, code or test results. Some lists include a stage outside the four, such as evaluation, that is not used."
+  ],
+  "readingMinutes": 23
+}

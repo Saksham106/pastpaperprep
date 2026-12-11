@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "3.6.1",
+  "slug": "costs-of-production",
+  "title": "Costs of production",
+  "level": "0455",
+  "topic": 3,
+  "summary": "A firm's [[total-cost|total cost]] splits into [[fixed-cost|fixed costs]], such as [[rent|rent]], that stay the same whatever it produces, and [[variable-cost|variable costs]], such as raw materials, that rise with output. Divide each by output and you get a cost per unit. You'll calculate all six costs, draw the cost curves and see why making more usually lowers the cost of each unit, up to a point.",
+  "goals": [
+    {
+      "text": "Define fixed cost, variable cost and total cost, and give an example of each.",
+      "bullets": [
+        "3.6.1-1"
+      ]
+    },
+    {
+      "text": "Define the three average costs (ATC, AFC and AVC) as costs per unit of output.",
+      "bullets": [
+        "3.6.1-1"
+      ]
+    },
+    {
+      "text": "Calculate all six costs from tables, and work back from an average cost to a total.",
+      "bullets": [
+        "3.6.2-1"
+      ]
+    },
+    {
+      "text": "Draw and read total and average cost curves, and explain how each one changes as output rises.",
+      "bullets": [
+        "3.6.2-2"
+      ]
+    },
+    {
+      "text": "Discuss whether a firm should turn a fixed cost into a variable one.",
+      "bullets": [
+        "3.6.1-1",
+        "3.6.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "3.4.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "fixed and variable costs",
+    "average cost calculation",
+    "AFC AVC ATC",
+    "cost curves",
+    "total cost formula",
+    "cost per unit"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-field-payment",
+      "prompt": "A café pays a farmer each month for the use of a field where its customers park. In economics, which factor reward is this payment?",
+      "hint": "Decide which factor of production a field is.",
+      "options": [
+        {
+          "text": "rent, the reward to land",
+          "correct": true
+        },
+        {
+          "text": "interest, the reward to capital",
+          "correct": false
+        },
+        {
+          "text": "wages, the reward to labour",
+          "correct": false
+        },
+        {
+          "text": "profit, the reward to enterprise",
+          "correct": false
+        }
+      ],
+      "explain": "A field is a natural resource, so it is land, and the reward to land is rent. Interest is paid for borrowed money used to buy capital goods, not for a field. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "rent, the reward to land"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cost-per-loaf",
+      "prompt": "A bakery makes 500 loaves a day for a total cost of 400 dollars. What does each loaf cost to make?",
+      "hint": "Cost per unit compares the cost with the number of units made.",
+      "options": [
+        {
+          "text": "$0.80$ dollars",
+          "correct": true
+        },
+        {
+          "text": "$1.25$ dollars",
+          "correct": false
+        },
+        {
+          "text": "$8.00$ dollars",
+          "correct": false
+        }
+      ],
+      "explain": "Cost per unit = total cost ÷ output = 400 ÷ 500 = 0.80 dollars. Dividing 500 by 400 gives 1.25, which is loaves per dollar, not dollars per loaf; 8.00 drops a zero from the output. Revise it in {{lesson:3.4.3}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "400/500",
+        "dp": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fixed-variable",
+      "heading": "Fixed, variable and total cost",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kestrel Prints, a small T-shirt printer, pays 450 dollars a week for its workshop, its insurance and the lease on its printing machine. It pays this whether it prints no T-shirts or 250. Blank T-shirts and ink cost more the more it prints."
+        },
+        {
+          "type": "definition",
+          "term": "fixed cost (FC)",
+          "statement": "A cost that does not change when output changes and must be paid even when output is zero, such as rent on premises.",
+          "plain": "A cost you pay whether you make nothing or a lot."
+        },
+        {
+          "type": "definition",
+          "term": "variable cost (VC)",
+          "statement": "A cost that changes with output: it rises as more is produced and is zero when nothing is produced, such as raw materials.",
+          "plain": "A cost that grows with every extra unit you make."
+        },
+        {
+          "type": "definition",
+          "term": "total cost (TC)",
+          "statement": "All the costs of producing a given output in a period: fixed cost plus variable cost.",
+          "plain": "Everything the firm spends to make what it makes."
+        },
+        {
+          "type": "text",
+          "text": "Fixed costs include rent, insurance, interest on loans and the lease on a machine. Variable costs include raw materials, components, packaging, the fuel and power that machines use, and delivery charges."
+        },
+        {
+          "type": "text",
+          "text": "Fixed does not mean the cost can never change. A landlord can raise the rent. It is still a fixed cost, because it does not change when output changes."
+        },
+        {
+          "type": "text",
+          "text": "The split only holds in the short run, while the firm keeps the same premises and machines. In the long run every cost can change: Kestrel could move to a bigger workshop. Past papers also write TFC and TVC (total fixed cost, total variable cost); they mean FC and VC."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{TC} = \\text{FC} + \\text{VC} \\text{ (TC: total cost; FC: fixed cost; VC: variable cost)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Kestrel's weekly costs:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Output (T-shirts per week)} & \\text{FC (dollars)} & \\text{VC (dollars)} & \\text{TC (dollars)} \\\\ \\hline 0 & 450 & 0 & 450 \\\\ 50 & 450 & 400 & 850 \\\\ 100 & 450 & 650 & 1{,}100 \\\\ 150 & 450 & 960 & 1{,}410 \\\\ 200 & 450 & 1{,}400 & 1{,}850 \\\\ 250 & 450 & 2{,}050 & 2{,}500 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "At zero output, TC equals FC: 450 dollars, all of it fixed. From then on, each extra T-shirt adds only variable cost, so TC − VC is 450 dollars in every row."
+        },
+        {
+          "type": "example",
+          "id": "ex-fixed-variable-difference",
+          "question": "Explain the difference between a fixed cost and a variable cost. [4]",
+          "steps": [
+            "For each cost, give its meaning (1 mark) and develop it with an example from a real kind of firm (1 mark).",
+            "Use the words the mark scheme looks for: \"with output\" and \"even when output is zero\"."
+          ],
+          "answer": "A fixed cost does not change when output changes, and the firm must pay it even when output is zero. For example, a dentist pays the same rent on her surgery whether she sees 5 patients a day or 30. A variable cost changes with output: it rises as the firm produces more and is zero when output is zero. For example, the dentist spends more on filling materials and gloves the more patients she treats.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fixed: does not change with output, paid even at zero output, e.g. rent; variable: changes with output, zero at zero output, e.g. materials",
+            "requires": [
+              "does not change when output changes",
+              "even when output is zero",
+              "rent",
+              "changes with output",
+              "zero when output is zero",
+              [
+                "filling materials",
+                "gloves"
+              ]
+            ],
+            "forbids": [
+              "fixed cost never changes",
+              "fixed costs never change"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-food-van-total",
+          "question": "A food van's monthly costs are a pitch licence of 900 dollars, interest on the loan for the van of 650 dollars, ingredients of 3.20 dollars per meal and packaging of 0.45 dollars per meal. It sells 1,500 meals a month. Calculate its total cost for the month. [2]",
+          "steps": [
+            "Sort the costs. The licence and the loan interest are paid whatever the sales, so they are fixed: FC $= 900 + 650 = 1550$ dollars.",
+            "Ingredients and packaging are paid per meal, so they are variable: VC $= (3.20 + 0.45) \\times 1500 = 5475$ dollars.",
+            "Add them: TC $= 1550 + 5475$.",
+            "Check: at zero meals, TC would be 1,550 dollars, the fixed cost alone."
+          ],
+          "answer": "$\\text{TC} = 7{,}025 \\text{ dollars per month}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "900 + 650 + (3.20 + 0.45)*1500",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-salary-to-piece-rate",
+          "prompt": "A bakery's four bakers used to earn a weekly salary. Now they are paid for each loaf they bake. What happens to the bakery's costs?",
+          "hint": "Ask whether each kind of pay changes when the number of loaves changes.",
+          "options": [
+            {
+              "text": "fixed cost falls and variable cost rises",
+              "correct": true
+            },
+            {
+              "text": "fixed cost rises and variable cost falls",
+              "correct": false
+            },
+            {
+              "text": "fixed cost falls and total cost must fall too",
+              "correct": false
+            },
+            {
+              "text": "neither changes, as the same bakers do the work",
+              "correct": false
+            }
+          ],
+          "explain": "A salary is paid whatever the output, so it was a fixed cost. Pay per loaf rises with output, so it is a variable cost. Total cost need not fall: that depends on the number of loaves and the rate per loaf.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fixed cost falls and variable cost rises"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ferry-variable",
+          "prompt": "A recycling plant's daily total cost for different numbers of truckloads processed is below. Calculate the variable cost of 4 truckloads a day, in dollars, as a whole number.\n\n$\\begin{array}{c|c} \\text{Truckloads per day} & \\text{TC (dollars)} \\\\ \\hline 0 & 2{,}750 \\\\ 2 & 3{,}390 \\\\ 4 & 4{,}030 \\\\ 6 & 4{,}670 \\end{array}$",
+          "hint": "Find the fixed cost from the table first.",
+          "answer": {
+            "value": 1280,
+            "tolerance": 0
+          },
+          "explain": "With no truckloads, the whole cost is fixed: FC = 2,750 dollars. So VC = TC − FC = 4,030 − 2,750 = 1,280 dollars. Answering 4,030 gives total cost, which still includes the fixed cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4030 - 2750",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "heading": "Average costs: the cost per unit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kestrel wants to set a price for its T-shirts. For that it needs the cost of each T-shirt, not just the weekly total."
+        },
+        {
+          "type": "text",
+          "text": "[[average-total-cost|Average total cost]] (ATC) is total cost divided by output: the cost per unit. Fixed and variable cost can each be shared out per unit in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "average fixed cost (AFC)",
+          "statement": "Fixed cost divided by output: the fixed cost per unit of output.",
+          "plain": "The share of the fixed cost that each unit carries."
+        },
+        {
+          "type": "definition",
+          "term": "average variable cost (AVC)",
+          "statement": "Variable cost divided by output: the variable cost per unit of output.",
+          "plain": "The variable cost of a typical unit."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ATC} = \\frac{\\text{TC}}{Q}, \\quad \\text{AFC} = \\frac{\\text{FC}}{Q}, \\quad \\text{AVC} = \\frac{\\text{VC}}{Q} \\text{ (Q: output; TC, FC, VC: total, fixed and variable cost)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ATC} = \\text{AFC} + \\text{AVC} \\text{ (ATC: average total cost; AFC: average fixed cost; AVC: average variable cost)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The second formula works because TC = FC + VC: divide every term by output."
+        },
+        {
+          "type": "example",
+          "id": "ex-kestrel-atc",
+          "question": "Use Kestrel's weekly cost table. Calculate the average total cost of a T-shirt when Kestrel prints 150 a week. [2]",
+          "steps": [
+            "Read the 150 row: FC = 450 and VC = 960, so TC $= 450 + 960 = 1410$ dollars.",
+            "ATC $= \\text{TC} \\div \\text{output} = 1410 \\div 150$.",
+            "Check with the averages: AFC $= 450 \\div 150 = 3.00$ and AVC $= 960 \\div 150 = 6.40$, and $3.00 + 6.40 = 9.40$."
+          ],
+          "answer": "$\\text{ATC} = 9.40 \\text{ dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(450 + 960)/150",
+            "dp": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "The same sums for every output give Kestrel's averages:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Output (T-shirts per week)} & \\text{AFC (dollars)} & \\text{AVC (dollars)} & \\text{ATC (dollars)} \\\\ \\hline 50 & 9.00 & 8.00 & 17.00 \\\\ 100 & 4.50 & 6.50 & 11.00 \\\\ 150 & 3.00 & 6.40 & 9.40 \\\\ 200 & 2.25 & 7.00 & 9.25 \\\\ 250 & 1.80 & 8.20 & 10.00 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "AFC falls in every row, because the same 450 dollars is shared over more T-shirts. AVC falls at first, then rises. ATC is AFC plus AVC, so it falls while the fall in AFC is bigger than any rise in AVC."
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking AFC stays the same because FC does. FC is the same total at every output, so FC ÷ output gets smaller as output rises."
+        },
+        {
+          "type": "check",
+          "id": "check-juice-fixed",
+          "prompt": "A juice bottler fills 400 crates a day. Its ATC is 7.25 dollars and its AVC is 5.60 dollars per crate. Calculate its fixed cost per day, in dollars, as a whole number.",
+          "hint": "Find the fixed cost per crate first, then turn it into a total.",
+          "answer": {
+            "value": 660,
+            "tolerance": 0
+          },
+          "explain": "AFC = ATC − AVC = 7.25 − 5.60 = 1.65 dollars per crate. FC = AFC × output = 1.65 × 400 = 660 dollars. Stopping at 1.65 gives the fixed cost of one crate; 7.25 × 400 = 2,900 is total cost.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(7.25 - 5.60)*400",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-studio-atc",
+          "prompt": "A recording studio sells 300 hours a month. Its AFC is 5 dollars and its AVC 7 dollars per hour. Next month it sells 600 hours and its AVC stays at 7 dollars. What is its ATC at 600 hours?",
+          "hint": "Work out the fixed cost first, then share it over the new output.",
+          "options": [
+            {
+              "text": "$9.50$ dollars",
+              "correct": true
+            },
+            {
+              "text": "$6.00$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$12.00$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$17.00$ dollars",
+              "correct": false
+            }
+          ],
+          "explain": "FC = 5 × 300 = 1,500 dollars, so AFC at 600 hours = 1,500 ÷ 600 = 2.50. ATC = 2.50 + 7 = 9.50 dollars. 6.00 halves the whole ATC of 12, but only AFC halves; AVC stays at 7. 17.00 doubles AFC to 10 instead of halving it.",
+          "verify": {
+            "kind": "money",
+            "truth": "5*300/600 + 7",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "curves",
+      "heading": "Cost curves: how costs change with output",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kestrel's owner plots the weekly costs against output to see what happens as the business gets busier. Exams ask for two diagrams: the totals, and the averages."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-1-total-costs",
+          "alt": "Total cost curves for a T-shirt printer. Cost in dollars on the vertical axis, output in T-shirts per week on the horizontal axis. FC is a horizontal line at 450 dollars at every output. VC starts at the origin and rises with output: quickly at first, then more gently, then more and more steeply. TC starts at 450 dollars on the cost axis and has the same shape as VC, always 450 dollars above it. At an output of 200, a two-headed arrow between VC and TC shows that the gap between them equals FC.",
+          "caption": "Kestrel Prints: TC is always FC (450 dollars) above VC."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Cost (dollars) up the side and Output along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw FC as a horizontal line: it is the same at every output."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw VC from the origin, rising as output rises: no output, no variable cost."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw TC starting on the cost axis at the height of FC. Keep it the same distance above VC all the way along."
+        },
+        {
+          "type": "text",
+          "text": "5. Label FC, VC and TC, and mark the gap between TC and VC as FC."
+        },
+        {
+          "type": "text",
+          "text": "Read the figure from left to right. TC = FC + VC, so the vertical gap between TC and VC is FC at every output, and the two curves never meet. At zero output, TC is 450 dollars, all of it fixed."
+        },
+        {
+          "type": "text",
+          "text": "VC rises quickly at first, then more gently while workers and the machine are used more fully. Then it rises more and more steeply, as the workshop gets crowded and workers are paid overtime. TC follows the same path, 450 dollars higher."
+        },
+        {
+          "type": "figure",
+          "id": "3-6-1-average-costs",
+          "alt": "Average cost curves for the same T-shirt printer. Cost per T-shirt in dollars on the vertical axis, output in T-shirts per week on the horizontal axis, with curves drawn from 50 to 250 T-shirts. AFC slopes down all the way, steeply at first and then more gently, from 9 dollars at 50 T-shirts to 1.80 dollars at 250. AVC is U-shaped: it falls from 8 dollars at 50 T-shirts to its lowest point between 100 and 150 T-shirts, then rises to 8.20 dollars at 250. ATC is U-shaped and lies above AVC: it falls from 17 dollars at 50 T-shirts to its lowest point between 150 and 200 T-shirts, then rises to 10 dollars at 250. At an output of 100, a two-headed arrow between AVC and ATC shows that the gap between them equals AFC; the gap narrows as output rises.",
+          "caption": "Kestrel Prints: AFC falls all the way; AVC and ATC are U-shaped, and the gap between them is AFC."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Cost per unit (dollars) up the side and Output along the bottom."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw AFC sloping down all the way, steeply at first and then more gently. It gets close to the output axis but never touches it."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw AVC as a U shape."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw ATC as a U shape above AVC. The gap between them is AFC, so make it narrow as output rises. Put ATC's lowest point to the right of AVC's."
+        },
+        {
+          "type": "text",
+          "text": "5. Label ATC, AVC and AFC."
+        },
+        {
+          "type": "text",
+          "text": "AFC falls because AFC = FC ÷ output and FC stays at 450 dollars, so each extra T-shirt takes a smaller share. AVC falls at first because workers can specialise and the machine is used more fully. Later the fixed workshop gets crowded, so each extra T-shirt costs more to make and AVC rises."
+        },
+        {
+          "type": "text",
+          "text": "ATC = AFC + AVC, so ATC falls at first and then rises, but its lowest point comes later than AVC's: the falling AFC keeps pulling it down. These curves are for a firm with a fixed workshop. When the whole firm grows in size, its ATC curve shows economies and diseconomies of scale: see {{lesson:3.4.3}}."
+        },
+        {
+          "type": "check",
+          "id": "check-rent-curves",
+          "prompt": "Kestrel's landlord raises the weekly rent, and nothing else changes. In the average cost figure, which curves move up?",
+          "hint": "Decide which total cost the rent belongs to, then which averages are built from it.",
+          "options": [
+            {
+              "text": "AFC and ATC only",
+              "correct": true
+            },
+            {
+              "text": "AVC and ATC only",
+              "correct": false
+            },
+            {
+              "text": "AFC, AVC and ATC",
+              "correct": false
+            },
+            {
+              "text": "ATC only",
+              "correct": false
+            }
+          ],
+          "explain": "Rent is a fixed cost, so FC rises and AFC = FC ÷ output is higher at every output. ATC = AFC + AVC rises with it. VC does not change, so AVC stays where it is. \"ATC only\" forgets that ATC is built from AFC.",
+          "verify": {
+            "kind": "choice",
+            "truth": "AFC and ATC only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cheaper-blanks",
+          "prompt": "Kestrel finds a supplier whose blank T-shirts cost 0.60 dollars less each. Using Kestrel's averages table, what is the new ATC at 100 T-shirts a week?",
+          "hint": "Decide whether the saving changes AFC or AVC, then add the two.",
+          "options": [
+            {
+              "text": "$10.40$ dollars",
+              "correct": true
+            },
+            {
+              "text": "$5.90$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$10.99$ dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Blanks are a variable cost, so AVC falls by 0.60 dollars: 6.50 − 0.60 = 5.90. AFC stays at 4.50, so ATC = 4.50 + 5.90 = 10.40 dollars. 5.90 is the new AVC, not ATC; 10.99 treats the 0.60 as a total saving shared over 100 T-shirts.",
+          "verify": {
+            "kind": "money",
+            "truth": "450/100 + 650/100 - 0.60",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-skateboard-lowest-atc",
+          "prompt": "A skateboard workshop has a fixed cost of 270 dollars a day. Its variable costs are below. What is the lowest average total cost per skateboard it can reach?\n\n$\\begin{array}{c|c} \\text{Output (skateboards per day)} & \\text{VC (dollars)} \\\\ \\hline 15 & 195 \\\\ 30 & 300 \\\\ 45 & 477 \\\\ 60 & 750 \\end{array}$",
+          "hint": "Work out ATC at every output, then compare.",
+          "options": [
+            {
+              "text": "$16.60$ dollars",
+              "correct": true
+            },
+            {
+              "text": "$10.00$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$19.00$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$17.00$ dollars",
+              "correct": false
+            }
+          ],
+          "explain": "ATC = (270 + VC) ÷ output: 31.00, 19.00, 16.60 and 17.00 dollars, so the lowest is 16.60 at 45 skateboards. 10.00 is the lowest AVC (300 ÷ 30); ATC bottoms out later because AFC is still falling, so 19.00 is ATC at AVC's lowest output. 17.00 assumes the biggest output is always cheapest per unit.",
+          "verify": {
+            "kind": "money",
+            "truth": "(270 + 477)/45",
+            "dp": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-raw-materials-analyse",
+          "question": "Analyse how a rise in the price of raw materials affects a firm's costs of production. [6]",
+          "steps": [
+            "Plan: which costs does the change touch, which does it leave alone, and what happens to the totals and the averages?",
+            "Write one link per sentence: the cause, what it does to one cost, then the effect on the total or the average.",
+            "If the question asks for a diagram, draw the total cost figure with VC and TC moved up and FC unchanged."
+          ],
+          "answer": "Raw materials are a variable cost, because a firm buys more of them as it produces more. A rise in their price raises the cost of making each unit, so variable cost rises at every output above zero. If each unit uses the same amount of material, average variable cost rises by the same amount at every output. Fixed costs such as rent do not depend on raw materials, so fixed cost and average fixed cost do not change. Total cost is fixed cost plus variable cost, so total cost rises by the same amount as variable cost: on a diagram, the VC and TC curves move up while the FC line stays put. Average total cost is average fixed cost plus average variable cost, so average total cost rises at every output. The firm may then raise its price or accept a lower profit on each unit.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "raw materials are variable: VC and AVC rise; FC and AFC unchanged; TC rises by the rise in VC; ATC rises at every output",
+            "requires": [
+              "variable cost",
+              "average variable cost rises",
+              "fixed cost and average fixed cost do not change",
+              "total cost rises",
+              "average total cost rises"
+            ],
+            "forbids": [
+              "fixed cost rises",
+              "average fixed cost rises",
+              "average fixed cost falls"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 can ask you to discuss a decision about a firm's costs. The 6-mark Section A Discuss is point-marked, up to 4 marks for one side, so both sides are needed; in a Section B part (d), Level 3 needs both sides developed with clear analysis, and ending with what the answer depends on shows the uncertainties it rewards."
+        },
+        {
+          "type": "text",
+          "text": "Many firms can turn a fixed cost into a variable one. They can pay staff per item or per hour instead of a salary, hire a machine by the day instead of leasing it, or pay for storage only when they use it."
+        },
+        {
+          "type": "text",
+          "text": "For. Costs fall when output falls, so a quiet month does less damage. Fixed cost is lower, so the firm has less to pay if sales collapse."
+        },
+        {
+          "type": "text",
+          "text": "Against. When output is high, paying per unit can cost more in total than the fixed amount. Workers paid per item lose a steady income, and firms that hire out machines may charge more per day than a lease works out at."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. How much the firm produces and how steady that is; the rate per unit compared with the fixed amount; the short run versus the long run; and how workers respond."
+        },
+        {
+          "type": "check",
+          "id": "check-van-lease",
+          "prompt": "A florist needs a delivery van, and its two choices are below. It uses a van on 22 days a month. Calculate how much it saves each month by leasing rather than hiring, in dollars, as a whole number.\n\n$\\begin{array}{l|c} \\text{Choice} & \\text{Cost} \\\\ \\hline \\text{Lease} & 1{,}350 \\text{ dollars a month} \\\\ \\text{Hire} & 75 \\text{ dollars per day used} \\end{array}$",
+          "hint": "Work out the monthly cost of each choice at this level of use.",
+          "answer": {
+            "value": 300,
+            "tolerance": 0
+          },
+          "explain": "Hiring is a variable cost: 75 × 22 = 1,650 dollars a month. Leasing is a fixed 1,350 dollars. Leasing saves 1,650 − 1,350 = 300 dollars. Here the van is busy, so the fixed cost is the cheaper choice; on 15 days a month, hiring (1,125 dollars) would win.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "75*22 - 1350",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-gym",
+          "question": "Discuss whether or not a gym should pay its fitness trainers for each class they teach rather than a monthly salary. [6]",
+          "steps": [
+            "Plan. For: lower fixed cost, total cost falls in quiet months. Against: dearer when busy, trainers lose a steady income. Judgement: what it depends on.",
+            "Write each side as linked chains, then end with a judgement that names the conditions."
+          ],
+          "answer": "Case for (analysis). A monthly salary is a fixed cost: the gym pays it even in a month when few classes run. Pay for each class is a variable cost, so the gym's total cost falls when it runs fewer classes. With a lower fixed cost, its losses are smaller if members stop coming in a quiet season.\n\nCase against (analysis). In a busy month, paying for each class can cost more in total than the salaries, so the gym's total cost, and its average cost per class, would be higher. Trainers also lose a steady income, so the best may leave for salaried jobs, and the quality of classes and the number of members may fall.\n\nJudgement (evaluation). It depends on how many classes the gym runs and how steady that number is. Pay per class suits a gym whose classes rise and fall through the year; salaries suit one that is busy all year. It also depends on the rate per class and whether good trainers stay.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: salary is fixed, per-class pay variable so total cost falls in quiet months, smaller losses; against: dearer when busy, higher average cost per class, trainers lose steady income and may leave; judgement: depends on number and steadiness of classes, rate, trainers staying",
+            "requires": [
+              "Case for (analysis)",
+              "fixed cost",
+              "variable cost",
+              "total cost falls",
+              "Case against (analysis)",
+              "average cost per class",
+              "steady income",
+              "Judgement (evaluation)",
+              "depends on"
+            ],
+            "forbids": [
+              "salary is a variable cost",
+              "pay for each class is a fixed cost"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{TC} = \\text{FC} + \\text{VC} \\text{ (TC: total cost; FC: fixed cost; VC: variable cost)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ATC} = \\frac{\\text{TC}}{Q} = \\text{AFC} + \\text{AVC}, \\quad \\text{AFC} = \\frac{\\text{FC}}{Q}, \\quad \\text{AVC} = \\frac{\\text{VC}}{Q} \\text{ (Q: output; ATC, AFC, AVC: average total, fixed and variable cost)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fixed cost does not change with output and is paid even at zero output (rent, insurance). Variable cost changes with output and is zero at zero output (raw materials). At zero output, TC = FC."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "AFC falls as output rises, because the same fixed cost is shared over more units. ATC is above AVC by AFC, so the gap narrows as output rises."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: total costs. Axes Cost and Output; FC a horizontal line; VC starting at the origin; TC starting on the cost axis at FC and staying FC above VC."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: average costs. Axes Cost per unit and Output; AFC sloping down all the way; AVC and ATC U-shaped, with ATC above AVC and its lowest point further to the right."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a fixed cost never changes. It does not change with output, but a landlord can still raise the rent.",
+    "Putting TC at zero when output is zero. Fixed costs are still paid, so TC equals FC at zero output and the TC curve starts on the cost axis.",
+    "Treating an average as a total. To get back to a total, multiply the average by output: FC = AFC × output.",
+    "Drawing ATC below AVC, or letting the two curves meet. ATC = AFC + AVC, so ATC stays above AVC by AFC.",
+    "Dividing output by cost. Every average cost is a cost divided by output, so its answer is in dollars per unit."
+  ],
+  "examTips": [
+    "Define (2 marks): the November 2023 mark scheme said \"a cost that does not change\" is not enough for a fixed cost. Add \"with output\" or \"even when output is zero\", then an example such as rent.",
+    "Define ATC: the November 2025 mark scheme gave 2 marks for \"total cost divided by output\" but only 1 for \"cost per unit\".",
+    "Analyse with a cost diagram: the March 2022 mark scheme for a fixed-cost diagram gave marks for axes labelled costs and output, a horizontal TFC line, a downward-sloping AFC and labelled curves. The written analysis earned the rest.",
+    "Calculate: write the formula, then the numbers, then the answer with its unit, such as dollars per T-shirt for an average."
+  ],
+  "readingMinutes": 27
+}

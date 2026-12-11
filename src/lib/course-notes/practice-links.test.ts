@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import items from "@/data/aa-official-subtopics/items.json";
 import taxonomy from "@/data/aa-official-subtopics/taxonomy.json";
+import { isPreviewQuestion } from "@/lib/access";
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 import { parseExplorerState } from "@/lib/explorer-state";
 import { filterQuestions } from "@/lib/question-filter";
@@ -14,7 +15,7 @@ const groups = taxonomy.groups as { id: string; studentFacingName: string }[];
 const BANKS = { SL: "ib-sl", HL: "ib-hl" } as const;
 
 /** The generated public index (what the explorer loads in the browser), converted the way the client does. */
-function loadIndex(bank: (typeof BANKS)[keyof typeof BANKS] | "igcse") {
+function loadIndex(bank: (typeof BANKS)[keyof typeof BANKS] | "igcse" | "igcse-additional") {
   const file = join(process.cwd(), "public/bank-index", PUBLIC_BANK_INDEX_FILES[bank]);
   const index = JSON.parse(readFileSync(file, "utf8")) as PublicBankIndex;
   return index.questions.map((question) => publicMetadataToQuestion(question, bank));
@@ -89,7 +90,7 @@ describe("IGCSE 0580 section links match the counts they advertise", () => {
   const index = loadIndex("igcse");
 
   for (const view of ["base", "extension"] as const) {
-    it(`every section's ${course.levels.labels[view]} link opens exactly the advertised questions (full access, no free filter)`, () => {
+    it(`every section's ${course.levels.labels[view]} link opens exactly the advertised questions, for free visitors too`, () => {
       const mismatches: string[] = [];
       let withQuestions = 0;
       for (const { item, level } of course.items.items) {
@@ -105,11 +106,15 @@ describe("IGCSE 0580 section links match the counts they advertise", () => {
         expect(code).toBe(`${view === "base" ? "C" : "E"}${item}`);
         const url = new URL(practice.hrefs[view], "https://example.test");
         expect(url.pathname).toBe("/banks/igcse");
-        const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank: "igcse" });
+        // Parsed as a visitor without the bank (free-only by default): the link must still open the full list.
+        const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank: "igcse", defaultFreeOnly: true });
         expect(state.filters.officialCodeRefs, item).toEqual([`current_2025:${code}`]);
-        const shown = filterQuestions(index, { ...state.filters, mainTopicOnly: !state.partialTopics, sort: "paper" }).length;
+        expect(state.freeOnly, item).toBe(false);
+        const shown = filterQuestions(index, { ...state.filters, mainTopicOnly: !state.partialTopics, sort: "paper" });
         if (practice.counts[view] > 0) withQuestions += 1;
-        if (shown !== practice.counts[view]) mismatches.push(`${item} ${view}: link ${shown} vs advertised ${practice.counts[view]}`);
+        if (shown.length !== practice.counts[view]) mismatches.push(`${item} ${view}: link ${shown.length} vs advertised ${practice.counts[view]}`);
+        const free = shown.filter((question) => isPreviewQuestion("igcse", question.id)).length;
+        if (free !== practice.free?.[view]) mismatches.push(`${item} ${view}: ${free} free vs advertised ${practice.free?.[view]}`);
       }
       expect(mismatches).toEqual([]);
       expect(withQuestions).toBeGreaterThan(40);
@@ -125,5 +130,31 @@ describe("IGCSE 0580 section links match the counts they advertise", () => {
         expect(totals[view], `${topic.slug} ${view}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("IGCSE Additional Maths 0606 section links match the counts they advertise", () => {
+  const course = getCourse("igcse-additional-maths-0606")!;
+  const index = loadIndex("igcse-additional");
+
+  it("every section's link opens exactly the advertised questions, for free visitors too, with the free ones counted", () => {
+    const mismatches: string[] = [];
+    let planOnly = 0;
+    for (const { item } of course.items.items) {
+      const practice = lessonPractice(course, item)!;
+      const url = new URL(practice.hrefs.base, "https://example.test");
+      expect(url.pathname).toBe("/banks/igcse-additional");
+      const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank: "igcse-additional", defaultFreeOnly: true });
+      expect(state.filters.officialCodeRefs, item).toEqual([`current_2025:${item}`]);
+      expect(state.freeOnly, item).toBe(false);
+      const shown = filterQuestions(index, { ...state.filters, mainTopicOnly: !state.partialTopics, sort: "paper" });
+      if (shown.length !== practice.counts.base) mismatches.push(`${item}: link ${shown.length} vs advertised ${practice.counts.base}`);
+      const free = shown.filter((question) => isPreviewQuestion("igcse-additional", question.id)).length;
+      if (free !== practice.free?.base) mismatches.push(`${item}: ${free} free vs advertised ${practice.free?.base}`);
+      if (practice.counts.base > 0 && free === 0) planOnly += 1;
+    }
+    expect(mismatches).toEqual([]);
+    // 4.4, 4.5, 8.1, 12.3, 12.4, 12.5, 14.1, 14.2: sections first examined after the free years (2016–2018).
+    expect(planOnly).toBe(8);
   });
 });

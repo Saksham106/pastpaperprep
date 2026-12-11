@@ -7,10 +7,13 @@ import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { metadataFromRaw } from "../../scripts/generate-bank-index.mjs";
 import { ECONOMICS_0455_EARLIER, project0455Sections } from "@/lib/igcse-0455-official.mjs";
 import { displayedQuestionSubtopics } from "@/lib/presentation";
+import { currentLabelTags } from "@/lib/current-syllabus-tags.mjs";
 
 const source = runtime.questions;
 const questions = normalizeBankQuestions("igcse-economics-0455", source, { economicsAssetMode: "private" });
 const byId = new Map(questions.map((question) => [question.id, question]));
+// Reviewed current-syllabus labels (course-notes practice tagging) are added after the official projection.
+const taggedLabels = (id: string) => currentLabelTags("igcse-economics-0455", id)?.labels ?? [];
 
 describe("0455 official 2026 section projection", () => {
   it("keeps every production ID, six topics, 39 official sections, and one honest earlier bucket", () => {
@@ -33,8 +36,9 @@ describe("0455 official 2026 section projection", () => {
       const projected = project0455Sections(raw);
       const question = byId.get(raw.id)!;
       const index = metadataFromRaw(raw, { bank: "igcse-economics-0455", normalizedProduction: true });
-      expect(question.subtopics).toEqual(projected.subtopics);
-      expect(index.subtopics).toEqual(projected.subtopics);
+      const subtopics = [...new Set([...projected.subtopics, ...taggedLabels(raw.id)])];
+      expect(question.subtopics).toEqual(subtopics);
+      expect(index.subtopics).toEqual(subtopics);
       expect(question.officialCodeRefs).toEqual(projected.codeRefs);
       expect(index.officialCodeRefs).toEqual(projected.codeRefs);
       expect(question.primaryTopic).toBe(raw.primaryTopic);
@@ -57,7 +61,7 @@ describe("0455 official 2026 section projection", () => {
 
   it("returns exact source-backed section rows and leaves historical old URLs and skills searchable", () => {
     for (const section of official.sections) {
-      const expected = source.filter((raw) => raw.era !== "2017_2019" && raw.officialCodes.some((ref: { official_code: string }) => ref.official_code.startsWith(section.code + ".")))
+      const expected = source.filter((raw) => (raw.era !== "2017_2019" && raw.officialCodes.some((ref: { official_code: string }) => ref.official_code.startsWith(section.code + "."))) || taggedLabels(raw.id).includes(section.title))
         .map((raw) => raw.id).sort();
       expect(filterQuestions([...questions], { subtopics: [section.title] }).map((q) => q.id).sort()).toEqual(expected);
       expect(getSubtopicGroups(questions, [official.topics[section.topic]], []).relevant).toContain(section.title);

@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C2.4",
+  "slug": "ions-and-ionic-bonds",
+  "title": "Ions and ionic bonds",
+  "level": "Core",
+  "topic": 21,
+  "summary": "Take [[electron|electrons]] away from an atom, or give it extra ones, and it becomes a charged [[ion|ion]]. In a reaction between a [[metal|metal]] and a [[non-metal|non-metal]], electrons pass across, and the oppositely charged ions then pull together: an [[ionic-bond|ionic bond]]. Ionic [[compound|compounds]] share a pattern: a high [[melting-point|melting point]], and conduction only once melted or dissolved.",
+  "goals": [
+    {
+      "text": "Describe how atoms lose electrons to form [[cation|cations]] and gain electrons to form [[anion|anions]], and work out the charge.",
+      "bullets": [
+        "C2.4-1"
+      ]
+    },
+    {
+      "text": "State what holds the ions together in an ionic bond, then describe, with dot-and-cross diagrams, how Group I and Group VII atoms bond.",
+      "bullets": [
+        "C2.4-2",
+        "C2.4-3"
+      ]
+    },
+    {
+      "text": "Describe the melting points, [[boiling-point|boiling points]], [[electrical-conductivity|electrical conductivity]] and solubility of ionic compounds.",
+      "bullets": [
+        "C2.4-4"
+      ]
+    },
+    {
+      "text": "Use dot-and-cross diagrams to describe ionic bonds between metals and non-metals from other groups, and work out how many of each ion there are.",
+      "bullets": [
+        "C2.4-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe the lattice of sodium chloride, and use structure and bonding to explain the melting points and conductivity of ionic compounds.",
+      "bullets": [
+        "C2.4-6",
+        "C2.4-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C1.1",
+    "C2.1",
+    "C2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "ionic bonding",
+    "cations and anions",
+    "dot and cross diagram ionic",
+    "sodium chloride lattice",
+    "why ionic compounds conduct when molten",
+    "how ions form"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-group-from-config",
+      "prompt": "An atom's electrons are arranged in shells as 2,8,6. Which group of the Periodic Table is it in? Give the group as a number.",
+      "hint": "Recall which part of a configuration links to the group number.",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "explain": "The outer shell holds 6 electrons, and in Groups I to VII that number is the group number: Group VI. Adding every electron gives 16, which is the proton number, not the group. Revise it in {{lesson:C2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(2+8+6)-(2+8)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-state-at-twenty",
+      "prompt": "A compound melts at 714 °C and boils at 1412 °C. What is its state at 20 °C?",
+      "hint": "Compare 20 °C with each of the two temperatures in turn.",
+      "options": [
+        {
+          "text": "solid",
+          "correct": true
+        },
+        {
+          "text": "liquid",
+          "correct": false
+        },
+        {
+          "text": "gas",
+          "correct": false
+        }
+      ],
+      "explain": "20 °C is far below the melting point, so it has not melted: a solid. It is a liquid only between 714 °C and 1412 °C. Revise it in {{lesson:C1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "solid"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "making-ions",
+      "heading": "Losing and gaining electrons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An [[atom|atom]] has no overall charge: its negative electrons exactly balance its positive [[proton|protons]]. Move an electron in or out and the balance breaks. The atom has become an ion, a charged particle."
+        },
+        {
+          "type": "text",
+          "text": "Only electrons move. Protons stay locked in the nucleus, so the element does not change: a sodium ion is still sodium."
+        },
+        {
+          "type": "definition",
+          "term": "cation",
+          "statement": "A cation is an ion with a positive charge. An atom becomes one by losing electrons, which leaves it with more protons than electrons.",
+          "plain": "Electrons lost, charge positive."
+        },
+        {
+          "type": "definition",
+          "term": "anion",
+          "statement": "An anion is an ion with a negative charge. An atom becomes one by gaining electrons, which gives it more electrons than protons.",
+          "plain": "Electrons gained, charge negative."
+        },
+        {
+          "type": "text",
+          "text": "A metal atom from Group I, II or III gives up every outer-shell electron it has: 1, 2 or 3 of them. The shell underneath, now the outer shell, is full. For the first 20 elements, the ion's [[electronic-configuration|electronic configuration]] then matches a [[noble-gas|noble gas]]."
+        },
+        {
+          "type": "text",
+          "text": "A non-metal atom from Group VI or VII already holds 6 or 7 outer-shell electrons. Taking in 2 or 1 more fills the shell, which is far easier than giving away 6 or 7."
+        },
+        {
+          "type": "text",
+          "text": "The size of the charge is the number of electrons moved. So Groups I, II and III give $1+$, $2+$ and $3+$ ions, while Groups VI and VII give $2-$ and $1-$ ions."
+        },
+        {
+          "type": "example",
+          "id": "ex-sulfur-ion",
+          "question": "Sulfur has proton number 16. A student writes: \"A sulfur atom gives away its outer-shell electrons to reach a full shell, so it forms a 6+ ion.\" Explain why the student is wrong, and describe the ion sulfur does form: its electronic configuration, its charge, and which kind of ion it is.",
+          "steps": [
+            "Write the atom's configuration: 16 electrons fill the shells as 2,8,6.",
+            "Test the student's route. Giving away 6 electrons would take far more than taking in 2, and sulfur is a non-metal, so it gains.",
+            "Count the charges: 16 protons and $16 + 2 = 18$ electrons, which leaves 2 more negative charges than positive.",
+            "More electrons than protons means a negative ion."
+          ],
+          "answer": "Sulfur is a non-metal, 2,8,6, so it does not give electrons away: taking in 2 fills its outer shell far more easily than giving away 6. It gains 2 electrons, so it has 16 protons and 18 electrons and the ion carries a 2− charge. This sulfide ion, $\\ce{S^2-}$, has the configuration 2,8,8. Having more electrons than protons makes it an anion, not a positive ion.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gains 2 electrons; 16 protons and 18 electrons; charge 2-; 2,8,8; anion",
+            "requires": [
+              "gains 2 electrons",
+              "16 protons and 18 electrons",
+              "2,8,8",
+              "anion"
+            ],
+            "forbids": [
+              "is a cation",
+              "loses 6",
+              "gains 2 protons",
+              "loses 2 protons"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-config-ions",
+          "prompt": "A sodium ion, $\\ce{Na+}$, and a fluoride ion, $\\ce{F-}$, have the same electronic configuration. Proton numbers: sodium 11, fluorine 9. Which statement about the two ions is correct?",
+          "hint": "Work out each ion's electrons from its proton number and its charge, then ask what forming an ion can change.",
+          "options": [
+            {
+              "text": "they have equal numbers of electrons but unequal numbers of protons",
+              "correct": true
+            },
+            {
+              "text": "they have equal numbers of protons but unequal numbers of electrons",
+              "correct": false
+            },
+            {
+              "text": "they have equal numbers of protons and equal numbers of electrons",
+              "correct": false
+            }
+          ],
+          "explain": "The sodium ion lost 1 electron, $11 - 1 = 10$, and the fluoride ion gained 1, $9 + 1 = 10$: both are 2,8. Forming an ion moves only electrons, so the protons stay at 11 and 9. That is why the ions belong to two elements and carry opposite charges, even though their shells look the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they have equal numbers of electrons but unequal numbers of protons"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-both-anions",
+          "prompt": "Bromine is in Group VII, sulfur in Group VI, calcium in Group II and lithium in Group I. Which pair of elements both form anions?",
+          "hint": "Sort the four into metals and non-metals first.",
+          "options": [
+            {
+              "text": "bromine and sulfur",
+              "correct": true
+            },
+            {
+              "text": "bromine and calcium",
+              "correct": false
+            },
+            {
+              "text": "lithium and calcium",
+              "correct": false
+            }
+          ],
+          "explain": "Anions come from non-metal atoms gaining electrons, and bromine and sulfur are the two non-metals. Calcium is a metal: it loses 2 electrons and forms a cation, $\\ce{Ca^2+}$. Lithium and calcium both form cations, the opposite sign.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bromine and sulfur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ionic-bonds",
+      "heading": "Group I metals with Group VII non-metals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A Group I atom has one outer electron to give away, and a Group VII atom has room for exactly one more. So when they react, one electron passes from each metal atom to one non-metal atom. Both end with a full outer shell."
+        },
+        {
+          "type": "text",
+          "text": "That leaves a $1+$ ion of the metal beside a $1-$ ion of the non-metal. Unlike charges pull towards each other, just as charged objects do in physics ({{lesson:P4.2.1}})."
+        },
+        {
+          "type": "definition",
+          "term": "ionic bond",
+          "statement": "In an ionic bond, ions of opposite charge are held together by a strong electrostatic attraction.",
+          "plain": "A positive ion and a negative ion pulling hard on each other."
+        },
+        {
+          "type": "text",
+          "text": "Keep two ideas apart. Electron transfer is how the ions are made. The bond is the pull between them once they exist. A [[compound|compound]] held together this way is an ionic compound."
+        },
+        {
+          "type": "figure",
+          "id": "C2-4-potassium-chloride",
+          "alt": "Dot-and-cross diagram for potassium chloride, outer shells only. Top row, the atoms: potassium, 2,8,8,1, has 1 cross in its outer shell, and chlorine, 2,8,7, has 7 dots. An arrow labelled one electron moves points from potassium to chlorine. Bottom row, the ions, each in square brackets: the potassium ion, 2,8,8, with 8 crosses and charge plus, and the chloride ion, 2,8,8, whose outer shell holds 7 dots plus 1 cross, with charge minus.",
+          "caption": "Potassium chloride, outer shells only. With its single outer electron gone, the potassium ion's outer shell is the full shell beneath, so all 8 of its electrons are crosses."
+        },
+        {
+          "type": "text",
+          "text": "A dot-and-cross diagram tracks where each electron came from. For an ionic compound:"
+        },
+        {
+          "type": "text",
+          "text": "1. Give each element its own mark: crosses for the metal's electrons, dots for the non-metal's."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw each ion apart from the other, with its symbol in the centre and its shells as circles. Show every shell, or only the outer one if the question says so."
+        },
+        {
+          "type": "text",
+          "text": "3. The moved electron keeps its original mark, so the anion has one cross among its dots."
+        },
+        {
+          "type": "text",
+          "text": "4. Bracket each ion and write its charge outside, top right. Nothing overlaps and no line joins the ions."
+        },
+        {
+          "type": "example",
+          "id": "ex-sodium-bromide",
+          "question": "Sodium, 2,8,1, burns in bromine vapour to form sodium bromide; bromine is in Group VII. A student predicts the formula $\\ce{NaBr2}$, because bromine is made of $\\ce{Br2}$ molecules. Describe how the ionic bond forms, use the electrons to show that the formula is $\\ce{NaBr}$, and say what the dot-and-cross diagram looks like if only outer shells are drawn, with sodium's electrons as crosses.",
+          "steps": [
+            "Outer electrons: sodium has 1, and bromine, in Group VII, has 7. One electron moving from sodium to bromine fills both outer shells.",
+            "Name the ions: sodium becomes $\\ce{Na+}$, 2,8, and bromine becomes the bromide ion, $\\ce{Br-}$, with 8 outer electrons.",
+            "Count the ions: each sodium atom gives 1 electron and each bromine atom takes 1, so the ions pair one to one. A $\\ce{Br2}$ molecule splits into two atoms, which take electrons from two sodium atoms.",
+            "Finish with the bond itself, the attraction, not just the transfer.",
+            "Diagram: the sodium ion's outer shell is now its full second shell, 8 crosses. The bromide ion has its own 7 dots plus the 1 cross it received."
+          ],
+          "answer": "Each sodium atom transfers its single outer-shell electron to a bromine atom, which has 7 outer-shell electrons. Sodium becomes a sodium ion, $\\ce{Na+}$, with the configuration 2,8. Bromine becomes a bromide ion, $\\ce{Br-}$, with 8 outer-shell electrons. Each ion ends up with a full outer shell. One electron given for each one taken means one $\\ce{Na+}$ for each $\\ce{Br-}$, so the formula is $\\ce{NaBr}$: each $\\ce{Br2}$ molecule reacts with two sodium atoms. The ionic bond is the strong electrostatic attraction between these oppositely charged ions. In the diagram each ion sits in its own square brackets with its charge outside: the sodium ion shows 8 crosses and a + charge, and the bromide ion shows 7 dots and 1 cross and a − charge.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Na transfers 1 electron to Br; Na+ 2,8 and Br- with 8 outer electrons; full outer shells; strong electrostatic attraction between oppositely charged ions; bracketed ions, bromide 7 dots and 1 cross; one Na+ per Br-, NaBr",
+            "requires": [
+              "transfers its single outer-shell electron",
+              "sodium ion",
+              "bromide ion",
+              "full outer shell",
+              "strong electrostatic attraction",
+              "oppositely charged",
+              "square brackets",
+              "7 dots and 1 cross",
+              "one $\\ce{Na+}$ for each $\\ce{Br-}$"
+            ],
+            "forbids": [
+              "shared",
+              "sharing",
+              "bromine atom loses",
+              "gains a proton",
+              "8 dots"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-misdrawn-rubidium-chloride",
+          "prompt": "A student draws a dot-and-cross diagram of rubidium chloride, outer shells only, with rubidium's electrons as crosses. It shows a bracketed rubidium ion with charge $+$ and a bracketed chloride ion with 8 dots and charge $-$. What is wrong with it?",
+          "hint": "Trace what moved between the two atoms, and which mark it should carry in the diagram.",
+          "options": [
+            {
+              "text": "one electron in the chloride ion should be a cross",
+              "correct": true
+            },
+            {
+              "text": "the chloride ion should hold only 7 electrons",
+              "correct": false
+            },
+            {
+              "text": "the two ions should share one bracket",
+              "correct": false
+            }
+          ],
+          "explain": "The electron chlorine gained came from rubidium, so it keeps rubidium's mark: 7 dots and 1 cross. A chloride ion really does have 8 outer electrons; 7 would be the chlorine atom. Each ion gets its own brackets, because ions are separate particles, not a shared unit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one electron in the chloride ion should be a cross"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pair-from-diagram",
+          "prompt": "An ionic compound's dot-and-cross diagram shows a cation with a charge of $+$, and anions that each have 7 dots and 1 cross in the outer shell. Which pair of elements could have formed it?",
+          "hint": "Work out which group the cation's element and the anion's element must each be in.",
+          "options": [
+            {
+              "text": "lithium and iodine",
+              "correct": true
+            },
+            {
+              "text": "magnesium and chlorine",
+              "correct": false
+            },
+            {
+              "text": "sodium and oxygen",
+              "correct": false
+            },
+            {
+              "text": "hydrogen and chlorine",
+              "correct": false
+            }
+          ],
+          "explain": "A $1+$ cation is a Group I metal, and an anion with 7 dots plus 1 cross came from a Group VII atom: lithium and iodine. Magnesium is tempting because its chloride ions look the same, but a Group II atom loses 2 electrons, so its ion is $2+$. Oxygen gains 2 electrons, so it would show 2 crosses. Hydrogen and chlorine are two non-metals, which bond by sharing electrons instead.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lithium and iodine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "other-pairs",
+      "heading": "Other metals with non-metals",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Metals from other groups bond ionically with non-metals in the same way. The metal atoms lose all their outer-shell electrons, and the non-metal atoms gain just enough to fill their outer shells."
+        },
+        {
+          "type": "text",
+          "text": "Every electron one atom loses, another must gain. When the two charges differ in size, you need more of one ion than the other, until the positive and negative charges cancel."
+        },
+        {
+          "type": "example",
+          "id": "ex-aluminium-fluoride",
+          "question": "Aluminium fluoride has the formula $\\ce{AlF3}$. Use the electronic configurations of aluminium, 2,8,3, and fluorine, 2,7, to explain, in terms of electrons, why there are three fluoride ions for each aluminium ion. Then say what the dot-and-cross diagram looks like with only outer shells drawn.",
+          "steps": [
+            "Aluminium is a metal with 3 outer electrons. It loses all 3 and becomes $\\ce{Al^3+}$, 2,8.",
+            "A fluorine atom needs only 1 electron to become $\\ce{F-}$, 2,8.",
+            "Balance the electrons: 3 lost need 3 fluorine atoms to receive them, so one $\\ce{Al^3+}$ for three $\\ce{F-}$, which is the ratio in $\\ce{AlF3}$. Check the charges: $(+3) + 3 \\times (-1) = 0$.",
+            "Diagram: four separate bracketed ions. Each fluoride ion has 7 dots and 1 cross."
+          ],
+          "answer": "Each aluminium atom loses its 3 outer-shell electrons, one to each of three fluorine atoms, and each fluorine atom gains 1 electron. This gives one aluminium ion, $\\ce{Al^3+}$, for every three fluoride ions, $\\ce{F-}$, which is why the formula is $\\ce{AlF3}$. All four ions have the configuration 2,8, a full outer shell, and the ions of opposite charge are held by strong electrostatic attraction. The diagram shows four separate ions in square brackets: the aluminium ion with 8 crosses and a 3+ charge, and three fluoride ions, each with 7 dots and 1 cross and a − charge.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Al loses 3 electrons, one to each of three F atoms; Al3+ and 3 F-; AlF3; electrostatic attraction; F- 7 dots and 1 cross",
+            "requires": [
+              "loses its 3 outer-shell electrons",
+              "three fluorine atoms",
+              "gains 1 electron",
+              "AlF3",
+              "electrostatic attraction",
+              "7 dots and 1 cross",
+              "3+"
+            ],
+            "forbids": [
+              "Al3F",
+              "shared",
+              "gains 3 electrons"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "C2-4-aluminium-fluoride",
+          "alt": "Dot-and-cross diagram for aluminium fluoride, outer shells only: four separate ions in a row, each in square brackets. One is the aluminium ion, charge 3 plus, configuration 2,8, with 8 crosses. The other three are fluoride ions, each with charge minus, configuration 2,8, and 7 dots and 1 cross.",
+          "caption": "Aluminium fluoride, $\\ce{AlF3}$: one $\\ce{Al^3+}$ for three $\\ce{F-}$. Each cross in a fluoride ion is one of the three electrons aluminium lost."
+        },
+        {
+          "type": "check",
+          "id": "check-lithium-nitride",
+          "prompt": "Lithium is in Group I and nitrogen is in Group V. They react to form the ionic compound lithium nitride. How many lithium ions are there for each nitride ion?",
+          "hint": "Work out the charge on each ion from its group, then make the charges cancel.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "A lithium atom loses its 1 outer electron to form $\\ce{Li+}$. A nitrogen atom, 2,5, gains 3 electrons to fill its outer shell, forming $\\ce{N^3-}$. Three $\\ce{Li+}$ ions balance one $\\ce{N^3-}$, so the formula is $\\ce{Li3N}$. Taking the 5 outer electrons as the charge gives 5, and pairing the ions one to one gives 1.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8-5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-calcium-bromide-diagram",
+          "prompt": "Calcium, a Group II metal, reacts with bromine, a Group VII non-metal. Which describes the dot-and-cross diagram of calcium bromide, outer shells only, with calcium's electrons as crosses?",
+          "hint": "Work out how many electrons each atom moves and how many of each ion that needs, then which mark each electron keeps.",
+          "options": [
+            {
+              "text": "one calcium ion with 8 crosses, and two bromide ions with 7 dots and 1 cross each",
+              "correct": true
+            },
+            {
+              "text": "one calcium ion with 8 crosses, and one bromide ion with 6 dots and 2 crosses",
+              "correct": false
+            },
+            {
+              "text": "one calcium ion with 8 crosses, and two bromide ions with 8 dots each",
+              "correct": false
+            }
+          ],
+          "explain": "Calcium gives away 2 electrons, but a bromine atom has room for only 1, so the 2 go to two separate bromine atoms: one $\\ce{Ca^2+}$ for two $\\ce{Br-}$. Each bromide ion has its own 7 dots plus 1 cross. Putting both crosses in one bromide ion would give it 9 outer electrons. 8 dots forgets that a moved electron keeps calcium's mark.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one calcium ion with 8 crosses, and two bromide ions with 7 dots and 1 cross each"
+          }
+        }
+      ]
+    },
+    {
+      "id": "properties",
+      "heading": "Properties of ionic compounds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ionic compounds share three properties. First, they have high [[melting-point|melting points]] and [[boiling-point|boiling points]], so they are solids at room temperature. Potassium chloride, for instance, melts at about $770\\ °\\text{C}$."
+        },
+        {
+          "type": "text",
+          "text": "Second, their [[electrical-conductivity|electrical conductivity]] changes with state: poor as solids, but good when molten (melted) or aqueous (dissolved in water)."
+        },
+        {
+          "type": "text",
+          "text": "Third, they are generally [[soluble|soluble]] in water. Not all of them: silver chloride and calcium carbonate barely dissolve."
+        },
+        {
+          "type": "example",
+          "id": "ex-unknown-white-solid",
+          "question": "A student tests a white solid, W. It melts at $858\\ °\\text{C}$. It dissolves in water. Electrodes pushed into solid W do not light a lamp, but electrodes in the solution do. Deduce whether W is an ionic compound, using each result as evidence.",
+          "steps": [
+            "Melting point: $858\\ °\\text{C}$ is high, which fits an ionic compound.",
+            "Solubility: W dissolves, as most ionic compounds do.",
+            "Conductivity: no current as a solid rules out a metal; current in solution fits an ionic compound.",
+            "All three results point the same way."
+          ],
+          "answer": "W is an ionic compound. Its melting point, $858\\ °\\text{C}$, is high. It dissolves in water, as ionic compounds generally do. It does not conduct as a solid, which rules out a metal, but it conducts once dissolved, the pattern an ionic compound shows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ionic: high melting point; dissolves in water; does not conduct as a solid; conducts when dissolved",
+            "requires": [
+              "W is an ionic compound",
+              "high",
+              "dissolves in water",
+              "does not conduct as a solid",
+              "conducts once dissolved"
+            ],
+            "forbids": [
+              "W is a metal",
+              "W is not ionic",
+              "conducts as a solid"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insoluble-ionic",
+          "prompt": "Ionic solid Z does not dissolve in water. A student wants to show that Z can conduct electricity. What should the student do to Z before testing it?",
+          "hint": "List the states in which an ionic compound conducts, then see which one Z can reach.",
+          "options": [
+            {
+              "text": "heat it until it melts",
+              "correct": true
+            },
+            {
+              "text": "grind it into a fine powder",
+              "correct": false
+            },
+            {
+              "text": "stir it into a larger volume of water",
+              "correct": false
+            }
+          ],
+          "explain": "Ionic compounds conduct when molten as well as when aqueous. Z will not dissolve, so melting it is the way. A powder is still a solid, and more water cannot dissolve an insoluble solid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heat it until it melts"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why do they behave like this? Start with the structure. In the solid, the ions form a [[giant-lattice|giant lattice]]: a regular arrangement in which positive and negative ions alternate, repeating in all three directions.",
+          "level": "Extended"
+        },
+        {
+          "type": "figure",
+          "id": "C2-4-sodium-chloride-lattice",
+          "alt": "Part of the sodium chloride lattice, drawn as a cube with three ions along each edge. Small circles marked plus are sodium ions and large circles marked minus are chloride ions. The two kinds alternate along every row in all three directions, so the nearest neighbours of each ion have the opposite charge. A key names the sodium ion, Na plus, and the chloride ion, Cl minus.",
+          "caption": "Part of the sodium chloride lattice. The pattern carries on in every direction with no separate molecules: $\\ce{NaCl}$ only gives the 1 : 1 ratio of ions.",
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-magnesium-oxide-row",
+          "prompt": "Magnesium oxide has the same type of lattice as sodium chloride. Moving along one row of its lattice, which sequence of particles do you meet?",
+          "hint": "Decide what kind of particle the lattice is built from, then how the two kinds are arranged.",
+          "options": [
+            {
+              "text": "Mg²⁺, O²⁻, Mg²⁺, O²⁻",
+              "correct": true
+            },
+            {
+              "text": "Mg²⁺, Mg²⁺, O²⁻, O²⁻",
+              "correct": false
+            },
+            {
+              "text": "Mg, O, Mg, O",
+              "correct": false
+            }
+          ],
+          "explain": "The lattice is made of ions, and each ion's neighbours have the opposite charge, so the two kinds take turns. Pairs of like ions side by side would repel. Mg, O, Mg, O has the right order but shows atoms, not ions.",
+          "level": "Extended",
+          "verify": {
+            "kind": "choice",
+            "truth": "Mg²⁺, O²⁻, Mg²⁺, O²⁻"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Melting and boiling: each ion is attracted to every oppositely charged ion around it, all through the crystal. To melt or boil the compound, huge numbers of these strong electrostatic attractions have to be overcome, which needs a great deal of energy. So both temperatures are high.",
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Conductivity: a current is a flow of charge ({{lesson:P4.2.2}}). In the solid, every ion is held in a fixed position, so no charge can flow. Melted or dissolved, the ions are free to move and carry charge, which is what electrolysis uses ({{lesson:C4.1}}).",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-potassium-bromide-solid",
+          "question": "Solid potassium bromide melts at $734\\ °\\text{C}$ and does not conduct electricity. A student explains: \"It does not conduct because it has no charged particles, and it melts at a high temperature because its molecules are held together strongly.\" Correct both parts of the explanation, in terms of structure and bonding.",
+          "steps": [
+            "Structure first: as an ionic compound, potassium bromide is a giant lattice of $\\ce{K+}$ and $\\ce{Br-}$ ions, so it is full of charged particles and has no separate small units.",
+            "Bonding: every $\\ce{K+}$ ion is pulled on by the $\\ce{Br-}$ ions around it, and every $\\ce{Br-}$ by the $\\ce{K+}$ ions. These electrostatic attractions are strong.",
+            "Melting point: melting overcomes a vast number of these attractions, which needs much energy.",
+            "Conductivity: the ions are charged, but in the solid none of them can move."
+          ],
+          "answer": "Potassium bromide is a giant lattice of $\\ce{K+}$ and $\\ce{Br-}$ ions, so it does contain charged particles, and it has no separate small units to pull apart. Strong electrostatic attraction acts between the oppositely charged ions, in every direction through the lattice. Melting has to overcome a vast number of these strong attractions, which needs a lot of energy, so the melting point is high. In the solid, every ion is held in a fixed position and cannot move, so no charge flows and it does not conduct.",
+          "video": null,
+          "level": "Extended",
+          "verify": {
+            "kind": "explanation",
+            "truth": "K+ and Br- ions in a giant lattice; strong attraction acts between opposite charges; much energy needed to melt; fixed ions cannot move",
+            "requires": [
+              "giant lattice",
+              "strong electrostatic attraction",
+              "oppositely charged ions",
+              [
+                "a lot of energy",
+                "much energy"
+              ],
+              "cannot move"
+            ],
+            "forbids": [
+              "intermolecular",
+              "molecules",
+              "covalent",
+              "electrons move",
+              "free electrons"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-molten-carriers",
+          "prompt": "Molten magnesium chloride conducts electricity in an electrolysis cell. Which particles move towards the negative electrode?",
+          "hint": "Decide what the charged particles in the liquid are, then which of them a negative electrode attracts.",
+          "options": [
+            {
+              "text": "magnesium ions, Mg²⁺",
+              "correct": true
+            },
+            {
+              "text": "chloride ions, Cl⁻",
+              "correct": false
+            },
+            {
+              "text": "electrons from magnesium atoms",
+              "correct": false
+            },
+            {
+              "text": "magnesium chloride molecules",
+              "correct": false
+            }
+          ],
+          "explain": "Melting frees the $\\ce{Mg^2+}$ and $\\ce{Cl-}$ ions to move, and opposite charges attract, so the positive magnesium ions head for the negative electrode while the chloride ions go the other way. Free electrons carry the current in a metal, not in a molten ionic compound, and an ionic compound has no molecules.",
+          "level": "Extended",
+          "verify": {
+            "kind": "choice",
+            "truth": "magnesium ions, Mg²⁺"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "An atom becomes an ion by losing or gaining electrons, never protons. Lose electrons: positive ion (cation). Gain electrons: negative ion (anion).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Metal atoms in Groups I, II and III lose 1, 2 or 3 electrons to form $1+$, $2+$ and $3+$ ions. Non-metal atoms in Groups VI and VII gain 2 or 1 electrons to form $2-$ and $1-$ ions. Each ion has a full outer shell.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ionic bond: the strong electrostatic attraction between oppositely charged ions. Electron transfer makes the ions; the attraction is the bond.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Group I metal with Group VII non-metal: each metal atom hands its single outer electron to a non-metal atom, so the $1+$ and $1-$ ions pair up one to one, as in $\\ce{KCl}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ionic dot-and-cross diagram: draw the ions apart, bracket every one and put its charge just outside the bracket, top right. An electron that moved still carries its home atom's mark.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Properties of ionic compounds: melting and boiling points are high; they are generally soluble in water; they are poor conductors as solids but good conductors when molten or aqueous.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ionic compound of a metal and a non-metal: total electrons lost by the metal atoms = total electrons gained by the non-metal atoms, which fixes the ratio of ions ($\\ce{Al^3+}$ with $\\ce{F-}$ gives $\\ce{AlF3}$).",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Solid sodium chloride is a giant lattice: a regular arrangement of alternating $\\ce{Na+}$ and $\\ce{Cl-}$ ions. Ionic compounds melt and boil at high temperatures because overcoming the strong electrostatic attractions between the ions needs a lot of energy. They conduct only when molten or aqueous, because only then can the ions move.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying an atom gains protons to become positive. Protons stay in the nucleus; a positive ion has lost electrons.",
+    "Calling the electron transfer the ionic bond. Transfer is only how the ions are made; what bonds them is the strong electrostatic pull between opposite charges.",
+    "Drawing only 7 electrons round a chloride ion, or giving it a $2-$ charge. The atom gains one electron, so the ion has 8 outer electrons and a $1-$ charge.",
+    "Extended: explaining a high melting point with weak forces between molecules. An ionic solid has no molecules; melting must overcome strong attractions between ions.",
+    "Extended: crediting moving electrons for the current in a molten ionic compound. The ions move and carry the charge."
+  ],
+  "examTips": [
+    "To \"State\" what an ionic bond is, include every part: a strong electrostatic attraction, acting between ions of opposite charge. \"Attraction between ions\" alone misses the strength and the type of force.",
+    "To \"Describe\" the conductivity of an ionic compound, give both halves: it does not conduct as a solid, and it does conduct when molten or aqueous.",
+    "Extended: to \"Explain\" a high melting point, link three ideas: a giant lattice of ions, strong electrostatic attractions between oppositely charged ions, and a lot of energy to overcome them."
+  ],
+  "readingMinutes": 29
+}

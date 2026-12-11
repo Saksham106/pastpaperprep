@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.3",
+  "slug": "derivatives-of-standard-and-composite-functions",
+  "title": "Derivatives of standard and composite functions",
+  "level": "0606",
+  "topic": 14,
+  "summary": "A handful of [[derivative|derivatives]] covers almost every function on the papers: powers of $x$ (roots and reciprocals included), $\\sin x$, $\\cos x$, $\\tan x$, $\\mathrm{e}^x$ and $\\ln x$. The [[chain-rule|chain rule]] extends them to a function inside another, such as $\\sqrt{x^3 + 8}$ or $\\ln(\\cos 2x)$. Angles are always in [[radian|radians]].",
+  "goals": [
+    {
+      "text": "Differentiate any rational power of $x$, including roots and reciprocals, and sums and constant multiples of powers.",
+      "bullets": [
+        "14.3-s1",
+        "14.3-n1"
+      ]
+    },
+    {
+      "text": "Use the derivatives of $\\sin x$, $\\cos x$, $\\tan x$, $\\mathrm{e}^x$ and $\\ln x$, with angles in radians.",
+      "bullets": [
+        "14.3-s1",
+        "14.3-n2"
+      ]
+    },
+    {
+      "text": "Differentiate [[composite-function|composite functions]] such as $\\sqrt{x^3 + 8}$, $\\mathrm{e}^{1 - x^2}$, $\\ln(x^4 + 3)$ and $\\cos^3 x$ with the chain rule.",
+      "bullets": [
+        "14.3-n1"
+      ]
+    },
+    {
+      "text": "Find exact and 3 s.f. gradients, show given derivatives, and find an unknown constant from a gradient.",
+      "bullets": [
+        "14.3-s1",
+        "14.3-n1",
+        "14.3-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.7",
+    "6.1",
+    "6.2",
+    "9.1",
+    "10.1",
+    "14.1",
+    "14.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "chain rule",
+    "function of a function",
+    "derivative of ln x",
+    "derivative of e to the x",
+    "differentiate sin cos tan",
+    "differentiate fractional powers"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-power-rule",
+      "prompt": "Given that $\\mathrm{f}(x) = 3x^4 - 5x^2 + 7$, find $\\mathrm{f}'(x)$.",
+      "hint": "Bring each power down in front, then lower the power by one.",
+      "options": [
+        {
+          "text": "$12x^3 - 10x$",
+          "correct": true
+        },
+        {
+          "text": "$12x^3 - 10x + 7$",
+          "correct": false
+        },
+        {
+          "text": "$3x^3 - 5x$",
+          "correct": false
+        },
+        {
+          "text": "$12x^5 - 10x^3$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(3*x**4 - 5*x**2 + 7, x)"
+      },
+      "explain": "$3x^4 \\to 12x^3$ and $-5x^2 \\to -10x$, and the constant $7$ gives $0$. Lowering the powers without multiplying by them gives $3x^3 - 5x$. Revise it in {{lesson:14.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-composite",
+      "prompt": "$\\mathrm{f}(x) = x^3$ and $\\mathrm{g}(x) = 2x - 5$. Find $\\mathrm{fg}(x)$.",
+      "hint": "Work out which function acts on $x$ first.",
+      "options": [
+        {
+          "text": "$2x^3 - 5$",
+          "correct": false
+        },
+        {
+          "text": "$(2x - 5)^3$",
+          "correct": true
+        },
+        {
+          "text": "$2x^4 - 5x^3$",
+          "correct": false
+        },
+        {
+          "text": "$8x^3 - 5$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "(x**3).subs(x, 2*x - 5)"
+      },
+      "explain": "$\\mathrm{fg}(x) = \\mathrm{f}(\\mathrm{g}(x))$: apply g first, then cube the result, giving $(2x - 5)^3$. Applying f first gives $\\mathrm{gf}(x) = 2x^3 - 5$. Revise it in {{lesson:1.7}}."
+    },
+    {
+      "type": "check",
+      "id": "before-log-law",
+      "prompt": "For $x > 0$, which expression is equal to $\\ln(4x^3)$?",
+      "hint": "Split the product first, then deal with the power.",
+      "options": [
+        {
+          "text": "$3\\ln(4x)$",
+          "correct": false
+        },
+        {
+          "text": "$12\\ln x$",
+          "correct": false
+        },
+        {
+          "text": "$\\ln 4 + 3\\ln x$",
+          "correct": true
+        },
+        {
+          "text": "$(3\\ln 4)(\\ln x)$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "expand_log(log(4*x**3), force=True)"
+      },
+      "explain": "$\\ln(4x^3) = \\ln 4 + \\ln x^3 = \\ln 4 + 3\\ln x$. The power $3$ belongs to $x$ only, so $3\\ln(4x)$, which is $\\ln(64x^3)$, is too big. Revise it in {{lesson:6.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "powers",
+      "heading": "Powers of x, sums and multiples",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:14.2}} you differentiated whole-number powers: bring the power down in front, then lower the power by one. The same rule works for every rational power, so it covers roots and reciprocals too."
+        },
+        {
+          "type": "result",
+          "statement": "For any rational number $n$, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$. A constant multiple stays in front, a sum is differentiated term by term, and a constant on its own differentiates to $0$.",
+          "why": "Multiplying a curve's height by $k$ multiplies every gradient by $k$, and the gradient of a sum is the sum of the gradients. A constant gives a horizontal line, with gradient $0$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^n\\right) = nx^{n-1}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Before you differentiate, write every term as a number times a power of $x$. Roots become fractional powers and reciprocals become negative powers: $\\sqrt{x} = x^{\\frac{1}{2}}$, $\\sqrt[3]{x^2} = x^{\\frac{2}{3}}$, $\\frac{1}{x^3} = x^{-3}$ and $\\frac{1}{\\sqrt{x}} = x^{-\\frac{1}{2}}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-powers-sum",
+          "question": "Differentiate $y = 2x^5 - \\frac{6}{x^3} + 9\\sqrt[3]{x}$ with respect to $x$.",
+          "steps": [
+            "Write each term as a power of $x$: $y = 2x^5 - 6x^{-3} + 9x^{\\frac{1}{3}}$.",
+            "First term: $2 \\times 5x^{4} = 10x^4$.",
+            "Second term: $-6 \\times (-3)x^{-4} = 18x^{-4}$. The power goes down from $-3$ to $-4$, not up to $-2$.",
+            "Third term: $9 \\times \\frac{1}{3}x^{-\\frac{2}{3}} = 3x^{-\\frac{2}{3}}$, because $\\frac{1}{3} - 1 = -\\frac{2}{3}$.",
+            "Add the terms. You may leave the negative powers, or write them as fractions: $\\frac{18}{x^4}$ and $\\frac{3}{\\sqrt[3]{x^2}}$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 10x^4 + 18x^{-4} + 3x^{-\\frac{2}{3}}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(2*x**5 - 6/x**3 + 9*cbrt(x), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "A fraction with a single term on the bottom splits into separate terms. Divide each term on top by the bottom, then use the power rule."
+        },
+        {
+          "type": "example",
+          "id": "ex-split-fraction",
+          "question": "Given that $\\mathrm{f}(x) = \\frac{x^2 + 4}{\\sqrt{x}}$ for $x > 0$, find the exact value of $\\mathrm{f}'(4)$.",
+          "steps": [
+            "Divide each term on top by $x^{\\frac{1}{2}}$: $\\mathrm{f}(x) = \\frac{x^2}{x^{\\frac{1}{2}}} + \\frac{4}{x^{\\frac{1}{2}}} = x^{\\frac{3}{2}} + 4x^{-\\frac{1}{2}}$.",
+            "Differentiate: $\\mathrm{f}'(x) = \\frac{3}{2}x^{\\frac{1}{2}} + 4 \\times \\left(-\\frac{1}{2}\\right)x^{-\\frac{3}{2}} = \\frac{3}{2}x^{\\frac{1}{2}} - 2x^{-\\frac{3}{2}}$.",
+            "Work out the powers of $4$ by hand: $4^{\\frac{1}{2}} = 2$ and $4^{-\\frac{3}{2}} = \\frac{1}{\\left(\\sqrt{4}\\right)^3} = \\frac{1}{8}$.",
+            "Substitute: $\\mathrm{f}'(4) = \\frac{3}{2} \\times 2 - 2 \\times \\frac{1}{8} = 3 - \\frac{1}{4} = \\frac{11}{4}$."
+          ],
+          "answer": "$\\mathrm{f}'(4) = \\frac{11}{4}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff((x**2 + 4)/sqrt(x), x).subs(x, 4)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Differentiating the top and the bottom of a fraction separately. That does not give the derivative: split a single-term denominator into powers first. A sum on the bottom needs the quotient rule in {{lesson:14.4}}."
+        },
+        {
+          "type": "check",
+          "id": "check-power-gradient",
+          "prompt": "Find the gradient of the curve $y = \\frac{8}{x\\sqrt{x}}$ at the point where $x = 4$.",
+          "hint": "Combine $x\\sqrt{x}$ into a single power of $x$ before you differentiate.",
+          "options": [
+            {
+              "text": "$-\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{8}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{3}{8}$",
+              "correct": true
+            },
+            {
+              "text": "$-6$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(8/(x*sqrt(x)), x).subs(x, 4)"
+          },
+          "explain": "$x\\sqrt{x} = x^{\\frac{3}{2}}$, so $y = 8x^{-\\frac{3}{2}}$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -12x^{-\\frac{5}{2}}$. As $4^{\\frac{5}{2}} = 32$, the gradient is $-\\frac{12}{32} = -\\frac{3}{8}$. Reading $x\\sqrt{x}$ as $x^{\\frac{1}{2}}$ gives $-4 \\times 4^{-\\frac{3}{2}} = -\\frac{1}{2}$. Losing the minus sign of $-\\frac{3}{2}$ gives $\\frac{3}{8}$, and raising the power to $-\\frac{1}{2}$ instead of lowering it gives $-12 \\times 4^{-\\frac{1}{2}} = -6$."
+        }
+      ]
+    },
+    {
+      "id": "standard",
+      "heading": "Trigonometric, exponential and log functions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Five more derivatives must be learnt by heart: no calculus formulas are printed in the exam."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\tan x) = \\sec^2 x",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^x\\right) = \\mathrm{e}^x \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x} \\quad (x > 0)",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$\\sec^2 x$ means $(\\sec x)^2 = \\frac{1}{\\cos^2 x}$. The [[exponential-function|exponential function]] $\\mathrm{e}^x$ is its own derivative: its gradient at every point equals its height. The [[natural-logarithm|natural logarithm]] $\\ln x$ exists only for $x > 0$, where its gradient $\\frac{1}{x}$ is positive."
+        },
+        {
+          "type": "text",
+          "text": "The three trigonometric results hold only when $x$ is in [[radian|radians]]. The figure shows why $\\cos x$ is the gradient of $\\sin x$: where $\\sin x$ climbs fastest, $\\cos x$ is at its peak, and where $\\sin x$ turns, $\\cos x$ is $0$."
+        },
+        {
+          "type": "figure",
+          "id": "14-3-sin-gradient",
+          "alt": "The graphs of y equals sin x, solid, and y equals cos x, dashed, for x from 0 to 2 pi, with x in radians. Short tangents to the sine curve are drawn at x equals 0, pi over 2 and pi, labelled gradient 1, gradient 0 and gradient minus 1. Dots on the cosine curve at the same x-values sit at heights 1, 0 and minus 1.",
+          "caption": "The gradient of $y = \\sin x$ at each point equals the height of $y = \\cos x$ there."
+        },
+        {
+          "type": "text",
+          "text": "In degrees the same wave is stretched about $57.3$ times wider, since $1$ radian is about $57.3°$. Every gradient is then $57.3$ times smaller and the rules break. So in calculus $x$ is always in radians: set your calculator to radians."
+        },
+        {
+          "type": "example",
+          "id": "ex-trig-exact",
+          "question": "Find the exact gradient of the curve $y = 2\\sin x + 3\\tan x - 4\\cos x$ at the point where $x = \\frac{\\pi}{3}$.",
+          "steps": [
+            "Differentiate term by term: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\cos x + 3\\sec^2 x + 4\\sin x$. The minus sign from differentiating $\\cos x$ meets the $-4$, so the last term is $+4\\sin x$.",
+            "Use exact values at $\\frac{\\pi}{3}$, which is $60°$: $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$ and $\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$. So $\\sec^2\\frac{\\pi}{3} = \\frac{1}{\\left(\\frac{1}{2}\\right)^2} = 4$.",
+            "Substitute: $2 \\times \\frac{1}{2} + 3 \\times 4 + 4 \\times \\frac{\\sqrt{3}}{2} = 1 + 12 + 2\\sqrt{3}$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 13 + 2\\sqrt{3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(2*sin(x) + 3*tan(x) - 4*cos(x), x).subs(x, pi/3)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-exp-ln-laws",
+          "question": "Differentiate $y = 3\\mathrm{e}^x - \\ln(5x^2)$, for $x > 0$.",
+          "steps": [
+            "Split the log first with the [[laws-of-logarithms|laws of logarithms]]: $\\ln(5x^2) = \\ln 5 + \\ln x^2 = \\ln 5 + 2\\ln x$.",
+            "So $y = 3\\mathrm{e}^x - \\ln 5 - 2\\ln x$. Here $\\ln 5$ is just a number, about $1.61$.",
+            "Differentiate each term: $3\\mathrm{e}^x \\to 3\\mathrm{e}^x$, the constant $\\ln 5 \\to 0$ and $2\\ln x \\to \\frac{2}{x}$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3\\mathrm{e}^x - \\frac{2}{x}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(3*exp(x) - log(5*x**2), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Treating $\\ln 5$ as a variable. It is a constant, so its derivative is $0$, not $\\frac{1}{5}$."
+        },
+        {
+          "type": "check",
+          "id": "check-radians-gradient",
+          "prompt": "Find the gradient of the curve $y = 4\\cos x + x^2$ at the point where $x = 2.5$, giving your answer to 3 significant figures.",
+          "hint": "Differentiate first. Check your calculator's angle mode before you substitute.",
+          "answer": {
+            "value": 2.61,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "diff(4*cos(x) + x**2, x).subs(x, 2.5)",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -4\\sin x + 2x$. At $x = 2.5$ radians this is $-4\\sin 2.5 + 5 \\approx -2.394 + 5 \\approx 2.61$. In degree mode you would get $4.83$."
+        },
+        {
+          "type": "check",
+          "id": "check-ln-gradient-value",
+          "prompt": "The curve $y = 6\\ln x - x^2$ is defined for $x > 0$. Find the $x$-coordinate of the point on the curve where the gradient is $1$.",
+          "hint": "Set $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ equal to $1$ and multiply through by $x$.",
+          "options": [
+            {
+              "text": "$x = \\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2$",
+              "correct": false
+            },
+            {
+              "text": "$x = 2$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{3}{2}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(6*log(x) - x**2, x), 1), x, Interval.open(0, oo))"
+          },
+          "explain": "$\\frac{6}{x} - 2x = 1$ gives $2x^2 + x - 6 = 0$, so $(2x - 3)(x + 2) = 0$. Reject $x = -2$, because the curve needs $x > 0$, leaving $x = \\frac{3}{2}$. Differentiating $x^2$ as $x$ gives $x^2 + x - 6 = 0$ and the wrong $x = 2$; dropping the $6$ from $6\\ln x$ gives $x = \\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "chain-rule",
+      "heading": "The chain rule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[composite-function|composite function]] has one function inside another. In $y = (3x + 1)^2$ the inside is $3x + 1$, and the outside is \"square it\"."
+        },
+        {
+          "type": "text",
+          "text": "Expanding shows what happens: $y = 9x^2 + 6x + 1$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 18x + 6$. That is $2(3x + 1) \\times 3$. The power rule on the bracket gives $2(3x + 1)$, and the extra $3$ is the derivative of the inside."
+        },
+        {
+          "type": "definition",
+          "term": "chain rule",
+          "statement": "If $y$ is a function of $u$, and $u$ is a function of $x$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u} \\times \\frac{\\mathrm{d}u}{\\mathrm{d}x}$.",
+          "plain": "Differentiate the outside, leaving the inside alone, then multiply by the derivative of the inside."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u} \\times \\frac{\\mathrm{d}u}{\\mathrm{d}x}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "1. Call the inside $u$ and find $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$."
+        },
+        {
+          "type": "text",
+          "text": "2. Write $y$ in terms of $u$ and find $\\frac{\\mathrm{d}y}{\\mathrm{d}u}$ with a standard derivative."
+        },
+        {
+          "type": "text",
+          "text": "3. Multiply the two, then write $u$ back in terms of $x$."
+        },
+        {
+          "type": "example",
+          "id": "ex-chain-root",
+          "question": "Find the gradient of the curve $y = \\sqrt{x^3 + 8}$ at the point $(2, 4)$.",
+          "steps": [
+            "Let $u = x^3 + 8$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 3x^2$ and $y = u^{\\frac{1}{2}}$.",
+            "Differentiate the outside: $\\frac{\\mathrm{d}y}{\\mathrm{d}u} = \\frac{1}{2}u^{-\\frac{1}{2}}$.",
+            "Multiply: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{2}u^{-\\frac{1}{2}} \\times 3x^2 = \\frac{3x^2}{2\\sqrt{x^3 + 8}}$.",
+            "At $x = 2$: $x^3 + 8 = 16$ and $\\sqrt{16} = 4$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{3 \\times 4}{2 \\times 4} = \\frac{3}{2}$.",
+            "Without the factor $3x^2$ you would get $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$: the commonest chain-rule slip."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{3}{2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(sqrt(x**3 + 8), x).subs(x, 2)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "With practice you stop writing $u$. These patterns all come from the chain rule, with $\\mathrm{f}'(x)$ the derivative of the inside."
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\big[\\mathrm{f}(x)\\big]^n = n\\big[\\mathrm{f}(x)\\big]^{n-1}\\mathrm{f}'(x) \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}x}\\,\\mathrm{e}^{\\mathrm{f}(x)} = \\mathrm{f}'(x)\\,\\mathrm{e}^{\\mathrm{f}(x)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln \\mathrm{f}(x) = \\frac{\\mathrm{f}'(x)}{\\mathrm{f}(x)} \\quad \\text{where } \\mathrm{f}(x) > 0",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For a linear inside $ax + b$, the derivative of the inside is $a$. So $\\sin(ax + b) \\to a\\cos(ax + b)$, $\\cos(ax + b) \\to -a\\sin(ax + b)$, $\\tan(ax + b) \\to a\\sec^2(ax + b)$ and $\\mathrm{e}^{ax + b} \\to a\\mathrm{e}^{ax + b}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-chain-exp-ln",
+          "question": "Differentiate $y = 4\\mathrm{e}^{1 - x^2} + \\ln(x^4 + 3)$ with respect to $x$.",
+          "steps": [
+            "First term: the inside is $1 - x^2$, with derivative $-2x$. So $4\\mathrm{e}^{1 - x^2} \\to 4 \\times (-2x)\\mathrm{e}^{1 - x^2} = -8x\\mathrm{e}^{1 - x^2}$. The power $1 - x^2$ stays as it is.",
+            "Second term: the inside is $x^4 + 3$, with derivative $4x^3$. It is positive for every $x$, so the log exists, and $\\ln(x^4 + 3) \\to \\frac{4x^3}{x^4 + 3}$.",
+            "Add the two results."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -8x\\mathrm{e}^{1 - x^2} + \\frac{4x^3}{x^4 + 3}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(4*exp(1 - x**2) + log(x**4 + 3), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-chain-trig",
+          "question": "Differentiate $y = 5\\sin\\left(2x + \\frac{\\pi}{3}\\right) - 2\\cos^3 x$ with respect to $x$.",
+          "steps": [
+            "First term: the inside $2x + \\frac{\\pi}{3}$ has derivative $2$. So $5\\sin\\left(2x + \\frac{\\pi}{3}\\right) \\to 5 \\times 2\\cos\\left(2x + \\frac{\\pi}{3}\\right) = 10\\cos\\left(2x + \\frac{\\pi}{3}\\right)$.",
+            "Second term: $\\cos^3 x$ means $(\\cos x)^3$. The inside is $\\cos x$, with derivative $-\\sin x$.",
+            "Use the power rule on the outside, then multiply by the inside's derivative: $-2 \\times 3(\\cos x)^2 \\times (-\\sin x) = 6\\sin x\\cos^2 x$.",
+            "Add the two results."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 10\\cos\\left(2x + \\frac{\\pi}{3}\\right) + 6\\sin x\\cos^2 x$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(5*sin(2*x + pi/3) - 2*cos(x)**3, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Leaving out the inside's derivative, or its sign. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\cos(4x - 1) = -4\\sin(4x - 1)$: not $-\\sin(4x - 1)$, and not $+4\\sin(4x - 1)$."
+        },
+        {
+          "type": "check",
+          "id": "check-chain-negative-power",
+          "prompt": "Differentiate $y = \\frac{4}{(1 - 2x)^3}$ with respect to $x$.",
+          "hint": "Write $y$ as a power of the bracket, and find the derivative of the inside.",
+          "options": [
+            {
+              "text": "$-\\frac{12}{(1 - 2x)^4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{24}{(1 - 2x)^4}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{24}{(1 - 2x)^4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{24}{(1 - 2x)^2}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(4/(1 - 2*x)**3, x)"
+          },
+          "explain": "$y = 4(1 - 2x)^{-3}$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4 \\times (-3)(1 - 2x)^{-4} \\times (-2) = 24(1 - 2x)^{-4}$: the two minus signs cancel. Leaving out the inside's $-2$ gives $-\\frac{12}{(1 - 2x)^4}$. Keeping only one of the two minus signs gives $-\\frac{24}{(1 - 2x)^4}$, and raising the power to $-2$ instead of lowering it to $-4$ gives the option over $(1 - 2x)^2$."
+        },
+        {
+          "type": "check",
+          "id": "check-chain-tan",
+          "prompt": "Differentiate $y = 3\\tan\\left(\\frac{\\pi}{4} - 2x\\right)$ with respect to $x$.",
+          "hint": "Differentiate $\\tan$, then multiply by the derivative of the bracket.",
+          "options": [
+            {
+              "text": "$3\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$6\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$-6\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right)$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{3}{2}\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(3*tan(pi/4 - 2*x), x)"
+          },
+          "explain": "The bracket's derivative is $-2$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right) \\times (-2)$. Dropping the minus sign of $-2x$ gives $6\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right)$; dividing by $-2$ instead of multiplying gives $-\\frac{3}{2}\\sec^2\\left(\\frac{\\pi}{4} - 2x\\right)$."
+        },
+        {
+          "type": "check",
+          "id": "check-chain-ln-exact",
+          "prompt": "Find the exact gradient of the curve $y = \\ln(3x^2 - 2x)$, for $x > \\frac{2}{3}$, at the point where $x = 2$.",
+          "hint": "Call the bracket $u$ and use the chain rule, then substitute.",
+          "options": [
+            {
+              "text": "$\\frac{1}{8}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{4}{5}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(log(3*x**2 - 2*x), x).subs(x, 2)"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{6x - 2}{3x^2 - 2x}$, which is $\\frac{10}{8} = \\frac{5}{4}$ at $x = 2$. Writing $\\frac{1}{3x^2 - 2x}$ leaves out the inside's derivative and gives $\\frac{1}{8}$. Splitting the log into $\\ln 3x^2 - \\ln 2x$ breaks the log laws and gives $\\frac{2}{x} - \\frac{1}{x} = \\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "exam-uses",
+      "heading": "Gradients, show that and unknown constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions use these derivatives in three main ways: show that a derivative has a given form, work out a gradient at a point, and find an unknown constant from a gradient."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-ln-cos",
+          "question": "Given that $y = \\ln(\\cos 2x)$ for $0 < x < \\frac{\\pi}{4}$, show that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -2\\tan 2x$.",
+          "steps": [
+            "Check the log exists: for $0 < x < \\frac{\\pi}{4}$, $0 < 2x < \\frac{\\pi}{2}$, so $\\cos 2x > 0$.",
+            "The inside is $\\cos 2x$. By the chain rule its derivative is $-\\sin 2x \\times 2 = -2\\sin 2x$.",
+            "Use the log pattern, the inside's derivative over the inside: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{-2\\sin 2x}{\\cos 2x}$.",
+            "Since $\\frac{\\sin 2x}{\\cos 2x} = \\tan 2x$, this is $-2\\tan 2x$, as required."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -2\\tan 2x$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(log(cos(2*x)), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "**Show that**: the result is printed, so every mark is for the working. Write the inside's derivative, the chain-rule line and any identity you use, and end on exactly the printed form."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-k-ln",
+          "question": "The curve $y = \\ln(x^2 + k)$, where $k$ is a positive constant, has gradient $\\frac{3}{8}$ at the point where $x = 3$. Find the value of $k$.",
+          "steps": [
+            "Differentiate with $k$ kept as a letter: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2x}{x^2 + k}$.",
+            "Substitute $x = 3$: the gradient is $\\frac{6}{9 + k}$.",
+            "Set it equal to the given gradient: $\\frac{6}{9 + k} = \\frac{3}{8}$, so $3(9 + k) = 48$.",
+            "Solve: $9 + k = 16$, so $k = 7$, which is positive as required.",
+            "Check: $\\frac{6}{9 + 7} = \\frac{6}{16} = \\frac{3}{8}$. ✓"
+          ],
+          "answer": "$k = 7$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(log(x**2 + k), x).subs(x, 3), Rational(3, 8)), k, Interval.open(0, oo))"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-exp",
+          "prompt": "The curve $y = \\mathrm{e}^{2x} - kx$, where $k$ is a constant, has gradient $0$ at the point where $x = \\ln 5$. Find the value of $k$.",
+          "hint": "Differentiate, substitute $x = \\ln 5$, then simplify the exponential with the laws of logarithms.",
+          "options": [
+            {
+              "text": "$k = 20$",
+              "correct": false
+            },
+            {
+              "text": "$k = 25$",
+              "correct": false
+            },
+            {
+              "text": "$k = \\frac{25}{\\ln 5}$",
+              "correct": false
+            },
+            {
+              "text": "$k = 50$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(exp(2*x) - k*x, x).subs(x, log(5)), 0), k, S.Reals)"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2\\mathrm{e}^{2x} - k$. At $x = \\ln 5$, $\\mathrm{e}^{2\\ln 5} = \\mathrm{e}^{\\ln 25} = 25$, so $50 - k = 0$ and $k = 50$. Treating $\\mathrm{e}^{2\\ln 5}$ as $2 \\times 5$ gives $20$; leaving out the chain rule's $2$ gives $25$; setting $y$, not $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, equal to $0$ gives $25 - k\\ln 5 = 0$, so $\\frac{25}{\\ln 5}$."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 you may need a gradient as a decimal. Write the derivative first, then substitute with your calculator in radians."
+        },
+        {
+          "type": "check",
+          "id": "check-gradient-cos-square",
+          "prompt": "Find the gradient of the curve $y = 3\\cos(x^2)$ at the point where $x = 1.2$, giving your answer to 3 significant figures.",
+          "hint": "The inside is $x^2$. Differentiate before you use the calculator, and check its angle mode.",
+          "answer": {
+            "value": -7.14,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "diff(3*cos(x**2), x).subs(x, 1.2)",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -3\\sin(x^2) \\times 2x = -6x\\sin(x^2)$. At $x = 1.2$ this is $-7.2\\sin 1.44 \\approx -7.14$. Leaving out the $2x$ gives $-3\\sin 1.44 \\approx -2.97$; degree mode gives $-0.181$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Power rule: for any rational $n$, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^n) = nx^{n-1}$. Write roots and reciprocals as powers first, such as $\\sqrt{x} = x^{\\frac{1}{2}}$ and $\\frac{1}{x^2} = x^{-2}$. Constants differentiate to $0$; multiples and sums go term by term.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "With $x$ in radians: $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\sin x) = \\cos x$, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\cos x) = -\\sin x$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\tan x) = \\sec^2 x$, where $\\sec^2 x = \\frac{1}{\\cos^2 x}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^x\\right) = \\mathrm{e}^x$, and $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$ for $x > 0$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Chain rule: if $y$ is a function of $u$ and $u$ is a function of $x$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{\\mathrm{d}y}{\\mathrm{d}u} \\times \\frac{\\mathrm{d}u}{\\mathrm{d}x}$: differentiate the outside, then multiply by the derivative of the inside.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "With $\\mathrm{f}'(x)$ the derivative of the inside: $\\big[\\mathrm{f}(x)\\big]^n \\to n\\big[\\mathrm{f}(x)\\big]^{n-1}\\mathrm{f}'(x)$, $\\mathrm{e}^{\\mathrm{f}(x)} \\to \\mathrm{f}'(x)\\mathrm{e}^{\\mathrm{f}(x)}$, and $\\ln \\mathrm{f}(x) \\to \\frac{\\mathrm{f}'(x)}{\\mathrm{f}(x)}$ where $\\mathrm{f}(x) > 0$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "For constants $a$ and $b$, with $x$ in radians: $\\sin(ax + b) \\to a\\cos(ax + b)$, $\\cos(ax + b) \\to -a\\sin(ax + b)$, $\\tan(ax + b) \\to a\\sec^2(ax + b)$; also $\\mathrm{e}^{ax + b} \\to a\\mathrm{e}^{ax + b}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out the derivative of the inside. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\mathrm{e}^{5x} = 5\\mathrm{e}^{5x}$, not $\\mathrm{e}^{5x}$; every chain-rule answer carries the inside's derivative as a factor.",
+    "Dividing by the inside's coefficient instead of multiplying. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\sin\\frac{x}{2} = \\frac{1}{2}\\cos\\frac{x}{2}$, not $2\\cos\\frac{x}{2}$, because the derivative of $\\frac{x}{2}$ is $\\frac{1}{2}$.",
+    "Slipping on fractional powers by hand. $9^{-\\frac{3}{2}} = \\frac{1}{\\left(\\sqrt{9}\\right)^3} = \\frac{1}{27}$: take the root, then the power, then the reciprocal.",
+    "Differentiating $\\ln \\mathrm{f}(x)$ as $\\frac{1}{\\mathrm{f}(x)}$. The inside's derivative goes on top: $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(2x^2 + 1) = \\frac{4x}{2x^2 + 1}$.",
+    "Working in degree mode. The derivatives of $\\sin$, $\\cos$ and $\\tan$ assume radians, so a gradient worked out in degrees is wrong even when the algebra is right."
+  ],
+  "examTips": [
+    "**Write down** the derivative of a standard function, such as $\\tan x$: give the answer, $\\sec^2 x$, with no working. None of the derivatives in this lesson is on the List of formulas, so learn them.",
+    "On Paper 1, give gradients exactly: leave $\\sqrt{3}$, $\\pi$ and $\\ln$ in the answer, and work out powers such as $4^{-\\frac{3}{2}}$ by hand. On Paper 2, give answers that are not exact to 3 significant figures unless the question says otherwise.",
+    "Rewrite roots and fractions as powers on a line of their own before you differentiate. That line shows your method even if a later step slips."
+  ],
+  "readingMinutes": 22
+}

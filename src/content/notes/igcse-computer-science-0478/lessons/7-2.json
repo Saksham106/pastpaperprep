@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.2",
+  "slug": "decomposition-and-structure-diagrams",
+  "title": "Decomposition and structure diagrams",
+  "level": "0478",
+  "topic": 7,
+  "summary": "Every computer system is built from smaller [[sub-system|sub-systems]], and each of those can be split again. [[decomposition|Decomposition]] breaks a problem into its inputs, processes, outputs and storage, and a [[structure-diagram|structure diagram]] shows how a system splits into sub-systems, level by level. Paper 2 asks you to draw or complete structure diagrams and to name the parts of a decomposed problem.",
+  "goals": [
+    {
+      "text": "Explain that a computer system is made of [[sub-system|sub-systems]], which are made of further sub-systems.",
+      "bullets": [
+        "7.2-1"
+      ]
+    },
+    {
+      "text": "Decompose a problem into its inputs, processes, outputs and storage.",
+      "bullets": [
+        "7.2-2"
+      ]
+    },
+    {
+      "text": "Draw and complete a [[structure-diagram|structure diagram]] from a description of a system.",
+      "bullets": [
+        "7.2-1",
+        "7.2-3"
+      ]
+    },
+    {
+      "text": "Say what structure diagrams, flowcharts and pseudocode each show when you [[design|design]] a solution.",
+      "bullets": [
+        "7.2-3"
+      ]
+    },
+    {
+      "text": "Turn a bottom-level box of a structure diagram into pseudocode and trace it.",
+      "bullets": [
+        "7.2-2",
+        "7.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "structure diagram igcse",
+    "decomposition computer science",
+    "sub-systems",
+    "inputs processes outputs storage",
+    "top-down design",
+    "complete the structure diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-stage-after-analysis",
+      "prompt": "Which stage of the [[program-development-life-cycle|program development life cycle]] comes straight after [[analysis|analysis]]?",
+      "hint": "List the four stages in the order a program is developed.",
+      "options": [
+        {
+          "text": "design",
+          "correct": true
+        },
+        {
+          "text": "coding",
+          "correct": false
+        },
+        {
+          "text": "testing",
+          "correct": false
+        },
+        {
+          "text": "evaluation",
+          "correct": false
+        }
+      ],
+      "explain": "The four stages run analysis, design, coding, testing, so design is next: the solution is planned before any code is written. Coding comes after design, and evaluation is not one of the four 0478 stages. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "design"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-abstraction",
+      "prompt": "A team planning a bus-tracking app for a school leaves out the colour of each bus, because it doesn't help predict when a bus arrives. Which task is the team doing?",
+      "hint": "Ask whether the team is splitting the problem up, or removing detail from it.",
+      "options": [
+        {
+          "text": "abstraction",
+          "correct": true
+        },
+        {
+          "text": "decomposition",
+          "correct": false
+        },
+        {
+          "text": "testing",
+          "correct": false
+        },
+        {
+          "text": "coding",
+          "correct": false
+        }
+      ],
+      "explain": "Removing a detail that doesn't help solve the problem is [[abstraction|abstraction]]. Decomposition would split the problem into smaller parts instead. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "abstraction"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sub-systems",
+      "heading": "Systems, sub-systems and structure diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bicycle is made of parts: a frame, two wheels and the brakes. Each wheel is made of smaller parts again: a tyre, spokes and a hub. Computer systems are built in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "sub-system",
+          "statement": "A system that is one part of a larger computer system and does one job within it. A sub-system can itself be made up of further, smaller sub-systems.",
+          "plain": "A part of a bigger system, which may have parts of its own."
+        },
+        {
+          "type": "text",
+          "text": "Splitting a system into [[sub-system|sub-systems]] is [[decomposition|decomposition]] ({{lesson:7.1}}). You keep splitting until each part is one small task that is easy to understand, code and test on its own."
+        },
+        {
+          "type": "text",
+          "text": "Why split it up. Different programmers can work on different sub-systems at the same time. Each sub-system can be tested on its own, and a finished one can be reused in another system."
+        },
+        {
+          "type": "definition",
+          "term": "structure diagram",
+          "statement": "A diagram that shows how a system is decomposed into sub-systems, as a hierarchy: the whole system in one box at the top, then each level of sub-systems below it, each box joined by a line to the box it is part of.",
+          "plain": "A family tree for a system: it shows what the system is made of."
+        },
+        {
+          "type": "text",
+          "text": "A bike-share app lets riders log in, find a bike and pay for the ride. Its [[structure-diagram|structure diagram]] shows how it splits up."
+        },
+        {
+          "type": "figure",
+          "id": "7-2-bike-share-tree",
+          "alt": "Structure diagram with three levels. Level 1 is one box at the top: Bike-share app. Lines join it to three boxes on level 2, left to right: Log in, Find a bike and Pay. Log in is joined to two boxes below it: Enter email and Check password. Find a bike is joined to Show map and Unlock bike. Pay is joined to Work out cost and Take payment. The boxes are joined by plain lines, with no arrows.",
+          "caption": "The bike-share app, decomposed into three levels."
+        },
+        {
+          "type": "text",
+          "text": "Read it from the top down. Level 1 is the whole system. Level 2 holds its three sub-systems. Each of those is made of two smaller sub-systems on level 3, small enough to write as a few lines of code."
+        },
+        {
+          "type": "text",
+          "text": "How to draw one. 1. Put the name of the whole system in one box at the top."
+        },
+        {
+          "type": "text",
+          "text": "2. Below it, draw one box for each main sub-system, and join each one to the top box with a line."
+        },
+        {
+          "type": "text",
+          "text": "3. Split each box again on the level below, joining every new box to the box it is part of. Stop when each bottom box is one small task."
+        },
+        {
+          "type": "text",
+          "text": "What it doesn't show. A structure diagram has no arrows, decisions or loops. Boxes on a level usually go left to right in a sensible order, but the diagram doesn't show when, or how often, each step runs: a [[flowchart|flowchart]] or [[pseudocode|pseudocode]] does that."
+        },
+        {
+          "type": "example",
+          "id": "ex-gym-structure",
+          "question": "A gym's door entry system has three sub-systems. Identify member: the member scans a card or types a PIN. Check membership: the system finds the member's record and checks their fees are paid. Let member in: the door opens and the visit is recorded. Draw a structure diagram for the door entry system. [4]",
+          "steps": [
+            "Level 1: one box at the top, named after the whole system: Door entry system.",
+            "Level 2: one box for each sub-system the question names, Identify member, Check membership and Let member in, each joined by a line to the top box.",
+            "Level 3: split each level-2 box into the jobs the description gives it. Scan card and Type PIN go under Identify member, Find record and Check fees paid under Check membership, and Open door and Record visit under Let member in.",
+            "Scan card and Type PIN are two different ways in, but the diagram doesn't show that choice: it only shows that both are parts of Identify member.",
+            "Check: every box joins to exactly one box on the level above, and there are no arrows, decisions or loops."
+          ],
+          "answer": "Door entry system at the top; below it Identify member (Scan card, Type PIN), Check membership (Find record, Check fees paid) and Let member in (Open door, Record visit), as drawn below.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three levels: system, three sub-systems, two parts each",
+            "requires": [
+              "Door entry system",
+              "Scan card",
+              "Type PIN",
+              "Find record",
+              "Check fees paid",
+              "Open door",
+              "Record visit"
+            ],
+            "forbids": [
+              "arrow"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "7-2-gym-entry-tree",
+          "alt": "Structure diagram with three levels. Level 1 is one box at the top: Door entry system. Lines join it to three boxes on level 2, left to right: Identify member, Check membership and Let member in. Identify member is joined to two boxes below it: Scan card and Type PIN. Check membership is joined to Find record and Check fees paid. Let member in is joined to Open door and Record visit. The boxes are joined by plain lines, with no arrows.",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-parking-parent",
+          "prompt": "A parking machine's structure diagram has Parking machine at the top, then Choose hours, Take payment, Print ticket, Insert coins and Tap card. A driver pays with coins or a card. Which box should Insert coins and Tap card be joined to?",
+          "hint": "Sketch the diagram level by level, and ask which box each new box is a part of.",
+          "options": [
+            {
+              "text": "Take payment",
+              "correct": true
+            },
+            {
+              "text": "Parking machine",
+              "correct": false
+            },
+            {
+              "text": "Choose hours",
+              "correct": false
+            }
+          ],
+          "explain": "Coins and a card are the parts of taking payment, so they hang below Take payment. Joining them to Parking machine skips a level. Choose hours is only the step before paying, and a structure diagram doesn't show the order of steps.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Take payment"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-speaker-count",
+          "prompt": "A smart speaker's software is split into two sub-systems, Listen and Respond. Listen is made of 3 sub-systems and Respond of 4. One of Respond's sub-systems, Play music, is made of 2 more. How many sub-systems does the software have in all?",
+          "hint": "Sketch the structure diagram from the description, one level at a time, then count.",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "Level 2 has 2 boxes, level 3 has 3 + 4 = 7, and level 4 has 2: 2 + 7 + 2 = 11. The software itself, at the top, is the whole system, not one of its sub-systems, so 12 counts one too many. Counting only the level 3 boxes gives 7.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + 3 + 4 + 2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipos",
+      "heading": "Inputs, processes, outputs and storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Making toast has four parts. Bread goes in, the toaster heats it, toast comes out, and the setting you chose stays on the dial for next time. Every problem a program solves can be split up in the same way."
+        },
+        {
+          "type": "text",
+          "text": "When you decompose a problem, sort each piece of it under one of four headings, called its component parts."
+        },
+        {
+          "type": "text",
+          "text": "Inputs. The data that goes into the system: typed or clicked by a user, read from a sensor, or loaded from a file."
+        },
+        {
+          "type": "text",
+          "text": "Processes. What the system does with the data: calculations, comparisons and decisions."
+        },
+        {
+          "type": "text",
+          "text": "Outputs. The results the system gives back: shown on a screen, printed, sent as a message, or sent as a signal to a device such as a motor."
+        },
+        {
+          "type": "text",
+          "text": "Storage. The data the system must keep for later, for example in an array while the program runs, or in a file so that it is still there next time."
+        },
+        {
+          "type": "text",
+          "text": "Details that don't change the solution go under no heading at all: leaving them out is [[abstraction|abstraction]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-swim-decompose",
+          "question": "A charity's program handles a sponsored swim. For each swimmer it takes the number of lengths swum and the amount pledged per length, in pounds. It multiplies them to find the amount the swimmer raised, and adds that to the event total. It keeps every swimmer's amount in an array, so the top fundraisers can be thanked later. At the end it shows the event total. Decompose the problem into its inputs, processes, outputs and storage. [4]",
+          "steps": [
+            "Inputs: the data that comes in for each swimmer, the number of lengths and the pledge per length.",
+            "Processes: what is done with that data. The lengths are multiplied by the pledge to give the amount raised, and that amount is added to the event total.",
+            "Output: the result shown at the end, the event total.",
+            "Storage: the data kept for later, every swimmer's amount in an array."
+          ],
+          "answer": "Inputs: lengths swum and pledge per length. Processes: multiply lengths by the pledge, then add the amount to the event total. Output: the event total. Storage: each swimmer's amount, kept in an array.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inputs lengths and pledge; processes multiply and add; output event total; storage array of amounts",
+            "requires": [
+              "lengths",
+              "pledge",
+              "multiply",
+              "add",
+              "event total",
+              "array"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The pseudocode below solves the problem for three swimmers. `INPUT Lengths` and `INPUT Pledge` are the inputs. `Lengths * Pledge` and `Total ← Total + Raised[Swimmer]` are the processes. Putting each amount into the array `Raised` is the storage, and the last line is the output."
+        },
+        {
+          "type": "code",
+          "id": "code-swim",
+          "pseudocode": "DECLARE Raised : ARRAY[1:3] OF INTEGER\nDECLARE Swimmer : INTEGER\nDECLARE Lengths : INTEGER\nDECLARE Pledge : INTEGER\nDECLARE Total : INTEGER\nTotal ← 0\nFOR Swimmer ← 1 TO 3\n    INPUT Lengths\n    INPUT Pledge\n    Raised[Swimmer] ← Lengths * Pledge\n    Total ← Total + Raised[Swimmer]\nNEXT Swimmer\nOUTPUT \"Event total: \", Total, \" pounds\"",
+          "caption": "The sponsored swim program, for three swimmers."
+        },
+        {
+          "type": "check",
+          "id": "check-swim-output",
+          "prompt": "The swim program is run for three swimmers: 12 lengths at 2 pounds a length, 20 lengths at 1 pound, then 9 lengths at 3 pounds. The values are input in that order. What does it output?",
+          "hint": "Work through the loop one pass at a time, with columns for Lengths, Pledge, Raised and Total.",
+          "options": [
+            {
+              "text": "Event total: 71 pounds",
+              "correct": true
+            },
+            {
+              "text": "Event total: 27 pounds",
+              "correct": false
+            },
+            {
+              "text": "Event total: 41 pounds",
+              "correct": false
+            },
+            {
+              "text": "Event total: 47 pounds",
+              "correct": false
+            }
+          ],
+          "explain": "The passes raise 12 × 2 = 24, 20 × 1 = 20 and 9 × 3 = 27, and Total adds them: 24 + 20 + 27 = 71. 27 is only the last swimmer's amount, as if Total were replaced on each pass instead of added to. 41 adds the lengths alone, and 47 adds the lengths and the pledges.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-swim",
+            "input": "12\n2\n20\n1\n9\n3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bin-process",
+          "prompt": "A school's smart bin weighs each bag dropped into it and adds the weight to the day's total. When the total goes over 50 kg, it sends the caretaker a message. It keeps every day's total so weeks can be compared. Which part of the bin's job is a process?",
+          "hint": "For each part, ask: is data coming in, being worked on, going out or being kept?",
+          "options": [
+            {
+              "text": "checking whether the total is over 50 kg",
+              "correct": true
+            },
+            {
+              "text": "weighing each bag as it is dropped in",
+              "correct": false
+            },
+            {
+              "text": "sending the caretaker a message",
+              "correct": false
+            },
+            {
+              "text": "keeping every day's total",
+              "correct": false
+            }
+          ],
+          "explain": "Comparing the total with 50 kg works on data the bin already has, so it is a process. Weighing a bag is how the data comes in: a sensor reading is an input, even though it sounds like an action. The message is an output, and keeping each day's total is storage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "checking whether the total is over 50 kg"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The four headings can also be the level below the top box of a structure diagram: Input, Process, Output and Storage, with each job of the system joined to the heading it belongs to."
+        },
+        {
+          "type": "check",
+          "id": "check-weather-misplaced",
+          "prompt": "A school weather station's structure diagram has Input, Process, Output and Storage below the top box. Input: Read thermometer, Read rain gauge. Process: Work out rainfall total, Compare temperature with 0 °C. Output: Show frost warning. Storage: Keep a week of readings, Print daily report. Which job is in the wrong box, and where does it belong?",
+          "hint": "Sort every job yourself first, then compare your heading with the box it was put under.",
+          "options": [
+            {
+              "text": "Print daily report: it belongs under Output",
+              "correct": true
+            },
+            {
+              "text": "Read rain gauge: it belongs under Process",
+              "correct": false
+            },
+            {
+              "text": "Work out rainfall total: it belongs under Output",
+              "correct": false
+            },
+            {
+              "text": "Show frost warning: it belongs under Process",
+              "correct": false
+            }
+          ],
+          "explain": "Printing a report sends results out, so it is an output, not data kept for later. Reading the gauge brings data in: an input. A total is a process until it is shown or printed. Deciding to warn is a process, but showing the warning is an output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Print daily report: it belongs under Output"
+          }
+        }
+      ]
+    },
+    {
+      "id": "design-methods",
+      "heading": "Three ways to design a solution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A film crew sketches every scene on a storyboard before filming starts. Programmers plan a solution in the [[design|design]] stage, with three methods."
+        },
+        {
+          "type": "text",
+          "text": "Structure diagram. Shows how the system breaks down into sub-systems, level by level. It shows what the parts are, not the order they run in."
+        },
+        {
+          "type": "text",
+          "text": "Flowchart. Shows the steps of an [[algorithm|algorithm]] in the order they run, as standard symbols joined by flow lines, with decision boxes for choices and lines looping back for repeats ({{lesson:7.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Pseudocode. Writes the steps of an algorithm as structured statements with keywords such as INPUT, IF and WHILE. It is close to program code, but it isn't written in any one programming language ({{lesson:7.4}})."
+        },
+        {
+          "type": "text",
+          "text": "They work together. A structure diagram splits the system up. Then each bottom box is designed as a flowchart or in pseudocode, and coded."
+        },
+        {
+          "type": "example",
+          "id": "ex-design-methods",
+          "question": "A programmer has used a structure diagram to plan a cinema ticket app. Identify the two other methods that can be used to design the solution, and describe each one. [4]",
+          "steps": [
+            "First method: a flowchart.",
+            "A flowchart is a diagram of the steps of the algorithm in the order they run, drawn with standard symbols joined by flow lines.",
+            "Second method: pseudocode.",
+            "Pseudocode writes the steps of the algorithm as structured statements with keywords such as INPUT and IF, without using one particular programming language."
+          ],
+          "answer": "A flowchart is a diagram of the steps of the algorithm in order, drawn with standard symbols joined by flow lines. Pseudocode writes the steps as structured statements with keywords such as INPUT and IF, without using one particular programming language.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flowchart: steps in order with standard symbols; pseudocode: structured statements with keywords",
+            "requires": [
+              "flowchart",
+              [
+                "symbols",
+                "shapes"
+              ],
+              "pseudocode",
+              [
+                "keywords",
+                "statements"
+              ]
+            ],
+            "forbids": [
+              "trace table"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "From box to code. A bottom box of a structure diagram is small enough to write straight away. Take Work out cost in the bike-share app."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-bike-cost",
+          "question": "Write pseudocode for the Work out cost box of the bike-share app. It must ask for and input the number of whole minutes ridden. The cost is 50 pence to unlock the bike plus 12 pence per minute, but a ride never costs more than 400 pence. Output the cost with a suitable message. [5]",
+          "steps": [
+            "Declare Minutes and Cost as INTEGER, because both are whole numbers.",
+            "Output a prompt, then input the minutes into Minutes.",
+            "Work out the cost: `Cost ← 50 + 12 * Minutes`. Multiplication is done before addition, so this is 50 + (12 × Minutes).",
+            "Apply the limit: IF Cost > 400 THEN set Cost to 400. A cost of exactly 400 is already allowed, so it is left alone.",
+            "Output the cost with a message, after the IF, so the limited value is the one shown."
+          ],
+          "answer": "The pseudocode below shows a prompt and inputs the minutes, works out 50 + 12 × Minutes, reduces any cost above 400 to 400, and outputs the cost with a message.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompt and input, 50 + 12 per minute, cap at 400, output with message",
+            "requires": [
+              "prompt",
+              "50 + 12",
+              "400",
+              "outputs"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-bike-cost",
+          "pseudocode": "DECLARE Minutes : INTEGER\nDECLARE Cost : INTEGER\nOUTPUT \"Minutes ridden?\"\nINPUT Minutes\nCost ← 50 + 12 * Minutes\nIF Cost > 400\n  THEN\n    Cost ← 400\nENDIF\nOUTPUT \"Cost: \", Cost, \" pence\"",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-bike-cost",
+          "prompt": "A rider uses a bike for 35 minutes. What does the Work out cost pseudocode output?",
+          "hint": "Work out the cost line first, then test the IF condition with that value.",
+          "options": [
+            {
+              "text": "Minutes ridden? Cost: 400 pence",
+              "correct": true
+            },
+            {
+              "text": "Cost: 400 pence",
+              "correct": false
+            },
+            {
+              "text": "Minutes ridden? Cost: 470 pence",
+              "correct": false
+            },
+            {
+              "text": "Minutes ridden? Cost: 450 pence",
+              "correct": false
+            }
+          ],
+          "explain": "50 + 12 × 35 = 470, which is more than 400, so Cost becomes 400. The prompt is output too, before the input. 470 skips the IF; 450 lowers the minute charge to 400 and only then adds the 50 pence unlock fee. Leaving out the prompt misses a line the program outputs.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bike-cost",
+            "input": "35"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bike-reverse",
+          "prompt": "Another rider is charged 314 pence by the Work out cost pseudocode. How many whole minutes did they ride?",
+          "hint": "Is 314 below the limit? If so, write the cost line as an equation and solve it for Minutes.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "314 is below 400, so the limit wasn't used: 50 + 12 × Minutes = 314. So 12 × Minutes = 264 and Minutes = 22. Dividing 314 by 12 without taking off the 50 pence unlock fee gives about 26, which doesn't match the program.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(314 - 50)/12",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-method-choice",
+          "prompt": "A designer wants a diagram that shows the order in which a vending machine takes coins, asks for a snack and decides whether to give change. Which design method should they use?",
+          "hint": "Ask whether the job needs the parts of the system or the order of its steps, and whether it must be a diagram.",
+          "options": [
+            {
+              "text": "a flowchart",
+              "correct": true
+            },
+            {
+              "text": "a structure diagram",
+              "correct": false
+            },
+            {
+              "text": "pseudocode",
+              "correct": false
+            },
+            {
+              "text": "a trace table",
+              "correct": false
+            }
+          ],
+          "explain": "The order of the steps and a decision are what a flowchart shows, and it is a diagram. A structure diagram is also a diagram, but it shows only what the system is made of, with no order or decisions. Pseudocode shows the order, but as statements, not a diagram. A trace table records a dry run of an algorithm; it isn't a design.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a flowchart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A structure diagram shows how a system is decomposed: the whole system in one box at the top, then each level of sub-systems below, each joined by a line to the box it is part of. It shows no order of steps, decisions or loops."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The component parts of a decomposed problem: inputs (data going in), processes (calculations, comparisons and decisions), outputs (results going out) and storage (data kept for later)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Every computer system is made of sub-systems, and each sub-system can be made of further sub-systems; keep splitting until each part is one small task."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Three methods to design and construct a solution: structure diagrams (the parts of the system), flowcharts (the steps in order, as standard symbols) and pseudocode (the steps as structured statements)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Joining every box to the top box. A box joins the box it is part of, so a level-3 box hangs from a level-2 box, not from the system's name.",
+    "Drawing a structure diagram like a flowchart, with arrows, decisions or loops. It shows only what the system is made of; when a question asks for the order of steps, use a flowchart or pseudocode.",
+    "Calling a measurement a process. Data coming into the system, from a user or a sensor, is an input; the process is what is done with that data.",
+    "Mixing up process and output. Working out an amount is a process; showing, printing or sending that amount is the output.",
+    "Placing decomposition only in the design stage. It is used in analysis to understand the problem, and again in design to plan the solution."
+  ],
+  "examTips": [
+    "\"Draw\" or \"complete\" a structure diagram on Paper 2: name the top box after the whole system, take every other box name from the question's own words, and join each box with a line to the box it is part of.",
+    "\"Identify\" the component parts of a decomposed problem: name inputs, processes, outputs and storage. When the question gives a scenario, match each piece of it to the right heading.",
+    "\"Describe\" a design method on Paper 2: say what it shows and how, for example a flowchart shows the steps in order with standard symbols joined by flow lines, not just its name."
+  ],
+  "readingMinutes": 25
+}

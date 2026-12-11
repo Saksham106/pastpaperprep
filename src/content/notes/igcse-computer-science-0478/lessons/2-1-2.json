@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "2.1.2",
+  "slug": "serial-parallel-simplex-duplex-usb",
+  "title": "Serial, parallel, simplex, duplex and USB",
+  "level": "0478",
+  "topic": 2,
+  "summary": "Data travels between two devices either one [[bit|bit]] after another along one wire ([[serial-data-transmission|serial]]) or several bits at once along several wires ([[parallel-data-transmission|parallel]]). Separately, it travels one way only, both ways in turn, or both ways at once. Paper 1 asks you to describe these methods, choose one for a situation and justify it, and explain how USB sends data.",
+  "goals": [
+    {
+      "text": "Describe how data is sent by serial and by parallel transmission, and give the advantages and disadvantages of each.",
+      "bullets": [
+        "2.1.2-1"
+      ]
+    },
+    {
+      "text": "Describe the three directions of data transmission: one way only, both ways in turn, and both ways at once.",
+      "bullets": [
+        "2.1.2-1"
+      ]
+    },
+    {
+      "text": "Choose a method and a direction for a given situation, such as serial [[simplex|simplex]], and justify the choice.",
+      "bullets": [
+        "2.1.2-1"
+      ]
+    },
+    {
+      "text": "Explain how USB transmits data, and give its benefits and drawbacks.",
+      "bullets": [
+        "2.1.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "2.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "serial vs parallel transmission",
+    "simplex half duplex full duplex",
+    "what is skew in data transmission",
+    "USB benefits and drawbacks",
+    "serial half-duplex describe",
+    "methods of data transmission"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bytes-to-bits",
+      "prompt": "A short code is stored in 3 bytes. How many bits must be sent to transmit it? Give a whole number.",
+      "hint": "Recall how many bits make one byte.",
+      "answer": {
+        "value": 24,
+        "tolerance": 0
+      },
+      "explain": "One byte is 8 bits, so 3 bytes are 3 × 8 = 24 bits. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*8",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-packets-arrive",
+      "prompt": "A message is split into [[packet|packets]], and the packets take different routes across a network. They arrive in the order 3, 1, 2. What happens next?",
+      "hint": "Think about what the packet header holds.",
+      "options": [
+        {
+          "text": "the packets are put back in order using their packet numbers",
+          "correct": true
+        },
+        {
+          "text": "the message is shown in the order 3, 1, 2",
+          "correct": false
+        },
+        {
+          "text": "all the packets are sent again by the same route",
+          "correct": false
+        },
+        {
+          "text": "packet 3 is deleted because it arrived first",
+          "correct": false
+        }
+      ],
+      "explain": "Each header holds a packet number, so the receiver reorders the packets once they have all arrived. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the packets are put back in order using their packet numbers"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "serial-parallel",
+      "heading": "Serial and parallel transmission",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Eight friends can leave a cinema one by one through a single door, or all at once through eight doors. Data can travel between two devices in the same two ways."
+        },
+        {
+          "type": "definition",
+          "term": "serial data transmission",
+          "statement": "A method of sending data in which each bit follows the one before it along a single wire, so only one bit travels at a time.",
+          "plain": "One wire: the bits queue up and travel in turn."
+        },
+        {
+          "type": "definition",
+          "term": "parallel data transmission",
+          "statement": "A method of sending data in which several bits travel at the same time, each bit on its own wire; for example, 8 bits at once along 8 wires.",
+          "plain": "Several wires: a whole group of bits travels side by side."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-2-serial-parallel",
+          "alt": "Two diagrams of the same 8 bits, 0 1 0 0 1 1 0 1, being sent from a sender box on the left to a receiver box on the right. Top, in a dashed frame labelled Serial: one wire, one bit at a time: the eight bits sit in a single line of small boxes joined end to end along one wire, and an arrow points right from the last bit into the receiver, so the bits arrive one after another. Bottom, in a dashed frame labelled Parallel: eight wires, eight bits at the same time: the eight bits are stacked in a column beside the sender, and eight separate arrows, one per wire, point right to a matching column of the same eight bits beside the receiver, so all eight bits travel side by side.",
+          "caption": "The same byte sent both ways. Serial uses one wire; parallel uses one wire per bit."
+        },
+        {
+          "type": "text",
+          "text": "Speed. If each wire carries bits at the same rate, an 8-wire [[parallel-data-transmission|parallel]] link sends 8 [[bit|bits]] in the time a [[serial-data-transmission|serial]] link sends one. So over a short distance, parallel can move data more quickly."
+        },
+        {
+          "type": "text",
+          "text": "Skew. Over a long cable, the bits on different parallel wires don't all arrive at exactly the same moment. The bits of one byte get out of step, so the receiver can rebuild the wrong data. This is called skew. Serial avoids it: on one wire, no bit can overtake another, so the bits reach the receiver in the order they left."
+        },
+        {
+          "type": "text",
+          "text": "Interference. Wires running side by side can disturb each other's signals, which is called crosstalk, and this can change bits. A serial link has fewer wires, so it suffers less interference."
+        },
+        {
+          "type": "text",
+          "text": "Cost. Serial needs fewer wires, so its cable is cheaper to make and install. That is why long links, such as network cables, are serial, and parallel is used over very short distances, such as the buses inside a computer ({{lesson:3.1.1}})."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Serial} & \\text{Parallel} \\\\ \\hline \\text{Wires carrying data} & \\text{one} & \\text{several, one per bit} \\\\ \\text{Bits sent at once} & \\text{one} & \\text{several, e.g. 8} \\\\ \\text{Speed} & \\text{can be slower} & \\text{can be faster over short distances} \\\\ \\text{Skew} & \\text{none: bits arrive in order} & \\text{likely over long distances} \\\\ \\text{Interference} & \\text{less} & \\text{more, between wires side by side} \\\\ \\text{Cable cost} & \\text{cheaper} & \\text{more expensive} \\\\ \\text{Suits} & \\text{long distances, e.g. network cables} & \\text{short distances, e.g. inside a computer} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-chairlift-serial",
+          "question": "A ski resort joins the computer at the top of a chairlift to the computer in the ticket office at the bottom. The cable between them is 600 m long. Explain why serial transmission is more suitable than parallel transmission for this connection. [3]",
+          "steps": [
+            "The cable is long, and serial transmission is reliable over long distances.",
+            "Serial uses a single wire, so the bits go one at a time and reach the receiver in the order they left: there is no skew.",
+            "With parallel, bits on different wires could arrive at different times over 600 m, so the data could be skewed and corrupted.",
+            "A single wire suffers less interference than many wires side by side, so fewer bits are changed."
+          ],
+          "answer": "The cable is long, and serial transmission is reliable over long distances. Serial uses a single wire, so the bits go one at a time and reach the ticket office in the order they left: there is no skew. With parallel, bits on different wires could arrive at different times over 600 m, so the data could be skewed and corrupted. A single wire also suffers less interference than many wires side by side, so fewer bits are changed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "long distance; single wire, bits go one at a time and arrive in order, no skew; parallel could skew over 600 m; less interference",
+            "requires": [
+              [
+                "long distances",
+                "long distance"
+              ],
+              "one at a time",
+              "single wire",
+              [
+                "in the order",
+                "in order"
+              ],
+              [
+                "skewed",
+                "skew"
+              ],
+              "interference"
+            ],
+            "forbids": [
+              "parallel is more reliable",
+              "serial is faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parallel-fit",
+          "prompt": "Which of these connections is best suited to parallel transmission?",
+          "hint": "For each one, weigh the distance against what parallel does well and badly.",
+          "options": [
+            {
+              "text": "data passing between chips on a circuit board inside a laptop",
+              "correct": true
+            },
+            {
+              "text": "large video files sent quickly between two buildings 300 m apart",
+              "correct": false
+            },
+            {
+              "text": "a link where the bits must arrive in the order they were sent",
+              "correct": false
+            },
+            {
+              "text": "a link that must use the cheapest cable possible",
+              "correct": false
+            }
+          ],
+          "explain": "Parallel is fast only over very short distances, like a few centimetres on a circuit board. The video link is the tempting slip: it needs speed, but over 300 m parallel bits would skew, so serial is more reliable. Bits arriving in order is serial's strength, and parallel cable, with its many wires, is the dearer one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "data passing between chips on a circuit board inside a laptop"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-parallel-drawback",
+          "prompt": "A factory replaces the serial link between two machines 3 m apart with an 8-wire parallel link. Which is a drawback of the change?",
+          "hint": "Compare the two cables wire by wire, then check each option describes parallel, not serial.",
+          "options": [
+            {
+              "text": "the cable has more wires, so it costs more to make",
+              "correct": true
+            },
+            {
+              "text": "the bits are sent one after another, so the data arrives more slowly",
+              "correct": false
+            },
+            {
+              "text": "data can now travel in one direction only",
+              "correct": false
+            },
+            {
+              "text": "the receiver must now put the packets back in order",
+              "correct": false
+            }
+          ],
+          "explain": "Eight data wires cost more to make than one. Sending bits one after another describes serial, the link being replaced. The number of wires says nothing about direction, which is a separate choice, and packet reordering belongs to packet switching, not to the cable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the cable has more wires, so it costs more to make"
+          }
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "heading": "Simplex, half-duplex and full-duplex",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A radio station talks to your radio, but your radio can't talk back. With a walkie-talkie both people talk, but only one at a time. On a phone call you can both talk at once."
+        },
+        {
+          "type": "definition",
+          "term": "simplex",
+          "statement": "Data transmission in one direction only, from the sender to the receiver.",
+          "plain": "One-way traffic."
+        },
+        {
+          "type": "definition",
+          "term": "half-duplex",
+          "statement": "Data transmission in both directions, but in only one direction at a time.",
+          "plain": "Two-way, taking turns."
+        },
+        {
+          "type": "definition",
+          "term": "full-duplex",
+          "statement": "Data transmission in both directions at the same time. Some questions call it duplex.",
+          "plain": "Two-way, both at once."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-2-directions",
+          "alt": "Three dashed frames, each with a box labelled Device A on the left and a box labelled Device B on the right. Top frame, labelled Simplex: one arrow labelled one direction only points from Device A to Device B. Middle frame, labelled Half-duplex: one line with an arrowhead at each end joins A and B, labelled either direction, one at a time. Bottom frame, labelled Full-duplex: both directions at the same time: two separate lines run between A and B. On the upper line a box labelled data A to B has an arrow pointing right into Device B; on the lower line a box labelled data B to A has an arrow pointing left into Device A.",
+          "caption": "Direction is a separate choice from serial or parallel."
+        },
+        {
+          "type": "text",
+          "text": "Every link has two parts to its description: a method (serial or parallel) and a direction ([[simplex|simplex]], [[half-duplex|half-duplex]] or [[full-duplex|full-duplex]]). So a link is described as, for example, serial half-duplex or parallel simplex."
+        },
+        {
+          "type": "text",
+          "text": "Simplex is the simplest, but the receiver can never reply, so it can't report an error or ask for data again."
+        },
+        {
+          "type": "text",
+          "text": "Half-duplex lets both devices send, but they must take turns. A device can't send while it is receiving, so one of them may have to wait."
+        },
+        {
+          "type": "text",
+          "text": "Full-duplex lets both devices send at once, so neither waits and the exchange is fastest. It needs hardware that can send and receive at the same moment, so it can be more complex and cost more."
+        },
+        {
+          "type": "text",
+          "text": "To choose a direction, read what each device sends. If only one device ever sends, simplex is enough. If both send but never need to at the same moment, half-duplex will do. If both must send at once, choose full-duplex."
+        },
+        {
+          "type": "text",
+          "text": "Across a network, data travels as [[packet|packets]] ({{lesson:2.1.1}}), and each link a packet crosses uses one of these methods and one of these directions."
+        },
+        {
+          "type": "example",
+          "id": "ex-kiosk-half-duplex",
+          "question": "A self-service kiosk in a library is linked to the library's main computer using serial half-duplex data transmission. Describe how the data is transmitted. [4]",
+          "steps": [
+            "Serial: the bits travel one bit at a time, one after another.",
+            "Serial: the bits travel down a single wire.",
+            "Half-duplex: data can travel in both directions, from the kiosk to the main computer and back.",
+            "Half-duplex: data travels in only one direction at a time, so the devices take turns."
+          ],
+          "answer": "The kiosk's data travels one bit at a time. The bits travel down a single wire. Data can travel in both directions, from the kiosk to the main computer and from the main computer to the kiosk. Data travels in only one direction at a time, so the two devices take turns to send.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one bit at a time; single wire; both directions; only one direction at a time",
+            "requires": [
+              "one bit at a time",
+              "single wire",
+              "both directions",
+              "one direction at a time"
+            ],
+            "forbids": [
+              "both directions at the same time",
+              "several wires",
+              "multiple wires"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-parallel-half-duplex",
+          "question": "A music keyboard sits on a desk right beside a sound module. They are joined by a short cable that uses parallel half-duplex data transmission. Draw a labelled diagram of this link, with notes that show how data passes between the two devices. [4]",
+          "steps": [
+            "Draw a box for each device, labelled keyboard and sound module, joined by several wires, for example four. Annotate: several wires, one bit on each.",
+            "Show one bit on each wire and annotate that the bits on all the wires travel together, at the same time.",
+            "Put an arrowhead at both ends of the wires and annotate that data can travel in both directions.",
+            "Annotate that data travels in only one direction at a time, so the devices take turns."
+          ],
+          "answer": "The diagram shows the two devices joined by several wires, for example four, annotated as several wires with one bit on each. It shows several bits sent at the same time, one per wire. Each wire has an arrowhead at both ends, annotated to show that data can travel in both directions. A label states that data travels in only one direction at a time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "several wires; several bits at the same time; both directions; only one direction at a time",
+            "requires": [
+              [
+                "several wires",
+                "four wires"
+              ],
+              "at the same time",
+              "both directions",
+              "one direction at a time"
+            ],
+            "forbids": [
+              "single wire",
+              "both directions at the same time",
+              "one bit at a time"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-1-2-parallel-half-duplex-answer",
+          "alt": "A dashed frame labelled Parallel half-duplex. A box labelled Music keyboard on the left and a box labelled Sound module on the right are joined by four separate horizontal wires. Each wire starts at a small bit box beside the keyboard and ends at a matching bit box beside the sound module; the bits are 1, 0, 1, 1 on both sides. Every wire has an arrowhead at each end. Four annotations, one per wire from the top: 4 wires, one bit on each; all 4 bits sent at the same time; arrowheads: data can go both ways; and, below the bottom wire, only one direction at a time.",
+          "caption": "Answer to the example above: each annotation is a marking point."
+        },
+        {
+          "type": "example",
+          "id": "ex-heart-monitor-choice",
+          "question": "In a hospital, a bedside monitor sends a patient's heart rate along a 40 m cable to a screen at the nurses' station. The screen only displays the readings and never sends data back. Recommend a method of data transmission for this link, naming serial or parallel and the direction. Justify your recommendation. [4]",
+          "steps": [
+            "Recommend serial simplex: one choice for the method and one for the direction.",
+            "Serial: the cable is 40 m long, so the link must be reliable over that distance.",
+            "Serial: there is only a single wire, so the bits arrive in order, one at a time, and are not skewed.",
+            "Simplex: data only travels one way, from the monitor to the screen, because the screen never sends anything back."
+          ],
+          "answer": "Serial simplex. Serial is suitable because the cable is 40 m long: with only a single wire, the bits arrive in order, one at a time, and are not skewed. Simplex is suitable because the data only needs to travel in one direction, from the monitor to the screen, since the screen never sends anything back.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "serial simplex; 40 m so serial; bits in order, not skewed; one direction only, monitor to screen",
+            "requires": [
+              "serial simplex",
+              "40 m",
+              [
+                "in order",
+                "in the order"
+              ],
+              "not skewed",
+              "one direction",
+              "never sends"
+            ],
+            "forbids": [
+              "parallel simplex",
+              "half-duplex",
+              "full-duplex",
+              "parallel is suitable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-racing-game-direction",
+          "prompt": "In an online racing game, each player's console sends its car's position to the game server many times a second. All the while, the server keeps sending the positions of the other cars back to the console. Which direction of transmission does this link need?",
+          "hint": "Decide whether both ends send, then whether they ever send at the same moment.",
+          "options": [
+            {
+              "text": "full-duplex",
+              "correct": true
+            },
+            {
+              "text": "half-duplex",
+              "correct": false
+            },
+            {
+              "text": "simplex",
+              "correct": false
+            }
+          ],
+          "explain": "Both ends keep sending at the same time, so data must flow both ways at once. Half-duplex is the tempting slip: it is two-way, but the console would have to stop sending while the server sent, so the cars would jump. Simplex can't send anything back at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "full-duplex"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-embroidery-method",
+          "prompt": "An embroidery machine is joined to a laptop 1 m away by a cable with 8 data wires. The laptop sends a pattern; when the machine finishes, it sends back a done message. They never need to transmit at the same moment. Which method is most suitable?",
+          "hint": "Name the method from the wires, then the direction from what each device sends and when.",
+          "options": [
+            {
+              "text": "parallel half-duplex",
+              "correct": true
+            },
+            {
+              "text": "serial half-duplex",
+              "correct": false
+            },
+            {
+              "text": "parallel full-duplex",
+              "correct": false
+            },
+            {
+              "text": "parallel simplex",
+              "correct": false
+            }
+          ],
+          "explain": "Eight wires over 1 m: parallel. Both devices send, but never need to at once, so half-duplex is enough. Full-duplex is only needed when both send at once, and simplex forgets the done message.",
+          "verify": {
+            "kind": "choice",
+            "truth": "parallel half-duplex"
+          }
+        }
+      ]
+    },
+    {
+      "id": "usb",
+      "heading": "The universal serial bus (USB)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone charger, a keyboard, a game controller and a memory stick can all plug into the same kind of socket. That shared plug, socket and set of rules is USB."
+        },
+        {
+          "type": "definition",
+          "term": "universal serial bus (USB)",
+          "statement": "An industry-standard interface for connecting devices to a computer. It sets the connector and the rules for sending data down the cable, and it sends the data by serial transmission.",
+          "plain": "One plug-and-socket standard that suits many kinds of device."
+        },
+        {
+          "type": "text",
+          "text": "How it sends data. [[usb|USB]] uses serial transmission: a single wire carries its data, one bit after another. The cable has other wires too, for example to carry power, but the data itself still travels serially."
+        },
+        {
+          "type": "text",
+          "text": "Direction. Data travels both ways over USB. The original USB data wires carry data one way at a time (half-duplex); USB 3 and later add separate wires for each direction, so data can also travel both ways at once (full-duplex). If a question gives the direction of a USB link, use the one it gives."
+        },
+        {
+          "type": "text",
+          "text": "Plugging in. When a device is plugged in, the computer detects it automatically and loads the right [[device-driver|driver]], so it is ready to use."
+        },
+        {
+          "type": "text",
+          "text": "Benefit 1. It is an industry standard, so most computers have USB ports and most devices can connect to them."
+        },
+        {
+          "type": "text",
+          "text": "Benefit 2. A device is detected automatically when it is plugged in, so the user doesn't have to set it up by hand."
+        },
+        {
+          "type": "text",
+          "text": "Benefit 3. The connector can't be plugged in the wrong way round, so a wrong connection can't be made."
+        },
+        {
+          "type": "text",
+          "text": "Benefit 4. The cable can supply power, so a device can be powered or charged while it sends data."
+        },
+        {
+          "type": "text",
+          "text": "Benefit 5. It supports different data transfer speeds, so slow and fast devices can use the same kind of port. Because it is serial, its bits also arrive in order, with no skew."
+        },
+        {
+          "type": "text",
+          "text": "Drawback 1. The maximum cable length is short, a few metres, so USB can't link devices that are far apart without extra hardware."
+        },
+        {
+          "type": "text",
+          "text": "Drawback 2. Its data transfer rate is lower than that of some other interfaces, and a device made for a newer USB version may run more slowly in an older port."
+        },
+        {
+          "type": "text",
+          "text": "Drawback 3. A wired device stays tied to the computer by its cable, which limits how far it can be moved."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing just \"USB is slow\" or \"it is expensive\" earns nothing. Say what it is slower than or what costs more, and link it to the device in the question."
+        },
+        {
+          "type": "example",
+          "id": "ex-graphics-tablet-usb",
+          "question": "An artist connects a graphics tablet to a laptop with a USB cable. Explain how data is transmitted using the USB connection, and give two benefits of using USB for the tablet. [4]",
+          "steps": [
+            "USB uses serial transmission: the tablet's data travels one bit at a time.",
+            "The bits travel down a single wire in the cable.",
+            "Benefit: the tablet is detected automatically when it is plugged in, and its driver is loaded.",
+            "Benefit: the tablet can be powered through the cable, so it needs no battery or separate power supply."
+          ],
+          "answer": "USB uses serial transmission, so the tablet's data travels one bit at a time. The bits travel down a single wire in the cable. One benefit is that the tablet is detected automatically when it is plugged in, and its driver is loaded. Another benefit is that the tablet can be powered through the USB cable, so it needs no battery or separate power supply.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "serial; one bit at a time; single wire; detected automatically; powered through the cable",
+            "requires": [
+              "serial",
+              "one bit at a time",
+              "single wire",
+              "detected automatically",
+              [
+                "powered through",
+                "power through"
+              ]
+            ],
+            "forbids": [
+              "parallel transmission",
+              "several bits at the same time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-usb-roof-camera",
+          "prompt": "A school wants to link a camera on the sports-hall roof to a computer in the office, 60 m of cable away, using a single USB cable. What is the main drawback of USB for this?",
+          "hint": "Go through USB's drawbacks and ask which one this set-up runs into.",
+          "options": [
+            {
+              "text": "the cable would be longer than USB allows",
+              "correct": true
+            },
+            {
+              "text": "the bits from the camera would arrive skewed",
+              "correct": false
+            },
+            {
+              "text": "the connector could be plugged in the wrong way round",
+              "correct": false
+            },
+            {
+              "text": "data could only travel from the computer to the camera",
+              "correct": false
+            }
+          ],
+          "explain": "A USB cable can only be a few metres long, far short of 60 m. Skew is the tempting slip, but it affects parallel links, and USB is serial, so its bits arrive in order. The connector can't go in wrongly, and USB carries data in both directions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the cable would be longer than USB allows"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-usb-second-benefit",
+          "prompt": "A question about a webcam plugged into a laptop says one benefit of USB is that the webcam is detected automatically when it is plugged in. Which answer earns the mark for a second benefit?",
+          "hint": "Rule out any answer that is wrong about USB, then any that only repeats the benefit the question gave you.",
+          "options": [
+            {
+              "text": "the webcam can be powered through the USB cable",
+              "correct": true
+            },
+            {
+              "text": "the laptop recognises the webcam as soon as it is connected",
+              "correct": false
+            },
+            {
+              "text": "it sends several bits at once, so it is faster",
+              "correct": false
+            },
+            {
+              "text": "the webcam can be used far away from the laptop",
+              "correct": false
+            }
+          ],
+          "explain": "Power through the cable is a true benefit the question hasn't already given, so it earns the mark. The laptop recognising the webcam is the tempting slip: it is the given benefit in new words, and a repeated benefit earns nothing. USB is serial, so it doesn't send several bits at once. Its cable is only a few metres long, so distance is a drawback of USB, not a benefit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the webcam can be powered through the USB cable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Serial: one wire carries the bits, one at a time. The bits arrive in order, so there is no skew, and there is less interference, so it is reliable over long distances and the cable is cheaper. But it can be slower than parallel."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parallel: several bits sent at the same time, each down its own wire. It can be faster over short distances. But over long distances the bits can arrive out of step (skew), wires side by side cause interference, and the cable costs more."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Simplex: one direction only. Half-duplex: both directions, one direction at a time (the devices take turns). Full-duplex (duplex): both directions at the same time."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing a method: pick serial or parallel from the distance and the need for speed, and the direction from what each device sends and whether both must send at once. Name one of each, such as serial half-duplex."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "USB: an industry-standard interface whose data travels by serial transmission, one bit at a time along a single wire. Benefits: devices are detected automatically, the cable can supply power, the connector can't go in wrongly, and it suits many devices. Drawbacks: a short maximum cable length, and a lower transfer rate than some other interfaces."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up the two choices. Serial or parallel is about how many bits travel at once; simplex, half-duplex or full-duplex is about direction. A full answer names one of each.",
+    "Giving \"it is slower\" or \"it is expensive\" on its own as a drawback. Say what it is compared with and why: serial can be slower than parallel, because it carries one bit at a time where parallel carries several.",
+    "Calling USB parallel because its cable holds several wires. USB sends its data serially, one bit at a time.",
+    "Describing half-duplex as data moving both ways at once. Both ways at once is full-duplex; half-duplex takes turns, one direction at a time.",
+    "Choosing a direction without reading what each device sends. If the receiving device ever sends something back, such as an error message, simplex won't do."
+  ],
+  "examTips": [
+    "\"Describe\" a method such as serial half-duplex (Paper 1): make the method and the direction separate points, one per sentence: the bits go one after another; they use a single wire; data can flow both ways; it flows one way at a time. Recent 4-mark questions credited points like these.",
+    "\"Explain\" why serial suits a link (Paper 1): give each feature with its effect: bits arrive in order, so no skew; one wire, so less interference; so it is reliable over a long distance.",
+    "\"Give\" benefits of USB (Paper 1): make each benefit different and fit the device in the question, and don't repeat a benefit the question has already given you.",
+    "\"Justify\" a choice of method or direction: tie it to a fact in the scenario, such as the cable's length or which device sends data back."
+  ],
+  "readingMinutes": 27
+}

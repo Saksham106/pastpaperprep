@@ -1,0 +1,763 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C3.1",
+  "slug": "formulas",
+  "title": "Formulas",
+  "level": "Core",
+  "topic": 22,
+  "summary": "A formula is shorthand for a substance: its symbols name the [[element|elements]] in it and its small numbers count the [[atom|atoms]] of each. Equations use names or formulas to show reactants turning into [[product|products]], and a balanced [[symbol-equation|symbol equation]] keeps every atom. Extended students also build formulas from the charges on [[ion|ions]] and write [[ionic-equation|ionic equations]].",
+  "goals": [
+    {
+      "text": "Write the formulas of the elements and [[compound|compounds]] the course names, and count the atoms in a formula.",
+      "bullets": [
+        "C3.1-1"
+      ]
+    },
+    {
+      "text": "Define a [[molecular-formula|molecular formula]], and deduce one from a model or a drawing of a [[molecule|molecule]].",
+      "bullets": [
+        "C3.1-2",
+        "C3.1-3"
+      ]
+    },
+    {
+      "text": "Turn a description of a reaction into a word equation.",
+      "bullets": [
+        "C3.1-4"
+      ]
+    },
+    {
+      "text": "Balance a symbol equation, add state symbols, and read what a balanced equation with state symbols tells you.",
+      "bullets": [
+        "C3.1-5"
+      ]
+    },
+    {
+      "text": "Deduce an ionic compound's formula by making the ion charges cancel, or by counting the ions in a model or drawing.",
+      "bullets": [
+        "C3.1-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Construct symbol and ionic equations with state symbols, working out each formula from the information given.",
+      "bullets": [
+        "C3.1-7",
+        "C3.1-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C1.1",
+    "C2.1",
+    "C2.4",
+    "C2.5"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "chemical formulas",
+    "how to balance equations",
+    "state symbols",
+    "word equations",
+    "formula from ion charges",
+    "ionic equations"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ammonia-shared-pairs",
+      "prompt": "In a molecule of ammonia, $\\ce{NH3}$, the nitrogen atom is joined to each hydrogen atom by one single bond. How many pairs of electrons are shared in the whole molecule?",
+      "hint": "Recall what is shared in each single bond.",
+      "options": [
+        {
+          "text": "$3$",
+          "correct": true
+        },
+        {
+          "text": "$6$",
+          "correct": false
+        },
+        {
+          "text": "$4$",
+          "correct": false
+        },
+        {
+          "text": "$8$",
+          "correct": false
+        }
+      ],
+      "explain": "Each single bond is one shared pair, and there are three N–H bonds, so 3 pairs. $6$ counts shared electrons, not pairs, $4$ counts atoms, and $8$ counts every outer electron around nitrogen. Revise it in {{lesson:C2.5}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "3*1"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-thirteen-protons-charge",
+      "prompt": "A particle has 13 protons and 10 electrons. What is its charge?",
+      "hint": "Compare the number of positive and negative particles.",
+      "options": [
+        {
+          "text": "$+3$",
+          "correct": true
+        },
+        {
+          "text": "$-3$",
+          "correct": false
+        },
+        {
+          "text": "$+13$",
+          "correct": false
+        }
+      ],
+      "explain": "Protons outnumber electrons by 3, and each unbalanced proton adds $+1$, giving $+3$. A charge of $-3$ would need 3 more electrons than protons, and $+13$ forgets the electrons. Revise it in {{lesson:C2.4}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "13 - 10",
+        "signed": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "formulas",
+      "heading": "Formulas of elements and compounds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Each symbol in a formula names an [[element|element]], and the small number after it counts that element's [[atom|atoms]]. No number means one atom: nitric acid, $\\ce{HNO3}$, has one hydrogen, one nitrogen and three oxygen atoms."
+        },
+        {
+          "type": "text",
+          "text": "A bracket groups atoms that belong together, and a small number after it multiplies all of them: barium hydroxide, $\\ce{Ba(OH)2}$, has one barium, two oxygen and two hydrogen atoms."
+        },
+        {
+          "type": "text",
+          "text": "Elements on their own: a metal, carbon, sulfur or a noble gas is just its symbol, such as $\\ce{Zn}$, $\\ce{C}$, $\\ce{S}$ and $\\ce{Ne}$."
+        },
+        {
+          "type": "text",
+          "text": "Seven elements go about in pairs: hydrogen $\\ce{H2}$, nitrogen $\\ce{N2}$, oxygen $\\ce{O2}$, and the halogens $\\ce{F2}$, $\\ce{Cl2}$, $\\ce{Br2}$ and $\\ce{I2}$. Each is a [[molecule|molecule]] of two atoms, so oxygen gas in an equation is $\\ce{O2}$, never $\\ce{O}$."
+        },
+        {
+          "type": "text",
+          "text": "Learn each compound's formula when the course first names it; the name helps. A metal joined to one non-metal gives a name ending in -ide: magnesium oxide is $\\ce{MgO}$. An -ate ending adds oxygen: calcium carbonate is $\\ce{CaCO3}$."
+        },
+        {
+          "type": "text",
+          "text": "Hydroxide, $\\ce{OH}$, ends in -ide but holds oxygen and hydrogen. Mon- means one and di- two: carbon monoxide is $\\ce{CO}$, carbon dioxide $\\ce{CO2}$."
+        },
+        {
+          "type": "text",
+          "text": "Formulas you will write again and again: $\\ce{H2O}$ (water), $\\ce{NH3}$ (ammonia), $\\ce{CH4}$ (methane), $\\ce{HCl}$ (hydrochloric acid), $\\ce{H2SO4}$ (sulfuric acid) and $\\ce{NaOH}$ (sodium hydroxide)."
+        },
+        {
+          "type": "check",
+          "id": "check-propanol-hydrogen",
+          "prompt": "Propan-1-ol is written $\\ce{CH3CH2CH2OH}$ to show how its atoms are joined. How many hydrogen atoms does one molecule contain?",
+          "hint": "Work along the formula one group at a time, noting the hydrogens in each group.",
+          "options": [
+            {
+              "text": "$8$",
+              "correct": true
+            },
+            {
+              "text": "$7$",
+              "correct": false
+            },
+            {
+              "text": "$12$",
+              "correct": false
+            },
+            {
+              "text": "$3$",
+              "correct": false
+            }
+          ],
+          "explain": "The groups hold $3 + 2 + 2 + 1 = 8$ hydrogen atoms. $7$ misses the H in OH, which has no number. $12$ counts all the atoms, and $3$ counts the elements.",
+          "verify": {
+            "kind": "exact",
+            "truth": "3 + 2 + 2 + 1"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "molecular formula",
+          "statement": "The [[molecular-formula|molecular formula]] of a compound made of molecules shows each type of atom in one molecule and how many atoms of that type the molecule holds.",
+          "plain": "Count the atoms of each element in a single molecule, then write those totals after the symbols."
+        },
+        {
+          "type": "text",
+          "text": "[[simple-molecule|Simple molecules]] are often drawn as models. In a ball-and-stick model, the key says which element each ball stands for. Each stick is a [[covalent-bond|covalent bond]]: count the balls, not the sticks."
+        },
+        {
+          "type": "text",
+          "text": "For a molecule built on carbon, such as one from a fuel or a living thing, the usual order is carbon, then hydrogen, then the other elements alphabetically."
+        },
+        {
+          "type": "figure",
+          "id": "C3-1-propanone-model",
+          "alt": "Ball-and-stick model of one molecule with a key: filled balls are carbon, shaded balls oxygen, open balls hydrogen, and sticks bonds. Three carbon atoms make a bent chain. The middle carbon has one oxygen atom above it, joined by two sticks. Each end carbon carries three hydrogen atoms.",
+          "caption": "A model of one molecule of propanone, the solvent in some nail-varnish removers."
+        },
+        {
+          "type": "example",
+          "id": "ex-propanone-model",
+          "question": "Use the model of propanone above to deduce its molecular formula.",
+          "steps": [
+            "Use the key and count one kind of ball at a time.",
+            "Filled balls are carbon: one in the middle and one at each end, so 3.",
+            "Open balls are hydrogen: 3 on each end carbon, so $3 + 3 = 6$.",
+            "The shaded ball is oxygen: 1. Its two sticks are one double bond, still one atom.",
+            "Write C, H, O in that order. Check: $3 + 6 + 1 = 10$ balls."
+          ],
+          "answer": "$\\ce{C3H6O}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 3*12, \"H\": 6*1, \"O\": 1*16}), 3*12 + 6*1 + 16)"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Counting atoms when the question asks for elements. $\\ce{NaHCO3}$ has 6 atoms but only 4 different elements."
+        },
+        {
+          "type": "figure",
+          "id": "C3-1-urea-displayed",
+          "alt": "Drawing of one molecule with atoms as symbols and bonds as lines. A carbon atom, C, has a double line up to an oxygen atom, O, and single lines to two nitrogen atoms, N, one on each side. Each nitrogen atom has single lines to two hydrogen atoms, H.",
+          "caption": "One molecule of urea, a compound used in fertilisers."
+        },
+        {
+          "type": "check",
+          "id": "check-urea-formula",
+          "prompt": "The drawing shows one molecule of urea. What is its molecular formula?",
+          "hint": "Count the atoms of one element at a time, then write the totals in the usual order.",
+          "options": [
+            {
+              "text": "$\\ce{CH4N2O}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{CH2N2O}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CH4NO}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{CHNO}$",
+              "correct": false
+            }
+          ],
+          "explain": "There are 1 C, 4 H (two on each N), 2 N and 1 O. $\\ce{CH2N2O}$ gives each N one H, $\\ce{CH4NO}$ counts one N, and $\\ce{CHNO}$ ignores the numbers.",
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 12, \"H\": 4*1, \"N\": 2*14, \"O\": 16}), 12 + 4*1 + 2*14 + 16)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ionic-formulas",
+      "heading": "Formulas of ionic compounds",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A compound held together by [[ionic-bond|ionic bonds]] is neutral overall. Its formula gives the ratio of ions in which the positive and negative charges cancel exactly."
+        },
+        {
+          "type": "text",
+          "text": "In ionic compounds, metals in Groups I, II and III form ions of charge $1+$, $2+$ and $3+$, and non-metals in Groups V, VI and VII form ions of charge $3-$, $2-$ and $1-$. In a name, a Roman numeral shows the metal ion's charge: copper(II) is $\\ce{Cu^2+}$."
+        },
+        {
+          "type": "text",
+          "text": "Some ions are a group of atoms with one shared charge (you will test for most in {{lesson:C12.5}}): hydroxide $\\ce{OH-}$, nitrate $\\ce{NO3-}$, carbonate $\\ce{CO3^2-}$, sulfate $\\ce{SO4^2-}$ and ammonium $\\ce{NH4+}$."
+        },
+        {
+          "type": "text",
+          "text": "1. Write down both ions, each with its charge."
+        },
+        {
+          "type": "text",
+          "text": "2. Pick the fewest of each ion that make the charges add up to zero."
+        },
+        {
+          "type": "text",
+          "text": "3. Write those numbers after the ions. A group of atoms needed more than once goes in brackets, as in $\\ce{Mg(NO3)2}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-magnesium-nitride",
+          "question": "Magnesium burns in nitrogen as well as in oxygen, forming magnesium nitride. A student writes its formula as $\\ce{MgN}$, the way magnesium oxide is $\\ce{MgO}$. Show that this formula cannot be right, and deduce the correct one.",
+          "steps": [
+            "Magnesium is in Group II, so it forms $\\ce{Mg^2+}$. Nitrogen is in Group V, so it forms $\\ce{N^3-}$.",
+            "Test the student's formula: $\\ce{MgN}$ gives $(+2) + (-3) = -1$, so it isn't neutral. $\\ce{MgO}$ works only because $\\ce{O^2-}$ cancels $\\ce{Mg^2+}$ one for one.",
+            "The smallest total both charges can reach is 6: three $\\ce{Mg^2+}$ give $6+$, and two $\\ce{N^3-}$ give $6-$.",
+            "Check: $3 \\times (+2) + 2 \\times (-3) = 0$."
+          ],
+          "answer": "$\\ce{Mg3N2}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "ionic_formula(\"Mg2+\", \"N3-\")"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "C3-1-sodium-sulfide-layer",
+          "alt": "Part of one layer of an ionic compound, with a key: large circles marked 2 minus are sulfide ions, small circles marked plus are sodium ions. Two rows each read: sulfide ion, a pair of sodium ions one above the other, sulfide ion, a pair of sodium ions. In all, 4 sulfide ions and 8 sodium ions.",
+          "caption": "Part of one layer of sodium sulfide."
+        },
+        {
+          "type": "example",
+          "id": "ex-sodium-sulfide-diagram",
+          "question": "The diagram shows part of a layer of sodium sulfide. Deduce its formula from the numbers of ions, then check it with their charges.",
+          "steps": [
+            "Count each kind: 8 sodium ions and 4 sulfide ions.",
+            "The drawing is only part of the solid, so use the ratio: $8 : 4 = 2 : 1$.",
+            "Check the charges: $2 \\times (+1) + 1 \\times (-2) = 0$."
+          ],
+          "answer": "$\\ce{Na2S}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "empirical_formula({\"Na\": 8*23, \"S\": 4*32})"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-metal-m-nitrate",
+          "prompt": "Metal M forms the oxide $\\ce{M2O3}$. The nitrate ion is $\\ce{NO3-}$. What is the formula of the nitrate of M?",
+          "hint": "Find the charge on one M ion from the oxide first, then balance it with nitrate ions.",
+          "options": [
+            {
+              "text": "M(NO₃)₃",
+              "correct": true
+            },
+            {
+              "text": "M₂(NO₃)₃",
+              "correct": false
+            },
+            {
+              "text": "MNO₃",
+              "correct": false
+            },
+            {
+              "text": "M₃NO₃",
+              "correct": false
+            }
+          ],
+          "explain": "Three $\\ce{O^2-}$ ($6-$) balance two M ions, so each is $\\ce{M^3+}$. One $\\ce{M^3+}$ cancels three $\\ce{NO3-}$. M₂(NO₃)₃ copies the oxide's 2, giving $6+$ against $3-$; MNO₃ needs $\\ce{M+}$; M₃NO₃ swaps the numbers, giving $9+$ against $1-$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "M(NO₃)₃"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equations",
+      "heading": "Word and symbol equations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[chemical-change|chemical reaction]], the starting substances are reactants and the new substances are [[product|products]]. Reactants go on the left of the arrow, products on the right."
+        },
+        {
+          "type": "text",
+          "text": "A word equation uses names, with + between substances on one side: zinc + sulfur $\\rightarrow$ zinc sulfide."
+        },
+        {
+          "type": "text",
+          "text": "Find every substance used up or made. A gas given off is a product. \"Burns\" means reacts with oxygen, so oxygen is a reactant even if unnamed."
+        },
+        {
+          "type": "example",
+          "id": "ex-methane-word",
+          "question": "Methane, the main part of natural gas, burns completely in a gas cooker, giving only carbon dioxide and water. Construct the word equation, and explain why oxygen is in it although the question names only methane.",
+          "steps": [
+            "Burning is reacting with oxygen from the air, so the reactants are methane and oxygen.",
+            "The products are given: carbon dioxide and water.",
+            "Methane holds only carbon and hydrogen, so the oxygen in the products must come from the air."
+          ],
+          "answer": "The word equation is methane + oxygen $\\rightarrow$ carbon dioxide + water. Oxygen is a reactant because burning is a reaction with oxygen from the air. Methane has no oxygen, so the oxygen in both products comes from the air.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "methane + oxygen -> carbon dioxide + water; burning is reaction with oxygen; methane has no oxygen",
+            "requires": [
+              "methane+oxygen",
+              "carbon dioxide+water",
+              "reaction with oxygen",
+              "has no oxygen"
+            ],
+            "forbids": [
+              "oxygen is a product",
+              "methane+carbon dioxide"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Biology has a reaction with the same two products: in aerobic respiration, glucose + oxygen $\\rightarrow$ carbon dioxide + water ({{lesson:B12.1}})."
+        },
+        {
+          "type": "check",
+          "id": "check-copper-oxide-word",
+          "prompt": "Black copper(II) oxide is warmed with dilute sulfuric acid. The powder disappears, no gas forms, and blue copper(II) sulfate solution is left. Which word equation is correct?",
+          "hint": "Follow each element in the reactants and decide where it ends up.",
+          "options": [
+            {
+              "text": "copper(II) oxide + sulfuric acid → copper(II) sulfate + water",
+              "correct": true
+            },
+            {
+              "text": "copper(II) oxide + sulfuric acid → copper(II) sulfate + hydrogen",
+              "correct": false
+            },
+            {
+              "text": "copper(II) oxide + sulfuric acid → copper(II) sulfate",
+              "correct": false
+            },
+            {
+              "text": "copper + sulfuric acid → copper(II) sulfate + water",
+              "correct": false
+            }
+          ],
+          "explain": "The acid's hydrogen isn't in copper(II) sulfate, and no gas forms, so it ends up in water, with oxygen from the oxide. Leaving water out loses that hydrogen; the last option starts from copper metal, not the oxide.",
+          "verify": {
+            "kind": "choice",
+            "truth": "copper(II) oxide + sulfuric acid → copper(II) sulfate + water"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A [[symbol-equation|symbol equation]] uses formulas instead of names. Atoms are rearranged in a reaction, never made or destroyed, so each element needs equal numbers of atoms on the left and on the right."
+        },
+        {
+          "type": "text",
+          "text": "Balance with big numbers in front of formulas; each multiplies its whole formula, so $\\ce{4NH3}$ is 4 N and 12 H. Changing a small number changes the substance."
+        },
+        {
+          "type": "text",
+          "text": "Get every formula right first. Then count each element on both sides, and add big numbers one element at a time, leaving a lone element such as $\\ce{O2}$ until last. Count again to finish."
+        },
+        {
+          "type": "text",
+          "text": "State symbols go after each formula: (g) for a gas, (l) for a liquid, (s) for a solid, and (aq) for a substance dissolved in water. Liquid water itself is (l), and steam is (g); only things dissolved in water are (aq)."
+        },
+        {
+          "type": "text",
+          "text": "A balanced equation also gives the ratio of particles: in $\\ce{2CO + O2 -> 2CO2}$, two carbon monoxide molecules react with one oxygen molecule."
+        },
+        {
+          "type": "example",
+          "id": "ex-rust-remover",
+          "question": "Dilute hydrochloric acid dissolves rust, which is mainly solid iron(III) oxide, $\\ce{Fe2O3}$. The products are aqueous iron(III) chloride, $\\ce{FeCl3}$, and water. Construct the balanced symbol equation, with state symbols.",
+          "steps": [
+            "Formulas: $\\ce{Fe2O3}$ and $\\ce{HCl}$ on the left; $\\ce{FeCl3}$ and $\\ce{H2O}$ on the right.",
+            "Iron: 2 on the left, so write $\\ce{2FeCl3}$.",
+            "Chlorine: now 6 on the right, so write $\\ce{6HCl}$.",
+            "Hydrogen: 6 on the left, so write $\\ce{3H2O}$. Oxygen: 3 on each side.",
+            "States: rust is solid, the acid and iron(III) chloride are dissolved, and water is liquid."
+          ],
+          "answer": "$\\ce{Fe2O3(s) + 6HCl(aq) -> 2FeCl3(aq) + 3H2O(l)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Fe2O3(s) + HCl(aq) -> FeCl3(aq) + H2O(l)",
+            "states": true
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Balancing by editing a formula, such as turning $\\ce{CO}$ into $\\ce{CO2}$ to fit in an extra oxygen atom. That makes a different gas; add a big number instead."
+        },
+        {
+          "type": "check",
+          "id": "check-state-symbols-observations",
+          "prompt": "Magnesium ribbon is added to excess dilute hydrochloric acid: $\\ce{Mg(s) + 2HCl(aq) -> MgCl2(aq) + H2(g)}$. What do the state symbols predict you will see?",
+          "hint": "Turn each product's state symbol into something you could see or not see in the tube.",
+          "options": [
+            {
+              "text": "fizzing, and the magnesium disappears into a colourless solution",
+              "correct": true
+            },
+            {
+              "text": "fizzing, and a white solid of magnesium chloride settles out",
+              "correct": false
+            },
+            {
+              "text": "the magnesium disappears into a colourless solution with no fizzing",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{H2(g)}$ leaves as a gas, so you see fizzing, and $\\ce{MgCl2(aq)}$ stays dissolved, so the metal disappears and no solid forms. A white solid would need $\\ce{MgCl2(s)}$, reading (aq) as solid; no fizzing would need the hydrogen to stay dissolved, $\\ce{H2(aq)}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fizzing, and the magnesium disappears into a colourless solution"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-propene-coefficient",
+          "prompt": "Propene burns completely: $\\ce{2C3H6} + x\\,\\ce{O2} \\rightarrow \\ce{6CO2 + 6H2O}$. What is the value of $x$?",
+          "hint": "Total the oxygen atoms on the side you know, then think about how many each $\\ce{O2}$ brings.",
+          "options": [
+            {
+              "text": "$9$",
+              "correct": true
+            },
+            {
+              "text": "$6$",
+              "correct": false
+            },
+            {
+              "text": "$18$",
+              "correct": false
+            }
+          ],
+          "explain": "The right side has $6 \\times 2 + 6 \\times 1 = 18$ O atoms, and each $\\ce{O2}$ brings 2, so $x = 9$. $6$ forgets the water's oxygen ($12 \\div 2$); $18$ counts atoms, not $\\ce{O2}$ molecules.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(6*2 + 6*1)/2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ammonia-oxygen-ratio",
+          "prompt": "In a factory, ammonia is burned on a hot catalyst: $\\ce{4NH3 + 5O2 -> 4NO + 6H2O}$. How many oxygen molecules react with 8 ammonia molecules?",
+          "hint": "Read the ratio of the two reactants from the big numbers, then scale it.",
+          "options": [
+            {
+              "text": "$10$",
+              "correct": true
+            },
+            {
+              "text": "$5$",
+              "correct": false
+            },
+            {
+              "text": "$20$",
+              "correct": false
+            },
+            {
+              "text": "$12$",
+              "correct": false
+            }
+          ],
+          "explain": "The equation pairs 4 $\\ce{NH3}$ with 5 $\\ce{O2}$. Eight is twice 4, so $2 \\times 5 = 10$. $5$ reads the big number without scaling it, $20$ counts oxygen atoms ($10 \\times 2$), and $12$ is the water molecules made ($2 \\times 6$).",
+          "verify": {
+            "kind": "exact",
+            "truth": "8*5/4"
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Give state symbols on every substance in every symbol equation. From a description, work out each formula first, from the groups or ion charges, then balance, then add states."
+        },
+        {
+          "type": "example",
+          "id": "ex-barium-sulfate-deduce",
+          "level": "Extended",
+          "question": "Barium sulfate is insoluble in water. A chemist makes it by mixing barium chloride solution with potassium sulfate solution, then filters off the barium sulfate; potassium chloride is soluble. Deduce the symbol equation, with state symbols.",
+          "steps": [
+            "Barium (Group II) forms $\\ce{Ba^2+}$, so its compounds are $\\ce{BaCl2}$ and $\\ce{BaSO4}$.",
+            "Potassium (Group I) forms $\\ce{K+}$, so its compounds are $\\ce{K2SO4}$ and $\\ce{KCl}$.",
+            "Two K and two Cl on the left, so write $\\ce{2KCl}$.",
+            "States: the insoluble barium sulfate is the solid filtered off, (s); the soluble compounds stay dissolved, (aq)."
+          ],
+          "answer": "$\\ce{BaCl2(aq) + K2SO4(aq) -> BaSO4(s) + 2KCl(aq)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "BaCl2(aq) + K2SO4(aq) -> BaSO4(s) + KCl(aq)",
+            "states": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-zinc-oxide-nitric",
+          "level": "Extended",
+          "prompt": "Zinc oxide powder dissolves in dilute nitric acid, $\\ce{HNO3}$, giving aqueous zinc nitrate and water. Zinc forms $\\ce{Zn^2+}$ ions. Which is the correct equation?",
+          "hint": "Build the formula of zinc nitrate from its ions, then count every element on each side.",
+          "options": [
+            {
+              "text": "$\\ce{ZnO(s) + 2HNO3(aq) -> Zn(NO3)2(aq) + H2O(l)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{ZnO(s) + HNO3(aq) -> Zn(NO3)2(aq) + H2O(l)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{ZnO(s) + 2HNO3(aq) -> Zn(NO3)2(aq) + H2(g)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{ZnO(s) + 2HNO3(aq) -> Zn(NO3)2(aq) + H2O(aq)}$",
+              "correct": false
+            }
+          ],
+          "explain": "Zinc nitrate is $\\ce{Zn(NO3)2}$, so two $\\ce{HNO3}$ supply the nitrogen, and their 2 H form one $\\ce{H2O}$. Without the 2, nitrogen doesn't balance. Making hydrogen treats the oxide like zinc metal, and water is (l), not (aq).",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "ZnO(s) + HNO3(aq) -> Zn(NO3)2(aq) + H2O(l)",
+            "states": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ionic-equations",
+      "heading": "Ionic equations",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When an ionic compound dissolves, its ions separate and move about on their own. The same happens to dilute hydrochloric, sulfuric and nitric acids: in water, nitric acid is $\\ce{H+(aq)}$ and $\\ce{NO3-(aq)}$."
+        },
+        {
+          "type": "text",
+          "text": "Often only some of these ions react. The others, spectator ions, are dissolved and unchanged from start to end. An [[ionic-equation|ionic equation]] leaves them out, showing only the particles that react."
+        },
+        {
+          "type": "text",
+          "text": "Start from the balanced equation with state symbols. Write each aqueous ionic compound and each of those three dilute acids as its ions; solids, gases, water and dissolved molecules such as $\\ce{Cl2(aq)}$ stay as whole formulas. Cancel any ion that is identical on both sides, then check atoms and total charge."
+        },
+        {
+          "type": "example",
+          "id": "ex-barium-ionic",
+          "question": "Write the ionic equation, with state symbols, for the reaction of barium chloride with potassium sulfate in the previous section.",
+          "steps": [
+            "Write the dissolved compounds as ions, keeping the precipitate whole: $\\ce{Ba^2+(aq) + 2Cl-(aq) + 2K+(aq) + SO4^2-(aq) -> BaSO4(s) + 2K+(aq) + 2Cl-(aq)}$.",
+            "$\\ce{K+}$ and $\\ce{Cl-}$ are the same on both sides: they are spectators, so cancel them.",
+            "Check: one Ba, one S and four O on each side, and the charges add to 0 on both."
+          ],
+          "answer": "$\\ce{Ba^2+(aq) + SO4^2-(aq) -> BaSO4(s)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Ba^2+(aq) + SO4^2-(aq) -> BaSO4(s)",
+            "states": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "This is why aqueous barium ions can test for sulfate ions whatever they are paired with ({{lesson:C12.5}})."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing a precipitate as separate ions. A solid that forms, such as $\\ce{BaSO4(s)}$, stays as one formula; only what is dissolved as ions (ionic compounds in solution, and dilute nitric, sulfuric or hydrochloric acid) is split."
+        },
+        {
+          "type": "check",
+          "id": "check-chlorine-iodide-ionic",
+          "prompt": "Chlorine water, $\\ce{Cl2(aq)}$, is added to aqueous potassium iodide. Brown iodine, $\\ce{I2(aq)}$, forms, and potassium chloride stays dissolved. Which is the ionic equation?",
+          "hint": "Decide which particles change, drop the ones that don't, then check atoms and charge on each side.",
+          "options": [
+            {
+              "text": "$\\ce{Cl2(aq) + 2I-(aq) -> 2Cl-(aq) + I2(aq)}$",
+              "correct": true
+            },
+            {
+              "text": "$\\ce{I2(aq) + 2Cl-(aq) -> 2I-(aq) + Cl2(aq)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Cl2(aq) + 2K+(aq) + 2I-(aq) -> 2KCl(aq) + I2(aq)}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{Cl2(aq) + 2I-(aq) -> 2Cl(aq) + I2(aq)}$",
+              "correct": false
+            }
+          ],
+          "explain": "Iodide ions become iodine and chlorine becomes chloride ions; $\\ce{K+}$ is a spectator. The reversed equation makes chlorine, not the iodine the brown colour shows. Keeping $\\ce{K+}$ splits only one side, and $\\ce{2Cl(aq)}$ leaves the charge unbalanced.",
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "Cl2(aq) + I^-(aq) -> Cl^-(aq) + I2(aq)",
+            "states": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Reading a formula: each small number counts only the atom it follows; one after a bracket multiplies all the bracket holds; a big number in front multiplies the lot. $\\ce{2Ba(OH)2}$ holds 2 Ba, 4 O and 4 H.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Elements in equations: metals, carbon, sulfur and the noble gases are bare symbols ($\\ce{Zn}$, $\\ce{C}$, $\\ce{S}$, $\\ce{Ne}$). Hydrogen, nitrogen, oxygen, fluorine, chlorine, bromine and iodine are two-atom molecules: $\\ce{H2}$, $\\ce{N2}$, $\\ce{O2}$, $\\ce{F2}$, $\\ce{Cl2}$, $\\ce{Br2}$, $\\ce{I2}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Molecular formula: the type and number of atoms in one molecule of a compound, such as $\\ce{C3H6O}$ for propanone.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Word equation: reactants $\\rightarrow$ products, by name. Symbol equation: formulas, balanced so each element has the same number of atoms on both sides; balance with big numbers, never by changing a formula.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "State symbols: (aq) dissolved in water, (g) gas, (l) liquid, (s) solid. Liquid water is (l), not (aq); steam is (g).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ionic formulas: the charges add up to zero. In ionic compounds, metals in Groups I, II and III form $1+$, $2+$ and $3+$ ions; non-metals in Groups V, VI and VII form $3-$, $2-$ and $1-$ ions. Bracket a group of atoms you need more than once: $\\ce{Mg(NO3)2}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Ionic equation: split dissolved ionic compounds, and dilute nitric, sulfuric or hydrochloric acid, into ions; solids, gases, water and dissolved molecules such as $\\ce{Cl2(aq)}$ stay whole; then cancel spectator ions. Atoms and total charge must match on both sides: $\\ce{Ba^2+(aq) + SO4^2-(aq) -> BaSO4(s)}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using lone atoms, $\\ce{O}$, $\\ce{H}$ or $\\ce{Cl}$, for oxygen, hydrogen or chlorine gas in an equation. Those elements are two-atom molecules: $\\ce{O2}$, $\\ce{H2}$, $\\ce{Cl2}$.",
+    "Missing an atom with no number after it, such as the H in an $\\ce{OH}$ group. Go through the formula or model one element at a time and total each.",
+    "Writing (aq) for liquid water, or (l) for a solution. Liquid water is (l); a substance dissolved in it is (aq).",
+    "Extended: dropping the brackets. $\\ce{Mg(NO3)2}$ written without them reads as 32 oxygen atoms, so bracket any group of atoms you need more than once.",
+    "Extended: reading a formula's small numbers as charges. In $\\ce{TiO2}$, two $\\ce{O^2-}$ ions give $4-$, so titanium is $\\ce{Ti^4+}$, not $\\ce{Ti^2+}$.",
+    "Extended: checking just the atoms of an ionic equation. Add up the charges on each side too; the totals must be equal."
+  ],
+  "examTips": [
+    "\"Construct\" an equation: get every formula right before you balance, and add state symbols last, on every substance, when they are asked for.",
+    "\"Deduce\" a formula from a drawing of molecules: write the count for each element first.",
+    "Extended: for a drawing of ions, simplify the counted ratio, because the drawing shows only part of the solid, then check that the charges cancel.",
+    "Extended: to \"deduce\" an equation from a description, note every substance named and its state as you read. Each one needs a formula and a state symbol."
+  ],
+  "readingMinutes": 27
+}

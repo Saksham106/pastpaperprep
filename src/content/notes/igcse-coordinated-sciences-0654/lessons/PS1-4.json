@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "PS1.4",
+  "slug": "processing-data-graphs-and-conclusions",
+  "title": "Processing data, graphs and conclusions",
+  "level": "Core",
+  "topic": 38,
+  "summary": "Raw readings rarely answer the question on their own. You process them with a calculator, plot them with a [[line-of-best-fit|line of best fit]], read values, [[gradient|gradients]] and intercepts off the graph, and finish with a [[conclusion|conclusion]] the data back up.",
+  "goals": [
+    {
+      "text": "Process readings into [[mean|means]], differences and other calculated values, to a sensible number of significant figures.",
+      "bullets": [
+        "PS1.4-1"
+      ]
+    },
+    {
+      "text": "Plot a graph on a good scale and draw a line of best fit.",
+      "bullets": [
+        "PS1.4-2"
+      ]
+    },
+    {
+      "text": "Describe and interpret the patterns in observations, tables and graphs.",
+      "bullets": [
+        "PS1.4-3"
+      ]
+    },
+    {
+      "text": "Find values, a gradient and an intercept from a graph, by [[interpolation|interpolation]] or [[extrapolation|extrapolation]].",
+      "bullets": [
+        "PS1.4-4"
+      ]
+    },
+    {
+      "text": "Back a conclusion with values from your data, and explain it with science.",
+      "bullets": [
+        "PS1.4-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.2",
+    "PS1.2",
+    "PS1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "line of best fit",
+    "gradient from a graph",
+    "interpolation and extrapolation",
+    "intercept on a graph",
+    "writing a conclusion in a practical",
+    "significant figures in calculated answers"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dt-gradient",
+      "prompt": "A cyclist's graph of distance against time is a straight line with a gradient of 4 m/s. How far does she travel in 15 s, in m?",
+      "hint": "Decide what the gradient of this graph stands for, then use it over 15 s.",
+      "answer": {
+        "value": 60,
+        "tolerance": 0
+      },
+      "explain": "The gradient of a graph of distance against time is the speed, so she covers 4 m every second: $4 \\times 15 = 60$ m. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4*15",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-x-axis",
+      "prompt": "A student measures how the volume of water given each day affects the height of tomato plants after three weeks. Which quantity goes along the x-axis of her graph?",
+      "hint": "Decide which quantity she chooses and which she measures.",
+      "options": [
+        {
+          "text": "the volume of water given each day",
+          "correct": true
+        },
+        {
+          "text": "the height of the plants after three weeks",
+          "correct": false
+        },
+        {
+          "text": "the three weeks the plants grow for",
+          "correct": false
+        }
+      ],
+      "explain": "The x-axis takes the quantity she chooses and changes, the volume of water. Height is what she measures, so it goes up the y-axis; the three weeks is a fixed time, the same for every plant. Revise it in {{lesson:PS1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the volume of water given each day"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "processing",
+      "heading": "Processing data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Processing turns raw readings into the numbers you need, with a calculator: a difference, a [[mean|mean]], a rate, a percentage, or a value from an equation such as speed = distance ÷ time. Sometimes the processed value is what you plot."
+        },
+        {
+          "type": "text",
+          "text": "Take differences the right way round. A burette volume is the later reading minus the earlier one; a temperature rise is the highest temperature minus the starting one."
+        },
+        {
+          "type": "check",
+          "id": "check-titre",
+          "prompt": "A burette reads $0.85\\ \\text{cm}^3$ before a titration and $23.40\\ \\text{cm}^3$ after it. What volume of solution was run out, in cm³, to 2 decimal places?",
+          "hint": "Decide which reading is larger, then subtract.",
+          "answer": {
+            "value": 22.55,
+            "tolerance": 0
+          },
+          "explain": "$23.40 - 0.85 = 22.55\\ \\text{cm}^3$. A burette's numbers grow as liquid runs out, so the later reading is the larger. Adding the readings, 24.25, has no meaning.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "23.40 - 0.85",
+            "dp": 2
+          }
+        },
+        {
+          "type": "definition",
+          "term": "mean",
+          "statement": "The total of a set of values divided by how many values were added, with any [[anomalous-result|anomalous result]] left out first.",
+          "plain": "The average of your repeats."
+        },
+        {
+          "type": "text",
+          "text": "Drop any [[anomalous-result|anomalous result]] before adding, then divide by how many values are left. Give a mean to the decimal places of its readings; a mean of whole-number counts may take one more."
+        },
+        {
+          "type": "text",
+          "text": "Carry the unrounded value in your calculator into the next step. Round only the final answer, to suit the [[precision|precision]] of the data, and give its unit. After × or ÷, that usually means the significant figures of the least precise reading; a sum or difference keeps the readings' decimal places."
+        },
+        {
+          "type": "example",
+          "id": "ex-burner-rate",
+          "question": "A student weighs a spirit burner of ethanol, lets it heat a beaker of water for 5.0 min, then weighs it again. She does this three times, refilling the burner each time: 182.46 g → 181.62 g, 179.90 g → 179.08 g and 185.31 g → 184.89 g. Calculate the mean rate at which the ethanol burns, in g/min, to 2 significant figures.",
+          "steps": [
+            "Process each run first. Mass burnt $= 182.46 - 181.62 = 0.84$ g, $179.90 - 179.08 = 0.82$ g and $185.31 - 184.89 = 0.42$ g.",
+            "The raw masses all look alike, but the losses show 0.42 g is anomalous, far below the other two (perhaps the flame went out early). Leave it out: mean loss $= \\frac{0.84 + 0.82}{2} = 0.83$ g.",
+            "Rate $= 0.83 \\div 5.0 = 0.166\\ldots\\ \\text{g/min} \\approx 0.17\\ \\text{g/min}$, 2 significant figures to match 5.0 min. Keeping 0.42 g in would give only 0.14 g/min."
+          ],
+          "answer": "$\\text{mean rate} \\approx 0.17\\ \\text{g/min}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((182.46 - 181.62) + (179.90 - 179.08))/2/5.0",
+            "sf": 2,
+            "unit": "g/min"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stopper-density",
+          "prompt": "A glass stopper has a mass of 23.6 g and a volume of 9.0 cm³. A student records its density as 2.62 g/cm³, because her mass reading has 3 significant figures. Which statement about her value is right?",
+          "hint": "Count the significant figures in each measurement, then decide which one limits the answer.",
+          "options": [
+            {
+              "text": "it should be 2.6 g/cm³, as the volume has 2 significant figures",
+              "correct": true
+            },
+            {
+              "text": "2.62 g/cm³ is right, as the mass has 3 significant figures",
+              "correct": false
+            },
+            {
+              "text": "it should be 2.622 g/cm³, as more figures make it more accurate",
+              "correct": false
+            },
+            {
+              "text": "it should be 0.38 g/cm³, as density is volume divided by mass",
+              "correct": false
+            }
+          ],
+          "explain": "$23.6 \\div 9.0 = 2.622\\ldots$. The least precise reading, the volume, has only 2 significant figures, so the density gets 2: 2.6 g/cm³. Matching the most precise reading, or copying more calculator digits, claims a precision the volume can't give; 0.38 is volume ÷ mass, the wrong way up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it should be 2.6 g/cm³, as the volume has 2 significant figures"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plotting",
+      "heading": "Plotting graphs and lines of best fit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot a line graph when both variables are numbers that can take any value, such as time and temperature. When the [[independent-variable|independent variable]] is a set of categories, such as types of food, draw a bar chart."
+        },
+        {
+          "type": "text",
+          "text": "1. Axes: the [[independent-variable|independent variable]] along the x-axis and the [[dependent-variable|dependent variable]] up the y-axis, each labelled quantity / unit."
+        },
+        {
+          "type": "text",
+          "text": "2. Scales: the points should spread over more than half the grid both ways. Pick a step of 1, 2 or 5 per large square (or 10, 20, 50, or 0.1, 0.2, 0.5), so each small square has an easy value. An axis need not start at zero."
+        },
+        {
+          "type": "text",
+          "text": "3. Points: plot each as a neat cross, accurate to half a small square."
+        },
+        {
+          "type": "definition",
+          "term": "line of best fit",
+          "statement": "One thin line, ruled straight or drawn as a smooth curve, that runs through the general pattern of the points, leaving about as many points above it as below and ignoring any anomalous point.",
+          "plain": "The one line that sums up all the points."
+        },
+        {
+          "type": "text",
+          "text": "Look at the pattern before you draw a [[line-of-best-fit|line of best fit]]. Rule it if the points lie roughly in a line; otherwise draw one smooth curve freehand. It need not pass through any point or the origin, and it never zigzags from dot to dot."
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-scale",
+          "prompt": "A student plots lamp distances from 10 cm to 55 cm on an x-axis of 6 large squares, each with 10 small squares. She labels the large-square lines 10, 17.5, 25, 32.5, 40, 47.5 and 55 cm. What distance does one small square stand for, in cm, to 2 decimal places?",
+          "hint": "Divide the step between two labelled lines by the small squares between them.",
+          "answer": {
+            "value": 0.75,
+            "tolerance": 0
+          },
+          "explain": "$7.5 \\div 10 = 0.75$ cm. Every point fits, but plotting 32 cm means counting 29.3 small squares from the 10 cm line, so this is a poor scale. 10 cm per large square from 0 makes each small square 1 cm and still spreads the points over three-quarters of the axis.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7.5/10",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-fit-shape",
+          "prompt": "A student finds the mass of potassium nitrate that dissolves in 100 g of water at eight temperatures. Seven of her crosses lie close to a curve that gets steeper as the temperature rises; the cross at 50 °C sits well below it. Which line of best fit should she draw?",
+          "hint": "Decide the shape of the trend first, then what to do with a point that breaks it.",
+          "options": [
+            {
+              "text": "one smooth curve close to the seven crosses, passing above the 50 °C cross",
+              "correct": true
+            },
+            {
+              "text": "one ruled straight line, with about as many crosses above it as below",
+              "correct": false
+            },
+            {
+              "text": "one smooth curve that bends down to pass through the 50 °C cross",
+              "correct": false
+            },
+            {
+              "text": "a ruled line from each cross to the next, through all eight crosses",
+              "correct": false
+            }
+          ],
+          "explain": "The crosses follow a curve, so a ruled line would cut across the trend, with the crosses bunched above it at both ends and below it in the middle. The 50 °C cross is anomalous, so the curve ignores it rather than bending to meet it, and lines joining dot to dot are never a line of best fit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one smooth curve close to the seven crosses, passing above the 50 °C cross"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading-graphs",
+      "heading": "Reading values, gradients and intercepts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To describe a graph, say which way y goes as x increases, name the shape (a straight line, a curve that steepens or levels off, or a rise to a peak and then a fall) and quote values with units."
+        },
+        {
+          "type": "check",
+          "id": "check-yeast-pattern",
+          "prompt": "A student counts the bubbles of carbon dioxide that yeast in sugar solution gives off in 1 minute, at five temperatures: 15 °C, 6; 25 °C, 14; 35 °C, 25; 45 °C, 18; 55 °C, 2. Which description of the pattern do the counts support?",
+          "hint": "Work out whether the count goes up or down at each step in temperature.",
+          "options": [
+            {
+              "text": "the count rises up to 35 °C, then falls",
+              "correct": true
+            },
+            {
+              "text": "the count falls overall, from 6 at 15 °C to 2 at 55 °C",
+              "correct": false
+            },
+            {
+              "text": "the count rises steadily as the temperature goes up",
+              "correct": false
+            }
+          ],
+          "explain": "The counts go 6, 14, 25, then 18 and 2: up to 35 °C and down after it, so of the temperatures tested, 35 °C gives the most (the true peak could be a few degrees either side). Comparing only the end counts, 6 and 2, hides the rise; reading the first three alone hides the fall.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the count rises up to 35 °C, then falls"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[interpolation|Interpolation]] is reading off the line between your plotted points. Rule a construction line from the axis to the line of best fit, then across to the other axis, and leave it on the graph."
+        },
+        {
+          "type": "text",
+          "text": "[[extrapolation|Extrapolation]] is carrying the line on beyond your points, dashed, and reading off the extension. It assumes the pattern continues, so it is less certain."
+        },
+        {
+          "type": "text",
+          "text": "For a straight line, [[gradient|gradient]] = change in y ÷ change in x. Use a triangle spanning more than half the line, with both corners read off the line, not off crosses that sit beside it. Its unit is the y unit per x unit."
+        },
+        {
+          "type": "text",
+          "text": "On a [[distance-time-graph|distance–time graph]] the gradient is the speed ({{lesson:P1.2}}). With time along the x-axis, any gradient is a rate of change."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "On a [[speed-time-graph|speed–time graph]] the gradient is the acceleration ({{lesson:P1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "An intercept is where the line meets an axis. The y-intercept is the value of y at x = 0, so read it off the y-axis only when the x scale starts at zero."
+        },
+        {
+          "type": "figure",
+          "id": "PS1-4-cooling-graph",
+          "alt": "Graph of temperature in degrees Celsius, from 13 to 23, against total mass of ammonium nitrate added in grams, from 0 to 40. Each small square is 1 gram across and 0.2 degrees Celsius up. Six crosses, at 5-gram steps from 5 to 30 grams, show temperatures of 19.9, 18.9, 17.6, 16.6, 15.6 and 14.3 degrees Celsius. A ruled line of best fit runs from 5 to 30 grams, falling from 19.9 to 14.4 degrees Celsius. Dashed extensions of the same line run back to the temperature axis at 0 grams, and forward until the line reaches the mass axis, which is drawn at 13 degrees Celsius.",
+          "caption": "Water cooled by dissolving ammonium nitrate in it, 5 g at a time. The starting temperature was not recorded."
+        },
+        {
+          "type": "example",
+          "id": "ex-cooling-gradient",
+          "question": "A student dissolves ammonium nitrate in $350\\ \\text{cm}^3$ of water, 5 g at a time, and records the temperature once each portion has dissolved; the graph shows her results. Determine the gradient of the line, with its unit. Then use it to find what mass of ammonium nitrate lowers the temperature by 3.3 °C.",
+          "steps": [
+            "Choose two widely separated points that lie on the line: (5 g, 19.9 °C) and (30 g, 14.4 °C).",
+            "Change in temperature = 14.4 − 19.9 = −5.5 °C; change in mass = 30 − 5 = 25 g. Gradient = −5.5 ÷ 25 = −0.22 °C/g, negative because the temperature falls as more dissolves.",
+            "The gradient says each gram lowers the temperature by 0.22 °C, so a fall of 3.3 °C needs 3.3 ÷ 0.22 = 15 g."
+          ],
+          "answer": "The gradient is −0.22 °C/g, negative because the temperature falls: each gram that dissolves lowers the temperature by 0.22 °C. A fall of 3.3 °C needs 3.3 ÷ 0.22 = 15 g.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gradient (14.4 - 19.9)/(30 - 5) = -0.22 °C/g; each gram lowers the temperature by 0.22 °C; 3.3/0.22 = 15 g",
+            "requires": [
+              "-0.22 °C/g",
+              "negative",
+              "each gram",
+              "15 g"
+            ],
+            "forbids": [
+              "rises by 0.22"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cooling-17",
+          "prompt": "Read from the graph the total mass of ammonium nitrate that had dissolved when the temperature was 17.0 °C. Give your answer to the nearest gram.",
+          "hint": "Start on the temperature axis this time: across to the line, then down.",
+          "answer": {
+            "value": 18,
+            "tolerance": 0.5
+          },
+          "explain": "No reading was taken at 17.0 °C, so read the line between the points (interpolation): across to the line and down to about 18 g. Anything from 17.5 to 18.5 g, within half a small square, counts as correct. Reading up from 17 g instead answers a different question.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 + (17.0 - 19.9)/((14.4 - 19.9)/25)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cooling-start",
+          "prompt": "She forgot to record the temperature of the water before adding any ammonium nitrate. Read it from the graph, in °C to 1 decimal place.",
+          "hint": "Decide which mass goes with \"before adding any\", then follow the line there.",
+          "answer": {
+            "value": 21.0,
+            "tolerance": 0.1
+          },
+          "explain": "Before any solid was added the mass was 0 g, so follow the dashed line back to the temperature axis: 21.0 °C, the y-intercept; 20.9 to 21.1 °C is accepted. Her first reading, 19.9 °C, was taken after 5 g had already dissolved.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "19.9 - (14.4 - 19.9)/25*5",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cooling-13",
+          "prompt": "She wants to cool the water to 13.0 °C. Use the graph to estimate the total mass of ammonium nitrate she must dissolve, to the nearest gram.",
+          "hint": "Extend the line until it reaches 13.0 °C, then read the mass below.",
+          "answer": {
+            "value": 36,
+            "tolerance": 0.5
+          },
+          "explain": "The dashed line reaches 13.0 °C at about 36 g; 35.5 to 36.5 g is accepted. It meets the mass axis there only because that axis is drawn at 13 °C. Extrapolating assumes the temperature keeps falling by the same amount for each gram.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5 + (13.0 - 19.9)/((14.4 - 19.9)/25)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusions",
+      "heading": "Conclusions from data and observations",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "conclusion",
+          "statement": "A statement of what the results show, usually how the dependent variable changes as the independent variable changes, backed by values from the data and explained with science.",
+          "plain": "What you found out, and why."
+        },
+        {
+          "type": "text",
+          "text": "A full [[conclusion|conclusion]] has three parts. The pattern: \"as the temperature rises, the time falls\". The evidence: values with units from the table or graph, such as the two ends of the trend. The explanation: the science behind it."
+        },
+        {
+          "type": "text",
+          "text": "Claim no more than the data show. Only a straight line through the origin means the two variables are directly proportional. A pattern found from 10 °C to 40 °C says nothing certain about 60 °C."
+        },
+        {
+          "type": "text",
+          "text": "Observations lead to conclusions too: a gas that relights a glowing splint is oxygen, and a food that turns biuret solution purple contains protein."
+        },
+        {
+          "type": "example",
+          "id": "ex-ramp-conclusion",
+          "question": "A student releases a ball from different heights $h$ on a ramp, and a light gate measures its speed $v$ at the bottom. $\\begin{array}{c|cccccc} h / \\text{cm} & 10 & 20 & 30 & 40 & 50 & 60 \\\\ \\hline v / \\text{m/s} & 1.2 & 1.7 & 2.1 & 2.4 & 2.6 & 2.9 \\end{array}$ State a conclusion and explain it.",
+          "steps": [
+            "Pattern: as $h$ goes up, $v$ goes up.",
+            "Test for proportion: doubling $h$ from 30 cm to 60 cm takes $v$ from 2.1 m/s to 2.9 m/s, less than double.",
+            "Explain with energy ({{lesson:P1.6.1}}): a ball released higher up starts with more energy in its gravitational potential store."
+          ],
+          "answer": "As the height increases, the speed at the bottom increases. They are not directly proportional: doubling h from 30 cm to 60 cm raises v only from 2.1 m/s to 2.9 m/s. This happens because a ball released higher up starts with more energy in its gravitational potential store. As it rolls down, this energy is transferred to its kinetic store, so it reaches the bottom moving faster.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "v increases with h but not in proportion (30 to 60 cm gives 2.1 to 2.9 m/s); higher start = more gravitational potential energy, transferred to kinetic store, so faster",
+            "requires": [
+              "speed at the bottom increases",
+              "not directly proportional",
+              "2.9",
+              "gravitational potential store",
+              "kinetic store",
+              "faster"
+            ],
+            "forbids": [
+              "directly proportional to the height",
+              "less energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lamp-conclusion",
+          "prompt": "A student measures the current in a lamp at four values of p.d. $\\begin{array}{c|cccc} \\text{p.d.} / \\text{V} & 1.0 & 2.0 & 3.0 & 4.0 \\\\ \\hline \\text{current} / \\text{A} & 0.20 & 0.32 & 0.41 & 0.48 \\end{array}$ Which conclusion do her results support?",
+          "hint": "For each option, ask whether the table gives evidence for every part of it.",
+          "options": [
+            {
+              "text": "the current increases as the p.d. increases, from 1.0 V to 4.0 V",
+              "correct": true
+            },
+            {
+              "text": "the current is directly proportional to the p.d., from 1.0 V to 4.0 V",
+              "correct": false
+            },
+            {
+              "text": "the current increases as the p.d. increases, reaching 0.96 A at 8.0 V",
+              "correct": false
+            }
+          ],
+          "explain": "The readings run from 1.0 V to 4.0 V, and the current rises across them. Doubling the p.d. from 2.0 V to 4.0 V takes the current from 0.32 A to 0.48 A, not 0.64 A, so it is not proportional. 0.96 A at 8.0 V doubles the 4.0 V reading: it assumes proportion, beyond the last reading taken.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the current increases as the p.d. increases, from 1.0 V to 4.0 V"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mean: exclude any anomalous result, then total the remaining values and divide by their number; give it the readings' decimal places (a mean of whole-number counts may take one more). In a calculation, round only the final answer: after × or ÷, usually to the significant figures of the least precise reading; a sum or difference keeps the readings' decimal places."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Line graph: x-axis for the independent variable, both axes labelled quantity / unit, a step of 1, 2 or 5 per large square (or 10, 20, 50, or 0.1, 0.2, 0.5), points spread over more than half the grid, plotted as small crosses."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Line of best fit: one thin straight line or smooth curve through the trend, about as many points above as below, anomalies ignored; never dot to dot, and not forced through the origin."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interpolation: a value read off the line inside the [[range|range]] of plotted points. Extrapolation: the line continued past the points, as a dashed line, to estimate a value outside that range; less certain, as it assumes the pattern holds."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gradient of a straight-line graph = change in y ÷ change in x, measured with a triangle covering most of the line, its corners read off the line; unit = y unit per x unit. The y-intercept is the y value at x = 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Conclusion: state the pattern, quote data with units as evidence, and explain it with science. Two variables are directly proportional only if their graph is a straight line through the origin."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Rounding a mean before using it in the next step. Carry every digit forward, and round just once, at the end.",
+    "Giving more significant figures than the data allow, such as 0.166 g/min from a time of 5.0 min. After multiplying or dividing, match the least precise reading.",
+    "Joining the points dot to dot, or bending the line through every point. Draw one smooth line through the trend.",
+    "Reading an intercept where the line crosses an axis that starts above zero. The y-intercept is at x = 0.",
+    "Calling any rising line proportional. Only a straight line through the origin shows proportion; otherwise just describe the pattern."
+  ],
+  "examTips": [
+    "\"Describe\" a graph: say how y changes as x increases, name the shape, and quote at least two values read from it, with units.",
+    "\"Determine\" a gradient or intercept: leave the triangle or the dashed extension drawn on the graph, and show the readings you took from it.",
+    "\"Explain\" a conclusion: give the pattern, the data that show it, then the science behind it."
+  ],
+  "readingMinutes": 22
+}

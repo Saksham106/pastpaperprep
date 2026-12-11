@@ -69,6 +69,62 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/igcse-biology-0610", label: "70 lessons" });
   });
 
+  it("keeps IGCSE Economics 0455 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-economics-0455"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-economics-0455", label: "58 lessons" });
+  });
+
+  it("keeps IB Maths AI 'Coming soon while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "ib-ai-hl" || bank.slug === "ib-ai-sl"))[0];
+    const restore = setCoursePublishedForTests(false, "ib-math-ai");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(getCourse("ib-math-ai")!.lessons).toHaveLength(78);
+    expect(row().notes).toEqual({ href: "/revision-notes/ib-math-ai", label: "78 lessons" });
+  });
+
+  it("keeps IGCSE Computer Science 0478 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-computer-science-0478"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-computer-science-0478");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-computer-science-0478", label: "64 lessons" });
+  });
+
+  it("keeps IGCSE Co-ordinated Sciences 0654 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-coordinated-sciences-0654"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-coordinated-sciences-0654", label: "149 lessons" });
+  });
+
+  it("keeps IGCSE Additional Maths 0606 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-additional"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-additional-maths-0606");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-additional-maths-0606", label: "67 lessons" });
+  });
+
   it("keeps IB Maths AI 'Coming soon' while its course is unpublished, and links it once visible", () => {
     const row = () => notesRows(banks.filter((bank) => bank.slug === "ib-ai-hl" || bank.slug === "ib-ai-sl"))[0];
     const restore = setCoursePublishedForTests(false, "ib-math-ai");
@@ -106,15 +162,21 @@ describe("notes home", () => {
   });
 
   it("renders a link for courses with notes and an unlinked 'Coming soon' row for the rest", () => {
-    const { container } = render(<NotesHome banks={banks} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Revision notes" })).toBeTruthy();
-    const aa = container.querySelector('[data-notes="ib-hl"], [data-notes="ib-sl"]') as HTMLAnchorElement;
-    expect(aa.getAttribute("href")).toBe("/revision-notes/ib-math-aa");
-    const soon = [...container.querySelectorAll("[data-notes-soon]")];
-    expect(soon.length).toBeGreaterThan(0);
-    for (const row of soon) {
-      expect(row.tagName).not.toBe("A");
-      expect(within(row as HTMLElement).getByText("Coming soon")).toBeTruthy();
+    // Every IGCSE and IB course has notes now, so hide one to see its "Coming soon" row.
+    const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
+    try {
+      const { container } = render(<NotesHome banks={banks} />);
+      expect(screen.getByRole("heading", { level: 1, name: "Revision notes" })).toBeTruthy();
+      const aa = container.querySelector('[data-notes="ib-hl"], [data-notes="ib-sl"]') as HTMLAnchorElement;
+      expect(aa.getAttribute("href")).toBe("/revision-notes/ib-math-aa");
+      const soon = [...container.querySelectorAll("[data-notes-soon]")];
+      expect(soon.map((row) => row.getAttribute("data-notes-soon"))).toEqual(["igcse-economics-0455"]);
+      for (const row of soon) {
+        expect(row.tagName).not.toBe("A");
+        expect(within(row as HTMLElement).getByText("Coming soon")).toBeTruthy();
+      }
+    } finally {
+      restore();
     }
   });
 });

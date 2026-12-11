@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P3.2.3",
+  "slug": "thin-converging-lens",
+  "title": "Thin converging lens",
+  "level": "Core",
+  "topic": 34,
+  "summary": "A [[converging-lens|converging lens]] bends a parallel beam so its rays meet at a single point, the [[principal-focus|principal focus]]. You draw ray diagrams to find the [[real-image|real image]] it makes, then describe that image by its size and which way up it is. Extended adds [[virtual-image|virtual images]] and the magnifying glass.",
+  "goals": [
+    {
+      "text": "Describe what a converging lens does to a parallel beam, and explain why rays from a distant object count as parallel.",
+      "bullets": [
+        "P3.2.3-1"
+      ]
+    },
+    {
+      "text": "Define the principal axis, principal focus and [[focal-length|focal length]], and use them to read and label lens diagrams.",
+      "bullets": [
+        "P3.2.3-2"
+      ]
+    },
+    {
+      "text": "Draw ray diagrams to find where a real image forms and how big it is.",
+      "bullets": [
+        "P3.2.3-3"
+      ]
+    },
+    {
+      "text": "Describe an image as enlarged, same size or diminished, and as upright or inverted.",
+      "bullets": [
+        "P3.2.3-4"
+      ]
+    },
+    {
+      "text": "Draw a ray diagram for a virtual image, and describe any image as real or virtual.",
+      "bullets": [
+        "P3.2.3-5",
+        "P3.2.3-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe how to use one lens on its own as a magnifying glass.",
+      "bullets": [
+        "P3.2.3-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P3.1",
+    "P3.2.1",
+    "P3.2.2",
+    "B2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "convex lens",
+    "focal length of a lens",
+    "principal focus",
+    "lens ray diagram",
+    "real and virtual images",
+    "magnifying glass"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-coin-mug",
+      "prompt": "A coin lies on the bottom of an empty mug, just hidden from your eye by the rim. Without moving your head or the mug, you pour in water, and the coin comes into view. Which effect makes this happen?",
+      "hint": "Follow the light from the coin to your eye: what happens where it crosses from one material into another?",
+      "options": [
+        {
+          "text": "refraction of light leaving the water",
+          "correct": true
+        },
+        {
+          "text": "reflection of light at the water surface",
+          "correct": false
+        },
+        {
+          "text": "light curving round the rim of the mug",
+          "correct": false
+        }
+      ],
+      "explain": "Light from the coin speeds up as it leaves the water and bends away from the normal, so it now clears the rim and reaches your eye. Reflection at the surface would send the light back down into the water, and the rim stays dry, so nothing changes there. Revise it in {{lesson:P3.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "refraction of light leaving the water"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-image-size-ratio",
+      "prompt": "A toy figure is $36\\ \\text{mm}$ tall. A lens forms an image of it that is $9.0\\ \\text{mm}$ tall. Using image size ÷ actual size, how many times as tall as the toy is the image?",
+      "hint": "Put both sizes in the same unit and divide in the order given.",
+      "options": [
+        {
+          "text": "$0.25$",
+          "correct": true
+        },
+        {
+          "text": "$4$",
+          "correct": false
+        },
+        {
+          "text": "$27$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\frac{9.0}{36} = 0.25$. A value below 1 means the image is smaller. Dividing the other way gives $4$; subtracting gives $27$. Revise it in {{lesson:B2.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "9.0/36"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "parallel-beam",
+      "heading": "A converging lens and a parallel beam",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[converging-lens|converging lens]] is a piece of glass or clear plastic that is thicker in the middle than at its edges. Light slows down as it enters the lens and speeds up as it leaves, so a ray that meets a face at a slant changes direction there: [[refraction|refraction]], as in {{lesson:P3.2.2}}. In a thin lens the two bends are close, so you draw one bend, at the lens's centre line."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-3-parallel-beam",
+          "alt": "Four rays travel from the left, parallel to a line labelled principal axis, into a converging lens. After the lens each ray tilts towards the axis, and all four meet at a single point on the axis, labelled principal focus F, then fan out. A bracket from the lens centre to F is labelled focal length f. Another F is marked the same distance left of the lens. The incoming rays are labelled parallel beam.",
+          "caption": "Rays parallel to the principal axis all pass through F."
+        },
+        {
+          "type": "text",
+          "text": "Send in a beam whose rays all run parallel to the lens's principal axis. Each ray tilts towards the axis, so the beam converges. Every ray crosses the axis at the same point, then the rays fan out again."
+        },
+        {
+          "type": "definition",
+          "term": "principal axis",
+          "statement": "The straight line through the centre of a lens that meets the lens at right angles.",
+          "plain": "The line the lens is lined up on."
+        },
+        {
+          "type": "definition",
+          "term": "principal focus (focal point)",
+          "statement": "For a converging lens, the single point on the principal axis that rays travelling parallel to that axis all pass through once they have gone through the lens.",
+          "plain": "The spot where a parallel beam is brought to a point."
+        },
+        {
+          "type": "definition",
+          "term": "focal length",
+          "statement": "The distance between the centre of the lens and its principal focus, symbol $f$.",
+          "plain": "The gap between the lens and the point where a parallel beam meets."
+        },
+        {
+          "type": "text",
+          "text": "The [[principal-focus|principal focus]] F has a twin on the other side of the lens, at the same distance. The [[focal-length|focal length]] $f$ is measured in cm or m."
+        },
+        {
+          "type": "text",
+          "text": "Each point of an object sends light out in all directions. From a very distant object, the rays that reach a small lens are almost exactly parallel, so you treat them as parallel. A distant object's image therefore forms at F."
+        },
+        {
+          "type": "example",
+          "id": "ex-sunlight-card",
+          "question": "A student holds a converging lens so that sunlight passes through it along its principal axis and falls on a sheet of card. She moves the card until the patch of light is a tiny, very bright spot. Describe what the lens does to the sunlight, and explain why the card is then one focal length from the lens.",
+          "steps": [
+            "Start from why sunlight counts as a parallel beam, then follow the rays through the lens to the card."
+          ],
+          "answer": "The Sun is so far away that its rays reach the lens parallel to each other and to the principal axis. Each ray refracts as it passes through the lens and tilts towards the principal axis. The beam narrows (converges) until every ray crosses one point on the axis, the principal focus, where the spot is smallest and brightest. Focal length is measured from the lens centre to that point, so the card is one focal length away. Further on, the rays spread apart again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sun distant so rays parallel; refract; tilt towards the principal axis; converge; cross at the principal focus; card is f from the lens; spread apart beyond",
+            "requires": [
+              "parallel",
+              [
+                "refracts",
+                "refraction",
+                "refract"
+              ],
+              "towards the principal axis",
+              [
+                "converges",
+                "converge"
+              ],
+              "principal focus",
+              [
+                "spread apart",
+                "spread out",
+                "diverge"
+              ]
+            ],
+            "forbids": [
+              "reflects",
+              "away from the principal axis"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-distant-table",
+          "prompt": "With one converging lens, a student focuses three objects onto a screen in turn and measures the lens-to-screen distance. Lamp across the lab ($2.5\\ \\text{m}$ away): $22.9\\ \\text{cm}$. Tree outside ($40\\ \\text{m}$ away): $21.1\\ \\text{cm}$. Hill on the horizon ($2\\ \\text{km}$ away): $21.0\\ \\text{cm}$. Which gives the best estimate of the focal length?",
+          "hint": "Ask which set of rays the lens treats most like a parallel beam.",
+          "options": [
+            {
+              "text": "the reading for the hill",
+              "correct": true
+            },
+            {
+              "text": "the reading for the lamp",
+              "correct": false
+            },
+            {
+              "text": "the reading for the tree",
+              "correct": false
+            },
+            {
+              "text": "the mean of all three readings",
+              "correct": false
+            }
+          ],
+          "explain": "The hill is so far away that its rays arrive parallel, so its image is at F: $f \\approx 21.0\\ \\text{cm}$. The lamp is close enough for its rays to be spreading, so its image forms beyond F. The tree's rays are nearly parallel but not quite, so its image is still a little beyond F. The mean, $21.7\\ \\text{cm}$, is pulled too high by the lamp.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reading for the hill"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-light-from-right",
+          "prompt": "A converging lens stands on a bench, with its principal axis pointing at a distant lamp to the right of the lens. Where do the rays from the lamp meet after passing through the lens?",
+          "hint": "Think about which side of the lens the light leaves from.",
+          "options": [
+            {
+              "text": "at the principal focus to the left of the lens",
+              "correct": true
+            },
+            {
+              "text": "at the principal focus to the right of the lens",
+              "correct": false
+            },
+            {
+              "text": "at twice the focal length to the left of the lens",
+              "correct": false
+            },
+            {
+              "text": "nowhere, because they leave the lens still parallel",
+              "correct": false
+            }
+          ],
+          "explain": "The light travels right to left, so it converges to the principal focus on the left, the far side. Picking the right-hand F forgets that the beam meets F on the side it leaves from. 2F is where the image of an object at 2F forms, not where a parallel beam meets, and a converging lens always tilts a parallel beam together, so it cannot leave parallel.",
+          "verify": {
+            "kind": "choice",
+            "truth": "at the principal focus to the left of the lens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ray-diagrams",
+      "heading": "Ray diagrams for real images",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now move the object nearer, but keep it further from the lens than F. Rays that spread from one point of the object are bent back together to meet at one point on the far side. The image forms there."
+        },
+        {
+          "type": "definition",
+          "term": "real image",
+          "statement": "An image formed at a place where rays of light really meet after leaving the object.",
+          "plain": "Light truly arrives there, so a screen put there shows a picture."
+        },
+        {
+          "type": "text",
+          "text": "Light truly reaches a [[real-image|real image]], which is why a screen or a camera sensor can catch one. To locate it, you only need two rays from the top of the object. Pick any two of these, because you know exactly where each goes:"
+        },
+        {
+          "type": "text",
+          "text": "1. Parallel ray: it arrives parallel to the principal axis and leaves through F on the far side."
+        },
+        {
+          "type": "text",
+          "text": "2. Centre ray: it hits the middle of the lens and goes on in a straight line, undeviated."
+        },
+        {
+          "type": "text",
+          "text": "3. Focus ray: it passes through the near F before reaching the lens, then leaves parallel to the principal axis."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-3-real-image",
+          "alt": "Ray diagram for a converging lens, with F and 2F marked on both sides. An upward object arrow stands on the axis beyond the left-hand 2F. Three numbered rays leave its tip. Ray 1 runs parallel to the axis, then slopes down through the right-hand F. Ray 2 passes undeviated through the lens centre. Ray 3 goes through the left-hand F, then runs parallel to the axis after the lens. They cross below the axis between F and 2F on the right, where a shorter downward arrow labelled image hangs from the axis.",
+          "caption": "Object beyond 2F: the image forms between F and 2F, smaller and upside down."
+        },
+        {
+          "type": "text",
+          "text": "Method: stand the object on the principal axis as an upward arrow, and mark F on both sides of the lens. From the arrow's tip, rule two of the three rays, each with an arrowhead showing which way the light travels, and extend them until they meet. Draw the image as an arrow joining the axis to that meeting point."
+        },
+        {
+          "type": "text",
+          "text": "Real distances are often too big for your page. Choose a scale, such as $1\\ \\text{cm}$ on paper for $5\\ \\text{cm}$ in real life, then scale your measurements back up."
+        },
+        {
+          "type": "example",
+          "id": "ex-screen-focus-ray",
+          "question": "A student wants a sharp picture of a small lit arrow on a white screen. The arrow is $1.5\\ \\text{cm}$ tall, and the converging lens has a focal length of $4.0\\ \\text{cm}$. She stands the arrow upright on the axis, $5.0\\ \\text{cm}$ in front of the lens. Using the focus ray and the centre ray on a full-size diagram, find, in cm, how far from the lens she should put the screen and how tall the picture will be.",
+          "steps": [
+            "Mark F $4.0\\ \\text{cm}$ from the lens on each side, and 2F at $8.0\\ \\text{cm}$. The arrow sits between F and 2F, so expect an enlarged image beyond 2F on the far side.",
+            "Focus ray: rule a line from the arrow's tip through the near F and on to the lens. F is only $1.0\\ \\text{cm}$ in front of the arrow, so this ray falls steeply and meets the lens $6.0\\ \\text{cm}$ below the axis.",
+            "After the lens the focus ray runs parallel to the axis, $6.0\\ \\text{cm}$ below it. The image tip lies somewhere on this line, so the picture is $6.0\\ \\text{cm}$ tall.",
+            "Centre ray: rule a straight line from the arrow's tip through the middle of the lens. It reaches the $6.0\\ \\text{cm}$ line $20\\ \\text{cm}$ past the lens. That crossing is the image tip, so the screen goes there.",
+            "Check: $20\\ \\text{cm}$ is beyond 2F and $6.0\\ \\text{cm}$ is larger than $1.5\\ \\text{cm}$, as expected. The picture is upside down."
+          ],
+          "answer": "$20 \\text{ and } 6.0$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[1/(1/4.0 - 1/5.0), 1.5*(1/(1/4.0 - 1/5.0))/5.0]"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Measuring the image distance from the object, or drawing the image arrow pointing up. Measure along the axis from the lens's centre line; a real image from one converging lens hangs down from the axis."
+        },
+        {
+          "type": "check",
+          "id": "check-find-f-projector",
+          "prompt": "A lit slide $2.4\\ \\text{cm}$ tall stands upright on the principal axis, $10\\ \\text{cm}$ in front of a converging lens. A sharp, inverted image $7.2\\ \\text{cm}$ tall forms on a screen $30\\ \\text{cm}$ behind the lens. Draw a scale ray diagram (for example $1\\ \\text{cm}$ on paper for $2\\ \\text{cm}$) and read the focal length from it, in cm, to 1 decimal place.",
+          "hint": "Join the slide's tip to the image's tip: that is the centre ray. Then rule a ray from the slide's tip parallel to the axis as far as the lens, and from there to the image's tip. Where it cuts the axis is F.",
+          "answer": {
+            "value": 7.5,
+            "tolerance": 0.5
+          },
+          "explain": "The parallel ray leaves the lens $2.4\\ \\text{cm}$ above the axis and heads for a point $7.2\\ \\text{cm}$ below it, $30\\ \\text{cm}$ away. It cuts the axis a quarter of the way along, so $f \\approx 7.5\\ \\text{cm}$; readings from $7.0$ to $8.0\\ \\text{cm}$ are fine. Answering $15\\ \\text{cm}$ halves the screen distance as if the image were at 2F, but then the slide would be at 2F too and the image would be the same size as the slide.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10*30/(10 + 30)",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "describing-images",
+      "heading": "Describing the image",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Describe an image by comparing it with the object. Give one word for its size and one for which way up it is."
+        },
+        {
+          "type": "text",
+          "text": "Size: enlarged (bigger than the object, a [[magnification|magnification]] above 1), same size, or diminished (smaller). Which way up: upright (the same way up as the object) or inverted (upside down)."
+        },
+        {
+          "type": "text",
+          "text": "Every ray from the top of the object crosses the axis before it reaches a real image. So a real image made by one converging lens is always inverted. Its size depends on where the object is compared with F and 2F (twice the focal length from the lens)."
+        },
+        {
+          "type": "text",
+          "text": "Object very far away: image almost exactly at F; diminished and inverted."
+        },
+        {
+          "type": "text",
+          "text": "Object beyond 2F: image between F and 2F; diminished and inverted. A camera uses this."
+        },
+        {
+          "type": "text",
+          "text": "Object at 2F: image at 2F on the other side; same size and inverted."
+        },
+        {
+          "type": "text",
+          "text": "Object between F and 2F: image beyond 2F; enlarged and inverted. A projector uses this."
+        },
+        {
+          "type": "text",
+          "text": "Object at F or nearer the lens: the rays leave parallel or spreading apart, so they never meet and no image forms on a screen."
+        },
+        {
+          "type": "example",
+          "id": "ex-camera-describe",
+          "question": "A simple camera has one converging lens with a focal length of $5.0\\ \\text{cm}$. It forms a sharp image of a girl standing $3.0\\ \\text{m}$ away on the light sensor behind the lens. Describe the image on the sensor, giving a reason for each word.",
+          "steps": [
+            "Compare the object distance with 2F, then give one word for which way up and one for size."
+          ],
+          "answer": "The image is inverted. The rays from the top of the girl cross the principal axis before they meet on the sensor, so her head appears at the bottom. The image is diminished. 2F is only $10\\ \\text{cm}$ from the lens and the girl is much further away than that, so her image forms between F and 2F and is smaller than she is.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inverted (rays cross the axis); diminished (girl beyond 2F, image between F and 2F)",
+            "requires": [
+              "inverted",
+              "diminished",
+              [
+                "cross the principal axis",
+                "cross the axis"
+              ],
+              "between f and 2f"
+            ],
+            "forbids": [
+              "upright",
+              "enlarged",
+              "same size"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling the image diminished when the object sits between F and 2F. There the image forms beyond 2F and is enlarged; a smaller image needs the object further away than 2F."
+        },
+        {
+          "type": "check",
+          "id": "check-enlarged-distance",
+          "prompt": "The focal length of a converging lens is $12\\ \\text{cm}$. On a screen it forms an enlarged, inverted image of an object. Which object distance could give this image?",
+          "hint": "Work out where F and 2F are, then use the list of object positions.",
+          "options": [
+            {
+              "text": "$18\\ \\text{cm}$",
+              "correct": true
+            },
+            {
+              "text": "$24\\ \\text{cm}$",
+              "correct": false
+            },
+            {
+              "text": "$30\\ \\text{cm}$",
+              "correct": false
+            },
+            {
+              "text": "$6\\ \\text{cm}$",
+              "correct": false
+            }
+          ],
+          "explain": "F is $12\\ \\text{cm}$ away and 2F is $24\\ \\text{cm}$. Only $18\\ \\text{cm}$ lies between them, which gives an enlarged image. At $24\\ \\text{cm}$ the image is the same size, and at $30\\ \\text{cm}$ it is diminished. At $6\\ \\text{cm}$, nearer than F, the rays never meet, so nothing appears on the screen.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(12 + 2*12)/2",
+            "unit": "cm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-same-size-row",
+          "prompt": "Paper 6 style: a student finds $f$ with a lit object, a converging lens and a screen. For each object distance $u$ she moves the screen until the image is sharp, then measures the image distance $v$. Her results: $u = 13.5,\\ 18.0,\\ 22.5,\\ 30.0\\ \\text{cm}$ gave $v = 27.0,\\ 18.0,\\ 15.0,\\ 12.9\\ \\text{cm}$. What is the focal length, in cm, to 1 decimal place?",
+          "hint": "Compare $u$ with $v$ in each pair, then match that pair to one of the object positions listed above.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "In the second pair $u = v = 18.0\\ \\text{cm}$, so the image is the same size and the object is at 2F: $f = 18.0 \\div 2 = 9.0\\ \\text{cm}$. Answering $18.0$ takes 2F for F. Answering $12.9$ treats $30\\ \\text{cm}$ as far away, but those rays still spread, so $v$ stays above $f$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18.0/2",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtual-images",
+      "heading": "Virtual images and the magnifying glass",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Put the object closer to the lens than F. The lens still tilts each ray towards the axis, but not by enough to bring them together. The rays leave the lens spreading apart and never meet."
+        },
+        {
+          "type": "text",
+          "text": "An eye on the far side traces the spreading rays straight back. On a ray diagram, extend the rays backwards as dashed lines. Where those dashed lines cross, on the object's side, is a [[virtual-image|virtual image]]."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-3-magnifier",
+          "alt": "A converging lens on a principal axis, with F marked each side. A short upward object arrow stands between the lens and the left-hand F. One ray from its tip runs parallel to the axis, then heads down through the right-hand F. A second goes straight through the lens centre. On the right the rays diverge towards an eye. Dashed lines extend both rays back to the left, where they cross high above the axis, further out than the left-hand F. A tall dashed upward arrow there is labelled virtual image.",
+          "caption": "Object inside F: the rays only seem to come from a larger, upright image."
+        },
+        {
+          "type": "example",
+          "id": "ex-virtual-height",
+          "question": "A student uses a converging lens of focal length $12\\ \\text{cm}$ as a magnifying glass over a seed $1.0\\ \\text{cm}$ tall, standing upright on the axis. She tries the seed first $4.0\\ \\text{cm}$ and then $8.0\\ \\text{cm}$ from the lens. Using scale ray diagrams, find the height of the image, in cm, for each position.",
+          "steps": [
+            "Both positions are nearer the lens than F, which is $12\\ \\text{cm}$ away, so each image is virtual. Choose a scale such as $1\\ \\text{cm}$ on paper for $2\\ \\text{cm}$.",
+            "Parallel ray: from the seed's tip it reaches the lens $1.0\\ \\text{cm}$ above the axis and leaves through F on the far side. Traced back as a dashed line, it climbs $1.0\\ \\text{cm}$ for every $12\\ \\text{cm}$ behind the lens, starting $1.0\\ \\text{cm}$ up.",
+            "Centre ray: it passes straight through the middle of the lens. Traced back, it climbs $1.0\\ \\text{cm}$ for every $4.0\\ \\text{cm}$ (first position) or $8.0\\ \\text{cm}$ (second position) behind the lens.",
+            "Seed at $4.0\\ \\text{cm}$: the dashed lines meet $6.0\\ \\text{cm}$ behind the lens, $1.5\\ \\text{cm}$ above the axis. Seed at $8.0\\ \\text{cm}$: they meet $24\\ \\text{cm}$ behind the lens, $3.0\\ \\text{cm}$ above the axis.",
+            "Draw a dashed upright arrow at each meeting point. Both images are virtual, upright and enlarged; moving the seed out towards F, while still inside it, makes the image larger and further away."
+          ],
+          "answer": "$1.5 \\text{ and } 3.0$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[1.0*(1/(1/4.0 - 1/12))/4.0, 1.0*(1/(1/8.0 - 1/12))/8.0]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "You can now add a third word to any description. Real: light really reaches the image, so a screen placed there shows it. Virtual: the light only appears to come from there, so a screen would stay blank. A plane mirror's image is virtual for the same reason ({{lesson:P3.2.1}})."
+        },
+        {
+          "type": "check",
+          "id": "check-which-real",
+          "prompt": "Image P is your reflection in a bathroom mirror. Image Q is a sharp picture of a candle flame that a converging lens forms on a sheet of paper. Image R is an ant seen enlarged through a magnifying glass. Which of these images are real?",
+          "hint": "For each one, ask whether light actually arrives where the image is.",
+          "options": [
+            {
+              "text": "Q only",
+              "correct": true
+            },
+            {
+              "text": "P only",
+              "correct": false
+            },
+            {
+              "text": "Q and R only",
+              "correct": false
+            },
+            {
+              "text": "P, Q and R",
+              "correct": false
+            }
+          ],
+          "explain": "Only Q forms where rays really meet; the paper shows it. P (behind the mirror) and R (on the ant's side of the lens) are where the rays only seem to come from, so both are virtual. Picking R as well treats every lens image as real.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q only"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A single converging lens used this way is a magnifying glass. Hold it close to your eye, with the object nearer to the lens than its principal focus. Looking through the lens, you see a virtual image that is upright, enlarged and further away than the object."
+        },
+        {
+          "type": "example",
+          "id": "ex-hand-lens",
+          "question": "In a biology practical, a student holds a hand lens of focal length $6.0\\ \\text{cm}$ about $15\\ \\text{cm}$ above a leaf. She sees a small, upside-down picture of the leaf. Describe how she should hold the lens to magnify the leaf, and describe the image she then sees.",
+          "steps": [
+            "Compare her distance with the focal length, say where the leaf and her eye must go, then give all three words for the image."
+          ],
+          "answer": "The hand lens is a converging lens, and at $15\\ \\text{cm}$ the leaf is beyond F. She should bring the lens towards the leaf until the leaf is less than the focal length, $6.0\\ \\text{cm}$, from it. She keeps the lens close to her eye and looks through it at the leaf. The rays now leave the lens spreading apart, so they seem to come from further back. The image she sees is virtual, upright and enlarged.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "converging lens; leaf closer than f (6.0 cm); look through the lens; image virtual, upright, enlarged",
+            "requires": [
+              "converging lens",
+              [
+                "less than the focal length",
+                "nearer to the lens than its principal focus"
+              ],
+              [
+                "looks through",
+                "look through"
+              ],
+              "virtual",
+              "upright",
+              "enlarged"
+            ],
+            "forbids": [
+              "diverging lens",
+              "diminished",
+              "inverted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ladybird-focal",
+          "prompt": "A student looks through a converging lens at a ladybird $3.0\\ \\text{cm}$ from the lens. She sees an upright, enlarged image. What can you deduce about the focal length of the lens?",
+          "hint": "Which object position gives an upright image, and how does that compare with F?",
+          "options": [
+            {
+              "text": "it is over 3.0 cm",
+              "correct": true
+            },
+            {
+              "text": "it is exactly 3.0 cm",
+              "correct": false
+            },
+            {
+              "text": "it is between 1.5 cm and 3.0 cm",
+              "correct": false
+            },
+            {
+              "text": "it is under 1.5 cm",
+              "correct": false
+            }
+          ],
+          "explain": "An upright, enlarged image needs the ladybird nearer than F, so F is further away than $3.0\\ \\text{cm}$. A focal length between $1.5$ and $3.0\\ \\text{cm}$ puts the ladybird between F and 2F: enlarged, but real and inverted. Under $1.5\\ \\text{cm}$ puts the ladybird beyond 2F: a real, inverted, diminished image. At exactly F no image forms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is over 3.0 cm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A converging lens (thicker in the middle) refracts rays travelling parallel to its principal axis so that they all pass through the principal focus F, then spread out. Rays from a very distant object arrive parallel, so its image forms at F."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The principal axis passes through the lens centre at $90^\\circ$ to the lens. Focal length $f$ is how far F is from the lens centre. A converging lens has an F on each side, both $f$ from its centre."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ray rules for a converging lens: arriving parallel to the principal axis, a ray leaves through F on the far side; hitting the lens centre, it goes on undeviated; passing through the near F, it leaves parallel to the axis."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Real image: formed where rays of light really meet, so a screen can show it. A real image made by one converging lens is always inverted."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Converging lens, with 2F at twice the focal length: object beyond 2F gives a diminished image between F and 2F; object at 2F, a same-size image at 2F; object between F and 2F, an enlarged image beyond 2F. All three are inverted."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Object nearer a converging lens than F: the rays leave spreading apart and seem to come from a virtual image on the object's side, which is upright and enlarged. A virtual image cannot be shown on a screen. This is how a magnifying glass works."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking the lens-to-screen distance for any sharp image as the focal length. It equals $f$ only when the object is so far away that its rays arrive parallel.",
+    "Bending the ray that passes through the centre of the lens. That ray carries straight on; the other rays bend once, at the lens's centre line.",
+    "Extended: drawing the backward extensions of rays as solid lines, or calling the image in a magnifying glass real. The rays only seem to come from that image and never actually meet there, so it is virtual and its lines are dashed."
+  ],
+  "examTips": [
+    "\"Describe\" an image: compare it with the object, giving one word for size (enlarged, same size or diminished) and one for which way up (upright or inverted). Extended: add real or virtual.",
+    "On a ray diagram, rule two rays from the object's tip, each with an arrowhead, until they cross at the image tip. Extended: draw rays traced backwards, and any virtual image, as dashed lines.",
+    "Paper 5 or 6: for a quick value of $f$, form a sharp image of something far away on a screen, then measure from the middle of the lens to the screen."
+  ],
+  "readingMinutes": 29
+}

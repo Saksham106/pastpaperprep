@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.6.1",
+  "slug": "energy",
+  "title": "Energy",
+  "level": "Core",
+  "topic": 32,
+  "summary": "[[energy|Energy]], measured in joules, sits in seven [[energy-store|stores]], such as kinetic, chemical and internal (thermal). It moves between them when a force or a current does work, when something is heated, or when a wave travels. The total never changes, because energy is never made or destroyed. Extended students also calculate [[kinetic-energy|kinetic energy]] and changes in [[gravitational-potential-energy|gravitational potential energy]].",
+  "goals": [
+    {
+      "text": "Name the seven energy stores and pick out the store that holds the energy in a given object.",
+      "bullets": [
+        "P1.6.1-1"
+      ]
+    },
+    {
+      "text": "Describe an event as energy leaving one store, travelling by work, heating or waves, and filling other stores.",
+      "bullets": [
+        "P1.6.1-2"
+      ]
+    },
+    {
+      "text": "Know that energy is never created or destroyed, and use this to complete simple energy flow diagrams.",
+      "bullets": [
+        "P1.6.1-3"
+      ]
+    },
+    {
+      "text": "Calculate kinetic energy with $E_\\text{k} = \\tfrac{1}{2}mv^2$, and work back from it to a speed.",
+      "bullets": [
+        "P1.6.1-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Work out how much gravitational potential energy changes, using $\\Delta E_\\text{p} = mg\\Delta h$.",
+      "bullets": [
+        "P1.6.1-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.3",
+    "P1.5.1",
+    "C5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "energy stores list",
+    "types of energy store",
+    "how energy is transferred",
+    "conservation of energy",
+    "kinetic energy formula",
+    "gravitational potential energy mgh"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-mass-from-weight",
+      "prompt": "A crate of apples has a weight of $294\\ \\text{N}$ on Earth. Taking $g = 9.8\\ \\text{N/kg}$, what is its [[mass|mass]] in kg, to 2 significant figures?",
+      "hint": "Weight is mass times $g$. Rearrange for the mass.",
+      "answer": {
+        "value": 30,
+        "tolerance": 0
+      },
+      "explain": "$m = \\frac{W}{g} = \\frac{294}{9.8} = 30\\ \\text{kg}$. Multiplying by $9.8$ instead gives about $2900$, far too heavy for a crate of apples. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "294/g",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-match-strike",
+      "prompt": "A match is dragged quickly along the rough strip on the side of its box, and its head becomes hot enough to catch fire. Which force heats it?",
+      "hint": "Ask which surfaces touch, and which force acts while one slides over the other.",
+      "options": [
+        {
+          "text": "friction from the strip on the match head",
+          "correct": true
+        },
+        {
+          "text": "air resistance from the air on the match",
+          "correct": false
+        },
+        {
+          "text": "the weight of the match, pulling it down",
+          "correct": false
+        }
+      ],
+      "explain": "The match head slides over the strip while pressed against it, so the strip exerts [[friction|friction]] on it, and rubbing surfaces heat up. Air resistance on something this small and slow is tiny, and the match's weight pulls it down without rubbing anything. Revise it in {{lesson:P1.5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "friction from the strip on the match head"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stores",
+      "heading": "The seven energy stores",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anything that happens, from a bus pulling away to a kettle coming to the boil, needs [[energy|energy]]. Energy is measured in joules (J), and $1\\ \\text{kJ} = 1000\\ \\text{J}$. Between events, it sits in [[energy-store|energy stores]]."
+        },
+        {
+          "type": "definition",
+          "term": "energy store",
+          "statement": "An energy store is a form in which an object keeps energy: in its motion, its position high up, its chemical substances, its stretched or squashed shape, its atomic nuclei, its electric charges or the movement of its particles.",
+          "plain": "Where energy waits until something moves it on."
+        },
+        {
+          "type": "text",
+          "text": "The seven stores, each with an example:\n- **[[kinetic-energy|kinetic]]**: a moving object, such as a bus driving along;\n- **[[gravitational-potential-energy|gravitational potential]]**: a raised object, such as water held high behind a dam;\n- **chemical**: food, fuels such as petrol, and batteries;\n- **elastic (strain)**: an object that is stretched, squashed or bent, such as a drawn bow;\n- **nuclear**: the nuclei of atoms, such as the uranium fuel in a nuclear reactor;\n- **electrostatic**: charges that attract or repel, such as the charges in a thundercloud before lightning;\n- **internal (thermal)**: the moving particles inside every object. A hot iron holds more than the same iron when it is cold."
+        },
+        {
+          "type": "text",
+          "text": "You have met two of these stores in other sciences. In {{lesson:C5.1}}, an exothermic reaction gives out [[thermal-energy|thermal energy]], which fills the internal (thermal) store of its surroundings. In {{lesson:B18.1}}, energy passes along a food chain in the chemical store of food."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling electricity, light or sound a store. Each describes energy on the move. The energy of a battery is kept in its chemical store until a current carries it off."
+        },
+        {
+          "type": "check",
+          "id": "check-wound-toy",
+          "prompt": "A clockwork toy mouse has just been wound up and is held still, ready to be put down. Which store holds the energy that will make it run?",
+          "hint": "Match the store to the toy's state right now, not to what it will do next.",
+          "options": [
+            {
+              "text": "elastic (strain)",
+              "correct": true
+            },
+            {
+              "text": "kinetic",
+              "correct": false
+            },
+            {
+              "text": "chemical",
+              "correct": false
+            },
+            {
+              "text": "gravitational potential",
+              "correct": false
+            }
+          ],
+          "explain": "Winding coils the spring inside more tightly, so the energy sits in its elastic (strain) store. Kinetic is wrong because the mouse is not moving yet. The chemical store was in the muscles of the hand that wound it, before the winding. Gravitational potential would need the mouse to have been raised, and winding does not lift it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "elastic (strain)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transfers",
+      "heading": "How energy moves between stores",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There are four routes from one store to another:\n- **mechanical work**: a force pushes or pulls something along, such as a hand opening a door;\n- **electrical work**: an electric current flows, such as the current from a battery through a lamp;\n- **heating**: energy flows from something hotter to something cooler;\n- **waves**: electromagnetic waves such as light and infrared, sound waves, and other waves such as water waves."
+        },
+        {
+          "type": "text",
+          "text": "To describe a transfer, follow the energy. Name the store it leaves, how it travels, and every store it ends up in, the wasted part included. You calculate work done in {{lesson:P1.6.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-solar-garden-light",
+          "question": "A solar garden light has a solar cell, a rechargeable battery and an LED. Describe the energy transfers from sunlight in the day to the LED glowing at night.",
+          "steps": [
+            "Start with how the energy arrives in the day.",
+            "Name the store that holds it until night.",
+            "Follow it out of that store at night, ending with the useful energy and the wasted energy."
+          ],
+          "answer": "In the day, light from the Sun transfers energy to the solar cell by electromagnetic waves. The solar cell drives a current, and this electrical work transfers energy to the chemical store of the battery. At night, the battery drives a current through the LED, so electrical work transfers energy out of the battery's chemical store. The LED gives out light, which carries energy to the surroundings by electromagnetic waves. The LED also warms a little, so some energy is wasted by heating the internal (thermal) store of the surroundings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "light arrives by electromagnetic waves; electrical work charges the chemical store of the battery; at night electrical work empties the chemical store; LED gives out light; wasted energy heats the internal store of the surroundings",
+            "requires": [
+              [
+                "electromagnetic waves"
+              ],
+              [
+                "electrical work"
+              ],
+              [
+                "chemical store"
+              ],
+              [
+                "heating"
+              ],
+              [
+                "internal"
+              ]
+            ],
+            "forbids": [
+              "energy is used up",
+              "electrical store",
+              "light store"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tower-hoist",
+          "prompt": "On a building site, an electric motor winds in a cable that hauls a steel block up a tower. Which transfer moves energy into the block's gravitational potential store?",
+          "hint": "Follow the chain one step at a time, and ask what acts on the block itself.",
+          "options": [
+            {
+              "text": "mechanical work done by the cable's pull",
+              "correct": true
+            },
+            {
+              "text": "electrical work done by the current in the motor",
+              "correct": false
+            },
+            {
+              "text": "heating from the warm motor",
+              "correct": false
+            },
+            {
+              "text": "sound waves from the moving cable",
+              "correct": false
+            }
+          ],
+          "explain": "The block rises because the cable's pull moves it upwards: that is mechanical work. The current does electrical work too, but on the motor, one step earlier in the chain. Heating and sound carry away the wasted energy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "mechanical work done by the cable's pull"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-microwave-soup",
+          "prompt": "A microwave oven warms a bowl of soup. Which store of the soup gains energy, and how does the energy reach the soup?",
+          "hint": "First decide which store matches the change you can measure. Then ask what crosses the gap from the oven to the soup.",
+          "options": [
+            {
+              "text": "internal (thermal) store, by electromagnetic waves",
+              "correct": true
+            },
+            {
+              "text": "internal (thermal) store, by electrical work",
+              "correct": false
+            },
+            {
+              "text": "chemical store, by electromagnetic waves",
+              "correct": false
+            },
+            {
+              "text": "chemical store, by heating",
+              "correct": false
+            }
+          ],
+          "explain": "The soup gets hotter, so its internal (thermal) store fills. Microwaves are electromagnetic waves, and they carry the energy into the soup. The current does electrical work inside the oven, not in the soup. Warming the soup does not change its chemical store.",
+          "verify": {
+            "kind": "choice",
+            "truth": "internal (thermal) store, by electromagnetic waves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conservation",
+      "heading": "Conservation of energy and flow diagrams",
+      "blocks": [
+        {
+          "type": "result",
+          "statement": "[[conservation-of-energy|Conservation of energy]]: no energy is ever made or destroyed. A transfer just moves it from one store into others, so the total never changes.",
+          "why": "However carefully an event is measured, the energy leaving stores always matches the energy arriving in other stores."
+        },
+        {
+          "type": "text",
+          "text": "In most events, only part of the energy reaches the store you want. That part is useful, and the rest is wasted. Wasted energy still exists. Most of it ends up warming the surroundings, carried there by heating or by sound, and once it has spread out it is hard to use again."
+        },
+        {
+          "type": "text",
+          "text": "In an energy flow diagram, boxes stand for stores, devices and the ways energy leaves, and arrows show where the energy goes. The starting store leads into the device, and the arrows split off from there. The amounts leaving always add up to the amount going in."
+        },
+        {
+          "type": "figure",
+          "id": "P1-6-1-car-flow",
+          "alt": "Chain diagram for a car that pulls away and then brakes to a stop. Top row, left to right: a box reading chemical store of petrol, 180 kJ; an arrow to a box labelled engine; an arrow to a box reading kinetic store of car, with no value given; an arrow to a box labelled brakes; an arrow to a box reading internal store of brakes, question mark kJ. Two arrows go down from the engine, to heating the surroundings, wasted, 132 kJ, and to sound, wasted, 3 kJ. One arrow goes down from the brakes to sound, wasted, 1 kJ.",
+          "caption": "The kinetic store only holds the energy for a while: braking empties it again."
+        },
+        {
+          "type": "example",
+          "id": "ex-car-brakes",
+          "question": "A car pulls away from one set of traffic lights and brakes to a stop at the next. The chain diagram shows the energy transfers on a level road. Ignore air resistance. Calculate the energy that reaches the internal store of the brakes.",
+          "steps": [
+            "Work along the chain. Energy is conserved at the engine, so the kinetic store gains what is left of the $180\\ \\text{kJ}$: $180 - 132 - 3 = 45\\ \\text{kJ}$.",
+            "The car ends at rest, so all $45\\ \\text{kJ}$ leaves the kinetic store through the brakes.",
+            "Internal store of brakes $= 45 - 1 = 44\\ \\text{kJ}$. In the end, all $180\\ \\text{kJ}$ is warming the brakes and the surroundings: the useful kinetic energy was only stored for a while."
+          ],
+          "answer": "$\\text{internal store of brakes} = 44\\ \\text{kJ}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "180 - 132 - 3 - 1",
+            "unit": "kJ"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hair-dryer-input",
+          "question": "Each second, a hair dryer transfers $1.62\\ \\text{kJ}$ to the internal (thermal) store of the air blowing through it and $0.05\\ \\text{kJ}$ to the air's kinetic store. Heating of its casing wastes $0.10\\ \\text{kJ}$, and $0.03\\ \\text{kJ}$ leaves as sound. Calculate the energy that electrical work transfers to the hair dryer each second.",
+          "steps": [
+            "No energy is created or destroyed, so the energy in equals the total of everything that comes out.",
+            "Energy in $= 1.62 + 0.05 + 0.10 + 0.03$.",
+            "Energy in $= 1.80\\ \\text{kJ}$. Check: every output on its own is smaller than the input, as it must be."
+          ],
+          "answer": "$\\text{energy in} = 1.80\\ \\text{kJ}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1.62 + 0.05 + 0.10 + 0.03",
+            "unit": "kJ"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that wasted energy is \"lost\" and stopping there. Say which store it ends up in: usually the internal (thermal) store of the surroundings."
+        },
+        {
+          "type": "check",
+          "id": "check-bungee-lowest",
+          "prompt": "A bungee jumper drops from a bridge. By the lowest point of her fall, her gravitational potential store has lost $24.0\\ \\text{kJ}$, and $2.5\\ \\text{kJ}$ has gone to internal (thermal) stores. How much energy is in the elastic store of the stretched cord at that moment, in kJ, to 1 decimal place?",
+          "hint": "List every store that could hold the energy at the lowest point, decide which of them is empty, then balance energy out against energy in.",
+          "answer": {
+            "value": 21.5,
+            "tolerance": 0
+          },
+          "explain": "At the lowest point she is still for a moment, so her kinetic store is empty. Energy out of the gravitational store equals the energy into the cord plus the energy wasted: $24.0 - 2.5 = 21.5\\ \\text{kJ}$. Adding the two, $26.5\\ \\text{kJ}$, would put more into the cord than her fall released.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "24.0 - 2.5",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pump-claim",
+          "prompt": "An advert says a new electric pump gives the water $500\\ \\text{J}$ for every $400\\ \\text{J}$ of electrical work supplied to it. Why must the advert be wrong?",
+          "hint": "Compare the energy out with the energy in, and say what the difference would mean.",
+          "options": [
+            {
+              "text": "100 J of energy would have been created",
+              "correct": true
+            },
+            {
+              "text": "100 J of energy would have been destroyed",
+              "correct": false
+            },
+            {
+              "text": "100 J would have been wasted by heating",
+              "correct": false
+            }
+          ],
+          "explain": "The energy out ($500\\ \\text{J}$) would be more than the energy in ($400\\ \\text{J}$), so $100\\ \\text{J}$ would come from nowhere. Energy cannot be created. Wasted energy would make the water's share less than $400\\ \\text{J}$, not more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "100 J of energy would have been created"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "To \"State the principle of conservation of energy\", give two ideas: energy is never made or destroyed, and it only moves between stores."
+        }
+      ]
+    },
+    {
+      "id": "calculating",
+      "heading": "Calculating kinetic and gravitational potential energy",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two stores have equations you must recall."
+        },
+        {
+          "type": "formula",
+          "tex": "E_\\text{k} = \\tfrac{1}{2}mv^2 \\quad (E_\\text{k} \\text{ kinetic energy in J},\\ m \\text{ mass in kg},\\ v \\text{ speed in m/s})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Only $v$ is squared. Double the speed and the kinetic energy becomes four times as big; double the mass and it only doubles."
+        },
+        {
+          "type": "example",
+          "id": "ex-racehorse-kinetic",
+          "question": "A racehorse of mass $500\\ \\text{kg}$ speeds up from $10\\ \\text{m/s}$ to $16\\ \\text{m/s}$. Calculate the increase in its kinetic energy, in kJ.",
+          "steps": [
+            "Find the kinetic energy at each speed, squaring each speed first.",
+            "At $16\\ \\text{m/s}$: $E_\\text{k} = 0.5 \\times 500 \\times 16^2 = 64\\,000\\ \\text{J}$.",
+            "At $10\\ \\text{m/s}$: $E_\\text{k} = 0.5 \\times 500 \\times 10^2 = 25\\,000\\ \\text{J}$.",
+            "Increase $= 64\\,000 - 25\\,000 = 39\\,000\\ \\text{J} = 39\\ \\text{kJ}$. Squaring the change in speed instead, $0.5 \\times 500 \\times 6^2$, gives only $9\\ \\text{kJ}$."
+          ],
+          "answer": "$\\Delta E_\\text{k} = 39\\ \\text{kJ}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "0.5*500*(16**2 - 10**2)/1000",
+            "unit": "kJ"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ball-speed",
+          "prompt": "A cricket ball of mass $0.16\\ \\text{kg}$ leaves the bat with $72\\ \\text{J}$ of kinetic energy. Calculate its speed in m/s, to 2 significant figures.",
+          "hint": "Rearrange the equation to make $v^2$ the subject, then finish the job.",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "explain": "$v^2 = \\frac{2E_\\text{k}}{m} = \\frac{2 \\times 72}{0.16} = 900$, so $v = \\sqrt{900} = 30\\ \\text{m/s}$. Stopping at $900$ forgets the square root. Leaving out the 2 gives $\\sqrt{450} \\approx 21\\ \\text{m/s}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt(2*72/0.16)",
+            "sf": 2
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "formula",
+          "tex": "\\Delta E_\\text{p} = mg\\Delta h \\quad (\\Delta E_\\text{p} \\text{ change in gravitational potential energy in J},\\ m \\text{ mass in kg},\\ g = 9.8\\ \\text{N/kg near the Earth's surface},\\ \\Delta h \\text{ change in vertical height in m})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Raising an object adds $mg\\Delta h$ to the store; lowering it by the same height takes the same amount back out. Only the change in vertical height counts, whatever path the object takes."
+        },
+        {
+          "type": "example",
+          "id": "ex-climber-potential",
+          "question": "A climber of mass $54\\ \\text{kg}$ moves up a cliff, from a ledge $3.0\\ \\text{m}$ above the ground to a ledge $21.0\\ \\text{m}$ above the ground. Calculate the increase in her gravitational potential energy, in kJ to 2 significant figures.",
+          "steps": [
+            "Find the change in height: $\\Delta h = 21.0 - 3.0 = 18.0\\ \\text{m}$.",
+            "$\\Delta E_\\text{p} = mg\\Delta h = 54 \\times 9.8 \\times 18.0 = 9525.6\\ \\text{J}$.",
+            "Divide by 1000 and round: $9.5\\ \\text{kJ}$. Using $21.0\\ \\text{m}$ instead of the change would give $11\\ \\text{kJ}$, too much."
+          ],
+          "answer": "$\\Delta E_\\text{p} \\approx 9.5\\ \\text{kJ}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "54*g*(21.0 - 3.0)/1000",
+            "sf": 2,
+            "unit": "kJ"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-coconut-drop",
+          "prompt": "A coconut of mass $650\\ \\text{g}$ falls from a branch $14\\ \\text{m}$ above the sand. By how much does its gravitational potential energy decrease, in J? Use $g = 9.8\\ \\text{N/kg}$ and give 2 significant figures.",
+          "hint": "Check the unit of mass that the equation needs.",
+          "answer": {
+            "value": 89,
+            "tolerance": 0
+          },
+          "explain": "Change grams to kilograms first: $0.650\\ \\text{kg}$. Then $\\Delta E_\\text{p} = 0.650 \\times 9.8 \\times 14 = 89.18 \\approx 89\\ \\text{J}$. Using $650$ straight in gives about $89\\,000\\ \\text{J}$, a thousand times too big.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "650/1000*g*14",
+            "sf": 2
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-table-ball-landing",
+          "prompt": "A ball of mass $0.25\\ \\text{kg}$ rolls off the edge of a table at $2.0\\ \\text{m/s}$ and drops $0.90\\ \\text{m}$ to the floor. Ignoring air resistance, calculate its speed just before it lands, in m/s to 2 significant figures.",
+          "hint": "Find its total kinetic energy at the floor, then rearrange $E_\\text{k} = \\tfrac{1}{2}mv^2$ for the speed.",
+          "answer": {
+            "value": 4.7,
+            "tolerance": 0
+          },
+          "explain": "At the edge it already has $E_\\text{k} = 0.5 \\times 0.25 \\times 2.0^2 = 0.50\\ \\text{J}$. The drop adds $mg\\Delta h = 0.25 \\times 9.8 \\times 0.90 = 2.205\\ \\text{J}$, so at the floor $E_\\text{k} = 2.705\\ \\text{J}$ and $v = \\sqrt{\\frac{2 \\times 2.705}{0.25}} \\approx 4.7\\ \\text{m/s}$. Ignoring the starting speed gives $4.2\\ \\text{m/s}$; adding $2.0$ to that gives $6.2\\ \\text{m/s}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt(2*(0.5*0.25*2.0**2 + 0.25*g*0.90)/0.25)",
+            "sf": 2
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "mistake",
+          "text": "Putting a mass in grams into either equation. Change it to kilograms first, or the answer comes out 1000 times too big."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The seven energy stores: internal (thermal), chemical, kinetic, gravitational potential, elastic (strain), nuclear and electrostatic. Electrical work, light and sound transfer energy; they are not stores."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Energy moves between stores by mechanical work (a force moving an object), electrical work (a current flowing), heating, and waves (electromagnetic, sound and others)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Conservation of energy: the total energy stays the same, because energy is never made or destroyed; it only moves between stores. In an energy flow diagram, the amounts out add up to the amount in."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Wasted energy is not destroyed. It usually ends up warming the surroundings, carried there by heating or sound."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming electrical, light or sound energy as a store. They describe energy moving; a battery's energy is kept in its chemical store.",
+    "Saying energy is \"used up\" or \"lost\". It moves into other stores, often the internal (thermal) store of the surroundings, and the total stays the same.",
+    "Mixing up heating with the internal (thermal) store. Heating is how energy travels; the internal store is where it arrives.",
+    "Extended: leaving $v$ unsquared in $E_\\text{k} = \\tfrac{1}{2}mv^2$, or stopping at $v^2$ when the question asks for a speed.",
+    "Extended: using a height above the ground when an object starts above the ground. $\\Delta h$ is the change in vertical height, final minus starting.",
+    "Extended: putting a mass in grams into $E_\\text{k} = \\tfrac{1}{2}mv^2$ or $\\Delta E_\\text{p} = mg\\Delta h$."
+  ],
+  "examTips": [
+    "\"Describe\" the energy transfers: give the starting store, how the energy moves (mechanical work, electrical work, heating or waves), and every store it ends in, the wasted energy included.",
+    "Paper 1 and 2 multiple choice: reject any option that treats electrical, light or sound energy as a store, even if the rest of it looks right.",
+    "Extended: for \"Calculate\", write the equation, substitute with the mass in kg and the speed in m/s, then give the answer with its unit."
+  ],
+  "readingMinutes": 21
+}

@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "12.2",
+  "slug": "general-term-of-a-binomial-expansion",
+  "title": "General term of a binomial expansion",
+  "level": "0606",
+  "topic": 12,
+  "summary": "The [[general-term|general term]] $\\binom{n}{r}a^{n-r}b^r$ gives any single term of $(a + b)^n$ without writing out the rest. Use it to find a coefficient, the term with no $x$ in it, or a constant hidden in the bracket. It is the $(r + 1)$th term, so the first term has $r = 0$.",
+  "goals": [
+    {
+      "text": "Write down the general term of $(a + b)^n$ and use it to find one term or coefficient without the full expansion (the greatest term and patterns in the coefficients are not needed).",
+      "bullets": [
+        "12.2-s1",
+        "12.2-n2"
+      ]
+    },
+    {
+      "text": "Turn a term's position into the value of $r$, in ascending or descending powers of $x$.",
+      "bullets": [
+        "12.2-s1"
+      ]
+    },
+    {
+      "text": "Find the term independent of $x$, or any coefficient, when both terms of the bracket contain $x$, and show when no such term exists.",
+      "bullets": [
+        "12.2-s1",
+        "12.2-n1"
+      ]
+    },
+    {
+      "text": "Work back from a given term or coefficient to a constant in the bracket or to the power $n$, and find a term of a short bracket times an expansion.",
+      "bullets": [
+        "12.2-s1",
+        "12.2-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "11.2",
+    "12.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "general term binomial",
+    "term independent of x",
+    "constant term of an expansion",
+    "coefficient of x^n in an expansion",
+    "find the rth term",
+    "nCr a^(n-r) b^r"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ncr-ten-seven",
+      "prompt": "Work out $\\binom{10}{7}$ without a calculator. Give your answer as an exact integer.",
+      "hint": "Use $\\binom{n}{r} = \\binom{n}{n - r}$, then cancel before you multiply.",
+      "answer": {
+        "value": 120,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "binomial(10, 7)",
+        "dp": 0
+      },
+      "explain": "$\\binom{10}{7} = \\binom{10}{3} = \\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 120$. Revise it in {{lesson:11.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-powers-of-terms",
+      "prompt": "Which of these equals $(x^3)^4\\left(\\frac{2}{x}\\right)^3$?",
+      "hint": "Raise the number and the $x$ inside each bracket to the power, then combine the powers of $x$.",
+      "options": [
+        {
+          "text": "$8x^9$",
+          "correct": true
+        },
+        {
+          "text": "$2x^9$",
+          "correct": false
+        },
+        {
+          "text": "$8x^{15}$",
+          "correct": false
+        },
+        {
+          "text": "$6x^9$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "(x**3)**4*(2/x)**3"
+      },
+      "explain": "$(x^3)^4 = x^{12}$ and $\\left(\\frac{2}{x}\\right)^3 = \\frac{8}{x^3}$, so the product is $8x^{12 - 3} = 8x^9$. $2x^9$ forgets to cube the 2, $8x^{15}$ treats $\\frac{1}{x^3}$ as $x^3$, and $6x^9$ multiplies 2 by 3. Revise it in {{lesson:12.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "general-term",
+      "heading": "The general term",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:12.1}} you wrote an expansion term by term. Exam questions often want just one term, such as the term in $x^5$ of a power-12 expansion. Writing every term before it is slow and risky."
+        },
+        {
+          "type": "text",
+          "text": "Look at how each term of $(a + b)^n$ is built. The term with $b^r$ has $a^{n - r}$ beside it, so the powers add up to $n$. Its coefficient is $\\binom{n}{r}$, the number of ways to choose $b$ from $r$ of the $n$ brackets."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{The } (r + 1)\\text{th term of } (a + b)^n \\text{ is } \\binom{n}{r}a^{n-r}b^{r}, \\quad 0 \\leqslant r \\leqslant n, \\quad n \\text{ a positive integer}",
+          "tag": "booklet",
+          "bookletId": "binomial",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "This is the [[general-term|general term]]. It sits inside the [[binomial|binomial]] theorem on the List of formulas, so you don't need to memorise it. You do need to know what $r$ means."
+        },
+        {
+          "type": "text",
+          "text": "$r$ is the power of the second term, $b$. It starts at 0, so the first term has $r = 0$, the second has $r = 1$, and the $k$th term has $r = k - 1$."
+        },
+        {
+          "type": "text",
+          "text": "1. Name $a$, $b$ and $n$. Keep any minus sign with its term."
+        },
+        {
+          "type": "text",
+          "text": "2. Choose $r$: from the power of $x$ you want, or from the term number minus 1."
+        },
+        {
+          "type": "text",
+          "text": "3. Substitute. Put the whole of $b$ in brackets and raise all of it, sign and number too, to the power $r$."
+        },
+        {
+          "type": "example",
+          "id": "ex-coefficient-x-cubed",
+          "question": "Find the coefficient of $x^3$ when $(4 - 3x)^5$ is expanded.",
+          "steps": [
+            "Here $a = 4$, $b = -3x$ and $n = 5$. The general term is $\\binom{5}{r}4^{5-r}(-3x)^r$.",
+            "Only $b$ contains $x$, so the power of $x$ is $r$. The term in $x^3$ has $r = 3$.",
+            "Substitute $r = 3$: $\\binom{5}{3}(4^2)(-3x)^3 = 10 \\times 16 \\times (-27x^3)$.",
+            "Multiply by hand: $10 \\times 16 = 160$ and $160 \\times 27 = 4320$. An odd power of $-3$ is negative, so the term is $-4320x^3$.",
+            "The coefficient is the number in front of $x^3$, sign included."
+          ],
+          "answer": "$-4320$",
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((4 - 3*x)**5).coeff(x, 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Questions may fix the order. In ascending powers of $x$ the lowest power comes first; in descending powers the highest comes first. The first term is $a^n$, so take $a$ as the bracket's term with the lower power of $x$ for ascending order and the higher power for descending order, rewriting the bracket if you need to."
+        },
+        {
+          "type": "example",
+          "id": "ex-third-term-descending",
+          "question": "Find the third term when $(7 - x)^9$ is expanded in descending powers of $x$.",
+          "steps": [
+            "Descending powers start with $x^9$, so the term with $x$ goes first: $(7 - x)^9 = (-x + 7)^9$. Take $a = -x$ and $b = 7$.",
+            "The third term has $r = 3 - 1 = 2$, so it is $\\binom{9}{2}(-x)^{7}(7)^2$.",
+            "Work out each part: $\\binom{9}{2} = \\frac{9 \\times 8}{2} = 36$, $(-x)^7 = -x^7$ and $7^2 = 49$.",
+            "Multiply: $36 \\times 49 = 1764$, so the term is $-1764x^7$.",
+            "Check: the first three terms are $-x^9$, $63x^8$ and $-1764x^7$, so the powers do fall from 9."
+          ],
+          "answer": "$-1764x^7$",
+          "verify": {
+            "kind": "expression",
+            "truth": "expand((7 - x)**9).coeff(x, 7)*x**7"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using $r = 3$ for the third term. The first term has $r = 0$, so the $k$th term has $r = k - 1$."
+        },
+        {
+          "type": "check",
+          "id": "check-fourth-term-ascending",
+          "prompt": "Find the fourth term when $\\left(\\frac{x}{4} + 2\\right)^{10}$ is expanded in ascending powers of $x$.",
+          "hint": "Decide which term of the bracket is $a$ for this order, then get $r$ from the term number.",
+          "options": [
+            {
+              "text": "$240x^3$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{15}{256}x^7$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{105}{2}x^4$",
+              "correct": false
+            },
+            {
+              "text": "$3840x^3$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "expand((x/4 + 2)**10).coeff(x, 3)*x**3"
+          },
+          "explain": "Ascending powers start with $2^{10}$, so $a = 2$, $b = \\frac{x}{4}$ and the fourth term has $r = 3$: $\\binom{10}{3}(2^7)\\left(\\frac{x}{4}\\right)^3 = 120 \\times 128 \\times \\frac{x^3}{64} = 240x^3$. Taking $a = \\frac{x}{4}$ gives $\\frac{15}{256}x^7$, using $r = 4$ gives $\\frac{105}{2}x^4$, and not cubing the 4 gives $3840x^3$."
+        }
+      ]
+    },
+    {
+      "id": "both-terms-x",
+      "heading": "When both terms contain x",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In $\\left(2x^3 - \\frac{3}{x^2}\\right)^5$ both terms hold $x$. The power of $x$ in a term is no longer just $r$: $x^3$ is raised to the power $5 - r$ and $\\frac{1}{x^2}$ to the power $r$, and the two combine."
+        },
+        {
+          "type": "text",
+          "text": "So write the general term, then collect the powers of $x$ into one expression in $r$. Set it equal to the power you want and solve for $r$."
+        },
+        {
+          "type": "definition",
+          "term": "Term independent of x",
+          "statement": "The [[term-independent-of-x|term independent of x]] is the term of an expansion with no $x$ in it, where the power of $x$ is 0. It is also called the constant term.",
+          "plain": "The plain number left when the powers of x cancel out."
+        },
+        {
+          "type": "text",
+          "text": "$r$ counts how many brackets give $b$, so it must be a whole number from 0 to $n$. If solving gives anything else, the expansion has no such term."
+        },
+        {
+          "type": "example",
+          "id": "ex-constant-term",
+          "question": "Find the term independent of $x$ when $\\left(2x^3 - \\frac{3}{x^2}\\right)^5$ is expanded.",
+          "steps": [
+            "The general term is $\\binom{5}{r}(2x^3)^{5-r}\\left(-\\frac{3}{x^2}\\right)^r$.",
+            "Collect the powers of $x$: $(x^3)^{5-r} = x^{15 - 3r}$ and $\\left(\\frac{1}{x^2}\\right)^r = x^{-2r}$, so the term contains $x^{15 - 5r}$.",
+            "No $x$ means power 0: $15 - 5r = 0$, so $r = 3$. This is the fourth term.",
+            "Substitute $r = 3$: $\\binom{5}{3}(2x^3)^2\\left(-\\frac{3}{x^2}\\right)^3 = 10 \\times 4x^6 \\times \\left(-\\frac{27}{x^6}\\right)$.",
+            "The $x^6$ cancels, leaving $10 \\times 4 \\times (-27) = -1080$."
+          ],
+          "answer": "$-1080$",
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((2*x**3 - 3/x**2)**5).coeff(x, 0)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Raising only the $x$ to the power. In $\\left(-\\frac{3}{x^2}\\right)^3$ the sign, the 3 and the $x^2$ are all cubed, giving $-\\frac{27}{x^6}$."
+        },
+        {
+          "type": "check",
+          "id": "check-coefficient-reciprocal",
+          "prompt": "What is the coefficient of $\\frac{1}{x}$ when $\\left(3x - \\frac{1}{x^2}\\right)^5$ is multiplied out?",
+          "hint": "Write the power of $x$ in the general term as an expression in $r$, then set it equal to the power that $\\frac{1}{x}$ stands for.",
+          "options": [
+            {
+              "text": "$-270$",
+              "correct": false
+            },
+            {
+              "text": "$90$",
+              "correct": false
+            },
+            {
+              "text": "$270$",
+              "correct": true
+            },
+            {
+              "text": "$30$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((3*x - 1/x**2)**5).coeff(x, -1)"
+          },
+          "explain": "The general term is $\\binom{5}{r}(3x)^{5-r}\\left(-\\frac{1}{x^2}\\right)^r$, which contains $x^{(5 - r) - 2r} = x^{5 - 3r}$. Then $5 - 3r = -1$ gives $r = 2$, and the coefficient is $\\binom{5}{2}(3^3)(-1)^2 = 10 \\times 27 = 270$. An even power of $-1$ is positive, so $-270$ is a sign slip. Raising the 3 to the power $r$ instead of $5 - r$ gives $10 \\times 9 = 90$, and not raising it at all gives $30$."
+        },
+        {
+          "type": "text",
+          "text": "A \"show that\" question may ask you to prove a term doesn't exist. Find the power of $x$ in terms of $r$, solve, and explain why that value of $r$ is impossible."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-no-constant",
+          "question": "Show that the expansion of $\\left(2x^5 + \\frac{1}{x^2}\\right)^6$ has no term independent of $x$.",
+          "steps": [
+            "The general term is $\\binom{6}{r}(2x^5)^{6-r}\\left(\\frac{1}{x^2}\\right)^r$.",
+            "Collect the powers of $x$: $x^{5(6 - r)} \\times x^{-2r} = x^{30 - 7r}$.",
+            "A term independent of $x$ needs $30 - 7r = 0$, which gives $r = \\frac{30}{7}$.",
+            "$r$ must be a whole number from 0 to 6, and $\\frac{30}{7}$ is not. So no term has $x^0$."
+          ],
+          "answer": "The power of $x$ in the general term is $30 - 7r$, and $30 - 7r = 0$ gives $r = \\frac{30}{7}$. This is not a whole number, so there is no term independent of $x$.",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a \"Show that\", the conclusion earns marks too. Say that $r$ must be a whole number from $0$ to $n$, then state that the term does not exist."
+        },
+        {
+          "type": "check",
+          "id": "check-which-term",
+          "prompt": "The expansion of $\\left(x^4 + \\frac{1}{x^2}\\right)^9$ is written in descending powers of $x$. Which term is independent of $x$? Give its position as a whole number, counting the first term as 1.",
+          "hint": "Find $r$ from the power of $x$ in the general term, then turn $r$ into a term number.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "The power of $x$ is $4(9 - r) - 2r = 36 - 6r$, which is 0 when $r = 6$. The first term has $r = 0$, so $r = 6$ is the 7th term, not the 6th."
+        }
+      ]
+    },
+    {
+      "id": "unknowns-products",
+      "heading": "Unknown constants and products",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The reverse question gives the value of a term and asks for a constant in the bracket. Find $r$ as before, write the term with the constant left in, and set it equal to the value given."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-k-two-values",
+          "question": "When $\\left(kx^2 + \\frac{1}{x}\\right)^6$ is expanded, the term with no $x$ is $375$. Find the possible values of the constant $k$.",
+          "steps": [
+            "Write the general term, $\\binom{6}{r}(kx^2)^{6-r}\\left(\\frac{1}{x}\\right)^r$, and collect its powers of $x$: $2(6 - r) - r = 12 - 3r$.",
+            "$12 - 3r = 0$ gives $r = 4$. The term is $\\binom{6}{4}(kx^2)^2\\left(\\frac{1}{x}\\right)^4 = 15k^2x^4 \\times \\frac{1}{x^4} = 15k^2$.",
+            "The $k$ is raised to the power $6 - r = 2$ along with the $x^2$. Set the term equal to 375: $15k^2 = 375$, so $k^2 = 25$.",
+            "The question gives no sign for $k$, so both square roots work: $k = -5$ or $k = 5$."
+          ],
+          "answer": "$k = -5 \\text{ or } k = 5$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(expand((k*x**2 + 1/x)**6).coeff(x, 0), 375), k, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-cube",
+          "prompt": "When $\\left(x^3 + \\frac{k}{x}\\right)^4$ is expanded, the term with no $x$ is $-108$. Find the constant $k$.",
+          "hint": "Find $r$ first, then write the term with $k$ raised to the power $r$.",
+          "options": [
+            {
+              "text": "$k = -3$",
+              "correct": true
+            },
+            {
+              "text": "$k = -3 \\text{ or } k = 3$",
+              "correct": false
+            },
+            {
+              "text": "$k = 3$",
+              "correct": false
+            },
+            {
+              "text": "$k = -27$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(expand((x**3 + k/x)**4).coeff(x, 0), -108), k, S.Reals)"
+          },
+          "explain": "The power of $x$ is $3(4 - r) - r = 12 - 4r$, so $r = 3$ and the term is $\\binom{4}{3}k^3 = 4k^3$. Then $k^3 = -27$, which has one real solution, $k = -3$. Giving $\\pm 3$ treats a cube like a square, but $3^3 = 27$, not $-27$. Writing the term as $4k$ gives $k = -27$."
+        },
+        {
+          "type": "text",
+          "text": "The power $n$ can be the unknown instead. Write each coefficient with $n$ left in, cancel the parts they share, and write each $\\binom{n}{r}$ as $r$ factors over $r!$: for example, $\\binom{n}{3} = \\frac{n!}{3!\\,(n - 3)!} = \\frac{n(n - 1)(n - 2)}{6}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-n-ratio",
+          "question": "Expanding $(3 + 2x)^n$ for a positive integer $n$ gives an $x^4$ coefficient that is twice the $x^3$ coefficient. Find $n$.",
+          "steps": [
+            "Only $2x$ contains $x$, so the term in $x^r$ is $\\binom{n}{r}3^{n-r}(2x)^r$. That makes the $x^3$ coefficient $\\binom{n}{3}3^{n-3}2^3$, and the $x^4$ one $\\binom{n}{4}3^{n-4}2^4$.",
+            "Write the condition as an equation: $\\binom{n}{4}3^{n-4}2^4 = 2 \\times \\binom{n}{3}3^{n-3}2^3$.",
+            "Divide both sides by $3^{n-4} \\times 2^4$. On the right, $3^{n-3} = 3 \\times 3^{n-4}$ and $2 \\times 2^3 = 2^4$, so the equation becomes $\\binom{n}{4} = 3\\binom{n}{3}$.",
+            "Write both as products: $\\frac{n(n - 1)(n - 2)(n - 3)}{24} = 3 \\times \\frac{n(n - 1)(n - 2)}{6}$.",
+            "There is an $x^4$ term, so $n \\geqslant 4$ and $n(n - 1)(n - 2)$ is not zero. Divide both sides by it: $\\frac{n - 3}{24} = \\frac{3}{6}$, so $n - 3 = 12$ and $n = 15$."
+          ],
+          "answer": "$n = 15$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(expand_func(binomial(n, 4))*3**(n - 4)*2**4, 2*expand_func(binomial(n, 3))*3**(n - 3)*2**3), n, Interval(4, oo))"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "For a short bracket times an expansion, the term you want can come from more than one pair. Pair each term of the short bracket with the term of the expansion that completes the power of $x$, then add the pairs."
+        },
+        {
+          "type": "example",
+          "id": "ex-product-constant",
+          "question": "Find the term independent of $x$ when $\\left(2 - \\frac{1}{x^3}\\right)\\left(x^2 - \\frac{3}{x}\\right)^6$ is multiplied out.",
+          "steps": [
+            "Each term of $\\left(x^2 - \\frac{3}{x}\\right)^6$ has the form $\\binom{6}{r}(x^2)^{6-r}\\left(-\\frac{3}{x}\\right)^r$, and its powers of $x$ combine to $x^{12 - 3r}$.",
+            "Two pairs give no $x$: the 2 times the expansion's constant term, and $-\\frac{1}{x^3}$ times its $x^3$ term.",
+            "Constant term: $12 - 3r = 0$ gives $r = 4$, so it is $\\binom{6}{4}(-3)^4 = 15 \\times 81 = 1215$.",
+            "$x^3$ term: $12 - 3r = 3$ gives $r = 3$, so it is $\\binom{6}{3}(-3)^3x^3 = 20 \\times (-27)x^3 = -540x^3$.",
+            "Add the pairs: $2 \\times 1215 + \\left(-\\frac{1}{x^3}\\right)(-540x^3) = 2430 + 540 = 2970$."
+          ],
+          "answer": "$2970$",
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((2 - 1/x**3)*(x**2 - 3/x)**6).coeff(x, 0)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using only the expansion's constant term. Each term of the short bracket can pair with a different term of the expansion, so test every one."
+        },
+        {
+          "type": "check",
+          "id": "check-product-one-pair",
+          "prompt": "Find the term independent of $x$ when $(4 + x)\\left(x^2 - \\frac{2}{x^3}\\right)^7$ is multiplied out.",
+          "hint": "Find the power of $x$ in the general term, then work out which term of the expansion each part of $(4 + x)$ needs.",
+          "options": [
+            {
+              "text": "$-280$",
+              "correct": true
+            },
+            {
+              "text": "$0$",
+              "correct": false
+            },
+            {
+              "text": "$280$",
+              "correct": false
+            },
+            {
+              "text": "$-70$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "expand((4 + x)*(x**2 - 2/x**3)**7).coeff(x, 0)"
+          },
+          "explain": "The power of $x$ is $2(7 - r) - 3r = 14 - 5r$. The 4 needs $14 - 5r = 0$, which has no whole-number $r$, so it has no partner. The $x$ needs $14 - 5r = -1$, so $r = 3$: $\\binom{7}{3}(-2)^3 = 35 \\times (-8) = -280$. Stopping when the 4 fails gives 0; not cubing the 2 gives $-70$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In the general term $\\binom{n}{r}a^{n-r}b^r$ of $(a + b)^n$, the $k$th term has $r = k - 1$, so the first term ($a^n$) has $r = 0$. For ascending powers of $x$, take $a$ as the bracket's term with the lower power of $x$; for descending powers, the one with the higher power."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Raise the whole of $b$, sign and number included, to the power $r$: $\\left(-\\frac{2}{x}\\right)^3 = -\\frac{8}{x^3}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When both terms of $(a + b)^n$ contain $x$, write the power of $x$ in the general term as an expression in $r$ and set it equal to the power you want. The term exists only if $r$ is a whole number with $0 \\leqslant r \\leqslant n$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find a term of a short bracket times $(a + b)^n$, pair each term of the short bracket with the term of the expansion that completes the power of $x$ you want, then add every pair that exists."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find a constant $k$ from a given term, keep $k$ inside its power in the general term. Unless the question fixes the sign, $k^2 = c$ with $c > 0$ gives $k = \\pm\\sqrt{c}$, while $k^3 = c$ gives the single real value $k = \\sqrt[3]{c}$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Losing the sign of an odd power. $\\left(-\\frac{1}{2x}\\right)^3 = -\\frac{1}{8x^3}$, so a term built from it is negative.",
+    "Raising only the letter to the power. $\\left(\\frac{1}{3x}\\right)^2 = \\frac{1}{9x^2}$, not $\\frac{1}{3x^2}$: square the number too.",
+    "Taking the $k$th term with $r = k$. The 6th term of $(a + b)^{10}$ has $r = 5$, so it is $\\binom{10}{5}a^5b^5$.",
+    "Concluding without a reason. When $r$ comes out as a fraction, or in terms of $n$ such as $r = \\frac{n}{4}$, say that $r$ must be a whole number from 0 to $n$ before you decide whether the term exists.",
+    "Missing a pair in a product. The constant term of $(3 + x^2)(\\dots)^n$ needs both $3$ times the expansion's constant term and $x^2$ times its $x^{-2}$ term.",
+    "Cancelling $\\binom{n}{4}$ against $\\binom{n}{3}$ as if they were equal. Write each as a product first: their ratio is $\\frac{n - 3}{4}$, not 1."
+  ],
+  "examTips": [
+    "Write the general term with the powers of $x$ collected, such as $\\binom{7}{r}3^{7-r}(-1)^r x^{21 - 4r}$ for $\\left(3x^3 - \\frac{1}{x}\\right)^7$, before you substitute. It shows your method, so a later arithmetic slip costs fewer marks.",
+    "\"Write down\" asks for an answer without significant working. The coefficient of $x^r$ in $(3 + x)^{12}$ can be written down straight from the general term: $\\binom{12}{r}3^{12 - r}$.",
+    "Read whether the question wants the term or the coefficient. The term includes the power of $x$, such as $-1764x^7$; the coefficient is just the number in front, sign included.",
+    "Paper 1 has no calculator. Cancel $\\binom{n}{r}$ before you multiply, and leave a fractional coefficient as an exact fraction such as $\\frac{35}{8}$."
+  ],
+  "readingMinutes": 21
+}

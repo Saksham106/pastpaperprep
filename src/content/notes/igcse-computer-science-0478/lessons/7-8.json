@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.8",
+  "slug": "test-data",
+  "title": "Test data",
+  "level": "0478",
+  "topic": 7,
+  "summary": "[[test-data|Test data]] is the set of inputs you choose to test a program, each with the result you expect. Paper 2 asks you to suggest normal, abnormal, extreme and [[boundary-data|boundary data]] for a [[validation|validation]] rule, give reasons, and use the results to spot errors. The marks go to values placed exactly right: inside the range, outside it, or at its limits.",
+  "goals": [
+    {
+      "text": "Describe [[normal-data|normal]], [[abnormal-data|abnormal]], extreme and boundary test data, and the expected result of each.",
+      "bullets": [
+        "7.8-1"
+      ]
+    },
+    {
+      "text": "Suggest test data of each type for a range, including limits written as \"greater than\" or \"less than\".",
+      "bullets": [
+        "7.8-1"
+      ]
+    },
+    {
+      "text": "Choose test data for a length check by counting characters.",
+      "bullets": [
+        "7.8-1"
+      ]
+    },
+    {
+      "text": "Apply test data to a program: predict what it outputs, compare actual with expected results and use a failed test to find an error.",
+      "bullets": [
+        "7.8-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.7"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "normal abnormal extreme boundary test data",
+    "igcse test data",
+    "extreme test data example",
+    "boundary data example",
+    "erroneous test data",
+    "test data for a range check"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-range-condition",
+      "prompt": "A program rejects a height while `Height < 120 OR Height > 195` is TRUE. Which height is rejected?",
+      "hint": "Put each height into both halves of the condition. One TRUE half is enough for OR.",
+      "options": [
+        {
+          "text": "height 196",
+          "correct": true
+        },
+        {
+          "text": "height 195",
+          "correct": false
+        },
+        {
+          "text": "height 120",
+          "correct": false
+        },
+        {
+          "text": "height 150",
+          "correct": false
+        }
+      ],
+      "explain": "196 > 195 is TRUE, so the condition is TRUE and 196 is rejected. 195 and 120 make both halves FALSE, because the limits use < and >, so they are accepted. Revise it in {{lesson:7.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "height 196"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-type-check",
+      "prompt": "A booking program needs a whole number of guests. Which validation check rejects the input `seven`?",
+      "hint": "Ask what is wrong with the input: its size, its length, or what kind of data it is.",
+      "options": [
+        {
+          "text": "type check",
+          "correct": true
+        },
+        {
+          "text": "range check",
+          "correct": false
+        },
+        {
+          "text": "length check",
+          "correct": false
+        },
+        {
+          "text": "presence check",
+          "correct": false
+        }
+      ],
+      "explain": "`seven` is text, not an integer, so a [[type-check|type check]] rejects it. A [[range-check|range check]] only compares numbers with limits, and the field is not empty, so a presence check passes it. Revise it in {{lesson:7.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "type check"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-types",
+      "heading": "Test data and its four types",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lift's sign says it carries at most 8 people. Before it opens, engineers try it with 4 people, with exactly 8, and with 9, which it must refuse. Each test has a result they expect before they start."
+        },
+        {
+          "type": "definition",
+          "term": "test data",
+          "statement": "Data input to a program to check that it works correctly. Each item is chosen for a purpose and has an expected result, which is compared with what the program actually does.",
+          "plain": "Inputs you pick on purpose, knowing what should happen to each one."
+        },
+        {
+          "type": "text",
+          "text": "[[test-data|Test data]] is used in the [[testing|testing]] stage of the [[program-development-life-cycle|program development life cycle]] ({{lesson:7.1}}). Paper 2 asks about the test data for a [[validation|validation]] rule, usually a [[range-check|range check]]. 0478 uses four types."
+        },
+        {
+          "type": "definition",
+          "term": "normal data",
+          "statement": "Test data that is valid, so the program should accept it: the correct data type and passing every validation rule, such as a value inside the accepted range.",
+          "plain": "Ordinary, sensible data, such as 7 nights when 2 to 21 are allowed."
+        },
+        {
+          "type": "definition",
+          "term": "abnormal data",
+          "statement": "Test data that is invalid, so the program should reject it: for example a value outside the accepted range, of the wrong data type or in the wrong format. It is also called erroneous data.",
+          "plain": "Data the program must refuse, such as 40 nights or the word \"two\"."
+        },
+        {
+          "type": "definition",
+          "term": "extreme data",
+          "statement": "Test data that is the largest or the smallest value the program should still accept, at one end of the accepted range.",
+          "plain": "The very last values allowed in, at each end."
+        },
+        {
+          "type": "definition",
+          "term": "boundary data",
+          "statement": "Test data at each limit of the accepted range: the largest or smallest value that is accepted, together with the value just beyond it that is rejected.",
+          "plain": "A pair of values either side of a limit: one in, one out."
+        },
+        {
+          "type": "text",
+          "text": "A holiday cottage takes bookings of 2 to 21 nights, in whole nights. Here is a test plan for that range check. Each row gives the value, its type and the expected result."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Test data} & \\text{Type} & \\text{Expected result} \\\\ \\hline 7 & \\text{normal} & \\text{accepted} \\\\ 40 & \\text{abnormal (out of range)} & \\text{rejected} \\\\ \\text{\"two\"} & \\text{abnormal (wrong type)} & \\text{rejected} \\\\ 21 & \\text{extreme} & \\text{accepted} \\\\ 21 \\text{ and } 22 & \\text{boundary} & \\text{21 accepted, 22 rejected} \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "7-8-nights-test-data",
+          "alt": "A row of cells for the number of nights in a cottage booking, reading 1, 2, a gap, 7, a gap, 21, 22, a gap and 40. The cells from 2 to 21 are accepted and drawn in blue; the cells 1, 22, the gap after 22 and 40 are greyed out as rejected. Arrows point up at six cells with labels: 1 boundary; 2 boundary, extreme; 7 normal; 21 boundary, extreme; 22 boundary; 40 abnormal.",
+          "caption": "Test data for 2 to 21 nights. Each boundary pair crosses one limit: 1 with 2, and 21 with 22. 2 and 21 are also the extreme values. The greyed cells are rejected."
+        },
+        {
+          "type": "text",
+          "text": "Notice the overlap. The accepted half of each [[boundary-data|boundary]] pair is an [[extreme-data|extreme]] value, and extreme data is valid, like [[normal-data|normal data]]. So when a question asks for one example of each type, give a different value for each, and choose normal data away from the limits."
+        },
+        {
+          "type": "example",
+          "id": "ex-suggest-cupcakes",
+          "question": "A bakery's ordering program accepts a whole number of cupcakes from 8 to 64 inclusive. Suggest one item of normal, abnormal and extreme test data and a boundary pair at the upper limit. Give the expected result of each value. [4]",
+          "steps": [
+            "For normal data, pick a whole number comfortably inside the range, such as 30. It should be accepted.",
+            "Abnormal data is outside the range or the wrong type, such as 90. It should be rejected.",
+            "Extreme data is the smallest or largest value still accepted. At the lower end that is 8, which should be accepted.",
+            "The boundary pair at the upper limit is the largest accepted value, 64, and the value just above it, 65. 64 should be accepted and 65 rejected."
+          ],
+          "answer": "Normal: 30, accepted. Abnormal: 90, rejected. Extreme: 8, accepted. Boundary: 64, accepted, and 65, rejected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "normal 30 accepted; abnormal 90 rejected; extreme 8 accepted; boundary 64 accepted and 65 rejected",
+            "requires": [
+              "normal",
+              "abnormal",
+              "extreme",
+              "boundary",
+              "64",
+              "65",
+              "accepted",
+              "rejected"
+            ],
+            "forbids": [
+              "65, accepted",
+              "extreme: 65",
+              "boundary: 63"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-day-number",
+          "prompt": "A program accepts any day number in a year that is not a leap year, where 1 January is day 1. A tester wants the boundary pair at the top of the range. What is the rejected value of that pair?",
+          "hint": "Work out the largest day number that should be accepted first.",
+          "answer": {
+            "value": 366,
+            "tolerance": 0
+          },
+          "explain": "A year that is not a leap year has 365 days, so 365 is the largest accepted value. The value just above it, 366, should be rejected. 365 is the accepted half of the pair, which is the extreme value.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "365 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-year-pair",
+          "prompt": "A school app accepts a year group from 7 to 13. A tester's plan uses the values 13 and 14 together, in one test of the upper limit. Which type of test data is this?",
+          "hint": "Decide whether each value should be accepted or rejected.",
+          "options": [
+            {
+              "text": "boundary data",
+              "correct": true
+            },
+            {
+              "text": "extreme data",
+              "correct": false
+            },
+            {
+              "text": "abnormal data",
+              "correct": false
+            },
+            {
+              "text": "normal data",
+              "correct": false
+            }
+          ],
+          "explain": "13 is the largest accepted value and 14 the first rejected value above it, so together they are a boundary pair. Extreme data would be 13 alone; 14 alone would be rejected, but the pair tests both sides of the limit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "boundary data"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strict-limits-lengths",
+      "heading": "Strict limits and length checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sign at a fairground ride says riders must be taller than 110 cm. Someone exactly 110 cm tall is turned away, because \"taller than\" leaves the limit out."
+        },
+        {
+          "type": "text",
+          "text": "Strict limits. When a rule says \"greater than\" or \"less than\", the limit itself is rejected. For whole numbers, first work out the smallest and largest values that are accepted. Those are the extreme data, and each one pairs with the limit beside it for the boundary data."
+        },
+        {
+          "type": "example",
+          "id": "ex-humidity",
+          "question": "A greenhouse controller accepts a whole-number humidity reading that is greater than 35 and less than 85. State one item of extreme test data at the lower end and the boundary pair at the upper end, with the expected result of each value. [4]",
+          "steps": [
+            "\"Greater than 35\" rejects 35, so the smallest accepted reading is 36. That is the extreme data at the lower end, and it should be accepted.",
+            "\"Less than 85\" rejects 85, so the largest accepted reading is 84.",
+            "The boundary pair at the upper end is 84, which should be accepted, and 85, which should be rejected."
+          ],
+          "answer": "Extreme: 36, accepted. Boundary: 84, accepted, and 85, rejected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "extreme 36 accepted; boundary 84 accepted and 85 rejected",
+            "requires": [
+              "36",
+              "84",
+              "85",
+              "accepted",
+              "rejected"
+            ],
+            "forbids": [
+              "35, accepted",
+              "85, accepted",
+              "extreme: 35"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-car-park",
+          "prompt": "A car park's ticket machine accepts stays of at least 20 minutes and less than 4 hours, in whole minutes. Which value is the extreme data at the top of the range?",
+          "hint": "Change the hours to minutes, then decide whether the limit itself is accepted.",
+          "options": [
+            {
+              "text": "239 minutes",
+              "correct": true
+            },
+            {
+              "text": "240 minutes",
+              "correct": false
+            },
+            {
+              "text": "230 minutes",
+              "correct": false
+            },
+            {
+              "text": "20 minutes",
+              "correct": false
+            }
+          ],
+          "explain": "4 hours is 240 minutes, and \"less than\" rejects 240, so the largest accepted stay is 239 minutes. 240 minutes reads \"less than\" as if it included the limit; 230 is accepted but not at the edge; 20 minutes is extreme data at the bottom, not the top.",
+          "verify": {
+            "kind": "choice",
+            "truth": "239 minutes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-step-goal",
+          "prompt": "A fitness app accepts a daily step goal, in whole steps, that is more than 1000 and no more than 30000. One row of the test plan reads: type boundary; purpose, to make sure the program rejects the value just outside the lower limit. Which test data completes the row?",
+          "hint": "Decide whether each limit itself is accepted, then find the rejected value next to the lower one.",
+          "options": [
+            {
+              "text": "1000 steps",
+              "correct": true
+            },
+            {
+              "text": "999 steps",
+              "correct": false
+            },
+            {
+              "text": "1001 steps",
+              "correct": false
+            },
+            {
+              "text": "30001 steps",
+              "correct": false
+            }
+          ],
+          "explain": "\"More than 1000\" rejects 1000 itself, and 1001 is the smallest accepted goal, so 1000 is the rejected half of the lower boundary pair. 999 reads \"more than\" as if 1000 were accepted. 1001 is the accepted half, the extreme value. 30001 is just outside the upper limit, not the lower one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1000 steps"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Length checks. A [[length-check|length check]] limits the number of characters, so the test data is text and its \"value\" is its length. Count every character, spaces and punctuation included. [[abnormal-data|Abnormal data]] for any check can also be the wrong type, such as text where a number is needed, which a [[type-check|type check]] should reject."
+        },
+        {
+          "type": "check",
+          "id": "check-username",
+          "prompt": "A gaming site accepts usernames of 5 to 14 characters. Which username is the rejected value of the boundary pair at the upper limit?",
+          "hint": "Count the characters in each username, then compare each count with the limits.",
+          "options": [
+            {
+              "text": "SilverFoxRunner",
+              "correct": true
+            },
+            {
+              "text": "MoonlitHarbour",
+              "correct": false
+            },
+            {
+              "text": "QuietPandaGamer1",
+              "correct": false
+            },
+            {
+              "text": "Ruby",
+              "correct": false
+            }
+          ],
+          "explain": "SilverFoxRunner has 15 characters, one more than the limit, so it is the rejected half of the pair. MoonlitHarbour has 14 and is accepted (the extreme value). QuietPandaGamer1 has 16, rejected but not next to the limit. Ruby has 4, the rejected value at the lower limit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "SilverFoxRunner"
+          }
+        }
+      ]
+    },
+    {
+      "id": "applying",
+      "heading": "Applying test data to a program",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop tests a new card reader with a card it knows works and one it knows is expired. If the expired card is accepted, they have found a fault."
+        },
+        {
+          "type": "text",
+          "text": "To apply test data, run the program with each value and record the actual result next to the expected one. A test fails when they differ, and the failed value points to where the error is. Here is the cottage's range check as a program."
+        },
+        {
+          "type": "code",
+          "id": "code-nights",
+          "pseudocode": "DECLARE Nights : INTEGER\nOUTPUT \"How many nights?\"\nINPUT Nights\nWHILE Nights < 2 OR Nights > 21 DO\n    OUTPUT \"Rejected, try again\"\n    INPUT Nights\nENDWHILE\nOUTPUT \"Booked: \", Nights, \" nights\"",
+          "caption": "Rejects any number of nights outside 2 to 21 and asks again."
+        },
+        {
+          "type": "example",
+          "id": "ex-run-nights",
+          "question": "A tester runs the program above once, entering 22, then 1, then 21. Write down everything the program outputs, in order. [3]",
+          "steps": [
+            "The program first outputs the prompt and reads 22, the rejected half of the upper boundary pair.",
+            "22 > 21 is TRUE, so the loop body outputs the error message and reads 1.",
+            "1 < 2 is TRUE, so it outputs the error message again and reads 21, the extreme value.",
+            "Both halves of the condition are FALSE for 21, so the loop ends and the booking message is output."
+          ],
+          "answer": "It outputs: How many nights? Rejected, try again Rejected, try again Booked: 21 nights",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-nights",
+            "input": "22\n1\n21"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Another version of the program has one error. A tester applied four items of test data to it, one at a time."
+        },
+        {
+          "type": "code",
+          "id": "code-nights-bug",
+          "pseudocode": "DECLARE Nights : INTEGER\nOUTPUT \"How many nights?\"\nINPUT Nights\nWHILE Nights < 2 OR Nights >= 21 DO\n    OUTPUT \"Rejected, try again\"\n    INPUT Nights\nENDWHILE\nOUTPUT \"Booked: \", Nights, \" nights\"",
+          "numbered": true,
+          "caption": "A version with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Test data} & \\text{Type} & \\text{Expected result} & \\text{Actual result} \\\\ \\hline 10 & \\text{normal} & \\text{accepted} & \\text{accepted} \\\\ 30 & \\text{abnormal} & \\text{rejected} & \\text{rejected} \\\\ 1 & \\text{boundary} & \\text{rejected} & \\text{rejected} \\\\ 21 & \\text{extreme} & \\text{accepted} & \\text{rejected} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-nights-bug",
+          "question": "Use the test results above. Identify the test that shows the error and give its type of test data. Identify the line that contains the error and write the corrected line. [4]",
+          "steps": [
+            "Only one row has an actual result that differs from the expected result: 21 was rejected.",
+            "21 is extreme data, the largest number of nights that should be accepted.",
+            "Line 4 tests `Nights >= 21`, which is TRUE for 21, so the loop rejects it.",
+            "The upper limit must reject only values above 21, so the test should be `Nights > 21`."
+          ],
+          "answer": "The test with 21 shows the error: it is extreme data, so it should be accepted, but it was rejected. The error is on line 4. Correction: `WHILE Nights < 2 OR Nights > 21 DO`",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "21, extreme data, rejected instead of accepted; line 4; Nights > 21",
+            "requires": [
+              "21",
+              "extreme",
+              "line 4",
+              "Nights > 21"
+            ],
+            "forbids": [
+              "line 2",
+              "line 5",
+              "Nights <= 21"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The error only showed up with extreme data. Normal and abnormal data alone would have missed it, which is why a test plan includes values at the limits."
+        },
+        {
+          "type": "check",
+          "id": "check-product-name",
+          "prompt": "A program should accept product names of 6 to 9 characters, but its loop is `WHILE LENGTH(Name) < 6 OR LENGTH(Name) > 10 DO`. Which test data would show the error?",
+          "hint": "Count each name's characters, then find the one the faulty program treats differently from the rule.",
+          "options": [
+            {
+              "text": "GARDENHOSE",
+              "correct": true
+            },
+            {
+              "text": "BIRDTABLE",
+              "correct": false
+            },
+            {
+              "text": "WATERINGCAN",
+              "correct": false
+            },
+            {
+              "text": "SPADE",
+              "correct": false
+            }
+          ],
+          "explain": "GARDENHOSE has 10 characters, so it should be rejected, but 10 > 10 is FALSE and the faulty program accepts it. BIRDTABLE (9) is accepted by both versions, and WATERINGCAN (11) and SPADE (5) are rejected by both, so they can't reveal the error.",
+          "verify": {
+            "kind": "choice",
+            "truth": "GARDENHOSE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Normal data is valid data, such as a value inside the accepted range, so it should be accepted. Abnormal (erroneous) data is invalid, such as a value outside the range or text where a number is needed, so the program should reject it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Extreme data is the smallest or largest value still accepted. Boundary data, at one limit, is that accepted value together with the value just beyond it, which is rejected: for whole numbers 8 to 64, the upper pair is 64 and 65."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With \"greater than\" or \"less than\" the limit itself is rejected: for whole numbers greater than 35 and less than 85, the extreme data is 36 and 84."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a length check, the test data is text and its length decides the type: for 5 to 14 characters, 14 and 15 characters are the upper boundary pair."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Every item of test data has an expected result. A test fails when the actual result differs, and the failed value points to the error."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving a rejected value as extreme data. Extreme data is still accepted: for 8 to 64 it is 8 or 64, never 65.",
+    "Giving both ends of the range as boundary data. A boundary pair crosses one limit, one value accepted and its neighbour rejected, such as 64 and 65.",
+    "Accepting the limit of a strict rule. For \"less than 85\", 85 is rejected, so the largest accepted value is 84.",
+    "Choosing values far from the limits, such as 30 and 90 for a range of 8 to 64, as extreme or boundary data. They don't test the limit at all.",
+    "Using one value for two types, or abnormal data that is really valid. Give a different value for each type and check it against every rule.",
+    "Giving a reason that doesn't fit the value. Say whether it should be accepted or rejected and why, such as \"65 is above the upper limit of 64, so it is rejected\"."
+  ],
+  "examTips": [
+    "\"Suggest\" test data on Paper 2: any value that fits the type earns the mark, so pick clear ones, normal data in the middle of the range and abnormal data well outside it.",
+    "When asked for a reason or purpose, state the expected result and why: \"accepted, because it is the largest value allowed\".",
+    "When a Paper 2 question asks you to test one limit, give both values of the boundary pair: the last accepted value and the first rejected one."
+  ],
+  "readingMinutes": 21
+}

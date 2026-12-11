@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "2.3",
+  "slug": "discriminant-and-real-roots",
+  "title": "Discriminant and real roots",
+  "level": "0606",
+  "topic": 2,
+  "summary": "The [[discriminant|discriminant]] $b^2 - 4ac$ tells you how many [[real-roots|real roots]] $ax^2 + bx + c = 0$ has without solving it: two, one repeated, or none. Papers use it backwards too: find the constant that gives [[equal-roots|equal roots]], or the values of $k$ for which a line crosses a curve, touches it or misses it.",
+  "goals": [
+    {
+      "text": "Work out $b^2 - 4ac$ for a quadratic equation, after rearranging it, and tell whether its [[root|roots]] are two distinct, two equal or none.",
+      "bullets": [
+        "2.3-s1",
+        "2.3-n1"
+      ]
+    },
+    {
+      "text": "Explain why the sign of $b^2 - 4ac$ decides the number of [[root|roots]], and what each case looks like on the graph.",
+      "bullets": [
+        "2.3-n1"
+      ]
+    },
+    {
+      "text": "Find the values of an unknown constant that give equal roots, real roots, distinct roots or no real roots.",
+      "bullets": [
+        "2.3-s1"
+      ]
+    },
+    {
+      "text": "Show that an equation has real roots whatever the value of a constant.",
+      "bullets": [
+        "2.3-s1",
+        "2.3-n1"
+      ]
+    },
+    {
+      "text": "Decide whether a line meets a curve at two points, is a [[tangent|tangent]] to it or misses it, and find the constant that makes each happen.",
+      "bullets": [
+        "2.3-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "discriminant",
+    "b squared minus 4ac",
+    "nature of roots",
+    "equal roots find k",
+    "line tangent to curve find k",
+    "no real roots set of values of k"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-min-value",
+      "prompt": "Find the minimum value of $x^2 - 6x + 11$. Give an exact whole number.",
+      "hint": "Complete the square: write it as $(x - p)^2 + q$.",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "explain": "$x^2 - 6x + 11 = (x - 3)^2 - 9 + 11 = (x - 3)^2 + 2$. A square is never negative, so the smallest value is $2$, at $x = 3$. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "minimum(x**2 - 6*x + 11, x, S.Reals)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-axis-count",
+      "prompt": "How many points does the curve $y = 9 - (x + 2)^2$ share with the $x$-axis? Give an exact whole number.",
+      "hint": "Find the turning point, then picture which way the curve opens.",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "explain": "The curve opens downwards and its maximum point is $(-2, 9)$, above the $x$-axis. So it comes down through the axis on both sides: $(x + 2)^2 = 9$ gives $x = 1$ or $x = -5$. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Poly(9 - (x + 2)**2, x).count_roots()",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-k-inequality",
+      "prompt": "Solve $k^2 - k - 12 < 0$.",
+      "hint": "Factorise, then sketch the U-shaped graph of the left side against $k$.",
+      "options": [
+        {
+          "text": "$-3 < k < 4$",
+          "correct": true
+        },
+        {
+          "text": "$k < -3 \\text{ or } k > 4$",
+          "correct": false
+        },
+        {
+          "text": "$-4 < k < 3$",
+          "correct": false
+        },
+        {
+          "text": "$k < -4 \\text{ or } k > 3$",
+          "correct": false
+        }
+      ],
+      "explain": "$(k + 3)(k - 4) < 0$. The U shape is below the axis between its roots, so $-3 < k < 4$. Reading the roots as $-4$ and $3$ comes from changing the signs in the brackets. Most questions that ask for a range of values of $k$ end with a step like this; it is taught in full in {{lesson:2.5}}.",
+      "verify": {
+        "kind": "inequality",
+        "truth": "solveset(k**2 - k - 12 < 0, k, S.Reals)",
+        "var": "k"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "discriminant",
+      "heading": "What the discriminant tells you",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[root|root]] of $\\mathrm{f}(x) = 0$ is a value of $x$ that makes it true. On the graph of $y = \\mathrm{f}(x)$, the roots are where the curve meets the $x$-axis."
+        },
+        {
+          "type": "text",
+          "text": "Compare three equations, each written by completing the square. $x^2 - 6x + 5 = (x - 3)^2 - 4$ is $0$ when $(x - 3)^2 = 4$: two roots, $1$ and $5$. $x^2 - 6x + 9 = (x - 3)^2$ is $0$ only at $x = 3$. $x^2 - 6x + 11 = (x - 3)^2 + 2$ is never $0$, because a square can't be $-2$."
+        },
+        {
+          "type": "text",
+          "text": "Only $c$ changed, and the number of roots went $2, 1, 0$. The value $b^2 - 4ac$ tracks this: it is $36 - 20 = 16$, then $36 - 36 = 0$, then $36 - 44 = -8$."
+        },
+        {
+          "type": "definition",
+          "term": "Discriminant",
+          "statement": "For the quadratic equation $ax^2 + bx + c = 0$, where $a \\neq 0$, the discriminant is $b^2 - 4ac$.",
+          "plain": "One number, worked out from the three coefficients, that tells you how many real roots there are."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{discriminant of } ax^2 + bx + c = 0 \\ (a \\neq 0):\\quad b^2 - 4ac",
+          "cheatSheet": false
+        },
+        {
+          "type": "result",
+          "statement": "For $ax^2 + bx + c = 0$ with $a \\neq 0$: if $b^2 - 4ac > 0$ there are two distinct [[real-roots|real roots]]; if $b^2 - 4ac = 0$ there are two [[equal-roots|equal roots]] (one repeated root); if $b^2 - 4ac < 0$ there are no real roots.",
+          "why": "Completing the square turns the equation into $\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}$. The left side is a square, so it is never negative, and $4a^2 > 0$. A positive right side gives two square roots, $\\pm$; zero gives one; a negative right side gives none."
+        },
+        {
+          "type": "text",
+          "text": "That is the $\\sqrt{b^2 - 4ac}$ inside the quadratic formula: the $\\pm$ gives two roots when it is positive, one when it is $0$, and no real value when it is negative. Which case you are in is called the [[nature-of-roots|nature of the roots]]."
+        },
+        {
+          "type": "text",
+          "text": "On the graph, two distinct roots means the curve crosses the $x$-axis twice. Equal roots means it touches the axis at its turning point. No real roots means it stays wholly above or wholly below the axis."
+        },
+        {
+          "type": "interactive",
+          "widget": "discriminant-roots",
+          "props": {
+            "a": 1,
+            "b": -4,
+            "c": 3
+          },
+          "alt": "The graph of y equals a x squared plus b x plus c, starting at y equals x squared minus 4x plus 3, which crosses the x-axis at 1 and 3. Sliders change a, b and c. The panel shows the discriminant b squared minus 4ac, how many real roots there are, and their values. Sliding c up to 4 makes the curve touch the axis at x equals 2, and beyond 4 the curve lifts clear of the axis."
+        },
+        {
+          "type": "text",
+          "text": "\"Real roots\" on its own includes equal roots, so it needs $b^2 - 4ac \\geqslant 0$. \"Two distinct real roots\" (or \"real and distinct\") needs $b^2 - 4ac > 0$."
+        },
+        {
+          "type": "text",
+          "text": "Read $a$, $b$ and $c$ only once every term is on one side and the other side is $0$. Each one keeps its sign."
+        },
+        {
+          "type": "example",
+          "id": "ex-nature-rearrange",
+          "question": "Determine the nature of the roots of the equation $(3x - 2)(x + 1) = 7x - 5$.",
+          "steps": [
+            "Expand the left side: $3x^2 + 3x - 2x - 2 = 3x^2 + x - 2$.",
+            "Bring every term to the left: $3x^2 + x - 2 - 7x + 5 = 0$, so $3x^2 - 6x + 3 = 0$.",
+            "Read off $a = 3$, $b = -6$, $c = 3$.",
+            "Work out the discriminant: $b^2 - 4ac = (-6)^2 - 4(3)(3) = 36 - 36 = 0$.",
+            "The discriminant is $0$, so the equation has two equal roots. Check: $3x^2 - 6x + 3 = 3(x - 1)^2$, which is $0$ only at $x = 1$."
+          ],
+          "answer": "$b^2 - 4ac = 0$, so the equation has two equal roots",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using the numbers as they stand before rearranging. Here that would take $c = -2$ from the left side and miss the $+5$. Get $0$ on one side first, then read $a$, $b$ and $c$."
+        },
+        {
+          "type": "check",
+          "id": "check-nature-sign",
+          "prompt": "What is the nature of the roots of $2x^2 = 7 + 3x$?",
+          "hint": "Collect every term on one side so the other side is $0$, then work out $b^2 - 4ac$.",
+          "options": [
+            {
+              "text": "Two distinct real roots",
+              "correct": true
+            },
+            {
+              "text": "Two equal roots",
+              "correct": false
+            },
+            {
+              "text": "No real roots",
+              "correct": false
+            }
+          ],
+          "explain": "$2x^2 - 3x - 7 = 0$, so $a = 2$, $b = -3$, $c = -7$ and $b^2 - 4ac = 9 + 56 = 65 > 0$. Moving the $7$ across without changing its sign gives $c = 7$ and $9 - 56 = -47$, which wrongly suggests no real roots."
+        }
+      ]
+    },
+    {
+      "id": "unknown-constant",
+      "heading": "Finding an unknown constant",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The most common question runs backwards. The equation has a letter, usually $k$, in its coefficients, and you are told the nature of the roots. Write $b^2 - 4ac$ in terms of $k$ and use the condition."
+        },
+        {
+          "type": "text",
+          "text": "Equal roots give an equation in $k$: $b^2 - 4ac = 0$. Two distinct, no real or real roots give an inequality in $k$: $> 0$, $< 0$ or $\\geqslant 0$. Solve that as a [[quadratic-inequality|quadratic inequality]], from its [[critical-values|critical values]] and a sketch."
+        },
+        {
+          "type": "example",
+          "id": "ex-equal-k",
+          "question": "The equation $x^2 - (k + 2)x + 3k - 2 = 0$, where $k$ is a constant, has two equal roots. Find the possible values of $k$.",
+          "steps": [
+            "Here $a = 1$, $b = -(k + 2)$ and $c = 3k - 2$. The minus sign goes when you square: $b^2 = (k + 2)^2$.",
+            "Equal roots need $b^2 - 4ac = 0$: $(k + 2)^2 - 4(1)(3k - 2) = 0$.",
+            "Expand. $(k + 2)^2$ is $k^2 + 4k + 4$, not $k^2 + 4$: $k^2 + 4k + 4 - 12k + 8 = 0$, so $k^2 - 8k + 12 = 0$.",
+            "Factorise: $(k - 2)(k - 6) = 0$.",
+            "So $k = 2$ or $k = 6$. Check: $k = 2$ gives $x^2 - 4x + 4 = (x - 2)^2$, and $k = 6$ gives $x^2 - 8x + 16 = (x - 4)^2$. Both are perfect squares, as equal roots need."
+          ],
+          "answer": "$k = 2 \\text{ or } k = 6$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq((-(k + 2))**2 - 4*1*(3*k - 2), 0), k)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-equal-one-k",
+          "prompt": "The equation $2x^2 + (k + 3)x + k + 1 = 0$ has two equal roots. Find $k$. Give an exact whole number.",
+          "hint": "Set $b^2 - 4ac = 0$, expand both products fully and collect the terms.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "$(k + 3)^2 - 8(k + 1) = k^2 + 6k + 9 - 8k - 8 = k^2 - 2k + 1 = (k - 1)^2$. That is $0$ only when $k = 1$, so this time there is one value, not two. Writing $-8(k + 1)$ as $-8k + 8$ gives $k^2 - 2k + 17 = 0$, which has no real solutions at all.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq((k + 3)**2 - 4*2*(k + 1), 0), k)[0]",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-no-real-k",
+          "question": "Find every value of $k$ for which $3x^2 + kx + k = 0$ has no real roots.",
+          "steps": [
+            "Here $a = 3$, $b = k$ and $c = k$. No real roots need $b^2 - 4ac < 0$: $k^2 - 4(3)(k) < 0$, so $k^2 - 12k < 0$.",
+            "Critical values: $k(k - 12) = 0$ gives $k = 0$ and $k = 12$.",
+            "The graph of $k^2 - 12k$ against $k$ is a U shape crossing the axis at $0$ and $12$. It is below the axis between them.",
+            "Check with $k = 1$: $1 - 12 = -11 < 0$. ✓ The sign is strict, so the ends are not included."
+          ],
+          "answer": "$0 < k < 12$",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(k**2 - 4*3*k < 0, k, S.Reals)",
+            "var": "k"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Giving the wrong region. Sketch the graph of $b^2 - 4ac$ against $k$ through its critical values, then read off where it is below the axis (for $< 0$) or above it (for $> 0$). A U shape and an upside-down U give opposite answers, so test one value of $k$ in each region if unsure."
+        },
+        {
+          "type": "check",
+          "id": "check-real-surd",
+          "prompt": "Find every value of $k$ for which $2x^2 + (k - 1)x + k + 1 = 0$ has real roots. Give your answer in exact form.",
+          "hint": "Write the condition on $b^2 - 4ac$ for real roots, then use the quadratic formula for its critical values.",
+          "options": [
+            {
+              "text": "$k \\leqslant 5 - 4\\sqrt{2} \\text{ or } k \\geqslant 5 + 4\\sqrt{2}$",
+              "correct": true
+            },
+            {
+              "text": "$k < 5 - 4\\sqrt{2} \\text{ or } k > 5 + 4\\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "$5 - 4\\sqrt{2} \\leqslant k \\leqslant 5 + 4\\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "$k \\leqslant 4 - \\sqrt{23} \\text{ or } k \\geqslant 4 + \\sqrt{23}$",
+              "correct": false
+            }
+          ],
+          "explain": "$(k - 1)^2 - 8(k + 1) \\geqslant 0$ gives $k^2 - 10k - 7 \\geqslant 0$, with roots $k = 5 \\pm \\sqrt{32} = 5 \\pm 4\\sqrt{2}$. The U shape is on or above the axis outside them. Strict signs drop the equal-root cases. Expanding $(k - 1)^2$ as $k^2 + 1$ gives $k^2 - 8k - 7$ and the wrong $4 \\pm \\sqrt{23}$.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset((k - 1)**2 - 4*2*(k + 1) >= 0, k, S.Reals)",
+            "var": "k"
+          }
+        }
+      ]
+    },
+    {
+      "id": "harder-cases",
+      "heading": "Harder cases: k in the first term, and every k",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The discriminant rules need $a \\neq 0$. If $k$ appears in the $x^2$ coefficient, the value of $k$ that makes it $0$ leaves a linear equation (or one with no $x$ in it at all), not a quadratic. Test that value on its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-has-k",
+          "question": "The equation $kx^2 + 10x + k = 0$ has two distinct real roots. Which values can $k$ take?",
+          "steps": [
+            "Here $a = k$, $b = 10$ and $c = k$. Two distinct real roots need $b^2 - 4ac > 0$: $100 - 4k^2 > 0$.",
+            "Rearrange: $4k^2 < 100$, so $k^2 < 25$. Critical values: $k = -5$ and $k = 5$.",
+            "$k^2 < 25$ holds between them: $-5 < k < 5$.",
+            "But $k = 0$ makes $a = 0$. The equation becomes $10x = 0$, a linear equation with only one root, $x = 0$. So remove $k = 0$."
+          ],
+          "answer": "$-5 < k < 0 \\text{ or } 0 < k < 5$",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(10**2 - 4*k*k > 0, k, S.Reals) - FiniteSet(0)",
+            "var": "k"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reject-zero",
+          "prompt": "The equation $kx^2 + 2kx + 3 - k = 0$, where $k$ is a constant, has two equal roots. Find $k$.",
+          "hint": "Set $b^2 - 4ac = 0$ and solve for $k$. Then put each value back into the original equation.",
+          "options": [
+            {
+              "text": "$k = \\frac{3}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$k = 0 \\text{ or } k = \\frac{3}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$k = 2$",
+              "correct": false
+            },
+            {
+              "text": "$k = 0$",
+              "correct": false
+            }
+          ],
+          "explain": "$(2k)^2 - 4k(3 - k) = 8k^2 - 12k = 4k(2k - 3) = 0$, so $k = 0$ or $\\frac{3}{2}$. But $k = 0$ leaves $3 = 0$, which has no roots at all, so only $k = \\frac{3}{2}$ works. Writing $(2k)^2$ as $2k^2$ gives $6k^2 - 12k = 0$ and the wrong $k = 2$.",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq((2*k)**2 - 4*k*(3 - k), 0), k, S.Reals) - FiniteSet(0)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some questions ask you to show that the roots are real (or distinct) for every value of $k$. Write $b^2 - 4ac$ in terms of $k$ and complete the square: a square plus a positive number is always positive."
+        },
+        {
+          "type": "example",
+          "id": "ex-all-k",
+          "question": "Show that the equation $x^2 + kx + k - 3 = 0$ has two distinct real roots for every value of the constant $k$.",
+          "steps": [
+            "Here $a = 1$, $b = k$ and $c = k - 3$. So $b^2 - 4ac = k^2 - 4(k - 3) = k^2 - 4k + 12$.",
+            "Complete the square: $k^2 - 4k + 12 = (k - 2)^2 - 4 + 12 = (k - 2)^2 + 8$.",
+            "$(k - 2)^2 \\geqslant 0$ for every $k$, so $(k - 2)^2 + 8 \\geqslant 8 > 0$.",
+            "The discriminant is positive whatever $k$ is, so there are always two distinct real roots."
+          ],
+          "answer": "$b^2 - 4ac = (k - 2)^2 + 8 > 0$ for every $k$, so the equation always has two distinct real roots",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Sometimes $b^2 - 4ac$ simplifies to a perfect square, such as $(2k + 1)^2$. A square is never negative, so the roots are real for every $k$. But it is $0$ at $k = -\\frac{1}{2}$, where the roots are equal, so you can't say \"distinct for every $k$\"."
+        },
+        {
+          "type": "examTip",
+          "text": "In \"Show that\", the conclusion is part of the answer. End with a sentence that names the sign of $b^2 - 4ac$ and what it means, such as \"$(k - 2)^2 + 8 > 0$, so the roots are real and distinct\"."
+        }
+      ]
+    },
+    {
+      "id": "line-curve",
+      "heading": "A line and a curve",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Where a line meets a curve, both equations hold at once. Substitute the line into the curve, as in {{lesson:5.1}}, and collect the terms. You usually get a quadratic in $x$, and each root is the $x$-coordinate of a meeting point."
+        },
+        {
+          "type": "result",
+          "statement": "Substitute the line into the curve and collect the terms into $ax^2 + bx + c = 0$ with $a \\neq 0$. If $b^2 - 4ac > 0$, the line crosses the curve at two distinct points. If $b^2 - 4ac = 0$, the line is a [[tangent|tangent]]: it touches the curve at one point. If $b^2 - 4ac < 0$, the line does not meet the curve.",
+          "why": "Each real root of the collected equation gives one point that lies on both graphs, so the number of real roots is the number of meeting points. A repeated root is a point where the line touches without crossing."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-three-lines",
+          "alt": "The U-shaped parabola y equals x squared minus 2x plus 3 with three parallel lines of gradient 2. The line y equals 2x plus 2 crosses the parabola at two marked points. The line y equals 2x minus 1 touches it at one marked point, (2, 3), and is a tangent. The dashed line y equals 2x minus 4 lies wholly below the parabola and misses it.",
+          "caption": "Substituting each line into $y = x^2 - 2x + 3$ gives $x^2 - 4x + 1 = 0$ ($b^2 - 4ac = 12$), $x^2 - 4x + 4 = 0$ ($0$) and $x^2 - 4x + 7 = 0$ ($-12$)."
+        },
+        {
+          "type": "text",
+          "text": "Watch the wording. \"Meets\" or \"intersects\" includes touching, so it needs $b^2 - 4ac \\geqslant 0$. \"Two distinct points\" needs $> 0$. \"Does not meet\" (or \"does not touch or cut\") needs $< 0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-tangent-show",
+          "question": "Show that the line $y = 2x - 1$ is tangent to $y = x^2 - 2x + 3$, and find the coordinates of the point where they touch.",
+          "steps": [
+            "Set the two expressions for $y$ equal: $x^2 - 2x + 3 = 2x - 1$.",
+            "Collect on the left: $x^2 - 4x + 4 = 0$. So $a = 1$, $b = -4$, $c = 4$.",
+            "$b^2 - 4ac = 16 - 16 = 0$. There is one repeated root, so the line is a tangent.",
+            "Solve: $(x - 2)^2 = 0$, so $x = 2$. Then $y = 2(2) - 1 = 3$.",
+            "Check on the curve: $2^2 - 2(2) + 3 = 3$. ✓"
+          ],
+          "answer": "$b^2 - 4ac = 0$, so the line is a tangent; it touches the curve at $(2, 3)$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The reverse question gives a line or curve with an unknown constant and says the line is a tangent. Set $b^2 - 4ac = 0$ for the collected equation, solve for the constant, then put each value back to find its point of contact."
+        },
+        {
+          "type": "example",
+          "id": "ex-tangent-two-k",
+          "question": "The line $x + y = k$, where $k$ is a constant, is a tangent to the curve $xy = 4$. Find the possible values of $k$ and, for each one, the point of contact.",
+          "steps": [
+            "Make $y$ the subject of the line: $y = k - x$. Substitute into the curve: $x(k - x) = 4$.",
+            "Expand and collect, keeping $x^2$ positive: $x^2 - kx + 4 = 0$. So $a = 1$, $b = -k$, $c = 4$.",
+            "Tangent: $b^2 - 4ac = 0$, so $k^2 - 16 = 0$ and $k = -4$ or $k = 4$.",
+            "$k = -4$: $x^2 + 4x + 4 = 0$, so $(x + 2)^2 = 0$ and $x = -2$. Then $y = -4 - (-2) = -2$.",
+            "$k = 4$: $x^2 - 4x + 4 = 0$, so $x = 2$ and $y = 4 - 2 = 2$. Check: $2 \\times 2 = 4$ ✓ and $(-2)(-2) = 4$ ✓."
+          ],
+          "answer": "$k = -4$ at $(-2, -2)$; $k = 4$ at $(2, 2)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using the discriminant of the curve's own equation. The question is about the line and the curve together, so substitute first and use $b^2 - 4ac$ of the collected equation."
+        },
+        {
+          "type": "check",
+          "id": "check-line-miss",
+          "prompt": "For which values of $k$ does the line $y = kx + k$ miss the curve $y = x^2 + 3$ completely?",
+          "hint": "Set the two expressions for $y$ equal, collect everything on one side, then decide which inequality $b^2 - 4ac$ must satisfy.",
+          "options": [
+            {
+              "text": "$-6 < k < 2$",
+              "correct": true
+            },
+            {
+              "text": "$k < -6 \\text{ or } k > 2$",
+              "correct": false
+            },
+            {
+              "text": "$-6 \\leqslant k \\leqslant 2$",
+              "correct": false
+            },
+            {
+              "text": "$-2 < k < 6$",
+              "correct": false
+            }
+          ],
+          "explain": "$x^2 - kx + 3 - k = 0$, so $b^2 - 4ac = k^2 - 4(3 - k) = k^2 + 4k - 12 = (k + 6)(k - 2) < 0$, which holds between the roots. At $k = -6$ or $2$ the line is a tangent, so the ends are excluded. Writing $c$ as $3 + k$ gives $(k - 6)(k + 2)$ and the wrong $-2 < k < 6$.",
+          "verify": {
+            "kind": "inequality",
+            "truth": "solveset(k**2 - 4*1*(3 - k) < 0, k, S.Reals)",
+            "var": "k"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-always-meets",
+          "prompt": "Take the line $y = mx + 6 - m$, where $m$ is a constant, and the curve $y = x^2 + 4x + 1$. Which statement about them is true?",
+          "hint": "Substitute the line into the curve, collect the terms, then write $b^2 - 4ac$ as a completed square in $m$.",
+          "options": [
+            {
+              "text": "They meet for every $m$ and touch for one value of $m$",
+              "correct": true
+            },
+            {
+              "text": "They cross at two points for every $m$ and never touch",
+              "correct": false
+            },
+            {
+              "text": "They miss for some $m$ and touch for two values of $m$",
+              "correct": false
+            },
+            {
+              "text": "They touch for every $m$ and never cross",
+              "correct": false
+            }
+          ],
+          "explain": "$x^2 + (4 - m)x + m - 5 = 0$, so $b^2 - 4ac = (4 - m)^2 - 4(m - 5) = m^2 - 12m + 36 = (m - 6)^2$. That is never negative, so they always meet, and it is $0$ only at $m = 6$: a tangent at $(1, 6)$. Writing $c$ as $-5 - m$ gives $(m - 2)^2 + 32 > 0$ and the wrong \"two points for every $m$\". A square discriminant is not a zero one."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $ax^2 + bx + c = 0$ with $a \\neq 0$, the discriminant is $b^2 - 4ac$. If it is $> 0$: two distinct real roots. If $= 0$: two equal roots. If $< 0$: no real roots. Real roots (distinct or equal) need $b^2 - 4ac \\geqslant 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Before reading $a$, $b$ and $c$, collect every term on one side so the other side is $0$. Each coefficient keeps its sign."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Finding a constant $k$: equal roots give $b^2 - 4ac = 0$ (an equation in $k$); distinct, no real or real roots give $> 0$, $< 0$ or $\\geqslant 0$ (an inequality in $k$, solved from its critical values and a sketch). If $k$ is in the $x^2$ coefficient, test the value that makes it $0$ separately."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A line and a curve: substitute the line into the curve and collect into $ax^2 + bx + c = 0$ with $a \\neq 0$. Then $b^2 - 4ac > 0$: two meeting points; $= 0$: the line is a tangent; $< 0$: they do not meet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To show the roots are real for every $k$ (when the $x^2$ coefficient is never $0$), complete the square on $b^2 - 4ac$. A form $(k - p)^2 + q$ with $q > 0$ is always positive: two distinct real roots. A perfect square $(k - p)^2$ is never negative: real roots for every $k$, equal when $k = p$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Squaring a bracket term by term. $(k + 4)^2$ is $k^2 + 8k + 16$, not $k^2 + 16$, and $(3k)^2$ is $9k^2$, not $3k^2$. Write the square out as two brackets if in doubt.",
+    "Choosing the region from the inequality sign alone. Sketch $b^2 - 4ac$ against $k$ and read off where the graph is above or below the axis, or test one value of $k$ in each region.",
+    "Mixing up \"real roots\" and \"distinct\". Real roots include equal roots, so the condition is $\\geqslant 0$ and the critical values are included; two distinct roots need $> 0$ and exclude them.",
+    "Forgetting to reverse the inequality sign when dividing both sides by a negative number, such as $-4k^2 + 16 > 0$ becoming $k^2 - 4 < 0$.",
+    "Keeping a value of $k$ that the question rules out, such as the value that makes the $x^2$ coefficient $0$, or a negative $k$ when $k$ is stated to be positive."
+  ],
+  "examTips": [
+    "\"Determine whether\" an equation has two distinct, equal or no real roots: show the rearranged equation, the value of $b^2 - 4ac$, and a sentence naming the case.",
+    "\"Show that\" questions give you the result, so the marks are for the working. Write $b^2 - 4ac$ with the values substituted, simplify it, and state the sign and what it means.",
+    "Give a set of values of $k$ as inequalities, such as $k < -2$ or $k > 3$, never as $3 < k < -2$. On P1 leave the critical values exact, in surd form if needed."
+  ],
+  "readingMinutes": 24
+}

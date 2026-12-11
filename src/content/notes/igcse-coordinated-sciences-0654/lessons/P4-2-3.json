@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.2.3",
+  "slug": "voltage-emf-and-pd",
+  "title": "Voltage (electromotive force and potential difference)",
+  "level": "Core",
+  "topic": 35,
+  "summary": "A cell, battery or power supply has a [[voltage|voltage]]: the push that makes charge flow, so it is what causes the current. In a [[series-circuit|series circuit]] that voltage is split between the components, and a voltmeter connected across each one measures its share. Extended students also learn the exact names: e.m.f. for a source and p.d. between two points.",
+  "goals": [
+    {
+      "text": "Describe the voltage of a source as the push that drives charge round a circuit and so causes the current.",
+      "bullets": [
+        "P4.2.3-1"
+      ]
+    },
+    {
+      "text": "Explain what happens to the source's voltage in a series circuit with two or more components.",
+      "bullets": [
+        "P4.2.3-2"
+      ]
+    },
+    {
+      "text": "Use analogue and digital voltmeters: connect them across a component, pick a sensible [[range|range]] and read them correctly.",
+      "bullets": [
+        "P4.2.3-3"
+      ]
+    },
+    {
+      "text": "Define e.m.f. as the work a source does per unit charge sent round a complete circuit, measured in volts.",
+      "bullets": [
+        "P4.2.3-4",
+        "P4.2.3-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Define the p.d. between two points as the [[work-done|work done]] per unit charge passing between them, in volts, and say how it differs from e.m.f.",
+      "bullets": [
+        "P4.2.3-6",
+        "P4.2.3-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.6.2",
+    "P4.2.1",
+    "P4.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "what is voltage",
+    "voltage in a series circuit",
+    "how to use a voltmeter",
+    "emf definition",
+    "potential difference definition",
+    "difference between emf and pd"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-what-flows",
+      "prompt": "An ammeter shows a current in a copper wire. What is moving along the wire to make that current?",
+      "hint": "Think about which particles in a metal are free to move.",
+      "options": [
+        {
+          "text": "electrons",
+          "correct": true
+        },
+        {
+          "text": "protons",
+          "correct": false
+        },
+        {
+          "text": "positive copper ions",
+          "correct": false
+        },
+        {
+          "text": "whole copper atoms",
+          "correct": false
+        }
+      ],
+      "explain": "In a metal, the current is a flow of electrons. The positive ions and the protons inside them stay in place. Revise it in {{lesson:P4.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "electrons"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-work-is-energy",
+      "prompt": "An electric winch does work as it pulls a boat up a slipway. Which statement about that work is correct?",
+      "hint": "Recall what work done is equal to.",
+      "options": [
+        {
+          "text": "it equals the energy the winch transfers",
+          "correct": true
+        },
+        {
+          "text": "it equals the force the winch exerts",
+          "correct": false
+        },
+        {
+          "text": "it equals the energy the winch creates",
+          "correct": false
+        },
+        {
+          "text": "it equals the time the winch runs for",
+          "correct": false
+        }
+      ],
+      "explain": "Work done is the energy transferred, in joules. A force is only one part of the calculation, energy is never created, and the running time is not an amount of energy at all. Revise it in {{lesson:P1.6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it equals the energy the winch transfers"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cause",
+      "heading": "Voltage makes the current flow",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A copper wire is full of electrons that can move ({{lesson:P4.2.2}}). Left to themselves, though, they don't flow one way round the loop. Something has to push them."
+        },
+        {
+          "type": "text",
+          "text": "That push comes from a source: a cell, a battery or a power supply. The source's [[voltage|voltage]] is the cause of the [[electric-current|current]]. It is measured in volts, written V."
+        },
+        {
+          "type": "text",
+          "text": "A current needs two things: a source with a voltage, and a complete loop for the charge to travel round. Keep the same loop and fit a source with a larger voltage, and the current is larger."
+        },
+        {
+          "type": "text",
+          "text": "Chemistry uses the same idea. In {{lesson:C4.1}} a d.c. supply's voltage drives the current through the electrolyte, and a fuel cell ({{lesson:C4.2}}) is a source with a voltage of its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-loop-no-source",
+          "question": "A student joins a lamp and a switch into a closed loop of copper wire. There is no cell in the loop. The switch is closed. Explain why the lamp does not light.",
+          "steps": [
+            "Check the loop first: it is complete, and copper has free electrons, so neither of those is the problem.",
+            "Ask what makes charge flow one way round a circuit: the voltage of a source.",
+            "There is no source here, so nothing pushes the charge and there is no current."
+          ],
+          "answer": "The loop is complete and the copper has free electrons. But the loop has no source, so there is no voltage to push the charge round. Without a voltage there is no current, so the lamp receives no energy and stays off.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no source, so no voltage to push the charge, so no current",
+            "requires": [
+              [
+                "no source"
+              ],
+              [
+                "no voltage"
+              ],
+              [
+                "push"
+              ],
+              [
+                "no current"
+              ]
+            ],
+            "forbids": [
+              "loop is not complete",
+              "no free electrons",
+              "circuit is broken"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-foam-cutter",
+          "prompt": "Two hot-wire foam cutters have identical wires and identical leads, each connected to its own power supply. The current in cutter P is $1.5\\ \\text{A}$, and the current in cutter Q is $3.0\\ \\text{A}$. What explains the difference?",
+          "hint": "Work out what is the same in the two cutters, then what must differ.",
+          "options": [
+            {
+              "text": "Q's power supply is set to a larger voltage",
+              "correct": true
+            },
+            {
+              "text": "Q's wire holds more free electrons than P's",
+              "correct": false
+            },
+            {
+              "text": "P's loop is not complete, so less charge flows",
+              "correct": false
+            },
+            {
+              "text": "more of P's current is used up in its wire",
+              "correct": false
+            }
+          ],
+          "explain": "The wires and leads are identical, so the loops are the same; what differs is the push. A larger supply voltage drives a larger current round the same loop, so Q's supply is set higher. Identical wires hold the same electrons, and electrons alone don't flow without a push. P has a current, so its loop must be complete. Current is not used up: it is the same all round one loop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q's power supply is set to a larger voltage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "series-share",
+      "heading": "Sharing the voltage in a series circuit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a [[series-circuit|series circuit]], the components sit one after another in a single loop. The source's voltage is not handed in full to each of them. It is shared between them."
+        },
+        {
+          "type": "text",
+          "text": "Fit a voltmeter across each component and each one reads part of the source's voltage. A voltmeter across the source itself reads the whole amount."
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-3-shared-voltage",
+          "alt": "One loop holding a battery of two cells at the top and, along the bottom, a lamp followed by a motor. Voltmeter V1 is joined across the lamp, voltmeter V2 across the motor, and voltmeter V3 across the battery. Each voltmeter has one lead on each side of the part it measures.",
+          "caption": "V1 and V2 each read a share of the battery's voltage; V3 reads the battery's voltage itself."
+        },
+        {
+          "type": "example",
+          "id": "ex-identical-lamps",
+          "question": "Two identical lamps are connected in series to a $9.0\\ \\text{V}$ battery. A student says each lamp has $9.0\\ \\text{V}$ across it, because each lamp is joined to the $9.0\\ \\text{V}$ battery. Explain why the student is wrong, and compare the voltages across the two lamps.",
+          "steps": [
+            "Spot the arrangement: one loop, so the lamps are in series.",
+            "In series the battery's voltage is shared, so no single lamp gets all of it.",
+            "The lamps are identical, so their shares are equal."
+          ],
+          "answer": "The lamps are in series, so the battery's 9.0 V is shared between them rather than given in full to each. Each lamp therefore has less than 9.0 V across it. The lamps are identical, so they take equal shares: the voltage across one lamp is the same as the voltage across the other.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "series: the 9.0 V is shared, so each lamp has less than 9.0 V; identical lamps take equal shares",
+            "requires": [
+              [
+                "series"
+              ],
+              [
+                "shared"
+              ],
+              [
+                "less than 9.0 V",
+                "less than 9.0v"
+              ],
+              [
+                "identical",
+                "equal shares"
+              ]
+            ],
+            "forbids": [
+              "each lamp has 9.0 V",
+              "used up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-to-two",
+          "prompt": "Three identical lamps are in series with a battery. One lamp is taken out and the gap is joined with a wire, so two lamps stay in series with the same battery. What happens to the voltage across each remaining lamp?",
+          "hint": "Count how many parts of the loop now take a share of the battery's voltage.",
+          "options": [
+            {
+              "text": "it rises: the battery's voltage is now divided two ways instead of three ways",
+              "correct": true
+            },
+            {
+              "text": "it stays the same: each lamp always gets the battery's full voltage",
+              "correct": false
+            },
+            {
+              "text": "it stays the same: each lamp is unchanged, so its share is unchanged",
+              "correct": false
+            },
+            {
+              "text": "it falls: the removed lamp's share of the voltage is lost from the loop",
+              "correct": false
+            }
+          ],
+          "explain": "The battery's voltage is shared between the lamps in series. With two identical lamps instead of three, each share is bigger, so each lamp is brighter. The lamps haven't changed, but the number sharing the voltage has, and no lamp gets the full voltage while others share the loop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises: the battery's voltage is now divided two ways instead of three ways"
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "The shares add up exactly to the source's voltage: the readings of voltmeters across each component in series sum to the reading across the source. So the two identical lamps on a $9.0\\ \\text{V}$ battery have $4.5\\ \\text{V}$ each. You use this in calculations in {{lesson:P4.3.2}}."
+        },
+        {
+          "type": "check",
+          "id": "check-add-readings",
+          "level": "Extended",
+          "prompt": "A heater and a lamp are in series with a power supply. A voltmeter across the power supply reads $9.2\\ \\text{V}$, and one across the heater reads $5.4\\ \\text{V}$. What does a third voltmeter across the lamp read?",
+          "hint": "Ask how the shares in a series loop relate to the source's voltage.",
+          "options": [
+            {
+              "text": "$3.8\\ \\text{V}$",
+              "correct": true
+            },
+            {
+              "text": "$14.6\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$4.6\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$9.2\\ \\text{V}$",
+              "correct": false
+            }
+          ],
+          "explain": "The heater's and lamp's shares add up to the supply's voltage, so the lamp has $9.2 - 5.4 = 3.8\\ \\text{V}$. Adding the readings gives $14.6\\ \\text{V}$, more than the supply provides; $4.6\\ \\text{V}$ splits the supply equally, which only holds for identical components; and $9.2\\ \\text{V}$ gives the lamp the full voltage.",
+          "verify": {
+            "kind": "exact",
+            "truth": "9.2 - 5.4",
+            "unit": "V"
+          }
+        }
+      ]
+    },
+    {
+      "id": "voltmeters",
+      "heading": "Using a voltmeter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A voltmeter measures voltage in volts. Its two leads go on either side of the component, so it is connected in parallel with it, or \"across\" it. You add it without opening the loop. Its circuit symbol is a circle with V inside."
+        },
+        {
+          "type": "text",
+          "text": "To find the voltage of a cell or battery, join the voltmeter to its two terminals. With d.c., the voltmeter's + terminal (usually red) goes towards the source's + side. Wired the other way, an analogue pointer swings below zero and a digital display shows a minus sign."
+        },
+        {
+          "type": "text",
+          "text": "Read an analogue voltmeter the way you read an analogue ammeter ({{lesson:P4.2.2}}): find the value of a single small division, read to the nearest half division, and look at the pointer from straight in front."
+        },
+        {
+          "type": "text",
+          "text": "Before connecting, check the pointer sits on zero. If it rests elsewhere, that is a [[zero-error|zero error]]: reset the pointer, or correct every reading for it. Some analogue meters have two scales, one for each range terminal; read the scale that belongs to the terminal in use."
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-3-analogue-voltmeter",
+          "alt": "Analogue voltmeter face with one curved scale from 0 to 6 volts, numbered at every whole volt. Each gap between numbers is split into five small divisions. The pointer sits exactly on the fourth small mark after the 2. Two terminals below are marked minus (left) and plus (right).",
+          "caption": "A single-range analogue voltmeter, 0 to 6 V."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-six-volt-meter",
+          "question": "Ravi reads the voltmeter in the figure, which is connected across a lamp, and records $2.4\\ \\text{V}$. State the correct reading.",
+          "steps": [
+            "Count the small divisions from 2 to 3: there are 5, so each is worth $\\frac{1}{5} = 0.2\\ \\text{V}$.",
+            "The pointer sits exactly on the fourth small mark after 2: $2 + 4 \\times 0.2 = 2.8\\ \\text{V}$.",
+            "Ravi took each small division as $0.1\\ \\text{V}$: $2 + 4 \\times 0.1 = 2.4\\ \\text{V}$."
+          ],
+          "answer": "$V = 2.8\\ \\text{V}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2 + 4*(3 - 2)/5",
+            "unit": "V"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "P4-2-3-ten-volt-meter",
+          "alt": "A second analogue voltmeter face, scale 0 to 10 volts, numbered at 0, 2, 4, 6, 8 and 10. Four small divisions split each gap between numbers. The pointer sits exactly on the third small mark after the 6. Terminals marked minus (left) and plus (right) are below.",
+          "caption": "A 0 to 10 V voltmeter: the numbers go up in 2s."
+        },
+        {
+          "type": "check",
+          "id": "check-ten-volt-reading",
+          "prompt": "The voltmeter in this second figure is connected across a motor. What voltage does it show?",
+          "hint": "Find the value of a single small division before you count, as in the example above.",
+          "options": [
+            {
+              "text": "$7.5\\ \\text{V}$",
+              "correct": true
+            },
+            {
+              "text": "$6.3\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$9.0\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$6.75\\ \\text{V}$",
+              "correct": false
+            }
+          ],
+          "explain": "The numbers go up in 2s and each gap has 4 divisions, so one division is $2 \\div 4 = 0.5\\ \\text{V}$. Three past 6: $6 + 3 \\times 0.5 = 7.5\\ \\text{V}$. Counting divisions as $0.1\\ \\text{V}$ gives $6.3$, as $1\\ \\text{V}$ gives $9.0$, and taking the gap as $1\\ \\text{V}$ gives $6.75$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "6 + 3*(8 - 6)/4",
+            "unit": "V"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A digital voltmeter shows the reading as digits. A switch picks its [[range|range]], for example 200 mV, 2 V, 20 V or 200 V: each is the largest voltage that setting can display."
+        },
+        {
+          "type": "text",
+          "text": "Choose a range as you would for an ammeter: the smallest range still above the voltage you expect shows the most decimal places, and with no idea of the voltage you start on the largest and work down. If the voltage is too big for the range, the display shows just \"1\" or \"OL\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-work-down-ranges",
+          "question": "A student has no idea of the voltage across a resistor in a sensor circuit, so she starts her digital voltmeter on its largest range and works down. On the 200 V range it shows 3.5. On the 20 V range it shows 3.48. On the 2 V range it shows only \"1\". Which reading should she record? Explain your choice.",
+          "steps": [
+            "The \"1\" on the 2 V range means over-range: the voltage is more than 2 V, so that range cannot show it.",
+            "The 200 V and 20 V readings agree, so the voltage is about $3.5\\ \\text{V}$, and both ranges can show it.",
+            "The 20 V range is the smallest that works and gives more decimal places, so record $3.48\\ \\text{V}$."
+          ],
+          "answer": "She should record $3.48\\ \\text{V}$ from the 20 V range. The \"1\" on the 2 V range shows the voltage is more than 2 V, so that range is over-range. The 20 V range is the smallest one that can show the voltage, and it gives more decimal places than the 3.5 from the 200 V range, so the reading is more precise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "3.48 V from the 20 V range: 2 V range over-range because the voltage is more than 2 V; 20 V is the smallest range that works, more decimal places than 3.5",
+            "requires": [
+              [
+                "3.48 V",
+                "3.48v",
+                "3.48"
+              ],
+              [
+                "20 V range",
+                "20v range"
+              ],
+              [
+                "more than 2 V",
+                "more than 2v",
+                "over 2 V",
+                "above 2 V",
+                "over-range",
+                "overload"
+              ],
+              [
+                "decimal places",
+                "more precise"
+              ]
+            ],
+            "forbids": [
+              "record 3.5 V",
+              "record 3.5v",
+              "record 1 V"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Comparing a voltage in volts with a range in millivolts without converting. Change both to the same unit before you decide which range is big enough."
+        },
+        {
+          "type": "check",
+          "id": "check-leads-one-terminal",
+          "prompt": "A lamp, a switch and a power supply are in one loop, and the lamp is lit. A student clips both leads of a voltmeter onto the same terminal of the lamp, and the meter reads 0.00 V. What should she change to measure the voltage across the lamp?",
+          "hint": "Think about what lies between the two leads as she has connected them.",
+          "options": [
+            {
+              "text": "move one lead to the other terminal of the lamp",
+              "correct": true
+            },
+            {
+              "text": "switch the voltmeter to a smaller range",
+              "correct": false
+            },
+            {
+              "text": "swap the two leads over, red for black",
+              "correct": false
+            },
+            {
+              "text": "open the loop and connect the meter into the gap",
+              "correct": false
+            }
+          ],
+          "explain": "A voltmeter measures the voltage across whatever lies between its two leads. With both on one terminal, nothing lies between them, so it reads zero on any range. One lead on each terminal puts it across the lamp. Swapping the leads would only change the sign of a reading, and opening the loop puts the meter in series.",
+          "verify": {
+            "kind": "choice",
+            "truth": "move one lead to the other terminal of the lamp"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-zero-error-reading",
+          "prompt": "Before it is connected, an analogue voltmeter's pointer rests on $0.2\\ \\text{V}$. Connected across a heater, it reads $5.8\\ \\text{V}$. What is the true voltage across the heater?",
+          "hint": "Decide whether the zero error makes every reading too high or too low.",
+          "options": [
+            {
+              "text": "$5.6\\ \\text{V}$",
+              "correct": true
+            },
+            {
+              "text": "$6.0\\ \\text{V}$",
+              "correct": false
+            },
+            {
+              "text": "$5.8\\ \\text{V}$",
+              "correct": false
+            }
+          ],
+          "explain": "The pointer starts $0.2\\ \\text{V}$ too high, so every reading is $0.2\\ \\text{V}$ too high: $5.8 - 0.2 = 5.6\\ \\text{V}$. Adding the error gives $6.0\\ \\text{V}$, and ignoring it leaves $5.8\\ \\text{V}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "5.8 - 0.2",
+            "unit": "V"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Paper 5/6: write down every voltmeter reading with its unit and all the digits the meter shows, such as 2.70 V on a digital meter's 20 V range. If asked to describe the method, say the voltmeter goes in parallel across the component."
+        }
+      ]
+    },
+    {
+      "id": "emf-and-pd",
+      "heading": "E.m.f. and p.d.",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exams use two exact names for voltage. Both come from [[work-done|work done]], which is energy transferred ({{lesson:P1.6.2}}), divided by the [[electric-charge|charge]] that moves. The unit of charge is the coulomb, C ({{lesson:P4.2.1}})."
+        },
+        {
+          "type": "text",
+          "text": "A source does work on the charge it drives round the loop: it hands energy to the charge. The charge then does work in the components, passing that energy on as light, heating or movement."
+        },
+        {
+          "type": "definition",
+          "term": "electromotive force",
+          "statement": "The [[electromotive-force|electromotive force]] (e.m.f.) of a source is the electrical work it does on each unit of charge it drives all the way round a complete circuit.",
+          "plain": "The energy a cell, battery or supply hands to every coulomb it sends round the loop."
+        },
+        {
+          "type": "text",
+          "text": "E.m.f. is measured in volts (V). One volt means one joule of work for each coulomb, so a $3.0\\ \\text{V}$ battery transfers $3.0\\ \\text{J}$ to each coulomb that it pushes round the loop."
+        },
+        {
+          "type": "definition",
+          "term": "potential difference",
+          "statement": "The [[potential-difference|potential difference]] (p.d.) between two points in a circuit is the work each unit of charge does while it travels from one point to the other.",
+          "plain": "The energy each coulomb gives up between those two points, for example across a lamp."
+        },
+        {
+          "type": "text",
+          "text": "P.d. is also measured in volts. It always belongs to a pair of points, for example a heater's two ends, and a voltmeter's two leads go on those points."
+        },
+        {
+          "type": "text",
+          "text": "So the Core idea of a source's voltage is its e.m.f., and the shares across the components are p.d.s. E.m.f. is energy given to the charge; p.d. is energy the charge gives up."
+        },
+        {
+          "type": "example",
+          "id": "ex-energy-per-coulomb",
+          "question": "A battery of e.m.f. $6.0\\ \\text{V}$ drives charge round a lamp and a resistor in series. The p.d. across the lamp is $3.6\\ \\text{V}$. For each coulomb of charge that goes round the circuit, state how much energy (a) the battery gives it, (b) it transfers in the lamp, (c) it transfers in the resistor.",
+          "steps": [
+            "(a) E.m.f. is work done by the source per coulomb, so $6.0\\ \\text{V}$ means $6.0\\ \\text{J}$ given to each coulomb.",
+            "(b) P.d. is work done by the charge per coulomb, so $3.6\\ \\text{V}$ means $3.6\\ \\text{J}$ transferred in the lamp.",
+            "(c) Each coulomb gives up all the energy it gained on the way round, so the rest goes in the resistor: $6.0 - 3.6 = 2.4\\ \\text{J}$."
+          ],
+          "answer": "(a) The battery gives each coulomb 6.0 J. (b) Each coulomb transfers 3.6 J in the lamp. (c) Each coulomb transfers the remaining 2.4 J in the resistor, so the p.d. across the resistor is 2.4 V.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) 6.0 J, (b) 3.6 J, (c) 6.0 - 3.6 = 2.4 J per coulomb",
+            "requires": [
+              [
+                "6.0 J",
+                "6.0j"
+              ],
+              [
+                "3.6 J",
+                "3.6j"
+              ],
+              [
+                "2.4 J",
+                "2.4j"
+              ],
+              [
+                "each coulomb"
+              ]
+            ],
+            "forbids": [
+              "9.6 J",
+              "9.6j"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling the voltage across a lamp its e.m.f. A lamp only has a p.d. across it, because the charge gives up energy there; e.m.f. belongs to a source that gives the charge energy."
+        },
+        {
+          "type": "check",
+          "id": "check-compare-cells",
+          "prompt": "Two cells are tested. Cell X does 18 J of work moving 12 C round its circuit. Cell Y does 27 J of work moving 30 C round its circuit. Which cell has the larger e.m.f., and why?",
+          "hint": "Work out the quantity the definition of e.m.f. is built on for each cell.",
+          "options": [
+            {
+              "text": "cell X, because it does more work on each coulomb",
+              "correct": true
+            },
+            {
+              "text": "cell Y, because it does more work in total",
+              "correct": false
+            },
+            {
+              "text": "cell Y, because it moves more charge round its circuit",
+              "correct": false
+            },
+            {
+              "text": "cell X, because it moves less charge round its circuit",
+              "correct": false
+            }
+          ],
+          "explain": "E.m.f. is work per unit charge. X: $18 \\div 12 = 1.5\\ \\text{J}$ per coulomb, so $1.5\\ \\text{V}$. Y: $27 \\div 30 = 0.9\\ \\text{J}$ per coulomb, so $0.9\\ \\text{V}$. Y's larger total only comes from moving more charge, and X's smaller charge is not the reason either.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cell X, because it does more work on each coulomb"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heating-pad-energy",
+          "prompt": "The p.d. across a small heating pad is $12.5\\ \\text{V}$. How much energy, in J, is transferred in the pad as $28.0\\ \\text{C}$ of charge passes through it? Give your answer to 3 significant figures.",
+          "hint": "The p.d. tells you the energy each coulomb transfers between the pad's two ends.",
+          "answer": {
+            "value": 350,
+            "tolerance": 0
+          },
+          "explain": "Each coulomb transfers $12.5\\ \\text{J}$, so $28.0$ coulombs transfer $12.5 \\times 28.0 = 350\\ \\text{J}$. Dividing instead gives $0.446$ or $2.24$, which are not energies.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12.5*28.0",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The voltage of a source (cell, battery or power supply) pushes charge round a circuit, so it causes the current. A current needs a source with a voltage and a complete loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a series circuit with two or more components, the source's voltage is shared between the components; identical components get equal shares."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A voltmeter is connected in parallel, across the component or source it measures. Choose the smallest range above the expected voltage, and read an analogue scale to the nearest half division after checking for a zero error."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "E.m.f.: the electrical work done by a source per unit of charge it sends right round a complete circuit, in volts (V). 1 V is 1 J of work per coulomb."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "P.d.: the work each unit of charge does as it moves between two points in a circuit, in volts (V)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying each component in a series loop gets the source's full voltage. The voltage is shared, so each component has only part of it.",
+    "Thinking a closed loop of wire is enough for a current. Without a source there is no voltage to push the charge, so there is no current.",
+    "Connecting a voltmeter in series, inside the loop. Put it in parallel instead: its two leads go on opposite ends of the component.",
+    "Reading an analogue scale before working out what one small division is worth, for example counting divisions worth 0.2 V as 0.1 V each.",
+    "Extended: Calling a component's voltage an e.m.f. because both are in volts. E.m.f. belongs to a source that gives the charge energy; p.d. is between two points where the charge gives energy up.",
+    "Extended: Treating e.m.f. as a force, because of the word \"force\" in its name. It is work per unit charge, and its unit is the volt."
+  ],
+  "examTips": [
+    "\"Describe\" how to use a voltmeter: say it is connected in parallel across the component, name the range you would choose and why, and give the reading with its unit.",
+    "\"Explain\" why a complete loop with no source has no current: name the missing source and its voltage as what drives the charge. Free electrons in the wire are not enough on their own.",
+    "Extended: \"Define\" e.m.f. with three ideas: work done by the source, per unit charge, round a complete circuit. For p.d., say work done per unit charge between two points."
+  ],
+  "readingMinutes": 26
+}

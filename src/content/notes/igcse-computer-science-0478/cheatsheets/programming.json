@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'State the most appropriate data type' for a value → ask what the value is: a whole number (INTEGER), a number that may have a fractional part (REAL), exactly one character (CHAR), any number of characters (STRING) or only TRUE or FALSE (BOOLEAN); digits you never calculate with, such as a phone number, a PIN or a code that can start with 0 or +, are a STRING; when asked to describe a type, say what it holds and give a value written its way: `'Q'` for a CHAR, `\"Year 10\"` for a STRING, `4.0` for a REAL ({{lesson:8.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how variables and constants are used', or 'declare' them → both store a value under an identifier in a named memory location; a variable's value can change while the program runs, whereas a constant's is fixed by its declaration and can't change during the run; give an example of each from the scenario; declare a variable with its type, `DECLARE Score : INTEGER`, and a constant with a written-out value and no type, `CONSTANT MaxPlayers ← 4`; to explain why a constant, add that it can't be changed by accident and that changing the fixed value means editing one line ({{lesson:8.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State the output' of an algorithm, or 'complete the trace table' → start at the first line of the main program, as a procedure or function runs only when it is called; work each assignment with the values held at that moment, as a stored result never updates by itself; work brackets, then `^`, then `*` and `/`, then `+` and `-`, same-rank operators left to right; `/` gives a REAL even when the division is exact, and an INTEGER variable loses a leading 0 the user types; OUTPUT adds nothing between its items, so a space between two items is printed only if it is inside the quotes; every prompt is part of the output ({{lesson:8.1.1}}, {{lesson:8.1.4}}, {{lesson:8.1.7}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the three loop structures' or 'explain why this loop is suitable' → for each loop give its name, when it tests and a line of pseudocode: FOR … TO … NEXT (count-controlled) runs a number of times fixed before it starts; WHILE … DO … ENDWHILE (pre-condition) tests before each pass, repeats while the condition is TRUE and can run zero times; REPEAT … UNTIL (post-condition) tests after each pass, repeats until the condition is TRUE and always runs at least once; to choose, ask whether the number of passes is known before the loop starts (FOR), or unknown and possibly zero (WHILE), or unknown with the body needed at least once, as when an input is re-entered until valid (REPEAT) ({{lesson:8.1.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Rewrite the algorithm using a WHILE (or REPEAT) loop instead of a FOR loop' → set the loop variable to its first value before the loop; keep the body; step the variable yourself as the last statement of the body (`Count ← Count + 1`, or the STEP); for WHILE write the condition for carrying on, which includes the end value (`WHILE Count <= Last DO` when counting up), and for UNTIL the condition for finishing (`UNTIL Count > Last`); a REPEAT version copies only a FOR loop that runs at least once; check the outputs match ({{lesson:8.1.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write the pseudocode' for a decision with IF → `IF condition`, then THEN and its statements, ELSE only when the other case does something, and one ENDIF for every IF; 'at least' or 'or more' is `>=`, 'more than' is `>`; a range is two full comparisons joined by AND, `(Mark >= 0) AND (Mark <= 50)`, never `0 <= Mark <= 50`; lines every user should see go after ENDIF; test the limit value itself to check the condition ({{lesson:8.1.2}}, {{lesson:8.1.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Use a CASE statement', or 'rewrite these IF statements as a CASE' → CASE suits only one variable compared with single values (use IF for a range, `<`, `>` or more than one variable); write `CASE OF Choice`, then one line per value as `value : statement`, with CHAR values in single quotes; put `OTHERWISE` and its statement, with no colon, as the last case for any other value; close with a single ENDCASE; only the statement of the first matching value runs ({{lesson:8.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain the purpose of the library routines' DIV, MOD, ROUND or RANDOM → for each, say what it returns, then give a statement with its result: `DIV(23, 4)` returns 5, how many whole times 4 goes into 23; `MOD(23, 4)` returns 3, the remainder; `ROUND(7.36, 1)` returns 7.4, a next digit of 5 or more rounding up; `RANDOM()` returns a random number from 0 to 1 inclusive; for a random whole number from Low to High (both whole numbers), write `ROUND(RANDOM() * (High - Low), 0) + Low`; to round a division up, add 1 to the DIV result when the MOD result is not 0 ({{lesson:8.1.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State how each type of operator is used and give an example' → arithmetic operators (`+ - * / ^ DIV MOD`) calculate a number, as in `Total ← Price * 2`; relational operators (`= < <= > >= <>`) compare two values and give TRUE or FALSE, as in `IF Age >= 18`; logical operators (`AND OR NOT`) join conditions or reverse one, as in `IF Age >= 18 AND Paid = TRUE`; use the type names the question prints, as some Paper 2 questions call AND Boolean and the comparisons logical ({{lesson:8.1.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write the pseudocode to extract part of a string' or 'output it in upper case' → write the position under every character, spaces and punctuation included, counting from 1 unless the question says the first character is position 0; `SUBSTRING(Text, Start, Length)` takes the number of characters as its third value, not the end position, so the last three characters are `SUBSTRING(Text, LENGTH(Text) - 2, 3)` when counting from 1; `LENGTH` counts every character; UCASE and LCASE return a copy, so OUTPUT it or assign it back; to compare typed text whatever its case, convert it first and compare with text written in that case; to check each character, loop `FOR Position ← 1 TO LENGTH(Text)` with `SUBSTRING(Text, Position, 1)` ({{lesson:8.1.5}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete' or 'correct' nested loops, or 'how many times does the inner line run' → on each outer pass the inner loop starts again from its first value and runs all its passes, so two FOR loops with fixed ranges run the inner body (outer passes) × (inner passes) times; set a total to 0 before the outer loop for one grand total, or inside the outer loop just before the inner loop for one total per outer pass, and output that total after the inner NEXT; close the inner NEXT, ENDIF, ENDWHILE or UNTIL before the outer one's; in a trace table, the first inner pass shares the row where the outer variable changes ({{lesson:8.1.6}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write pseudocode statements to define the function and call it', or 'describe what happens when a function is called' → first line `FUNCTION Name(Param : TYPE, …) RETURNS TYPE` with each parameter's data type (at most three); RETURN the value and close with ENDFUNCTION, defining it before the main program; call it inside an expression, such as `Price ← TicketPrice(Age)`, never after CALL; a procedure has no RETURNS and is run by `CALL Name(values)` on its own line; to describe a call, give the steps in order: called by name, the values are passed into the parameters by position, its statements run, and a function's value is returned to the calling expression, where it replaces the call, whereas after a procedure control goes back to the line after the CALL ({{lesson:8.1.7}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why a programmer would use procedures and parameters' → the code is written once, in a named procedure, and called wherever it is needed, so a change means one edit and no copy is missed; each procedure can be tested on its own, and different programmers can write different ones; each call passes values into the parameters, so the same procedure does its task on different data, as `CALL ShowEvent(\"Relay\", 2)` and `CALL ShowEvent(\"100 m\", 4)` do ({{lesson:8.1.7}}, {{lesson:8.1.8}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe two differences between local and global variables' → name both in each point, joined by 'whereas': a local variable is declared inside a subroutine, whereas a global variable is declared in the main program, outside every subroutine; a local variable can be used only inside its own subroutine and exists only while it runs, whereas a global variable can be used and changed anywhere in the program; add, if asked why local, that code elsewhere can't change it by mistake ({{lesson:8.1.7}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give', 'state', 'outline' or 'explain' ways to make a program maintainable, or 'suggest meaningful identifiers' → name each technique: meaningful identifiers, comments, procedures and functions, and a clear layout of indentation and blank lines; for 'outline' or 'explain', add what it does and how it helps the next programmer read, find and change the code (never that it runs faster); to rename single letters, first work out each one's job from the lines that change it (adds 1 each pass: a count; adds values: a total; used in square brackets: an index), then name it after that job in PascalCase, and replace a repeated fixed number with a named constant ({{lesson:8.1.8}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe a 1D array', 'explain why an array is used rather than separate variables', or 'find the highest' → it stores a fixed number of values of one data type under one identifier, each found by its index; give a declaration such as `DECLARE Marks : ARRAY[1:30] OF INTEGER`; give one reason per mark: one identifier and one declaration, each value reached by its index, one FOR loop with the index as its variable processing every element; for a highest or lowest, start from the first element, not 0, and store the index of the best element, so a parallel array gives the matching name at that index ({{lesson:8.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Declare a 2D array' or 'process every element' of one → give the identifier, the row bounds first, then the column bounds and the data type, such as `DECLARE Seat : ARRAY[1:5, 1:8] OF CHAR` for 5 rows of 8 columns; write each element `Name[Row, Column]` in the order the question says the dimensions are stored, whatever the loop order; nest two FOR loops: rows outside to go row by row (a row total is reset to 0 inside the outer loop, before the inner one), columns outside for column totals; run each loop to its own pair of bounds from the declaration ({{lesson:8.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write a program' for the 15-mark scenario with arrays → label the requirements R1, R2, R3 and write each under a `//` comment; use the array names the question gives and declare what you add; where values are input, use a FOR loop whose variable is the index and re-input any value outside the question's limits, with a message; use one index for parallel arrays and `[Row, Column]` for a 2D array; set totals and counts to 0 before their loop, and work out an average after it; output every result asked for with a message ({{lesson:8.2.1}}, {{lesson:8.2.2}}, {{lesson:11.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the line with the error and give the correction' → work out what the algorithm should do, then trace it with a value on each limit and one either side; check the usual faults: `>` where 'at least' needs `>=`, a value used before it is input, a total reset at the wrong loop level, a highest or lowest started at 0 instead of the first element, a loop bound that doesn't match the array's declaration, swapped indexes, a `/` result stored in an INTEGER, a file opened in the wrong mode; write the line number and the corrected statement in full ({{lesson:8.1.2}}, {{lesson:8.1.6}}, {{lesson:8.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why data is stored in a file', or 'write the pseudocode to store (or read) it' → variables and arrays are held in RAM and lost when the program stops, whereas a file keeps the data permanently in secondary storage, for the next run or another program; to store: `OPENFILE \"Data.txt\" FOR WRITE` (which empties the file), then `WRITEFILE \"Data.txt\", Item` for each item; to read: declare a variable of the right type, `OPENFILE \"Data.txt\" FOR READ`, then `READFILE \"Data.txt\", Item` for each line, in the order the items were written; end with `CLOSEFILE \"Data.txt\"`, closing before opening in the other mode, with the same file name in double quotes every time ({{lesson:8.3}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

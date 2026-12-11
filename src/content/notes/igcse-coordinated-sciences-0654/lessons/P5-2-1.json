@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P5.2.1",
+  "slug": "detection-of-radioactivity",
+  "title": "Detection of radioactivity",
+  "level": "Core",
+  "topic": 36,
+  "summary": "Unstable nuclei give out [[ionising-radiation|ionising radiation]]: it knocks electrons out of atoms and leaves [[ion|ions]] behind. A low level of it, [[background-radiation|background radiation]], surrounds you all the time; radon gas, the ground and buildings, what you eat, and cosmic rays supply most of it. A detector wired to a counter measures it, and you compare readings by the [[count-rate|count rate]]: the counts in each second or each minute.",
+  "goals": [
+    {
+      "text": "Explain what makes nuclear radiation ionising, and what background radiation is.",
+      "bullets": [
+        "P5.2.1-1"
+      ]
+    },
+    {
+      "text": "Name the four sources that give most background radiation, and use data about them.",
+      "bullets": [
+        "P5.2.1-2"
+      ]
+    },
+    {
+      "text": "Describe how a detector and a counter work together to measure the radiation.",
+      "bullets": [
+        "P5.2.1-3"
+      ]
+    },
+    {
+      "text": "Calculate, convert and compare count rates in counts/s and counts/minute.",
+      "bullets": [
+        "P5.2.1-4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "C2.2",
+    "C2.4",
+    "P5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is background radiation",
+    "sources of background radiation",
+    "what does ionising mean",
+    "Geiger counter count rate",
+    "counts per minute to counts per second",
+    "radon gas radiation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nitride-electrons",
+      "prompt": "A nitride ion has a charge of $-3$. Its nucleus holds 7 protons. How many electrons does the ion have?",
+      "hint": "Start from the number of electrons in the neutral atom, then use the charge.",
+      "answer": {
+        "value": 10,
+        "tolerance": 0
+      },
+      "explain": "A neutral nitrogen atom has 7 electrons. A charge of $-3$ means three more electrons than protons, so $7 + 3 = 10$. Taking 3 away instead gives 4 electrons, which would make a $+3$ ion. Revise it in {{lesson:C2.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "7 + 3",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hydrogen-isotopes",
+      "prompt": "Hydrogen-1 is stable, but its isotope hydrogen-3 is radioactive. How many more neutrons are there in a hydrogen-3 nucleus than in a hydrogen-1 nucleus?",
+      "hint": "Find the proton number of hydrogen, then the neutrons in each nucleus from its nucleon number.",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "explain": "Every hydrogen nucleus has 1 proton. Hydrogen-1 has $1 - 1 = 0$ neutrons and hydrogen-3 has $3 - 1 = 2$, so 2 more. Answering 3 takes the nucleon number as the neutron count. Revise it in {{lesson:P5.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(3 - 1) - (1 - 1)",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ionising",
+      "heading": "Ionising nuclear radiation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:P5.1}} you met isotopes whose nuclei are unstable. Such a nucleus gives out radiation, by itself, as it changes into a more stable one. This is [[radioactivity|radioactivity]], and what it sends out is called nuclear radiation."
+        },
+        {
+          "type": "text",
+          "text": "Nuclear radiation carries a lot of energy. When it passes close to an atom, it can knock one or more electrons out of it. The atom is left as a positive [[ion|ion]], the kind of particle chemistry described in {{lesson:C2.4}}."
+        },
+        {
+          "type": "definition",
+          "term": "ionising nuclear radiation",
+          "statement": "[[ionising-radiation|Ionising nuclear radiation]] is radiation given out by unstable nuclei that has enough energy to remove electrons from atoms near its path, so those atoms become ions.",
+          "plain": "Radiation strong enough to strip electrons off the atoms in its path."
+        },
+        {
+          "type": "text",
+          "text": "Every ion it makes uses up some of the radiation's energy. Inside your body those ions can damage or kill cells, which is why this radiation is a hazard. {{lesson:P5.2.5}} covers handling it safely."
+        },
+        {
+          "type": "text",
+          "text": "Not all radiation is ionising. Radio waves, microwaves and visible light don't carry enough energy to ionise the atoms in air or in your body. X-rays are ionising too, but they are made in X-ray tubes, not given out by nuclei."
+        },
+        {
+          "type": "check",
+          "id": "check-air-conducts",
+          "prompt": "Dry air normally doesn't conduct electricity. With a radioactive source nearby, a tiny current flows through the air between two charged metal plates. What has the radiation done to some of the air molecules?",
+          "hint": "A current needs charged particles that can move. Where could charges come from in a neutral molecule?",
+          "options": [
+            {
+              "text": "knocked electrons out of them",
+              "correct": true
+            },
+            {
+              "text": "split their nuclei apart",
+              "correct": false
+            },
+            {
+              "text": "made their nuclei radioactive",
+              "correct": false
+            },
+            {
+              "text": "added protons to them",
+              "correct": false
+            }
+          ],
+          "explain": "The current shows that charged particles have appeared. The radiation removed electrons, leaving positive ions and free electrons, and both can move. \"Made their nuclei radioactive\" is the tempting slip: the radiation acts on the electrons, and it leaves the nuclei unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "knocked electrons out of them"
+          }
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "heading": "Background radiation and its sources",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "background radiation",
+          "statement": "[[background-radiation|Background radiation]] is the low level of ionising radiation that is present everywhere, all the time, whether or not a radioactive source is nearby.",
+          "plain": "Even with every source locked away, a detector still clicks now and then: that is the background."
+        },
+        {
+          "type": "text",
+          "text": "Most of the background is natural, and four sources give the biggest share:"
+        },
+        {
+          "type": "text",
+          "text": "1. Radon gas in the air. This radioactive gas seeps out of rocks and soil. Indoors it can build up, especially in low rooms with little ventilation."
+        },
+        {
+          "type": "text",
+          "text": "2. Rocks and buildings. The ground, and building materials made from it such as stone, brick and concrete, hold small amounts of radioactive elements. Granite gives out more than most rocks."
+        },
+        {
+          "type": "text",
+          "text": "3. Food and drink. Most food and drink holds traces of radioactive isotopes, such as potassium-40. Some of them stay in your body, so you are very slightly radioactive yourself."
+        },
+        {
+          "type": "text",
+          "text": "4. Cosmic rays. Very energetic particles reach the Earth from the Sun and from deep space. The atmosphere absorbs a large share of them before they reach the ground."
+        },
+        {
+          "type": "text",
+          "text": "A smaller share comes from human activity, mainly medical X-rays and scans. Nuclear power and past weapons tests add very little."
+        },
+        {
+          "type": "example",
+          "id": "ex-granite-cellar",
+          "question": "A detector gives a higher background count rate in the unventilated cellar of a house built from granite than in a wooden hut, with open windows, standing on sandy ground. Suggest two reasons for the difference.",
+          "steps": [
+            "Look for sources from the list of four that the cellar has more of.",
+            "The rock is one; the gas that comes out of rock, and can't escape a closed room, is the other."
+          ],
+          "answer": "Radon gas seeps out of the granite and the ground, and it builds up in the cellar because the cellar is not ventilated. The hut's open windows let radon escape. The granite walls also contain more radioactive elements than wood or sand, so they give out more radiation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "radon builds up in the unventilated cellar; granite walls contain more radioactive elements than wood or sand",
+            "requires": [
+              "radon",
+              [
+                "builds up",
+                "collects"
+              ],
+              [
+                "not ventilated",
+                "unventilated",
+                "no ventilation"
+              ],
+              "granite"
+            ],
+            "forbids": [
+              "mobile phone",
+              "microwave"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-background-shares",
+          "question": "In one country, the average yearly dose of background radiation is shared like this: radon gas $47\\%$, rocks and buildings $15\\%$, cosmic rays $10\\%$, medical uses $14\\%$, the nuclear industry and weapons tests $1\\%$, and food and drink the rest. Calculate the percentage that comes from natural sources.",
+          "steps": [
+            "Find food and drink first: $100 - (47 + 15 + 10 + 14 + 1) = 13\\%$.",
+            "Pick out the natural sources: radon, rocks and buildings, cosmic rays, and food and drink. Medical uses and the nuclear industry are made by people.",
+            "Add the natural shares: $47 + 15 + 10 + 13$.",
+            "Check: the human-made shares are $14 + 1 = 15\\%$, and $100 - 15$ gives the same answer."
+          ],
+          "answer": "$85\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "47 + 15 + 10 + (100 - 47 - 15 - 10 - 14 - 1)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-places",
+          "prompt": "A detector and counter are left on for $10$ minutes in each of three places: a school laboratory whose radioactive sources have all been taken to another building, a boat far out at sea, and a tunnel $1\\ \\text{km}$ underground. In which places does the counter record counts?",
+          "hint": "For each place, go through the four main sources and ask whether any of them is still there.",
+          "options": [
+            {
+              "text": "the laboratory, the boat and the tunnel",
+              "correct": true
+            },
+            {
+              "text": "the boat and the tunnel only",
+              "correct": false
+            },
+            {
+              "text": "the tunnel only",
+              "correct": false
+            },
+            {
+              "text": "the boat only",
+              "correct": false
+            }
+          ],
+          "explain": "The laboratory still has radon in its air, cosmic rays and its own walls; the boat still gets cosmic rays; the tunnel has the rock and its radon. \"The boat and the tunnel only\" is the tempting slip: with the sources gone, the laboratory still has its background. Picking the tunnel alone counts only rocks; picking the boat alone counts only cosmic rays.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the laboratory, the boat and the tunnel"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cosmic-dose",
+          "prompt": "Four people each spend a year working in a different place. Which of them receives the largest dose from cosmic rays?",
+          "hint": "Ask where cosmic rays come from, and what lies between that and each person.",
+          "options": [
+            {
+              "text": "an astronomer at an observatory high on a mountain",
+              "correct": true
+            },
+            {
+              "text": "a miner working deep underground in granite rock",
+              "correct": false
+            },
+            {
+              "text": "a hospital worker who takes X-ray images",
+              "correct": false
+            },
+            {
+              "text": "an engineer at a nuclear power station",
+              "correct": false
+            }
+          ],
+          "explain": "Cosmic rays come from space, and air absorbs many of them, so the thinner air above a mountain lets more through. The miner is the tempting slip: rock and radon may give the miner more radiation in total, but those are different sources, and deep rock shields the miner from cosmic rays.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an astronomer at an observatory high on a mountain"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-space-station",
+          "prompt": "An astronaut lives for six months on a space station far above the Earth's surface, eating sealed food brought from Earth. Which of the four main sources of background radiation still reach her?",
+          "hint": "For each source, ask where it is: in the ground, in the air near the ground, in space, or in what she eats.",
+          "options": [
+            {
+              "text": "cosmic rays and her food",
+              "correct": true
+            },
+            {
+              "text": "cosmic rays and radon gas",
+              "correct": false
+            },
+            {
+              "text": "cosmic rays alone",
+              "correct": false
+            },
+            {
+              "text": "cosmic rays, radon gas and her food",
+              "correct": false
+            }
+          ],
+          "explain": "Cosmic rays come from space, and with no thick atmosphere above her she gets more of them, not fewer. Her food carries its radioactive isotopes with it. Radon is the tempting slip: it seeps out of rocks and soil on the ground, so the station's air has none. \"Cosmic rays alone\" forgets the food.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cosmic rays and her food"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring",
+      "heading": "Detector, counter and count rate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can't see or feel ionising radiation, so you measure it with a detector connected to a counter. A common detector is a Geiger–Müller tube."
+        },
+        {
+          "type": "text",
+          "text": "When radiation enters the tube, it ionises the gas inside, and the tube sends a short electrical pulse along the cable. The counter adds one to its total for every pulse. Each pulse is one count."
+        },
+        {
+          "type": "figure",
+          "id": "P5-2-1-detector-counter",
+          "alt": "A lump of radioactive rock sits on the left, with a wavy arrow showing radiation travelling from it to the right. The radiation reaches the thin window at the left end of a detector, a Geiger–Müller tube shaped like a long cylinder. The tube's other end is joined by a cable to a counter: a box with a digital display reading 00487 counts.",
+          "caption": "Each detection makes a pulse; the counter keeps the running total."
+        },
+        {
+          "type": "text",
+          "text": "A total on its own means little, because it depends on how long you counted. So you divide by the counting time to get the [[count-rate|count rate]]."
+        },
+        {
+          "type": "text",
+          "text": "Count rate is given in counts/s or counts/minute. A minute is 60 s, so the same rate is 60 times larger in counts/minute than in counts/s. Divide by 60 to go from counts/minute to counts/s."
+        },
+        {
+          "type": "text",
+          "text": "Near a source, the detector counts the source's radiation and the background together. With every source removed, it counts the background alone."
+        },
+        {
+          "type": "text",
+          "text": "Emission is random, so repeat readings scatter a little even when nothing changes ({{lesson:P5.2.3}}). Counting for longer gives a more reliable count rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-measure-background",
+          "question": "A student has a detector connected to a counter, a stopwatch and a laboratory that contains radioactive sources. Describe how she should measure the background count rate in counts/minute.",
+          "steps": [
+            "Decide what must be absent, what is recorded, and how the rate is found from it.",
+            "Add the step that makes the value reliable, since emission is random."
+          ],
+          "answer": "She should remove all the radioactive sources from the room, or move them far from the detector. She records the number of counts on the counter over a measured time, such as 10 minutes. She divides the number of counts by the time in minutes to get the count rate. She repeats the measurement and takes the average, because the counts vary at random.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "remove sources; record counts over a measured time; divide counts by time; repeat and average",
+            "requires": [
+              [
+                "remove all the radioactive sources",
+                "move them far"
+              ],
+              "number of counts",
+              "divides",
+              [
+                "repeats",
+                "repeat"
+              ],
+              "average"
+            ],
+            "forbids": [
+              "multiplies the number of counts by the time",
+              "divides the time by the number of counts"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-count-rate-90s",
+          "question": "A detector held near a sample of rock records $375$ counts in $90\\ \\text{s}$. Calculate the count rate in counts/minute.",
+          "steps": [
+            "Find the rate per second first: $\\frac{375}{90} = 4.166\\ldots$ counts/s. Keep every digit.",
+            "There are 60 seconds in a minute, so multiply by 60: $4.166\\ldots \\times 60$.",
+            "Check another way: $90\\ \\text{s}$ is $1.5$ minutes, and $\\frac{375}{1.5}$ gives the same rate."
+          ],
+          "answer": "$250\\ \\text{counts/minute}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "375/90*60",
+            "unit": "counts/minute"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-counts-from-rate",
+          "prompt": "A detector beside a lump of uranium ore gives a steady count rate of $3.2$ counts/s. How many counts does the counter record in $4.0$ minutes?",
+          "hint": "Put the time in the same unit as the rate, then reverse the count rate equation.",
+          "answer": {
+            "value": 768,
+            "tolerance": 0
+          },
+          "explain": "$4.0$ minutes is $240\\ \\text{s}$, so the number of counts is $3.2 \\times 240 = 768$. Working out $3.2 \\times 4.0 = 12.8$ treats a rate per second as a rate per minute.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.2*4.0*60",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compare-samples",
+          "prompt": "Two samples are tested with the same detector at the same distance. Sample P gives $1680$ counts in $4.0$ minutes. Sample Q gives $7.4$ counts/s. Which sample gives the higher count rate?",
+          "hint": "Put both readings into the same unit before you compare them.",
+          "options": [
+            {
+              "text": "sample Q",
+              "correct": true
+            },
+            {
+              "text": "sample P",
+              "correct": false
+            },
+            {
+              "text": "neither: the times are different, so they can't be compared",
+              "correct": false
+            }
+          ],
+          "explain": "P: $1680 \\div 4.0 = 420$ counts/minute, and $420 \\div 60 = 7.0$ counts/s, which is less than Q's $7.4$. Comparing $420$ with $7.4$ without converting makes P look far bigger. Count rates exist exactly so that readings over different times can be compared.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sample Q"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying by 60 to turn counts/minute into counts/s. A rate per second is the smaller number, so divide by 60."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Ionising nuclear radiation comes from unstable nuclei and has enough energy to knock electrons out of atoms, turning them into ions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Background radiation is the low level of ionising radiation that surrounds us everywhere, at every moment.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The four main sources of background radiation: radon gas, which is in the air; cosmic rays; rocks and buildings; food and drink.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A detector, for example a Geiger–Müller tube, wired to a counter measures ionising radiation.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Count rate = counts recorded ÷ counting time, in counts/s or counts/minute. The same rate is 60 times larger per minute than per second.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Listing a phone mast, a Wi-Fi router or a radio transmitter as a source of background radiation. Their waves can't ionise atoms, so they don't count.",
+    "Calling medical X-rays a natural source. They add to background radiation, but people make them.",
+    "Comparing two totals counted over different times. Turn each into a count rate in the same unit first.",
+    "Thinking nuclear radiation makes the material it passes through radioactive. It ionises atoms by removing electrons and leaves their nuclei as they were."
+  ],
+  "examTips": [
+    "\"State\" what background radiation is with both points: it ionises atoms, and it is there everywhere, all the time.",
+    "\"Calculate\" a count rate by showing counts ÷ time with the numbers substituted. The unit, counts/s or counts/minute, must match the time you divided by.",
+    "\"Suggest\" why background is higher in one place: name the source from the four that the place has more of, such as radon in a closed room or granite in the walls."
+  ],
+  "readingMinutes": 19
+}

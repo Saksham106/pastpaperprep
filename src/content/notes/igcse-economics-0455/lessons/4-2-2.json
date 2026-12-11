@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.2.2",
+  "slug": "taxation",
+  "title": "Taxation",
+  "level": "0455",
+  "topic": 4,
+  "summary": "Governments [[tax|tax]] to raise money and to change what people do: buy fewer [[demerit-good|demerit goods]] and [[imports|imports]], pollute less, or spend less overall. You'll classify taxes as direct or indirect, and as progressive, proportional or regressive from the share of income they take. Then you'll trace who a tax affects and judge when a higher rate really brings in more.",
+  "goals": [
+    {
+      "text": "Explain each reason a government taxes, with a chain of reasoning for each one.",
+      "bullets": [
+        "4.2.3-1"
+      ]
+    },
+    {
+      "text": "Classify taxes as direct or indirect, and as progressive, proportional or regressive from a table of incomes and tax paid.",
+      "bullets": [
+        "4.2.3-2"
+      ]
+    },
+    {
+      "text": "Calculate tax shares, the effect of a tax change on [[disposable-income|disposable income]], and taxable profits from revenue.",
+      "bullets": [
+        "4.2.3-2",
+        "4.2.3-3"
+      ]
+    },
+    {
+      "text": "Analyse how a tax affects the government, consumers, workers, firms and the whole economy, and discuss whether a tax change will work.",
+      "bullets": [
+        "4.2.3-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.6.1",
+    "2.10.3",
+    "3.2",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "progressive and regressive tax",
+    "direct and indirect taxes",
+    "reasons for taxation",
+    "proportional flat rate tax",
+    "impact of tax on workers and firms",
+    "income tax and sales tax"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gym-ped",
+      "prompt": "The price of a monthly swimming-pool pass rises from 25 to 28 dollars, and the number of passes sold falls from 1,800 to 1,746. What is the price elasticity of demand?",
+      "hint": "Work out both percentage changes from the original values first.",
+      "options": [
+        {
+          "text": "$-0.25$",
+          "correct": true
+        },
+        {
+          "text": "$-4$",
+          "correct": false
+        },
+        {
+          "text": "$-18$",
+          "correct": false
+        },
+        {
+          "text": "$-0.29$",
+          "correct": false
+        }
+      ],
+      "explain": "Quantity: −54 ÷ 1,800 × 100 = −3%. Price: 3 ÷ 25 × 100 = 12%. So −3 ÷ 12 = −0.25. Dividing the other way gives −4; dividing the raw changes (−54 ÷ 3) gives −18; using the new values as the base gives −0.29. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "((1746-1800)/1800)/((28-25)/25)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-leo-income",
+      "prompt": "Leo earns 2,200 dollars a month. He pays 330 dollars in income tax and receives a state benefit of 120 dollars. How much does he have left to spend or save each month?",
+      "hint": "Take off what he pays and add what he is given.",
+      "options": [
+        {
+          "text": "$1{,}990$ dollars",
+          "correct": true
+        },
+        {
+          "text": "$1{,}870$ dollars",
+          "correct": false
+        },
+        {
+          "text": "$1{,}750$ dollars",
+          "correct": false
+        },
+        {
+          "text": "$2{,}650$ dollars",
+          "correct": false
+        }
+      ],
+      "explain": "2,200 − 330 + 120 = 1,990 dollars. Leaving out the benefit gives 1,870; taking it off instead of adding it gives 1,750. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "2200-330+120",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "reasons",
+      "heading": "Why governments tax",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The government of Kestavia (an invented country) must pay for schools and roads. It also wants people to smoke less, burn less coal and buy more home-made goods."
+        },
+        {
+          "type": "text",
+          "text": "A tax is a compulsory payment to the government. Taxes do two jobs at once: they raise money, and they change what people and firms do, because a tax makes something dearer or leaves people with less to spend."
+        },
+        {
+          "type": "text",
+          "text": "Raising revenue. Taxes pay for government spending: public goods such as defence and street lighting, [[merit-good|merit goods]] such as schools and hospitals, and [[state-benefits|state benefits]] such as pensions. See {{lesson:4.2.1}} for where the money goes."
+        },
+        {
+          "type": "text",
+          "text": "Discouraging demerit goods. A tax on cigarettes or alcohol raises their price, so quantity demanded contracts. People consume less, so there are fewer health problems and lower [[external-costs|external costs]] for others. Demand for many demerit goods is price inelastic, so consumption falls only a little, but the tax raises a lot of revenue."
+        },
+        {
+          "type": "text",
+          "text": "Reducing imports. A tax on imports (a tariff or import duty) raises their price in the home country, so buyers switch to goods made at home. Spending on imports falls and home producers sell more. Tariffs are taught in {{lesson:6.2.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Redistributing income. Taxes that take a bigger share of high incomes, with the revenue spent on benefits for low-income households, narrow the gap between rich and poor."
+        },
+        {
+          "type": "text",
+          "text": "Influencing [[total-demand|total demand]]. Higher income taxes leave households with less disposable income, so they spend less, so total demand falls. Governments do this when prices are rising too fast, and cut taxes to raise spending in a recession. This is fiscal policy, in {{lesson:4.2.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Encouraging [[environmental-sustainability|environmental sustainability]]. A tax on pollution or on using up resources, such as coal, landfill or plastic, raises its cost. Firms and households switch to cleaner methods and products, and the revenue can pay for renewable energy or recycling."
+        },
+        {
+          "type": "example",
+          "id": "ex-reasons-plastic",
+          "question": "Explain two reasons why a government may put a tax on single-use plastic bags. [4]",
+          "steps": [
+            "Identify a reason in the syllabus's words (1 mark), then develop it with a short chain (1 mark).",
+            "Give a second reason that is a different idea, and develop it too."
+          ],
+          "answer": "One reason is to encourage environmental sustainability. The tax raises the price of each bag, so shoppers use fewer bags and bring their own, so less plastic ends up as litter or in landfill. A second reason is to raise revenue. Shoppers who still buy bags pay the tax, so the government has money to spend, for example on cleaning beaches or on recycling.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "environmental sustainability: price of bags rises, fewer bags used, less litter or landfill; raise revenue: those still buying pay the tax, money to spend on cleaning or recycling",
+            "requires": [
+              "environmental sustainability",
+              "raises the price",
+              "fewer bags",
+              [
+                "litter",
+                "landfill"
+              ],
+              "raise revenue",
+              [
+                "money to spend",
+                "recycling"
+              ]
+            ],
+            "forbids": [
+              "shifts the demand curve",
+              "increase in demand"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reasons-budget",
+          "prompt": "Kestavia's budget makes the four tax changes below. Which reason for taxation is change 2 mainly aimed at?\n\n$\\begin{array}{c|l} \\text{Change} & \\text{What the government does} \\\\ \\hline 1 & \\text{Import duty on foreign bicycles up from 5\\% to 20\\%} \\\\ 2 & \\text{Every income tax rate up; spending unchanged; prices rising fast} \\\\ 3 & \\text{A tax on each tonne of coal burned} \\\\ 4 & \\text{Higher rate on top incomes, paid out to poor families} \\end{array}$",
+          "hint": "Trace change 2 through to its effect on the whole economy, using every detail in its row.",
+          "options": [
+            {
+              "text": "influencing total demand",
+              "correct": true
+            },
+            {
+              "text": "redistributing income",
+              "correct": false
+            },
+            {
+              "text": "reducing imports",
+              "correct": false
+            },
+            {
+              "text": "encouraging environmental sustainability",
+              "correct": false
+            }
+          ],
+          "explain": "Higher rates leave households less to spend, so total demand falls, easing rising prices; none of the money is paid out. Change 4 redistributes income: it takes from high earners and gives to poor families.",
+          "verify": {
+            "kind": "choice",
+            "truth": "influencing total demand"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reasons-spirits",
+          "prompt": "Demand for bottled spirits has a PED of −0.3. The government wants a tax that cuts the quantity bought by 6%. By what percentage must the tax raise the price? Give a whole number.",
+          "hint": "Rearrange the PED formula to make the percentage change in price the subject.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Percentage change in price = percentage change in quantity ÷ PED = −6 ÷ −0.3 = 20%. Multiplying instead (6 × 0.3) gives 1.8%, far too small. Such a big price rise is why taxes on goods like this raise revenue more easily than they cut consumption.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(-6)/(-0.3)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "classify",
+      "heading": "Classifying taxes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ana earns 14,000 dollars a year and Ben earns 80,000. Both pay income tax on what they earn and sales tax when they shop. Which tax hits Ana harder?"
+        },
+        {
+          "type": "definition",
+          "term": "direct tax",
+          "statement": "A tax on income or wealth, paid directly to the government by the person or firm that earns the income or owns the wealth.",
+          "plain": "A tax on what you earn or own, such as income tax."
+        },
+        {
+          "type": "text",
+          "text": "Examples of [[direct-tax|direct taxes]]: income tax on wages, corporation tax on firms' profits, inheritance tax on wealth passed on at death, and taxes on property or wealth."
+        },
+        {
+          "type": "text",
+          "text": "An [[indirect-tax|indirect tax]] is a tax on spending, collected by sellers ({{lesson:2.10.3}}). Examples: sales tax or VAT (value added tax), excise duties on fuel, alcohol and tobacco, and import duties (tariffs)."
+        },
+        {
+          "type": "text",
+          "text": "Kestavia's revenue for one year:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Source} & \\text{Revenue (million dollars)} \\\\ \\hline \\text{Income tax} & 840 \\\\ \\text{Sales tax} & 615 \\\\ \\text{Tax on company profits} & 290 \\\\ \\text{Import duties} & 135 \\\\ \\text{Excise duty on fuel} & 170 \\\\ \\text{Inheritance tax} & 45 \\\\ \\text{Profits of state-owned firms} & 95 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-classify-revenue",
+          "question": "Using Kestavia's revenue table, calculate direct taxes as a percentage of total tax revenue. Give your answer to 1 decimal place. [2]",
+          "steps": [
+            "Sort the taxes. Direct, on income and wealth: income tax, tax on company profits and inheritance tax. Indirect, on spending: sales tax, import duties and excise duty on fuel.",
+            "Leave out the profits of state-owned firms. They are government revenue, but not a tax.",
+            "Direct taxes $= 840 + 290 + 45 = 1175$ million dollars. Total tax revenue $= 1175 + 615 + 135 + 170 = 2095$ million dollars.",
+            "Share $= 1175 \\div 2095 \\times 100 = 56.08\\ldots$, so 56.1% to 1 decimal place. Putting the 95 million into the total gives 53.7%, which is wrong."
+          ],
+          "answer": "$\\text{Direct taxes as a share of tax revenue} \\approx 56.1\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(840+290+45)/(840+615+290+135+170+45)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Taxes are also classified as [[progressive-tax|progressive]], [[proportional-tax|proportional]] or [[regressive-tax|regressive]], by how the share of income they take changes as income rises. Always compare percentages of income, never the amounts paid."
+        },
+        {
+          "type": "definition",
+          "term": "progressive tax",
+          "statement": "A tax that takes a higher percentage of income as income rises.",
+          "plain": "High earners pay a bigger share of their income, not just more dollars."
+        },
+        {
+          "type": "definition",
+          "term": "proportional tax",
+          "statement": "A tax that takes the same percentage of income at every level of income.",
+          "plain": "A flat rate: everyone pays, say, 15% of what they earn."
+        },
+        {
+          "type": "definition",
+          "term": "regressive tax",
+          "statement": "A tax that takes a higher percentage of income from people on low incomes than from people on high incomes.",
+          "plain": "The share of income paid falls as income rises, even if the rich pay more dollars."
+        },
+        {
+          "type": "text",
+          "text": "Income tax is usually progressive. The first slice of income is often tax-free (a tax-free allowance), and higher slices are taxed at higher rates. So the percentage of a whole income paid in tax rises as income rises."
+        },
+        {
+          "type": "text",
+          "text": "Indirect taxes are usually regressive. Low-income households spend almost all their income, while high-income households save more of theirs. A sales tax charged at one rate on spending therefore takes a bigger share of a low income."
+        },
+        {
+          "type": "text",
+          "text": "Tax paid by three workers under three different taxes:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Yearly income (dollars)} & 14{,}000 & 32{,}000 & 80{,}000 \\\\ \\hline \\text{Tax X paid (dollars)} & 700 & 3{,}840 & 16{,}000 \\\\ \\text{Tax Y paid (dollars)} & 2{,}100 & 4{,}800 & 12{,}000 \\\\ \\text{Tax Z paid (dollars)} & 1{,}820 & 2{,}880 & 5{,}200 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-classify-table",
+          "question": "Using the table of taxes X, Y and Z, classify each tax as progressive, proportional or regressive. [3]",
+          "steps": [
+            "Tax X: $700 \\div 14000 = 5\\%$, $3840 \\div 32000 = 12\\%$, $16000 \\div 80000 = 20\\%$.",
+            "Tax Y: $2100 \\div 14000 = 15\\%$, and 15% at the other two incomes as well.",
+            "Tax Z: $1820 \\div 14000 = 13\\%$, $2880 \\div 32000 = 9\\%$, $5200 \\div 80000 = 6.5\\%$."
+          ],
+          "answer": "Tax X takes 5%, 12% and 20% of the three incomes, a percentage that rises with income, so it is progressive. Tax Y takes 15% of every income, so it is proportional. Tax Z takes 13%, 9% and 6.5%, a percentage that falls as income rises, so it is regressive, even though the highest earner pays the most dollars.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "X 5%, 12%, 20%: progressive; Y 15% at all incomes: proportional; Z 13%, 9%, 6.5%: regressive although the rich pay most dollars",
+            "requires": [
+              "20%",
+              "progressive",
+              "15%",
+              "proportional",
+              "6.5%",
+              "regressive",
+              "most dollars"
+            ],
+            "forbids": [
+              "Z is progressive",
+              "X is regressive",
+              "Y is progressive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-pair",
+          "prompt": "A tax takes these amounts from two workers. Which statement is correct?\n\n$\\begin{array}{l|c|c} \\text{Worker} & \\text{Yearly income (dollars)} & \\text{Tax paid (dollars)} \\\\ \\hline \\text{Sam} & 11{,}000 & 330 \\\\ \\text{Tia} & 66{,}000 & 990 \\end{array}$",
+          "hint": "Work out each worker's tax as a percentage of their own income.",
+          "options": [
+            {
+              "text": "it is regressive: Sam pays 3% of income and Tia 1.5%",
+              "correct": true
+            },
+            {
+              "text": "it is progressive: Tia pays three times as many dollars",
+              "correct": false
+            },
+            {
+              "text": "it is regressive: Sam pays 3% of income and Tia 0.5%",
+              "correct": false
+            },
+            {
+              "text": "it is proportional: the tax paid rises as income rises",
+              "correct": false
+            }
+          ],
+          "explain": "Sam: 330 ÷ 11,000 = 3%. Tia: 990 ÷ 66,000 = 1.5%. The share falls as income rises, so it is regressive. More dollars alone proves nothing; 0.5% divides Sam's 330 by Tia's income.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is regressive: Sam pays 3% of income and Tia 1.5%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-flat",
+          "prompt": "Under a proportional income tax, a worker earning 26,000 dollars a year pays 4,940 dollars. How much does a worker earning 41,000 dollars a year pay? Give a whole number of dollars.",
+          "hint": "Find the rate the first worker pays as a fraction of income, then apply it to the second.",
+          "answer": {
+            "value": 7790,
+            "tolerance": 0
+          },
+          "explain": "A proportional tax takes the same share of every income: 4,940 ÷ 26,000 = 0.19, so the rate is 19%. Then 0.19 × 41,000 = 7,790 dollars. Charging both workers the same 4,940 dollars would make the tax regressive, not proportional.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4940/26000*41000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-classify-bands",
+          "prompt": "Kestavia's income tax has the bands below. Pia earns 54,000 dollars a year. What percentage of her whole income does she pay in income tax? Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c} \\text{Slice of yearly income (dollars)} & \\text{Tax rate} \\\\ \\hline \\text{First } 9{,}000 & 0\\% \\\\ \\text{Next } 27{,}000 \\text{ (up to } 36{,}000\\text{)} & 15\\% \\\\ \\text{Everything above } 36{,}000 & 40\\% \\end{array}$",
+          "hint": "Tax each slice at its own rate, add the slices, then divide by her whole income.",
+          "answer": {
+            "value": 20.8,
+            "tolerance": 0
+          },
+          "explain": "Tax = 0.15 × 27,000 + 0.40 × 18,000 = 4,050 + 7,200 = 11,250 dollars, and 11,250 ÷ 54,000 × 100 = 20.83…, so 20.8%. Taxing all 45,000 above the first 9,000 at 40% gives 33.3%. Only her top slice pays 40%. On 36,000 the share would be about 11%, so the share rises with income: the tax is progressive.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.15*(36000-9000)+0.40*(54000-36000))/54000*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "heading": "Who a tax affects",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Kestavia raises its sales tax from 12% to 15% and its income tax rate from 20% to 25%. Shoppers, workers, firms and the government all feel it, in different ways."
+        },
+        {
+          "type": "text",
+          "text": "Consumers. Indirect taxes raise prices, so the same income buys less. Low-income households lose the most as a share of their income. Direct taxes cut disposable income, so households spend less."
+        },
+        {
+          "type": "text",
+          "text": "Workers. Income tax cuts take-home pay. A higher rate lowers the reward for extra hours or a promotion, so some work less, though others work more to keep their income. When households spend less, firms need fewer workers."
+        },
+        {
+          "type": "text",
+          "text": "Producers/firms. Corporation tax takes part of their profit, leaving less to invest or pay to owners. Indirect taxes raise prices, so firms sell less; when demand is price elastic, firms absorb more of the tax themselves. Firms also spend time and money collecting sales tax."
+        },
+        {
+          "type": "text",
+          "text": "The government. Taxes pay for its spending, but revenue rises by less than planned if people buy less, work less or move abroad, or use tax avoidance (legal ways to pay less) or evasion (illegally not paying)."
+        },
+        {
+          "type": "text",
+          "text": "The economy. Higher taxes reduce total demand, which can slow inflation but also cut output and jobs. Progressive taxes make incomes more equal; regressive ones make them less equal. Taxes on pollution help the environment, but high taxes on profits and incomes may discourage investment and enterprise, slowing growth."
+        },
+        {
+          "type": "example",
+          "id": "ex-impact-disposable",
+          "question": "Mira earns 3,000 dollars a month. The first 800 dollars are tax-free and the rest is taxed at 20%. The rate rises to 25%. She pays no other deductions and receives no benefits. Calculate the percentage change in her disposable income. Give your answer to 1 decimal place. [3]",
+          "steps": [
+            "Taxable income is the part above the allowance: $3000 - 800 = 2200$ dollars.",
+            "Before: tax $= 0.20 \\times 2200 = 440$, so disposable income $= 3000 - 440 = 2560$ dollars.",
+            "After: tax $= 0.25 \\times 2200 = 550$, so disposable income $= 3000 - 550 = 2450$ dollars.",
+            "Percentage change $= (2450 - 2560) \\div 2560 \\times 100 = -4.296\\ldots$, so −4.3% to 1 decimal place.",
+            "Check: the base is her old disposable income. Dividing the 110-dollar fall by her 3,000-dollar income gives 3.7%, which is wrong."
+          ],
+          "answer": "$\\text{Change in disposable income} \\approx -4.3\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((3000-0.25*(3000-800))-(3000-0.20*(3000-800)))/(3000-0.20*(3000-800))*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-impact-promotion",
+          "prompt": "Dana earns 55,000 dollars a year. A promotion would raise her pay to 65,000 dollars. Which tax change is most likely to make the promotion less attractive to her?",
+          "hint": "Compare the extra take-home pay the promotion gives before and after each change.",
+          "options": [
+            {
+              "text": "a higher income tax rate on income above 60,000 dollars",
+              "correct": true
+            },
+            {
+              "text": "a lower tax-free allowance for every taxpayer",
+              "correct": false
+            },
+            {
+              "text": "a higher tax on her employer's profits",
+              "correct": false
+            },
+            {
+              "text": "a higher income tax rate on income up to 40,000 dollars",
+              "correct": false
+            }
+          ],
+          "explain": "A higher rate above 60,000 dollars takes more of the last 5,000 of her rise, so she keeps less of it. A higher rate on income up to 40,000, or a lower allowance, takes the same extra dollars from her at 55,000 or at 65,000, so the gain from the promotion doesn't change. A tax on her employer's profits doesn't fall on her pay.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a higher income tax rate on income above 60,000 dollars"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-impact-analyse",
+          "question": "Analyse how raising the tax-free allowance of income tax may affect low-income workers and the government. [6]",
+          "steps": [
+            "Plan chains for two groups: low-income workers (more disposable income, a stronger reason to work) and the government (less revenue, some of it won back).",
+            "Write one link per sentence: Analyse marks are given for each developed link."
+          ],
+          "answer": "Raising the tax-free allowance means a larger slice of each worker's income is not taxed, so taxpayers pay less income tax. The dollars saved are a bigger percentage of a low income than of a high one, so the tax becomes more progressive. Low-income workers' disposable income rises, so they can spend more on food, rent and transport. Some low earners now pay no income tax at all, so taking a job or working extra hours pays more, which may draw more people into work. For the government, income tax revenue falls, so it has less to spend on services such as schools, or must borrow more. Some of the loss comes back as workers spend more and pay more sales tax.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "less income tax paid; saving a bigger share of low incomes, more progressive; disposable income rises, spend more; working pays more, more people work; government revenue falls, less to spend or borrow more; some back through sales tax and more workers",
+            "requires": [
+              "pay less income tax",
+              "bigger percentage of a low income",
+              "more progressive",
+              "disposable income rises",
+              "spend more",
+              [
+                "taking a job",
+                "working extra hours"
+              ],
+              "revenue falls",
+              [
+                "borrow more",
+                "less to spend"
+              ],
+              "sales tax"
+            ],
+            "forbids": [
+              "more regressive",
+              "revenue rises",
+              "disposable income falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-impact-allowance",
+          "prompt": "Mira's tax-free allowance rises instead, while her rate stays at 20%. By how much does her disposable income change?\n\n$\\begin{array}{l|c} \\text{Monthly income} & 3{,}000 \\text{ dollars} \\\\ \\hline \\text{Allowance before} & 800 \\text{ dollars} \\\\ \\text{Allowance after} & 1{,}000 \\text{ dollars} \\\\ \\text{Tax rate above the allowance} & 20\\% \\end{array}$",
+          "hint": "Work out her disposable income before and after, then the percentage change from the old value.",
+          "options": [
+            {
+              "text": "it rises by 1.6%",
+              "correct": true
+            },
+            {
+              "text": "it rises by 1.3%",
+              "correct": false
+            },
+            {
+              "text": "it rises by 1.5%",
+              "correct": false
+            },
+            {
+              "text": "it rises by 25%",
+              "correct": false
+            }
+          ],
+          "explain": "Before: 3,000 − 0.2 × 2,200 = 2,560 dollars. After: 3,000 − 0.2 × 2,000 = 2,600. The rise is 40 ÷ 2,560 × 100 = 1.56…, so 1.6%. Dividing by 3,000 gives 1.3%, by 2,600 gives 1.5%; 25% is the allowance's own rise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises by 1.6%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether a tax, or a change in one, is a good idea or will work. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
+        },
+        {
+          "type": "text",
+          "text": "For higher taxes. More revenue for public services, fewer demerit goods and less pollution, more equal incomes (if progressive), lower total demand when prices rise fast."
+        },
+        {
+          "type": "text",
+          "text": "Against. Less reward for working and investing, less spending and fewer jobs, a heavy burden on the poor (if regressive), and avoidance, evasion and firms moving abroad."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. Which tax it is. How big the change is and how high the rate already is. How price elastic the demand for the taxed good is, and how easily workers and firms can respond."
+        },
+        {
+          "type": "text",
+          "text": "Also: the state of the economy (a rise in a recession costs more jobs), how the revenue is spent, and time, since people and firms adjust more in the long run."
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-sales-cut",
+          "prompt": "Kestavia cuts its sales tax from 15% to 10%. Each household's spending on taxed goods, before tax, stays the same. Which household gains more as a percentage of its income?\n\n$\\begin{array}{l|c|c} \\text{Household} & \\text{Yearly income (dollars)} & \\text{Spending on taxed goods (dollars)} \\\\ \\hline \\text{A} & 10{,}000 & 8{,}200 \\\\ \\text{B} & 50{,}000 & 26{,}000 \\end{array}$",
+          "hint": "Work out each household's tax saving in dollars, then as a percentage of its income.",
+          "options": [
+            {
+              "text": "household A, by 4.1% of income against 2.6%",
+              "correct": true
+            },
+            {
+              "text": "household B, as it saves 1,300 dollars against 410",
+              "correct": false
+            },
+            {
+              "text": "household A, by 12.3% of income against 7.8%",
+              "correct": false
+            },
+            {
+              "text": "neither, as each saves 5 percentage points of tax",
+              "correct": false
+            }
+          ],
+          "explain": "Each saves 5% of its spending: A saves 410 dollars, 4.1% of 10,000; B saves 1,300, 2.6% of 50,000. B saves more dollars, but A gains the bigger share. 12.3% and 7.8% are the shares paid before the cut.",
+          "verify": {
+            "kind": "choice",
+            "truth": "household A, by 4.1% of income against 2.6%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-profits-cut",
+          "prompt": "Kestavia cuts its tax rate on firms' profits, and revenue from the tax rises. By what percentage did firms' taxable profits change? Give a whole number.\n\n$\\begin{array}{l|c|c} & \\text{Tax rate} & \\text{Revenue (million dollars)} \\\\ \\hline \\text{Before} & 30\\% & 900 \\\\ \\text{After} & 25\\% & 960 \\end{array}$",
+          "hint": "Work out taxable profits in each year from the revenue and the rate.",
+          "answer": {
+            "value": 28,
+            "tolerance": 0
+          },
+          "explain": "Taxable profits = revenue ÷ rate: 900 ÷ 0.30 = 3,000 million before and 960 ÷ 0.25 = 3,840 million after, a rise of 840 ÷ 3,000 × 100 = 28%. Revenue itself rose only about 6.7%. A lower rate raised revenue here only because profits grew by more than a fifth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(960/0.25 - 900/0.30)/(900/0.30)*100",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-income-tax",
+          "question": "Discuss whether or not a rise in the rate of income tax will always increase a government's total tax revenue. [8]",
+          "steps": [
+            "Plan. For: each worker pays a bigger share, most keep working, revenue rises. Against: weaker reward for work, avoidance and moving abroad, less spending so less sales tax, a recession. Judgement: the size of the rise and how high the rate already is.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). A higher rate of income tax means each worker pays a larger percentage of the income they earn. Most workers need their wages for food and housing, so they keep working the same hours. The income being taxed hardly changes, so income tax revenue rises. Because income tax is paid by many workers, even a small rise in the rate can raise a large sum for schools and hospitals.\n\nCase against (analysis). However, a higher rate reduces the reward for working, so some people turn down overtime, work part-time or retire early. High earners may move abroad or use tax avoidance, so the income being taxed shrinks. Workers' disposable income falls, so they spend less. Firms sell less, so the government collects less sales tax and less tax on profits. In a recession, the fall in spending costs jobs, and workers who lose their jobs pay no income tax at all.\n\nJudgement (evaluation). It depends on how high the rate already is and how big the rise is. A small rise from a low rate is likely to raise revenue, because few people change how much they work. A large rise from an already high rate may raise little, or even lower total revenue. So a rise usually increases revenue, but not always, and often by less than the government expected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: bigger share of income paid, most keep working, revenue rises; against: weaker reward for work, avoidance or moving abroad, lower disposable income so less spending and less sales tax, recession job losses; judgement: depends on how high the rate already is and the size of the rise",
+            "requires": [
+              "Case for",
+              "larger percentage",
+              "keep working",
+              "revenue rises",
+              "Case against",
+              "reward for working",
+              [
+                "move abroad",
+                "tax avoidance"
+              ],
+              "disposable income falls",
+              "spend less",
+              "sales tax",
+              "recession",
+              "Judgement",
+              "depends on",
+              "how high the rate already is"
+            ],
+            "forbids": [
+              "shifts the demand curve",
+              "always raises revenue",
+              "disposable income rises"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Share of income paid in tax (\\%)} = \\dfrac{\\text{tax paid}}{\\text{income}} \\times 100 \\text{ (compare shares, not amounts, to classify a tax)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Income tax} = \\text{rate} \\times (\\text{income} - \\text{tax-free allowance}) \\text{ (one rate on all income above the allowance)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Progressive: the percentage of income paid in tax rises as income rises. Proportional: the same percentage at every income. Regressive: the percentage falls as income rises, even if high earners pay more dollars."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Direct taxes fall on income and wealth (income tax, corporation tax, inheritance tax) and are paid straight to the government. Indirect taxes fall on spending (sales tax or VAT, excise duties, tariffs) and are collected by sellers; they are usually regressive."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Why tax: to redistribute income, to raise revenue, to cut spending on imports, to protect the environment, to discourage demerit goods, and to influence total demand."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A higher tax rate need not raise revenue in proportion: people may buy less, work less, avoid the tax or move abroad, so the amount being taxed shrinks."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a tax progressive because high earners pay more dollars. Compare the percentage of income paid: a tax can take more dollars from the rich and still be regressive.",
+    "Calling a sales tax at one rate proportional. It is the same percentage of each price, but low-income households spend a bigger share of their income, so it usually takes a bigger share of a low income.",
+    "Putting import duties or excise duties with direct taxes. They are charged on spending, so they are indirect taxes; direct taxes fall on income and wealth.",
+    "Mixing up percentage points and per cent. A rate rising from 20% to 25% is up 5 percentage points, which is a 25% rise in the rate."
+  ],
+  "examTips": [
+    "Explain two reasons … (4 marks): the March 2021 mark scheme gave 1 mark per reason identified and 1 per explanation. Name the reason, then add the \"so\" that develops it.",
+    "Explain the difference between a progressive and a regressive or proportional tax (4 marks): recent mark schemes (March 2020, November 2022) want the percentage of income each takes as income rises, developed for both taxes; one tax alone is capped at 2 or 3 marks.",
+    "Identify two types of tax (2 marks): the November 2023 mark scheme accepted classes (direct, indirect, progressive, proportional, regressive) or named taxes such as income tax or tariffs."
+  ],
+  "readingMinutes": 29
+}

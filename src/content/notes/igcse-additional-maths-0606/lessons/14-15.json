@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.15",
+  "slug": "kinematics-graph-interpretation",
+  "title": "Kinematics graph interpretation",
+  "level": "0606",
+  "topic": 14,
+  "summary": "Five graphs describe one motion: [[displacement|displacement]], [[distance|distance]], [[velocity|velocity]], [[speed|speed]] and [[acceleration|acceleration]], each against time. Gradients take you down the list ($s \\to v \\to a$) and areas take you back up. Exams ask you to draw one graph from another, sketch all three from a formula for $s$, and read distances off them.",
+  "goals": [
+    {
+      "text": "Use gradients to go from a [[displacement-time-graph|displacement–time graph]] to a [[velocity-time-graph|velocity–time graph]], and from velocity to acceleration.",
+      "bullets": [
+        "14.15-s1"
+      ]
+    },
+    {
+      "text": "Use areas under velocity–time and [[acceleration-time-graph|acceleration–time graphs]] to find displacement and change in velocity, including an unknown value from a given distance.",
+      "bullets": [
+        "14.15-s1"
+      ]
+    },
+    {
+      "text": "Draw distance–time and [[speed-time-graph|speed–time graphs]], and tell distance travelled apart from displacement.",
+      "bullets": [
+        "14.15-s1"
+      ]
+    },
+    {
+      "text": "Sketch how $s$, $v$, speed and $a$ change with time for a [[particle|particle]] whose displacement is a cubic in $t$.",
+      "bullets": [
+        "14.15-s1",
+        "14.15-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "14.6",
+    "14.13",
+    "14.14"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "velocity time graph",
+    "displacement time graph",
+    "speed time graph",
+    "area under velocity time graph",
+    "distance travelled from graph",
+    "acceleration time graph"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-velocity-at-time",
+      "prompt": "A particle has displacement $s = t^3 - 4t^2 + 2t$ metres at time $t$ seconds. Find its velocity when $t = 3$.",
+      "hint": "Velocity is the rate of change of displacement: differentiate, then substitute.",
+      "options": [
+        {
+          "text": "$5\\text{ m s}^{-1}$",
+          "correct": true
+        },
+        {
+          "text": "$-3\\text{ m s}^{-1}$",
+          "correct": false
+        },
+        {
+          "text": "$10\\text{ m s}^{-1}$",
+          "correct": false
+        },
+        {
+          "text": "$17\\text{ m s}^{-1}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "diff(t**3 - 4*t**2 + 2*t, t).subs(t, 3)"
+      },
+      "explain": "$v = \\frac{\\mathrm{d}s}{\\mathrm{d}t} = 3t^2 - 8t + 2$, so $v = 27 - 24 + 2 = 5$. Substituting into $s$ gives $-3$; differentiating twice gives the acceleration, $10$. Revise it in {{lesson:14.14}}."
+    },
+    {
+      "type": "check",
+      "id": "before-definite",
+      "prompt": "Evaluate $\\int_1^3 (3t^2 - 2)\\,\\mathrm{d}t$.",
+      "hint": "Integrate, then substitute the upper limit and subtract the value at the lower limit.",
+      "options": [
+        {
+          "text": "$22$",
+          "correct": true
+        },
+        {
+          "text": "$20$",
+          "correct": false
+        },
+        {
+          "text": "$21$",
+          "correct": false
+        },
+        {
+          "text": "$24$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "integrate(3*t**2 - 2, (t, 1, 3))"
+      },
+      "explain": "$\\big[t^3 - 2t\\big]_1^3 = (27 - 6) - (1 - 2) = 21 + 1 = 22$. Dropping the lower limit gives $21$; subtracting $+1$ instead of $-1$ gives $20$. Revise it in {{lesson:14.13}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "gradients-areas",
+      "heading": "Gradients and areas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:14.14}} you differentiated $s$ to get $v$, and $v$ to get $a$. On a graph, a derivative is a gradient. So the gradient of one graph is the height of the next graph down."
+        },
+        {
+          "type": "text",
+          "text": "Going back up, you integrated. On a graph, a [[definite-integral|definite integral]] is an area. So the area under one graph is the change in the graph above it."
+        },
+        {
+          "type": "formula",
+          "tex": "v = \\frac{\\mathrm{d}s}{\\mathrm{d}t} = \\text{gradient of the } s\\text{–}t \\text{ graph}, \\qquad a = \\frac{\\mathrm{d}v}{\\mathrm{d}t} = \\text{gradient of the } v\\text{–}t \\text{ graph}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "s(t_2) - s(t_1) = \\int_{t_1}^{t_2} v\\,\\mathrm{d}t, \\qquad v(t_2) - v(t_1) = \\int_{t_1}^{t_2} a\\,\\mathrm{d}t",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Area below the $t$-axis counts as negative. On a velocity–time graph it is motion in the negative direction, so it reduces the displacement."
+        },
+        {
+          "type": "text",
+          "text": "When a graph is made of straight lines, the gradients are constants and the areas are rectangles, triangles and trapeziums. No calculus is needed: this is how most Paper 1 graph questions run."
+        },
+        {
+          "type": "figure",
+          "id": "14-15-steps-s-v",
+          "alt": "Top: a displacement-time graph made of three straight pieces, from (0, 0) up to (8, 24), level to (14, 24), then down to (30, minus 8), with each gradient written beside its piece: 3, 0 and minus 2. Bottom: the matching velocity-time graph, three horizontal steps: v equals 3 from t equals 0 to 8, v equals 0 from 8 to 14, and v equals minus 2 from 14 to 30, with gaps where the velocity jumps.",
+          "caption": "Each straight piece of the $s$–$t$ graph becomes a horizontal step on the $v$–$t$ graph."
+        },
+        {
+          "type": "example",
+          "id": "ex-steps-velocity",
+          "question": "A cyclist moves along a straight path. Her displacement–time graph is three straight lines joining $(0, 0)$, $(8, 24)$, $(14, 24)$ and $(30, -8)$, with $s$ in metres and $t$ in seconds. Draw the velocity–time graph for $0 \\leqslant t \\leqslant 30$.",
+          "steps": [
+            "The velocity is the gradient of each straight piece, so it is constant on each piece.",
+            "From $t = 0$ to $8$: gradient $= \\frac{24 - 0}{8 - 0} = 3$, so $v = 3$.",
+            "From $t = 8$ to $14$: the line is level, so $v = 0$. She is [[at-rest|at rest]] $24$ m from the start.",
+            "From $t = 14$ to $30$: gradient $= \\frac{-8 - 24}{30 - 14} = \\frac{-32}{16} = -2$, so $v = -2$. She is moving back, past her starting point.",
+            "Draw three horizontal lines at these heights and label $3$ and $-2$ on the $v$-axis. Don't join them with vertical lines: the model has the velocity jumping at $t = 8$ and $t = 14$."
+          ],
+          "answer": "$v = 3$ for $0 < t < 8$, $v = 0$ for $8 < t < 14$, $v = -2$ for $14 < t < 30$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Areas work the same way. On a velocity–time graph, split the region into rectangles, triangles and trapeziums, and add their areas. Exams often turn this round: the distance is given and one height or time on the graph is unknown."
+        },
+        {
+          "type": "example",
+          "id": "ex-trapezium-unknown",
+          "question": "A train leaves a station from rest. It accelerates uniformly for $40$ s to a velocity of $V\\text{ m s}^{-1}$, travels at $V\\text{ m s}^{-1}$ for $100$ s, then decelerates uniformly for $20$ s and stops at the next station, $2.6$ km away. (a) Find $V$. (b) Draw the acceleration–time graph.",
+          "steps": [
+            "Sketch the velocity–time graph: up from $(0, 0)$ to $(40, V)$, level to $(140, V)$, down to $(160, 0)$. It is a trapezium.",
+            "The area is the distance, in metres: $2.6\\text{ km} = 2600\\text{ m}$.",
+            "The parallel sides are the whole time, $160$ s, and the time at constant velocity, $100$ s. The height is $V$. So $\\frac{1}{2}(160 + 100)V = 2600$.",
+            "Solve: $130V = 2600$, so $V = 20$.",
+            "(b) Each acceleration is a gradient of the velocity–time graph. From $0$ to $40$: $\\frac{20}{40} = 0.5$. From $40$ to $140$: $0$. From $140$ to $160$: $\\frac{0 - 20}{20} = -1$.",
+            "Draw three horizontal lines at $a = 0.5$, $0$ and $-1$. The deceleration of $1\\text{ m s}^{-2}$ is an acceleration of $-1\\text{ m s}^{-2}$, so that step goes below the axis."
+          ],
+          "answer": "$V = 20$; $a = 0.5$ for $0 < t < 40$, $a = 0$ for $40 < t < 140$, $a = -1$ for $140 < t < 160$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-area-shapes",
+          "prompt": "A particle's velocity rises uniformly from $4\\text{ m s}^{-1}$ to $10\\text{ m s}^{-1}$ in $6$ s. It then moves at $10\\text{ m s}^{-1}$ for $9$ s, then slows uniformly to rest in $5$ s. Find the distance it travels.",
+          "hint": "Sketch the velocity–time graph and split the area under it into three shapes.",
+          "options": [
+            {
+              "text": "$145\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$157\\text{ m}$",
+              "correct": true
+            },
+            {
+              "text": "$199\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$182\\text{ m}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(4 + t, (t, 0, 6)) + integrate(10, (t, 6, 15)) + integrate(10 - 2*(t - 15), (t, 15, 20))"
+          },
+          "explain": "Trapezium $\\frac{1}{2}(4 + 10) \\times 6 = 42$, rectangle $10 \\times 9 = 90$, triangle $\\frac{1}{2} \\times 5 \\times 10 = 25$: total $157$. Treating the first piece as a triangle from $0$ gives $30 + 90 + 25 = 145$; it starts at $4$, not $0$."
+        },
+        {
+          "type": "text",
+          "text": "An acceleration–time graph works one level down. Its area is the change in velocity, so add the starting velocity to get the velocity itself."
+        },
+        {
+          "type": "check",
+          "id": "check-at-velocity",
+          "prompt": "A particle has velocity $2\\text{ m s}^{-1}$ when $t = 0$. Its acceleration is $3\\text{ m s}^{-2}$ for $0 < t < 4$ and $-1\\text{ m s}^{-2}$ for $4 < t < 10$. Find its velocity, in $\\text{m s}^{-1}$, when $t = 10$, as an exact integer.",
+          "hint": "Find the signed area under the acceleration–time graph, then use the starting velocity.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "2 + integrate(3, (t, 0, 4)) + integrate(-1, (t, 4, 10))",
+            "dp": 0
+          },
+          "explain": "Area $= 3 \\times 4 + (-1) \\times 6 = 12 - 6 = 6$, the change in velocity. So $v = 2 + 6 = 8$. Leaving out the starting velocity gives $6$; adding the area below the axis gives $2 + 18 = 20$."
+        }
+      ]
+    },
+    {
+      "id": "distance-speed",
+      "heading": "Distance–time and speed–time graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Displacement can go down: the particle moves back. Distance travelled can't: every metre moved in either direction adds to it. So a [[distance-time-graph|distance–time graph]] never decreases."
+        },
+        {
+          "type": "text",
+          "text": "Where the displacement–time graph goes down, the distance–time graph goes up just as steeply instead. The two graphs are the same up to the first [[change-of-direction|change of direction]] only when the particle starts at $s = 0$ and moves in the positive direction; otherwise build the distance graph piece by piece."
+        },
+        {
+          "type": "figure",
+          "id": "14-15-steps-distance",
+          "alt": "Two graphs on the same axes for t from 0 to 30 seconds. The displacement-time graph, dashed, goes from (0, 0) up to (8, 24), level to (14, 24), then down to (30, minus 8). The distance-time graph, solid, matches it up to (14, 24), then keeps rising instead of falling, to (30, 56).",
+          "caption": "After $t = 14$ the cyclist moves back, so her displacement falls but her distance keeps rising."
+        },
+        {
+          "type": "example",
+          "id": "ex-distance-graph",
+          "question": "For the cyclist in the first example, draw the distance–time graph and find the total distance she travels.",
+          "steps": [
+            "From $t = 0$ to $8$ she moves $24$ m forwards: distance $24$ at $t = 8$.",
+            "From $t = 8$ to $14$ she is at rest: the distance stays at $24$.",
+            "From $t = 14$ to $30$ her displacement goes from $24$ to $-8$. She moves $24 - (-8) = 32$ m back, so the distance rises by $32$ to $56$.",
+            "Join $(0, 0)$, $(8, 24)$, $(14, 24)$ and $(30, 56)$ with straight lines. The last piece has gradient $\\frac{32}{16} = 2$, her speed."
+          ],
+          "answer": "straight lines joining $(0, 0)$, $(8, 24)$, $(14, 24)$ and $(30, 56)$; total distance $56\\text{ m}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-distance-negative-first",
+          "prompt": "A particle's displacement–time graph is two straight lines joining $(0, 0)$, $(5, -10)$ and $(12, 18)$, with $s$ in metres and $t$ in seconds. Find the total distance it travels.",
+          "hint": "Find the distance moved on each straight piece, whatever its direction, and add.",
+          "options": [
+            {
+              "text": "$18\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$28\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$38\\text{ m}$",
+              "correct": true
+            },
+            {
+              "text": "$8\\text{ m}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "Abs(-10 - 0) + Abs(18 - (-10))"
+          },
+          "explain": "It moves $10$ m back, then from $-10$ to $18$, which is $28$ m forwards: $10 + 28 = 38$. The final displacement, $18$, is not the distance."
+        },
+        {
+          "type": "text",
+          "text": "Speed is the size of the velocity: speed $= |v|$. So the speed–time graph is the velocity–time graph with every part below the $t$-axis reflected in it, as for the graph of a [[modulus|modulus]] in {{lesson:1.4}}."
+        },
+        {
+          "type": "text",
+          "text": "The area under the speed–time graph is the distance travelled. The signed area under the velocity–time graph is the displacement. They differ whenever the particle changes direction."
+        },
+        {
+          "type": "figure",
+          "id": "14-15-v-speed",
+          "alt": "Top: a velocity-time graph, v equals 8 from t equals 0 to 5, then a straight line down through (9, 0) to (11, minus 4), then v equals minus 4 to t equals 16. The areas above the axis are marked 40 and 16; the areas below it are marked 4 and 20. Bottom: the speed-time graph, the same until t equals 9, then the part below the axis reflected upwards: a sharp corner on the axis at t equals 9, up to (11, 4), and level at 4 until t equals 16.",
+          "caption": "Reflect the part below the axis to get speed. The areas give the distance; the signed areas give the displacement."
+        },
+        {
+          "type": "example",
+          "id": "ex-speed-graph",
+          "question": "A particle's velocity–time graph is straight lines joining $(0, 8)$, $(5, 8)$, $(11, -4)$ and $(16, -4)$, with $v$ in $\\text{m s}^{-1}$ and $t$ in seconds. Draw the speed–time graph, and find the distance travelled and the final displacement.",
+          "steps": [
+            "Find where the velocity is $0$. From $t = 5$ to $11$ it falls by $12$ in $6$ s, $2$ each second, so it reaches $0$ after $\\frac{8}{2} = 4$ s, at $t = 9$. The particle changes direction there.",
+            "Reflect the part below the axis: speed $= |v|$ goes from $8$ down to $0$ at $t = 9$, up to $4$ at $t = 11$, then stays at $4$.",
+            "Areas above the axis: rectangle $5 \\times 8 = 40$ and triangle $\\frac{1}{2} \\times 4 \\times 8 = 16$, so $56$ m forwards.",
+            "Areas below the axis: triangle $\\frac{1}{2} \\times 2 \\times 4 = 4$ and rectangle $5 \\times 4 = 20$, so $24$ m back.",
+            "Distance $= 56 + 24 = 80$ m. Displacement $= 56 - 24 = 32$ m."
+          ],
+          "answer": "straight lines joining $(0, 8)$, $(5, 8)$, $(9, 0)$, $(11, 4)$ and $(16, 4)$; distance $80\\text{ m}$, displacement $32\\text{ m}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Using the end time as the base of a triangle. The base is how long that piece lasts: the triangle from $t = 9$ to $t = 11$ has base $2$, not $11$."
+        },
+        {
+          "type": "check",
+          "id": "check-line-distance",
+          "prompt": "A particle moves with [[constant-acceleration|constant acceleration]]. Its velocity–time graph is a straight line from $(0, 9)$ to $(12, -3)$, with $v$ in $\\text{m s}^{-1}$ and $t$ in seconds. Find the distance it travels in the $12$ seconds.",
+          "hint": "Find when the velocity is zero, and work out the area on each side of that time separately.",
+          "options": [
+            {
+              "text": "$36\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$54\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$40.5\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$45\\text{ m}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(Abs(9 - t), (t, 0, 12))"
+          },
+          "explain": "The velocity falls $1$ each second, so it is $0$ at $t = 9$. Areas: $\\frac{1}{2} \\times 9 \\times 9 = 40.5$ above and $\\frac{1}{2} \\times 3 \\times 3 = 4.5$ below, so $45$. Subtracting the part below gives the displacement, $36$."
+        }
+      ]
+    },
+    {
+      "id": "from-a-formula",
+      "heading": "Sketching the graphs from a formula",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When $s$ is given as a polynomial in $t$, find $v$ and $a$ by differentiating, then sketch each graph over the stated times. Mark the start and the end of each graph and every point where it turns or crosses the axis."
+        },
+        {
+          "type": "text",
+          "text": "The graphs line up. Where $v$ changes sign, the $s$–$t$ graph turns at a [[stationary-point|stationary point]] and the particle changes direction. Where $a$ changes sign, the $v$–$t$ graph turns. Where $a > 0$, $v$ is increasing."
+        },
+        {
+          "type": "figure",
+          "id": "14-15-cubic-s-v-a",
+          "alt": "Three graphs for t from 0 to 5 stacked on the same time scale. Top: displacement s equals 2 t cubed minus 15 t squared plus 24 t plus 21, starting at (0, 21), up to a maximum at (1, 32), down to a minimum at (4, 5), up to (5, 16). Middle: velocity v equals 6 t squared minus 30 t plus 24, a U-shaped curve from 24, crossing the t-axis at t equals 1 and t equals 4, lowest at (2.5, minus 13.5), back up to 24 at t equals 5. Bottom: acceleration a equals 12 t minus 30, a straight line from (0, minus 30) through (2.5, 0) to (5, 30). Dashed lines show that s turns where v equals 0, and v is lowest where a equals 0.",
+          "caption": "Each graph's turning points line up with the zeros of the graph below it."
+        },
+        {
+          "type": "example",
+          "id": "ex-cubic-graphs",
+          "question": "A particle moves in a straight line so that its displacement from a fixed point $O$ is $s = 2t^3 - 15t^2 + 24t + 21$ metres at time $t$ seconds, for $0 \\leqslant t \\leqslant 5$. Find $v$ and $a$, and sketch the displacement–time and acceleration–time graphs.",
+          "steps": [
+            "Differentiate: $v = 6t^2 - 30t + 24$ and $a = 12t - 30$.",
+            "Find when the particle is at rest: $6t^2 - 30t + 24 = 6(t^2 - 5t + 4) = 6(t - 1)(t - 4) = 0$, so $t = 1$ or $t = 4$.",
+            "At $t = 1$: $a = -18 < 0$, so $s$ has a maximum, $s = 2 - 15 + 24 + 21 = 32$. At $t = 4$: $a = 18 > 0$, so a minimum, $s = 128 - 240 + 96 + 21 = 5$.",
+            "Ends: at $t = 0$, $s = 21$; at $t = 5$, $s = 250 - 375 + 120 + 21 = 16$. The minimum is above $0$, so the graph never meets the $t$-axis: the particle stays on one side of $O$.",
+            "Sketch $s$: start at $(0, 21)$, rise to the maximum $(1, 32)$, fall to the minimum $(4, 5)$, rise to $(5, 16)$.",
+            "$a = 12t - 30$ is a straight line: from $(0, -30)$, through $(2.5, 0)$, to $(5, 30)$."
+          ],
+          "answer": "$v = 6t^2 - 30t + 24$ and $a = 12t - 30$; s–t: starts at $(0, 21)$, maximum $(1, 32)$, minimum $(4, 5)$, ends at $(5, 16)$; a–t: straight line from $(0, -30)$ to $(5, 30)$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-cubic-min-point",
+          "prompt": "A particle has displacement $s = t^3 - 9t^2 + 15t + 4$ metres at time $t$ seconds, for $0 \\leqslant t \\leqslant 6$. Find the coordinates of the minimum point of its displacement–time graph.",
+          "hint": "Find when the particle is at rest, then use the sign of the acceleration to pick the minimum.",
+          "options": [
+            {
+              "text": "$(1, 11)$",
+              "correct": false
+            },
+            {
+              "text": "$(5, -21)$",
+              "correct": true
+            },
+            {
+              "text": "$(3, -5)$",
+              "correct": false
+            },
+            {
+              "text": "$(5, 0)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solveset(Eq(diff(t**3 - 9*t**2 + 15*t + 4, t), 0), t, Interval(0, 6)).sup, (t**3 - 9*t**2 + 15*t + 4).subs(t, solveset(Eq(diff(t**3 - 9*t**2 + 15*t + 4, t), 0), t, Interval(0, 6)).sup))"
+          },
+          "explain": "$v = 3t^2 - 18t + 15 = 3(t - 1)(t - 5)$, so $v = 0$ at $t = 1$ and $t = 5$. At $t = 5$, $a = 6t - 18 = 12 > 0$, a minimum, with $s = 125 - 225 + 75 + 4 = -21$. $(1, 11)$ is the maximum; $t = 3$ is where $a = 0$, not $v = 0$."
+        },
+        {
+          "type": "text",
+          "text": "For the speed–time graph, reflect the parts of the $v$–$t$ graph below the axis. At each time where $v$ changes sign with $a \\neq 0$, the speed graph meets the $t$-axis in a sharp corner, not a smooth curve."
+        },
+        {
+          "type": "text",
+          "text": "For the distance, split the time at each rest time and add the sizes of the pieces. Each piece is $\\int v\\,\\mathrm{d}t$, which is also the change in $s$, so you can use the values of $s$ you already have."
+        },
+        {
+          "type": "figure",
+          "id": "14-15-cubic-speed",
+          "alt": "Speed-time graph for v equals 6 t squared minus 30 t plus 24, t from 0 to 5. It falls from (0, 24) to a sharp corner on the t-axis at t equals 1, rises to (2.5, 13.5), falls to a sharp corner on the axis at t equals 4, then rises to (5, 24). The middle part is the dashed velocity curve below the axis, lowest at (2.5, minus 13.5), reflected in the t-axis."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-distance",
+          "question": "For the particle in the previous example, sketch the speed–time graph for $0 \\leqslant t \\leqslant 5$ and show that the total distance travelled is $49$ m.",
+          "steps": [
+            "The velocity is $0$ at $t = 1$ and $t = 4$, and negative between them: its lowest value is $v(2.5) = 37.5 - 75 + 24 = -13.5$.",
+            "Speed: from $24$ at $t = 0$ down to $0$ at $t = 1$, up to $13.5$ at $t = 2.5$, down to $0$ at $t = 4$, up to $24$ at $t = 5$. The corners at $t = 1$ and $t = 4$ sit on the axis.",
+            "From $0$ to $1$: $s$ goes from $21$ to $32$, so $11$ m.",
+            "From $1$ to $4$: $s$ goes from $32$ to $5$, so $27$ m back.",
+            "From $4$ to $5$: $s$ goes from $5$ to $16$, so $11$ m.",
+            "Total: $11 + 27 + 11 = 49$ m, as required. (One integral from $0$ to $5$ gives $16 - 21 = -5$, the displacement, not the distance.)"
+          ],
+          "answer": "speed–time graph through $(0, 24)$, $(1, 0)$, $(2.5, 13.5)$, $(4, 0)$ and $(5, 24)$; total distance $49\\text{ m}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 a calculator can evaluate each integral, but you still find the rest times first and write the split integrals down."
+        },
+        {
+          "type": "check",
+          "id": "check-quadratic-v-distance",
+          "prompt": "A particle has velocity $v = t^2 - 6t + 8\\text{ m s}^{-1}$ at time $t$ seconds. Find the exact distance it travels from $t = 0$ to $t = 5$.",
+          "hint": "Find every time in the interval when $v = 0$. Integrate between them and add the sizes.",
+          "options": [
+            {
+              "text": "$\\frac{20}{3}\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$8\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{28}{3}\\text{ m}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{16}{3}\\text{ m}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(Abs(t**2 - 6*t + 8), (t, 0, 5))"
+          },
+          "explain": "$v = (t - 2)(t - 4)$. The pieces are $\\frac{20}{3}$, $-\\frac{4}{3}$ and $\\frac{4}{3}$, so the distance is $\\frac{20}{3} + \\frac{4}{3} + \\frac{4}{3} = \\frac{28}{3}$. One integral from $0$ to $5$ gives $\\frac{20}{3}$; stopping at $t = 4$ gives $8$."
+        },
+        {
+          "type": "text",
+          "text": "Papers often give $s$ in factors. A squared factor $(t - p)^2$, with $t - p$ not a factor of what is left, makes the $s$–$t$ graph touch the $t$-axis at $t = p$: there $s = 0$ and $v = 0$, so when $p$ is inside the time interval the particle stops at $O$ and turns back. Count that rest time when you split the distance."
+        },
+        {
+          "type": "check",
+          "id": "check-touch-distance",
+          "prompt": "A particle has displacement $s = (t - 2)^2(11 - t)$ metres from a fixed point $O$ at time $t$ seconds, for $0 \\leqslant t \\leqslant 11$. Find the total distance it travels.",
+          "hint": "Differentiate (expand first or use the product rule), find every rest time in the interval, then add the distances between them.",
+          "options": [
+            {
+              "text": "$172\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$260\\text{ m}$",
+              "correct": true
+            },
+            {
+              "text": "$44\\text{ m}$",
+              "correct": false
+            },
+            {
+              "text": "$152\\text{ m}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(Abs(diff((t - 2)**2*(11 - t), t)), (t, 0, 11))"
+          },
+          "explain": "$v = 3(t - 2)(8 - t)$, so it rests at $t = 2$ and $t = 8$. $s$ goes $44 \\to 0 \\to 108 \\to 0$: $44 + 108 + 108 = 260$. Missing the rest at $t = 2$ (where it touches $O$) gives $64 + 108 = 172$; stopping at $t = 8$ gives $152$; $44$ is the size of the displacement."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Gradients go down: the gradient of the displacement–time graph is the velocity $v$, and the gradient of the velocity–time graph is the acceleration $a$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Areas go up: the signed area under a velocity–time graph between two times is the change in displacement (area below the $t$-axis counts as negative); the signed area under an acceleration–time graph is the change in velocity.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Speed $= |v|$: the speed–time graph is the velocity–time graph with the parts below the $t$-axis reflected in it, and the area under it is the distance travelled.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Distance travelled never decreases. Find it by splitting the time wherever $v = 0$ and adding the sizes of the pieces; one integral across a change of direction gives the displacement instead.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "From $s$ as a polynomial in $t$: where $v = 0$ and $a \\neq 0$ the displacement–time graph turns (maximum if $a < 0$, minimum if $a > 0$); where $a$ changes sign the velocity–time graph turns.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Integrating $v$ across a time when the particle changes direction and calling it the distance. That gives the displacement: split at every time where $v$ changes sign and add the sizes of the parts.",
+    "Giving a speed or a distance as a negative number. Speed is $|v|$ and distance only grows, so both are positive (or zero).",
+    "Writing a deceleration as a positive acceleration. A line sloping down on a velocity–time graph has a negative gradient, so the acceleration is negative.",
+    "Joining the steps of a velocity–time graph with solid vertical lines when it comes from a straight-line displacement–time graph. Draw each horizontal piece and leave the jumps open.",
+    "Differentiating a product such as $(t + 1)(t - 3)^2$ one bracket at a time. Expand first, or use the product rule."
+  ],
+  "examTips": [
+    "**Sketch** a displacement–time graph from a formula: mark its value at the first and last times, each maximum and minimum with both coordinates, and any point where it meets the $t$-axis. Draw only over the times the question gives.",
+    "**Show that** a distance equals a given value: write the rest times, each piece's distance and the sum. The answer is given, so the marks are for that working.",
+    "When you draw a velocity–time graph from straight lines, label each velocity on the $v$-axis and each time on the $t$-axis. The marks are for the values, not only the shape."
+  ],
+  "readingMinutes": 24
+}

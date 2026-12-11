@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "6.3",
+  "slug": "artificial-intelligence",
+  "title": "Artificial intelligence",
+  "level": "0478",
+  "topic": 6,
+  "summary": "[[artificial-intelligence|Artificial intelligence (AI)]] makes computers simulate intelligent behaviour: they collect data, use rules to reason with it, and some can learn and adapt. Paper 1 asks you to describe AI, explain how an [[expert-system|expert system]] reaches a conclusion, and explain how [[machine-learning|machine learning]] lets a system improve.",
+  "goals": [
+    {
+      "text": "Describe what AI is and its main characteristics: data, rules for using the data, reasoning and, in some systems, learning and adapting.",
+      "bullets": [
+        "6.3-1",
+        "6.3-2"
+      ]
+    },
+    {
+      "text": "Name the four components of an expert system and explain how they work together to reach a conclusion.",
+      "bullets": [
+        "6.3-3"
+      ]
+    },
+    {
+      "text": "Apply an expert system's rules to a user's answers to find its next question or its conclusion.",
+      "bullets": [
+        "6.3-3"
+      ]
+    },
+    {
+      "text": "Explain what machine learning is and how it lets a system improve its own decisions.",
+      "bullets": [
+        "6.3-2",
+        "6.3-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.2.3",
+    "6.1",
+    "6.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is artificial intelligence",
+    "characteristics of AI",
+    "expert system components",
+    "inference engine knowledge base rule base",
+    "what is machine learning",
+    "AI IGCSE computer science"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-robot-no-ai",
+      "prompt": "A car factory's welding arm, moved by electric motors, makes the same welds on every car body. It follows a program that engineers change when a new model arrives, and it never changes its own program. Is it a [[robot|robot]]?",
+      "hint": "Go through the arm's body, its electrical parts and its program, one characteristic at a time.",
+      "options": [
+        {
+          "text": "yes: it has the three characteristics, and a robot needs no AI",
+          "correct": true
+        },
+        {
+          "text": "no: it never changes its own program, so it has no AI",
+          "correct": false
+        },
+        {
+          "text": "no: it needs engineers to change its program, so it is not automatic",
+          "correct": false
+        },
+        {
+          "text": "yes: making exactly the same welds every time needs AI",
+          "correct": false
+        }
+      ],
+      "explain": "The arm has a framework with moving parts, electrical components such as its motors, and a program that can be changed, so it is a robot. AI is not one of the three characteristics: a robot that only follows its program is still a robot. Engineers changing the program is what being programmable means, and the arm still welds with nobody guiding it. Revise it in {{lesson:6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "yes: it has the three characteristics, and a robot needs no AI"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sensor-reading",
+      "prompt": "A [[sensor|sensor]] in a fish tank measures the water temperature every few seconds. What does it do with each reading?",
+      "hint": "A sensor is an input device.",
+      "options": [
+        {
+          "text": "sends it to the microprocessor",
+          "correct": true
+        },
+        {
+          "text": "decides whether the heater should switch on",
+          "correct": false
+        },
+        {
+          "text": "switches the heater on or off",
+          "correct": false
+        }
+      ],
+      "explain": "A sensor measures and sends its data on. Deciding is the [[microprocessor|microprocessor]]'s job, and switching the heater is done by an actuator. Revise it in {{lesson:3.2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "sends it to the microprocessor"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-ai",
+      "heading": "What AI is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chess app that beats you has no brain. It stores data about the board, follows rules about which positions are good, and works out the move most likely to win. To you, it looks intelligent."
+        },
+        {
+          "type": "definition",
+          "term": "artificial intelligence (AI)",
+          "statement": "The branch of computer science that deals with making computers simulate intelligent behaviour, such as reasoning, making decisions and learning.",
+          "plain": "Getting computers to act as if they can think."
+        },
+        {
+          "type": "text",
+          "text": "[[artificial-intelligence|AI]] is software. It can run on a phone, a laptop or a server, as well as inside a [[robot|robot]] ({{lesson:6.2}}). A system can use AI without being a robot, and a robot can work without AI."
+        },
+        {
+          "type": "text",
+          "text": "Characteristics. The syllabus lists four. The first three describe every AI system; the fourth is found only in some."
+        },
+        {
+          "type": "text",
+          "text": "Collection of data. The system collects and stores data about its task, such as positions from thousands of chess games."
+        },
+        {
+          "type": "text",
+          "text": "Rules for using the data. It has rules that say how the data is used, such as \"the side with more pieces left is usually winning\"."
+        },
+        {
+          "type": "text",
+          "text": "Ability to reason. It applies the rules to the data to reach conclusions and make decisions that nobody wrote down for it, such as choosing a move in a position it has never seen."
+        },
+        {
+          "type": "text",
+          "text": "Ability to learn and adapt (some AI). It changes its own rules or data from experience, so it improves over time. A chess app might stop playing an opening it keeps losing with. This is machine learning, taught below."
+        },
+        {
+          "type": "example",
+          "id": "ex-ai-characteristics",
+          "question": "A sports centre's website has a chatbot that uses AI to answer members' questions about classes and bookings. Describe three characteristics of AI, using the chatbot as an example. [3]",
+          "steps": [
+            "Collection of data: class timetables, prices and the questions members type.",
+            "Rules for using the data: key words in a question are matched to a stored topic.",
+            "Ability to reason: it decides on the best reply to a question it has not seen before."
+          ],
+          "answer": "It collects and stores data, such as the class timetables, the prices and the questions members have typed. It has rules for using that data, such as matching the key words in a question to a stored topic. It can reason, using the data and the rules to decide on the best reply to a question it has never been asked before.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "collects data about classes and members' questions; rules for using the data such as matching key words; reasons to choose the best reply",
+            "requires": [
+              [
+                "collects and stores data",
+                "collects data"
+              ],
+              "rules for using that data",
+              "reason"
+            ],
+            "forbids": [
+              "thinks like a human",
+              "is a robot"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-satnav-reason",
+          "prompt": "A sat-nav app stores a map of roads with their lengths and speed limits. A road ahead closes, and the app works out a new route using its stored rules. Which characteristic of AI is the app showing when it works out the new route?",
+          "hint": "Match what the app does at that moment to what each characteristic means.",
+          "options": [
+            {
+              "text": "the ability to reason",
+              "correct": true
+            },
+            {
+              "text": "the ability to learn and adapt",
+              "correct": false
+            },
+            {
+              "text": "the collection of data",
+              "correct": false
+            },
+            {
+              "text": "the rules for using the data",
+              "correct": false
+            }
+          ],
+          "explain": "Working out a new conclusion from data and rules is reasoning. The app uses the rules it already has and doesn't change them, so it isn't learning. The map is its data and \"avoid closed roads\" is a rule, but neither is the act of working out the route.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ability to reason"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oven-upgrade",
+          "prompt": "A bakery's oven stores every temperature reading from its sensor and switches its heating element off whenever a reading goes above 220 °C. The bakery wants to give it a characteristic of AI that it does not have yet. Which upgrade does this?",
+          "hint": "First list the characteristics the oven already has, then look for one it lacks.",
+          "options": [
+            {
+              "text": "it lowers its own cut-off temperature after recording which batches came out burnt",
+              "correct": true
+            },
+            {
+              "text": "it stores a humidity reading alongside each temperature reading",
+              "correct": false
+            },
+            {
+              "text": "the head baker changes the stored cut-off temperature to 210 °C",
+              "correct": false
+            },
+            {
+              "text": "it is fitted with a faster fan that spreads the heat more evenly",
+              "correct": false
+            }
+          ],
+          "explain": "Learning and adapting means the system changes its own rules from experience, which is what lowering its own cut-off after recording burnt batches does. The oven already collects and stores data, so storing humidity too is only more data. When the baker changes the value, a person adapts the oven; it doesn't adapt itself. A faster fan is new hardware, not a characteristic of AI.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it lowers its own cut-off temperature after recording which batches came out burnt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expert-systems",
+      "heading": "Expert systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If your houseplant is drooping, an expert at a garden centre asks you questions, compares your answers with what they know, and tells you the likely cause. An [[expert-system|expert system]] does this job on a computer."
+        },
+        {
+          "type": "definition",
+          "term": "expert system",
+          "statement": "An AI system that simulates the knowledge and decision-making of a human expert in one field, such as diagnosing illnesses or faults. It is made up of four components: an interface, a [[knowledge-base|knowledge base]], a [[rule-base|rule base]] and an [[inference-engine|inference engine]].",
+          "plain": "A program that gives advice the way an expert would."
+        },
+        {
+          "type": "text",
+          "text": "Interface. How the user communicates with the system. The user enters data and answers questions through it, and it outputs the questions and the final conclusion or advice."
+        },
+        {
+          "type": "text",
+          "text": "Knowledge base. Stores the facts about the field, usually collected from human experts, such as the symptoms and treatment of each plant problem."
+        },
+        {
+          "type": "text",
+          "text": "Rule base. Stores the rules, usually written IF … THEN …, that link facts to conclusions."
+        },
+        {
+          "type": "text",
+          "text": "Inference engine. The part that reasons. It applies the rules in the rule base to the user's answers and to the facts stored in the knowledge base. It decides which question to ask next and reaches a conclusion."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-expert-system",
+          "alt": "Block diagram of an expert system. On the left, outside the system, is a rounded box labelled User. A dashed frame labelled Expert system holds four boxes: Interface, Inference engine, Knowledge base (facts) and Rule base (IF–THEN rules). A two-headed arrow labelled answers, questions, advice joins the User and the Interface. A two-headed arrow labelled data, questions, conclusion joins the Interface and the Inference engine to its right. The Knowledge base sits above the Inference engine, with an arrow labelled facts pointing down into the Inference engine. The Rule base sits below the Inference engine, with an arrow labelled rules pointing up into the Inference engine.",
+          "caption": "The user only ever deals with the interface. Only the inference engine reasons with the facts and the rules."
+        },
+        {
+          "type": "text",
+          "text": "How it reaches a conclusion. 1. The user enters data, such as the symptoms, through the interface."
+        },
+        {
+          "type": "text",
+          "text": "2. The inference engine searches the knowledge base for facts that match the data."
+        },
+        {
+          "type": "text",
+          "text": "3. It applies the rules in the rule base to those facts and to the user's answers."
+        },
+        {
+          "type": "text",
+          "text": "4. If it needs more information, it decides which question to ask next, based on the answers so far. The interface shows the question, and the user answers it."
+        },
+        {
+          "type": "text",
+          "text": "5. When it has enough data, the inference engine reaches a conclusion, such as a diagnosis. The interface outputs it, usually with advice."
+        },
+        {
+          "type": "example",
+          "id": "ex-plant-expert-system",
+          "question": "A garden centre's website has an expert system that helps customers find out what is wrong with a houseplant. Explain how the expert system works out the problem and gives advice. [5]",
+          "steps": [
+            "The customer types data, such as the symptoms, into the interface.",
+            "The inference engine searches the knowledge base for matching facts.",
+            "The inference engine applies the rules in the rule base.",
+            "The inference engine chooses the next question from the answers given so far.",
+            "A conclusion is reached and output through the interface, with advice."
+          ],
+          "answer": "The customer enters data about the plant, such as its symptoms, through the interface. The inference engine searches the knowledge base for facts that match this data. It applies the IF … THEN rules in the rule base to these facts and the customer's answers. Based on the answers given so far, the inference engine decides which question to ask next, and the interface shows it. When it has enough data, the inference engine reaches a conclusion, and the interface outputs the problem and advice on how to treat it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "data in through the interface; inference engine searches knowledge base; applies rule base; decides next question; reaches conclusion output on interface",
+            "requires": [
+              "interface",
+              "searches the knowledge base",
+              "rule base",
+              [
+                "decides which question",
+                "question to ask next"
+              ],
+              "reaches a conclusion",
+              "outputs"
+            ],
+            "forbids": [
+              "knowledge base decides",
+              "rule base stores the facts",
+              "output device"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Here is part of a made-up rule base for the plant helper. A rule gives its conclusion only when every condition joined by AND is true."
+        },
+        {
+          "type": "text",
+          "text": "Rule 1. IF the leaves are yellow AND the soil is wet THEN the plant is overwatered."
+        },
+        {
+          "type": "text",
+          "text": "Rule 2. IF the leaves are yellow AND the soil is dry THEN the plant is underwatered."
+        },
+        {
+          "type": "text",
+          "text": "Rule 3. IF the leaf tips are brown AND the plant is near a heater THEN the air around it is too dry."
+        },
+        {
+          "type": "text",
+          "text": "Rule 4. IF the stems are pale AND the gaps between the leaves are long THEN the plant gets too little light."
+        },
+        {
+          "type": "check",
+          "id": "check-plant-next-question",
+          "prompt": "A customer's first answer is that the leaves are yellow. Using rules 1 to 4, which is the most useful question for the inference engine to ask next?",
+          "hint": "Find the rules that the first answer matches, then the condition that would decide between them.",
+          "options": [
+            {
+              "text": "Is the soil wet?",
+              "correct": true
+            },
+            {
+              "text": "Are the leaf tips brown?",
+              "correct": false
+            },
+            {
+              "text": "Are the stems pale?",
+              "correct": false
+            },
+            {
+              "text": "Has the plant been overwatered?",
+              "correct": false
+            }
+          ],
+          "explain": "Yellow leaves match the first condition of rules 1 and 2, and the soil decides between them. Rules 3 and 4 don't use leaf colour, so tips or stems don't follow from this answer. \"Overwatered\" is a conclusion the inference engine works out; it doesn't ask the user for it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Is the soil wet?"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plant-conclusion",
+          "prompt": "Another customer answers: the leaves are green, the leaf tips are brown, the plant stands near a heater, and the soil is dry. Using rules 1 to 4, which rules give their conclusion?",
+          "hint": "Test every condition of each rule against the answers.",
+          "options": [
+            {
+              "text": "rule 3 only",
+              "correct": true
+            },
+            {
+              "text": "rule 2 only",
+              "correct": false
+            },
+            {
+              "text": "rules 2 and 3",
+              "correct": false
+            },
+            {
+              "text": "none of the rules",
+              "correct": false
+            }
+          ],
+          "explain": "Only rule 3 has every condition true, so the system concludes that the air is too dry. Rule 2 also needs yellow leaves, so dry soil alone doesn't fire it: \"rules 2 and 3\" comes from checking only one condition of an AND. Green leaves rule out rules 1 and 2, not rule 3.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rule 3 only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-fact",
+          "prompt": "The garden centre's plant expert adds this to the system: mealybugs are small white insects that feed on a plant's sap. Which component of the expert system stores it?",
+          "hint": "Decide what kind of item has been added, then which component stores that kind.",
+          "options": [
+            {
+              "text": "the knowledge base",
+              "correct": true
+            },
+            {
+              "text": "the rule base",
+              "correct": false
+            },
+            {
+              "text": "the inference engine",
+              "correct": false
+            },
+            {
+              "text": "the interface",
+              "correct": false
+            }
+          ],
+          "explain": "It is a fact, with no IF … THEN, so it goes in the knowledge base. A rule such as \"IF there are white fluffy patches on the stems THEN look for mealybugs\" would go in the rule base. The inference engine uses facts and rules but doesn't store them, and the interface handles input and output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the knowledge base"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hiking-correct-answer",
+          "prompt": "A hiking club's expert system suggests a walking route. A student explains how it works: \"The walker enters their fitness and the weather forecast through the interface. The knowledge base then applies its rules to these answers to choose a route.\" Which sentence should replace the second one?",
+          "hint": "Decide which component reasons and which ones only store, then check what each option says it does.",
+          "options": [
+            {
+              "text": "The inference engine applies the rules in the rule base to the facts in the knowledge base to choose a route",
+              "correct": true
+            },
+            {
+              "text": "The rule base applies the rules it stores to the knowledge base's facts to choose a route",
+              "correct": false
+            },
+            {
+              "text": "The interface applies the rules in the rule base to the facts in the knowledge base to choose a route",
+              "correct": false
+            },
+            {
+              "text": "The inference engine stores the rules and the facts about each route so it can choose a route",
+              "correct": false
+            }
+          ],
+          "explain": "Only the inference engine reasons: it applies the rules in the rule base to the facts and the answers. The rule base only stores rules, and the interface only handles input and output, so neither chooses the route. The inference engine stores nothing; the knowledge base and rule base do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The inference engine applies the rules in the rule base to the facts in the knowledge base to choose a route"
+          }
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "heading": "Machine learning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new goalkeeper notices that one striker always shoots low to the left, and starts diving that way. No coach rewrote their training: they changed what they do from experience."
+        },
+        {
+          "type": "definition",
+          "term": "machine learning",
+          "statement": "When a program can automatically change its own processes and/or its data, using the data it collects and the results of its decisions, without a programmer rewriting it.",
+          "plain": "A program that gets better at its job from experience."
+        },
+        {
+          "type": "text",
+          "text": "A fixed program does the same thing until a programmer edits its code. A program with [[machine-learning|machine learning]] updates its own rules or data as it runs, so its decisions can improve. Machine learning is one kind of AI."
+        },
+        {
+          "type": "figure",
+          "id": "6-3-ml-cycle",
+          "alt": "Cycle diagram of machine learning with five rounded boxes joined by arrows in a loop. Box 1, Collect data, at the top, has an arrow down and right to box 2, Find patterns in the data. An arrow points down and left to box 3, Make a decision or prediction. An arrow points left to box 4, Get feedback: was it right or wrong? An arrow points up and left to box 5, Adapt its own rules and data, and an arrow points up and right from box 5 back to box 1.",
+          "caption": "Each pass round the loop gives the program more data and better rules."
+        },
+        {
+          "type": "text",
+          "text": "1. It collects data, such as the user's actions or examples it is trained on. 2. It analyses the data to find patterns. 3. It uses the patterns to make a decision or prediction."
+        },
+        {
+          "type": "text",
+          "text": "4. It gets feedback and stores which decisions were successful and which were not. 5. It adapts its own rules and data, so the next decision is more likely to be right."
+        },
+        {
+          "type": "text",
+          "text": "An expert system can have machine learning too. It can add new facts to its knowledge base, or change its rules, after finding out whether its conclusions were right."
+        },
+        {
+          "type": "example",
+          "id": "ex-spam-filter",
+          "question": "An email service has a spam filter that moves unwanted junk emails (spam) into a spam folder. The filter uses machine learning. Explain how machine learning lets the filter get better over time. [4]",
+          "steps": [
+            "Collects data about emails, including the ones users report as spam.",
+            "Analyses the data to find patterns that are common in spam.",
+            "Stores which of its decisions were successful and unsuccessful, from user feedback.",
+            "Adapts its own rules and data automatically, so later emails are sorted more accurately."
+          ],
+          "answer": "The filter collects data about every email, including the ones users mark as spam and the ones they move out of the spam folder. It analyses this data to find patterns, such as words, links or senders that often appear in spam. Each user action is feedback, so it stores which of its decisions were successful and which were unsuccessful. It then adapts its own rules and data automatically, without a programmer changing the code, so later emails are sorted more accurately.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "collects data on emails and user reports; finds patterns in spam; stores successful and unsuccessful decisions; adapts its own rules and data automatically",
+            "requires": [
+              "collects data",
+              "patterns",
+              [
+                "successful and which were unsuccessful",
+                "successful and unsuccessful"
+              ],
+              "adapts its own rules",
+              "automatically"
+            ],
+            "forbids": [
+              "knowledge base",
+              "programmer rewrites"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spot-ml",
+          "prompt": "Four systems are described. Which one uses machine learning?",
+          "hint": "For each system, ask who or what changes its rules, and when.",
+          "options": [
+            {
+              "text": "a radio app that plays fewer songs of a type you keep skipping",
+              "correct": true
+            },
+            {
+              "text": "a heater that always switches on when the room is below 18 °C",
+              "correct": false
+            },
+            {
+              "text": "a help system whose rules a technician edits every month",
+              "correct": false
+            },
+            {
+              "text": "a chess app that works out its best move from fixed rules",
+              "correct": false
+            }
+          ],
+          "explain": "The radio app uses your skips as feedback and changes its own data about what you like. The chess app reasons, so it is AI, but its rules never change, so it isn't learning. The help system changes only because a person edits it, and the heater follows one fixed rule.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a radio app that plays fewer songs of a type you keep skipping"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-keyboard-marks",
+          "prompt": "A phone keyboard suggests the next word as you type. Asked to explain how the keyboard uses machine learning, a student writes: \"It uses machine learning, so it learns and adapts.\" Which sentence, added to the answer, would earn a mark?",
+          "hint": "A mark needs a detail of how it improves, not a new name for improving.",
+          "options": [
+            {
+              "text": "It stores which suggested words the user picks and suggests them more often",
+              "correct": true
+            },
+            {
+              "text": "It is artificial intelligence, so it can think about what you mean",
+              "correct": false
+            },
+            {
+              "text": "It uses an inference engine to apply its rules to the knowledge base",
+              "correct": false
+            },
+            {
+              "text": "It gets better and better at suggesting words the more it is used",
+              "correct": false
+            }
+          ],
+          "explain": "Storing which suggestions are picked is feedback, and suggesting those words more often adapts its own data. \"Gets better the more it is used\" only repeats the question in new words. The inference engine sentence describes an expert system, and \"think\" is not how AI works.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It stores which suggested words the user picks and suggests them more often"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Expert system: the user enters data and answers questions through the interface. The inference engine applies the IF … THEN rules in the rule base to the facts stored in the knowledge base and to the user's answers, decides the next question and reaches a conclusion, which the interface outputs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Machine learning: a program changes its own processes or data automatically. It collects data, finds patterns, makes decisions, stores which were successful and unsuccessful, and adapts its own rules and data so later decisions improve, with no programmer rewriting it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "AI is the branch of computer science about making computers simulate intelligent behaviour. Every AI system has a collection of data, rules for using that data and the ability to reason; some AI can also learn and adapt."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Expert system components: knowledge base (stores the facts), rule base (stores the IF … THEN rules), inference engine (applies the rules from the rule base to the facts, and reaches conclusions), interface (input and output for the user)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing only \"it learns and adapts\" for machine learning. Say how: it collects data, finds patterns, stores which results were right or wrong, and changes its own rules or data so later decisions improve.",
+    "Repeating the scenario as the answer, such as \"it learns where the obstacles are\" when the question says so. Add what data it collects and what it changes in itself.",
+    "Mixing up the knowledge base and the rule base. The knowledge base stores facts; the rule base stores the IF … THEN rules that link facts to conclusions.",
+    "Saying the interface or the knowledge base makes the decision. Only the inference engine applies the rules to the facts and decides the next question and the conclusion.",
+    "Naming an output device as the way the user gives data to an expert system. The user enters data and answers questions through the interface.",
+    "Describing a robot when asked what AI is. A robot has a mechanical structure and actuators; AI is software that reasons, and either can exist without the other."
+  ],
+  "examTips": [
+    "\"Explain how an expert system operates\" (Paper 1): name all four components and give each a job, in order: data in through the interface; the inference engine searches the knowledge base and applies the rule base; it decides the next question; it reaches a conclusion, output on the interface.",
+    "\"Explain how [a system] can use machine learning\" (Paper 1): tie each point to the scenario: the data it collects, the patterns it finds, the feedback it stores and what it changes in itself. The general definition alone doesn't explain how.",
+    "\"Identify the other components\" of an expert system (Paper 1): read which ones the question already names and give the rest, from interface, knowledge base, rule base and inference engine."
+  ],
+  "readingMinutes": 25
+}

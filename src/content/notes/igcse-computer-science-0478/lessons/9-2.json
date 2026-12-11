@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "9.2",
+  "slug": "sql",
+  "title": "SQL",
+  "level": "0478",
+  "topic": 9,
+  "summary": "[[sql|Structured query language (SQL)]] is how you ask a [[database|database]] [[table|table]] a question: which [[field|fields]] to show, which [[record|records]] to keep, what order to sort them in, or a total or a count. Paper 2 gives you a table and an SQL statement and asks for its output, or asks you to complete a statement yourself.",
+  "goals": [
+    {
+      "text": "Give the output of a SELECT … FROM … WHERE statement on a table you are given, sorted by ORDER BY ascending or descending.",
+      "bullets": [
+        "9.2-1"
+      ]
+    },
+    {
+      "text": "Join two conditions with AND or OR, and choose between them from the wording of a question.",
+      "bullets": [
+        "9.2-1"
+      ]
+    },
+    {
+      "text": "Use SUM to total a numeric field and COUNT to count the records that meet a condition.",
+      "bullets": [
+        "9.2-1"
+      ]
+    },
+    {
+      "text": "Complete an SQL statement so that it shows only the fields and records a question asks for, and find and correct an error in one.",
+      "bullets": [
+        "9.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.5",
+    "8.1.4",
+    "9.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "sql select from where",
+    "sql order by asc desc",
+    "sql sum and count",
+    "complete the sql statement",
+    "output of an sql query",
+    "database query igcse"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-one-record",
+      "prompt": "A sports club keeps a database table of its members, with the fields MemberID, FirstName, Town and Joined. What is one record in this table?",
+      "hint": "Think about whether the answer runs across the table or down it.",
+      "options": [
+        {
+          "text": "everything stored for one member",
+          "correct": true
+        },
+        {
+          "text": "every member's Town",
+          "correct": false
+        },
+        {
+          "text": "the heading MemberID over one column",
+          "correct": false
+        },
+        {
+          "text": "all the rows in the table",
+          "correct": false
+        }
+      ],
+      "explain": "A record is one row: everything stored for one member. Every member's Town is one column, which is a field, and MemberID is the name of a field. All the rows together make the table, which holds many records. Revise it in {{lesson:9.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "everything stored for one member"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-and-or",
+      "prompt": "Score holds 42 and Level holds 3. Which condition is TRUE?",
+      "hint": "Work out each comparison as TRUE or FALSE first, then join the two results.",
+      "options": [
+        {
+          "text": "Score < 40 OR Level >= 3",
+          "correct": true
+        },
+        {
+          "text": "Score > 40 AND Level > 3",
+          "correct": false
+        },
+        {
+          "text": "Score >= 42 AND Level < 3",
+          "correct": false
+        },
+        {
+          "text": "Score <> 42 OR Level <> 3",
+          "correct": false
+        }
+      ],
+      "explain": "Score < 40 is FALSE but Level >= 3 is TRUE, and OR needs only one TRUE side. Level > 3 is FALSE because 3 is not more than 3, so that AND fails. Both sides of the last option are FALSE, since <> means not equal to. Revise it in {{lesson:8.1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Score < 40 OR Level >= 3"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "select-where",
+      "heading": "Choosing and sorting records: SELECT, FROM, WHERE, ORDER BY",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A national park's website keeps its hiking trails in one [[table|table]]. When a walker asks for trails in the North, biggest climb first, the website sends the table a query and shows only the trails that match."
+        },
+        {
+          "type": "definition",
+          "term": "structured query language (SQL)",
+          "statement": "A language for asking questions of the data in a database table. A statement names the fields to show, the table to read, any conditions the records must meet and the order to sort the results in. It can also total a field or count records.",
+          "plain": "A fixed set of keywords for asking a table a question."
+        },
+        {
+          "type": "text",
+          "text": "A query uses its keywords in a fixed order. `SELECT` lists the [[field|fields]] to show, separated by commas; the output shows them in that order. `FROM` names the table."
+        },
+        {
+          "type": "text",
+          "text": "`WHERE` gives a condition, and only the [[record|records]] that meet it are output. Conditions use the [[relational-operator|relational operators]] `=`, `<>` (not equal to), `<`, `<=`, `>` and `>=`."
+        },
+        {
+          "type": "text",
+          "text": "Write a text value in quotation marks, as in `Region = \"North\"`. Numbers, and the Boolean values TRUE and FALSE, have no quotes. A statement ends with a semicolon."
+        },
+        {
+          "type": "text",
+          "text": "`ORDER BY` sorts the output on a field. `ASC` (ascending) puts the smallest number first, or A to Z for text. `DESC` (descending) puts the largest first, or Z to A. With neither word, the sort is ascending. The sort field doesn't have to be one of the fields shown. A statement with no `ORDER BY` isn't sorted: write its output rows in the order the records appear in the table, as mark schemes do."
+        },
+        {
+          "type": "text",
+          "text": "The TRAILS table below is used in this section and the next. ClimbM is the total climb in metres. $\\begin{array}{l|l|l|r|r|l} \\text{TrailID} & \\text{TrailName} & \\text{Region} & \\text{LengthKm} & \\text{ClimbM} & \\text{Circular} \\\\ \\hline \\text{T01} & \\text{Heron Marsh} & \\text{South} & 6 & 45 & \\text{TRUE} \\\\ \\text{T02} & \\text{Crag Steps} & \\text{North} & 11 & 720 & \\text{FALSE} \\\\ \\text{T03} & \\text{Old Quarry} & \\text{East} & 8 & 310 & \\text{TRUE} \\\\ \\text{T04} & \\text{Pine Ridge} & \\text{North} & 14 & 560 & \\text{TRUE} \\\\ \\text{T05} & \\text{Lantern Gorge} & \\text{West} & 9 & 480 & \\text{FALSE} \\\\ \\text{T06} & \\text{Mossy Falls} & \\text{North} & 7 & 190 & \\text{TRUE} \\\\ \\text{T07} & \\text{Saltwind Cliffs} & \\text{South} & 16 & 830 & \\text{FALSE} \\\\ \\text{T08} & \\text{Beacon Top} & \\text{East} & 12 & 645 & \\text{TRUE} \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-north-climb",
+          "sql": "SELECT TrailName, ClimbM\nFROM TRAILS\nWHERE Region = \"North\"\nORDER BY ClimbM DESC;",
+          "caption": "A query on the TRAILS table."
+        },
+        {
+          "type": "example",
+          "id": "ex-north-climb",
+          "question": "Give the output from the SQL statement above, run on the TRAILS table. [3]",
+          "steps": [
+            "FROM: the statement reads the TRAILS table.",
+            "WHERE keeps only the records with Region = \"North\": T02, T04 and T06.",
+            "SELECT shows two fields for each of those records, TrailName then ClimbM. Region is used to choose records but isn't shown.",
+            "ORDER BY ClimbM DESC puts the largest climb first: 720, then 560, then 190.",
+            "Write one row per record, with the fields in the SELECT order."
+          ],
+          "answer": "Crag Steps 720; Pine Ridge 560; Mossy Falls 190",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-north-climb",
+            "setup": "CREATE TABLE TRAILS (TrailID TEXT, TrailName TEXT, Region TEXT, LengthKm INTEGER, ClimbM INTEGER, Circular BOOLEAN);\nINSERT INTO TRAILS VALUES\n('T01', 'Heron Marsh', 'South', 6, 45, TRUE),\n('T02', 'Crag Steps', 'North', 11, 720, FALSE),\n('T03', 'Old Quarry', 'East', 8, 310, TRUE),\n('T04', 'Pine Ridge', 'North', 14, 560, TRUE),\n('T05', 'Lantern Gorge', 'West', 9, 480, FALSE),\n('T06', 'Mossy Falls', 'North', 7, 190, TRUE),\n('T07', 'Saltwind Cliffs', 'South', 16, 830, FALSE),\n('T08', 'Beacon Top', 'East', 12, 645, TRUE);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-low-climb",
+          "sql": "SELECT TrailID, LengthKm\nFROM TRAILS\nWHERE ClimbM < 480\nORDER BY LengthKm;",
+          "caption": "A second query on the TRAILS table."
+        },
+        {
+          "type": "check",
+          "id": "check-low-climb",
+          "prompt": "Which is the output from this second statement, run on the TRAILS table?",
+          "hint": "Find the records that meet the condition first, then sort them on the ORDER BY field.",
+          "options": [
+            {
+              "text": "T01 6, T06 7, T03 8",
+              "correct": true
+            },
+            {
+              "text": "T01 6, T06 7, T03 8, T05 9",
+              "correct": false
+            },
+            {
+              "text": "T01 6, T03 8, T06 7",
+              "correct": false
+            },
+            {
+              "text": "T03 8, T06 7, T01 6",
+              "correct": false
+            }
+          ],
+          "explain": "Climbs below 480 are T01 (45), T03 (310) and T06 (190). ORDER BY with no ASC or DESC is ascending, so 6, 7, 8. T05 climbs exactly 480, which is not less than 480, so adding it reads `<` as `<=`. T01, T03, T06 is the table's order, unsorted, and 8, 7, 6 sorts descending.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-low-climb",
+            "setup": "CREATE TABLE TRAILS (TrailID TEXT, TrailName TEXT, Region TEXT, LengthKm INTEGER, ClimbM INTEGER, Circular BOOLEAN);\nINSERT INTO TRAILS VALUES\n('T01', 'Heron Marsh', 'South', 6, 45, TRUE),\n('T02', 'Crag Steps', 'North', 11, 720, FALSE),\n('T03', 'Old Quarry', 'East', 8, 310, TRUE),\n('T04', 'Pine Ridge', 'North', 14, 560, TRUE),\n('T05', 'Lantern Gorge', 'West', 9, 480, FALSE),\n('T06', 'Mossy Falls', 'North', 7, 190, TRUE),\n('T07', 'Saltwind Cliffs', 'South', 16, 830, FALSE),\n('T08', 'Beacon Top', 'East', 12, 645, TRUE);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-query",
+          "prompt": "A query on the TRAILS table outputs three rows: Saltwind Cliffs, Crag Steps, Beacon Top. Which statement produced it?",
+          "hint": "Run each statement on the table in your head, checking both the records it keeps and their order.",
+          "options": [
+            {
+              "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY ClimbM DESC;",
+              "correct": true
+            },
+            {
+              "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY ClimbM ASC;",
+              "correct": false
+            },
+            {
+              "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY LengthKm DESC;",
+              "correct": false
+            },
+            {
+              "text": "SELECT TrailName FROM TRAILS WHERE LengthKm > 10 ORDER BY ClimbM DESC;",
+              "correct": false
+            }
+          ],
+          "explain": "Climbs over 600 are Crag Steps (720), Saltwind Cliffs (830) and Beacon Top (645), and DESC puts 830 first, then 720, then 645. ASC gives the reverse order. Sorting on LengthKm puts Beacon Top (12) before Crag Steps (11). LengthKm > 10 also keeps Pine Ridge, so it outputs four rows.",
+          "verify": {
+            "kind": "choice",
+            "truth": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY ClimbM DESC;"
+          }
+        }
+      ]
+    },
+    {
+      "id": "and-or",
+      "heading": "Two conditions: AND and OR",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A family wants a circular trail that is 12 km long or less. That is two conditions, and a trail must meet both of them."
+        },
+        {
+          "type": "text",
+          "text": "The [[logical-operator|logical operators]] join two conditions. With `AND`, a record is output only when both conditions are true. With `OR`, it is output when at least one is true, including when both are."
+        },
+        {
+          "type": "text",
+          "text": "Write each condition in full, with its own field name and operator. Trails in the North or the East need `WHERE Region = \"North\" OR Region = \"East\"`."
+        },
+        {
+          "type": "text",
+          "text": "Decide from one record at a time. \"List the trails in the North and the East\" still needs OR: no trail is in both regions, so AND would output nothing. \"Circular trails of 12 km or less\" needs AND, because each trail must pass both tests."
+        },
+        {
+          "type": "text",
+          "text": "SQL works out AND before OR. If you need both in one condition, put brackets round the OR part: `WHERE (Region = \"North\" OR Region = \"East\") AND Circular = TRUE`."
+        },
+        {
+          "type": "code",
+          "id": "code-family-trails",
+          "sql": "SELECT TrailName, LengthKm\nFROM TRAILS\nWHERE Circular = TRUE AND LengthKm <= 12\nORDER BY TrailName;",
+          "caption": "The family's query on the TRAILS table."
+        },
+        {
+          "type": "check",
+          "id": "check-family-trails",
+          "prompt": "Which is the output from the family's statement, run on the TRAILS table?",
+          "hint": "Test each trail against both conditions, then sort the ones left on the ORDER BY field.",
+          "options": [
+            {
+              "text": "Beacon Top 12, Heron Marsh 6, Mossy Falls 7, Old Quarry 8",
+              "correct": true
+            },
+            {
+              "text": "Heron Marsh 6, Mossy Falls 7, Old Quarry 8, Beacon Top 12",
+              "correct": false
+            },
+            {
+              "text": "Heron Marsh 6, Mossy Falls 7, Old Quarry 8",
+              "correct": false
+            },
+            {
+              "text": "Old Quarry 8, Mossy Falls 7, Heron Marsh 6, Beacon Top 12",
+              "correct": false
+            }
+          ],
+          "explain": "The circular trails of 12 km or less are T01 (6), T03 (8), T06 (7) and T08 (12). ORDER BY TrailName sorts on the names, A to Z, so Beacon Top comes first. Beacon Top last sorts on LengthKm, the number shown, instead of the name. Leaving Beacon Top out reads <= as <, and Old Quarry first sorts Z to A.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-family-trails",
+            "setup": "CREATE TABLE TRAILS (TrailID TEXT, TrailName TEXT, Region TEXT, LengthKm INTEGER, ClimbM INTEGER, Circular BOOLEAN);\nINSERT INTO TRAILS VALUES\n('T01', 'Heron Marsh', 'South', 6, 45, TRUE),\n('T02', 'Crag Steps', 'North', 11, 720, FALSE),\n('T03', 'Old Quarry', 'East', 8, 310, TRUE),\n('T04', 'Pine Ridge', 'North', 14, 560, TRUE),\n('T05', 'Lantern Gorge', 'West', 9, 480, FALSE),\n('T06', 'Mossy Falls', 'North', 7, 190, TRUE),\n('T07', 'Saltwind Cliffs', 'South', 16, 830, FALSE),\n('T08', 'Beacon Top', 'East', 12, 645, TRUE);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Completing a statement. Paper 2 often prints `SELECT`, `FROM`, `WHERE` and `ORDER BY` with gaps after them. Fill each gap with exactly what the question asks for: the fields to show, the table, every condition, then the sort field and its direction."
+        },
+        {
+          "type": "example",
+          "id": "ex-complete-trails",
+          "question": "A ranger wants the trails in the North region that climb more than 500 m. Complete the SQL statement so that it shows just the name and length of each of these trails from TRAILS, with the longest trail first. SELECT … FROM … WHERE … ORDER BY … ; [5]",
+          "steps": [
+            "SELECT lists only the two fields asked for: `TrailName, LengthKm`. (1 mark)",
+            "FROM names the table: `TRAILS`. (1 mark)",
+            "The region test is text, so it needs quotes: `Region = \"North\"`. (1 mark)",
+            "Each trail must pass both tests, so join them with AND: `AND ClimbM > 500`. (1 mark)",
+            "Longest first means the largest length first: `ORDER BY LengthKm DESC`. (1 mark)"
+          ],
+          "answer": "The statement selects TrailName, LengthKm FROM TRAILS, keeps the records WHERE Region = \"North\" AND ClimbM > 500, and sorts them with ORDER BY LengthKm DESC. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SELECT TrailName, LengthKm FROM TRAILS WHERE Region = \"North\" AND ClimbM > 500 ORDER BY LengthKm DESC",
+            "requires": [
+              [
+                "TrailName, LengthKm"
+              ],
+              [
+                "FROM TRAILS"
+              ],
+              [
+                "Region = \"North\""
+              ],
+              [
+                "AND ClimbM > 500"
+              ],
+              [
+                "LengthKm DESC"
+              ]
+            ],
+            "forbids": [
+              "SELECT *",
+              "LengthKm ASC"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-complete-trails",
+          "sql": "SELECT TrailName, LengthKm\nFROM TRAILS\nWHERE Region = \"North\" AND ClimbM > 500\nORDER BY LengthKm DESC;",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-complete-trails-output",
+          "prompt": "Which is the output from the answer statement above?",
+          "hint": "Test every record against both conditions, then sort the ones that pass.",
+          "options": [
+            {
+              "text": "Pine Ridge 14, Crag Steps 11",
+              "correct": true
+            },
+            {
+              "text": "Crag Steps 11, Pine Ridge 14",
+              "correct": false
+            },
+            {
+              "text": "Pine Ridge 14, Crag Steps 11, Mossy Falls 7",
+              "correct": false
+            },
+            {
+              "text": "Saltwind Cliffs 16, Pine Ridge 14, Beacon Top 12, Crag Steps 11, Mossy Falls 7",
+              "correct": false
+            }
+          ],
+          "explain": "The North trails are T02, T04 and T06, and only T02 (720) and T04 (560) climb more than 500. DESC puts 14 before 11. Keeping Mossy Falls ignores the climb test. The five-row option uses OR, which also lets in every trail that climbs over 500 m in other regions.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-complete-trails",
+            "setup": "CREATE TABLE TRAILS (TrailID TEXT, TrailName TEXT, Region TEXT, LengthKm INTEGER, ClimbM INTEGER, Circular BOOLEAN);\nINSERT INTO TRAILS VALUES\n('T01', 'Heron Marsh', 'South', 6, 45, TRUE),\n('T02', 'Crag Steps', 'North', 11, 720, FALSE),\n('T03', 'Old Quarry', 'East', 8, 310, TRUE),\n('T04', 'Pine Ridge', 'North', 14, 560, TRUE),\n('T05', 'Lantern Gorge', 'West', 9, 480, FALSE),\n('T06', 'Mossy Falls', 'North', 7, 190, TRUE),\n('T07', 'Saltwind Cliffs', 'South', 16, 830, FALSE),\n('T08', 'Beacon Top', 'East', 12, 645, TRUE);"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A board-game café keeps its games in a table called GAMES. Minutes is how long one game takes to play, Players is the most people who can play it, and Cooperative is TRUE when the players work together against the game. $\\begin{array}{l|l|l|r|r|l} \\text{GameID} & \\text{Title} & \\text{Genre} & \\text{Minutes} & \\text{Players} & \\text{Cooperative} \\\\ \\hline \\text{G1} & \\text{Word Rush} & \\text{Party} & 35 & 4 & \\text{TRUE} \\\\ \\text{G2} & \\text{Iron Harbour} & \\text{Strategy} & 55 & 6 & \\text{FALSE} \\\\ \\text{G3} & \\text{Tile Garden} & \\text{Puzzle} & 40 & 2 & \\text{TRUE} \\\\ \\text{G4} & \\text{Jungle Relay} & \\text{Adventure} & 65 & 8 & \\text{FALSE} \\\\ \\text{G5} & \\text{Comet Cards} & \\text{Card} & 25 & 3 & \\text{TRUE} \\\\ \\text{G6} & \\text{Dice Bandits} & \\text{Dice} & 30 & 2 & \\text{FALSE} \\\\ \\text{G7} & \\text{Castle Siege} & \\text{Strategy} & 15 & 6 & \\text{TRUE} \\\\ \\text{G8} & \\text{Mime Night} & \\text{Party} & 50 & 5 & \\text{FALSE} \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-games-or",
+          "sql": "SELECT Title\nFROM GAMES\nWHERE Genre = \"Strategy\" OR Minutes < 30\nORDER BY Minutes;",
+          "caption": "A query on the GAMES table."
+        },
+        {
+          "type": "check",
+          "id": "check-games-or",
+          "prompt": "Which is the output from this statement, run on the GAMES table?",
+          "hint": "Mark each record that passes either test, then sort them on the ORDER BY field.",
+          "options": [
+            {
+              "text": "Castle Siege, Comet Cards, Iron Harbour",
+              "correct": true
+            },
+            {
+              "text": "Castle Siege",
+              "correct": false
+            },
+            {
+              "text": "Castle Siege, Comet Cards, Dice Bandits, Iron Harbour",
+              "correct": false
+            },
+            {
+              "text": "Iron Harbour, Comet Cards, Castle Siege",
+              "correct": false
+            }
+          ],
+          "explain": "Iron Harbour and Castle Siege are strategy games, and Comet Cards (25) and Castle Siege (15) take under 30 minutes. OR keeps all three, and ascending order gives 15, 25, 55. Castle Siege alone is what AND would keep. Dice Bandits takes exactly 30, which isn't less than 30. Iron Harbour first is the descending order.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-games-or",
+            "setup": "CREATE TABLE GAMES (GameID TEXT, Title TEXT, Genre TEXT, Minutes INTEGER, Players INTEGER, Cooperative BOOLEAN);\nINSERT INTO GAMES VALUES\n('G1', 'Word Rush', 'Party', 35, 4, TRUE),\n('G2', 'Iron Harbour', 'Strategy', 55, 6, FALSE),\n('G3', 'Tile Garden', 'Puzzle', 40, 2, TRUE),\n('G4', 'Jungle Relay', 'Adventure', 65, 8, FALSE),\n('G5', 'Comet Cards', 'Card', 25, 3, TRUE),\n('G6', 'Dice Bandits', 'Dice', 30, 2, FALSE),\n('G7', 'Castle Siege', 'Strategy', 15, 6, TRUE),\n('G8', 'Mime Night', 'Party', 50, 5, FALSE);"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-games-error",
+          "prompt": "A student wants the title and playing time of each cooperative game for 4 or more players, most players first. Their statement has one error: `SELECT Title, Minutes FROM GAMES WHERE Cooperative = TRUE OR Players >= 4 ORDER BY Players DESC;` Which correction is needed?",
+          "hint": "Read the question one condition at a time and test one game that should not be listed.",
+          "options": [
+            {
+              "text": "Join the two conditions with AND instead",
+              "correct": true
+            },
+            {
+              "text": "Change >= to > in the WHERE clause",
+              "correct": false
+            },
+            {
+              "text": "Change DESC to ASC in the ORDER BY clause",
+              "correct": false
+            },
+            {
+              "text": "Add Players to the fields after SELECT",
+              "correct": false
+            }
+          ],
+          "explain": "Each game must be cooperative and take 4 or more players, so the conditions need AND; with OR, Iron Harbour is listed though it isn't cooperative. A game for 4 counts as 4 or more, so >= is right, and DESC gives most players first. ORDER BY can sort on a field that isn't shown, so Players needn't be added.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Join the two conditions with AND instead"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-games-fixed",
+          "sql": "SELECT Title, Minutes\nFROM GAMES\nWHERE Cooperative = TRUE AND Players >= 4\nORDER BY Players DESC;",
+          "caption": "The corrected statement."
+        },
+        {
+          "type": "check",
+          "id": "check-games-fixed",
+          "prompt": "Which is the output from the corrected statement?",
+          "hint": "Find the records that pass both tests, then sort on Players but show only the SELECT fields.",
+          "options": [
+            {
+              "text": "Castle Siege 15, Word Rush 35",
+              "correct": true
+            },
+            {
+              "text": "Word Rush 35, Castle Siege 15",
+              "correct": false
+            },
+            {
+              "text": "Castle Siege 15",
+              "correct": false
+            },
+            {
+              "text": "Castle Siege 6, Word Rush 4",
+              "correct": false
+            }
+          ],
+          "explain": "The cooperative games for 4 or more players are Word Rush (4) and Castle Siege (6). DESC on Players puts Castle Siege first, and the rows show Title and Minutes. Word Rush first is ascending order. Castle Siege alone reads >= as >. Showing 6 and 4 prints the sort field instead of Minutes.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-games-fixed",
+            "setup": "CREATE TABLE GAMES (GameID TEXT, Title TEXT, Genre TEXT, Minutes INTEGER, Players INTEGER, Cooperative BOOLEAN);\nINSERT INTO GAMES VALUES\n('G1', 'Word Rush', 'Party', 35, 4, TRUE),\n('G2', 'Iron Harbour', 'Strategy', 55, 6, FALSE),\n('G3', 'Tile Garden', 'Puzzle', 40, 2, TRUE),\n('G4', 'Jungle Relay', 'Adventure', 65, 8, FALSE),\n('G5', 'Comet Cards', 'Card', 25, 3, TRUE),\n('G6', 'Dice Bandits', 'Dice', 30, 2, FALSE),\n('G7', 'Castle Siege', 'Strategy', 15, 6, TRUE),\n('G8', 'Mime Night', 'Party', 50, 5, FALSE);"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sum-count",
+      "heading": "Totals and counts: SUM and COUNT",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A community garden's committee doesn't want a list of plots. It wants one number, such as the total area growing beans or how many plots are organic."
+        },
+        {
+          "type": "text",
+          "text": "`SUM(Field)` adds up the values of a numeric field in the records that `WHERE` keeps, and outputs the total. It is [[totalling|totalling]], done by the database. With no `WHERE`, `SELECT SUM(AreaM2) FROM PLOTS;` adds up every plot's area."
+        },
+        {
+          "type": "text",
+          "text": "`COUNT(Field)` counts the records that `WHERE` keeps and outputs how many there are: it is [[counting|counting]]. It counts records, not values, so `COUNT(PlotID)` gives a number of plots whatever the IDs are. A record with an empty cell in that field is skipped, so count a field every record has, such as the [[primary-key|primary key]]."
+        },
+        {
+          "type": "text",
+          "text": "Both go straight after `SELECT`, with the field in brackets, and the rest of the statement is written as before. The output is one value, not a list of rows."
+        },
+        {
+          "type": "text",
+          "text": "The PLOTS table stores the garden's plots. AreaM2 is each plot's area in square metres. $\\begin{array}{l|l|l|r|l} \\text{PlotID} & \\text{Holder} & \\text{Crop} & \\text{AreaM2} & \\text{Organic} \\\\ \\hline \\text{P1} & \\text{Okafor} & \\text{Beans} & 18 & \\text{TRUE} \\\\ \\text{P2} & \\text{Lindqvist} & \\text{Squash} & 24 & \\text{FALSE} \\\\ \\text{P3} & \\text{Haddad} & \\text{Beans} & 13 & \\text{FALSE} \\\\ \\text{P4} & \\text{Mendes} & \\text{Herbs} & 6 & \\text{TRUE} \\\\ \\text{P5} & \\text{Takahashi} & \\text{Beans} & 21 & \\text{TRUE} \\\\ \\text{P6} & \\text{Novak} & \\text{Squash} & 16 & \\text{TRUE} \\\\ \\text{P7} & \\text{Rossi} & \\text{Herbs} & 9 & \\text{FALSE} \\end{array}$"
+        },
+        {
+          "type": "code",
+          "id": "code-plots-sum",
+          "sql": "SELECT SUM(AreaM2)\nFROM PLOTS\nWHERE Crop = \"Beans\" OR Crop = \"Herbs\";",
+          "caption": "A query on the PLOTS table."
+        },
+        {
+          "type": "example",
+          "id": "ex-plots-sum",
+          "question": "Give the output from the SQL statement above, run on the PLOTS table. [2]",
+          "steps": [
+            "WHERE keeps the records whose Crop is Beans or Herbs. OR keeps both kinds, since no plot grows both.",
+            "Beans: P1 (18), P3 (13) and P5 (21). Herbs: P4 (6) and P7 (9).",
+            "SUM adds the AreaM2 values of those five records: $18 + 13 + 21 + 6 + 9 = 67$.",
+            "The output is the single total, with no list of plots."
+          ],
+          "answer": "It outputs 67.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-plots-sum",
+            "setup": "CREATE TABLE PLOTS (PlotID TEXT, Holder TEXT, Crop TEXT, AreaM2 INTEGER, Organic BOOLEAN);\nINSERT INTO PLOTS VALUES\n('P1', 'Okafor', 'Beans', 18, TRUE),\n('P2', 'Lindqvist', 'Squash', 24, FALSE),\n('P3', 'Haddad', 'Beans', 13, FALSE),\n('P4', 'Mendes', 'Herbs', 6, TRUE),\n('P5', 'Takahashi', 'Beans', 21, TRUE),\n('P6', 'Novak', 'Squash', 16, TRUE),\n('P7', 'Rossi', 'Herbs', 9, FALSE);"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-plots-count",
+          "sql": "SELECT COUNT(PlotID)\nFROM PLOTS\nWHERE Organic = TRUE AND AreaM2 > 15;",
+          "caption": "A second query on the PLOTS table."
+        },
+        {
+          "type": "check",
+          "id": "check-plots-count",
+          "prompt": "What number does this second statement output, run on the PLOTS table?",
+          "hint": "Mark the records that pass both tests, then decide what COUNT does with them.",
+          "explain": "The organic plots are P1 (18), P4 (6), P5 (21) and P6 (16). P4 is not over 15, so three records are left and COUNT outputs 3. Adding their areas would give $18 + 21 + 16 = 55$, which is SUM. OR would also keep P2, giving 5.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-plots-count",
+            "setup": "CREATE TABLE PLOTS (PlotID TEXT, Holder TEXT, Crop TEXT, AreaM2 INTEGER, Organic BOOLEAN);\nINSERT INTO PLOTS VALUES\n('P1', 'Okafor', 'Beans', 18, TRUE),\n('P2', 'Lindqvist', 'Squash', 24, FALSE),\n('P3', 'Haddad', 'Beans', 13, FALSE),\n('P4', 'Mendes', 'Herbs', 6, TRUE),\n('P5', 'Takahashi', 'Beans', 21, TRUE),\n('P6', 'Novak', 'Squash', 16, TRUE),\n('P7', 'Rossi', 'Herbs', 9, FALSE);",
+            "dp": 0
+          },
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-plots",
+          "question": "Explain the purpose of these two SQL statements on the PLOTS table. Statement 1: `SELECT COUNT(PlotID) FROM PLOTS WHERE Crop = \"Squash\";` Statement 2: `SELECT SUM(AreaM2) FROM PLOTS WHERE Organic = FALSE;` [4]",
+          "steps": [
+            "Statement 1 counts the records whose Crop is Squash. (1 mark)",
+            "So it finds the number of plots growing squash. (1 mark)",
+            "Statement 2 adds up the AreaM2 values of the records where Organic is FALSE. (1 mark)",
+            "So it finds the total area, in square metres, of the plots that are not organic. (1 mark)"
+          ],
+          "answer": "Statement 1 counts the records whose Crop is Squash, so it finds the number of plots growing squash. Statement 2 adds up the AreaM2 values of the records where Organic is FALSE, so it finds the total area in square metres of the plots that are not organic.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1 counts squash records: number of squash plots; 2 adds AreaM2 where Organic is FALSE: total area of non-organic plots",
+            "requires": [
+              [
+                "counts the records"
+              ],
+              [
+                "number of plots growing squash"
+              ],
+              [
+                "adds up"
+              ],
+              [
+                "total area"
+              ],
+              [
+                "not organic"
+              ]
+            ],
+            "forbids": [
+              "number of plots that are not organic",
+              "total area of the squash"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sum-beans-organic",
+          "prompt": "Which statement outputs the total area of the organic plots that grow beans?",
+          "hint": "For each option, ask which records it keeps and whether it outputs a total or a count.",
+          "options": [
+            {
+              "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" AND Organic = TRUE;",
+              "correct": true
+            },
+            {
+              "text": "SELECT COUNT(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" AND Organic = TRUE;",
+              "correct": false
+            },
+            {
+              "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" OR Organic = TRUE;",
+              "correct": false
+            },
+            {
+              "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = Beans AND Organic = TRUE;",
+              "correct": false
+            }
+          ],
+          "explain": "The organic bean plots are P1 and P5, and SUM adds their areas into one total, 39. COUNT outputs how many there are, 2. OR keeps every bean plot and every organic plot, giving $18 + 13 + 6 + 21 + 16 = 74$. Without quotes, Beans is read as a field name, which PLOTS doesn't have, so that statement fails.",
+          "verify": {
+            "kind": "choice",
+            "truth": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" AND Organic = TRUE;"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An SQL query is written SELECT fields FROM table, then WHERE conditions and ORDER BY field when they are needed, and ends with a semicolon. A list query outputs one row per record that meets the conditions, showing only the fields after SELECT, in that order."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ORDER BY Field ASC sorts ascending (smallest number first, or A to Z); ORDER BY Field DESC sorts descending. ORDER BY with neither word sorts ascending."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In WHERE, AND keeps a record only when both conditions are true; OR keeps it when at least one is true. Write each condition in full: Region = \"North\" OR Region = \"East\"."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SELECT SUM(Field) adds up a numeric field over the records WHERE keeps (every record if there is no WHERE); SELECT COUNT(Field) counts those records, skipping any with an empty cell in that field. Each outputs one value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In an SQL condition, text values go in quotation marks (Crop = \"Beans\"); numbers and the Boolean values TRUE and FALSE have no quotes."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing SELECT * or adding extra fields when the question says display only some. List exactly the fields it asks for, in the order it gives them.",
+    "Leaving the quotation marks off a text value, as in WHERE Crop = Beans. SQL then reads Beans as a field name. Put text in quotes; numbers and TRUE or FALSE have none.",
+    "Writing Region = \"North\" OR \"East\". Each condition needs its own field name and operator: Region = \"North\" OR Region = \"East\".",
+    "Choosing AND when a record only has to meet one of the conditions, or OR when it must meet both. Decide for one record at a time, not from the word \"and\" in the question.",
+    "Adding DESC when the question asks for A to Z or smallest first. ORDER BY with no ASC or DESC already sorts in ascending order.",
+    "Using COUNT when the question asks for the total of a field, or SUM when it asks how many records there are."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to give the output of an SQL statement that lists fields, write one row per record that meets the WHERE conditions, showing only the fields after SELECT, in that order, with the rows in the ORDER BY order. A SUM or COUNT statement outputs a single value.",
+    "In a Paper 2 \"Complete the SQL statement\" question, tick off the question against your answer: each field it says to display, the table name, every condition, and the sort field with ASC or DESC.",
+    "When you explain the purpose of an SQL statement, say what it does to which records (adds up AreaM2 for the plots that are not organic), then what the result tells the user (the total area of those plots)."
+  ],
+  "readingMinutes": 25
+}

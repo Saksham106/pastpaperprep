@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.1.2",
+  "slug": "hexadecimal",
+  "title": "Hexadecimal",
+  "level": "0478",
+  "topic": 1,
+  "summary": "[[hexadecimal|Hexadecimal]] is base 16: it uses 0 to 9 and then A to F, and each digit stands for exactly four [[bit|bits]]. It writes long [[binary|binary]] values in a quarter of the characters, so people can read and copy them with fewer mistakes. Paper 1 asks you to convert between hex, binary and [[denary|denary]], and to explain why hex is used.",
+  "goals": [
+    {
+      "text": "Describe hexadecimal as a base-16 number system in which each digit stands for one four-bit [[nibble|nibble]].",
+      "bullets": [
+        "1.1.2-1"
+      ]
+    },
+    {
+      "text": "Convert between hexadecimal and binary, up to 16 bits, keeping every leading zero.",
+      "bullets": [
+        "1.1.2-1"
+      ]
+    },
+    {
+      "text": "Convert between hexadecimal and denary, using place values one way and repeated division by 16 the other.",
+      "bullets": [
+        "1.1.2-1"
+      ]
+    },
+    {
+      "text": "Explain why hexadecimal is used instead of binary, and name areas of computer science that use it.",
+      "bullets": [
+        "1.1.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "hex",
+    "base 16",
+    "hexadecimal to binary",
+    "binary to hexadecimal",
+    "denary to hexadecimal",
+    "why use hexadecimal"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-binary-denary",
+      "prompt": "Convert the 8-bit binary number $1011\\,1001$ to denary.",
+      "hint": "Write 128, 64, 32, … above the bits and add the place values under each 1.",
+      "answer": {
+        "value": 185,
+        "tolerance": 0
+      },
+      "explain": "$128 + 32 + 16 + 8 + 1 = 185$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "128 + 32 + 16 + 8 + 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-denary-binary",
+      "prompt": "Convert the denary number 83 to an 8-bit binary number.",
+      "hint": "Take away the largest place value that fits, then repeat with what is left.",
+      "options": [
+        {
+          "text": "$0101\\,0011_2$",
+          "correct": true
+        },
+        {
+          "text": "$1100\\,1010_2$",
+          "correct": false
+        },
+        {
+          "text": "$0100\\,0011_2$",
+          "correct": false
+        }
+      ],
+      "explain": "$83 = 64 + 16 + 2 + 1$, so it is $0101\\,0011$. Reading the remainders of repeated division by 2 from top to bottom writes the bits backwards: $1100\\,1010$. Missing the 16 gives $0100\\,0011$, which is 67. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "64 + 16 + 2 + 1",
+        "base": 2,
+        "bits": 8
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "hex-binary",
+      "heading": "Hexadecimal and binary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Try reading the [[binary|binary]] number $1011\\,0100\\,1110\\,0010$ aloud to a friend without a slip. In [[hexadecimal|hexadecimal]] the same value is B4E2: four characters instead of sixteen."
+        },
+        {
+          "type": "definition",
+          "term": "hexadecimal",
+          "statement": "A base-16 number system that uses the sixteen digits 0 to 9 and A to F, where A to F stand for the denary values 10 to 15. Each hexadecimal digit represents exactly four bits, so hexadecimal is a shorter way of writing binary.",
+          "plain": "Binary written in groups of four bits, one symbol per group."
+        },
+        {
+          "type": "text",
+          "text": "Hex needs sixteen single-character digits. After 9 it carries on with letters: A = 10, B = 11, C = 12, D = 13, E = 14 and F = 15."
+        },
+        {
+          "type": "text",
+          "text": "Four [[bit|bits]] have 16 patterns, from 0000 to 1111. That is exactly one pattern per hex digit, so every hex digit matches one group of four bits."
+        },
+        {
+          "type": "definition",
+          "term": "nibble",
+          "statement": "A group of four bits, which is half a byte. A nibble has 16 possible patterns (0000 to 1111), so it converts to exactly one hexadecimal digit.",
+          "plain": "Half a byte: four bits."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|c|c|c|c} \\text{Hex} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\ \\hline \\text{Denary} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\ \\text{Binary} & 0000 & 0001 & 0010 & 0011 & 0100 & 0101 & 0110 & 0111 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|c|c|c|c} \\text{Hex} & 8 & 9 & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{E} & \\text{F} \\\\ \\hline \\text{Denary} & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\\\ \\text{Binary} & 1000 & 1001 & 1010 & 1011 & 1100 & 1101 & 1110 & 1111 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "You don't need to memorise the tables. Use the place values of a [[nibble|nibble]], 8, 4, 2 and 1: C is $12 = 8 + 4$, so it is 1100."
+        },
+        {
+          "type": "text",
+          "text": "Hex to binary. Replace each hex digit with its four-bit nibble, in the same order. Keep every leading zero: 3 is 0011, not 11."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-2-hex-to-nibbles",
+          "alt": "Three boxes in a top row hold the hexadecimal digits 7, C and 3, from left to right. Below each one is a second box, and an arrow points down from each digit to its box: 7 to 0111, C to 1100 and 3 to 0011.",
+          "caption": "Each hex digit becomes one nibble, so $7C3_{16}$ is $0111\\,1100\\,0011_2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-7c3",
+          "question": "Write the hexadecimal value 7C3 as a 12-bit binary number. [1]",
+          "steps": [
+            "Convert each digit on its own. $7 = 4 + 2 + 1$, so it is 0111.",
+            "C is 12, and $12 = 8 + 4$, so it is 1100.",
+            "$3 = 2 + 1$, so it is 0011. Keep both leading zeros.",
+            "Join the nibbles in the same order. Three nibbles make the 12 bits the question asks for."
+          ],
+          "answer": "$7C3_{16} = 0111\\,1100\\,0011_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "7*256 + 12*16 + 3",
+            "base": 2,
+            "bits": 12
+          }
+        },
+        {
+          "type": "text",
+          "text": "Binary to hex. Split the bits into groups of four, starting from the right. Then write each group as one hex digit."
+        },
+        {
+          "type": "example",
+          "id": "ex-e5a8",
+          "question": "Convert the 16-bit binary number $1110010110101000$ to hexadecimal. [2]",
+          "steps": [
+            "Split into groups of four from the right: $1110\\ 0101\\ 1010\\ 1000$.",
+            "$1110 = 8 + 4 + 2 = 14$, which is E. $0101 = 4 + 1 = 5$.",
+            "$1010 = 8 + 2 = 10$, which is A. $1000 = 8$.",
+            "Write the digits in the same order as the groups: E5A8."
+          ],
+          "answer": "$1110\\,0101\\,1010\\,1000_2 = E5A8_{16}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "14*4096 + 5*256 + 10*16 + 8",
+            "base": 16
+          }
+        },
+        {
+          "type": "text",
+          "text": "Sometimes the number of bits isn't a multiple of four. Then the leftmost group is short: pad it with zeros on its left. $110\\,1011$ becomes $0110\\,1011$, which is 6B."
+        },
+        {
+          "type": "check",
+          "id": "check-4e9",
+          "prompt": "Which 12-bit binary number has the same value as the hexadecimal 4E9?",
+          "hint": "Write each hex digit as a four-bit nibble using the place values 8, 4, 2, 1.",
+          "options": [
+            {
+              "text": "$0100\\,1110\\,1001_2$",
+              "correct": true
+            },
+            {
+              "text": "$0100\\,1111\\,1001_2$",
+              "correct": false
+            },
+            {
+              "text": "$0100\\,0001\\,0100\\,1001_2$",
+              "correct": false
+            },
+            {
+              "text": "$0010\\,0111\\,1001_2$",
+              "correct": false
+            }
+          ],
+          "explain": "$4 = 0100$, $\\text{E} = 14 = 1110$ and $9 = 1001$. Counting A as 11 makes E worth 15, giving 1111 in the middle. Writing E as the number 14 turns it into two nibbles, 0001 and 0100, so the answer is no longer 12 bits. Writing each nibble backwards gives $0010\\,0111\\,1001$.",
+          "verify": {
+            "kind": "base",
+            "truth": "4*256 + 14*16 + 9",
+            "base": 2,
+            "bits": 12
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-10-bit",
+          "prompt": "A digital piano records how hard each key is pressed as a 10-bit binary number. One key press is recorded as $1101011110$. Convert it to hexadecimal.",
+          "hint": "Decide which end to start grouping from, and where any padding zeros go.",
+          "options": [
+            {
+              "text": "$35E_{16}$",
+              "correct": true
+            },
+            {
+              "text": "$D72_{16}$",
+              "correct": false
+            },
+            {
+              "text": "$C5E_{16}$",
+              "correct": false
+            },
+            {
+              "text": "$3514_{16}$",
+              "correct": false
+            }
+          ],
+          "explain": "From the right the groups are 1110, 0101 and 11, padded to 0011: E, 5 and 3, so 35E. Grouping from the left gives 1101, 0111 and 10, so D72. Padding the short group on its right makes it 1100, so C5E. Writing 14 for E gives 3514.",
+          "verify": {
+            "kind": "base",
+            "truth": "3*256 + 5*16 + 14",
+            "base": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "hex-denary",
+      "heading": "Hexadecimal and denary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[denary|Denary]] counts in tens: after 9 comes 10, meaning one ten and no units. Hex counts in sixteens: after F comes 10, meaning one sixteen and no units."
+        },
+        {
+          "type": "text",
+          "text": "So hex place values are powers of 16. From the right they are 1, 16, 256 and 4096. Four hex digits cover 16 bits, the longest binary number you'll be asked to convert."
+        },
+        {
+          "type": "text",
+          "text": "Hex to denary. Write the place values above the digits and change any letter to its value. Multiply each digit by its place value and add."
+        },
+        {
+          "type": "example",
+          "id": "ex-3d9",
+          "question": "Convert the hexadecimal number 3D9 to denary. [1]",
+          "steps": [
+            "Write the place values above the digits: $\\begin{array}{c|c|c} 256 & 16 & 1 \\\\ \\hline 3 & \\text{D} & 9 \\end{array}$",
+            "D is 13.",
+            "Multiply and add: $3 \\times 256 + 13 \\times 16 + 9 \\times 1 = 768 + 208 + 9 = 985$."
+          ],
+          "answer": "$3D9_{16} = 985$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "3*256 + 13*16 + 9",
+            "base": 10
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-1a6",
+          "prompt": "An oven's service screen shows the number of times its door has opened as the hexadecimal value 1A6. Convert it to denary.",
+          "hint": "Write the place values 256, 16 and 1 above the digits, then multiply and add.",
+          "answer": {
+            "value": 422,
+            "tolerance": 0
+          },
+          "explain": "$1 \\times 256 + 10 \\times 16 + 6 = 256 + 160 + 6 = 422$. Using the denary place values 100 and 10 instead gives $100 + 100 + 6 = 206$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1*256 + 10*16 + 6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Denary to hex. Divide by 16 and write down the remainder. Keep dividing the whole-number answer by 16 until it reaches 0. The remainders, read from the last one to the first, are the hex digits."
+        },
+        {
+          "type": "text",
+          "text": "For a number up to 255, one division is enough. $203 \\div 16 = 12$ remainder 11, so the digits are C then B, giving CB."
+        },
+        {
+          "type": "example",
+          "id": "ex-1000",
+          "question": "Convert the denary number 1000 to hexadecimal. Show your working. [2]",
+          "steps": [
+            "$1000 \\div 16 = 62$ remainder 8, because $62 \\times 16 = 992$.",
+            "$62 \\div 16 = 3$ remainder 14, because $3 \\times 16 = 48$. 14 is E.",
+            "$3 \\div 16 = 0$ remainder 3. The answer is 0, so stop.",
+            "Read the remainders from the last to the first: 3, E, 8.",
+            "Check: $3 \\times 256 + 14 \\times 16 + 8 = 768 + 224 + 8 = 1000$."
+          ],
+          "answer": "$1000 = 3E8_{16}$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(1000)",
+            "base": 16
+          }
+        },
+        {
+          "type": "text",
+          "text": "Another route is through binary. Convert the denary number to binary, then group the bits in fours from the right. Use it to check an answer."
+        },
+        {
+          "type": "check",
+          "id": "check-700",
+          "prompt": "Convert the denary number 700 to hexadecimal.",
+          "hint": "Divide by 16 repeatedly and keep every remainder.",
+          "options": [
+            {
+              "text": "$2BC_{16}$",
+              "correct": true
+            },
+            {
+              "text": "$CB2_{16}$",
+              "correct": false
+            },
+            {
+              "text": "$2CD_{16}$",
+              "correct": false
+            },
+            {
+              "text": "$21112_{16}$",
+              "correct": false
+            }
+          ],
+          "explain": "$700 \\div 16 = 43$ r 12, $43 \\div 16 = 2$ r 11, $2 \\div 16 = 0$ r 2. Read last to first: 2, B, C. Reading the remainders first to last gives CB2. Counting A as 11 turns 11 and 12 into C and D, giving 2CD. Leaving 11 and 12 as numbers gives 21112.",
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(700)",
+            "base": 16
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-16-bit-max",
+          "prompt": "A games console shows each 16-bit value as four hexadecimal digits. What is the largest denary value it can show?",
+          "hint": "Write the largest four-digit hex number, then convert it with the place values.",
+          "answer": {
+            "value": 65535,
+            "tolerance": 0
+          },
+          "explain": "The largest is FFFF: $15 \\times 4096 + 15 \\times 256 + 15 \\times 16 + 15 = 65535$. 65536 is the number of different values, but counting starts at 0, so the largest is one less.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "15*4096 + 15*256 + 15*16 + 15",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "why-where",
+      "heading": "Why and where hexadecimal is used",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A computer stores and processes all data in binary, as {{lesson:1.1.1}} explains. [[hexadecimal|Hexadecimal]] changes nothing inside the computer. It is a way of showing binary values to people."
+        },
+        {
+          "type": "text",
+          "text": "Each hex digit stands for four bits, so a value is a quarter of the length. A shorter value is easier for people to read, remember and type, so fewer mistakes are made when someone copies or checks it. It also makes debugging easier: a wrong value in a memory dump is quicker to spot."
+        },
+        {
+          "type": "text",
+          "text": "Hex is used instead of denary because it converts to and from binary quickly: one nibble per digit. Denary digits don't line up with groups of bits."
+        },
+        {
+          "type": "text",
+          "text": "Where you'll see hex:"
+        },
+        {
+          "type": "text",
+          "text": "Error codes. A fault is reported as a short hex code that a technician can look up."
+        },
+        {
+          "type": "text",
+          "text": "MAC addresses. A network card's [[mac-address|MAC address]] is written as pairs of hex digits."
+        },
+        {
+          "type": "text",
+          "text": "IPv6 addresses. An [[ipv6|IPv6]] address is written as groups of hex digits separated by colons."
+        },
+        {
+          "type": "text",
+          "text": "HTML colour codes. A web page colour such as #FF8000 is three pairs of hex digits: the amounts of red, green and blue, one byte each."
+        },
+        {
+          "type": "text",
+          "text": "Memory addresses and memory dumps. When debugging, a programmer reads addresses and the contents of memory locations in hex."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-why",
+          "question": "A 3D printer's maintenance screen shows each 16-bit status value as four hexadecimal digits instead of 16 binary digits. Explain why hexadecimal is used for this display. [3]",
+          "steps": [
+            "Each hexadecimal digit represents four bits, so the value is shown as 4 characters instead of 16.",
+            "A shorter value is easier for the engineer to read and remember.",
+            "The engineer is less likely to make a mistake when copying or entering it."
+          ],
+          "answer": "Each hexadecimal digit represents four bits, so a 16-bit status value is shown as 4 characters instead of 16. This shorter value is easier for the engineer to read and remember. So the engineer is less likely to make a mistake when copying or entering it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "each hex digit is four bits so the value is shorter; easier to read and remember; fewer mistakes when copying or entering",
+            "requires": [
+              [
+                "four bits",
+                "4 bits"
+              ],
+              [
+                "shorter",
+                "fewer characters"
+              ],
+              [
+                "easier to read",
+                "easier for the engineer to read"
+              ],
+              [
+                "mistake",
+                "error"
+              ]
+            ],
+            "forbids": [
+              "less memory",
+              "less storage",
+              "faster to process"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that hexadecimal uses less memory or storage than binary. The computer stores the same bits either way; hex is only shorter on screen and on paper."
+        },
+        {
+          "type": "check",
+          "id": "check-24-bit",
+          "prompt": "A weather station logs each reading as a 24-bit binary value. An engineer views the log in hexadecimal instead. How many fewer characters does each reading have in hex? Give a whole number.",
+          "hint": "Work out how many hex digits the reading needs, then compare with the binary.",
+          "answer": {
+            "value": 18,
+            "tolerance": 0
+          },
+          "explain": "24 bits make $24 \\div 4 = 6$ hex digits, so each reading drops from 24 characters to 6: 18 fewer. 6 is the number of hex digits, not the saving. Dividing by 8 instead of 4 mixes up a hex digit with a byte and gives $24 - 3 = 21$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "24 - 24/4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lift-benefit",
+          "prompt": "A washing machine's display shows each 16-bit fault code as four hexadecimal digits. A question asks for one benefit of this instead of showing the code in binary. Which answer earns the mark?",
+          "hint": "Check each claim against what hexadecimal changes and what it leaves the same.",
+          "options": [
+            {
+              "text": "The code takes up less room on the machine's display",
+              "correct": true
+            },
+            {
+              "text": "The code takes up less of the machine's memory",
+              "correct": false
+            },
+            {
+              "text": "The machine's processor can act on a hexadecimal code faster",
+              "correct": false
+            },
+            {
+              "text": "Four hex digits can show more fault codes than 16 bits",
+              "correct": false
+            }
+          ],
+          "explain": "Four characters replace sixteen, so the code needs less screen space, a benefit mark schemes accept. Inside the computer it is still the same 16 bits, so it uses no less memory, and the processor never works in hex. FFFF is 65535, the same as sixteen 1s, so hex shows no more codes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The code takes up less room on the machine's display"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hexadecimal is base 16: digits 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Each hex digit stands for exactly four bits (one nibble)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hex to binary: write each hex digit as its four-bit nibble, keeping leading zeros. Binary to hex: group the bits in fours from the right, pad the leftmost group with zeros on its left, and write each group as one hex digit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hex place values are 4096, 256, 16 and 1. Hex to denary: multiply each digit by its place value and add."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Positive denary to hex: divide by 16 repeatedly until the answer is 0. The remainders, read from the last to the first, are the hex digits, with 10 to 15 written as A to F."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hex is used because it is shorter than binary, so it is easier for people to read, remember and enter, with fewer mistakes. The computer still stores and processes the data in binary. Uses: error codes, MAC addresses, IPv6 addresses, HTML colour codes, memory addresses and memory dumps."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dropping a nibble's leading zeros. 5 is 0101, not 101, so $5A3_{16}$ is the 12 bits $0101\\,1010\\,0011$.",
+    "Writing a two-digit number for a letter. 14 must be written as E, or the answer gains an extra digit: 3E8, not 3148.",
+    "Reading 10 in hex as ten. It means one sixteen and no units, so $10_{16} = 16$.",
+    "Converting a hex number as if it were denary. $52_{16}$ is $0101\\,0010$, one nibble per digit, not $0011\\,0100$, which is denary 52.",
+    "Grouping bits from the left. $1\\,1100\\,0111$ is $1C7_{16}$; grouping from the left gives E31. Start from the right and pad the leftmost group.",
+    "Reading the remainders from first to last. The first remainder is the units digit, so it goes on the right."
+  ],
+  "examTips": [
+    "When Paper 1 asks for a 12-bit or 16-bit binary number, write exactly that many bits: one four-bit nibble per hex digit, leading zeros included.",
+    "For \"Give one benefit of hexadecimal\", write that it is shorter than binary, so easier for humans to read, remember or enter. Don't write that it uses less storage: the data is still stored in binary.",
+    "For \"Explain why hexadecimal is used\", link the points: each digit is four bits, so the value is shorter, so it is easier to read and fewer mistakes are made.",
+    "Check a conversion the other way round. Multiplying a hex answer out by 4096, 256, 16 and 1 should give the denary value back."
+  ],
+  "readingMinutes": 20
+}

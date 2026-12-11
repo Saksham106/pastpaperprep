@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "3.1",
+  "slug": "remainder-and-factor-theorems",
+  "title": "Remainder and factor theorems",
+  "level": "0606",
+  "topic": 3,
+  "summary": "When you divide a [[polynomial|polynomial]] $\\mathrm{p}(x)$ by $x - a$, the remainder is $\\mathrm{p}(a)$, so one substitution replaces a long division. That is the [[remainder-theorem|remainder theorem]]. When the remainder is $0$, $x - a$ is a factor: the [[factor-theorem|factor theorem]]. Together they turn facts such as “is a factor” or “leaves remainder $6$” into equations for unknown constants.",
+  "goals": [
+    {
+      "text": "Find the remainder when a polynomial is divided by $x - a$, $x + a$ or $mx - n$, by substituting one value.",
+      "bullets": [
+        "3.1-s1"
+      ]
+    },
+    {
+      "text": "Show that a linear expression is a factor of a polynomial, with a clear concluding sentence.",
+      "bullets": [
+        "3.1-s1"
+      ]
+    },
+    {
+      "text": "Find an unknown constant from a given factor or a given remainder.",
+      "bullets": [
+        "3.1-s1"
+      ]
+    },
+    {
+      "text": "Find two unknown constants from two facts by solving simultaneous equations.",
+      "bullets": [
+        "3.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "2.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "remainder theorem",
+    "factor theorem",
+    "show that x - 2 is a factor",
+    "find a and b polynomial",
+    "remainder when divided by",
+    "divisible by x + 1"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-negative-powers",
+      "prompt": "Work out $3(-2)^3 - 4(-2)^2 + 5$. Give the exact value.",
+      "hint": "Work out each power first, keeping the minus sign inside the bracket.",
+      "answer": {
+        "value": -35,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*(-2)**3 - 4*(-2)**2 + 5",
+        "dp": 0
+      },
+      "explain": "$(-2)^3 = -8$ and $(-2)^2 = 4$, so the value is $-24 - 16 + 5 = -35$. Reading $(-2)^2$ as $-4$ gives $-24 + 16 + 5 = -3$ instead."
+    },
+    {
+      "type": "check",
+      "id": "before-simultaneous",
+      "prompt": "Solve $2a + b = 9$ and $a - b = 6$ simultaneously. What is the value of $a$, as an exact integer?",
+      "hint": "Add the two equations to remove $b$.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "solve([Eq(2*a + b, 9), Eq(a - b, 6)], [a, b])[a]",
+        "dp": 0
+      },
+      "explain": "Adding gives $3a = 15$, so $a = 5$. Then $b = 5 - 6 = -1$. Check in the first equation: $10 - 1 = 9$."
+    },
+    {
+      "type": "check",
+      "id": "before-root",
+      "prompt": "Which value of $x$ is a [[root|root]] of $x^2 - x - 12 = 0$?",
+      "hint": "Factorise the quadratic, or substitute each option.",
+      "options": [
+        {
+          "text": "$3$",
+          "correct": false
+        },
+        {
+          "text": "$4$",
+          "correct": true
+        },
+        {
+          "text": "$-4$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "solveset(Eq(x**2 - x - 12, 0), x, S.Reals).sup"
+      },
+      "explain": "$x^2 - x - 12 = (x - 4)(x + 3)$, so the roots are $x = 4$ and $x = -3$. Check: $16 - 4 - 12 = 0$. The options $3$ and $-4$ take the numbers in the brackets with the wrong sign. Revise it in {{lesson:2.4}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "remainder",
+      "heading": "The remainder theorem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[polynomial|polynomial]] is a sum of terms such as $4x^3$, $-x$ and $7$, where every power of $x$ is a whole number ($0, 1, 2, \\ldots$). Its [[degree|degree]] is the highest power: $4x^3 - x + 7$ has degree $3$, so it is a [[cubic|cubic]]. Polynomials are named with a letter, such as $\\mathrm{p}(x)$."
+        },
+        {
+          "type": "text",
+          "text": "Dividing whole numbers can leave a remainder: $23 \\div 4 = 5$ remainder $3$, because $23 = 4 \\times 5 + 3$. Polynomials divide the same way. Dividing by a linear expression such as $x - a$ leaves a remainder that is just a number."
+        },
+        {
+          "type": "formula",
+          "tex": "\\mathrm{p}(x) = (x - a)\\,\\mathrm{q}(x) + R",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $\\mathrm{q}(x)$ is the quotient and $R$ is the remainder. For example, $2x^2 + 3x - 1 = (x - 1)(2x + 5) + 4$. Expand the right-hand side to check it."
+        },
+        {
+          "type": "text",
+          "text": "Now put $x = 1$ into both sides. The bracket $(x - 1)$ becomes $0$, so the whole product is $0$. What is left is $2 + 3 - 1 = 4$, which is the remainder."
+        },
+        {
+          "type": "result",
+          "statement": "The [[remainder-theorem|remainder theorem]]: when a polynomial $\\mathrm{p}(x)$ is divided by $x - a$, the remainder is $\\mathrm{p}(a)$. When it is divided by $mx - n$ (with $m \\neq 0$), the remainder is $\\mathrm{p}\\left(\\frac{n}{m}\\right)$.",
+          "why": "Write $\\mathrm{p}(x) = (mx - n)\\,\\mathrm{q}(x) + R$ and substitute $x = \\frac{n}{m}$, which makes $mx - n = 0$: the product vanishes and $\\mathrm{p}\\left(\\frac{n}{m}\\right) = R$. With $m = 1$ this is the first case."
+        },
+        {
+          "type": "text",
+          "text": "So substitute the value of $x$ that makes the divisor zero. For $x + 2$ that is $x = -2$. For $3x - 2$ it is $x = \\frac{2}{3}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-remainder-negative",
+          "question": "Find the remainder when $\\mathrm{p}(x) = 3x^3 + 5x^2 - 7x + 4$ is divided by $x + 2$.",
+          "steps": [
+            "The divisor is zero when $x + 2 = 0$, so substitute $x = -2$, not $x = 2$.",
+            "Keep each $-2$ in brackets: $\\mathrm{p}(-2) = 3(-2)^3 + 5(-2)^2 - 7(-2) + 4$.",
+            "Work out the powers first: $(-2)^3 = -8$ and $(-2)^2 = 4$. So $\\mathrm{p}(-2) = -24 + 20 + 14 + 4$.",
+            "Add: $\\mathrm{p}(-2) = 14$. Long division ({{lesson:3.2}}) gives the same remainder, but much more slowly."
+          ],
+          "answer": "$\\text{remainder} = \\mathrm{p}(-2) = 14$",
+          "verify": {
+            "kind": "exact",
+            "truth": "rem(3*x**3 + 5*x**2 - 7*x + 4, x + 2, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-remainder-fraction",
+          "question": "Find the remainder when $\\mathrm{p}(x) = 9x^3 - 6x^2 + x + 5$ is divided by $3x - 2$.",
+          "steps": [
+            "Solve $3x - 2 = 0$: $x = \\frac{2}{3}$. Substitute this, not $x = 2$ or $x = \\frac{3}{2}$.",
+            "$\\mathrm{p}\\left(\\frac{2}{3}\\right) = 9\\left(\\frac{8}{27}\\right) - 6\\left(\\frac{4}{9}\\right) + \\frac{2}{3} + 5$.",
+            "Simplify each term: $9 \\times \\frac{8}{27} = \\frac{8}{3}$ and $6 \\times \\frac{4}{9} = \\frac{8}{3}$. These two terms cancel.",
+            "So $\\mathrm{p}\\left(\\frac{2}{3}\\right) = \\frac{2}{3} + 5 = \\frac{17}{3}$."
+          ],
+          "answer": "$\\text{remainder} = \\mathrm{p}\\left(\\frac{2}{3}\\right) = \\frac{17}{3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "rem(9*x**3 - 6*x**2 + x + 5, 3*x - 2, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "Paper 1 has no calculator, so work fractions like these by hand and cancel before you multiply. On Paper 2 a calculator can do the arithmetic, but still write the substitution line, because that line shows your method."
+        },
+        {
+          "type": "check",
+          "id": "check-remainder-find-k",
+          "prompt": "Dividing $\\mathrm{f}(x) = x^3 + kx^2 - 2x + 5$ by $x + 3$ leaves a remainder of $20$. Work out the constant $k$.",
+          "hint": "Use the remainder theorem to write an equation in $k$.",
+          "options": [
+            {
+              "text": "$-\\frac{2}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{16}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$-2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(rem(x**3 + k*x**2 - 2*x + 5, x + 3, x), 20), k)[0]"
+          },
+          "explain": "$\\mathrm{f}(-3) = -27 + 9k + 6 + 5 = 9k - 16$, and $9k - 16 = 20$ gives $k = 4$. Using $\\mathrm{f}(3)$ gives $9k + 26 = 20$, so $k = -\\frac{2}{3}$. Writing $-2(-3)$ as $-6$ gives $9k - 28 = 20$, so $k = \\frac{16}{3}$. Writing $(-3)^3$ as $27$ gives $9k + 38 = 20$, so $k = -2$."
+        },
+        {
+          "type": "check",
+          "id": "check-remainder-negative-fraction",
+          "prompt": "Find the remainder when $\\mathrm{g}(x) = 8x^3 + 2x^2 - 5x + 1$ is divided by $2x + 3$. Give the exact value.",
+          "hint": "Find the value of $x$ that makes the divisor zero.",
+          "answer": {
+            "value": -14,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "rem(8*x**3 + 2*x**2 - 5*x + 1, 2*x + 3, x)",
+            "dp": 0
+          },
+          "explain": "$2x + 3 = 0$ when $x = -\\frac{3}{2}$. Then $8\\left(-\\frac{27}{8}\\right) + 2\\left(\\frac{9}{4}\\right) - 5\\left(-\\frac{3}{2}\\right) + 1 = -27 + \\frac{9}{2} + \\frac{15}{2} + 1 = -14$. Substituting $x = \\frac{3}{2}$ gives $25$ instead."
+        }
+      ]
+    },
+    {
+      "id": "factor",
+      "heading": "The factor theorem",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A factor divides exactly, with nothing left over. In the remainder theorem, that means $R = 0$."
+        },
+        {
+          "type": "result",
+          "statement": "The [[factor-theorem|factor theorem]]: $x - a$ is a factor of a polynomial $\\mathrm{p}(x)$ exactly when $\\mathrm{p}(a) = 0$. Likewise, $mx - n$ (with $m \\neq 0$) is a factor exactly when $\\mathrm{p}\\left(\\frac{n}{m}\\right) = 0$.",
+          "why": "If $\\mathrm{p}(a) = 0$, the remainder on dividing by $x - a$ is $0$, so $\\mathrm{p}(x) = (x - a)\\,\\mathrm{q}(x)$. If $\\mathrm{p}(x) = (x - a)\\,\\mathrm{q}(x)$, then $x = a$ makes the bracket $0$, so $\\mathrm{p}(a) = 0$."
+        },
+        {
+          "type": "text",
+          "text": "Questions say this in several ways. “$x - a$ is a factor of $\\mathrm{p}(x)$”, “$\\mathrm{p}(x)$ is divisible by $x - a$” and “$x = a$ is a [[root|root]] of $\\mathrm{p}(x) = 0$” all mean $\\mathrm{p}(a) = 0$."
+        },
+        {
+          "type": "text",
+          "text": "One special case: $\\mathrm{p}(x)$ is divisible by $x$ exactly when $\\mathrm{p}(0) = 0$, that is, when its constant term is $0$."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-factor",
+          "question": "Let $\\mathrm{p}(x) = 2x^3 - 3x^2 - 11x + 15$. Show that $2x - 5$ is a factor of $\\mathrm{p}(x)$.",
+          "steps": [
+            "$2x - 5 = 0$ when $x = \\frac{5}{2}$, so work out $\\mathrm{p}\\left(\\frac{5}{2}\\right)$.",
+            "Powers first: $\\left(\\frac{5}{2}\\right)^3 = \\frac{125}{8}$ and $\\left(\\frac{5}{2}\\right)^2 = \\frac{25}{4}$.",
+            "$\\mathrm{p}\\left(\\frac{5}{2}\\right) = 2\\left(\\frac{125}{8}\\right) - 3\\left(\\frac{25}{4}\\right) - 11\\left(\\frac{5}{2}\\right) + 15 = \\frac{125}{4} - \\frac{75}{4} - \\frac{110}{4} + \\frac{60}{4}$.",
+            "The numerators give $125 - 75 - 110 + 60 = 0$, so $\\mathrm{p}\\left(\\frac{5}{2}\\right) = 0$.",
+            "Finish with a sentence: by the factor theorem, $2x - 5$ is a factor. The answer was given, so the working and this sentence are what earn the marks."
+          ],
+          "answer": "$\\mathrm{p}\\left(\\frac{5}{2}\\right) = 0$, so $2x - 5$ is a factor.",
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-find-k-factor",
+          "question": "Given that $x - 2$ is a factor of $3x^3 + kx^2 - 4x + 4$, find the value of the constant $k$.",
+          "steps": [
+            "By the factor theorem, substituting $x = 2$ must give $0$.",
+            "$3(2)^3 + k(2)^2 - 4(2) + 4 = 0$, so $24 + 4k - 8 + 4 = 0$.",
+            "Collect terms: $4k + 20 = 0$, so $k = -5$.",
+            "Check: $3(8) - 5(4) - 8 + 4 = 24 - 20 - 8 + 4 = 0$, as required."
+          ],
+          "answer": "$k = -5$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(rem(3*x**3 + k*x**2 - 4*x + 4, x - 2, x), 0), k)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "When no factor is given, test small whole numbers that divide the constant term, such as $\\pm 1$ and $\\pm 2$, until one gives $0$. If the leading coefficient is not $1$, the root may be a fraction such as $\\frac{1}{2}$, so try those too. Writing the polynomial as a product of factors is {{lesson:3.2}}, and solving the cubic equation is {{lesson:3.3}}."
+        },
+        {
+          "type": "check",
+          "id": "check-which-factor",
+          "prompt": "Which of these is a factor of $\\mathrm{h}(x) = 2x^3 + 5x^2 - 4x - 3$?",
+          "hint": "Test each option with the factor theorem.",
+          "options": [
+            {
+              "text": "$x - 1$",
+              "correct": true
+            },
+            {
+              "text": "$x + 1$",
+              "correct": false
+            },
+            {
+              "text": "$x - 2$",
+              "correct": false
+            },
+            {
+              "text": "$x + 2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "gcd(2*x**3 + 5*x**2 - 4*x - 3, (x - 1)*(x + 1)*(x - 2)*(x + 2))"
+          },
+          "explain": "$\\mathrm{h}(1) = 2 + 5 - 4 - 3 = 0$, so $x - 1$ is a factor. Picking $x + 1$ is the sign slip: $x + 1$ needs $\\mathrm{h}(-1)$, which is $4$. Also $\\mathrm{h}(2) = 25$ and $\\mathrm{h}(-2) = 9$, so neither $x - 2$ nor $x + 2$ is a factor."
+        },
+        {
+          "type": "check",
+          "id": "check-k-fraction-factor",
+          "prompt": "Given that $3x - 1$ is a factor of $3x^3 + 2x^2 + kx + 2$, find the constant $k$ as an exact integer.",
+          "hint": "Substitute the root of $3x - 1 = 0$, then clear the fractions.",
+          "answer": {
+            "value": -7,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve(Eq(rem(3*x**3 + 2*x**2 + k*x + 2, 3*x - 1, x), 0), k)[0]",
+            "dp": 0
+          },
+          "explain": "Substitute $x = \\frac{1}{3}$: $\\frac{3}{27} + \\frac{2}{9} + \\frac{k}{3} + 2 = 0$. Multiply every term by $9$: $1 + 2 + 3k + 18 = 0$, so $k = -7$. Substituting $x = -\\frac{1}{3}$ instead gives $k = \\frac{19}{3}$."
+        }
+      ]
+    },
+    {
+      "id": "unknowns",
+      "heading": "Finding unknown constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many questions hide one or two constants in the polynomial and give you facts about it. Each fact becomes one equation."
+        },
+        {
+          "type": "text",
+          "text": "1. “$x - a$ is a factor” or “divisible by $x - a$” gives $\\mathrm{p}(a) = 0$."
+        },
+        {
+          "type": "text",
+          "text": "2. “The remainder is $R$ when divided by $x - a$” gives $\\mathrm{p}(a) = R$."
+        },
+        {
+          "type": "text",
+          "text": "3. Two unknowns need two facts. Simplify each equation, then solve the pair simultaneously."
+        },
+        {
+          "type": "example",
+          "id": "ex-factor-and-remainder",
+          "question": "$\\mathrm{p}(x) = 2x^3 + ax^2 + bx - 8$ for constants $a$ and $b$. You know that $x + 4$ is a factor of $\\mathrm{p}(x)$, and that $\\mathrm{p}(x)$ leaves remainder $9$ on division by $x + 1$. Find $a$ and $b$.",
+          "steps": [
+            "Factor $x + 4$: substitute $x = -4$ and set the result equal to $0$. $2(-4)^3 + a(-4)^2 + b(-4) - 8 = 0$, so $-128 + 16a - 4b - 8 = 0$.",
+            "Simplify: $16a - 4b = 136$. Divide by $4$: $4a - b = 34$. Call this (1).",
+            "Remainder $9$ on dividing by $x + 1$: $\\mathrm{p}(-1) = 9$. So $-2 + a - b - 8 = 9$, which gives $a - b = 19$. Call this (2).",
+            "Subtract (2) from (1) to remove $b$: $3a = 15$, so $a = 5$. Then (2) gives $b = 5 - 19 = -14$.",
+            "Check both facts: $\\mathrm{p}(-4) = -128 + 80 + 56 - 8 = 0$ and $\\mathrm{p}(-1) = -2 + 5 + 14 - 8 = 9$."
+          ],
+          "answer": "$a = 5,\\ b = -14$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(rem(2*x**3 + a*x**2 + b*x - 8, x + 4, x), 0), Eq(rem(2*x**3 + a*x**2 + b*x - 8, x + 1, x), 9)], [a, b])"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Setting every fact equal to $0$. Only a factor gives $0$. A remainder of $7$ on dividing by $x - 2$ gives $\\mathrm{p}(2) = 7$."
+        },
+        {
+          "type": "example",
+          "id": "ex-equal-remainders",
+          "question": "$\\mathrm{p}(x) = 3x^3 + ax^2 + bx - 4$, where $a$ and $b$ are constants. The remainder when $\\mathrm{p}(x)$ is divided by $x - 1$ is equal to the remainder when it is divided by $x + 3$. (a) Show that $2a - b = 21$. (b) Given also that $3x - 1$ is a factor of $\\mathrm{p}(x)$, find $a$ and $b$.",
+          "steps": [
+            "(a) The two remainders are $\\mathrm{p}(1)$ and $\\mathrm{p}(-3)$. First, $\\mathrm{p}(1) = 3 + a + b - 4 = a + b - 1$.",
+            "Next, $\\mathrm{p}(-3) = 3(-27) + 9a - 3b - 4 = 9a - 3b - 85$.",
+            "Set them equal: $a + b - 1 = 9a - 3b - 85$. Collect terms: $84 = 8a - 4b$. Divide by $4$: $2a - b = 21$, as required.",
+            "(b) Factor $3x - 1$: $\\mathrm{p}\\left(\\frac{1}{3}\\right) = 0$, so $\\frac{3}{27} + \\frac{a}{9} + \\frac{b}{3} - 4 = 0$. Multiply every term by $9$: $1 + a + 3b - 36 = 0$, so $a + 3b = 35$.",
+            "From (a), $b = 2a - 21$. Substitute: $a + 3(2a - 21) = 35$, so $7a = 98$ and $a = 14$. Then $b = 28 - 21 = 7$.",
+            "Check: $\\mathrm{p}(1) = 3 + 14 + 7 - 4 = 20$ and $\\mathrm{p}(-3) = -81 + 126 - 21 - 4 = 20$. The remainders are equal, as stated."
+          ],
+          "answer": "$2a - b = 21; a = 14,\\ b = 7$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-two-unknowns",
+          "prompt": "$\\mathrm{q}(x) = 4x^3 + ax^2 + bx - 3$ for constants $a$ and $b$. $2x - 3$ is a factor of $\\mathrm{q}(x)$, and $\\mathrm{q}(x)$ leaves remainder $5$ when divided by $x + 1$. Find $a$ and $b$.",
+          "hint": "Write one equation for each fact, then solve them together.",
+          "options": [
+            {
+              "text": "$a = -2,\\ b = -14$",
+              "correct": false
+            },
+            {
+              "text": "$a = -22,\\ b = 26$",
+              "correct": false
+            },
+            {
+              "text": "$a = 2,\\ b = -10$",
+              "correct": true
+            },
+            {
+              "text": "$a = -2,\\ b = -4$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(rem(4*x**3 + a*x**2 + b*x - 3, 2*x - 3, x), 0), Eq(rem(4*x**3 + a*x**2 + b*x - 3, x + 1, x), 5)], [a, b])"
+          },
+          "explain": "$\\mathrm{q}\\left(\\frac{3}{2}\\right) = 0$ gives $\\frac{27}{2} + \\frac{9a}{4} + \\frac{3b}{2} - 3 = 0$; times $4$, $9a + 6b = -42$, so $3a + 2b = -14$. $\\mathrm{q}(-1) = 5$ gives $a - b = 12$. Then $5a = 10$, so $a = 2$ and $b = -10$. Using $\\mathrm{q}\\left(-\\frac{3}{2}\\right) = 0$ gives $a = -2$, $b = -14$; taking the remainder as $-5$ gives $a = -2$, $b = -4$. Using $\\mathrm{q}(1) = 5$ for the divisor $x + 1$ gives $a + b = 4$, so $a = -22$, $b = 26$."
+        },
+        {
+          "type": "check",
+          "id": "check-third-remainder",
+          "prompt": "$\\mathrm{g}(x) = x^3 + mx^2 + nx - 12$, where $m$ and $n$ are constants. Both $x - 1$ and $x + 4$ are factors of $\\mathrm{g}(x)$. Find the remainder when $\\mathrm{g}(x)$ is divided by $x - 2$, as an exact integer.",
+          "hint": "Find $m$ and $n$ first: each factor gives one equation.",
+          "answer": {
+            "value": 30,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "rem((x**3 + m*x**2 + n*x - 12).subs(solve([Eq(rem(x**3 + m*x**2 + n*x - 12, x - 1, x), 0), Eq(rem(x**3 + m*x**2 + n*x - 12, x + 4, x), 0)], [m, n])), x - 2, x)",
+            "dp": 0
+          },
+          "explain": "$\\mathrm{g}(1) = 0$ gives $m + n = 11$, and $\\mathrm{g}(-4) = 0$ gives $-64 + 16m - 4n - 12 = 0$, so $4m - n = 19$. Adding, $5m = 30$, so $m = 6$ and $n = 5$. Then $\\mathrm{g}(2) = 8 + 24 + 10 - 12 = 30$. Using $\\mathrm{g}(-2)$ for the divisor $x - 2$ gives $-6$."
+        },
+        {
+          "type": "text",
+          "text": "Some questions give a fact about the derivative $\\mathrm{p}'(x)$ instead, such as “$\\mathrm{p}'(x)$ is divisible by $x - 2$”. Differentiate first ({{lesson:14.3}}), then substitute in the same way."
+        },
+        {
+          "type": "check",
+          "id": "check-derivative-remainder",
+          "prompt": "$\\mathrm{p}(x) = 2x^3 + ax^2 + bx + 3$, where $a$ and $b$ are constants. $x + 1$ is a factor of $\\mathrm{p}(x)$, and $\\mathrm{p}'(x)$ leaves remainder $10$ when divided by $x + 2$. Work out the value of $b$, as an exact integer.",
+          "hint": "One fact is about $\\mathrm{p}(x)$ and one is about $\\mathrm{p}'(x)$: write an equation for each, then solve them together.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solve([Eq(rem(2*x**3 + a*x**2 + b*x + 3, x + 1, x), 0), Eq(rem(diff(2*x**3 + a*x**2 + b*x + 3, x), x + 2, x), 10)], [a, b])[b]",
+            "dp": 0
+          },
+          "explain": "$\\mathrm{p}(-1) = -2 + a - b + 3 = 0$, so $b = a + 1$. Differentiate: $\\mathrm{p}'(x) = 6x^2 + 2ax + b$, so $\\mathrm{p}'(-2) = 24 - 4a + b = 10$. Substitute $b = a + 1$: $25 - 3a = 10$, so $a = 5$ and $b = 6$. Using $\\mathrm{p}'(2)$ for the divisor $x + 2$ gives $b = -2$; setting $\\mathrm{p}(-2) = 10$ without differentiating gives $b = 13.5$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Remainder theorem: when a polynomial $\\mathrm{p}(x)$ is divided by $x - a$, the remainder is $\\mathrm{p}(a)$; when it is divided by $mx - n$ ($m \\neq 0$), the remainder is $\\mathrm{p}\\left(\\frac{n}{m}\\right)$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find the remainder on dividing $\\mathrm{p}(x)$ by a linear divisor, or to test it as a factor, substitute the value of $x$ that makes the divisor zero: for $x + 3$ use $x = -3$; for $2x - 1$ use $x = \\frac{1}{2}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Factor theorem: $x - a$ is a factor of a polynomial $\\mathrm{p}(x)$ (so $\\mathrm{p}(x)$ is divisible by $x - a$) exactly when $\\mathrm{p}(a) = 0$; $mx - n$ ($m \\neq 0$) is a factor exactly when $\\mathrm{p}\\left(\\frac{n}{m}\\right) = 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unknown constants in a polynomial $\\mathrm{p}(x)$: a factor $x - a$ gives $\\mathrm{p}(a) = 0$, and a remainder $R$ on dividing by $x - a$ gives $\\mathrm{p}(a) = R$. Two unknowns need two such equations, solved simultaneously."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To show that $x - a$ is a factor of $\\mathrm{p}(x)$: work out $\\mathrm{p}(a)$ term by term, reach $0$, and conclude in words that $x - a$ is a factor."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Substituting $x = 3$ for the divisor $x + 3$. Use the value that makes the divisor zero, $x = -3$.",
+    "Dropping the brackets round a negative value, so $5(-1)^3$ becomes $5 - 1$, or $(-4)^2$ is written $-4^2$, which means $-16$. Bracket every substituted value and work out the powers first.",
+    "For a divisor such as $4x - 3$, substituting $x = 3$ or $x = \\frac{4}{3}$. Solve $4x - 3 = 0$ and use $x = \\frac{3}{4}$.",
+    "Clearing fractions but multiplying only some terms. Multiplying $\\frac{a}{8} + \\frac{b}{2} - 3 = 0$ by $8$ gives $a + 4b - 24 = 0$: the constant is multiplied too.",
+    "Stopping at “$\\mathrm{p}(3) = 0$” in a “show that”. Finish with the sentence “so $x - 3$ is a factor”."
+  ],
+  "examTips": [
+    "“Show that” means the result is given and the marks are for the working: write the substitution, the value of each term, the $0$, and a concluding sentence.",
+    "A result you were asked to show in part (a) is given to you, so use it in part (b) even if you could not prove it. “Hence” means use the previous part.",
+    "When you find two constants, check your values in both facts before moving on. A slip in either equation shows up at once."
+  ],
+  "readingMinutes": 18
+}

@@ -20,6 +20,8 @@ export type CourseLevels = {
   base: Level;
   extension: Level;
   labels: { base: string; extension: string; extensionOnly: string };
+  /** One tier only (IGCSE 0606): no level switch, no level bands or per-level counts. Every item is at `base`. */
+  single?: boolean;
 };
 /** "P1", "P2", ...: the exam papers a lesson is assessed on. */
 export type Paper = `P${number}`;
@@ -106,14 +108,16 @@ export type CalculatorBlock =
 export type CalculatorSnippets = Record<string, { title: string; steps: CalculatorSteps }>;
 
 /**
- * Program code (IB Computer Science). Code students write in the exam comes as `python` and `java` together (the
- * reader picks a language once; the choice is remembered), or as `sql` alone. Each string is the source as shown,
- * newlines and indentation kept. A verify block of kind `output` runs it (scripts/notes/cs_run.py).
+ * Program code. IB Computer Science: `python` and `java` together (the exam's two versions; the reader picks a
+ * language once and the choice is remembered), or `sql` alone. IGCSE Computer Science 0478: Cambridge `pseudocode`,
+ * alone or with a `python` version. Each string is the source as shown, newlines and indentation kept. `numbered`
+ * prints line numbers, as exam papers do for code with questions about its lines. A verify block of kind `output`
+ * runs it (scripts/notes/cs_run.py, scripts/notes/pseudocode.py).
  */
-export type CodeBlock = { type: "code"; id: string; python?: string; java?: string; sql?: string; caption?: string; level?: Level };
+export type CodeBlock = { type: "code"; id: string; pseudocode?: string; python?: string; java?: string; sql?: string; numbered?: boolean; caption?: string; level?: Level };
 
 /** The languages a code block can show, in tab order. */
-export const CODE_LANGUAGES = ["python", "java", "sql"] as const;
+export const CODE_LANGUAGES = ["pseudocode", "python", "java", "sql"] as const;
 export type CodeLanguage = (typeof CODE_LANGUAGES)[number];
 
 /**

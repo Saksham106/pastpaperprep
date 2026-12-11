@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.1.4",
+  "slug": "logical-binary-shifts",
+  "title": "Logical binary shifts",
+  "level": "0478",
+  "topic": 1,
+  "summary": "A [[logical-shift|logical shift]] slides every [[bit|bit]] in a register left or right. Bits pushed off the end are lost and 0s fill the gap. On a positive 8-bit [[binary|binary]] integer, each place left doubles the value and each place right halves it, as long as no 1 is lost. Paper 1 asks you to perform shifts and state their effect.",
+  "goals": [
+    {
+      "text": "Perform a logical left or right shift of one or more places on a positive 8-bit binary integer.",
+      "bullets": [
+        "1.1.4-1"
+      ]
+    },
+    {
+      "text": "State the effect of a shift: the number is multiplied or divided by 2, 4, 8 and so on.",
+      "bullets": [
+        "1.1.4-1"
+      ]
+    },
+    {
+      "text": "Explain what happens to the value when a 1 is shifted out of either end of the register.",
+      "bullets": [
+        "1.1.4-1"
+      ]
+    },
+    {
+      "text": "Work back from a register's contents to the shift that produced them.",
+      "bullets": [
+        "1.1.4-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "1.1.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "binary shift",
+    "logical left shift",
+    "logical right shift",
+    "bit shift",
+    "shift left multiply by 2",
+    "binary shift divide by 2"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-binary-denary",
+      "prompt": "Convert the 8-bit binary number $0011\\,1010$ to [[denary|denary]].",
+      "hint": "Write 128, 64, 32, … above the bits and add the place values under each 1.",
+      "answer": {
+        "value": 58,
+        "tolerance": 0
+      },
+      "explain": "$32 + 16 + 8 + 2 = 58$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "32 + 16 + 8 + 2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-largest",
+      "prompt": "What is the largest denary number an 8-bit register can hold?",
+      "hint": "Think about the pattern with every bit set to 1.",
+      "options": [
+        {
+          "text": "$255$",
+          "correct": true
+        },
+        {
+          "text": "$256$",
+          "correct": false
+        },
+        {
+          "text": "$128$",
+          "correct": false
+        },
+        {
+          "text": "$127$",
+          "correct": false
+        }
+      ],
+      "explain": "$1111\\,1111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255$. 256 is how many different values 8 bits give, counting from 0. 128 is only the leftmost place value, and 127 is the largest with that bit left at 0. Revise it in {{lesson:1.1.3}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "2**8 - 1"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "left",
+      "heading": "Logical left shift",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Write a 0 on the end of 37 and you get 370. Every digit has moved one place left, so each is worth ten times as much."
+        },
+        {
+          "type": "text",
+          "text": "[[binary|Binary]] works the same way, but each place is worth twice the one on its right. So moving every [[bit|bit]] one place left doubles the number's [[denary|denary]] value, as long as the leftmost bit is a 0."
+        },
+        {
+          "type": "definition",
+          "term": "logical shift",
+          "statement": "Moving every bit in a register a set number of places to the left or to the right. Bits that move past one end drop off and are lost, and 0s are shifted in at the other end to fill the empty places.",
+          "plain": "Slide all the bits along, drop what falls off, and fill the gap with 0s."
+        },
+        {
+          "type": "definition",
+          "term": "most significant bit (MSB)",
+          "statement": "The leftmost bit of a binary number. It has the largest place value: 128 in an ordinary 8-bit binary number.",
+          "plain": "The bit worth the most."
+        },
+        {
+          "type": "text",
+          "text": "To perform a [[logical-shift|logical shift]] to the left by n places:"
+        },
+        {
+          "type": "text",
+          "text": "1. Move every bit n places to the left."
+        },
+        {
+          "type": "text",
+          "text": "2. The n bits at the [[most-significant-bit|MSB]] end fall off and are lost."
+        },
+        {
+          "type": "text",
+          "text": "3. Write n 0s in the empty places on the right. The register still holds exactly 8 bits."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-4-left-shift",
+          "alt": "Two rows of eight cells, one above the other, lined up in columns. The top row, labelled before (23), reads 0, 0, 0, 1, 0, 1, 1, 1 from left to right, and its first two cells are greyed out because those bits are lost. The bottom row, labelled after a left shift of two places (92), reads 0, 1, 0, 1, 1, 1, 0, 0, and its last two cells are highlighted because they are the 0s shifted in.",
+          "caption": "A logical left shift of two places on $0001\\,0111$, the example below. The grey bits are lost; the orange 0s are shifted in."
+        },
+        {
+          "type": "example",
+          "id": "ex-left-two",
+          "question": "A fitness band stores the minutes a runner has trained today, $0001\\,0111$, in an 8-bit register. The register is then shifted logically two places to the left. Give the 8-bit binary number it holds afterwards. [1]",
+          "steps": [
+            "Move every bit two places left. The two leftmost bits, 00, are lost.",
+            "Write two 0s on the right: $0001\\,0111 \\rightarrow 0101\\,1100$.",
+            "Check in denary: $0001\\,0111 = 16 + 4 + 2 + 1 = 23$ and $0101\\,1100 = 64 + 16 + 8 + 4 = 92$.",
+            "$23 \\times 4 = 92$, so the shift multiplied the number by 4."
+          ],
+          "answer": "$0101\\,1100_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "(16 + 4 + 2 + 1) * 2**2",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "Each place left doubles every bit's value. So a left shift of n places multiplies the number by $2^n$: by 2 for one place, 4 for two and 8 for three, as long as no 1 is shifted out at the MSB end."
+        },
+        {
+          "type": "check",
+          "id": "check-left-three",
+          "prompt": "Perform a logical left shift of three places on the 8-bit binary number $0000\\,1011$. What does the register hold?",
+          "hint": "Move every bit the number of places stated, then fill the gaps.",
+          "options": [
+            {
+              "text": "$0101\\,1000_2$",
+              "correct": true
+            },
+            {
+              "text": "$0010\\,1100_2$",
+              "correct": false
+            },
+            {
+              "text": "$0000\\,0001_2$",
+              "correct": false
+            },
+            {
+              "text": "$0101\\,1111_2$",
+              "correct": false
+            }
+          ],
+          "explain": "Every bit moves three places left and three 0s come in on the right: $0101\\,1000$, which is $11 \\times 8 = 88$. Shifting only two places gives $0010\\,1100$, which is 44. Shifting right instead gives $0000\\,0001$. Filling with 1s instead of 0s gives $0101\\,1111$.",
+          "verify": {
+            "kind": "base",
+            "truth": "(8 + 2 + 1) * 2**3",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-left-places",
+          "prompt": "A logical left shift turns the 8-bit binary number $0000\\,0110$ into $0110\\,0000$. How many places was it shifted? Give a whole number.",
+          "hint": "Line the two patterns up and see how far each 1 has moved.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Each 1 has moved four places left. In denary $6 \\times 16 = 96$, and $16 = 2^4$, so the shift was 4 places. 16 is what the number was multiplied by, not the number of places.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "log((64 + 32)/(4 + 2), 2)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "heading": "Logical right shift",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cross the last digit off 370 and you get 37, a tenth of the number. In binary, moving every bit one place right halves each bit's value."
+        },
+        {
+          "type": "definition",
+          "term": "least significant bit (LSB)",
+          "statement": "The rightmost bit of a binary number. It has the smallest place value, 1.",
+          "plain": "The bit worth the least."
+        },
+        {
+          "type": "text",
+          "text": "A logical right shift of n places is the mirror image of a left shift. Every bit moves n places right and the n bits at the [[least-significant-bit|LSB]] end are lost. Then n 0s are shifted in on the left."
+        },
+        {
+          "type": "text",
+          "text": "Each place right halves every bit's value. So a right shift of n places divides the number by $2^n$, as long as no 1 is shifted out at the LSB end."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-4-right-shift",
+          "alt": "Two rows of eight cells, one above the other, lined up in columns. The top row, labelled before (144), reads 1, 0, 0, 1, 0, 0, 0, 0 from left to right, and its last three cells are greyed out because those bits are lost. The bottom row, labelled after a right shift of three places (18), reads 0, 0, 0, 1, 0, 0, 1, 0, and its first three cells are highlighted because they are the 0s shifted in.",
+          "caption": "A logical right shift of three places on $1001\\,0000$, the example below. The grey bits are lost; the orange 0s are shifted in."
+        },
+        {
+          "type": "example",
+          "id": "ex-right-three",
+          "question": "A camera stores a brightness reading, $1001\\,0000$, in an 8-bit register. The register is then shifted logically three places to the right. Give the 8-bit binary number it holds afterwards. [1]",
+          "steps": [
+            "Move every bit three places right. The three rightmost bits, 000, are lost.",
+            "Write three 0s on the left: $1001\\,0000 \\rightarrow 0001\\,0010$.",
+            "Check in denary: $1001\\,0000 = 128 + 16 = 144$ and $0001\\,0010 = 16 + 2 = 18$.",
+            "$144 \\div 8 = 18$, and $8 = 2^3$, so the shift divided the number by 8."
+          ],
+          "answer": "$0001\\,0010_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "(128 + 16) / 2**3",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-right-two",
+          "prompt": "Shift the 8-bit binary number $1101\\,1000$ two places to the right with a logical shift. Give the denary value of the result.",
+          "hint": "Do the shift, then convert the new 8-bit pattern to denary.",
+          "answer": {
+            "value": 54,
+            "tolerance": 0
+          },
+          "explain": "$1101\\,1000 \\rightarrow 0011\\,0110 = 32 + 16 + 4 + 2 = 54$, which is $216 \\div 4$. Shifting left instead gives $0110\\,0000$, which is 96. Filling the left with 1s gives $1111\\,0110$, which is 246.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(128 + 64 + 16 + 8) // 2**2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-right-effect",
+          "prompt": "An electric scooter stores its battery level, $1110\\,0000$, in an 8-bit register. The register is shifted logically five places to the right. State the effect of the shift on the number.",
+          "hint": "Do the shift, convert both numbers to denary and compare them.",
+          "options": [
+            {
+              "text": "the number is divided by 32",
+              "correct": true
+            },
+            {
+              "text": "the number is divided by 5",
+              "correct": false
+            },
+            {
+              "text": "the number is divided by 10",
+              "correct": false
+            },
+            {
+              "text": "the number is multiplied by 32",
+              "correct": false
+            }
+          ],
+          "explain": "$1110\\,0000 \\rightarrow 0000\\,0111$, which is 7, and $224 \\div 7 = 32 = 2^5$. Dividing by 5 uses the number of places as the factor, and dividing by 10 doubles the places instead of raising 2 to that power. Multiplying by 32 is what a left shift of five places would do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the number is divided by 32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lost-ones",
+      "heading": "When a 1 is shifted out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The multiply and divide rules hold only while the bits that fall off are 0s. Whenever a 1 is shifted out, part of the value is lost with it."
+        },
+        {
+          "type": "text",
+          "text": "Left shifts. A 1 lost from the MSB end means the true answer needed more than 8 bits. The register keeps only 8 bits, so the result is not the number times $2^n$. It is like [[overflow|overflow]] in binary addition ({{lesson:1.1.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-lost-msb",
+          "question": "A scoreboard's 8-bit register holds $0110\\,0101$. The register is shifted logically two places to the left. Give the denary value it holds afterwards. [2]",
+          "steps": [
+            "Move every bit two places left. The two bits lost from the MSB end are 01, so a 1 is lost.",
+            "Write two 0s on the right: $0110\\,0101 \\rightarrow 1001\\,0100$.",
+            "Convert the result: $128 + 16 + 4 = 148$.",
+            "Check: $0110\\,0101 = 101$ and $101 \\times 4 = 404$. That needs 9 bits, so it can't be stored. The lost 1 was worth 256, and $404 - 256 = 148$."
+          ],
+          "answer": "$1001\\,0100 = 148$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "((64 + 32 + 4 + 1) * 2**2) % 2**8",
+            "base": 10
+          }
+        },
+        {
+          "type": "text",
+          "text": "Right shifts. A 1 lost from the LSB end is a remainder. The result is the number divided by $2^n$, rounded down to a whole number."
+        },
+        {
+          "type": "check",
+          "id": "check-right-odd",
+          "prompt": "The 8-bit binary number $0101\\,1011$ is moved two places to the right by a logical shift. Give the denary value of the result.",
+          "hint": "Do the shift, then convert the 8-bit result.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "$0101\\,1011 \\rightarrow 0001\\,0110 = 16 + 4 + 2 = 22$. In denary $91 \\div 4 = 22.75$. The two lost 1s were the remainder, so the result is rounded down, not up to 23.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(64 + 16 + 8 + 2 + 1) // 2**2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-right",
+          "question": "A positive 8-bit binary integer is logically shifted two places to the right. Describe what happens to its bits, and state the effect on the integer. [4]",
+          "steps": [
+            "Every bit moves two places to the right.",
+            "The two least significant bits are lost.",
+            "Two 0s are shifted in at the most significant end.",
+            "The integer is divided by 4, rounded down if a 1 is lost."
+          ],
+          "answer": "Every bit moves two places to the right. The two least significant bits are lost. Two 0s are shifted in at the most significant end. The integer is divided by 4, rounded down if a 1 is lost.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bits move two places right; the two LSBs are lost; two 0s enter at the MSB end; the integer is divided by 4",
+            "requires": [
+              "right",
+              [
+                "least significant",
+                "LSB"
+              ],
+              [
+                "0s",
+                "zeros"
+              ],
+              [
+                "divided by 4",
+                "divides it by 4"
+              ]
+            ],
+            "forbids": [
+              "multiplied",
+              "most significant bits are lost"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-left-then-right",
+          "prompt": "The 8-bit binary number $0111\\,0010$ has a logical left shift of two places, then a logical right shift of two places. What does the register hold at the end?",
+          "hint": "Do the two shifts in the order given, writing all 8 bits after each one.",
+          "options": [
+            {
+              "text": "$0011\\,0010_2$",
+              "correct": true
+            },
+            {
+              "text": "$0111\\,0010_2$",
+              "correct": false
+            },
+            {
+              "text": "$0111\\,0000_2$",
+              "correct": false
+            },
+            {
+              "text": "$1100\\,1000_2$",
+              "correct": false
+            }
+          ],
+          "explain": "The left shift loses 01 and gives $1100\\,1000$. The right shift then gives $0011\\,0010$. The lost 1 doesn't come back, so the shifts don't cancel and $0111\\,0010$ is wrong. Shifting right first gives $0111\\,0000$, and $1100\\,1000$ stops after one shift.",
+          "verify": {
+            "kind": "base",
+            "truth": "(((64 + 32 + 16 + 2) * 2**2) % 2**8) // 2**2",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-shift",
+          "prompt": "A register held $1010\\,0110$. After one logical shift it holds $0010\\,1001$. Which shift was performed?",
+          "hint": "Line the two patterns up and see how far the bits have moved.",
+          "options": [
+            {
+              "text": "a right shift of two places",
+              "correct": true
+            },
+            {
+              "text": "a left shift of two places",
+              "correct": false
+            },
+            {
+              "text": "a right shift of three places",
+              "correct": false
+            },
+            {
+              "text": "a right shift of one place",
+              "correct": false
+            }
+          ],
+          "explain": "Moving $1010\\,0110$ two places right loses the 10 on the right and brings 00 in on the left, giving $0010\\,1001$. A left shift of two places gives $1001\\,1000$. A right shift of three places gives $0001\\,0100$, and one place gives $0101\\,0011$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a right shift of two places"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Logical left shift of n places on a positive 8-bit integer: every bit moves n places left, the n most significant bits are lost and n 0s fill the right. It multiplies the number by $2^n$, as long as no 1 is shifted out."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Logical right shift of n places on a positive 8-bit integer: every bit moves n places right, the n least significant bits are lost and n 0s fill the left. It divides the number by $2^n$, as long as no 1 is shifted out."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If a right shift loses a 1, the result is the number divided by $2^n$, rounded down. If a left shift loses a 1, the result is not the number times $2^n$, because the true answer needs more than 8 bits."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A logical shift keeps the register 8 bits wide. The empty places are always filled with 0s, never with 1s or with the bits that fell off."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Filling the empty places with 1s. A logical shift always brings in 0s, whichever way it goes.",
+    "Shifting the wrong way. A left shift moves bits towards the MSB and multiplies; a right shift moves them towards the LSB and divides.",
+    "Wrapping the lost bits round to the other end. Bits shifted out of the register are gone, and only 0s come in.",
+    "Mixing up the places and the factor. A shift of three places multiplies or divides by 8 ($2^3$), not by 3 or 6.",
+    "Writing more or fewer than 8 bits. Drop the bits that fall off and write every new 0, so the answer is still 8 bits.",
+    "Assuming the effect is always exact. Once a 1 is shifted out, a left-shift result is wrong and a right-shift result is rounded down."
+  ],
+  "examTips": [
+    "When Paper 1 asks you to give the result of a shift, write all 8 bits. Then convert both numbers to denary to check the effect.",
+    "To state the effect of a shift, say whether the number is multiplied or divided and by how much: for three places, by 8 ($2^3$).",
+    "To describe a logical shift, give each step as its own point: which way the bits move, which end loses bits, and that 0s fill the other end."
+  ],
+  "readingMinutes": 17
+}

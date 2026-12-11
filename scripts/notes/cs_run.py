@@ -1,12 +1,19 @@
-"""Run a lesson's code blocks for verify kind `output` (IB Computer Science) and return what they print.
+"""Run a lesson's code blocks for verify kind `output` (IB Computer Science, IGCSE Computer Science 0478) and return what
+they print.
 
-A code block holds `python` and `java` (the exam's two versions of one program) or `sql`. A verify block
+A code block holds `python` and `java` (the exam's two versions of one program), `sql`, or Cambridge `pseudocode` alone or
+with a `python` version (IGCSE 0478; pseudocode.py runs it). A verify block
 { kind: "output", truth: "<code block id>", python?: "...", java?: "...", setup?: "..." } adds the question's own lines:
   python / java  statements run after the block's code (calls such as print(search(names, "Ola")));
   uses           ids of earlier code blocks in this lesson run first, in order (a class or helper shown once, so
                  later blocks needn't repeat it). In Java each block keeps its own form: class declarations go beside
                  Main, static methods inside it, statements in main() before the verify's java lines.
-  setup          SQL that builds the tables the question shows (CREATE TABLE ... ; INSERT ...).
+  setup          SQL that builds the tables the question shows (CREATE TABLE ... ; INSERT ...); for a pseudocode block,
+                 pseudocode run before the block (data the question gives, such as an array's contents).
+  pseudocode     (pseudocode blocks) pseudocode lines run after the block, like python / java.
+  pythonSetup    (pseudocode blocks with a python version) Python run before the block, the same data as `setup`.
+  input          (pseudocode blocks) the values INPUT reads (and Python's input()), one per line.
+A pseudocode block with a python version must print the same in both (line by line).
 
 Python runs in a fresh `python3 -I` process in an empty temporary folder (10 s limit).
 Java (when a working JDK is on PATH or JAVA_HOME) is compiled and run the same way, wrapped as the exam prints it:
@@ -38,9 +45,9 @@ def code_blocks(lesson):
     return {block["id"]: block for section in lesson.get("sections", []) for block in section.get("blocks", []) if block.get("type") == "code"}
 
 
-def _run(argv, cwd, timeout=TIMEOUT):
+def _run(argv, cwd, timeout=TIMEOUT, stdin=None):
     try:
-        done = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        done = subprocess.run(argv, cwd=cwd, input=stdin if stdin is not None else "", capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired as error:
         raise ValueError(f"{argv[0]} timed out after {timeout} s (an infinite loop?)") from error
     if done.returncode != 0:
@@ -48,12 +55,12 @@ def _run(argv, cwd, timeout=TIMEOUT):
     return done.stdout
 
 
-def run_python(code, extra=""):
+def run_python(code, extra="", setup="", stdin=None):
     with tempfile.TemporaryDirectory(prefix="notes-py-") as folder:
         path = os.path.join(folder, "main.py")
         with open(path, "w") as handle:
-            handle.write(code.rstrip() + "\n" + (extra.rstrip() + "\n" if extra else ""))
-        return _run([sys.executable, "-I", path], folder)
+            handle.write((setup.rstrip() + "\n" if setup else "") + code.rstrip() + "\n" + (extra.rstrip() + "\n" if extra else ""))
+        return _run([sys.executable, "-I", path], folder, stdin=stdin)
 
 
 @lru_cache(maxsize=1)
@@ -155,6 +162,16 @@ def output(lesson, verify):
         if ref not in blocks:
             raise ValueError(f"uses: no code block {ref!r} in this lesson")
         used.append(blocks[ref])
+    if block.get("pseudocode") is not None:
+        import pseudocode
+        stdin = verify.get("input", "")
+        if stdin and not stdin.endswith("\n"):
+            stdin += "\n"
+        out = {"pseudocode": pseudocode.run("\n".join([b["pseudocode"].rstrip() for b in used] + [block["pseudocode"]]), verify.get("setup", ""), verify.get("pseudocode", ""), stdin)}
+        if block.get("python") is not None:
+            python = "\n\n".join([b["python"].rstrip() for b in used] + [block["python"]])
+            out["python"] = run_python(python, verify.get("python", ""), verify.get("pythonSetup", ""), stdin)
+        return out
     if block.get("sql") is not None:
         if used:
             raise ValueError("uses is for Python/Java blocks; SQL takes setup")
@@ -183,11 +200,11 @@ def tokens(text):
 def lines(text):
     """Printed output as its lines, for comparing the Python and Java runs: Windows line ends read as \\n and one final
     newline dropped; every other line break and space kept (two lines never equal one, a padded line never equals a
-    trimmed one). Only True/False as whole words compare case-blind, since Python and Java spell them differently."""
+    trimmed one). Only true/false as whole words compare case-blind, since Python, Java and pseudocode spell them differently."""
     text = str(text).replace("\r\n", "\n")
     if text.endswith("\n"):
         text = text[:-1]
-    return [re.sub(r"\b(True|False)\b", lambda m: m.group(0).lower(), line) for line in text.split("\n")]
+    return [re.sub(r"\b(?:true|false)\b", lambda m: m.group(0).lower(), line, flags=re.I) for line in text.split("\n")]
 
 
 def contains_run(haystack, needle):

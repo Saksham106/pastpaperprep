@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "5.3.2",
+  "slug": "effects-of-changes-in-population",
+  "title": "Effects of changes in population",
+  "level": "0455",
+  "topic": 5,
+  "summary": "A country's [[optimum-population|optimum population]] is the size that gives the highest output per head with its resources. Changes in the number, ages and gender balance of people change who works, who spends and what the government pays for. You'll trace these effects, calculate a [[dependency-ratio|dependency ratio]] and judge when a change helps.",
+  "goals": [
+    {
+      "text": "Explain the [[optimum-population|optimum population]] and use output data to say whether a country is below or above it.",
+      "bullets": [
+        "5.3.2-1"
+      ]
+    },
+    {
+      "text": "Analyse how a rising or a falling population affects output, firms, workers and the government.",
+      "bullets": [
+        "5.3.2-2"
+      ]
+    },
+    {
+      "text": "Analyse the effects of an [[ageing-population|ageing population]] or a young one, and calculate a [[dependency-ratio|dependency ratio]].",
+      "bullets": [
+        "5.3.2-2"
+      ]
+    },
+    {
+      "text": "Explain the effects of a change in the [[gender-distribution|gender distribution]].",
+      "bullets": [
+        "5.3.2-2"
+      ]
+    },
+    {
+      "text": "Discuss whether a population change benefits a group, and say what the answer depends on.",
+      "bullets": [
+        "5.3.2-1",
+        "5.3.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3.2",
+    "4.6.1",
+    "5.1",
+    "5.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "optimum population",
+    "under-population and over-population",
+    "ageing population effects",
+    "dependency ratio",
+    "gender distribution",
+    "effects of population growth"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-net-migration",
+      "prompt": "In one year, 48,000 people moved to Pellora from abroad and 67,000 people left Pellora to live abroad. Calculate Pellora's [[net-migration|net migration]] for the year, as a whole number. Use a minus sign if it is negative.",
+      "hint": "Net migration compares the people arriving with the people leaving.",
+      "answer": {
+        "value": -19000,
+        "tolerance": 0
+      },
+      "explain": "Net migration = people arriving − people leaving = 48,000 − 67,000 = −19,000. Adding the two (115,000) measures movement, not the change in population. Revise it in {{lesson:5.3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "48000-67000",
+        "dp": 0,
+        "signed": true
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-labour-supply",
+      "prompt": "Many bus drivers leave a country to work abroad, and nothing else changes. What happens in the labour market for bus drivers in the country they leave?",
+      "hint": "Decide whether the change affects the people offering to work or the employers hiring them.",
+      "options": [
+        {
+          "text": "the supply of labour decreases and the wage rate rises",
+          "correct": true
+        },
+        {
+          "text": "the demand for labour decreases and the wage rate falls",
+          "correct": false
+        },
+        {
+          "text": "the supply of labour increases and the wage rate falls",
+          "correct": false
+        },
+        {
+          "text": "the quantity of labour supplied contracts and the wage rate rises",
+          "correct": false
+        }
+      ],
+      "explain": "Fewer drivers are willing to work at each wage, so supply shifts left and bus companies compete for fewer drivers: the wage rate rises. A contraction is a movement along the curve after a wage change, not a shift. Revise it in {{lesson:3.3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the supply of labour decreases and the wage rate rises"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "optimum",
+      "heading": "Optimum population",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A small island has fixed farmland and fishing waters. With very few people, much of it goes unused. With far too many, each worker has only a tiny plot."
+        },
+        {
+          "type": "definition",
+          "term": "optimum population",
+          "statement": "The population size at which output (real GDP) per head is highest, given the country's existing resources and technology.",
+          "plain": "Not the biggest population a country can hold, but the one that makes people, on average, best off."
+        },
+        {
+          "type": "text",
+          "text": "Below the optimum, a country is under-populated. Once they are working, extra people raise output per head: there are enough workers to use the land and capital fully and to specialise, and a market big enough for firms to gain [[economies-of-scale|economies of scale]]."
+        },
+        {
+          "type": "text",
+          "text": "Above the optimum, a country is over-populated. Land and capital don't grow with the population, so each extra worker adds less than the average and output per head falls. Crowding and unemployment may follow."
+        },
+        {
+          "type": "text",
+          "text": "The optimum is not fixed. New resources, more capital or better technology let each worker produce more, so the optimum rises. It can only be estimated."
+        },
+        {
+          "type": "text",
+          "text": "To find the optimum from data, work out [[real-gdp-per-head|real GDP per head]] at each population size. The optimum is where real GDP per head is highest, not where total real GDP is highest. Quarn (an invented country), with its present resources and technology:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{Population (millions)} & \\text{Real GDP (billion dollars)} \\\\ \\hline 2 & 18 \\\\ 4 & 44 \\\\ 6 & 72 \\\\ 8 & 92 \\\\ 10 & 100 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "At 2 million people, real GDP per head is $\\text{18 billion} \\div \\text{2 million} = 9{,}000 \\text{ dollars}$. Doing the same for each row, it peaks at 6 million (12,000 dollars), so Quarn's optimum population is 6 million. Beyond it, total real GDP still rises, but more slowly than the population."
+        },
+        {
+          "type": "example",
+          "id": "ex-optimum-change",
+          "question": "Quarn's population grows from 6 million to 10 million, with no change in its resources or technology. Use the table to calculate the percentage change in real GDP per head, to 1 decimal place. [3]",
+          "steps": [
+            "At 6 million: real GDP per head $= 72{,}000{,}000{,}000 \\div 6{,}000{,}000 = 12{,}000$ dollars.",
+            "At 10 million: real GDP per head $= 100{,}000{,}000{,}000 \\div 10{,}000{,}000 = 10{,}000$ dollars.",
+            "Percentage change $= (10{,}000 - 12{,}000) \\div 12{,}000 \\times 100$.",
+            "Check: real GDP rose by about 39%, but the population rose by two-thirds, so each person's average share fell."
+          ],
+          "answer": "$\\text{Change in real GDP per head} \\approx -16.7\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((100/10)-(72/6))/(72/6)*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-optimum-marenia",
+          "prompt": "Marenia (an invented country) has 7 million people. Its estimated real GDP at other sizes, with today's resources and technology, is below. If its population grew, what would be true?\n\n$\\begin{array}{c|c} \\text{Population (millions)} & \\text{Real GDP (billion dollars)} \\\\ \\hline 3 & 42 \\\\ 5 & 75 \\\\ 7 & 101.5 \\\\ 9 & 117 \\end{array}$",
+          "hint": "Work out real GDP per head for every row before you compare.",
+          "options": [
+            {
+              "text": "above the optimum, so real GDP per head would fall",
+              "correct": true
+            },
+            {
+              "text": "below the optimum, so real GDP per head would rise",
+              "correct": false
+            },
+            {
+              "text": "at the optimum, so real GDP per head would not change",
+              "correct": false
+            },
+            {
+              "text": "above the optimum, so total real GDP would fall",
+              "correct": false
+            }
+          ],
+          "explain": "Real GDP per head is 14,000 dollars at 3 million, 15,000 at 5 million, 14,500 at 7 million and 13,000 at 9 million. The optimum is 5 million, so Marenia is above it. Total real GDP keeps rising, which makes the below-the-optimum and total-GDP options tempting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "above the optimum, so real GDP per head would fall"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-optimum-copper",
+          "prompt": "A country with a steady population discovers large new deposits of copper, which its workers can mine with their existing skills and equipment. What happens to its optimum population?",
+          "hint": "Ask what the optimum is measured against.",
+          "options": [
+            {
+              "text": "it rises, as each worker now has extra resources to produce with",
+              "correct": true
+            },
+            {
+              "text": "it stays the same, as the number of people has not changed",
+              "correct": false
+            },
+            {
+              "text": "it rises, as the population will now grow faster",
+              "correct": false
+            },
+            {
+              "text": "it falls, as fewer workers are needed to produce the same output",
+              "correct": false
+            }
+          ],
+          "explain": "The optimum depends on resources and technology. With more resources, extra workers can be employed productively, so output per head peaks at a larger population. The actual population hasn't changed, and the copper doesn't make it grow.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises, as each worker now has extra resources to produce with"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "heading": "A larger or smaller population",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One town gains 20,000 residents in ten years as families move in for work. Another shrinks as its young people leave for the cities."
+        },
+        {
+          "type": "text",
+          "text": "Where the change comes from matters. Working-age arrivals can join the [[labour-force|labour force]] at once. Extra births add dependants first: children need schooling and healthcare for about 16 years before they work. The causes are in {{lesson:5.3.1}}."
+        },
+        {
+          "type": "text",
+          "text": "An increase in population. More people of working age raise the [[supply-of-labour|supply of labour]], so the economy can produce more. A bigger market raises demand for goods and services, so firms expand, hire workers and may gain economies of scale. More people in work pay more tax."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-2-ppc-population",
+          "alt": "Production possibility curve diagram. Capital goods on the horizontal axis and consumer goods on the vertical axis. A curved PPC₁ bows outwards from the consumer goods axis to the capital goods axis. Point A lies on PPC₁. A second curve, PPC₂, drawn dashed, lies further from the origin along its whole length. An arrow points outwards from PPC₁ to PPC₂.",
+          "caption": "More people of working age raise productive capacity: PPC₁ shifts out to PPC₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes with two types of goods: capital goods along the bottom, consumer goods up the side ({{lesson:1.4}} teaches the PPC)."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw PPC₁ bowed outwards from the origin."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw PPC₂ further out along its whole length, with an arrow from PPC₁ to PPC₂."
+        },
+        {
+          "type": "text",
+          "text": "More workers mean more [[labour|labour]], so the economy can make more of both goods. A fall in the working-age population shifts the PPC inwards. The PPC shows what can be produced: new workers raise actual output only if they find jobs."
+        },
+        {
+          "type": "text",
+          "text": "The costs of a larger population. Schools, hospitals, housing and roads must grow, so government spending rises. Scarce land and housing push up rents, and crowding and pollution may grow. If jobs don't keep up, unemployment rises; past the optimum, output per head falls."
+        },
+        {
+          "type": "check",
+          "id": "check-ppc-point-a",
+          "prompt": "In the PPC figure, Varno's working-age population rises and its productive capacity grows from PPC₁ to PPC₂. Few of the new workers find jobs, so output stays at point A. What does point A now show?",
+          "hint": "Compare point A with the curve that shows what the economy can produce now.",
+          "options": [
+            {
+              "text": "unused resources, as A lies inside PPC₂",
+              "correct": true
+            },
+            {
+              "text": "full use of resources, as A lies on a PPC",
+              "correct": false
+            },
+            {
+              "text": "output beyond reach, as A lies outside PPC₂",
+              "correct": false
+            },
+            {
+              "text": "a fall in productive capacity, as output has not grown",
+              "correct": false
+            }
+          ],
+          "explain": "The economy could now produce anywhere on PPC₂, so staying at A leaves labour unemployed. PPC₁ no longer shows full use. Capacity has grown; only actual output has not.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unused resources, as A lies inside PPC₂"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A decrease in population. Fewer workers mean the supply of labour decreases, so, if the demand for labour doesn't change, wage rates rise ({{lesson:3.3.2}} draws this). Fewer consumers mean less demand, so some firms lose sales and economies of scale. The government collects less tax but has fewer people to provide for."
+        },
+        {
+          "type": "text",
+          "text": "A fall has gains too: less pressure on land, housing and roads, and less pollution. If the country was above its optimum, output per head can rise."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-consumers",
+          "question": "Explain two effects of a fall in a country's population on its consumers. [4]",
+          "steps": [
+            "Identify the first effect (1 mark), then develop it with a short chain (1 mark).",
+            "Do the same for a second effect: one where consumers lose and one where they gain, so the two points are different ideas."
+          ],
+          "answer": "One effect is higher prices for some products. With fewer consumers, firms sell less and produce less, so they lose economies of scale and their average costs rise, and they pass this on as higher prices. A second effect is cheaper housing. With fewer households, the demand for housing decreases, so rents and house prices fall and families can afford more space.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fewer consumers, firms produce less, lose economies of scale, average costs rise, higher prices; fewer households, demand for housing decreases, rents and house prices fall",
+            "requires": [
+              "fewer consumers",
+              "economies of scale",
+              "average costs rise",
+              "higher prices",
+              "demand for housing decreases",
+              [
+                "rents",
+                "house prices"
+              ]
+            ],
+            "forbids": [
+              "demand for housing increases",
+              "supply of labour increases",
+              "extension in demand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "heading": "Changes in the age distribution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a town where most families have one child and many people live past 85, a primary school closes while the care home's waiting list grows."
+        },
+        {
+          "type": "definition",
+          "term": "age distribution",
+          "statement": "The number or proportion of people in each age group of a population.",
+          "plain": "How a population splits between the young, people of working age and the old."
+        },
+        {
+          "type": "text",
+          "text": "Economists often use three groups: under 16, 16 to 64 (working age) and 65 and over; use the boundaries a question gives. People under 16 and over 64 are dependants: most rely on the income of people of working age, through families or taxes."
+        },
+        {
+          "type": "definition",
+          "term": "dependency ratio",
+          "statement": "The number of dependants (people below and above working age) compared with the number of people of working age.",
+          "plain": "How many people each group of workers must support."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Dependency ratio} = \\dfrac{\\text{number aged under 16} + \\text{number aged 65 and over}}{\\text{number aged 16 to 64}} \\times 100 \\text{ (dependants per 100 people of working age; use the age groups the question gives)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "It is only a guide: some people aged 16 to 64 are students or out of work, and some over 64 still work. Ostria (an invented country) in 2025:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c} \\text{Age group} & \\text{People (millions)} \\\\ \\hline \\text{Under 16} & 2.4 \\\\ \\text{16 to 64} & 7.5 \\\\ \\text{65 and over} & 1.8 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-dependency",
+          "question": "Using the table, calculate Ostria's dependency ratio in 2025. [2]",
+          "steps": [
+            "Add the two dependent groups: $2.4 + 1.8 = 4.2$ million.",
+            "Divide by the working-age group and multiply by 100: $4.2 \\div 7.5 \\times 100$.",
+            "So there are 56 dependants for every 100 people of working age."
+          ],
+          "answer": "$\\text{Dependency ratio} = 56$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(2.4+1.8)/7.5*100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dependency-2045",
+          "prompt": "By 2045, Ostria is forecast to have 1.9 million people under 16, 7.0 million aged 16 to 64 and 2.9 million aged 65 and over. Calculate its dependency ratio in 2045, to 1 decimal place.",
+          "hint": "Put both dependent groups together before you divide.",
+          "answer": {
+            "value": 68.6,
+            "tolerance": 0
+          },
+          "explain": "Dependants: 1.9 + 2.9 = 4.8 million, and 4.8 ÷ 7.0 × 100 = 68.57…, so 68.6, up from 56 though the population barely changes. Dividing by the whole population (11.8 million) gives 40.7; counting only the over-65s gives 41.4.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1.9+2.9)/7.0*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dependency-target",
+          "prompt": "Ostria's government wants the 2045 dependency ratio to be 62 instead. It plans to admit working-age immigrants who bring no dependants. How many million immigrants would it need, to 2 decimal places?",
+          "hint": "Work backwards: first find the working-age number that gives the target ratio.",
+          "answer": {
+            "value": 0.74,
+            "tolerance": 0
+          },
+          "explain": "The 4.8 million dependants don't change. For a ratio of 62, the working-age group must be 4.8 ÷ 0.62 = 7.74 million. Ostria will have 7.0 million, so it needs 0.74 million more; 7.74 is the total, not the number of immigrants.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1.9+2.9)/(62/100) - 7.0",
+            "dp": 2
+          }
+        },
+        {
+          "type": "definition",
+          "term": "ageing population",
+          "statement": "A population in which the proportion of older people is rising, so its average age is rising.",
+          "plain": "A population can grow and age at the same time, if people live longer."
+        },
+        {
+          "type": "text",
+          "text": "A population ages when the [[birth-rate|birth rate]] falls, so fewer children are born, and when people live longer. Young adults emigrating speed it up."
+        },
+        {
+          "type": "text",
+          "text": "The government. More is spent on state pensions and healthcare, while relatively fewer people of working age pay income tax. The budget deficit may grow, taxes may rise, or spending on schools is cut: an [[opportunity-cost|opportunity cost]]."
+        },
+        {
+          "type": "check",
+          "id": "check-pension-tax",
+          "prompt": "Halvetta (an invented country) pays each person aged 65 and over a state pension of 8,400 dollars a year, funded only by income tax on people aged 16 to 64. Calculate how much more tax, on average, each person aged 16 to 64 must pay in 2040 than in 2030 to fund the pensions, as a whole number of dollars.\n\n$\\begin{array}{l|c|c} \\text{People (millions)} & 2030 & 2040 \\\\ \\hline \\text{Aged 65 and over} & 1.2 & 1.6 \\\\ \\text{Aged 16 to 64} & 6.0 & 5.6 \\end{array}$",
+          "hint": "Work out the pension bill per person of working age in each year, then compare.",
+          "answer": {
+            "value": 720,
+            "tolerance": 0
+          },
+          "explain": "2030: 1.2 million × 8,400 ÷ 6.0 million = 1,680 dollars each. 2040: 1.6 million × 8,400 ÷ 5.6 million = 2,400 dollars, so 720 dollars more. Sharing only the extra bill (3.36 billion dollars) among 5.6 million gives 600: it misses that fewer workers also share the old bill. More pensioners and fewer taxpayers push the same way.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.6*8400/5.6 - 1.2*8400/6.0",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Workers and firms. If the number of people of working age falls, the supply of labour decreases, so labour shortages push up wages and firms' costs. Older workers bring experience, but some are less willing to retrain or move, so labour may become less mobile."
+        },
+        {
+          "type": "text",
+          "text": "Demand. Spending moves towards healthcare, care homes and medicines, and away from toys and school uniforms, so resources move towards the growing markets. Retired people often spend their savings, so they save less."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-2-care-homes",
+          "alt": "Demand and supply diagram for care-home places. Price in dollars on the vertical axis, quantity of care-home places on the horizontal axis. Supply S slopes up. The original demand D₁ slopes down and meets S at price P₁ and quantity Q₁, with dotted lines to both axes. The new demand D₂ is parallel to D₁ and to its right, with an arrow from D₁ to D₂. D₂ meets S at the higher price P₂ and the larger quantity Q₂, with dotted lines to both axes.",
+          "caption": "More people over 80 need care at every price: demand for care-home places increases from D₁ to D₂."
+        },
+        {
+          "type": "text",
+          "text": "1. Label the axes: Price (dollars) up the side, Quantity of care-home places along the bottom ({{lesson:2.5}} teaches shifts)."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw S sloping up and D₁ sloping down. Mark where they cross with dotted lines to $P_1$ and $Q_1$."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw D₂ to the right of D₁, with an arrow showing the shift. Mark the new equilibrium with dotted lines to $P_2$ and $Q_2$."
+        },
+        {
+          "type": "text",
+          "text": "A rising number of very old people means more people need care at every price, so demand increases. At $P_1$ there is now a shortage, so the price rises to $P_2$ and quantity supplied extends along S to $Q_2$."
+        },
+        {
+          "type": "check",
+          "id": "check-care-supply",
+          "prompt": "In the care-home figure, the market is at P₂ and Q₂. Then many care workers retire and fewer young people train to replace them. What happens next?",
+          "hint": "Decide which curve this change affects, and in which direction.",
+          "options": [
+            {
+              "text": "supply decreases: price above P₂, places below Q₂",
+              "correct": true
+            },
+            {
+              "text": "demand decreases: price below P₂, places below Q₂",
+              "correct": false
+            },
+            {
+              "text": "quantity supplied contracts: price above P₂, places below Q₂",
+              "correct": false
+            },
+            {
+              "text": "supply decreases: price above P₂, places above Q₂",
+              "correct": false
+            }
+          ],
+          "explain": "Fewer care workers make places harder and dearer to provide, so S shifts left. Along D₂, the new equilibrium has a higher price and fewer places. A contraction along S follows a price change, and the number needing care has not fallen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "supply decreases: price above P₂, places below Q₂"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-firm-costs",
+          "question": "Analyse how an ageing population may affect firms' costs of production. [6]",
+          "steps": [
+            "Plan three chains: the labour shortage and wages, firms switching methods, and older workers' productivity.",
+            "Write one link per sentence. Each chain must end at the outcome the question names: costs of production."
+          ],
+          "answer": "An ageing population usually means fewer people of working age for each older person. As older workers retire and fewer young people replace them, the supply of labour decreases. Firms compete for the workers who remain, so wage rates rise. Labour-intensive firms such as cafés spend most on wages, so their costs of production rise most. Some firms switch to capital-intensive methods, replacing workers with machines; this raises fixed costs at first but can lower labour costs per unit later. On the other hand, older workers bring experience, so they may be more productive, and higher output per worker lowers the labour cost of each unit.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fewer working age, supply of labour decreases, wage rates rise, costs rise most for labour-intensive firms; switch to capital-intensive methods; experienced workers more productive so labour cost per unit falls",
+            "requires": [
+              "supply of labour decreases",
+              "wage rates rise",
+              "costs of production",
+              "capital-intensive",
+              "experience",
+              [
+                "more productive",
+                "output per worker"
+              ]
+            ],
+            "forbids": [
+              "demand for labour increases",
+              "supply of labour increases"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A young population. With a high birth rate, children make the dependency ratio high, and the government spends more on schools and child healthcare. Later they join the labour force: with good education and enough jobs, output rises; without enough jobs, youth unemployment rises."
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "heading": "Changes in the gender distribution",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Thousands of young men arrive in a mining region to work in the mines, while their families stay at home. Soon the region has far more men than women of working age."
+        },
+        {
+          "type": "definition",
+          "term": "gender distribution",
+          "statement": "The number of males compared with the number of females in a population.",
+          "plain": "The balance between men and women, often shown as the number of males per 100 females."
+        },
+        {
+          "type": "text",
+          "text": "Women usually live longer than men, so the oldest age groups have more women. Migration for work can tip the balance at working age, and in a few countries a preference for sons means more boys are born than girls."
+        },
+        {
+          "type": "text",
+          "text": "Future births. Most children are born to women aged about 20 to 40. If this group shrinks, the birth rate falls, so the future labour force is smaller and the population ages."
+        },
+        {
+          "type": "text",
+          "text": "Work and the government. The supply of labour depends on how many men and how many women are in paid work, so a change in the balance changes it. More women than men at older ages means state pensions paid for longer and more demand for care."
+        },
+        {
+          "type": "text",
+          "text": "Dorin (an invented country), in millions of people:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Age group} & \\text{Males} & \\text{Females} \\\\ \\hline \\text{Under 16} & 2.05 & 1.95 \\\\ \\text{16 to 64} & 7.40 & 5.80 \\\\ \\text{65 and over} & 0.75 & 1.15 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-gender-ratio",
+          "prompt": "Use the Dorin table. Calculate the number of males per 100 females in Dorin's whole population, to 1 decimal place.",
+          "hint": "Total each column first, and check which total goes on top.",
+          "answer": {
+            "value": 114.6,
+            "tolerance": 0
+          },
+          "explain": "Males: 2.05 + 7.40 + 0.75 = 10.20 million. Females: 1.95 + 5.80 + 1.15 = 8.90 million. 10.20 ÷ 8.90 × 100 = 114.6. Females divided by males gives 87.3, which is females per 100 males; using only ages 16 to 64 gives 127.6.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2.05+7.40+0.75)/(1.95+5.80+1.15)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) Discuss is marked by levels: Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
+        },
+        {
+          "type": "text",
+          "text": "Population questions turn on a few conditions. Is the country below or above its optimum? Is the change in working-age people or dependants? Over what time: births add dependants now and workers later. Do jobs and capital grow too? And who is asked about?"
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-composition",
+          "prompt": "Over five years, the populations of Rivia and Sorrel (invented countries) each rise by 1.2 million. Which rise is more likely to raise real GDP per head over those five years?\n\n$\\begin{array}{l|c|c} \\text{Extra people (millions)} & \\text{Rivia} & \\text{Sorrel} \\\\ \\hline \\text{Aged under 16} & 0.9 & 0.1 \\\\ \\text{Aged 16 to 64} & 0.2 & 0.95 \\\\ \\text{Aged 65 and over} & 0.1 & 0.15 \\end{array}$",
+          "hint": "For each country, ask how many of the extra people can work in the next five years.",
+          "options": [
+            {
+              "text": "Sorrel's rise",
+              "correct": true
+            },
+            {
+              "text": "Rivia's rise",
+              "correct": false
+            },
+            {
+              "text": "both equally, as each adds 1.2 million people",
+              "correct": false
+            },
+            {
+              "text": "neither, as more people always means less output per head",
+              "correct": false
+            }
+          ],
+          "explain": "In Sorrel, 0.95 million of the extra people are of working age and can add output if they find jobs. In Rivia, 0.9 million are children who share output but won't work for years. Equal totals can't decide it, and below the optimum extra workers raise output per head.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Sorrel's rise"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-workers",
+          "question": "Discuss whether or not workers will benefit from a fall in the size of a country's population. [8]",
+          "steps": [
+            "Plan. For: scarcer labour and higher wages, less crowding, more capital per worker above the optimum. Against: fewer consumers and less demand for labour, firms closing or automating, an ageing population raising taxes. Judgement: who the population loses.",
+            "Write each side as linked chains, then end with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). If the fall is mainly in people of working age, the supply of labour decreases. Firms must then compete for fewer workers, so the wage rate rises. Unemployed people find jobs more easily, and workers can bargain for better conditions. Less pressure on housing and roads may lower rents and shorten journeys to work. If the country was above its optimum population, each worker has more land and capital to use, so output per worker can rise.\n\nCase against (analysis). A smaller population also means fewer consumers, so demand for goods and services falls. The demand for labour is derived from that demand, so it falls too, which can cancel the wage rise and cost jobs. Some firms lose economies of scale and close or move abroad; others replace scarce workers with machines. If the fall comes from a low birth rate, the result is an ageing population: in time each worker supports more pensioners, so taxes on workers may rise and take-home pay falls.\n\nJudgement (evaluation). It depends on who the population loses. Workers gain most when the fall is in people of working age and the demand for labour falls by less than the supply of labour. A fall in births may help workers little in the short run and cost them more tax in the long run. It also depends on whether the country starts above or below its optimum population.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: supply of labour decreases, wage rate rises, jobs easier, less crowding, more capital per worker above optimum; against: fewer consumers, derived demand for labour falls, firms close or automate, ageing population raises taxes; judgement: depends on who is lost, relative shifts, optimum",
+            "requires": [
+              "Case for (analysis)",
+              "supply of labour decreases",
+              "wage rate rises",
+              "Case against (analysis)",
+              "demand for labour",
+              "economies of scale",
+              "ageing population",
+              "Judgement (evaluation)",
+              "depends on",
+              "optimum population"
+            ],
+            "forbids": [
+              "demand for labour increases",
+              "supply of labour increases"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Dependency ratio} = \\dfrac{\\text{number aged under 16} + \\text{number aged 65 and over}}{\\text{number aged 16 to 64}} \\times 100 \\text{ (dependants per 100 people of working age; use the age groups the question gives)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Real GDP per head} = \\frac{\\text{real GDP}}{\\text{population}} \\text{ (real GDP: GDP adjusted for inflation)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Optimum population: the population at which real GDP per head is highest with the country's existing resources and technology. Below it, extra people in work raise real GDP per head; above it, they lower it. More resources or better technology raise the optimum."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An ageing population (a rising proportion of older people) usually means more spending on pensions and healthcare, more older dependants for each person of working age, and spending moving towards products older people buy."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: PPC. Axes Capital goods and Consumer goods. A rise in the working-age population raises productive capacity, shifting PPC₁ outwards to PPC₂; a fall shifts it inwards."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: a product market. Axes Price and Quantity. A population change that adds buyers of a product shifts demand from D₁ right to D₂; with supply unchanged, price rises from $P_1$ to $P_2$ and quantity from $Q_1$ to $Q_2$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling the optimum the largest population a country can support, or where total output is highest. It is where output per head is highest.",
+    "Dividing dependants by the whole population. The dependency ratio divides dependants by the number of people of working age.",
+    "Writing that an ageing population is a shrinking one. If people live longer, a population can grow and age at the same time.",
+    "Saying fewer workers shift the demand for labour left. They decrease the supply of labour; the demand for labour falls when the demand for the products they make falls."
+  ],
+  "examTips": [
+    "Define gender distribution (2 marks): the March 2020 mark scheme credited the number of males compared with the number of females in a population, or the male-to-female ratio.",
+    "Analyse (6 marks): the March 2025 mark scheme on an ageing population and economic growth did not credit points about changing spending patterns, such as fewer toys. End every chain at the outcome asked about.",
+    "Drawing a fall in population in a product market (4 marks): the November 2025 mark scheme credited demand shifting left, supply shifting left (fewer workers) or both, with labelled axes, curves and both equilibria."
+  ],
+  "readingMinutes": 30
+}

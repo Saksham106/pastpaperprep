@@ -41,6 +41,7 @@ export function useNotesLevel(): [ViewLevel, (level: ViewLevel) => void] {
 export function LevelSwitch({ level, onChange }: { level: ViewLevel; onChange: (level: ViewLevel) => void }) {
   const lesson = useContext(LessonItemContext);
   const course = useContext(CourseContext);
+  if (course.levels.single) return null;
   return (
     <div className={styles.levelSwitch} role="group" aria-label="Level">
       {(["base", "extension"] as const).map((entry) => (

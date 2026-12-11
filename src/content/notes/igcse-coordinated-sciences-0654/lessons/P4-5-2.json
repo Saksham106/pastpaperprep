@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.5.2",
+  "slug": "the-a-c-generator",
+  "title": "The a.c. generator",
+  "level": "Extended",
+  "topic": 35,
+  "summary": "Spin a coil in a magnetic field and its sides sweep through the field lines one way, then back, so the [[electromotive-force|e.m.f.]] keeps reversing. Slip rings and brushes link the spinning coil to the circuit. The e.m.f.–time graph is a smooth wave whose height and spacing show how the coil turns.",
+  "goals": [
+    {
+      "text": "Describe how a coil turning in a magnetic field gives an alternating e.m.f., what slip rings and brushes do, and when they are not needed.",
+      "bullets": [
+        "P4.5.2-1"
+      ]
+    },
+    {
+      "text": "Draw a [[generator|generator]]'s e.m.f.–time graph, and match each zero, peak and trough to where the coil is pointing.",
+      "bullets": [
+        "P4.5.2-2"
+      ]
+    },
+    {
+      "text": "Read peak e.m.f., period and frequency off the graph, and predict the effect of spinning faster, a stronger magnet or extra turns.",
+      "bullets": [
+        "P4.5.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P4.5.1",
+    "P1.6.3",
+    "P4.2.2",
+    "P3.1",
+    "P1.1"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "ac generator",
+    "how a generator makes alternating current",
+    "slip rings and brushes",
+    "emf time graph of a generator"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-wire-along-field",
+      "prompt": "A straight wire is moved through a magnetic field in the same direction as the field lines. Which statement about the e.m.f. across it is correct?",
+      "hint": "Picture the direction of travel compared with the direction of the field.",
+      "options": [
+        {
+          "text": "it is zero, as the wire's path runs alongside the lines",
+          "correct": true
+        },
+        {
+          "text": "it is steady, as the wire stays inside the field",
+          "correct": false
+        },
+        {
+          "text": "it is large, as the wire is moving quickly",
+          "correct": false
+        }
+      ],
+      "explain": "An e.m.f. needs field lines to be cut, or the field linking the wire to change. Moving alongside the lines does neither. Revise it in {{lesson:P4.5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is zero, as the wire's path runs alongside the lines"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cone-frequency",
+      "prompt": "A loudspeaker cone completes one vibration every $0.0025\\ \\text{s}$. What is its frequency, in Hz?",
+      "hint": "Frequency is the number of complete vibrations in each second.",
+      "answer": {
+        "value": 400,
+        "tolerance": 0
+      },
+      "explain": "$f = \\frac{1}{T} = \\frac{1}{0.0025} = 400\\ \\text{Hz}$. Revise it in {{lesson:P3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1/0.0025",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rotating-coil",
+      "heading": "The rotating-coil generator",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a power station, a turbine spins a [[generator|generator]] ({{lesson:P1.6.3}}). The simplest a.c. generator is a coil of wire fixed to an axle and turned between the poles of a magnet."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-2-generator",
+          "alt": "A coil between a magnet's N pole above and S pole below, with field lines pointing down. The coil is fixed on a horizontal axle; a curved arrow labelled rotation shows it turning. The coil's two ends run along the axle to two slip rings, which turn with the coil. A fixed carbon brush touches each ring, and wires from the brushes go to a lamp.",
+          "caption": "Each end of the coil has its own slip ring; the brushes stay still."
+        },
+        {
+          "type": "text",
+          "text": "1. While the coil spins, its two long sides slice through field lines. That induces an e.m.f. in the coil: this is [[electromagnetic-induction|electromagnetic induction]] ({{lesson:P4.5.1}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Each long side crosses the field lines one way for half a turn, then the opposite way for the next half."
+        },
+        {
+          "type": "text",
+          "text": "3. When a side starts crossing the lines the other way, its e.m.f. reverses. So the e.m.f. changes direction every half turn, and in a complete circuit it drives an [[alternating-current|alternating current]]."
+        },
+        {
+          "type": "text",
+          "text": "The coil's ends can't be wired straight to the lamp: the wires would wind round the axle and snap. Instead, each end is joined to its own slip ring, a metal ring on the axle that turns with the coil."
+        },
+        {
+          "type": "text",
+          "text": "A carbon brush rests against each ring without turning, and the outside circuit connects to the two brushes. Because a brush never leaves its ring, it stays linked to one particular end of the coil. So whenever the coil's e.m.f. reverses, the current in the lamp reverses with it."
+        },
+        {
+          "type": "mistake",
+          "text": "Saying the slip rings make the current alternate. The reversals happen in the spinning coil itself; the rings and brushes just let current pass between the coil and the fixed wires."
+        },
+        {
+          "type": "text",
+          "text": "Spin a magnet beside a coil that stays put and you also get a.c.: the field linking the coil flips direction each half turn of the magnet. Nothing in the circuit rotates, so the coil is wired directly and no slip rings are used."
+        },
+        {
+          "type": "example",
+          "id": "ex-fix-description",
+          "question": "A student describes the generator in the figure: \"The coil spins between the poles. The slip rings make the current reverse every half turn, and the brushes turn with the coil to collect it.\" Correct this into a full-mark description of how the lamp gets an alternating current, including what the slip rings and brushes really do.",
+          "steps": [
+            "Where do the reversals really come from? Think about how each long side crosses the field lines.",
+            "Which parts turn and which stay still? Then complete the circuit to the lamp."
+          ],
+          "answer": "The reversals come from the coil, not the slip rings. As the coil spins, its long sides cut the field lines, which induces an e.m.f. in the coil. Each side crosses the lines one way for half a turn, then the opposite way for the next half, so the e.m.f. reverses every half turn. The slip rings turn with the coil, but the brushes stay fixed and press on them, so the spinning coil stays connected to the lamp without the wires twisting. Coil, brushes and lamp make a complete circuit, so the alternating e.m.f. drives an alternating current through the lamp.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reversals come from the coil; sides cut field lines so e.m.f. induced; each side crosses lines one way then the opposite way, so e.m.f. reverses each half turn; slip rings turn with coil, brushes fixed, connection without twisting; complete circuit so a.c. in lamp",
+            "requires": [
+              [
+                "reversals come from the coil",
+                "the coil itself"
+              ],
+              [
+                "cut the field lines",
+                "cut field lines",
+                "slice through the field lines"
+              ],
+              [
+                "induces an e.m.f.",
+                "e.m.f. is induced",
+                "induced e.m.f."
+              ],
+              [
+                "opposite way",
+                "other way"
+              ],
+              [
+                "every half turn",
+                "each half turn"
+              ],
+              [
+                "slip rings turn with the coil"
+              ],
+              [
+                "brushes stay fixed",
+                "fixed brushes",
+                "brushes do not turn"
+              ],
+              [
+                "without the wires twisting",
+                "wires twisting"
+              ],
+              [
+                "complete circuit"
+              ]
+            ],
+            "forbids": [
+              "slip rings make the current alternate",
+              "slip rings make the current reverse",
+              "slip rings reverse the current",
+              "brushes turn with the coil"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reversals-per-turn",
+          "prompt": "In a generator like the one in the figure, the coil turns at a steady rate, and the current in the lamp changes direction $120$ times every second. What is the coil's rate of turning, in turns per second?",
+          "hint": "Count how many reversals one full turn of the coil produces, then share the reversals out.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "Each long side crosses the field lines one way, then back, so the e.m.f. reverses every half turn: two reversals per turn. The brushes pass each reversal on to the lamp, so the coil makes $\\frac{120}{2} = 60$ turns a second. Answering $120$ counts each reversal as a whole turn; $240$ doubles instead of halving.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "120/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-needs-none",
+          "prompt": "Which of these generators can have its output wires connected without slip rings and brushes?",
+          "hint": "Slip rings are there to reach something that turns.",
+          "options": [
+            {
+              "text": "a wind turbine whose hub turns a ring of magnets inside fixed coils",
+              "correct": true
+            },
+            {
+              "text": "a hand-cranked model whose handle turns a coil between fixed magnets",
+              "correct": false
+            },
+            {
+              "text": "a water wheel that turns a coil inside a fixed electromagnet",
+              "correct": false
+            }
+          ],
+          "explain": "In the turbine only the magnets turn, so the fixed coils can be wired directly, and the changing field still induces an alternating e.m.f. In the other two, the output coil is the part that turns.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a wind turbine whose hub turns a ring of magnets inside fixed coils"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-worn-brush",
+          "prompt": "In a working generator like the one in the figure, the spring behind one carbon brush breaks, and that brush drops away from its slip ring. The coil keeps turning at the same rate. What happens?",
+          "hint": "Separate what the turning coil produces by itself from what needs a complete circuit.",
+          "options": [
+            {
+              "text": "the lamp goes out, though an e.m.f. is still induced in the coil",
+              "correct": true
+            },
+            {
+              "text": "the lamp stays lit, because the other brush still touches its ring",
+              "correct": false
+            },
+            {
+              "text": "the lamp gets a direct current from the one brush left",
+              "correct": false
+            },
+            {
+              "text": "the lamp goes out, because no e.m.f. is induced in the coil",
+              "correct": false
+            }
+          ],
+          "explain": "The coil still cuts field lines, so its e.m.f. is unchanged. But the circuit is now broken at the loose brush, so no current flows and the lamp goes out. One brush alone leaves a gap; brushes never decide between a.c. and d.c.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the lamp goes out, though an e.m.f. is still induced in the coil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emf-time-graph",
+      "heading": "The e.m.f.–time graph",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "With the coil turning steadily, a graph of e.m.f. against time is a smooth, repeating wave: positive for one half turn, negative for the next. Its size at any moment depends on how quickly the long sides are crossing field lines."
+        },
+        {
+          "type": "text",
+          "text": "If the coil's plane is perpendicular to the field, its long sides travel parallel to the field lines and cross none of them: zero e.m.f."
+        },
+        {
+          "type": "text",
+          "text": "If the coil's plane lies along the field, its long sides travel straight across the lines, crossing them as fast as they ever do: the e.m.f. is at a peak, or half a turn later a trough of the same size."
+        },
+        {
+          "type": "text",
+          "text": "For a coil turning between one N pole and one S pole, each full turn produces exactly one cycle. That makes the [[period-oscillation|period]] equal to the time the coil takes for one turn, and the [[frequency|frequency]] equal to how many turns it completes per second: $f = \\frac{1}{T}$."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-2-emf-trace",
+          "alt": "Graph of e.m.f. in volts, from minus 6 to plus 6, against time in milliseconds, from 0 to 40. The curve is a smooth wave starting at zero: plus 5 volts at 5 milliseconds, zero at 10, minus 5 volts at 15, zero at 20, then the same pattern again up to 40 milliseconds, giving two complete cycles.",
+          "caption": "The e.m.f. of a generator coil turning at a steady rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-trace",
+          "question": "The figure shows the e.m.f. from a generator whose coil turns at a steady rate. Use it to find (a) the peak e.m.f., (b) the period, (c) the frequency and (d) the number of turns the coil makes each second.",
+          "steps": [
+            "(a) Read the top of the curve on the e.m.f. axis.",
+            "(b) Read the time for one whole cycle and convert it to seconds.",
+            "(c) and (d): use $f = \\frac{1}{T}$; one turn gives one cycle."
+          ],
+          "answer": "(a) The peak e.m.f. is $5.0\\ \\text{V}$. (b) One cycle takes $20\\ \\text{ms}$, so the period is $0.020\\ \\text{s}$. (c) $f = \\frac{1}{0.020} = 50\\ \\text{Hz}$. (d) The coil makes 50 turns each second.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "peak 5.0 V; period 20 ms = 0.020 s; f = 1/0.020 = 50 Hz; 50 turns per second",
+            "requires": [
+              "5.0V",
+              "20ms",
+              "50Hz",
+              "50 turns"
+            ],
+            "forbids": [
+              "10ms",
+              "25Hz",
+              "100Hz"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cutting-at-10ms",
+          "prompt": "In the figure, at $t = 10\\ \\text{ms}$, how fast are the long sides of the coil cutting field lines?",
+          "hint": "Read the e.m.f. at that time, then link the e.m.f. to the rate of cutting.",
+          "options": [
+            {
+              "text": "zero rate: the sides move parallel to the field lines",
+              "correct": true
+            },
+            {
+              "text": "fastest rate: the sides move straight across the lines",
+              "correct": false
+            },
+            {
+              "text": "half the fastest rate: the coil is halfway round",
+              "correct": false
+            },
+            {
+              "text": "fastest rate, but with the sides moving in reverse",
+              "correct": false
+            }
+          ],
+          "explain": "The e.m.f. is zero at $10\\ \\text{ms}$, so the sides cross no field lines. The reversed fastest rate belongs to $15\\ \\text{ms}$, the trough.",
+          "verify": {
+            "kind": "choice",
+            "truth": "zero rate: the sides move parallel to the field lines"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Spinning the coil faster changes two things. Each turn is quicker, so the period shortens and the frequency rises. The sides also cross field lines more quickly, so the peaks grow taller."
+        },
+        {
+          "type": "text",
+          "text": "Fitting a stronger magnet, or winding extra turns, also raises the peaks. The rate of turning hasn't changed, so neither has the period or the frequency."
+        },
+        {
+          "type": "example",
+          "id": "ex-slower-more-turns",
+          "question": "The generator in the figure is rebuilt with a coil of twice as many turns, then turned at half its original rate. Describe how its e.m.f.–time graph changes, giving the new peak e.m.f., period and frequency.",
+          "steps": [
+            "Peak: half the rate halves it, twice the turns doubles it.",
+            "Period: only the rate of turning matters, and each turn now takes twice as long. Then use $f = \\frac{1}{T}$."
+          ],
+          "answer": "Half the rate halves the e.m.f. at each point, but twice the turns doubles it, so the peak stays $5.0\\ \\text{V}$. Each turn takes twice as long, so the period becomes $40\\ \\text{ms}$ and the frequency is $\\frac{1}{0.040} = 25\\ \\text{Hz}$. The wave keeps its height but is stretched: one cycle in the $40\\ \\text{ms}$ shown instead of two.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "peak unchanged 5.0 V (halved by speed, doubled by turns); period 40 ms; frequency 25 Hz; one cycle in 40 ms",
+            "requires": [
+              "5.0V",
+              "40ms",
+              "25Hz",
+              [
+                "one cycle",
+                "stretched"
+              ]
+            ],
+            "forbids": [
+              "10V",
+              "2.5V",
+              "100Hz"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-turns-per-minute",
+          "prompt": "A generator coil makes $900$ turns every minute. What is the period of its e.m.f., in ms, to 3 significant figures?",
+          "hint": "Find the turns per second first: that is the frequency.",
+          "answer": {
+            "value": 66.7,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{900}{60} = 15$ turns a second, so $f = 15\\ \\text{Hz}$ and $T = \\frac{1}{15} = 0.0667\\ \\text{s} = 66.7\\ \\text{ms}$. Answering $1.11\\ \\text{ms}$ uses $\\frac{1}{900}$, the time per turn in minutes, as if it were seconds.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1000*60/900",
+            "sf": 3
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Sketch\" means a smooth wave with equal peaks and troughs and labelled axes. Draw one cycle per turn, and start at zero if the coil's plane begins perpendicular to the field."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A coil spinning in a magnetic field has its sides sweep through the field lines, so an e.m.f. is induced; each side crosses the lines one way for half a turn, then the opposite way, so the e.m.f. alternates."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Slip rings rotate with the coil while fixed brushes rest on them, so current passes between the spinning coil and the circuit with no twisted wires. A fixed coil beside a spinning magnet needs none."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a coil spinning between two poles: zero e.m.f. when the coil's plane is perpendicular to the field, maximum (peak or trough) when its plane lies along the field. One turn is one cycle, so frequency = turns per second."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If nothing else changes, faster turning gives taller peaks and a shorter period; a stronger magnet or more turns gives taller peaks with the same period."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the peak where the coil faces the poles square-on. There its sides travel parallel to the field lines, so the e.m.f. is zero.",
+    "Saying that spinning faster just raises the frequency. Faster spinning also makes the sides cross field lines more quickly, so the peaks rise as well.",
+    "Calling the slip rings a split ring. A split ring swaps the connections every half turn; slip rings are two whole rings."
+  ],
+  "examTips": [
+    "\"Describe\" a generator in separate points: coil turns in a field, sides cut field lines, e.m.f. induced, reverses every half turn, slip rings and brushes keep the connection."
+  ],
+  "readingMinutes": 16
+}

@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.5.3",
+  "slug": "centre-of-gravity",
+  "title": "Centre of gravity",
+  "level": "Core",
+  "topic": 32,
+  "summary": "An object's [[weight|weight]] acts as if it all pulls down through one point, its [[centre-of-gravity|centre of gravity]]. For a uniform block, sphere or cylinder that point is at the centre; for an irregular flat sheet you find it with a plumb line. The lower the centre of gravity and the wider the base, the further an object can tilt before it topples.",
+  "goals": [
+    {
+      "text": "Explain what the centre of gravity is and give its position in a uniform rectangular block, sphere or cylinder.",
+      "bullets": [
+        "P1.5.3-1"
+      ]
+    },
+    {
+      "text": "Describe the plumb-line experiment that locates the centre of gravity of a flat sheet with an irregular outline.",
+      "bullets": [
+        "P1.5.3-2"
+      ]
+    },
+    {
+      "text": "Use the [[moment|moment]] of the weight to explain why lowering the centre of gravity, or widening the base, lets an object tilt further before it topples.",
+      "bullets": [
+        "P1.5.3-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.3",
+    "P1.5.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "centre of mass",
+    "plumb line experiment",
+    "centre of gravity of a lamina",
+    "stability",
+    "why objects topple",
+    "low centre of gravity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-diving-board",
+      "prompt": "A swimmer of weight $450\\ \\text{N}$ stands on the far end of a horizontal diving board, $1.6\\ \\text{m}$ from where the board is bolted down. What is the moment of the swimmer's weight about the bolted end, in N m? Give 2 significant figures.",
+      "hint": "Check that the distance is at right angles to the force, then use the moment equation.",
+      "answer": {
+        "value": 720,
+        "tolerance": 0
+      },
+      "explain": "The weight acts straight down and the board is horizontal, so $1.6\\ \\text{m}$ is the perpendicular distance. Moment $= 450 \\times 1.6 = 720\\ \\text{N m}$. Dividing instead gives about $280$, which is not a moment. Revise it in {{lesson:P1.5.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "450*1.6",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-crate-on-ramp",
+      "prompt": "A crate rests on a sloping ramp. In which direction does its weight act?",
+      "hint": "Weight is the pull of gravity. Does gravity care about the ramp?",
+      "options": [
+        {
+          "text": "vertically downwards",
+          "correct": true
+        },
+        {
+          "text": "at right angles to the ramp, into it",
+          "correct": false
+        },
+        {
+          "text": "down the slope of the ramp",
+          "correct": false
+        }
+      ],
+      "explain": "Weight is the Earth's gravitational pull, so it always acts vertically downwards, whatever the crate rests on. The ramp pushes back at right angles to its surface, which is a different force. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "vertically downwards"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "heading": "What the centre of gravity is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Gravity pulls on every particle of a brick. All those tiny pulls add up to the brick's [[weight|weight]], and together they act as if the whole weight pulled down at a single point."
+        },
+        {
+          "type": "definition",
+          "term": "centre of gravity",
+          "statement": "An object's [[centre-of-gravity|centre of gravity]] is the point where its whole weight can be taken to act.",
+          "plain": "Draw one weight arrow for the whole object, starting here and pointing straight down."
+        },
+        {
+          "type": "text",
+          "text": "Uniform means made of one material, evenly spread through the whole object. For a uniform rectangular block, sphere or cylinder, the centre of gravity sits at its geometric centre."
+        },
+        {
+          "type": "text",
+          "text": "Rectangular block: halfway along its length, its width and its height. Sphere: at the centre of the ball. Cylinder: on its central axis, halfway between the two flat ends."
+        },
+        {
+          "type": "text",
+          "text": "If one part is made of a denser material, the centre of gravity shifts towards that heavier part."
+        },
+        {
+          "type": "text",
+          "text": "The weight acts straight down from the centre of gravity. When a support sits directly below that point, the weight has no [[moment|moment]] about the support, so nothing turns and the object balances. Moments are in {{lesson:P1.5.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-ball-level-floor",
+          "question": "A uniform solid ball is put down on a level floor. Explain, using its centre of gravity, why it stays where it is, whichever way round it is placed.",
+          "steps": [
+            "Say where the centre of gravity of a uniform sphere is.",
+            "Say where the point of contact with a level floor always is.",
+            "Use the line of the weight to decide whether there is a turning effect."
+          ],
+          "answer": "Because the ball is uniform, its centre of gravity lies at the middle of the sphere. On a level floor, the point where the ball touches the floor is always directly below its centre. Its weight acts vertically downwards through this point of contact, so the weight has no moment about it. With no turning effect, the ball does not start to roll, whichever way round it is placed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "centre of gravity at the centre; contact point directly below; weight acts vertically through contact point; no moment so it does not roll",
+            "requires": [
+              [
+                "centre of gravity lies at the middle"
+              ],
+              [
+                "directly below"
+              ],
+              [
+                "vertically downwards"
+              ],
+              [
+                "no moment"
+              ],
+              [
+                "does not start to roll"
+              ]
+            ],
+            "forbids": [
+              "no weight"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brick-on-end",
+          "prompt": "A uniform brick is $21.0\\ \\text{cm}$ long, $10.0\\ \\text{cm}$ wide and $6.5\\ \\text{cm}$ thick. It stands upright on its smallest face. How high above the ground is its centre of gravity, in cm? Give 3 significant figures.",
+          "hint": "Work out which of the three lengths is now vertical.",
+          "answer": {
+            "value": 10.5,
+            "tolerance": 0
+          },
+          "explain": "Standing on its smallest face ($10.0\\ \\text{cm}$ by $6.5\\ \\text{cm}$), the $21.0\\ \\text{cm}$ length is vertical. The centre of gravity is halfway up: $21.0 \\div 2 = 10.5\\ \\text{cm}$. Halving the thickness, $3.25\\ \\text{cm}$, is the height when the brick lies flat on its largest face.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "21.0/2",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-capped-post",
+          "prompt": "A wooden fence post $1.20\\ \\text{m}$ long looks like a uniform cylinder. Laid across a narrow support, it balances level only when the support is $0.45\\ \\text{m}$ from end A. What does this tell you?",
+          "hint": "Where must the centre of gravity be when it balances, and where would it be if the post were uniform?",
+          "options": [
+            {
+              "text": "more of its weight is towards end A, such as a heavy cap on that end",
+              "correct": true
+            },
+            {
+              "text": "more of its weight is towards end B, the end further from the support",
+              "correct": false
+            },
+            {
+              "text": "the post is uniform, since it balances level",
+              "correct": false
+            },
+            {
+              "text": "its centre of gravity is at the same distance from end B",
+              "correct": false
+            }
+          ],
+          "explain": "It balances with the support directly below its centre of gravity, so that point is $0.45\\ \\text{m}$ from A. A uniform post would balance at its middle, $0.60\\ \\text{m}$ from each end, so the centre of gravity has shifted towards A, where extra weight must be. \"End B\" reverses the shift, and the support's distance is measured from A, not B.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more of its weight is towards end A, such as a heavy cap on that end"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rolling-can",
+          "prompt": "A sealed can looks like a uniform cylinder. Each time it is laid on its side on a level table and let go, it rolls a little and stops with the same strip of its curved side touching the table. What does this tell you about its centre of gravity?",
+          "hint": "Once the can is still, its weight has no turning effect about the line touching the table. Where must the centre of gravity be for that, and would it stay there after a small nudge?",
+          "options": [
+            {
+              "text": "it is off the central axis, and the can stops with it below the axis",
+              "correct": true
+            },
+            {
+              "text": "it is off the central axis, and the can stops with it above the axis",
+              "correct": false
+            },
+            {
+              "text": "it is on the central axis, but nearer one flat end than the other",
+              "correct": false
+            },
+            {
+              "text": "it is on the central axis, halfway between the two flat ends",
+              "correct": false
+            }
+          ],
+          "explain": "Anywhere on the axis, the centre of gravity is always directly above the contact point, so the can would stay wherever it was put, like the ball above; that rules out both \"on the axis\" options, even nearer one end. So it is off the axis. The can comes to rest with it directly below the axis, at its lowest. Directly above, the smallest nudge would give the weight a moment and the can would roll on.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is off the central axis, and the can stops with it below the axis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plumb-line",
+      "heading": "Plumb-line method for a flat sheet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plane lamina is any thin, flat sheet: a piece of cardboard, plywood or metal. If its outline is irregular, there is no obvious centre to measure to. Instead, let gravity find the point for you."
+        },
+        {
+          "type": "text",
+          "text": "Hang the sheet from a pin so that it can swing. It comes to rest only when its centre of gravity is directly below the pin, because only then does its weight have no moment about the pin."
+        },
+        {
+          "type": "text",
+          "text": "A plumb line, a small mass on a thread, hangs from the same pin and shows that vertical line. Draw it on the sheet, repeat from a second hole, and the two lines meet at the centre of gravity."
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-3-plumb-line",
+          "alt": "A clamp stand holds a pin, and an irregular flat card hangs freely from it. From the same pin hangs a plumb line, a thread weighted with a small mass, running vertically down over the card. A second, dashed line crosses the card from a hole near its right-hand edge; it was ruled earlier, while the card hung from that hole. It meets the plumb line at G, the centre of gravity, directly below the pin.",
+          "caption": "Each way of hanging the card gives one vertical line through G."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-guitar-sign",
+          "question": "A designer cuts a thin sheet of plywood into the shape of a guitar for a shop sign. Her assistant hangs it from a nail through one hole, rules the plumb line on it, and says the centre of gravity is halfway along that line. Explain why one line is not enough, then describe how to finish the method. They have a clamp and stand, the nail, a plumb line, a pencil and a ruler.",
+          "steps": [
+            "Say what one hanging line does tell you about the centre of gravity, and what it cannot.",
+            "Describe how to hang the sheet again and draw the second line.",
+            "Say where the centre of gravity is, and add a check."
+          ],
+          "answer": "When the sheet hangs still, its centre of gravity is directly below the nail, so it lies somewhere on the plumb line; one line cannot show where along it, and halfway is only a guess. Make a second hole near the edge, at a different place. Put the nail through it and fix it in the clamp, leaving the sheet free to swing, and tie the plumb line to the nail as well. Once the sheet and the thread have both stopped moving, mark two points beneath the thread, one near the top and one near the bottom, and rule a line between them: this line is vertical. The two lines cross at the centre of gravity. To check, hang the sheet from a third hole; that line should pass through the same point.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one line only shows the centre of gravity is somewhere below the nail; second hole; hang freely on nail; plumb line from nail; when still, draw vertical line; centre of gravity where lines cross",
+            "requires": [
+              [
+                "directly below the nail"
+              ],
+              [
+                "free to swing"
+              ],
+              [
+                "plumb line to the nail"
+              ],
+              [
+                "stopped moving"
+              ],
+              [
+                "vertical"
+              ],
+              [
+                "second hole"
+              ],
+              [
+                "two lines cross"
+              ]
+            ],
+            "forbids": [
+              "while it is swinging"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-horseshoe-gap",
+          "prompt": "A student cuts a thin horseshoe shape from card and finds its centre of gravity with a plumb line. When she extends her two lines with a ruler, they cross in the empty space inside the horseshoe, off the card. What should she do?",
+          "hint": "Think about what the centre of gravity is, not what it is made of.",
+          "options": [
+            {
+              "text": "accept the crossing point as the centre of gravity",
+              "correct": true
+            },
+            {
+              "text": "repeat the experiment, because the point must be on the card",
+              "correct": false
+            },
+            {
+              "text": "mark the point on the card nearest the crossing instead",
+              "correct": false
+            },
+            {
+              "text": "decide that the shape has no centre of gravity at all",
+              "correct": false
+            }
+          ],
+          "explain": "The centre of gravity is the point where the whole weight can be taken to act, and nothing says it must be on the card. For a thin curved shape it lies in the space the curve wraps round. Moving it onto the card, the most tempting fix, would give a point where the weight does not act. Every object has a centre of gravity, so \"no centre of gravity\" is wrong too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "accept the crossing point as the centre of gravity"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shallow-crossing",
+          "prompt": "Another student's two plumb lines meet at a very shallow angle, so she cannot tell exactly where they cross. What should she change?",
+          "hint": "Think about what sets the angle between the two lines.",
+          "options": [
+            {
+              "text": "put the second hole a quarter of the way round the edge",
+              "correct": true
+            },
+            {
+              "text": "put the second hole much closer to the first hole",
+              "correct": false
+            },
+            {
+              "text": "hang a heavier mass on the end of the plumb line",
+              "correct": false
+            },
+            {
+              "text": "hang the card from the first hole a second time",
+              "correct": false
+            }
+          ],
+          "explain": "Each line runs from its hole through the centre of gravity, so where the holes sit round that point sets the angle. Holes close together give nearly parallel lines, which is what went wrong; holes well apart, such as a quarter of the way round, give a much bigger angle. Holes directly opposite each other across that point would fail too: both lines would lie along the same line. A heavier mass or the same hole again changes nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "put the second hole a quarter of the way round the edge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stability",
+      "heading": "Centre of gravity and stability",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nudge the top of a tall, thin box and it tips over; give a low, wide box the same nudge and it rocks back. Which happens depends on where the centre of gravity is compared with the base."
+        },
+        {
+          "type": "text",
+          "text": "While it tilts, the object rotates about the edge of its base, which becomes the pivot. Its weight still pulls vertically downwards from the [[centre-of-gravity|centre of gravity]]."
+        },
+        {
+          "type": "text",
+          "text": "1. If the vertical line from the centre of gravity reaches the ground within the base, the [[moment|moment]] of the weight swings the object back and it settles."
+        },
+        {
+          "type": "text",
+          "text": "2. If that line reaches the ground beyond the base, the moment of the weight carries the object further over, and it topples."
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-3-tilted-boxes",
+          "alt": "Two boxes, each tilted by the same angle onto its right-hand bottom edge, which is the pivot. On the left, a tall narrow box: a weight arrow points down from its centre of gravity G, and the dashed vertical line from G meets the ground just to the right of the pivot, outside the base, so the box topples. On the right, a low wide box: the dashed vertical line from G meets the ground to the left of the pivot, inside the base, so the box falls back onto its base.",
+          "caption": "Same tilt, different outcome: only the low, wide box falls back."
+        },
+        {
+          "type": "text",
+          "text": "An object is more stable when it must tilt further before it topples. Lowering the centre of gravity helps, and so does widening the base: either way, the line of the weight stays within the base for a bigger tilt."
+        },
+        {
+          "type": "example",
+          "id": "ex-bus-upper-deck",
+          "question": "A double-decker bus is tested by tilting it slowly on a platform. Explain why it is less stable when the upper deck is full of passengers than when the bus is empty.",
+          "steps": [
+            "Say what the passengers do to the position of the centre of gravity.",
+            "Say what the bus turns about as it tilts.",
+            "Link the height of the centre of gravity to the tilt at which the line of the weight leaves the base."
+          ],
+          "answer": "The passengers add a lot of weight high up, so the centre of gravity of the bus is higher. As the bus tilts, it turns about the wheels on its lower side. With a higher centre of gravity, the vertical line down from it passes outside the base at a smaller angle of tilt. The weight's moment then turns the bus further over, so it topples at a smaller tilt: it is less stable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "centre of gravity higher; turns about lower wheels; line of weight passes outside base at smaller tilt; topples sooner, less stable",
+            "requires": [
+              [
+                "centre of gravity of the bus is higher"
+              ],
+              [
+                "turns about the wheels"
+              ],
+              [
+                "vertical line"
+              ],
+              [
+                "outside the base"
+              ],
+              [
+                "smaller angle"
+              ],
+              [
+                "less stable"
+              ]
+            ],
+            "forbids": [
+              "because it is heavier",
+              "centre of gravity is lower"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying an object is more stable just because it is heavier. Give the reason that counts: a centre of gravity nearer the ground, or a broader base."
+        },
+        {
+          "type": "check",
+          "id": "check-filing-cabinet",
+          "prompt": "A tall filing cabinet tips forwards when its top two drawers, full of paper, are pulled out at the same time. Which explains this?",
+          "hint": "Think about where the paper's weight now acts compared with the edges of the base.",
+          "options": [
+            {
+              "text": "its centre of gravity moves forwards, past the front edge of its base",
+              "correct": true
+            },
+            {
+              "text": "its centre of gravity rises, since the top drawers are the highest",
+              "correct": false
+            },
+            {
+              "text": "the cabinet becomes heavier when its drawers are opened",
+              "correct": false
+            },
+            {
+              "text": "its base becomes narrower when its drawers are opened",
+              "correct": false
+            }
+          ],
+          "explain": "Pulling the full drawers out moves a lot of weight forwards, so the centre of gravity moves forwards; the paper is no higher than before. Once the vertical line from it passes beyond the front edge, the pivot, the weight's moment tips the cabinet over. Opening drawers changes neither its total weight nor its base.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its centre of gravity moves forwards, past the front edge of its base"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-block-width-results",
+          "prompt": "A student tilts three wooden blocks, all $10.0\\ \\text{cm}$ tall and made of the same wood, until each one just topples, and measures the angle with a protractor. Base widths of $2.0\\ \\text{cm}$, $6.0\\ \\text{cm}$ and $10.0\\ \\text{cm}$ give angles of $11^{\\circ}$, $31^{\\circ}$ and $45^{\\circ}$. Which conclusion do the results support?",
+          "hint": "Decide what a bigger toppling angle means, then test any pattern you spot against all three results.",
+          "options": [
+            {
+              "text": "the wider the base, the further a block tilts before it topples",
+              "correct": true
+            },
+            {
+              "text": "the wider the base, the smaller the tilt needed to topple it",
+              "correct": false
+            },
+            {
+              "text": "the toppling angle is directly proportional to the base width",
+              "correct": false
+            }
+          ],
+          "explain": "The angle rises as the base widens, and a bigger angle means a bigger tilt before toppling, so wider blocks are more stable. Proportional would mean five times the width gives five times the angle, $55^{\\circ}$, not $45^{\\circ}$. The blocks are the same height, so their centres of gravity are all $5.0\\ \\text{cm}$ up: only the base changed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the wider the base, the further a block tilts before it topples"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Centre of gravity: the point through which an object's whole weight can be taken to act. In a uniform rectangular block, sphere or cylinder, it lies at the geometric centre."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Irregular flat sheet: hang it freely from a pin, rule the vertical line given by a plumb line from that pin, and repeat from a second hole; the lines meet at the centre of gravity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Let go of a tilted object and it settles on its base again if the line straight down from its centre of gravity reaches the ground within the base; if that line reaches the ground beyond the base, the object topples."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stability rises (an object can tilt further before toppling) as the centre of gravity gets lower or the base gets wider."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking extra mass on its own makes an object harder to topple. What decides it is where the centre of gravity sits compared with the base: how high it is, and how far it is from the edge the object tips about.",
+    "Placing the centre of gravity of a uniform solid block or cylinder on its surface or at one end. For these shapes, and for a sphere, it is at the centre, inside the object.",
+    "Drawing the plumb line while the sheet is still swinging. Wait until both the sheet and the thread hang still.",
+    "Writing that one object is \"bigger\" or \"wider\" without saying which part. It is the width of the base, where the object meets the ground, that matters."
+  ],
+  "examTips": [
+    "\"State\" what the centre of gravity is in one sentence that uses the word weight.",
+    "\"Describe\" the plumb-line method in order: holes, hanging freely from a pin, plumb line from the same pin, drawing the vertical line once everything is still, a second hole, then where the lines cross.",
+    "\"Explain\" a stability question with a reason for each mark: where the centre of gravity is (lower, or over the base), and whether the vertical line from it stays inside the base as the object tilts."
+  ],
+  "readingMinutes": 21
+}

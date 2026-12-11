@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.3.3",
+  "slug": "virtual-memory-and-cloud-storage",
+  "title": "Virtual memory and cloud storage",
+  "level": "0478",
+  "topic": 3,
+  "summary": "When [[random-access-memory|RAM]] is full, the computer borrows space on [[secondary-storage|secondary storage]] as [[virtual-memory|virtual memory]], moving pages of data out of RAM and back again so that it doesn't crash. [[cloud-storage|Cloud storage]] keeps your files on a provider's remote servers, reached over the internet, instead of on your own device. Paper 1 asks you to describe both and to explain the pros and cons of the cloud.",
+  "goals": [
+    {
+      "text": "Describe what virtual memory is, how it is created from secondary storage and why a computer needs it.",
+      "bullets": [
+        "3.3.3-1"
+      ]
+    },
+    {
+      "text": "Describe how pages of data move between RAM and virtual memory, and why heavy use slows a computer down.",
+      "bullets": [
+        "3.3.3-1"
+      ]
+    },
+    {
+      "text": "Describe what cloud storage is, and how reaching it remotely differs from storing data locally.",
+      "bullets": [
+        "3.3.3-2"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of cloud storage compared with local storage, for the scenario a question gives.",
+      "bullets": [
+        "3.3.3-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3.1",
+    "1.3.2",
+    "2.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is virtual memory",
+    "virtual memory pages RAM full",
+    "why is virtual memory slower",
+    "what is cloud storage",
+    "cloud storage advantages and disadvantages",
+    "cloud vs local storage"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ram-role",
+      "prompt": "While a computer is running, what does RAM hold?",
+      "hint": "Think about what the CPU must be able to fetch from straight away.",
+      "options": [
+        {
+          "text": "the programs and data currently in use",
+          "correct": true
+        },
+        {
+          "text": "the start-up instructions for switch-on",
+          "correct": false
+        },
+        {
+          "text": "every file saved on the computer",
+          "correct": false
+        },
+        {
+          "text": "a copy of every installed program",
+          "correct": false
+        }
+      ],
+      "explain": "RAM holds the programs and data in use, so the CPU can fetch from it directly. The start-up instructions are in ROM, saved files stay on secondary storage until they are opened, and only the programs in use are copied into RAM, not every installed one. Revise it in {{lesson:3.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the programs and data currently in use"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cpu-direct",
+      "prompt": "A program is saved on a computer's SSD. Before the CPU can run its instructions, where must they be?",
+      "hint": "Sort the storage into what the CPU can reach directly and what it can't.",
+      "options": [
+        {
+          "text": "copied into RAM",
+          "correct": true
+        },
+        {
+          "text": "left on the SSD",
+          "correct": false
+        },
+        {
+          "text": "copied onto a USB drive",
+          "correct": false
+        },
+        {
+          "text": "copied into ROM",
+          "correct": false
+        }
+      ],
+      "explain": "The CPU accesses [[primary-storage|primary storage]] directly but not secondary storage, so the instructions are copied from the SSD into RAM first. ROM can't be written to in normal use. Revise it in {{lesson:3.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "copied into RAM"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bandwidth",
+      "prompt": "Home A's internet connection has twice the [[bandwidth|bandwidth]] of Home B's. Each home uploads the same 300 MiB video. Which is true?",
+      "hint": "Bandwidth is how much data a connection can carry each second.",
+      "options": [
+        {
+          "text": "Home A's upload takes about half as long",
+          "correct": true
+        },
+        {
+          "text": "Home A's upload takes about twice as long",
+          "correct": false
+        },
+        {
+          "text": "Home A's video is half the size",
+          "correct": false
+        },
+        {
+          "text": "both uploads take the same time",
+          "correct": false
+        }
+      ],
+      "explain": "Twice the bandwidth carries twice as much data each second, so the same file takes about half the time. The file's size doesn't change. Revise it in {{lesson:1.3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Home A's upload takes about half as long"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "virtual-memory",
+      "heading": "Virtual memory",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chef's worktop is full, so the chef moves a bowl that isn't being used to a shelf behind them, and fetches it back when the recipe needs it. A computer does the same with RAM when it runs out of space."
+        },
+        {
+          "type": "text",
+          "text": "[[random-access-memory|RAM]] holds the programs and data in use now. Open more programs than RAM can hold, and RAM fills up. With nowhere to put the next program's data, the computer could freeze or crash."
+        },
+        {
+          "type": "definition",
+          "term": "virtual memory",
+          "statement": "Part of secondary storage (an HDD or SSD) that is used as an extension of RAM when RAM is full. Pages of data that are not needed at the moment are moved from RAM to virtual memory, and moved back to RAM when they are needed.",
+          "plain": "Space borrowed on the hard drive or SSD that stands in for extra RAM."
+        },
+        {
+          "type": "text",
+          "text": "How it is created. The [[operating-system|operating system]] partitions (sets aside) part of the [[secondary-storage|secondary storage]] device to act as [[virtual-memory|virtual memory]]. It is not a chip of its own: it is space on the HDD or SSD."
+        },
+        {
+          "type": "text",
+          "text": "Pages. The data in RAM is split into blocks of equal size called pages. Virtual memory moves data a whole page at a time."
+        },
+        {
+          "type": "text",
+          "text": "How it is used, step by step:"
+        },
+        {
+          "type": "text",
+          "text": "1. RAM is full, and a program needs space for more data."
+        },
+        {
+          "type": "text",
+          "text": "2. The operating system picks pages in RAM that are not needed at the moment, such as the pages of a program left minimised."
+        },
+        {
+          "type": "text",
+          "text": "3. It moves those pages from RAM to virtual memory. This frees space in RAM for the new data."
+        },
+        {
+          "type": "text",
+          "text": "4. When a moved page is needed again, it is moved back from virtual memory to RAM. If RAM is still full, another page that is not needed is moved out to make room."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-3-virtual-memory",
+          "alt": "Block diagram of virtual memory. On the left is a box labelled CPU. In the middle is a box labelled RAM (full), pages in use now. On the right, a dashed frame labelled Secondary storage (HDD or SSD) holds a box labelled Virtual memory, pages not needed now, at the top and a box labelled Files and programs at the bottom. A two-headed arrow labelled read and write joins the CPU and RAM. An arrow labelled page not needed now leaves the top of RAM, goes up and then right into virtual memory. A second arrow labelled page needed again leaves the bottom of virtual memory, goes down and then left into the right side of RAM. There is no arrow between the CPU and virtual memory.",
+          "caption": "The CPU reads and writes RAM directly, never virtual memory. A page must be moved back into RAM before the CPU can use it."
+        },
+        {
+          "type": "text",
+          "text": "Why it is necessary. Virtual memory lets a computer run more programs, or open larger files, than its RAM alone can hold. It stops the computer crashing when RAM is full."
+        },
+        {
+          "type": "text",
+          "text": "The cost. Secondary storage is much slower to access than RAM. Every page moved out and back takes time, so a computer that depends heavily on virtual memory runs slowly."
+        },
+        {
+          "type": "example",
+          "id": "ex-vm-explain",
+          "question": "Leila's computer is running a 3D modelling program and a music app. A game she paused an hour ago is still open. RAM is full when she opens a spreadsheet. Explain how virtual memory lets the spreadsheet open. [4]",
+          "steps": [
+            "Say where virtual memory is: part of secondary storage, partitioned to act as an extension of RAM.",
+            "Say which pages move and where: pages not needed now, here the paused game's, go from RAM to virtual memory.",
+            "Give the effect: this frees space in RAM for the spreadsheet, so the computer does not crash.",
+            "Finish the cycle: the game's pages move back to RAM when they are needed again."
+          ],
+          "answer": "Part of the secondary storage has been partitioned to create virtual memory, an extension of RAM. Pages of the paused game, which are not needed now, are moved from RAM to virtual memory. This frees space in RAM for the spreadsheet's pages, so the computer does not crash. When Leila goes back to the game, its pages are moved back from virtual memory to RAM.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "secondary storage partitioned as virtual memory; pages not needed (paused game) moved from RAM to virtual memory; frees space in RAM for the spreadsheet so no crash; pages moved back to RAM when needed",
+            "requires": [
+              "secondary storage",
+              "partitioned",
+              "pages",
+              "not needed",
+              [
+                "frees space in RAM",
+                "free space in RAM"
+              ],
+              "crash",
+              "moved back"
+            ],
+            "forbids": [
+              "spreadsheet's pages are moved to virtual memory",
+              "makes the computer faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vm-fix-answer",
+          "prompt": "RAM is full on a laptop when a photo editor is opened. Sam explains how virtual memory helps: \"Part of the SSD is partitioned as virtual memory. The photo editor's pages are put in virtual memory, so the laptop doesn't crash.\" Which correction does Sam's answer need?",
+          "hint": "Check each of Sam's sentences against the step-by-step list above.",
+          "options": [
+            {
+              "text": "pages not needed now should leave RAM, to make room for the editor",
+              "correct": true
+            },
+            {
+              "text": "the partition should be part of RAM, not part of the SSD",
+              "correct": false
+            },
+            {
+              "text": "the editor's pages should go into cache, not virtual memory",
+              "correct": false
+            },
+            {
+              "text": "it should say virtual memory also makes the laptop faster",
+              "correct": false
+            }
+          ],
+          "explain": "The CPU uses pages only from RAM, so the editor's pages must go into RAM, after pages not needed now move out to virtual memory. Sam rightly put virtual memory on the SSD, not in RAM. Cache isn't used to free RAM, and virtual memory is slower than RAM, not faster.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pages not needed now should leave RAM, to make room for the editor"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vm-symptoms",
+          "prompt": "Nadia's desktop has plenty of free space on its SSD. With three programs open it is quick. With twenty open, every switch between programs takes several seconds and the SSD is busy all the time. What is the most likely cause?",
+          "hint": "Ask where the data of twenty programs can be kept, and how fast each place is.",
+          "options": [
+            {
+              "text": "pages keep moving from RAM to virtual memory and back",
+              "correct": true
+            },
+            {
+              "text": "the CPU keeps running programs straight from the SSD",
+              "correct": false
+            },
+            {
+              "text": "RAM keeps moving pages into ROM to free space",
+              "correct": false
+            },
+            {
+              "text": "the SSD is full, so programs keep waiting for space",
+              "correct": false
+            }
+          ],
+          "explain": "Twenty programs don't fit in RAM, so pages keep moving out to virtual memory on the SSD and back, and the SSD is much slower than RAM. The CPU never runs a page from the SSD: it must be in RAM first. ROM isn't written to like this, and the SSD has plenty of space.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pages keep moving from RAM to virtual memory and back"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vm-upgrade",
+          "prompt": "Ravi's laptop slows down when he has a game and many browser tabs open, because pages keep being moved between RAM and virtual memory. Which upgrade would cut down how often pages are moved?",
+          "hint": "Ask why any page has to leave RAM in the first place.",
+          "options": [
+            {
+              "text": "more RAM in the laptop",
+              "correct": true
+            },
+            {
+              "text": "a larger SSD in the laptop",
+              "correct": false
+            },
+            {
+              "text": "a larger virtual memory partition",
+              "correct": false
+            },
+            {
+              "text": "more ROM in the laptop",
+              "correct": false
+            }
+          ],
+          "explain": "Pages are moved out only because RAM is full. More RAM holds more pages at once, so fewer have to move. A larger SSD or partition just gives virtual memory more room: pages would still move as often. ROM holds start-up instructions, not programs in use.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more RAM in the laptop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "heading": "What cloud storage is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A photo you save in your phone's gallery is stored inside the phone. Save it to an online photo service instead, and it is stored on a computer that may be in another country."
+        },
+        {
+          "type": "text",
+          "text": "Local storage is a storage device in, or plugged into, your own computer: its HDD or SSD, a USB flash drive or an SD card. You can reach it without any network."
+        },
+        {
+          "type": "definition",
+          "term": "cloud storage",
+          "statement": "Storage of data on remote physical servers, usually owned and run by a third party (the cloud provider), that are accessed over the internet.",
+          "plain": "Your files kept on someone else's computers, which you reach online."
+        },
+        {
+          "type": "text",
+          "text": "[[cloud-storage|Cloud storage]] still needs real hardware. The provider runs physical servers with their own storage devices, in buildings called data centres. \"The cloud\" is just a name for reaching them over the [[internet|internet]]."
+        },
+        {
+          "type": "text",
+          "text": "Remote access is the big difference. Local data is on a device you have with you. Cloud data can be reached from any device, anywhere, that can log in to the account over the internet."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-3-cloud-vs-local",
+          "alt": "Block diagram of cloud storage. On the left, a dashed frame labelled Your devices holds a box labelled Laptop, local storage: its own SSD, at the top and a box labelled Phone, local storage: its own flash memory, at the bottom. In the middle is a cloud shape labelled Internet. On the right, a dashed frame labelled Cloud provider's data centre holds a cylinder labelled Physical servers and storage. A two-headed arrow joins the laptop and the internet, a two-headed arrow joins the phone and the internet, and a two-headed arrow labelled upload and download joins the internet and the physical servers.",
+          "caption": "Local storage is inside your own devices. Cloud storage is on the provider's physical servers, reached through the internet."
+        },
+        {
+          "type": "example",
+          "id": "ex-cloud-describe",
+          "question": "A swimming club's coach keeps the training timetables in the cloud. Describe what is meant by cloud storage. [2]",
+          "steps": [
+            "Say where the data is kept: on remote physical servers, usually owned by a third party.",
+            "Say how it is reached: over the internet, rather than from a storage device in the coach's own computer."
+          ],
+          "answer": "Cloud storage is data kept on remote physical servers, usually owned by a third party. The data is accessed over the internet, instead of from a storage device in the coach's own computer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "data on remote physical servers owned by a third party; accessed over the internet rather than locally",
+            "requires": [
+              "remote",
+              "servers",
+              "third party",
+              "internet"
+            ],
+            "forbids": [
+              "no physical",
+              "unlimited",
+              "virtual memory"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-hardware",
+          "prompt": "Amira says: \"Files in the cloud aren't stored on any hardware. They just float around the internet.\" Which correction is right?",
+          "hint": "Follow a saved file from the device to where it ends up.",
+          "options": [
+            {
+              "text": "they are on a provider's physical servers",
+              "correct": true
+            },
+            {
+              "text": "they are held in the routers along the route",
+              "correct": false
+            },
+            {
+              "text": "they are held in your device's RAM while online",
+              "correct": false
+            },
+            {
+              "text": "they stay on your device, with a link online",
+              "correct": false
+            }
+          ],
+          "explain": "Cloud data is stored on the provider's physical servers in a data centre. Routers only forward data on its way; they don't keep it. RAM is [[volatile|volatile]] and holds only what is in use, and data that stays on your device is local storage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are on a provider's physical servers"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-stolen",
+          "prompt": "Zainab saved every file to just one place. Her laptop is stolen, yet on a new laptop she opens all her files. Which of these places must she have saved them in?",
+          "hint": "Ask which of these places leaves with the stolen laptop.",
+          "options": [
+            {
+              "text": "on a cloud provider's servers",
+              "correct": true
+            },
+            {
+              "text": "in virtual memory",
+              "correct": false
+            },
+            {
+              "text": "on the laptop's own SSD",
+              "correct": false
+            },
+            {
+              "text": "in RAM",
+              "correct": false
+            }
+          ],
+          "explain": "Only data on remote servers stays behind when the laptop goes. Virtual memory is space on the laptop's own SSD, so it left with the laptop, and RAM loses its data when the power goes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "on a cloud provider's servers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud-vs-local",
+      "heading": "Cloud storage or local storage?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 gives a scenario and asks for advantages or disadvantages of the cloud compared with storing data locally. Make each point about both."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of cloud storage, compared with local storage:"
+        },
+        {
+          "type": "text",
+          "text": "Access from anywhere. Cloud data can be opened from any device with an internet connection, whereas local data can be opened only on the device that holds it."
+        },
+        {
+          "type": "text",
+          "text": "Safe if a device fails. If a laptop is lost, stolen or broken, files in the cloud are still on the provider's servers, whereas files held only on the laptop are lost with it."
+        },
+        {
+          "type": "text",
+          "text": "Less local storage needed. The device doesn't need a large storage device of its own, so it can be smaller or cheaper, or keep its space for other files."
+        },
+        {
+          "type": "text",
+          "text": "Easy sharing. Several people in different places can open the same files, so they can work on them together."
+        },
+        {
+          "type": "text",
+          "text": "Hardware looked after for you. The provider buys and maintains the servers, so the user doesn't have to. More space can usually be bought when it is needed."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of cloud storage, compared with local storage:"
+        },
+        {
+          "type": "text",
+          "text": "Needs an internet connection. Without a stable connection the data can't be reached, whereas local data can be opened offline."
+        },
+        {
+          "type": "text",
+          "text": "Can be slow for large files. Uploading and downloading depend on the connection's [[bandwidth|bandwidth]], whereas a local drive is read without any network."
+        },
+        {
+          "type": "text",
+          "text": "Security depends on a third party. The provider's servers could be hacked, and the user can't control how the data is protected. With local storage, the user sets their own passwords, [[encryption|encryption]] and backups."
+        },
+        {
+          "type": "text",
+          "text": "Relies on the provider. If the provider's service goes down, or closes, the data may be unavailable or even lost."
+        },
+        {
+          "type": "example",
+          "id": "ex-cloud-advantages",
+          "question": "A charity's volunteers visit families in different towns and type visit notes on tablets. A family is often seen by a different volunteer each time. Staff at the charity's office plan each week's visits from the notes. The charity is deciding whether to keep the notes in cloud storage or only on each tablet. Explain two advantages to the charity of using cloud storage. [4]",
+          "steps": [
+            "Advantage 1: the notes can be opened from any device with an internet connection.",
+            "Effect: a volunteer visiting a family can read the notes other volunteers typed on earlier visits.",
+            "Advantage 2: the notes can be shared as soon as they are saved.",
+            "Effect: staff in the office can read a visit's notes without waiting for the tablet to be brought in."
+          ],
+          "answer": "The notes can be opened from any tablet or computer with an internet connection. So a volunteer visiting a family can read the notes other volunteers typed on earlier visits. The notes are shared as soon as they are saved. So office staff can read a visit's notes straight away, without waiting for the tablet to come back.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "access from any device over the internet, so another volunteer can read earlier notes; shared as soon as saved, so office staff read notes without the tablet",
+            "requires": [
+              "any tablet or computer",
+              "internet",
+              "earlier visits",
+              "shared",
+              "office staff"
+            ],
+            "forbids": [
+              "unlimited",
+              "cannot be hacked"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-cloud-disadvantage",
+          "question": "A doctors' surgery wants to decide for itself how its patient records are protected. Explain one disadvantage to the surgery of storing the records in cloud storage instead of locally. [2]",
+          "steps": [
+            "Disadvantage: the records would be on a third party's servers, so the surgery relies on the provider to keep them secure.",
+            "Effect: if the provider's servers were hacked, patient records could be stolen, and the surgery can't choose how they are protected."
+          ],
+          "answer": "The records would be held on a third party's servers, so the surgery would rely on the provider to keep them secure. If the provider's servers were hacked, patients' records could be stolen, and the surgery would have no control over how the data is protected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "relies on third-party provider for security; if hacked records could be stolen and surgery has no control over protection",
+            "requires": [
+              "third party",
+              "secure",
+              "hacked",
+              "control"
+            ],
+            "forbids": [
+              "costs money",
+              "unlimited"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-flood",
+          "prompt": "A small accountancy firm has one office, in an area that sometimes floods. It moves its clients' records from the office computers to cloud storage. Which advantage answers the firm's worry about floods?",
+          "hint": "Picture the flood happening, and ask what would still survive it.",
+          "options": [
+            {
+              "text": "the records are held on servers away from the office",
+              "correct": true
+            },
+            {
+              "text": "staff can open the records from home as well",
+              "correct": false
+            },
+            {
+              "text": "records can still be opened if the internet is down",
+              "correct": false
+            },
+            {
+              "text": "records can no longer be hacked in the cloud",
+              "correct": false
+            }
+          ],
+          "explain": "A flood could destroy the office computers, but the records are safe on the provider's remote servers. Opening records from home is a true advantage, but it doesn't answer the flood worry. Cloud data needs the internet, and the provider's servers can still be hacked.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the records are held on servers away from the office"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cloud-signal",
+          "prompt": "A delivery driver's tablet keeps the day's route maps only in cloud storage. Part of the route runs through valleys with no mobile signal. Which disadvantage of cloud storage matters most here?",
+          "hint": "Ask what the tablet needs in order to reach the maps, and whether the valleys give it that.",
+          "options": [
+            {
+              "text": "the maps need a mobile signal to be opened",
+              "correct": true
+            },
+            {
+              "text": "the provider's servers could be hacked",
+              "correct": false
+            },
+            {
+              "text": "the maps take up most of the tablet's storage",
+              "correct": false
+            },
+            {
+              "text": "the maps can only be opened on that tablet",
+              "correct": false
+            }
+          ],
+          "explain": "Cloud data needs an internet connection, so in the valleys the maps can't be reached. Hacking is a real risk, but it isn't the problem on this route. Taking up the tablet's storage and opening on one device only are drawbacks of local storage, not the cloud.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the maps need a mobile signal to be opened"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Virtual memory: part of secondary storage (HDD or SSD), partitioned by the operating system as an extension of RAM. When RAM is full, pages not needed at the moment move from RAM to virtual memory, and move back to RAM when needed. It stops the computer crashing, but it is slower than RAM."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud storage: data kept on remote physical servers, usually owned by a third party, and accessed over the internet. Local storage is a device in, or plugged into, your own computer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud advantages over local storage: access from any device with an internet connection; data still safe if your device is lost, stolen or broken; less storage needed on the device; easy sharing; the provider maintains the hardware."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cloud disadvantages compared with local storage: no access without a stable internet connection; large files can be slow to upload and download; the data's security and availability depend on a third party."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying virtual memory is part of RAM, or sits in ROM or cache. It is a partitioned area of secondary storage (an HDD or SSD) used as an extension of RAM.",
+    "Saying virtual memory makes a computer faster. It stops a crash when RAM is full, but secondary storage is slower to access than RAM, so heavy use slows the computer down.",
+    "Writing that the new program's data goes to virtual memory. Pages that are not needed at the moment are moved out, so that the data in use can stay in RAM.",
+    "Calling cloud storage hardware-free or unlimited. The data sits on a provider's physical servers, and the space you can use is what your account allows.",
+    "Giving a bare point such as \"needs the internet\" in an Explain question. Add the effect in the scenario, for example: so staff can't open their files when the office connection is down.",
+    "Giving cost on its own as a disadvantage of the cloud. Local storage devices cost money too, so give a clearer point, such as needing a connection or relying on the provider's security."
+  ],
+  "examTips": [
+    "\"Describe\" how virtual memory is used (Paper 1): one point per sentence, in order. Part of secondary storage is partitioned as virtual memory, an extension of RAM; when RAM is full, pages not needed now move from RAM to virtual memory; this frees RAM so the computer doesn't crash; the pages move back to RAM when needed.",
+    "\"Describe what is meant by cloud storage\" (Paper 1): say where the data is (remote physical servers, usually a third party's) and how it is reached (over the internet).",
+    "\"Explain\" advantages or disadvantages of the cloud (Paper 1): give the point, then what it means in the scenario. In the bank's 4-mark \"explain two\" questions, marks go to each point and to each effect.",
+    "\"Give\" an advantage or disadvantage: a short point is enough, but it must fit the scenario and must not repeat something the question already tells you."
+  ],
+  "readingMinutes": 25
+}

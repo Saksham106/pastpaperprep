@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "2.3",
+  "slug": "encryption",
+  "title": "Encryption",
+  "level": "0478",
+  "topic": 2,
+  "summary": "[[encryption|Encryption]] uses an algorithm and a key to scramble data, so that if it is intercepted while it is being sent, it means nothing to whoever took it. [[symmetric-encryption|Symmetric encryption]] uses one shared key; [[asymmetric-encryption|asymmetric encryption]] encrypts with a [[public-key|public key]] and decrypts with a [[private-key|private key]]. Paper 1 asks you to state why data is encrypted and to describe how each method works.",
+  "goals": [
+    {
+      "text": "Explain why data is encrypted before it is transmitted, and what encryption does and does not prevent.",
+      "bullets": [
+        "2.3-1"
+      ]
+    },
+    {
+      "text": "Use the terms [[plaintext|plaintext]], [[ciphertext|ciphertext]], algorithm and key to describe encryption, and explain why a longer key is more secure.",
+      "bullets": [
+        "2.3-1",
+        "2.3-2"
+      ]
+    },
+    {
+      "text": "Describe how symmetric encryption encrypts and decrypts data with one key, and the risk of sending that key.",
+      "bullets": [
+        "2.3-2"
+      ]
+    },
+    {
+      "text": "Describe how asymmetric encryption works with its matching pair of keys, one public and one private, and compare it with symmetric encryption.",
+      "bullets": [
+        "2.3-2"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is encryption",
+    "purpose of encryption",
+    "symmetric and asymmetric encryption",
+    "public key and private key",
+    "plain text and cipher text",
+    "encryption key"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-routes",
+      "prompt": "A message is sent from a phone in one country to a server in another country. How does it usually travel?",
+      "hint": "Think about how a network handles a large message on its way to another country.",
+      "options": [
+        {
+          "text": "split into packets that pass through many routers",
+          "correct": true
+        },
+        {
+          "text": "as one block along a private wire to the server",
+          "correct": false
+        },
+        {
+          "text": "straight to the server without passing other devices",
+          "correct": false
+        }
+      ],
+      "explain": "Data crosses the internet as packets, and each packet is passed from router to router on its way ({{lesson:2.1.1}}). Every device on the route is a place where it could be copied.",
+      "verify": {
+        "kind": "choice",
+        "truth": "split into packets that pass through many routers"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bit-patterns",
+      "prompt": "How many different patterns can 4 bits make? Give a whole number.",
+      "hint": "Each extra bit doubles the number of patterns.",
+      "answer": {
+        "value": 16,
+        "tolerance": 0
+      },
+      "explain": "4 bits make $2^4 = 16$ patterns, from 0000 to 1111. 15 is the largest value they can hold, not the number of patterns, because 0000 counts too ({{lesson:1.1.1}}).",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2**4",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-encrypt",
+      "heading": "Why data is encrypted",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Imagine passing a note to a friend across a classroom: it goes through several hands, and any of them could read it. If the note is written in a code that only you and your friend can undo, the others see only nonsense."
+        },
+        {
+          "type": "definition",
+          "term": "encryption",
+          "statement": "Using an algorithm and a key to scramble data into a form that cannot be understood. Encryption does not stop data being intercepted; it makes intercepted data meaningless to anyone who does not have the key to decrypt it.",
+          "plain": "Turning data into a secret code before it is sent."
+        },
+        {
+          "type": "text",
+          "text": "Data sent across a network passes through many devices: cables, Wi-Fi access points and routers ({{lesson:2.1.1}}). Anyone who gets access to one of them could copy the data as it passes. This is [[data-interception|data interception]], one of the threats in {{lesson:5.3.1}}."
+        },
+        {
+          "type": "text",
+          "text": "That is why data is encrypted before it is transmitted. [[encryption|Encryption]] cannot stop the copying. Instead, a copy is useless: personal details, passwords and bank details stay confidential, because the person who took them cannot understand them."
+        },
+        {
+          "type": "text",
+          "text": "Plaintext. The original, readable data, before it is encrypted. [[plaintext|Plaintext]] is also what you get back after decrypting."
+        },
+        {
+          "type": "text",
+          "text": "Ciphertext. The scrambled data that encryption produces. [[ciphertext|Ciphertext]] is what is actually sent. Exam papers also write these as plain text and cipher text (or cypher text)."
+        },
+        {
+          "type": "definition",
+          "term": "encryption key",
+          "statement": "A string of characters or bits that the encryption algorithm uses to scramble the data. The same algorithm with a different key gives different ciphertext, so the data can only be decrypted with the right key.",
+          "plain": "The secret value that locks and unlocks the data."
+        },
+        {
+          "type": "text",
+          "text": "The algorithm is the method, and the key is the value the method uses. A key is stored as bits, and $n$ bits make $2^n$ different keys. So each extra bit doubles the number of possible keys, and a longer key makes the encryption more secure: an attacker who tries every key in turn (a brute-force attack, {{lesson:5.3.1}}) needs far longer to find the right one."
+        },
+        {
+          "type": "example",
+          "id": "ex-why-encrypt-records",
+          "question": "A dental surgery sends patients' treatment records to a hospital across the internet. Explain why the records are encrypted before they are sent. [3]",
+          "steps": [
+            "The records pass through other devices, such as routers, on the way, so they could be intercepted.",
+            "Encryption uses an algorithm and a key to turn the records into ciphertext.",
+            "Anyone who intercepts the ciphertext without the key cannot understand it, so the patients' data stays confidential."
+          ],
+          "answer": "The records pass through other devices, such as routers, on their way to the hospital, so they could be intercepted. Encryption uses an algorithm and a key to turn the records into ciphertext. Anyone who intercepts the ciphertext without the key cannot understand it, so the patients' data stays confidential.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "records could be intercepted on the way; encryption turns them into ciphertext with an algorithm and key; without the key the intercepted data cannot be understood",
+            "requires": [
+              "intercepted",
+              "ciphertext",
+              [
+                "without the key"
+              ],
+              [
+                "cannot understand",
+                "cannot be understood",
+                "meaningless"
+              ]
+            ],
+            "forbids": [
+              "prevents interception",
+              "cannot be intercepted",
+              "stops the records being intercepted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-watch-data",
+          "prompt": "A fitness watch sends a runner's heart-rate data to an app's server, encrypted. An attacker on the same public Wi-Fi copies the data as it travels. What has the encryption achieved?",
+          "hint": "Decide what encryption changes about the data, and what it can't change about the network.",
+          "options": [
+            {
+              "text": "the copy of the data is meaningless to the attacker without the key",
+              "correct": true
+            },
+            {
+              "text": "the attacker is blocked from making a copy of the data",
+              "correct": false
+            },
+            {
+              "text": "the data is checked so that it arrives with no errors",
+              "correct": false
+            },
+            {
+              "text": "the data is made smaller so that it is sent faster",
+              "correct": false
+            }
+          ],
+          "explain": "Encryption doesn't stop the copy being made: the attacker still has the data, but only as ciphertext they can't understand. Checking for errors is the job of parity checks and checksums, and making data smaller is compression.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the copy of the data is meaningless to the attacker without the key"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-length",
+          "prompt": "A company's system uses a 40-bit encryption key. It is changed to a 48-bit key. How many times as many possible keys does an attacker now have to try? Give a whole number.",
+          "hint": "Work out what one extra bit does to the number of keys, then repeat for each extra bit.",
+          "answer": {
+            "value": 256,
+            "tolerance": 0
+          },
+          "explain": "The key is 8 bits longer, and each extra bit doubles the number of keys, so there are $2^8 = 256$ times as many: $2^{48} \\div 2^{40} = 256$. Adding 8 keys (answer 8), or doubling once for the extra byte (answer 2), forgets that every one of the 8 bits doubles the count.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**48/2**40",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "symmetric",
+      "heading": "Symmetric encryption: one shared key",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike lock with a number code is locked and unlocked with the same code. If you want a friend to use the bike, you have to tell them the code, and anyone who overhears it can open the lock too."
+        },
+        {
+          "type": "definition",
+          "term": "symmetric encryption",
+          "statement": "Encryption in which one secret key does both jobs: it encrypts the data and it also decrypts it. A copy of the key has to be sent to the receiver, and it could be intercepted on the way.",
+          "plain": "One key locks and unlocks."
+        },
+        {
+          "type": "text",
+          "text": "Here is how [[symmetric-encryption|symmetric encryption]] sends data, step by step."
+        },
+        {
+          "type": "text",
+          "text": "1. The sender's encryption algorithm uses the secret key to turn the plaintext into ciphertext.\n2. The ciphertext is transmitted to the receiver.\n3. A copy of the key is sent to the receiver too, so that they can decrypt.\n4. The receiver uses the same key to decrypt the ciphertext back into plaintext."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-symmetric-flow",
+          "alt": "Flow diagram of symmetric encryption. A dashed frame on the left is labelled Sender and a dashed frame on the right is labelled Receiver. In the Sender frame, an arrow points right from a box labelled Plaintext to a box labelled Encrypt: algorithm + key. Above it is a box labelled Secret key, with an arrow pointing down into the Encrypt box. An arrow labelled copy of key sent points right from the Secret key box to a box in the Receiver frame labelled Same secret key. An arrow points down from that box into a box labelled Decrypt: algorithm + same key. Between the frames, an arrow points right from the Encrypt box to a box labelled Ciphertext, sent over the network, and an arrow points right from the Ciphertext box to the Decrypt box. An arrow points right from the Decrypt box to a box labelled Plaintext at the receiver.",
+          "caption": "Symmetric encryption: the same key is used at both ends, so a copy of it must travel to the receiver."
+        },
+        {
+          "type": "text",
+          "text": "Step 3 is the weakness: the key itself travels over the network."
+        },
+        {
+          "type": "text",
+          "text": "A very simple symmetric cipher shows the idea. Real systems use far stronger algorithms and much longer keys, and you won't be asked to use one in the exam. Algorithm: move each letter forward through the alphabet by the key, going from Z back round to A. Key: 4. The plaintext CAMP becomes the ciphertext GEQT. The receiver decrypts by moving each letter back 4, with the same key."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-symmetric",
+          "question": "A weather station sends its readings to a research centre every hour. The readings are encrypted using symmetric encryption. Describe how the readings are encrypted and decrypted. [4]",
+          "steps": [
+            "An encryption algorithm uses a key to scramble the readings.",
+            "The readings before encryption are plaintext, and they are turned into ciphertext.",
+            "The key is sent to the research centre.",
+            "The research centre decrypts the ciphertext with the same key."
+          ],
+          "answer": "An encryption algorithm uses a key to scramble the readings. The readings before encryption are plaintext, and the algorithm turns them into ciphertext, which is transmitted. The key is sent to the research centre so that it can decrypt the readings. The research centre uses the same key to decrypt the ciphertext back into plaintext.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "algorithm and key scramble the readings; plaintext becomes ciphertext; the key is sent to the receiver; the same key decrypts",
+            "requires": [
+              "algorithm",
+              "plaintext",
+              "ciphertext",
+              [
+                "key is sent",
+                "sends the key"
+              ],
+              "same key"
+            ],
+            "forbids": [
+              "public key",
+              "private key",
+              "two keys"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-intercepted",
+          "prompt": "A games company sends a file to a tester using symmetric encryption. An attacker intercepts both the ciphertext and the copy of the key sent to the tester. What can the attacker do?",
+          "hint": "Think about which key decrypts in symmetric encryption, and who now holds it.",
+          "options": [
+            {
+              "text": "decrypt the file and read it, using the copied key",
+              "correct": true
+            },
+            {
+              "text": "nothing, because this key can only encrypt data",
+              "correct": false
+            },
+            {
+              "text": "read the file only if they also find a private key",
+              "correct": false
+            },
+            {
+              "text": "nothing, because ciphertext can't be copied",
+              "correct": false
+            }
+          ],
+          "explain": "In symmetric encryption the one key both encrypts and decrypts, so whoever holds a copy can read the file. Thinking the key only encrypts, or that a private key is needed, mixes this up with asymmetric encryption.",
+          "verify": {
+            "kind": "choice",
+            "truth": "decrypt the file and read it, using the copied key"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-shift-wrap",
+          "prompt": "Use the simple cipher from this section, but with key 5. What is the ciphertext for the plaintext WAY?",
+          "hint": "Move each letter forward one place at a time, counting 5 places, and go back round to A after Z.",
+          "options": [
+            {
+              "text": "BFD",
+              "correct": true
+            },
+            {
+              "text": "RVT",
+              "correct": false
+            },
+            {
+              "text": "AEC",
+              "correct": false
+            },
+            {
+              "text": "CGE",
+              "correct": false
+            }
+          ],
+          "explain": "W moves on to X, Y, Z, A, B; A moves on to F; Y moves on to Z, A, B, C, D. So WAY becomes BFD. RVT moves each letter back 5, which is how the receiver decrypts, not how the sender encrypts. AEC and CGE use keys 4 and 6.",
+          "verify": {
+            "kind": "choice",
+            "truth": "BFD"
+          }
+        }
+      ]
+    },
+    {
+      "id": "asymmetric",
+      "heading": "Asymmetric encryption: public and private keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A house has a letter box in its front door. Anyone can push a letter through the slot, but only the person with the door key can get the letters out again."
+        },
+        {
+          "type": "definition",
+          "term": "asymmetric encryption",
+          "statement": "Encryption that uses two matching keys, one public and one private. Data encrypted with the receiver's public key can only be decrypted with the receiver's matching private key, which is never sent.",
+          "plain": "One key locks; a different, secret key unlocks."
+        },
+        {
+          "type": "text",
+          "text": "Public key. The key of the pair that its owner shares openly with anyone. A [[public-key|public key]] is used to encrypt data sent to its owner, but it cannot decrypt that data."
+        },
+        {
+          "type": "text",
+          "text": "Private key. The key of the pair that its owner keeps secret on their own device. A [[private-key|private key]] decrypts data that was encrypted with the matching public key, and it is never transmitted."
+        },
+        {
+          "type": "text",
+          "text": "Here is how [[asymmetric-encryption|asymmetric encryption]] sends data, step by step."
+        },
+        {
+          "type": "text",
+          "text": "1. The receiver has a matching public key and private key.\n2. The receiver sends their public key to the sender. Anyone may have a copy.\n3. The sender encrypts the plaintext with the receiver's public key, and transmits the ciphertext.\n4. The receiver decrypts the ciphertext with their own private key."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-asymmetric-flow",
+          "alt": "Flow diagram of asymmetric encryption. A dashed frame on the left is labelled Sender and a dashed frame on the right is labelled Receiver. In the Receiver frame are two key boxes side by side: Receiver's public key and Receiver's private key, never sent. An arrow labelled public key shared openly points left from the Receiver's public key box to a box in the Sender frame labelled Copy of receiver's public key. In the Sender frame, an arrow points right from a box labelled Plaintext to a box labelled Encrypt with the public key, and an arrow points down into the Encrypt box from the Copy of receiver's public key box. Between the frames, an arrow points right from the Encrypt box to a box labelled Ciphertext, sent over the network, and an arrow points right from the Ciphertext box to a box in the Receiver frame labelled Decrypt with the private key. An arrow points down and left from the Receiver's private key box into the Decrypt box. An arrow points right from the Decrypt box to a box labelled Plaintext at the receiver. No arrow leads out of the Receiver frame from the private key.",
+          "caption": "Asymmetric encryption: only the public key travels; the private key never leaves the receiver."
+        },
+        {
+          "type": "text",
+          "text": "This removes the weakness of symmetric encryption. The only key that crosses the network is the public key, and it can't decrypt the data it was used to encrypt."
+        },
+        {
+          "type": "text",
+          "text": "Each person has their own key pair. When the receiver replies, the roles swap: the reply is encrypted with the other person's public key and decrypted with their private key. Secure websites (HTTPS) use a public and private key pair when a connection is set up, to agree a shared secret key that then encrypts the data; see {{lesson:5.1.1}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-methods",
+          "question": "Compare symmetric encryption and asymmetric encryption. [4]",
+          "steps": [
+            "Symmetric encryption has a single key, whereas asymmetric encryption has a matching pair: one public, one private.",
+            "In symmetric encryption the same key encrypts and decrypts, whereas in asymmetric encryption the public key encrypts and the matching private key decrypts.",
+            "In symmetric encryption the key must be sent to the receiver, whereas in asymmetric encryption the private key is never sent.",
+            "So the symmetric key could be intercepted on the way, whereas asymmetric encryption avoids this risk."
+          ],
+          "answer": "Symmetric encryption has a single key, whereas asymmetric encryption has a matching pair: one public, one private. In symmetric encryption the same key encrypts and decrypts the data, whereas in asymmetric encryption the public key encrypts and only the matching private key decrypts. In symmetric encryption the secret key must be sent to the receiver, whereas in asymmetric encryption the private key is never sent and only the public key is shared. So the key in symmetric encryption could be intercepted on the way, whereas asymmetric encryption avoids this risk.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "symmetric: one key, same key encrypts and decrypts, key sent to receiver; asymmetric: public and private key pair, public encrypts, private decrypts, private key never sent",
+            "requires": [
+              [
+                "single key",
+                "one key"
+              ],
+              [
+                "matching pair",
+                "pair of keys",
+                "two keys"
+              ],
+              "same key encrypts and decrypts",
+              "public key encrypts",
+              "private key decrypts",
+              [
+                "never sent",
+                "not sent"
+              ],
+              "whereas"
+            ],
+            "forbids": [
+              "private key encrypts",
+              "public key decrypts",
+              "symmetric encryption uses two keys"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-method",
+          "prompt": "An exam board puts one key on its website, and schools encrypt the marks they send it with that key. The board's server holds a different key, which it never sends. Which method of encryption is this, and which key decrypts the marks?",
+          "hint": "Match each key in the description to the role it plays in the two methods you have learnt.",
+          "options": [
+            {
+              "text": "asymmetric, and the key the board never sends",
+              "correct": true
+            },
+            {
+              "text": "asymmetric, and the key on the website",
+              "correct": false
+            },
+            {
+              "text": "symmetric, and the key on the website",
+              "correct": false
+            },
+            {
+              "text": "symmetric, and the key the board never sends",
+              "correct": false
+            }
+          ],
+          "explain": "A key anyone may have encrypts and a different key kept on the server decrypts, so this is asymmetric encryption: the website key is the public key and the server's key the private key. If the website key could decrypt, every school could read the others' marks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "asymmetric, and the key the board never sends"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reply-key",
+          "prompt": "Kofi and Lin each have their own public and private keys. Kofi sends Lin a message, and Lin sends back a reply, both using asymmetric encryption. Which key will decrypt Lin's reply?",
+          "hint": "Work out who receives the reply, then which of that person's keys unlocks data sent to them.",
+          "options": [
+            {
+              "text": "Kofi's private key",
+              "correct": true
+            },
+            {
+              "text": "Lin's private key",
+              "correct": false
+            },
+            {
+              "text": "Kofi's public key",
+              "correct": false
+            },
+            {
+              "text": "Lin's public key",
+              "correct": false
+            }
+          ],
+          "explain": "The reply goes to Kofi, so Lin encrypts it with Kofi's public key, and only Kofi's private key decrypts it. Lin's private key decrypts messages sent to Lin, which is the first message, not the reply.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Kofi's private key"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-public-key-stolen",
+          "prompt": "Lin sends her public key to Kofi, and an attacker intercepts it. Later the attacker also copies the ciphertext Kofi sends to Lin. Can the attacker read the message?",
+          "hint": "Ask which key the attacker holds, and what that key can and can't do.",
+          "options": [
+            {
+              "text": "No, it needs Lin's private key to decrypt it",
+              "correct": true
+            },
+            {
+              "text": "Yes, the public key can decrypt what it encrypted",
+              "correct": false
+            },
+            {
+              "text": "Yes, if they also get a copy of Kofi's private key",
+              "correct": false
+            },
+            {
+              "text": "No, because the ciphertext cannot be copied",
+              "correct": false
+            }
+          ],
+          "explain": "The public key only encrypts; thinking it also decrypts treats it like a symmetric key. Kofi's private key decrypts messages sent to Kofi, not this one. And the copy can be made: encryption only makes it unreadable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No, it needs Lin's private key to decrypt it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Encryption uses an algorithm and a key to turn plaintext into ciphertext. It does not stop data being intercepted; it makes intercepted data meaningless to anyone without the key."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Symmetric encryption: one secret key both encrypts and decrypts. A copy of the key must be sent to the receiver, so it could be intercepted on the way."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Asymmetric encryption: to send data to someone, encrypt it with their public key; only their matching private key can decrypt it. The public key is shared openly; the private key is never sent."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An n-bit key has 2ⁿ possible values, so each extra bit doubles the number of keys. A longer key makes a brute-force attack, trying every key, take longer."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that encryption stops data being intercepted or stolen. The data can still be intercepted; encryption makes it meaningless to anyone without the key.",
+    "Saying symmetric encryption uses two keys. It uses one key, shared by the sender and the receiver; a public key and a private key is asymmetric encryption.",
+    "Encrypting a secret message with your own private key. To keep data secret, the sender encrypts with the receiver's public key, and only the receiver's private key decrypts it.",
+    "Thinking the public key decrypts too, so anyone who has it can read the data. The public key encrypts data sent to its owner but can't decrypt it; decrypting needs the matching private key.",
+    "Naming SSL, a firewall or a check digit when asked for a method of encryption. SSL is a protocol that uses encryption, a firewall filters traffic and a check digit catches data-entry errors; the methods are symmetric and asymmetric encryption."
+  ],
+  "examTips": [
+    "\"State the purpose of encryption\" (Paper 1): give the effect on intercepted data: it cannot be understood, or is meaningless, without the key. Don't write that it stops hackers taking the data.",
+    "\"Describe how data is encrypted using symmetric encryption\" (Paper 1): mark schemes give a point each for an algorithm and a key; plaintext turned into ciphertext; the same key encrypts and decrypts; the key sent to the receiver. Write one point per sentence.",
+    "\"Give a reason to use asymmetric encryption instead of symmetric\" (Paper 1): the private key is never transmitted, so there is no secret key to be intercepted while keys are exchanged.",
+    "\"Complete the paragraph\" (Paper 1): check whether each term may be used once or more than once. In asymmetric encryption the public key goes in the encrypt gap and the private key in the decrypt gap.",
+    "\"Give a method of encryption\" (Paper 1): name symmetric or asymmetric encryption, not a protocol or another security method."
+  ],
+  "readingMinutes": 22
+}

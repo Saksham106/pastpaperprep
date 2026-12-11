@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P3.4",
+  "slug": "sound",
+  "title": "Sound",
+  "level": "Core",
+  "topic": 34,
+  "summary": "Sound starts with a vibration, which the [[particle|particles]] of a solid, liquid or gas pass along, so it cannot cross a [[vacuum|vacuum]]. The [[pitch|pitch]] of a note depends on its [[frequency|frequency]] and the [[loudness|loudness]] on its [[amplitude|amplitude]], and people hear from about $20\\ \\text{Hz}$ to $20\\ \\text{kHz}$. You'll also use echoes and measure the [[speed|speed]] of sound; Extended adds [[compression|compressions]] and [[rarefaction|rarefactions]].",
+  "goals": [
+    {
+      "text": "Describe how a vibrating source makes sound, and explain why sound needs a medium and cannot cross a vacuum.",
+      "bullets": [
+        "P3.4-1",
+        "P3.4-3"
+      ]
+    },
+    {
+      "text": "Give the audible frequency range for humans, and say which sounds count as [[ultrasound|ultrasound]].",
+      "bullets": [
+        "P3.4-2",
+        "P3.4-7"
+      ]
+    },
+    {
+      "text": "Describe what happens to how loud and how high a sound is when its amplitude or frequency changes.",
+      "bullets": [
+        "P3.4-5"
+      ]
+    },
+    {
+      "text": "Describe an echo as reflected sound, and determine the speed of sound in air from a measured distance and time.",
+      "bullets": [
+        "P3.4-4",
+        "P3.4-6"
+      ]
+    },
+    {
+      "text": "Describe sound in air as compressions and rarefactions, with the particle spacing and pressure in each, and compare sound speeds in solids, liquids and gases.",
+      "bullets": [
+        "P3.4-8",
+        "P3.4-9",
+        "P3.4-10"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C1.1",
+    "P1.2",
+    "P2.3.3",
+    "P3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "how is sound produced",
+    "speed of sound experiment",
+    "echo calculation",
+    "pitch and loudness",
+    "what is ultrasound",
+    "compressions and rarefactions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pogo-frequency",
+      "prompt": "A child on a pogo stick makes $45$ complete bounces in $30\\ \\text{s}$. What is the frequency of the bouncing, in Hz? Give your answer to 2 significant figures.",
+      "hint": "Frequency counts how many complete repeats happen in one second.",
+      "answer": {
+        "value": 1.5,
+        "tolerance": 0
+      },
+      "explain": "$f = \\frac{45}{30} = 1.5\\ \\text{Hz}$: one and a half bounces each second. Revise it in {{lesson:P3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "45/30",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-drone-speed",
+      "prompt": "A delivery drone flies $819\\ \\text{m}$ in a straight line in $63\\ \\text{s}$ at a steady speed. What is its speed, in m/s? Give your answer to 2 significant figures.",
+      "hint": "Use the equation that links speed, distance and time.",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "explain": "$v = \\frac{s}{t} = \\frac{819}{63} = 13\\ \\text{m/s}$. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "819/63",
+        "sf": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "making-sound",
+      "heading": "How sound is made and carried",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Tap a tuning fork on your knee and hold it near your ear: it hums. Touch a prong and you can feel it buzzing. Every sound comes from something vibrating, which means moving rapidly back and forth."
+        },
+        {
+          "type": "text",
+          "text": "Other vibrating sources include a ruler twanged over the edge of a desk, the beating wings of a mosquito and the strings inside a piano."
+        },
+        {
+          "type": "text",
+          "text": "A vibrating surface keeps pushing and pulling on the [[particle|particles]] touching it. Those particles push on their neighbours, and so on. The vibration is handed from particle to particle as a sound [[wave|wave]]."
+        },
+        {
+          "type": "text",
+          "text": "When the vibrations reach you, they make your eardrum vibrate too, and you hear the sound. Each particle only jiggles about one spot; none of them makes the journey from the source to your ear."
+        },
+        {
+          "type": "text",
+          "text": "So sound needs a medium: some material whose particles can pass the vibration on. Solids, liquids and gases all carry sound. A [[vacuum|vacuum]] has no particles at all, so sound cannot get across one."
+        },
+        {
+          "type": "text",
+          "text": "Light is different: like every electromagnetic wave, it needs no medium, so it crosses empty space ({{lesson:P3.3}}). The particle picture behind all this is the one you met in chemistry in {{lesson:C1.1}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-helmets-touch",
+          "question": "Two astronauts are working outside a space station when their radios fail. One shouts, but the other, a metre away, hears nothing. When they press the fronts of their helmets together, each can faintly hear the other. Explain both observations.",
+          "steps": [
+            "Start with what produces the sound and what it needs in order to travel.",
+            "Apply that to the empty gap between the helmets, then to the helmets touching."
+          ],
+          "answer": "The shout comes from the astronaut's vocal cords vibrating, which makes the air inside the helmet vibrate. Sound needs a medium, because particles must pass the vibration on. Space between the helmets is a vacuum, with no particles, so the sound cannot cross the gap. When the helmets touch, the vibrations pass through the solid helmet material from one to the other. The air inside the second helmet then carries them to that astronaut's ear.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "vocal cords vibrate; sound needs a medium of particles; vacuum between helmets has no particles so no sound; touching helmets pass vibrations through solid; air inside carries to ear",
+            "requires": [
+              "vibrating",
+              "needs a medium",
+              "vacuum",
+              "no particles",
+              [
+                "solid helmet material",
+                "through the solid"
+              ]
+            ],
+            "forbids": [
+              "sound travels through a vacuum",
+              "sound can travel through a vacuum",
+              "sound can cross the gap"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diver-tank",
+          "prompt": "Under water, a diver taps her steel air tank with a spanner. Her partner, $8\\ \\text{m}$ away in the water, hears the taps. How does the sound reach the partner?",
+          "hint": "Think about what a medium does for sound, and whether a wave carries the material along with it.",
+          "options": [
+            {
+              "text": "water particles vibrate and pass the vibration on from one to the next",
+              "correct": true
+            },
+            {
+              "text": "water flows from the tank towards the partner, carrying the sound along",
+              "correct": false
+            },
+            {
+              "text": "air bubbles from the tank carry the sound across to the partner",
+              "correct": false
+            },
+            {
+              "text": "the sound passes through the empty spaces between the water particles",
+              "correct": false
+            }
+          ],
+          "explain": "Water is a medium: its particles pass the vibrations along, though none of them travels to the partner. Air bubbles aren't needed, because liquids carry sound too. Empty space can't carry sound, since there are no particles in it to vibrate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "water particles vibrate and pass the vibration on from one to the next"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compressions",
+      "heading": "Compressions and rarefactions",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sound in air is a [[longitudinal-wave|longitudinal wave]] ({{lesson:P3.1}}): each air particle vibrates back and forth along the line the sound is travelling in."
+        },
+        {
+          "type": "text",
+          "text": "Picture one prong of a tuning fork. As it swings outwards, it squeezes the air in front of it. This makes a [[compression|compression]]: a region where the particles are closer together than usual, so the pressure there is higher."
+        },
+        {
+          "type": "text",
+          "text": "As the prong swings back, it leaves extra room in front of it. The particles there spread further apart than usual. This makes a [[rarefaction|rarefaction]], where the pressure is lower."
+        },
+        {
+          "type": "text",
+          "text": "The prong repeats this hundreds of times a second. So the sound is a series of compressions and rarefactions moving away from the fork, while each particle stays close to its own starting place."
+        },
+        {
+          "type": "figure",
+          "id": "P3-4-tuning-fork-air",
+          "alt": "A tuning fork on the left, with its prong beside a box of air shown as dots. A two-way arrow by the prong is labelled prong vibrates. The dots sit in upright bands, crowded and then spread out, again and again to the right. A crowded band is labelled compression: particles closer together, higher pressure. A spread-out band is labelled rarefaction: particles further apart, lower pressure. A short two-way left-right arrow is labelled each particle vibrates back and forth. Along the bottom, a long rightward arrow, parallel to the short one, carries the label direction the sound travels.",
+          "caption": "Crowded bands are compressions and spread-out bands are rarefactions. The pattern moves away from the fork; the particles only vibrate."
+        },
+        {
+          "type": "example",
+          "id": "ex-bee-wings",
+          "question": "A bumblebee hovers in front of you, its wings beating about $200$ times a second. Describe how the sound of its wings travels through the air to your ear. Use the words compression and rarefaction.",
+          "steps": [
+            "Start at the source: say what one forward stroke and one backward stroke do to the air.",
+            "Then say how the particles move compared with the direction of travel, and what actually reaches you."
+          ],
+          "answer": "On each forward stroke the wing crowds the nearby air, squeezing its particles closer together: this is a compression, where the pressure is higher. When the wing moves back, the particles spread further apart, making a rarefaction where the pressure is lower. Each air particle moves to and fro about one place, parallel to the way the sound is heading. A series of compressions and rarefactions spreads out from the bee to your ear. The particles stay near where they started; only the energy reaches you.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "wing forward pushes particles closer: compression, higher pressure; wing back, particles further apart: rarefaction, lower pressure; vibrate parallel to travel; series of compressions and rarefactions reaches ear; energy not particles travels",
+            "requires": [
+              "closer together",
+              "compression",
+              [
+                "pressure is higher",
+                "higher pressure"
+              ],
+              "further apart",
+              "rarefaction",
+              [
+                "pressure is lower",
+                "lower pressure"
+              ],
+              "parallel"
+            ],
+            "forbids": [
+              "at right angles",
+              "transverse",
+              "particles travel to your ear"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-half-period",
+          "prompt": "A loudspeaker plays a steady note. At one instant, point P in the air in front of it is at the centre of a rarefaction. What is the air pressure at P half a period later? (One period is the time for one complete vibration.)",
+          "hint": "Think about how far the pattern of compressions and rarefactions moves past P in one period.",
+          "options": [
+            {
+              "text": "above normal: a compression has now reached P",
+              "correct": true
+            },
+            {
+              "text": "below normal: P stays at the centre of a rarefaction",
+              "correct": false
+            },
+            {
+              "text": "normal: the particles at P have moved off towards the listener",
+              "correct": false
+            }
+          ],
+          "explain": "In one period the pattern moves on by one whole wave, from one compression to the next. In half a period it moves half that, so the compression just behind the rarefaction reaches P and the pressure there is higher than normal. The regions are not fixed in place, and the particles do not travel with the sound.",
+          "verify": {
+            "kind": "choice",
+            "truth": "above normal: a compression has now reached P"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "text",
+          "text": "Sound also travels at different speeds in different materials. As a general rule, solids carry it quickest, then liquids, with gases slowest. For a feel of the numbers: steel roughly $5000\\ \\text{m/s}$, water roughly $1500\\ \\text{m/s}$, air roughly $340\\ \\text{m/s}$."
+        },
+        {
+          "type": "text",
+          "text": "One way to picture it: particles packed close together, and held strongly, pass a push on to their neighbours more quickly."
+        },
+        {
+          "type": "check",
+          "id": "check-three-samples",
+          "prompt": "A sound pulse is timed over the same $30\\ \\text{m}$ through three samples. One is a solid, one a liquid and one a gas. The times are: sample X $0.020\\ \\text{s}$, sample Y $0.088\\ \\text{s}$, sample Z $0.0060\\ \\text{s}$. Which sample is most likely the gas?",
+          "hint": "Compare the speeds, or the times over the same distance, then use the general order of sound speeds in the three states.",
+          "options": [
+            {
+              "text": "sample Y",
+              "correct": true
+            },
+            {
+              "text": "sample Z",
+              "correct": false
+            },
+            {
+              "text": "sample X",
+              "correct": false
+            }
+          ],
+          "explain": "Over the same distance, the longest time means the slowest sound. The speeds are $\\frac{30}{0.020} = 1500\\ \\text{m/s}$ for X, $\\frac{30}{0.088} \\approx 340\\ \\text{m/s}$ for Y and $\\frac{30}{0.0060} = 5000\\ \\text{m/s}$ for Z. In general sound is slowest in gases, so Y is the gas, X the liquid and Z the solid. Choosing Z assumes sound is fastest where particles are free to move about; X is the middle speed, the liquid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sample Y"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "pitch-loudness",
+      "heading": "High and low, loud and quiet, heard and unheard",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A healthy young ear hears frequencies from about $20\\ \\text{Hz}$ up to about $20\\ \\text{kHz}$ ($20\\,000\\ \\text{Hz}$). Slower vibrations than $20$ per second are too low to hear as sound. The top limit falls as people get older."
+        },
+        {
+          "type": "definition",
+          "term": "ultrasound",
+          "statement": "Sound whose frequency is above $20\\ \\text{kHz}$, the top of the human hearing range.",
+          "plain": "Sound pitched too high for any human ear."
+        },
+        {
+          "type": "text",
+          "text": "Apart from its frequency, ultrasound is ordinary sound. It still needs a medium, and in a given material it travels at the same speed as the sounds you can hear."
+        },
+        {
+          "type": "text",
+          "text": "[[pitch|Pitch]] describes whether a note sounds high or low. It is set by the [[frequency|frequency]]: the more vibrations each second, the higher the pitch."
+        },
+        {
+          "type": "text",
+          "text": "[[loudness|Loudness]] is set by the [[amplitude|amplitude]]: make the vibrations bigger and the same note sounds louder. Changing one of these does not have to change the other."
+        },
+        {
+          "type": "text",
+          "text": "A microphone turns sound into an electrical signal, and an oscilloscope draws it as a trace against time. With the same settings, a taller trace means a larger amplitude, and more waves across the screen means a higher frequency."
+        },
+        {
+          "type": "figure",
+          "id": "P3-4-two-traces",
+          "alt": "Two oscilloscope screens side by side, sound X on the left and sound Y on the right. Each is a grid 12 squares wide and 8 squares tall with a centre line across the middle; displacement is up the side and time along the bottom. A note says each square across is 0.50 milliseconds on both screens. Sound X has 3 complete waves across the screen, each peaking 3 squares above the centre line. Sound Y has 4 complete waves across the screen, each peaking 2 squares above the centre line.",
+          "caption": "Both screens use the same scales: each square across is $0.50\\ \\text{ms}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-frequency",
+          "question": "In the figure, sound X shows $3$ complete waves across the $12$ squares of the screen, and each square across is $0.50\\ \\text{ms}$. Calculate the frequency of sound X.",
+          "steps": [
+            "Find the time across the whole screen: $12 \\times 0.50 = 6.0\\ \\text{ms} = 0.0060\\ \\text{s}$.",
+            "Frequency is the number of complete waves per second: $f = \\frac{3}{0.0060}$.",
+            "So $f = 500\\ \\text{Hz}$.",
+            "Check another way: one wave covers $4$ squares, which is $2.0\\ \\text{ms}$, and $500$ waves of $0.0020\\ \\text{s}$ fill exactly one second. $500\\ \\text{Hz}$ is well inside the human range, so X can be heard."
+          ],
+          "answer": "$f = 500\\ \\text{Hz}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "3/(12*0.50/1000)",
+            "unit": "Hz"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trace-y",
+          "prompt": "Use the figure again. Sound Y shows $4$ complete waves across the same screen. What is the frequency of sound Y, in Hz? Give your answer to 3 significant figures.",
+          "hint": "Work out the time the whole screen covers first, in seconds.",
+          "answer": {
+            "value": 667,
+            "tolerance": 0
+          },
+          "explain": "The screen still covers $6.0\\ \\text{ms} = 0.0060\\ \\text{s}$, so $f = \\frac{4}{0.0060} = 666.7\\ \\text{Hz} \\approx 667\\ \\text{Hz}$. Dividing $4$ by $6.0$ without changing ms to s gives $0.667$, a thousand times too small. More waves in the same time means Y is higher pitched than X; its shorter trace means it is quieter.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4/(12*0.50/1000)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-signal-generator",
+          "question": "A student connects a loudspeaker to a signal generator set to $400\\ \\text{Hz}$. She turns the frequency up to $1200\\ \\text{Hz}$ and, at the same time, turns the amplitude down. Describe how the sound she hears changes, and explain why.",
+          "steps": [
+            "Deal with one change at a time: frequency with pitch, then amplitude with loudness.",
+            "Check both settings are inside the range of hearing."
+          ],
+          "answer": "The frequency rises from $400\\ \\text{Hz}$ to $1200\\ \\text{Hz}$, so the loudspeaker cone vibrates more times each second. A higher frequency gives a higher pitch, so the note sounds higher. The amplitude is smaller, so the cone moves back and forth through a smaller distance. A smaller amplitude gives a quieter sound. Both frequencies are inside the human range of $20\\ \\text{Hz}$ to $20\\ \\text{kHz}$, so she still hears the note.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "frequency up so more vibrations per second and higher pitch; amplitude down so quieter; both frequencies audible",
+            "requires": [
+              "more times each second",
+              "higher pitch",
+              "smaller amplitude",
+              [
+                "quieter",
+                "less loud"
+              ],
+              "inside the human range"
+            ],
+            "forbids": [
+              "lower pitch",
+              "louder",
+              "travels faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fading-trace",
+          "prompt": "A microphone picks up the note from a tuning fork stamped $440\\ \\text{Hz}$, and an oscilloscope shows it with fixed settings. The fork is struck once and the note slowly dies away. How does the trace change as the note fades?",
+          "hint": "Link each feature of the trace to a property of the wave, then decide which property changes as the fork's vibrations die away.",
+          "options": [
+            {
+              "text": "the peaks get lower; the same number of waves fit across",
+              "correct": true
+            },
+            {
+              "text": "the peaks get lower and fewer waves fit across the screen",
+              "correct": false
+            },
+            {
+              "text": "fewer waves fit across; the peaks stay at the same height",
+              "correct": false
+            }
+          ],
+          "explain": "The fork vibrates at its own frequency, $440\\ \\text{Hz}$, until it stops, so the same number of waves still fit across the screen and the pitch doesn't change. Its vibrations get smaller, so the amplitude, the height of the peaks, falls and the note gets quieter. Fewer waves across the screen would mean a falling frequency: that mixes up a quiet note with a low one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the peaks get lower; the same number of waves fit across"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hearing-tones",
+          "prompt": "A sound engineer tests a loudspeaker with four tones: K at $12\\ \\text{Hz}$, L at $250\\ \\text{Hz}$, M at $15\\ \\text{kHz}$ and N at $28\\ \\text{kHz}$. Which tones can a teenager with normal hearing not hear?",
+          "hint": "Compare each tone with both ends of the human hearing range.",
+          "options": [
+            {
+              "text": "K and N only",
+              "correct": true
+            },
+            {
+              "text": "N only",
+              "correct": false
+            },
+            {
+              "text": "K, M and N",
+              "correct": false
+            },
+            {
+              "text": "K only",
+              "correct": false
+            }
+          ],
+          "explain": "People hear about $20\\ \\text{Hz}$ to $20\\ \\text{kHz}$. K ($12\\ \\text{Hz}$) is below the range and N ($28\\ \\text{kHz}$) is above it, so N is ultrasound. Choosing N only forgets the lower limit. Including M treats the top limit as $2\\ \\text{kHz}$, but $15\\ \\text{kHz}$ is below $20\\ \\text{kHz}$, so M is heard.",
+          "verify": {
+            "kind": "choice",
+            "truth": "K and N only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "echoes-speed",
+      "heading": "Echoes and the speed of sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An echo is a sound wave that has bounced off a surface, such as a building, a canyon wall or the far end of a hall. It is the same [[reflection|reflection]] you met for water waves in {{lesson:P3.1}}. Large, hard surfaces send back the clearest echoes."
+        },
+        {
+          "type": "text",
+          "text": "If you hear the echo where the sound began, it has gone out to the surface and come back. So it has covered twice the distance to the surface."
+        },
+        {
+          "type": "text",
+          "text": "Sound in air is fast but not instant: about $340\\ \\text{m/s}$ at room temperature. To determine the [[speed|speed]], measure a distance the sound travels and the time it takes, then use $v = \\frac{s}{t}$ ({{lesson:P1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Outdoors: a trundle wheel marks out a gap of several hundred metres between two people. One strikes a metal sheet with a hammer so the other can see it happen. The other starts a stopwatch at the sight and stops it at the sound."
+        },
+        {
+          "type": "text",
+          "text": "Why so far? A human reaction time is about $0.2\\ \\text{s}$. Over several hundred metres the sound takes about a second or more, so that delay is only a small part of the reading. Repeat the timing and use the average."
+        },
+        {
+          "type": "text",
+          "text": "In the lab: put two microphones in a straight line from a sound source, a measured distance apart. An electronic timer starts when the sound reaches the first microphone and stops when it reaches the second. It can time a few thousandths of a second, which no stopwatch can."
+        },
+        {
+          "type": "example",
+          "id": "ex-mic-describe",
+          "question": "Describe how a student could use two microphones, an electronic timer, a metre rule, a small hammer and a metal block to determine the speed of sound in air.",
+          "steps": [
+            "Say how the distance is set up and measured.",
+            "Say exactly what starts and stops the timer, then how repeats improve the reading and which division gives the speed."
+          ],
+          "answer": "Place the metal block and the two microphones in a straight line on a bench, with the first microphone near the block. Measure the distance between the microphones with the metre rule, for example $1.00\\ \\text{m}$. Strike the block with the hammer. The timer starts when the sound reaches the first microphone and stops when it reaches the second. Take several readings and average them. The speed of sound is the distance between the microphones divided by the average time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "microphones in line; measure distance between them with metre rule; timer starts at first microphone, stops at second; repeat and average; speed = distance / average time",
+            "requires": [
+              "straight line",
+              "metre rule",
+              "starts when the sound reaches the first microphone",
+              "stops when it reaches the second",
+              [
+                "repeat",
+                "average"
+              ],
+              "distance between the microphones divided by the average time"
+            ],
+            "forbids": [
+              "time divided by the distance",
+              "starts when the hammer"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-mic-results",
+          "question": "In this method the microphones are $1.50\\ \\text{m}$ apart. Four timer readings are $4.42\\ \\text{ms}$, $4.38\\ \\text{ms}$, $5.10\\ \\text{ms}$ and $4.49\\ \\text{ms}$. Calculate the speed of sound, to 3 significant figures.",
+          "steps": [
+            "Spot the anomaly: $5.10\\ \\text{ms}$ is far from the other three, so leave it out (perhaps another noise started the timer early, or the second microphone triggered late).",
+            "Average the other three: $t = \\frac{4.42 + 4.38 + 4.49}{3} = \\frac{13.29}{3} = 4.43\\ \\text{ms} = 0.00443\\ \\text{s}$.",
+            "Use $v = \\frac{s}{t} = \\frac{1.50}{0.00443} = 338.6\\ \\text{m/s}$.",
+            "Round to 3 significant figures. Keeping $5.10\\ \\text{ms}$ in the average would give about $326\\ \\text{m/s}$, dragged down by one bad reading."
+          ],
+          "answer": "$v \\approx 339\\ \\text{m/s}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "1.50/((4.42 + 4.38 + 4.49)/3/1000)",
+            "sf": 3,
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-video-drum",
+          "prompt": "A student films a friend banging a drum $184\\ \\text{m}$ away across a field, with a phone camera that records $30$ frames each second. Played back frame by frame, the stick hits the drum in frame $14$ and the bang first appears on the soundtrack in frame $31$. Calculate the speed of sound in air, in m/s. Give your answer to 3 significant figures.",
+          "hint": "Turn the gap between the two events into a time in seconds before using the speed equation.",
+          "answer": {
+            "value": 325,
+            "tolerance": 0
+          },
+          "explain": "The light from the hit arrives almost at once, so the sound took $31 - 14 = 17$ frames, which is $\\frac{17}{30} = 0.567\\ \\text{s}$. Then $v = \\frac{184}{0.567} = 325\\ \\text{m/s}$. Using frame $31$ alone ($1.03\\ \\text{s}$) gives $178\\ \\text{m/s}$, far too slow. No reaction time enters, which is why this beats a stopwatch.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "184/((31-14)/30)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-walls",
+          "prompt": "A student stands on the straight line between two tall buildings on opposite sides of a square, and claps once. She hears one echo $0.40\\ \\text{s}$ after the clap and a second echo $0.70\\ \\text{s}$ after the clap. The speed of sound is $340\\ \\text{m/s}$. How far apart are the buildings, in m? Give your answer to 2 significant figures.",
+          "hint": "Find her distance to each building separately, remembering what an echo does.",
+          "answer": {
+            "value": 190,
+            "tolerance": 0
+          },
+          "explain": "Each echo goes to a building and back, so halve each path: $\\frac{340 \\times 0.40}{2} = 68\\ \\text{m}$ and $\\frac{340 \\times 0.70}{2} = 119\\ \\text{m}$. Together that is $187\\ \\text{m}$, or $190\\ \\text{m}$ to 2 significant figures. Forgetting to halve gives $374\\ \\text{m}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "340*0.40/2 + 340*0.70/2",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sound is produced by a vibrating source. The particles of a medium (a solid, liquid or gas) pass the vibrations on, so sound cannot travel through a vacuum."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Humans can hear frequencies from about $20\\ \\text{Hz}$ to about $20\\ \\text{kHz}$. Ultrasound: sound above $20\\ \\text{kHz}$, too high for humans to hear."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A higher frequency gives a higher pitch. Increasing the amplitude of a sound makes it louder."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An echo is a reflected sound wave. An echo heard back at the source has travelled twice the distance to the reflecting surface."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To determine the speed of sound in air: measure the distance the sound travels in metres, time the sound over it in seconds, repeat and average, then speed = distance ÷ time."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Sound in air is a longitudinal wave: a series of compressions (particles closer together, higher pressure) and rarefactions (particles further apart, lower pressure)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "As a general rule, sound is quickest in solids, slower in liquids and slowest of all in gases."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Swapping the links: pairing pitch with amplitude, or loudness with frequency. Frequency sets the pitch; amplitude sets the loudness.",
+    "Giving $20\\ \\text{Hz}$ or $20\\ \\text{kHz}$ as a sound people cannot hear. Those are the ends of the range; an inaudible example must sit clearly below $20\\ \\text{Hz}$ or above $20\\ \\text{kHz}$.",
+    "Using the one-way distance in an echo sum. An echo heard at the source has gone to the surface and back, so it covers double the distance.",
+    "Thinking ultrasound travels faster than sounds you can hear. In one material, sounds of every frequency move at one speed; ultrasound differs only in frequency.",
+    "Timing a speed-of-sound method only once, or over a short distance with a stopwatch. Use a large distance (or an electronic timer), repeat, and average.",
+    "Extended: Saying the air particles vibrate at right angles to the sound's direction. Sound in air is longitudinal: they vibrate back and forth along the direction of travel."
+  ],
+  "examTips": [
+    "\"State\" the audible range with a unit on each end: about $20\\ \\text{Hz}$ to $20\\ \\text{kHz}$.",
+    "\"Describe\" a speed-of-sound method: say what measures the distance, exactly what starts and stops the timing, that you repeat and average, and how you calculate the speed.",
+    "Extended: \"Describe\" sound in air in particle terms: name compressions and rarefactions, say where the particles are closer or further apart and where the pressure is higher or lower, and say they vibrate parallel to the direction of travel.",
+    "With two traces, first check the scales match. Then compare heights for loudness and count the waves for pitch."
+  ],
+  "readingMinutes": 27
+}

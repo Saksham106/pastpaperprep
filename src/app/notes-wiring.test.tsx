@@ -139,6 +139,46 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseBiologyNotesHref).toBe("/revision-notes/igcse-biology-0610");
   });
 
+  it("/cambridge-igcse hub links the Economics 0455 notes only when that course is visible", () => {
+    const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
+    try {
+      expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseEconomicsNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseEconomicsNotesHref).toBe("/revision-notes/igcse-economics-0455");
+  });
+
+  it("/cambridge-igcse hub links the Computer Science 0478 notes only when that course is visible", () => {
+    const restore = setCoursePublishedForTests(false, "igcse-computer-science-0478");
+    try {
+      expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseComputerScienceNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseComputerScienceNotesHref).toBe("/revision-notes/igcse-computer-science-0478");
+  });
+
+  it("/cambridge-igcse hub links the Co-ordinated Sciences 0654 notes only when that course is visible", () => {
+    const restore = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
+    try {
+      expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseCoordinatedSciencesNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseCoordinatedSciencesNotesHref).toBe("/revision-notes/igcse-coordinated-sciences-0654");
+  });
+
+  it("/cambridge-igcse hub links the Additional Maths 0606 notes only when that course is visible", () => {
+    const restore = setCoursePublishedForTests(false, "igcse-additional-maths-0606");
+    try {
+      expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseAdditionalMathsNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseAdditionalMathsNotesHref).toBe("/revision-notes/igcse-additional-maths-0606");
+  });
+
   it("/cambridge-igcse hub links the 0580 notes only when that course is visible", () => {
     hide();
     expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.notesHref).toBeUndefined();
@@ -181,7 +221,9 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     process.env.NOTES_PREVIEW = "1";
     expect(find(PastPaperPaperPage({ view: view("ib-hl") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Calculus");
     expect(find(PastPaperPaperPage({ view: view("igcse") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Number.href", "/revision-notes/igcse-maths-0580/number");
-    expect(find(PastPaperPaperPage({ view: view("igcse-additional") }), PaperWorkspace)[0].props.notesLinks).toBeUndefined();
+    expect(find(PastPaperPaperPage({ view: view("igcse-additional") }), PaperWorkspace)[0].props.notesLinks).toHaveProperty("Calculus.href", "/revision-notes/igcse-additional-maths-0606/calculus");
+    // A bank with no notes course (A Level) gets none, even under the preview flag.
+    expect(find(PastPaperPaperPage({ view: view("a-level-maths-9709") }), PaperWorkspace)[0].props.notesLinks).toBeUndefined();
   });
 
   it("the 0580 bank links its questions to 0580 lessons by official code, gated by the 0580 course alone", async () => {

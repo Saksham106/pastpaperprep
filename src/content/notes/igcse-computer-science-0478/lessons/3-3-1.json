@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.3.1",
+  "slug": "primary-and-secondary-storage",
+  "title": "Primary and secondary storage",
+  "level": "0478",
+  "topic": 3,
+  "summary": "[[primary-storage|Primary storage]] is the storage the [[cpu|CPU]] can access directly: RAM holds the programs and data in use, and ROM holds the start-up instructions. [[secondary-storage|Secondary storage]], such as an SSD, keeps files and software when the power is off, but the CPU can only use them once they are copied into RAM. Paper 1 asks you to explain the role of each and why a computer needs them all.",
+  "goals": [
+    {
+      "text": "State what primary storage is, and the role of RAM and of ROM.",
+      "bullets": [
+        "3.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe the differences between RAM and ROM, including which one is [[volatile|volatile]].",
+      "bullets": [
+        "3.3.1-1"
+      ]
+    },
+    {
+      "text": "Explain why a computer needs both RAM and ROM.",
+      "bullets": [
+        "3.3.1-1"
+      ]
+    },
+    {
+      "text": "Explain what secondary storage is and why a computer needs it to store data permanently.",
+      "bullets": [
+        "3.3.1-2"
+      ]
+    },
+    {
+      "text": "Decide whether a store is primary or secondary from whether the CPU can access it directly.",
+      "bullets": [
+        "3.3.1-1",
+        "3.3.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "RAM and ROM",
+    "difference between RAM and ROM",
+    "primary vs secondary storage",
+    "volatile and non-volatile memory",
+    "why does a computer need ROM",
+    "what is secondary storage"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-fetch-source",
+      "prompt": "During the fetch stage of the FDE cycle, where does the CPU get the next instruction from?",
+      "hint": "Follow the address out of the CPU on the address bus. Where does it go?",
+      "options": [
+        {
+          "text": "from the main memory",
+          "correct": true
+        },
+        {
+          "text": "from the program counter (PC)",
+          "correct": false
+        },
+        {
+          "text": "from the current instruction register (CIR)",
+          "correct": false
+        },
+        {
+          "text": "from the accumulator (ACC)",
+          "correct": false
+        }
+      ],
+      "explain": "The address goes from the MAR to memory, and the instruction comes back on the data bus. The PC only holds the address, and the CIR receives the instruction after it arrives. Revise it in {{lesson:3.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from the main memory"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bus-to-memory",
+      "prompt": "The CPU wants to read a value from memory. Which bus carries the location of that value from the CPU to memory?",
+      "hint": "Each bus carries one kind of thing: addresses, data or signals.",
+      "options": [
+        {
+          "text": "the address bus",
+          "correct": true
+        },
+        {
+          "text": "the data bus",
+          "correct": false
+        },
+        {
+          "text": "the control bus",
+          "correct": false
+        }
+      ],
+      "explain": "The location is an address, so it goes on the address bus. The value itself comes back on the data bus, and the control bus carries the read signal. Revise it in {{lesson:3.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the address bus"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "ram-rom",
+      "heading": "Primary storage: RAM and ROM",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When you cook, the ingredients you are using sit on the worktop, within reach. The rest stay in the cupboard until you need them. A computer also keeps what the CPU is working on in storage it can reach straight away."
+        },
+        {
+          "type": "definition",
+          "term": "primary storage",
+          "statement": "Storage that is directly accessed by the CPU. It holds the data and instructions the CPU needs while the computer runs, and includes RAM, ROM and cache.",
+          "plain": "The memory the CPU can read straight away."
+        },
+        {
+          "type": "text",
+          "text": "Directly accessed means the CPU reads it over the buses, using an address, as in the fetch stage ({{lesson:3.1.1}}). The two main kinds of [[primary-storage|primary storage]] are RAM and ROM. [[cache|Cache]] inside the CPU ({{lesson:3.1.2}}) is directly accessed too, so it also counts as primary storage. Before meeting them, you need two words about power."
+        },
+        {
+          "type": "definition",
+          "term": "volatile",
+          "statement": "Describes storage that loses its contents when the power is turned off.",
+          "plain": "Switch it off and it is empty."
+        },
+        {
+          "type": "definition",
+          "term": "non-volatile",
+          "statement": "Describes storage that keeps its contents when the power is turned off.",
+          "plain": "Switch it off and the contents are still there."
+        },
+        {
+          "type": "definition",
+          "term": "random access memory (RAM)",
+          "statement": "Primary storage that holds whatever is currently in use: the programs that are running, including parts of the operating system, and their data and instructions. Its contents can be read and changed, and it is volatile, so they are lost when the power is turned off.",
+          "plain": "The computer's working space."
+        },
+        {
+          "type": "text",
+          "text": "When you open an app, it is copied into [[random-access-memory|RAM]] so the CPU can fetch its instructions. The work you are doing in it, such as a half-typed message, is held in RAM too. RAM is [[volatile|volatile]], so it stores data only temporarily: switch off without saving, and the message is gone."
+        },
+        {
+          "type": "definition",
+          "term": "read only memory (ROM)",
+          "statement": "Primary storage whose contents can be read but not normally changed. It is non-volatile, so it keeps the start-up instructions the computer needs when it is switched on.",
+          "plain": "Fixed instructions that are always there."
+        },
+        {
+          "type": "text",
+          "text": "The contents of [[read-only-memory|ROM]] are set when the device is made. In a computer, ROM holds the start-up instructions, such as the [[bootloader|bootloader]] or BIOS: the first instructions the CPU runs when the power comes on. In a simpler device, such as a washing machine, ROM can hold its whole program, its [[firmware|firmware]]."
+        },
+        {
+          "type": "text",
+          "text": "ROM is [[non-volatile|non-volatile]], so it is still there every time the device starts. The table sums up the differences between RAM and ROM."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{RAM} & \\text{ROM} \\\\ \\hline \\text{When the power goes off} & \\text{contents lost (volatile)} & \\text{contents kept (non-volatile)} \\\\ \\text{Changing the contents} & \\text{read and written} & \\text{read only} \\\\ \\text{What it holds} & \\text{data and programs in use} & \\text{start-up instructions} \\\\ \\text{How often it changes} & \\text{all the time} & \\text{not normally} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-ram-rom",
+          "question": "Compare RAM and ROM. [4]",
+          "steps": [
+            "RAM is volatile, whereas ROM is non-volatile.",
+            "The contents of RAM can be read and changed, whereas ROM can only be read.",
+            "RAM holds the programs and data that are currently in use, whereas ROM holds the start-up instructions.",
+            "Similarity: both are primary storage, directly accessed by the CPU."
+          ],
+          "answer": "RAM is volatile, so it empties when the power is switched off, whereas ROM is non-volatile and keeps its contents. The contents of RAM can be read and changed, whereas ROM can only be read. RAM holds the programs and data that are currently in use, whereas ROM holds the start-up instructions. Both are primary storage, because the CPU accesses both of them directly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "RAM volatile, ROM non-volatile; RAM read and changed, ROM read only; RAM data and programs in use, ROM start-up instructions; both primary, directly accessed by the CPU",
+            "requires": [
+              "RAM is volatile",
+              "ROM is non-volatile",
+              "can only be read",
+              "currently in use",
+              "start-up instructions",
+              "directly"
+            ],
+            "forbids": [
+              "RAM is non-volatile",
+              "ROM is volatile",
+              "ROM stores the data and programs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-battery-dies",
+          "prompt": "A tablet's battery runs out while a student is typing answers into a quiz app, before they are saved. The student charges the tablet and switches it on again. What has happened to the start-up instructions in ROM and the unsaved answers in RAM?",
+          "hint": "Decide, for each type of memory, whether it needs power to keep its contents.",
+          "options": [
+            {
+              "text": "start-up instructions kept; unsaved answers lost",
+              "correct": true
+            },
+            {
+              "text": "start-up instructions lost; unsaved answers kept",
+              "correct": false
+            },
+            {
+              "text": "start-up instructions kept; unsaved answers kept",
+              "correct": false
+            },
+            {
+              "text": "start-up instructions lost; unsaved answers lost",
+              "correct": false
+            }
+          ],
+          "explain": "ROM is non-volatile, so the start-up instructions survive without power. RAM is volatile, so the unsaved answers vanished when the battery died. Thinking both survive treats RAM as permanent storage; the answers were never written anywhere that keeps them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "start-up instructions kept; unsaved answers lost"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-chip",
+          "prompt": "A satnav has a memory chip that the CPU reads instructions from directly. Each time the satnav is switched on, the chip is empty, so its map program is copied into the chip again from a memory card. What does this tell you about the chip?",
+          "hint": "Use the two facts given: how the CPU reaches the chip, and what happens to its contents without power.",
+          "options": [
+            {
+              "text": "it is volatile primary storage",
+              "correct": true
+            },
+            {
+              "text": "it is non-volatile primary storage",
+              "correct": false
+            },
+            {
+              "text": "it is volatile secondary storage",
+              "correct": false
+            },
+            {
+              "text": "it is non-volatile secondary storage",
+              "correct": false
+            }
+          ],
+          "explain": "The CPU reads it directly, so it is primary storage, and it is empty after switch-on, so it is volatile: the chip is RAM. Non-volatile primary storage would be ROM, which keeps its contents. Secondary storage describes the memory card, which the CPU doesn't read directly; that is why the program is copied into the chip.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is volatile primary storage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "why-both",
+      "heading": "Why a computer needs both",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture arriving at work each morning to an empty desk, with a note pinned to the wall: \"First, fetch today's files.\" The note is always there; the desk is cleared every night. ROM is the note and RAM is the desk."
+        },
+        {
+          "type": "text",
+          "text": "Here is what happens when a computer is switched on."
+        },
+        {
+          "type": "text",
+          "text": "1. The power comes on. RAM is empty, because it is volatile."
+        },
+        {
+          "type": "text",
+          "text": "2. The CPU fetches its first instructions from ROM: the bootloader. They are there because ROM is non-volatile."
+        },
+        {
+          "type": "text",
+          "text": "3. The bootloader loads the [[operating-system|operating system]] from secondary storage into RAM."
+        },
+        {
+          "type": "text",
+          "text": "4. From then on, the CPU fetches the operating system's instructions, and those of every app you open, from RAM."
+        },
+        {
+          "type": "text",
+          "text": "So ROM is needed because the start-up instructions must be kept when the power is off, and must not be changed or deleted by accident. RAM is needed because the programs and data in use change all the time, and ROM can't normally be written to."
+        },
+        {
+          "type": "example",
+          "id": "ex-smart-tv-both",
+          "question": "A smart TV contains RAM and ROM. Explain why the smart TV needs both RAM and ROM. [4]",
+          "steps": [
+            "Role of ROM: it stores the start-up instructions the TV runs when it is switched on.",
+            "Why ROM fits: it is non-volatile, so those instructions are kept with the power off.",
+            "Role of RAM: it holds whatever is currently in use, such as the app showing a film and its data.",
+            "Why RAM fits: it can be written to, so that data can change while the TV runs."
+          ],
+          "answer": "The smart TV needs ROM to store the start-up instructions, so it can begin working each time it is switched on. Because ROM is non-volatile, the TV keeps these instructions while it is switched off. The TV needs RAM for whatever is currently in use, such as the app showing a film and its data. RAM can be written to, so this data can change while the TV runs, which ROM does not allow.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ROM stores start-up instructions; ROM non-volatile so kept when off; RAM stores data and programs currently in use; RAM can be written to, so data can change",
+            "requires": [
+              "start-up instructions",
+              "non-volatile",
+              "currently in use",
+              [
+                "can be written to",
+                "can be changed"
+              ]
+            ],
+            "forbids": [
+              "RAM is non-volatile",
+              "ROM is volatile",
+              "RAM stores data permanently",
+              "ROM stores the data and programs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-camera-startup-in-ram",
+          "prompt": "To save money, an engineer suggests keeping a digital camera's start-up instructions in RAM instead of ROM. What would happen when the camera is next switched on?",
+          "hint": "Think about what RAM holds at the moment the camera is switched on.",
+          "options": [
+            {
+              "text": "it could not start, because RAM was emptied when the power went off",
+              "correct": true
+            },
+            {
+              "text": "it would start normally, because the CPU accesses RAM directly",
+              "correct": false
+            },
+            {
+              "text": "it would start, but the photos on its memory card would be lost",
+              "correct": false
+            },
+            {
+              "text": "it could not start, because the CPU can't read RAM directly",
+              "correct": false
+            }
+          ],
+          "explain": "RAM is volatile, so the start-up instructions would be gone and the CPU would have nothing to run. The CPU does access RAM directly, so it isn't a reading problem; the instructions just aren't there. The memory card is secondary storage, so its photos don't depend on RAM.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it could not start, because RAM was emptied when the power went off"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-console-scores",
+          "prompt": "A games console runs a racing game. Why couldn't the console keep the lap times of the race being played in ROM?",
+          "hint": "Think about what has to happen to the lap times during the race, and what ROM allows.",
+          "options": [
+            {
+              "text": "ROM can't be written to, so the lap times couldn't be stored in it",
+              "correct": true
+            },
+            {
+              "text": "ROM is volatile, so the lap times would be lost",
+              "correct": false
+            },
+            {
+              "text": "the CPU can't access ROM directly, so it is too slow",
+              "correct": false
+            },
+            {
+              "text": "ROM is secondary storage, so the lap times must be copied first",
+              "correct": false
+            }
+          ],
+          "explain": "Lap times change many times during a race, so they must be written again and again, and ROM is read only. Calling ROM volatile swaps it with RAM: ROM keeps its contents. ROM is primary storage, so the CPU does access it directly.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ROM can't be written to, so the lap times couldn't be stored in it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary",
+      "heading": "Secondary storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A library holds thousands of books on its shelves, but you only read the one open on the table in front of you. Secondary storage is the shelves: large and lasting, but not where the reading happens."
+        },
+        {
+          "type": "definition",
+          "term": "secondary storage",
+          "statement": "Non-volatile storage that the CPU does not access directly. Data, files and software are stored on it permanently, so they survive when the power is switched off.",
+          "plain": "Where your files and apps stay while the computer is off."
+        },
+        {
+          "type": "text",
+          "text": "Not directly accessed means the CPU never fetches from it. A program or file on [[secondary-storage|secondary storage]] is first copied into RAM, and the CPU uses it there. When you save, the data in RAM is written back to secondary storage."
+        },
+        {
+          "type": "text",
+          "text": "A computer needs secondary storage because RAM is volatile. Without it, every file would be lost at switch-off, and the operating system and apps would have to be installed again each time. Secondary storage keeps them until they are deleted."
+        },
+        {
+          "type": "text",
+          "text": "Secondary storage usually has a much larger capacity than RAM and costs less for each byte stored. It is slower to access than RAM, which is one reason the CPU works from RAM instead."
+        },
+        {
+          "type": "text",
+          "text": "Examples include hard disk drives (HDDs), solid-state drives (SSDs), USB flash drives, SD cards, and CDs, DVDs and Blu-ray discs. How each one stores data is in {{lesson:3.3.2}}. [[virtual-memory|Virtual memory]] and [[cloud-storage|cloud storage]] also use secondary storage ({{lesson:3.3.3}})."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-1-storage-access",
+          "alt": "Block diagram of the storage in a computer. On the left is a box labelled CPU. In the middle, a dashed frame labelled Primary storage holds a box labelled RAM (volatile) at the top and a box labelled ROM (non-volatile) at the bottom. On the right, a dashed frame labelled Secondary storage holds a box labelled HDD or SSD (non-volatile). A two-headed arrow labelled read and write joins the CPU and RAM. A one-way arrow labelled read only points from ROM to the CPU. A two-headed arrow labelled copied when needed joins RAM and the HDD or SSD. There is no arrow between the CPU and the HDD or SSD.",
+          "caption": "The CPU reads and writes RAM and reads ROM directly. It has no link to secondary storage: data is copied into RAM first."
+        },
+        {
+          "type": "example",
+          "id": "ex-laptop-drawing",
+          "question": "A student switches on a laptop, opens a drawing program stored on the laptop's SSD, draws a picture and saves it. Describe the part that ROM, RAM and the SSD each play. [6]",
+          "steps": [
+            "ROM: at switch-on, the CPU runs the start-up instructions stored in ROM.",
+            "These load the operating system from the SSD into RAM.",
+            "The drawing program is copied from the SSD into RAM, because the CPU can't access the SSD directly.",
+            "RAM: the CPU fetches the program's instructions from RAM, and the picture being drawn is held there.",
+            "SSD: saving writes the picture to the SSD, which is non-volatile, so it is kept after switch-off.",
+            "Anything not saved is lost at switch-off, because RAM is volatile."
+          ],
+          "answer": "When the laptop is switched on, the CPU runs the start-up instructions stored in ROM. These load the operating system from the SSD into RAM. The drawing program is copied from the SSD into RAM, because the CPU cannot access the SSD directly. The CPU fetches the program's instructions from RAM, and the picture being drawn is held in RAM. When the picture is saved, it is written to the SSD, which is non-volatile, so it is kept when the laptop is switched off. Anything not saved is lost at switch-off, because RAM is volatile.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ROM start-up instructions; load OS into RAM; program copied from SSD into RAM as CPU cannot access SSD directly; CPU fetches from RAM, picture in RAM; saved to non-volatile SSD; unsaved lost as RAM volatile",
+            "requires": [
+              "start-up instructions stored in ROM",
+              "operating system",
+              "copied from the SSD into RAM",
+              "cannot access the SSD directly",
+              "fetches",
+              "non-volatile",
+              "RAM is volatile"
+            ],
+            "forbids": [
+              "fetches the program's instructions from the SSD",
+              "RAM is non-volatile",
+              "SSD is volatile"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-revision-card",
+          "prompt": "A revision card lists three ways primary storage and secondary storage differ. Which line is false as written, so it would earn no mark?",
+          "hint": "Check that each half of each line is true for every store on its side, not just the one you meet most.",
+          "options": [
+            {
+              "text": "primary storage is volatile, whereas secondary storage is non-volatile",
+              "correct": true
+            },
+            {
+              "text": "primary storage is faster to access, whereas secondary storage is slower",
+              "correct": false
+            },
+            {
+              "text": "primary storage usually holds less data, whereas secondary storage usually holds more",
+              "correct": false
+            }
+          ],
+          "explain": "ROM is primary storage and it is non-volatile, so primary storage is not all volatile. The line is true only of RAM: write \"RAM is volatile, whereas secondary storage is non-volatile\", or \"some parts of primary storage are volatile\", the wording of the November 2023 mark scheme. The other two lines are true: the CPU works from primary storage because it is faster, and secondary storage usually holds far more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "primary storage is volatile, whereas secondary storage is non-volatile"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-why-ssd-secondary",
+          "prompt": "Which reason shows that a laptop's SSD is secondary storage, not primary storage?",
+          "hint": "Find the property that primary storage never has. Test each option against ROM as well as RAM.",
+          "options": [
+            {
+              "text": "its data must be copied into RAM before the CPU uses it",
+              "correct": true
+            },
+            {
+              "text": "it still holds its data with the power off",
+              "correct": false
+            },
+            {
+              "text": "it is a separate component outside the CPU",
+              "correct": false
+            },
+            {
+              "text": "its capacity is usually larger than the capacity of RAM",
+              "correct": false
+            }
+          ],
+          "explain": "Secondary storage is defined by not being directly accessed by the CPU. Keeping data without power is true of the SSD, but ROM does it too, and ROM is primary. RAM and ROM are also outside the CPU, and a larger capacity is usual but isn't what makes storage secondary.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its data must be copied into RAM before the CPU uses it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Primary storage, such as RAM, ROM and cache, is directly accessed by the CPU. Secondary storage, such as an HDD or SSD, is not: its data is copied into RAM before the CPU uses it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "RAM is volatile, can be read and written, and holds the programs and data currently in use. ROM is non-volatile, its contents can't normally be changed, and it holds the start-up instructions."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A computer needs ROM so its start-up instructions are kept with the power off, and RAM so the programs and data in use can change while they run."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Secondary storage is non-volatile, so it keeps files, software and the operating system permanently when the power is off. Usually it has a larger capacity than RAM but is slower to access."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying RAM stores data permanently. RAM is volatile: everything in it is lost at switch-off, which is why files are saved to secondary storage.",
+    "Giving an HDD or SSD as an example of primary storage. The CPU can't access them directly, so they are secondary storage; primary storage is RAM, ROM and cache.",
+    "Writing that ROM holds the programs in use. ROM holds the start-up instructions; the programs and data in use are in RAM.",
+    "Using \"non-volatile\" alone to show that a device is secondary storage. ROM is non-volatile too; the deciding feature is that the CPU doesn't access it directly.",
+    "Repeating the example a question already gives. If RAM is named as one example of primary storage, give ROM (June 2025 mark schemes also accept cache)."
+  ],
+  "examTips": [
+    "\"Explain why a computer needs both RAM and ROM\" (Paper 1): give the role of each, then the property that makes it fit. ROM is non-volatile, so it keeps the start-up instructions; RAM can be written to, so it holds the data and programs in use.",
+    "\"Give\" a characteristic of primary storage (Paper 1): \"directly accessed by the CPU\". For secondary storage: \"the CPU can't access it directly\" or \"non-volatile\".",
+    "\"Compare\" or \"Describe differences between\" RAM and ROM: name both in every point, joined by \"whereas\". A point about RAM alone leaves out half the difference."
+  ],
+  "readingMinutes": 21
+}

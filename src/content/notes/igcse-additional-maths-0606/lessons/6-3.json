@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "6.3",
+  "slug": "solving-exponential-equations",
+  "title": "Solving exponential equations",
+  "level": "0606",
+  "topic": 6,
+  "summary": "An [[exponential-equation|exponential equation]] has the unknown in an index, such as $3^x = 70$. If both sides can be written as powers of the same number, equate the indices. If not, take [[logarithm|logarithms]] of both sides, bring the index down with the power law and solve for $x$.",
+  "goals": [
+    {
+      "text": "Solve $a^x = b$ without a calculator by writing both sides as powers of the same base and equating the indices.",
+      "bullets": [
+        "6.3-s1"
+      ]
+    },
+    {
+      "text": "Solve $a^x = b$ by taking logarithms, giving an exact answer such as $\\log_3 70$ or a decimal to 3 significant figures.",
+      "bullets": [
+        "6.3-s1"
+      ]
+    },
+    {
+      "text": "Solve equations with the unknown in two indices, or with $\\mathrm{e}$ and another base, by taking logs and collecting the $x$ terms.",
+      "bullets": [
+        "6.3-s1"
+      ]
+    },
+    {
+      "text": "Use a growth or decay model to find an unknown constant, or the first whole number of weeks or hours for a value to pass a target.",
+      "bullets": [
+        "6.3-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.3",
+    "6.1",
+    "6.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "solve a^x = b",
+    "exponential equations",
+    "take logs of both sides",
+    "unknown in the power",
+    "equate the indices",
+    "solve 2^x = 10"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-power-of-two",
+      "prompt": "Write $\\dfrac{1}{8\\sqrt{2}}$ as a single power of $2$.",
+      "hint": "Write $8$ and $\\sqrt{2}$ as powers of $2$, then deal with the fraction.",
+      "options": [
+        {
+          "text": "$2^{-\\frac{7}{2}}$",
+          "correct": true
+        },
+        {
+          "text": "$2^{\\frac{7}{2}}$",
+          "correct": false
+        },
+        {
+          "text": "$2^{-\\frac{5}{2}}$",
+          "correct": false
+        },
+        {
+          "text": "$2^{-\\frac{3}{2}}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "1/(8*sqrt(2))"
+      },
+      "explain": "$8\\sqrt{2} = 2^{3} \\times 2^{\\frac{1}{2}} = 2^{\\frac{7}{2}}$: multiplying powers adds the indices. One over it is $2^{-\\frac{7}{2}}$. Multiplying the indices, $3 \\times \\frac{1}{2}$, gives $2^{-\\frac{3}{2}}$. Revise index laws from IGCSE Mathematics."
+    },
+    {
+      "type": "check",
+      "id": "before-index-to-log",
+      "prompt": "Which statement is the same as $3^{y} = 20$?",
+      "hint": "In $\\log_a b = c$, the base $a$ raised to $c$ gives $b$.",
+      "options": [
+        {
+          "text": "$y = \\log_{20} 3$",
+          "correct": false
+        },
+        {
+          "text": "$y = \\log_{3} 20$",
+          "correct": true
+        },
+        {
+          "text": "$y = \\frac{20}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$y = 20^{\\frac{1}{3}}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "solveset(Eq(3**y, 20), y, S.Reals).sup"
+      },
+      "explain": "$3^y = 20$ asks “what power of $3$ gives $20$?”, and that is $\\log_3 20$. $\\log_{20} 3$ swaps the base and the number. Revise it in {{lesson:6.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-power-law",
+      "prompt": "Which expression is equal to $\\ln\\left(5^{2x}\\right)$?",
+      "hint": "Use the power law for logarithms.",
+      "options": [
+        {
+          "text": "$(\\ln 5)^{2x}$",
+          "correct": false
+        },
+        {
+          "text": "$\\ln(10x)$",
+          "correct": false
+        },
+        {
+          "text": "$2x \\cdot \\ln 5$",
+          "correct": true
+        },
+        {
+          "text": "$2\\ln(5x)$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "expand_log(log(5**(2*x)), force=True)"
+      },
+      "explain": "The power law brings the whole index to the front: $\\ln\\left(5^{2x}\\right) = 2x\\ln 5$. $(\\ln 5)^{2x}$ raises the log to the power instead, and $\\ln(10x)$ multiplies the $5$ by the index. Revise it in {{lesson:6.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "same-base",
+      "heading": "Writing both sides as powers of one base",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In an [[exponential-equation|exponential equation]] the unknown sits in an index, as in $2^x = 32$. Since $32 = 2^5$, the equation says $2^x = 2^5$, so $x = 5$."
+        },
+        {
+          "type": "text",
+          "text": "This works because, for $a > 0$ and $a \\neq 1$, the graph of $y = a^x$ is always rising ($a > 1$) or always falling ($0 < a < 1$), like $y = \\mathrm{e}^x$ in {{lesson:6.1}}. So each value of $a^x$ comes from only one index."
+        },
+        {
+          "type": "result",
+          "statement": "If $a^p = a^q$, where $a > 0$ and $a \\neq 1$, then $p = q$.",
+          "why": "The graph of $y = a^x$ never reaches the same height twice, so one value of $a^x$ comes from one index only."
+        },
+        {
+          "type": "text",
+          "text": "1. Write every number as a power of one base, usually a prime such as $2$, $3$, $5$ or $7$."
+        },
+        {
+          "type": "text",
+          "text": "2. Use the index laws to make each side a single power: multiply the indices for a power of a power, add them for a product, subtract them for a quotient."
+        },
+        {
+          "type": "text",
+          "text": "3. Equate the indices and solve the equation that is left."
+        },
+        {
+          "type": "example",
+          "id": "ex-base-seven",
+          "question": "Solve $49^{2x - 1} = \\dfrac{1}{7\\sqrt{7}}$.",
+          "steps": [
+            "Write both sides in base $7$. On the left, $49 = 7^2$, so $49^{2x - 1} = \\left(7^{2}\\right)^{2x - 1} = 7^{4x - 2}$. The whole index is multiplied by $2$.",
+            "On the right, $7\\sqrt{7} = 7^{1} \\times 7^{\\frac{1}{2}} = 7^{\\frac{3}{2}}$, so $\\dfrac{1}{7\\sqrt{7}} = 7^{-\\frac{3}{2}}$.",
+            "The equation is now $7^{4x - 2} = 7^{-\\frac{3}{2}}$. Equate the indices: $4x - 2 = -\\frac{3}{2}$.",
+            "So $4x = \\frac{1}{2}$ and $x = \\frac{1}{8}$.",
+            "Check: with $x = \\frac{1}{8}$, $2x - 1 = -\\frac{3}{4}$, and $49^{-\\frac{3}{4}} = 7^{2 \\times (-\\frac{3}{4})} = 7^{-\\frac{3}{2}}$, as required."
+          ],
+          "answer": "$x = \\frac{1}{8}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solveset(Eq(49**(2*x - 1), 1/(7*sqrt(7))), x, S.Reals).sup"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Changing the base but not the whole index: $9^{x + 4}$ is $3^{2(x + 4)} = 3^{2x + 8}$, not $3^{x + 8}$ or $3^{2x + 4}$. Bracket the index and multiply all of it."
+        },
+        {
+          "type": "check",
+          "id": "check-base-six",
+          "prompt": "Solve $\\left(\\dfrac{1}{36}\\right)^{x} = 216^{x + 1}$.",
+          "hint": "Write both sides as powers of $6$, then equate the indices.",
+          "options": [
+            {
+              "text": "$x = -3$",
+              "correct": false
+            },
+            {
+              "text": "$x = -\\frac{3}{5}$",
+              "correct": true
+            },
+            {
+              "text": "$x = -\\frac{1}{5}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{3}{5}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solveset(Eq(Rational(1, 36)**x, 216**(x + 1)), x, S.Reals).sup"
+          },
+          "explain": "$\\frac{1}{36} = 6^{-2}$ and $216 = 6^{3}$, so $6^{-2x} = 6^{3x + 3}$. Then $-2x = 3x + 3$, so $-5x = 3$ and $x = -\\frac{3}{5}$. Writing $\\frac{1}{36}$ as $6^{2}$ gives $2x = 3x + 3$, so $x = -3$. Writing $3(x + 1)$ as $3x + 1$ gives $-\\frac{1}{5}$."
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "heading": "Taking logarithms of both sides",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now try $2^x = 10$. Since $2^3 = 8$ and $2^4 = 16$, $x$ lies between $3$ and $4$. But $10$ is not a power of $2$, so you need a [[logarithm|logarithm]]."
+        },
+        {
+          "type": "text",
+          "text": "Take $\\lg$ of both sides and use the power law ({{lesson:6.2}}): $\\lg\\left(2^x\\right) = x\\lg 2$. So $x\\lg 2 = \\lg 10 = 1$, and $x = \\frac{1}{\\lg 2} \\approx 3.32$."
+        },
+        {
+          "type": "formula",
+          "tex": "a^{x} = b \\quad\\Rightarrow\\quad x = \\log_{a} b = \\frac{\\lg b}{\\lg a} = \\frac{\\ln b}{\\ln a}, \\qquad a > 0,\\; a \\neq 1,\\; b > 0",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A [[common-logarithm|common logarithm]] ($\\lg$) or a [[natural-logarithm|natural logarithm]] ($\\ln$) gives the same $x$, as long as you use the same one on both sides."
+        },
+        {
+          "type": "text",
+          "text": "If $b \\leqslant 0$ there is no solution, because $a^x > 0$ for every $x$. So $3^x = -9$ has no solution."
+        },
+        {
+          "type": "text",
+          "text": "On P1 there is no calculator, so leave an answer such as $x = \\log_2 10$ or $\\frac{\\ln 10}{\\ln 2}$ exact. On P2, work it out and give 3 significant figures unless the question asks for another accuracy."
+        },
+        {
+          "type": "example",
+          "id": "ex-one-log",
+          "question": "Solve $3^{2x - 5} = 70$, giving your answer to 3 significant figures.",
+          "steps": [
+            "$70$ is not a power of $3$, so take $\\lg$ of both sides: $\\lg\\left(3^{2x - 5}\\right) = \\lg 70$.",
+            "Bring the index down with the power law, keeping it in a bracket: $(2x - 5)\\lg 3 = \\lg 70$.",
+            "Divide by $\\lg 3$: $2x - 5 = \\frac{\\lg 70}{\\lg 3} = 3.86714\\ldots$ Keep every figure on your calculator.",
+            "Then $2x = 8.86714\\ldots$, so $x = 4.43357\\ldots$, which is $4.43$ to 3 s.f.",
+            "On P1 you would stop at the exact form $x = \\frac{1}{2}\\left(5 + \\log_3 70\\right)$."
+          ],
+          "answer": "$x \\approx 4.43$",
+          "verify": {
+            "kind": "rounded",
+            "sf": 3,
+            "truth": "solveset(Eq(3**(2*x - 5), 70), x, S.Reals).sup"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-negative-index",
+          "prompt": "Solve $5^{x + 3} = 0.4$, giving your answer to 3 significant figures.",
+          "hint": "Use $\\lg$ on each side, then the power law, keeping the index in a bracket.",
+          "options": [
+            {
+              "text": "$x \\approx -0.569$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx 2.43$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx -4.76$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx -3.57$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "rounded",
+            "sf": 3,
+            "truth": "solveset(Eq(5**(x + 3), Rational(2, 5)), x, S.Reals).sup"
+          },
+          "explain": "$(x + 3)\\lg 5 = \\lg 0.4$, so $x + 3 = \\frac{\\lg 0.4}{\\lg 5} = -0.5693\\ldots$ and $x = -3.5693\\ldots$ A negative index is fine: $0.4 < 1$. Stopping at $x + 3$ gives $-0.569$, adding $3$ gives $2.43$, and dividing the other way, $\\frac{\\lg 5}{\\lg 0.4} - 3$, gives $-4.76$."
+        },
+        {
+          "type": "text",
+          "text": "When $x$ is in both indices, take logs of both sides and bring both indices down. Then expand the brackets, gather every $x$ term on one side and take $x$ out as a common factor."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-two-bases",
+          "question": "Show that the solution of $3^{x + 2} = 7^{x}$ is $x = \\dfrac{2\\ln 3}{\\ln 7 - \\ln 3}$.",
+          "steps": [
+            "Take $\\ln$ of both sides and bring both indices down: $(x + 2)\\ln 3 = x\\ln 7$.",
+            "Expand the bracket: $x\\ln 3 + 2\\ln 3 = x\\ln 7$.",
+            "Collect the $x$ terms on the right: $2\\ln 3 = x\\ln 7 - x\\ln 3$.",
+            "Factorise out $x$: $2\\ln 3 = x(\\ln 7 - \\ln 3)$.",
+            "Divide by the bracket: $x = \\frac{2\\ln 3}{\\ln 7 - \\ln 3}$, as required. (This is about $2.59$.)"
+          ],
+          "answer": "$x = \\frac{2\\ln 3}{\\ln 7 - \\ln 3}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solveset(Eq(3**(x + 2), 7**x), x, S.Reals).sup"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “Show that” question the answer is printed, so the marks are for the lines that reach it. Write the line with both indices brought down and the factorised line; a calculator value shows nothing."
+        },
+        {
+          "type": "example",
+          "id": "ex-e-and-two",
+          "question": "Solve $\\mathrm{e}^{x} \\times 2^{x + 1} = 10$, giving your answer in the form $\\dfrac{\\ln p}{1 + \\ln q}$, where $p$ and $q$ are integers.",
+          "steps": [
+            "The bases are different, so take $\\ln$ of both sides. A log of a product is a sum of logs: $\\ln\\left(\\mathrm{e}^{x}\\right) + \\ln\\left(2^{x + 1}\\right) = \\ln 10$.",
+            "$\\ln\\left(\\mathrm{e}^{x}\\right) = x$, and the power law gives $\\ln\\left(2^{x + 1}\\right) = (x + 1)\\ln 2$. So $x + (x + 1)\\ln 2 = \\ln 10$.",
+            "Expand and collect the $x$ terms on the left: $x + x\\ln 2 = \\ln 10 - \\ln 2 = \\ln 5$.",
+            "Factorise: $x(1 + \\ln 2) = \\ln 5$, so $x = \\frac{\\ln 5}{1 + \\ln 2}$, with $p = 5$ and $q = 2$.",
+            "On P2 this is $0.951$ to 3 s.f."
+          ],
+          "answer": "$x = \\frac{\\ln 5}{1 + \\ln 2}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(exp(x)*2**(x + 1), 10), x)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Turning the log of a product into a product of logs. $\\ln\\left(4 \\times 3^{x}\\right)$ is $\\ln 4 + x\\ln 3$, not $\\ln 4 \\times x\\ln 3$."
+        },
+        {
+          "type": "check",
+          "id": "check-collect-negative",
+          "prompt": "Solve $2^{x} = 3^{2x + 1}$, giving your answer to 3 significant figures.",
+          "hint": "Take logs of both sides, expand the bracket, then collect the $x$ terms.",
+          "options": [
+            {
+              "text": "$x \\approx 0.730$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx -0.730$",
+              "correct": true
+            },
+            {
+              "text": "$x \\approx -0.665$",
+              "correct": false
+            },
+            {
+              "text": "$x \\approx -1.46$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "rounded",
+            "sf": 3,
+            "truth": "solveset(Eq(2**x, 3**(2*x + 1)), x, S.Reals).sup"
+          },
+          "explain": "$x\\ln 2 = 2x\\ln 3 + \\ln 3$, so $x(\\ln 2 - 2\\ln 3) = \\ln 3$ and $x = \\frac{\\ln 3}{\\ln 2 - \\ln 9} = -0.7304\\ldots$ The bracket is negative, so $x$ is too. A sign slip when collecting gives $0.730$; expanding $(2x + 1)\\ln 3$ as $2x\\ln 3 + 1$ gives $-0.665$; writing $3^{2x + 1}$ as $9^{x + 1}$ gives $-1.46$."
+        },
+        {
+          "type": "check",
+          "id": "check-combine-e",
+          "prompt": "Solve $6\\mathrm{e}^{2x} = \\dfrac{11}{\\mathrm{e}^{x - 2}}$, giving $x$ in exact form.",
+          "hint": "Multiply both sides by $\\mathrm{e}^{x - 2}$ and combine the powers of $\\mathrm{e}$ before taking $\\ln$.",
+          "options": [
+            {
+              "text": "$x = \\frac{1}{3}\\left(\\ln\\frac{11}{6} - 2\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{1}{13}\\left(\\ln 11 + 2\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{1}{3}\\left(\\ln\\frac{11}{6} + 2\\right)$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\frac{1}{3}\\left(\\ln\\frac{6}{11} + 2\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solveset(Eq(6*exp(2*x), 11/exp(x - 2)), x, S.Reals).sup"
+          },
+          "explain": "Multiplying adds the indices: $6\\mathrm{e}^{3x - 2} = 11$, so $\\mathrm{e}^{3x - 2} = \\frac{11}{6}$ and $3x - 2 = \\ln\\frac{11}{6}$. Then $x = \\frac{1}{3}\\left(\\ln\\frac{11}{6} + 2\\right) \\approx 0.869$. Moving the $-2$ without changing its sign gives $\\ln\\frac{11}{6} - 2$; dividing $6$ by $11$ gives $\\ln\\frac{6}{11}$. Taking $\\ln\\left(6\\mathrm{e}^{2x}\\right)$ as $12x$, not $\\ln 6 + 2x$, gives $13x = \\ln 11 + 2$."
+        },
+        {
+          "type": "text",
+          "text": "Some equations hide a quadratic, such as $4^x - 3 \\times 2^x - 10 = 0$. Use a [[substitution|substitution]] $u = 2^x$ first ({{lesson:4.3}}), then solve each $2^x = u$ by the methods here; a value $u \\leqslant 0$ gives no solution."
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "heading": "Exponential models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Growth and decay are often modelled by $y = A \\times b^{t}$ or $y = A\\mathrm{e}^{kt}$, an [[exponential-function|exponential function]] of time $t$. At $t = 0$, $b^0 = \\mathrm{e}^0 = 1$, so $A$ is the starting value."
+        },
+        {
+          "type": "text",
+          "text": "Questions either give a value and ask for a constant in the model, or give a target and ask when $y$ reaches it. Both end in an equation of the form $a^x = b$."
+        },
+        {
+          "type": "text",
+          "text": "If the answer must be a whole number of weeks, years or hours, solve the equation first. Then check the whole numbers either side: the answer is the first one that passes the target, which is not always the nearest."
+        },
+        {
+          "type": "example",
+          "id": "ex-subscribers",
+          "question": "A new online channel has $N$ subscribers $t$ weeks after it starts, where $N = 120 \\times 2^{kt}$ and $k$ is a constant. After $3$ weeks it has $480$ subscribers. (a) Find the exact value of $k$. (b) Find the first whole number of weeks $t$ for which $N > 5000$.",
+          "steps": [
+            "(a) Substitute $t = 3$ and $N = 480$: $480 = 120 \\times 2^{3k}$, so $2^{3k} = 4 = 2^{2}$.",
+            "Same base, so equate the indices: $3k = 2$ and $k = \\frac{2}{3}$. No calculator is needed.",
+            "(b) Solve the equation first: $120 \\times 2^{\\frac{2t}{3}} = 5000$, so $2^{\\frac{2t}{3}} = \\frac{5000}{120} = \\frac{125}{3}$.",
+            "Take $\\lg$ of both sides: $\\frac{2t}{3}\\lg 2 = \\lg\\frac{125}{3}$, so $t = \\frac{3\\lg\\frac{125}{3}}{2\\lg 2} = 8.071\\ldots$",
+            "$N$ increases with $t$, so $N > 5000$ once $t > 8.071\\ldots$ Check: at $t = 8$, $N \\approx 4838$, and at $t = 9$, $N = 120 \\times 2^{6} = 7680$. So $t = 9$, although $8.07$ rounds to $8$."
+          ],
+          "answer": "$k = \\frac{2}{3}, \\; t = 9$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'k': solve(Eq(120*2**(3*k), 480), k)[0], 't': ceiling(solveset(Eq(120*2**(Rational(2, 3)*t), 5000), t, S.Reals).sup)}"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-medicine-hours",
+          "prompt": "A dose of medicine leaves $D$ mg in a patient's blood $t$ hours after it is taken, where $D = 400 \\times 0.8^{t}$. What is the least whole number of hours after which $D < 50$?",
+          "hint": "Solve $400 \\times 0.8^{t} = 50$ first, then test the whole numbers either side.",
+          "options": [
+            {
+              "text": "$2$",
+              "correct": false
+            },
+            {
+              "text": "$5$",
+              "correct": false
+            },
+            {
+              "text": "$9$",
+              "correct": false
+            },
+            {
+              "text": "$10$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "ceiling(solveset(Eq(400*Rational(4, 5)**t, 50), t, S.Reals).sup)"
+          },
+          "explain": "$0.8^{t} = \\frac{1}{8}$, so $t = \\frac{\\lg 0.125}{\\lg 0.8} = 9.32\\ldots$ $D$ falls as $t$ grows: at $t = 9$, $D \\approx 53.7$, and at $t = 10$, $D \\approx 43.0$, so $10$ hours. Rounding to the nearest gives $9$. Using the $20\\%$ drop, $0.2^{t}$, gives $2$, and taking $80$ mg off each hour gives $5$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Same base: if $a^p = a^q$, where $a > 0$ and $a \\neq 1$, then $p = q$. Write both sides as powers of one base, multiplying the whole index when you change the base, such as $9^{x + 4} = 3^{2x + 8}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $a > 0$, $a \\neq 1$ and $b > 0$: $a^x = b$ gives $x = \\log_a b = \\frac{\\lg b}{\\lg a} = \\frac{\\ln b}{\\ln a}$. If $b \\leqslant 0$ there is no solution, since $a^x > 0$ for every $x$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unknown in two indices, as in $a^{px + q} = c^{rx + s}$ with $a, c > 0$: take $\\ln$ of both sides, bring each whole index down in a bracket, expand, collect the $x$ terms and factorise out $x$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Model $y = A \\times b^{t}$ or $y = A\\mathrm{e}^{kt}$: $A$ is the value at $t = 0$. For the first whole number of weeks or years past a target, solve $y = \\text{target}$, then check the whole numbers either side."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dropping the bracket when bringing an index down: $\\lg\\left(6^{x - 4}\\right)$ is $(x - 4)\\lg 6$, not $x - 4\\lg 6$.",
+    "Stopping at the index. If $2x - 1 = \\log_5 9$, the question still wants $x$, so finish with $x = \\frac{1}{2}\\left(1 + \\log_5 9\\right)$.",
+    "Reading $\\ln 7 - \\ln 3$ as $\\frac{\\ln 7}{\\ln 3}$. Subtracting logs gives one log of a quotient, $\\ln\\frac{7}{3}$, which is a different number.",
+    "Giving a solution to $a^x = b$ when $b \\leqslant 0$. $a^x$ is always positive, so $2^x = -4$ has no solution, and $\\lg(-4)$ does not exist.",
+    "Rounding a whole-number time to the nearest. If a target is passed at $t = 6.2$ years, the first whole year past it is $7$, not $6$."
+  ],
+  "examTips": [
+    "“Exact” means leave logs in the answer, such as $x = \\log_3 70$ or $\\frac{\\ln 5}{1 + \\ln 2}$. On P1, with no calculator, this is the form your answer takes.",
+    "On P2, write the line with the index brought down, such as $(2x - 5)\\lg 3 = \\lg 70$, before any decimal. Keep full calculator values until the end, then give 3 significant figures.",
+    "In “Show that”, end on exactly the printed form. If you reach $\\frac{2\\ln 3}{\\ln 7 - \\ln 3}$ and the printed form is $\\frac{\\ln 9}{\\ln\\frac{7}{3}}$, use the log laws for one more line."
+  ],
+  "readingMinutes": 16
+}

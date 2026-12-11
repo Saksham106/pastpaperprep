@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "4.4",
+  "slug": "cubic-and-modulus-graph-sketches",
+  "title": "Cubic and modulus graph sketches",
+  "level": "0606",
+  "topic": 4,
+  "summary": "A [[cubic|cubic]] written as three [[linear-factor|linear factors]], such as $y = (x + 2)(x - 1)(2x - 7)$, can be sketched without a calculator. The factors give the $x$-intercepts, $x = 0$ gives the $y$-intercept, and the sign of the $x^3$ term tells you which way up to draw it. For $y = |\\mathrm{f}(x)|$ you then reflect every part below the $x$-axis.",
+  "goals": [
+    {
+      "text": "Find where a cubic given as three linear factors meets both axes, and label those points on a sketch.",
+      "bullets": [
+        "4.4-s1",
+        "4.4-n1"
+      ]
+    },
+    {
+      "text": "Use the sign of the [[leading-coefficient|leading coefficient]] to draw a cubic the right way up.",
+      "bullets": [
+        "4.4-s1"
+      ]
+    },
+    {
+      "text": "Sketch a cubic with a squared factor, which touches the $x$-axis instead of crossing it.",
+      "bullets": [
+        "4.4-s1"
+      ]
+    },
+    {
+      "text": "Sketch $y = |\\mathrm{f}(x)|$ for a cubic $\\mathrm{f}(x)$, with a sharp corner at each single [[root|root]] and every intercept labelled.",
+      "bullets": [
+        "4.4-s1",
+        "4.4-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "2.3",
+    "3.1",
+    "3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "sketch a cubic graph",
+    "cubic curve from factors",
+    "intercepts of a cubic",
+    "modulus of a cubic graph",
+    "graph of y = |f(x)| for a cubic",
+    "double root touches the x-axis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-factor-root",
+      "prompt": "For which value of $x$ is the bracket $3x + 4$ equal to $0$?",
+      "hint": "Set the bracket equal to $0$ and solve for $x$.",
+      "options": [
+        {
+          "text": "$x = -\\frac{4}{3}$",
+          "correct": true
+        },
+        {
+          "text": "$x = \\frac{4}{3}$",
+          "correct": false
+        },
+        {
+          "text": "$x = -\\frac{3}{4}$",
+          "correct": false
+        },
+        {
+          "text": "$x = -4$",
+          "correct": false
+        }
+      ],
+      "explain": "$3x + 4 = 0$ gives $3x = -4$, so $x = -\\frac{4}{3}$. Dividing the wrong way round gives $-\\frac{3}{4}$, and forgetting to divide by $3$ gives $-4$. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "list",
+        "truth": "solveset(Eq(3*x + 4, 0), x, S.Reals)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-reflect-point",
+      "prompt": "A function has $\\mathrm{g}(5) = -7$. Which point lies on the graph of $y = |\\mathrm{g}(x)|$?",
+      "hint": "Keep the same $x$, and take the size of the output.",
+      "options": [
+        {
+          "text": "$(5, 7)$",
+          "correct": true
+        },
+        {
+          "text": "$(5, -7)$",
+          "correct": false
+        },
+        {
+          "text": "$(-5, 7)$",
+          "correct": false
+        },
+        {
+          "text": "$(-5, -7)$",
+          "correct": false
+        }
+      ],
+      "explain": "The [[modulus|modulus]] changes only the output: $|-7| = 7$, so the point is $(5, 7)$. The point $(5, -7)$ is on $y = \\mathrm{g}(x)$ itself, and changing $x$ to $-5$ reflects in the wrong axis. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "point",
+        "truth": "[5, Abs(-7)]"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-touch-axis",
+      "prompt": "How does the graph of $y = x^2 - 10x + 25$ meet the $x$-axis?",
+      "hint": "Work out the discriminant $b^2 - 4ac$.",
+      "options": [
+        {
+          "text": "It touches the x-axis at one point",
+          "correct": true
+        },
+        {
+          "text": "It crosses the x-axis at two points",
+          "correct": false
+        },
+        {
+          "text": "It does not meet the x-axis",
+          "correct": false
+        }
+      ],
+      "explain": "$b^2 - 4ac = 100 - 100 = 0$, so the roots are equal: $x^2 - 10x + 25 = (x - 5)^2$. The parabola touches the axis at $(5, 0)$ without crossing. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It touches the x-axis at one point"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "from-factors",
+      "heading": "Sketching a cubic from its factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[cubic|cubic]] written as three [[linear-factor|linear factors]] multiplied together, such as $y = (x + 2)(x - 1)(2x - 7)$, already tells you most of its sketch. Each factor gives a [[root|root]], where the curve meets the $x$-axis."
+        },
+        {
+          "type": "text",
+          "text": "Which way up is it? For large $x$ the $x^3$ term beats the rest. Multiplied out, this cubic is $2x^3 - 5x^2 - 11x + 14$. At $x = 100$, $2x^3$ is $2\\,000\\,000$, while $-5x^2$ is only $-50\\,000$."
+        },
+        {
+          "type": "definition",
+          "term": "leading coefficient",
+          "statement": "The [[leading-coefficient|leading coefficient]] of a [[polynomial|polynomial]] is the coefficient of its highest power of $x$. For a cubic $k(ax + b)(cx + d)(ex + f)$ it is $k \\times a \\times c \\times e$.",
+          "plain": "Multiply the numbers in front of $x$ in each bracket, and any number in front of the brackets."
+        },
+        {
+          "type": "result",
+          "statement": "If a cubic's leading coefficient is positive, its graph goes from bottom left to top right (a positive cubic). If it is negative, the graph goes from top left to bottom right (a negative cubic).",
+          "why": "For large positive $x$, $y$ has the sign of the leading coefficient. For large negative $x$, $x^3$ is negative, so $y$ has the opposite sign."
+        },
+        {
+          "type": "text",
+          "text": "1. Set each factor equal to $0$ to find the $x$-intercepts. The factor $ax + b$ gives $x = -\\frac{b}{a}$."
+        },
+        {
+          "type": "text",
+          "text": "2. Put $x = 0$ to find the $y$-intercept. Multiply the numbers left in the brackets, and any number in front."
+        },
+        {
+          "type": "text",
+          "text": "3. Multiply the $x$-terms, signs included, to get the sign of the leading coefficient. That fixes which way up to draw."
+        },
+        {
+          "type": "text",
+          "text": "4. Draw one smooth curve through the intercepts, with a turning point between each pair of neighbouring roots. Label every intercept."
+        },
+        {
+          "type": "text",
+          "text": "A sketch needs no coordinates for the turning points unless the question asks. Finding them uses calculus, in {{lesson:14.6}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-positive-cubic",
+          "question": "Sketch the graph of $y = (x + 2)(x - 1)(2x - 7)$, and label where it meets each axis.",
+          "steps": [
+            "$x$-intercepts: $x + 2 = 0$ gives $x = -2$, $x - 1 = 0$ gives $x = 1$, and $2x - 7 = 0$ gives $x = \\frac{7}{2}$.",
+            "$y$-intercept: put $x = 0$, so $y = (2)(-1)(-7) = 14$.",
+            "Leading coefficient: $1 \\times 1 \\times 2 = 2$. It is positive, so the curve starts bottom left and ends top right.",
+            "From bottom left, rise through $(-2, 0)$ to a maximum point. Fall through $(0, 14)$ and $(1, 0)$ to a minimum point. Then rise through $\\left(\\frac{7}{2}, 0\\right)$."
+          ],
+          "answer": "Positive cubic; crosses the $x$-axis at $(-2, 0)$, $(1, 0)$ and $\\left(\\frac{7}{2}, 0\\right)$; meets the $y$-axis at $(0, 14)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-4-positive-cubic",
+          "alt": "Sketch of y = (x + 2)(x − 1)(2x − 7), a positive cubic rising from bottom left to top right. Its x-intercepts are −2, 1 and 7/2, and its y-intercept is 14. It has a maximum point between x = −2 and x = 1 and a minimum point between x = 1 and x = 7/2.",
+          "caption": "Every intercept is labelled. The turning points need no coordinates."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading a root straight off the bracket. $2x - 7 = 0$ gives $x = \\frac{7}{2}$, not $7$ or $-7$: set the bracket equal to $0$ and solve."
+        },
+        {
+          "type": "example",
+          "id": "ex-negative-cubic",
+          "question": "Sketch the graph of $y = (3 - 2x)(x + 1)(x + 5)$, and label where it meets each axis.",
+          "steps": [
+            "$x$-intercepts: $3 - 2x = 0$ gives $x = \\frac{3}{2}$, $x + 1 = 0$ gives $x = -1$, and $x + 5 = 0$ gives $x = -5$.",
+            "$y$-intercept: $y = (3)(1)(5) = 15$.",
+            "Leading coefficient: the $x$-terms are $-2x$, $x$ and $x$, so it is $(-2) \\times 1 \\times 1 = -2$. It is negative, so the curve starts top left and ends bottom right.",
+            "From top left, fall through $(-5, 0)$ to a minimum point. Rise through $(-1, 0)$ and $(0, 15)$ to a maximum point. Then fall through $\\left(\\frac{3}{2}, 0\\right)$."
+          ],
+          "answer": "Negative cubic; crosses the $x$-axis at $(-5, 0)$, $(-1, 0)$ and $\\left(\\frac{3}{2}, 0\\right)$; meets the $y$-axis at $(0, 15)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-4-negative-cubic",
+          "alt": "Sketch of y = (3 − 2x)(x + 1)(x + 5), a negative cubic whose left end is up and right end is down. Its x-intercepts are −5, −1 and 3/2, and its y-intercept is 15. It has a minimum point between x = −5 and x = −1 and a maximum point between x = −1 and x = 3/2.",
+          "caption": "The bracket $(3 - 2x)$ holds $-2x$, so this is a negative cubic."
+        },
+        {
+          "type": "check",
+          "id": "check-two-minus-factors",
+          "prompt": "Which describes the graph of $y = (2 - x)(5 - x)(2x + 1)$?",
+          "hint": "Find each root, then multiply the $x$-terms of the three brackets, signs included.",
+          "options": [
+            {
+              "text": "Negative cubic; crosses the $x$-axis at $\\left(-\\frac{1}{2}, 0\\right)$, $(2, 0)$ and $(5, 0)$; meets the $y$-axis at $(0, 10)$",
+              "correct": false
+            },
+            {
+              "text": "Positive cubic; crosses the $x$-axis at $\\left(-\\frac{1}{2}, 0\\right)$, $(2, 0)$ and $(5, 0)$; meets the $y$-axis at $(0, 10)$",
+              "correct": true
+            },
+            {
+              "text": "Positive cubic; crosses the $x$-axis at $(-5, 0)$, $(-2, 0)$ and $\\left(-\\frac{1}{2}, 0\\right)$; meets the $y$-axis at $(0, 10)$",
+              "correct": false
+            },
+            {
+              "text": "Positive cubic; crosses the $x$-axis at $(-1, 0)$, $(2, 0)$ and $(5, 0)$; meets the $y$-axis at $(0, 10)$",
+              "correct": false
+            }
+          ],
+          "explain": "The roots are $-\\frac{1}{2}$, $2$ and $5$, and at $x = 0$, $y = (2)(5)(1) = 10$. The $x$-terms are $-x$, $-x$ and $2x$, so the leading coefficient is $(-1)(-1)(2) = 2$: the two minus signs cancel. Seeing minus signs and drawing a negative cubic is the tempting slip."
+        },
+        {
+          "type": "check",
+          "id": "check-y-intercept-constant",
+          "prompt": "The curve $y = -\\frac{3}{4}(x + 4)(x - 2)(x - 5)$ meets the $y$-axis at $(0, k)$. Find $k$, as an exact integer.",
+          "hint": "Put $x = 0$ in every bracket, and keep the number in front.",
+          "answer": {
+            "value": -30,
+            "tolerance": 0
+          },
+          "explain": "$k = -\\frac{3}{4}(4)(-2)(-5) = -\\frac{3}{4} \\times 40 = -30$. Leaving out the $-\\frac{3}{4}$ gives $40$. The same number makes the leading coefficient $-\\frac{3}{4}$, so this is a negative cubic.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(-Rational(3, 4)*(x + 4)*(x - 2)*(x - 5)).subs(x, 0)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeated-factor",
+      "heading": "A squared factor: touching the axis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The three linear factors can include the same one twice, as in $y = (x + 3)^2(x - 2)$. Then $x = -3$ is a repeated root: two of the three roots are [[equal-roots|equal roots]]."
+        },
+        {
+          "type": "text",
+          "text": "Near $x = -3$, the factor $(x + 3)^2$ is never negative, and $x - 2$ is close to $-5$. So $y$ is negative on both sides of $x = -3$. The curve comes up to the axis and goes back down without crossing."
+        },
+        {
+          "type": "result",
+          "statement": "In a cubic $(ax + b)^2(cx + d)$ whose two roots differ, the squared factor makes the curve touch the $x$-axis at $x = -\\frac{b}{a}$, with a turning point there. The factor $cx + d$, which appears only once, makes the curve cross the axis at $x = -\\frac{d}{c}$.",
+          "why": "A square is never negative, so $y$ keeps its sign on both sides of a repeated root. A single factor changes sign at its root, and so does $y$."
+        },
+        {
+          "type": "example",
+          "id": "ex-repeated-factor",
+          "question": "Sketch the graph of $y = (x + 3)^2(x - 2)$, and label where it meets each axis.",
+          "steps": [
+            "Roots: $(x + 3)^2 = 0$ gives $x = -3$ twice. This repeated root is where the curve meets the axis and turns back. $x - 2 = 0$ gives $x = 2$, a single root, where it crosses.",
+            "$y$-intercept: $y = (3)^2(-2) = 9 \\times (-2) = -18$.",
+            "Leading coefficient: $1 \\times 1 \\times 1 = 1$, which is positive. So the curve starts bottom left and ends top right.",
+            "From bottom left, rise to touch the axis at $(-3, 0)$, a maximum point. Fall through $(0, -18)$ to a minimum point, then rise through $(2, 0)$."
+          ],
+          "answer": "Positive cubic; touches the $x$-axis at $(-3, 0)$; crosses the $x$-axis at $(2, 0)$; meets the $y$-axis at $(0, -18)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-4-touching",
+          "alt": "Sketch of y = (x + 3) squared times (x − 2), a positive cubic. It touches the x-axis at (−3, 0), which is a maximum point on the axis. Its other x-intercept is 2 and its y-intercept is −18. It has a minimum point between x = −3 and x = 2.",
+          "caption": "At the repeated root $x = -3$ the curve touches the axis and turns back."
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing the curve straight through the axis at a repeated root. A squared bracket means the curve touches and turns there, so it crosses the axis only once."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-touch",
+          "prompt": "The curve $y = (x - p)^2(q - x)$, where $p$ and $q$ are constants, touches the $x$-axis at $x = 2$ and meets the $y$-axis at $(0, 12)$. Find $p$ and $q$.",
+          "hint": "Decide which bracket makes the curve touch the axis. Then put $x = 0$.",
+          "options": [
+            {
+              "text": "$p = -2, \\; q = 3$",
+              "correct": false
+            },
+            {
+              "text": "$p = 2, \\; q = 6$",
+              "correct": false
+            },
+            {
+              "text": "$p = 2, \\; q = 3$",
+              "correct": true
+            },
+            {
+              "text": "$p = 2, \\; q = -3$",
+              "correct": false
+            }
+          ],
+          "explain": "The squared bracket gives the touching point, so $x - p = 0$ at $x = 2$ and $p = 2$. At $x = 0$, $y = (-2)^2(q) = 4q = 12$, so $q = 3$. Reading $(x - p)$ as giving $x = -p$ leads to the wrong $p = -2$. Using $p$ instead of $p^2$ gives $2q = 12$ and the wrong $q = 6$.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(p, 2), Eq((0 - p)**2*(q - 0), 12)], [p, q], dict=True)[0]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modulus",
+      "heading": "The modulus of a cubic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The graph of $y = |\\mathrm{f}(x)|$ applies the [[modulus-function|modulus function]] to each output. Where $y = \\mathrm{f}(x)$ is on or above the $x$-axis, nothing changes. Each part below the axis is reflected in the $x$-axis, as in {{lesson:1.4}}."
+        },
+        {
+          "type": "text",
+          "text": "So sketch $y = \\mathrm{f}(x)$ first, lightly, then flip every part below the axis upwards. A [[modulus|modulus]] is never negative, so the new graph never goes below the $x$-axis. Both of its ends go up."
+        },
+        {
+          "type": "result",
+          "statement": "For a cubic $\\mathrm{f}(x)$, the graph of $y = |\\mathrm{f}(x)|$ has a sharp corner on the $x$-axis at each single root, where $y = \\mathrm{f}(x)$ crosses the axis. At a double root (a squared factor), where $y = \\mathrm{f}(x)$ touches the axis, it stays a smooth touch. Its $y$-intercept is $|\\mathrm{f}(0)|$.",
+          "why": "At a crossing, one side is reflected and the other is not, so the two pieces meet at an angle. At a touch, both sides are reflected or neither is, so the curve stays smooth."
+        },
+        {
+          "type": "example",
+          "id": "ex-modulus-cubic",
+          "question": "Sketch the graph of $y = |(x + 2)(x - 1)(2x - 7)|$, and label where it meets each axis.",
+          "steps": [
+            "Start from the sketch of $y = (x + 2)(x - 1)(2x - 7)$ above. It is below the $x$-axis for $x < -2$ and for $1 < x < \\frac{7}{2}$.",
+            "Reflect those two parts in the $x$-axis. The left end now rises to the top left, and the dip between $1$ and $\\frac{7}{2}$ becomes a hump.",
+            "The roots stay where they are, as sharp corners at $(-2, 0)$, $(1, 0)$ and $\\left(\\frac{7}{2}, 0\\right)$.",
+            "The $y$-intercept is $|14| = 14$. It is unchanged, because the cubic was already above the axis at $x = 0$."
+          ],
+          "answer": "On or above the $x$-axis; sharp corners on the $x$-axis at $(-2, 0)$, $(1, 0)$ and $\\left(\\frac{7}{2}, 0\\right)$; meets the $y$-axis at $(0, 14)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-4-modulus-cubic",
+          "alt": "The graph of y = (x + 2)(x − 1)(2x − 7) drawn dashed, and y = |(x + 2)(x − 1)(2x − 7)| drawn solid. The solid graph is never below the x-axis: the parts of the cubic below the axis, for x less than −2 and for x between 1 and 7/2, are reflected upwards. It has sharp corners on the x-axis at (−2, 0), (1, 0) and (7/2, 0), and meets the y-axis at (0, 14).",
+          "caption": "Here $\\mathrm{f}(x) = (x + 2)(x - 1)(2x - 7)$. Dashed: $y = \\mathrm{f}(x)$. Solid: $y = |\\mathrm{f}(x)|$."
+        },
+        {
+          "type": "mistake",
+          "text": "Rounding off the corners. At a single root, where the cubic crosses the axis, $y = |\\mathrm{f}(x)|$ meets it in a sharp point like the bottom of a V, not a smooth U."
+        },
+        {
+          "type": "example",
+          "id": "ex-modulus-origin",
+          "question": "Sketch the graph of $y = |x(x + 4)(3 - 2x)|$, and label where it meets each axis.",
+          "steps": [
+            "Roots: $x = 0$, $x = -4$ and $x = \\frac{3}{2}$. Because $x$ itself is a factor, the curve passes through the origin. So $(0, 0)$ is an $x$-intercept and also the $y$-intercept.",
+            "Leading coefficient of $x(x + 4)(3 - 2x)$: $1 \\times 1 \\times (-2) = -2$. So $y = x(x + 4)(3 - 2x)$ is a negative cubic, from top left to bottom right.",
+            "That cubic is below the axis for $-4 < x < 0$ and for $x > \\frac{3}{2}$. Check one value: at $x = -1$, $y = (-1)(3)(5) = -15$.",
+            "Reflect both of those parts upwards. Corners appear at $(-4, 0)$, $(0, 0)$ and $\\left(\\frac{3}{2}, 0\\right)$, and both ends rise."
+          ],
+          "answer": "On or above the $x$-axis; sharp corners on the $x$-axis at $(-4, 0)$, $(0, 0)$ and $\\left(\\frac{3}{2}, 0\\right)$; meets the $y$-axis at $(0, 0)$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "4-4-modulus-origin",
+          "alt": "The graph of y = x(x + 4)(3 − 2x) drawn dashed, and y = |x(x + 4)(3 − 2x)| drawn solid. The solid graph is never below the x-axis: the dip between x = −4 and 0 and the part to the right of x = 3/2 are reflected upwards. It has sharp corners on the x-axis at (−4, 0), (0, 0) and (3/2, 0), and meets the y-axis at the origin.",
+          "caption": "Here $\\mathrm{f}(x) = x(x + 4)(3 - 2x)$. The origin is a corner and the $y$-intercept."
+        },
+        {
+          "type": "check",
+          "id": "check-modulus-repeated",
+          "prompt": "Which describes the graph of $y = |(x + 1)(x - 3)^2|$?",
+          "hint": "Sketch $y = (x + 1)(x - 3)^2$ first. Then decide what reflecting does at each root.",
+          "options": [
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $(-1, 0)$ and $(3, 0)$; meets the $y$-axis at $(0, 9)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $(3, 0)$; touches the $x$-axis at $(-1, 0)$; meets the $y$-axis at $(0, 9)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $(1, 0)$; touches the $x$-axis at $(-3, 0)$; meets the $y$-axis at $(0, 9)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $(-1, 0)$; touches the $x$-axis at $(3, 0)$; meets the $y$-axis at $(0, 9)$",
+              "correct": true
+            }
+          ],
+          "explain": "$y = (x + 1)(x - 3)^2$ is a positive cubic that crosses at $x = -1$ and touches at $x = 3$, with $y = (1)(9) = 9$ at $x = 0$. Only the part left of $-1$ is below the axis, so that crossing becomes a corner. Near $x = 3$ the cubic is not negative, so it stays a smooth touch. Calling every root a corner is the slip."
+        },
+        {
+          "type": "check",
+          "id": "check-modulus-reflected-touch",
+          "prompt": "Which describes the graph of $y = |(2x - 1)(x + 6)^2|$?",
+          "hint": "Find where $y = (2x - 1)(x + 6)^2$ is below the $x$-axis, then reflect those parts.",
+          "options": [
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $(-6, 0)$ and $\\left(\\frac{1}{2}, 0\\right)$; meets the $y$-axis at $(0, 36)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $\\left(-\\frac{1}{2}, 0\\right)$; touches the $x$-axis at $(6, 0)$; meets the $y$-axis at $(0, 36)$",
+              "correct": false
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $\\left(\\frac{1}{2}, 0\\right)$; touches the $x$-axis at $(-6, 0)$; meets the $y$-axis at $(0, 36)$",
+              "correct": true
+            },
+            {
+              "text": "On or above the $x$-axis; sharp corners on the $x$-axis at $\\left(\\frac{1}{2}, 0\\right)$; touches the $x$-axis at $(-6, 0)$; meets the $y$-axis at $(0, 6)$",
+              "correct": false
+            }
+          ],
+          "explain": "$y = (2x - 1)(x + 6)^2$ is a positive cubic that touches at $x = -6$ and crosses at $x = \\frac{1}{2}$. At $x = 0$ it is $(-1)(36) = -36$. Everything left of $\\frac{1}{2}$ is on or below the axis, so all of it is reflected: the touch at $-6$ flips but stays smooth, and the $y$-intercept becomes $|-36| = 36$. Calling $(-6, 0)$ a corner because that part was reflected is the tempting slip; not squaring the $6$ gives $|-6| = 6$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The leading coefficient of the cubic $k(ax + b)(cx + d)(ex + f)$, with none of $k$, $a$, $c$, $e$ zero, is $k \\times a \\times c \\times e$. Positive: the graph goes from bottom left to top right. Negative: from top left to bottom right."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To sketch a cubic given as three linear factors: set each factor to $0$ for the $x$-intercepts, put $x = 0$ for the $y$-intercept, use the sign of the leading coefficient for which way up, and label every intercept."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a cubic $(ax + b)^2(cx + d)$ whose two roots differ, the graph touches the $x$-axis at $x = -\\frac{b}{a}$ and turns there, and crosses it at $x = -\\frac{d}{c}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$y = |\\mathrm{f}(x)|$: keep the parts of $y = \\mathrm{f}(x)$ on or above the $x$-axis and reflect the parts below it in the $x$-axis. For a cubic $\\mathrm{f}(x)$, each single root, where $y = \\mathrm{f}(x)$ crosses the axis, becomes a sharp corner, a touching root stays smooth, and the $y$-intercept is $|\\mathrm{f}(0)|$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing a cubic the wrong way up. A bracket such as $(4 - x)$, or a negative number in front, can make the leading coefficient negative. Multiply the $x$-terms, signs included, before you draw.",
+    "Leaving out the number in front when finding the $y$-intercept. $y = 3(x - 1)(x + 2)(x + 4)$ meets the $y$-axis at $(0, -24)$, not $(0, -8)$.",
+    "Writing the wrong sign for a root. The bracket $2x + 3$ gives $x = -\\frac{3}{2}$, so mark $-\\frac{3}{2}$ on the axis, not $\\frac{3}{2}$.",
+    "Leaving part of a modulus sketch below the $x$-axis. Every part of $y = \\mathrm{f}(x)$ below the axis must be reflected, including an end of the curve.",
+    "Leaving an intercept unlabelled. Each point where the graph meets an axis needs its value on the sketch, including the $y$-intercept."
+  ],
+  "examTips": [
+    "“Sketch” asks for the shape and key features, not an accurate plot. For a cubic, show which way up it goes and label every intercept with its value. Turning points need no coordinates unless the question asks.",
+    "A later part may say “hence” and ask you to solve an inequality such as $\\mathrm{f}(x) \\leqslant 0$. Read the answer off your sketch, as in {{lesson:4.5}}.",
+    "When you sketch $y = |\\mathrm{f}(x)|$, draw sharp corners at the single roots and smooth humps between them. Label the intercepts again: the $y$-intercept is $|\\mathrm{f}(0)|$."
+  ],
+  "readingMinutes": 21
+}

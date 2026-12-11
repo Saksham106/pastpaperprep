@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.10",
+  "slug": "finding-and-correcting-errors",
+  "title": "Finding and correcting errors",
+  "level": "0478",
+  "topic": 7,
+  "summary": "Paper 2 often gives you an [[algorithm|algorithm]] with numbered lines and asks you to find its errors and correct them. An error either breaks the language's grammar rules (a [[syntax-error|syntax error]]) or runs but does the wrong thing (a [[logic-error|logic error]]). Check every line against what the algorithm should do, dry-run it, and write each correction as a full line.",
+  "goals": [
+    {
+      "text": "Tell a [[syntax-error|syntax error]] from a [[logic-error|logic error]], and say how each one is found.",
+      "bullets": [
+        "7.10-1"
+      ]
+    },
+    {
+      "text": "Find the errors in a given algorithm by checking each line against its description and dry-running it.",
+      "bullets": [
+        "7.10-1"
+      ]
+    },
+    {
+      "text": "Write each correction as the full corrected line, including corrections that need several lines.",
+      "bullets": [
+        "7.10-1"
+      ]
+    },
+    {
+      "text": "Work back from a wrong output to the line that caused it, and check that a correction fixes the cause.",
+      "bullets": [
+        "7.10-1"
+      ]
+    },
+    {
+      "text": "Find and correct an error in a [[flowchart|flowchart]].",
+      "bullets": [
+        "7.10-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.2.2",
+    "7.1",
+    "7.3",
+    "7.4",
+    "7.8",
+    "7.9"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "find the errors in pseudocode",
+    "identify errors in an algorithm",
+    "syntax error vs logic error",
+    "correct the pseudocode",
+    "igcse find and correct errors",
+    "debugging an algorithm"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-trace-loop",
+      "prompt": "What does `Total` hold after this runs? `Total ← 0`, then `FOR K ← 1 TO 4`, `Total ← Total + K * 3`, `NEXT K`.",
+      "hint": "Write down Total after each pass of the loop.",
+      "answer": {
+        "value": 30,
+        "tolerance": 0
+      },
+      "explain": "The four passes add 3, 6, 9 and 12, so Total is 30. Revise it in {{lesson:7.9}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "3*(1 + 2 + 3 + 4)",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-translator",
+      "prompt": "A programmer wants each error reported as soon as the program reaches the line that contains it, so they can fix it and carry on [[testing|testing]]. Which translator suits this?",
+      "hint": "Think about how much of the program each translator handles before it reports anything.",
+      "options": [
+        {
+          "text": "an interpreter",
+          "correct": true
+        },
+        {
+          "text": "a compiler",
+          "correct": false
+        },
+        {
+          "text": "an assembler",
+          "correct": false
+        }
+      ],
+      "explain": "An [[interpreter|interpreter]] translates and executes one line at a time and stops at the first line with an error. A compiler translates the whole program first and then reports every error; an assembler translates assembly language. Revise it in {{lesson:4.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an interpreter"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-boundary-pair",
+      "prompt": "A kayak-hire app accepts hires of 1 to 8 hours, in whole hours. A tester wants the [[boundary-data|boundary data]] at the upper limit. Which pair of values should they use?",
+      "hint": "Work out the largest hire the app accepts first.",
+      "options": [
+        {
+          "text": "8 hours and 9 hours",
+          "correct": true
+        },
+        {
+          "text": "7 hours and 8 hours",
+          "correct": false
+        },
+        {
+          "text": "1 hour and 8 hours",
+          "correct": false
+        },
+        {
+          "text": "9 hours and 10 hours",
+          "correct": false
+        }
+      ],
+      "explain": "8 hours is the largest accepted hire and 9 hours the first rejected value above it, so together they test both sides of the upper limit. 7 and 8 are both accepted, so the pair never crosses the limit; 1 and 8 are the extreme values, one at each end; 9 and 10 are both rejected. Revise it in {{lesson:7.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "8 hours and 9 hours"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-kinds",
+      "heading": "Syntax errors and logic errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Give a satnav the address \"Mian Street\" and it can't find it, and tells you so. Give it the right street but the wrong house number, and it takes you to the wrong door with no warning at all. Programs go wrong in the same two ways."
+        },
+        {
+          "type": "definition",
+          "term": "syntax error",
+          "statement": "An error in a program that breaks the grammar rules of the programming language, such as a misspelt keyword or an IF with no ENDIF, so the translator can't translate that statement and reports an error.",
+          "plain": "The computer can't read the line, and says so."
+        },
+        {
+          "type": "definition",
+          "term": "logic error",
+          "statement": "An error in the design of an algorithm or program that breaks no grammar rules, so the program can be translated and run, but it does not do what was intended, for example giving a wrong result.",
+          "plain": "Every line can be read, but the steps do the wrong thing."
+        },
+        {
+          "type": "text",
+          "text": "Finding them. A compiler or [[interpreter|interpreter]] finds [[syntax-error|syntax errors]] for you: the [[error-diagnostics|error diagnostics]] in an [[ide|IDE]] name the line ({{lesson:4.2.2}}). No translator reports a [[logic-error|logic error]]. You find it by [[testing|testing]] with data whose correct result you already know, or by a [[dry-run|dry run]] with a [[trace-table|trace table]] ({{lesson:7.9}})."
+        },
+        {
+          "type": "text",
+          "text": "In Paper 2. A find-the-errors question gives you an [[algorithm|algorithm]], what it is meant to do, and numbered lines. The errors can be of either kind: a structure closed with the wrong keyword (NEXT for an IF, ENDWHILE for a REPEAT), or a slip in the logic, such as adding a value that should be taken away."
+        },
+        {
+          "type": "check",
+          "id": "check-kind-limit",
+          "prompt": "A program should count the marks of 50 or more. Line 6 is `IF Mark > 50`, and the program runs with no error message. Which describes line 6?",
+          "hint": "Test the marks on each side of the limit against the condition exactly as written.",
+          "options": [
+            {
+              "text": "a logic error: a mark of exactly 50 is not counted",
+              "correct": true
+            },
+            {
+              "text": "a syntax error: the translator reports line 6",
+              "correct": false
+            },
+            {
+              "text": "a logic error: a mark of 51 is not counted",
+              "correct": false
+            },
+            {
+              "text": "no error: a mark of exactly 50 is counted",
+              "correct": false
+            }
+          ],
+          "explain": "50 > 50 is FALSE, so a mark of exactly 50 is skipped. The line breaks no grammar rule and runs, so it is a logic error; the correction is `IF Mark >= 50`. A mark of 51 is counted, because 51 > 50 is TRUE.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a logic error: a mark of exactly 50 is not counted"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kind-syntax",
+          "prompt": "Four algorithms each have one error. Which error would the translator report?",
+          "hint": "Ask which line breaks a grammar rule, rather than giving a wrong result.",
+          "options": [
+            {
+              "text": "line 9 is ENDWHILE, but the loop began with REPEAT",
+              "correct": true
+            },
+            {
+              "text": "line 3 is Total ← 1, but the total should start at 0",
+              "correct": false
+            },
+            {
+              "text": "line 4 is FOR Day ← 1 TO 6, but there are 7 days",
+              "correct": false
+            },
+            {
+              "text": "line 8 is Mean ← Total * 7, but the mean is Total / 7",
+              "correct": false
+            }
+          ],
+          "explain": "A REPEAT loop must close with UNTIL, so ENDWHILE breaks the grammar rules: a syntax error. The other three are valid statements that give a wrong result, so they are logic errors that only testing or a dry run will find.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 9 is ENDWHILE, but the loop began with REPEAT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finding",
+      "heading": "Finding and correcting errors in pseudocode",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A proofreader checks a recipe against the dish it should make, one step at a time. Do the same with an algorithm: compare every line with what the question says it must do."
+        },
+        {
+          "type": "text",
+          "text": "1. Read the description first. Note what is input, how many times the loop should run, the conditions, and what is output."
+        },
+        {
+          "type": "text",
+          "text": "2. Check each line against your notes and against the usual hiding places: declared data types, INPUT or OUTPUT, starting values, loop limits, conditions (AND or OR, > or >=), the variable used, and the keyword that closes each structure (ENDIF, NEXT, ENDWHILE, UNTIL)."
+        },
+        {
+          "type": "text",
+          "text": "3. Dry-run the algorithm with simple data whose correct result you know, and find where the trace goes wrong."
+        },
+        {
+          "type": "text",
+          "text": "4. Give the line number and write the whole corrected line. Change only what is wrong: a line that already does its job is not an error."
+        },
+        {
+          "type": "text",
+          "text": "A bus starts its route empty. At each of its 6 stops, the number of passengers getting on and then the number getting off are input. This [[pseudocode|pseudocode]] should output how many passengers are on the bus after the last stop."
+        },
+        {
+          "type": "code",
+          "id": "code-bus-bug",
+          "pseudocode": "DECLARE OnBus : INTEGER\nDECLARE GetOn : INTEGER\nDECLARE GetOff : STRING\nDECLARE Stop : INTEGER\nOnBus ← 0\nFOR Stop ← 1 TO 6\n    INPUT GetOn\n    OUTPUT GetOff\n    OnBus ← OnBus + GetOn + GetOff\nNEXT Stop\nOUTPUT \"Passengers on the bus: \", OnBus",
+          "numbered": true,
+          "caption": "A passenger counter with three errors. The line numbers are not part of the code."
+        },
+        {
+          "type": "example",
+          "id": "ex-bus-errors",
+          "question": "Give the line number of each of the three errors in the algorithm above, and write the corrected line. [3]",
+          "steps": [
+            "From the description: two inputs at each stop, 6 stops, the count starts at 0, people getting on are added and people getting off are taken away.",
+            "Line 3: GetOff holds a number of passengers and is used in a calculation, so it can't be a STRING. Correction: `DECLARE GetOff : INTEGER`.",
+            "Line 8: the number getting off must be read in, not displayed. Correction: `INPUT GetOff`.",
+            "Line 9: passengers who get off leave the bus, so their number is subtracted. Correction: `OnBus ← OnBus + GetOn - GetOff`.",
+            "Lines 5, 6 and 10 are correct: the bus starts empty, the loop runs once per stop, and `NEXT Stop` closes the FOR loop. Leave them as they are."
+          ],
+          "answer": "Line 3: `DECLARE GetOff : INTEGER`. Line 8: `INPUT GetOff`. Line 9: `OnBus ← OnBus + GetOn - GetOff`",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "line 3 DECLARE GetOff : INTEGER; line 8 INPUT GetOff; line 9 OnBus ← OnBus + GetOn - GetOff",
+            "requires": [
+              "line 3",
+              "DECLARE GetOff : INTEGER",
+              "line 8",
+              "INPUT GetOff",
+              "line 9",
+              "GetOn - GetOff"
+            ],
+            "forbids": [
+              "line 5",
+              "line 6",
+              "line 10"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-bus",
+          "pseudocode": "DECLARE OnBus : INTEGER\nDECLARE GetOn : INTEGER\nDECLARE GetOff : INTEGER\nDECLARE Stop : INTEGER\nOnBus ← 0\nFOR Stop ← 1 TO 6\n    INPUT GetOn\n    INPUT GetOff\n    OnBus ← OnBus + GetOn - GetOff\nNEXT Stop\nOUTPUT \"Passengers on the bus: \", OnBus",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-bus-output",
+          "prompt": "The corrected algorithm is run for one trip. The inputs, in order (on, then off, at each stop), are 12, 0, 7, 3, 4, 9, 10, 2, 0, 6, 3, 8. What does it output?",
+          "hint": "Pair the inputs stop by stop, and work out OnBus after each stop.",
+          "options": [
+            {
+              "text": "Passengers on the bus: 8",
+              "correct": true
+            },
+            {
+              "text": "Passengers on the bus: 64",
+              "correct": false
+            },
+            {
+              "text": "Passengers on the bus: 36",
+              "correct": false
+            },
+            {
+              "text": "Passengers on the bus: 13",
+              "correct": false
+            }
+          ],
+          "explain": "OnBus goes 12, 16, 11, 19, 13, then 8 after stop 6. 64 is what line 9 gives if it still adds GetOff (36 + 28); 36 counts only the people getting on; 13 stops after five stops.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bus",
+            "input": "12\n0\n7\n3\n4\n9\n10\n2\n0\n6\n3\n8"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Use the output. When a question tells you what a faulty algorithm outputs, work out the correct result too. The difference between them often points straight to the line."
+        },
+        {
+          "type": "text",
+          "text": "A courier charges a heavy rate for any parcel over 2000 g. This algorithm should count how many of 8 parcels pay it."
+        },
+        {
+          "type": "code",
+          "id": "code-parcels-bug",
+          "pseudocode": "DECLARE Heavy : INTEGER\nDECLARE Mass : INTEGER\nDECLARE Parcel : INTEGER\nHeavy ← 0\nFOR Parcel ← 1 TO 7\n    INPUT Mass\n    IF Mass > 2000\n      THEN\n        Heavy ← Heavy + 1\n    ENDIF\nNEXT Parcel\nOUTPUT Heavy, \" parcels pay the heavy rate\"",
+          "numbered": true,
+          "caption": "A parcel counter with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "check",
+          "id": "check-parcels-line",
+          "prompt": "With the masses 1800, 2600, 900, 1950, 3100, 1500, 2200, 2750 (in grams), the algorithm above outputs 3 parcels pay the heavy rate. The correct count is 4. Identify the line with the error and its correction.",
+          "hint": "List the masses over the limit, find the one the count missed, then find the line that skips it.",
+          "options": [
+            {
+              "text": "line 5 should be FOR Parcel ← 1 TO 8",
+              "correct": true
+            },
+            {
+              "text": "line 7 should be IF Mass >= 2000",
+              "correct": false
+            },
+            {
+              "text": "line 4 should be Heavy ← 1",
+              "correct": false
+            }
+          ],
+          "explain": "The heavy parcels are 2600, 3100, 2200 and 2750. The loop runs only 7 times, so the 8th parcel, 2750, is never input. Heavy ← 1 happens to give 4 here, but it counts a parcel that was never weighed and still skips the last one. With >= the count stays 3, as no parcel weighs exactly 2000 g.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be FOR Parcel ← 1 TO 8"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Some corrections need more than one line. If an algorithm must keep asking until an input is valid, an IF on its own can report the error, but it runs only once, so it can't keep asking. A plant-watering pump must be set to a volume from 50 to 400 ml."
+        },
+        {
+          "type": "code",
+          "id": "code-pump-bug",
+          "pseudocode": "DECLARE Volume : INTEGER\nOUTPUT \"Water to add (50 to 400 ml)\"\nINPUT Volume\nIF Volume < 50 OR Volume > 400\n  THEN\n    OUTPUT \"Out of range, try again\"\nENDIF\nOUTPUT \"Pump set to \", Volume, \" ml\"",
+          "numbered": true,
+          "caption": "A validation algorithm with an error. The line numbers are not part of the code."
+        },
+        {
+          "type": "example",
+          "id": "ex-pump-loop",
+          "question": "A user types 450 into the algorithm above. It outputs Out of range, try again and then Pump set to 450 ml. Explain why, and rewrite the algorithm so that the volume is input again until it is in range. [4]",
+          "steps": [
+            "The IF on lines 4 to 7 only outputs the error message. Nothing sends the user back to line 3, so 450 is still used on line 8. (1 mark)",
+            "Put the prompt and `INPUT Volume` inside a REPEAT … UNTIL loop, so they run again after an invalid value. (1 mark)",
+            "Keep the IF and its error message inside the loop, after the input. (1 mark)",
+            "End the loop with `UNTIL Volume >= 50 AND Volume <= 400`, and keep the final OUTPUT after the loop. (1 mark)"
+          ],
+          "answer": "The IF only outputs an error message and does not ask again, so the invalid volume is still used. Correction: put the prompt, `INPUT Volume` and the IF inside a REPEAT loop that ends `UNTIL Volume >= 50 AND Volume <= 400`, and keep the final OUTPUT after the loop. It earns all 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IF only reports, does not ask again; REPEAT loop around prompt, input and IF; UNTIL Volume >= 50 AND Volume <= 400; output after the loop",
+            "requires": [
+              [
+                "does not ask again",
+                "not input again"
+              ],
+              "REPEAT",
+              "inside",
+              "UNTIL Volume >= 50 AND Volume <= 400",
+              "after the loop"
+            ],
+            "forbids": [
+              "UNTIL Volume < 50",
+              "OR Volume <= 400"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-pump",
+          "pseudocode": "DECLARE Volume : INTEGER\nREPEAT\n    OUTPUT \"Water to add (50 to 400 ml)\"\n    INPUT Volume\n    IF Volume < 50 OR Volume > 400\n      THEN\n        OUTPUT \"Out of range, try again\"\n    ENDIF\nUNTIL Volume >= 50 AND Volume <= 400\nOUTPUT \"Pump set to \", Volume, \" ml\"",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-pump-output",
+          "prompt": "A user types 35, then 400, then 80 into the answer above. Which shows everything it outputs?",
+          "hint": "Test each value against the UNTIL condition before you read the next one.",
+          "options": [
+            {
+              "text": "Water to add (50 to 400 ml) Out of range, try again Water to add (50 to 400 ml) Pump set to 400 ml",
+              "correct": true
+            },
+            {
+              "text": "Water to add (50 to 400 ml) Out of range, try again Water to add (50 to 400 ml) Out of range, try again Water to add (50 to 400 ml) Pump set to 80 ml",
+              "correct": false
+            },
+            {
+              "text": "Water to add (50 to 400 ml) Out of range, try again Pump set to 35 ml",
+              "correct": false
+            }
+          ],
+          "explain": "35 is below 50, so the message appears and the loop repeats. 400 <= 400 is TRUE, so the loop ends and 80 is never read. Rejecting 400 treats the limit as \"less than 400\"; the last option is what the faulty version outputs.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-pump",
+            "input": "35\n400\n80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-data",
+      "heading": "Errors that only some data shows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop's discount code might work on every order except the first one of the day. Some logic errors hide like that: the result is right for most data and wrong only in one case."
+        },
+        {
+          "type": "text",
+          "text": "Where they hide. A value exactly on a limit (`>` where `>=` was meant: only that value goes wrong), OR where AND was meant (only data that meets one condition but not the other goes wrong), the first or last pass of a loop (a loop limit that is one out), and a starting value that is too big or too small. Choose [[test-data|test data]] that reaches these cases: values at each limit, each mix of conditions, and data whose answer you can work out by hand ({{lesson:7.8}})."
+        },
+        {
+          "type": "text",
+          "text": "A runner is picked for the relay team only if their 100 m time is under 14 seconds and they have been to at least 3 practices."
+        },
+        {
+          "type": "code",
+          "id": "code-relay-bug",
+          "numbered": true,
+          "pseudocode": "DECLARE Seconds : INTEGER\nDECLARE Practices : INTEGER\nINPUT Seconds\nINPUT Practices\nIF Seconds < 14 OR Practices >= 3\n  THEN\n    OUTPUT \"Picked for the relay\"\n  ELSE\n    OUTPUT \"Not picked\"\nENDIF",
+          "caption": "A team picker with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "check",
+          "id": "check-relay-condition",
+          "prompt": "Testing gives the right message for a runner with 12 seconds and 5 practices, and for one with 16 seconds and 1 practice, but the algorithm above still has an error. Identify the line and its correction.",
+          "hint": "Make up a runner for each mix of the two rules, and run line 5 for each one.",
+          "options": [
+            {
+              "text": "line 5 should be IF Seconds < 14 AND Practices >= 3",
+              "correct": true
+            },
+            {
+              "text": "line 5 should be IF Seconds <= 14 AND Practices > 3",
+              "correct": false
+            },
+            {
+              "text": "line 5 should be IF Seconds >= 14 AND Practices < 3",
+              "correct": false
+            }
+          ],
+          "explain": "A runner with 13 seconds and 1 practice makes `Seconds < 14` TRUE, so the OR is TRUE and they are picked though they missed practices. The tested runners met both rules or neither, where OR and AND agree. With `<=` and `>`, a 14-second runner with 4 practices is picked and a 13-second runner with exactly 3 is not. The last option picks only runners who fail both rules.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be IF Seconds < 14 AND Practices >= 3"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A swimmer's six lap times, in seconds, are stored in the [[array|array]] `Times` ({{lesson:8.2.1}}). This algorithm should output the mean lap time."
+        },
+        {
+          "type": "code",
+          "id": "code-laps-bug",
+          "pseudocode": "DECLARE Total : INTEGER\nDECLARE Lap : INTEGER\nTotal ← 0\nFOR Lap ← 2 TO 6\n    Total ← Total + Times[Lap]\nNEXT Lap\nOUTPUT \"Mean lap time: \", Total / 6",
+          "numbered": true,
+          "caption": "A mean calculator with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "example",
+          "id": "ex-laps-reverse",
+          "question": "The times 42, 51, 44, 48, 50, 47 are stored in Times[1] to Times[6]. Their mean is 47 seconds, but the algorithm above outputs Mean lap time: 40. Use the output to find the error, then give the line number and the corrected line. [2]",
+          "steps": [
+            "Work back from the output: 40 × 6 = 240, so the algorithm's total is 240. The correct total is 47 × 6 = 282.",
+            "The total is 282 − 240 = 42 short, and 42 is Times[1]: the first lap is never added.",
+            "A dry run confirms it. The first pass has Lap = 2:",
+            "$\\begin{array}{c|c|c} \\text{Total} & \\text{Lap} & \\text{OUTPUT} \\\\ \\hline 0 &  &  \\\\ 51 & 2 &  \\\\ 95 & 3 &  \\\\ 143 & 4 &  \\\\ 193 & 5 &  \\\\ 240 & 6 & \\text{\"Mean lap time: 40\"} \\end{array}$",
+            "Line 4 starts the loop at 2. Correction: `FOR Lap ← 1 TO 6`. Line 7 is correct: there are 6 laps, so the total is divided by 6."
+          ],
+          "answer": "The total is 42 short, which is Times[1], so lap 1 is never added. The error is on line 4. Correction: `FOR Lap ← 1 TO 6`",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "total 42 short = Times[1], lap 1 never added; line 4; FOR Lap ← 1 TO 6",
+            "requires": [
+              [
+                "lap 1",
+                "Times[1]"
+              ],
+              "line 4",
+              "FOR Lap ← 1 TO 6"
+            ],
+            "forbids": [
+              "line 7",
+              "Total / 5"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-laps-wrong-fix",
+          "prompt": "Another student leaves line 4 as it is and changes line 7 to divide by 5 instead. With the same times, what number does that version output? Give it as a whole number.",
+          "hint": "Work out the total the loop really adds, then divide.",
+          "answer": {
+            "value": 48,
+            "tolerance": 0
+          },
+          "explain": "The loop still adds laps 2 to 6, a total of 240, and 240 ÷ 5 = 48, not 47. The output changed, but lap 1 is still left out: the cause was not fixed. 40 is the original output.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(51 + 44 + 48 + 50 + 47)/5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Flowcharts. Errors in a [[flowchart|flowchart]] are found the same way: follow the arrows with test data. Look out too for a wrong symbol, such as an assignment in an input/output box, and for a decision whose Yes and No exits are the wrong way round."
+        },
+        {
+          "type": "text",
+          "text": "A school bake sale has five tables. This flowchart should add up the takings from all five."
+        },
+        {
+          "type": "figure",
+          "id": "7-10-sale-flowchart",
+          "alt": "Flowchart. START leads down to a process box: Total ← 0 and Count ← 1. Next comes an input box: INPUT Takings. Then a process box: Total ← Total + Takings and Count ← Count + 1. Then a decision diamond asks: Count = 5? The Yes exit goes right to an output box, OUTPUT Total, which leads down to STOP. The No exit leaves the diamond on the left and runs back up to the INPUT Takings box, so the loop repeats.",
+          "caption": "The bake-sale flowchart. It contains one error."
+        },
+        {
+          "type": "check",
+          "id": "check-sale-output",
+          "prompt": "Trace the flowchart with the takings 14, 9, 21, 6, 10 (in pounds), one for each table. What number does it output?",
+          "hint": "Use columns Total, Count and Takings, and test the decision after every pass.",
+          "answer": {
+            "value": 50,
+            "tolerance": 0
+          },
+          "explain": "Count is 2, 3, 4 and 5 after the first four inputs, so the decision is Yes after only four tables: it outputs 14 + 9 + 21 + 6 = 50. The 10 is never read, so the real total of 60 is missed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "14 + 9 + 21 + 6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sale-fix",
+          "prompt": "Which single change makes the flowchart add up the takings from all five tables?",
+          "hint": "For each change, count how many times INPUT Takings runs.",
+          "options": [
+            {
+              "text": "change Count ← 1 to Count ← 0",
+              "correct": true
+            },
+            {
+              "text": "change Count = 5? to Count > 4?",
+              "correct": false
+            },
+            {
+              "text": "change Count = 5? to Count = 4?",
+              "correct": false
+            },
+            {
+              "text": "change Count ← 1 to Count ← 2",
+              "correct": false
+            }
+          ],
+          "explain": "Starting at 0, Count reaches 5 after the fifth input, so all five are added: 60. Count > 4 is still Yes as soon as Count is 5, after four tables (50). Count = 4, or starting at 2, stops after three tables (44).",
+          "verify": {
+            "kind": "choice",
+            "truth": "change Count ← 1 to Count ← 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Syntax error: a statement breaks the grammar rules of the language (such as ENDWHILE closing a REPEAT), so the translator reports it. Logic error: no rule is broken and the program runs, but it does not do what was intended, and the translator reports no error."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find errors: note what the description says the algorithm must do, check every line against it, then dry-run it with data whose correct result you know."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Common error spots: declared data types, INPUT or OUTPUT, starting values, loop limits, conditions (AND or OR, > or >=), the variable used, and the keyword that closes each structure."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A correction gives the line number and the whole corrected line (or all the new lines, when the fix needs a loop). It must fix the cause for all data, not just change the output for the test data given."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To keep asking until an input is valid, the input must be inside a loop that ends only when the value is valid: an IF on its own runs once."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Changing lines that are correct. Before you correct a line, check it against the description: if it already does its job, it is not an error, and changing it can add a new one.",
+    "Reporting invalid input without asking again. An IF that only outputs an error message still lets the invalid value through, so put the input inside a loop that repeats until the value is valid.",
+    "Moving a loop limit the wrong way. Count the passes after your change: if Count starts at 1 and goes up by 1 before `UNTIL Count = 10` is tested, the loop runs 9 times, not 10.",
+    "Using a value the question didn't give. A correction uses the question's own values, such as its stop value or its limits, not one you have chosen.",
+    "Describing the error without correcting it. Write the corrected line in full, such as `INPUT GetOff`, not just \"it should be an input\"."
+  ],
+  "examTips": [
+    "\"Identify\" the errors and \"suggest\" a correction on Paper 2: give each line number, then write the corrected line in full in pseudocode. The marks usually match the number of errors asked for, such as [4] for four errors, so look for exactly that many.",
+    "When a Paper 2 question gives a wrong output, use it: work out the correct result and the difference, which often points to the faulty line.",
+    "If you are asked to \"Explain\" why an algorithm doesn't work, link the line to its effect: \"line 4 starts the loop at 2, so Times[1] is never added\"."
+  ],
+  "readingMinutes": 26
+}

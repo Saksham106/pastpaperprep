@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.2.1",
+  "slug": "input-devices",
+  "title": "Input devices",
+  "level": "0478",
+  "topic": 3,
+  "summary": "An [[input-device|input device]] lets data from the outside world into a computer, so that it can be converted into binary and processed. Paper 1 asks you to identify input devices, describe how they work and choose the best one for a situation, especially scanners and the three kinds of touch screen.",
+  "goals": [
+    {
+      "text": "State what an input device is and explain why a computer needs one.",
+      "bullets": [
+        "3.2.1-1"
+      ]
+    },
+    {
+      "text": "Describe how a keyboard, microphone, digital camera and optical mouse capture data.",
+      "bullets": [
+        "3.2.1-1"
+      ]
+    },
+    {
+      "text": "Describe how barcode, QR code, 2D and 3D scanners read data using light.",
+      "bullets": [
+        "3.2.1-1"
+      ]
+    },
+    {
+      "text": "Describe how resistive, capacitive and infra-red touch screens detect a touch, and choose one for a situation.",
+      "bullets": [
+        "3.2.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.2",
+    "2.1.2",
+    "3.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "input devices",
+    "how does a barcode scanner work",
+    "resistive vs capacitive touch screen",
+    "infra-red touch screen",
+    "2D and 3D scanners",
+    "how does an optical mouse work"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cpu",
+      "prompt": "A games controller sends button presses into a games console. Which component in the console processes this data?",
+      "hint": "Ask which part works on the data, rather than bringing it in, showing it or keeping it.",
+      "options": [
+        {
+          "text": "the central processing unit (CPU)",
+          "correct": true
+        },
+        {
+          "text": "the random access memory (RAM)",
+          "correct": false
+        },
+        {
+          "text": "the television screen",
+          "correct": false
+        },
+        {
+          "text": "the memory card",
+          "correct": false
+        }
+      ],
+      "explain": "The CPU processes the data that input devices send in. RAM only holds the data while the CPU works on it, the screen is output and the memory card is storage. Revise it in {{lesson:3.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the central processing unit (CPU)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pixel",
+      "prompt": "A digital photo is stored as a grid of tiny squares, each with its own binary colour value. What is each square called?",
+      "hint": "Think about what an image's resolution counts.",
+      "options": [
+        {
+          "text": "a pixel",
+          "correct": true
+        },
+        {
+          "text": "a bit",
+          "correct": false
+        },
+        {
+          "text": "a byte",
+          "correct": false
+        },
+        {
+          "text": "a sample",
+          "correct": false
+        }
+      ],
+      "explain": "Each square is a [[pixel|pixel]], and its colour is stored as a binary number. A bit and a byte are units of data, and a sample is one measurement of a sound. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a pixel"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-usb",
+      "prompt": "A mouse sends its data to a laptop through a USB cable. How does USB send the bits?",
+      "hint": "Recall which kind of data transmission USB uses.",
+      "options": [
+        {
+          "text": "one bit after another, in a single stream",
+          "correct": true
+        },
+        {
+          "text": "several bits side by side, at the same moment",
+          "correct": false
+        },
+        {
+          "text": "only from the laptop to the mouse",
+          "correct": false
+        }
+      ],
+      "explain": "USB is the universal serial bus, so the bits travel one after another. Several bits at once is parallel transmission. Revise it in {{lesson:2.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one bit after another, in a single stream"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "input-devices",
+      "heading": "Input devices and why computers need them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A self-service café till can't guess your order. You tap your choices in, and only then can it work out the bill. Every computer needs a way for data from the outside world to get in."
+        },
+        {
+          "type": "definition",
+          "term": "input device",
+          "statement": "A hardware device that captures data from outside a computer and sends it in, so that the data can be converted into binary and processed.",
+          "plain": "Hardware that gets data into the computer."
+        },
+        {
+          "type": "text",
+          "text": "Why it is required. The [[cpu|CPU]] can only process digital data, stored in binary. Sound, light, movement and a person's choices are not in that form. An [[input-device|input device]] captures the data and passes it in, so the computer has something to process."
+        },
+        {
+          "type": "text",
+          "text": "Input is the first step of input, process, output. Devices that show or play the results, such as a screen, speaker or printer, are [[output-device|output devices]] ({{lesson:3.2.2}}). Devices that keep data, such as a memory card or an SSD, are storage."
+        },
+        {
+          "type": "text",
+          "text": "A touch screen is both: its touch layer is an input device and its display is an output device. An on-screen keyboard is not a device at all. It is software shown on the touch screen."
+        },
+        {
+          "type": "check",
+          "id": "check-doorbell-inputs",
+          "prompt": "A video doorbell has a push button, a camera, a microphone, a speaker, a small screen and a memory card. Which list names all of its input devices and nothing else?",
+          "hint": "Ask of each part: does it bring data in, send it out, or keep it?",
+          "options": [
+            {
+              "text": "push button, camera, microphone",
+              "correct": true
+            },
+            {
+              "text": "camera, microphone, speaker",
+              "correct": false
+            },
+            {
+              "text": "push button, camera, microphone, memory card",
+              "correct": false
+            },
+            {
+              "text": "camera, microphone, small screen",
+              "correct": false
+            }
+          ],
+          "explain": "The button, camera and microphone each bring data in. The memory card keeps the video, so it is storage, and the speaker and screen send data out. Adding the speaker is the commonest slip: it deals with sound too, but it outputs it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "push button, camera, microphone"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Keyboard. Under the keys is a grid of circuits called the key matrix, with a switch under each key. Pressing a key closes its switch and completes a circuit, so a current flows. The change in the circuit gives the location of the key pressed, and a code for that key is sent to the computer in binary."
+        },
+        {
+          "type": "text",
+          "text": "The CPU is alerted by an [[interrupt|interrupt]] ({{lesson:4.1.2}}), and the codes wait in a small store called a buffer until the CPU processes them. The key's location is looked up in a character map to find its character code, such as its [[ascii|ASCII]] value. The keyboard itself stores nothing you type."
+        },
+        {
+          "type": "check",
+          "id": "check-broken-key",
+          "prompt": "A laptop's E key has a broken switch: pressing it no longer completes its circuit. A student presses E while typing an essay. What happens?",
+          "hint": "Follow the steps a key press goes through, and find the first one that fails.",
+          "options": [
+            {
+              "text": "no character code is sent and no E appears",
+              "correct": true
+            },
+            {
+              "text": "the code for E is sent, but the CPU cannot process it",
+              "correct": false
+            },
+            {
+              "text": "an E appears on screen, but it is not saved",
+              "correct": false
+            },
+            {
+              "text": "the code for the key next to E is sent instead",
+              "correct": false
+            }
+          ],
+          "explain": "The keyboard only finds out which key was pressed when that key's circuit is completed. With no circuit, no location is found and no code is sent. The CPU can process any code it receives, so the fault can't be there.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no character code is sent and no E appears"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Microphone. Sound waves make a thin diaphragm inside the microphone vibrate. The vibrations are turned into an electrical signal whose voltage rises and falls with the sound wave. This signal is [[analogue-data|analogue]], so an analogue-to-digital converter (ADC) samples it and turns each sample into binary ({{lesson:1.2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Digital camera. Light from the scene passes through the lens onto an image sensor made of millions of tiny light-sensitive cells, one for each [[pixel|pixel]]. Each cell turns the light that falls on it into an electrical signal. An ADC converts each signal into a binary colour value, and the image is stored as a file."
+        },
+        {
+          "type": "text",
+          "text": "Optical mouse. It tracks movement with light, using no moving parts underneath. Its buttons press small switches called microswitches, and it often sends its data over [[usb|USB]]. The example below shows how it detects movement."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-optical-mouse",
+          "question": "A graphic designer drags a photo across the screen with an optical mouse on her desk. Describe how the optical mouse detects the movement. [4]",
+          "steps": [
+            "An LED on the underside shines light onto the desk.",
+            "The light reflects off the desk and back through a lens onto a sensor.",
+            "The sensor captures many images of the desk's surface every second.",
+            "The images are compared to work out the direction and speed of the movement, which is sent to the computer."
+          ],
+          "answer": "An LED on the underside of the mouse shines light onto the desk. The light reflects off the desk and passes back through a lens onto a sensor. The sensor captures many images of the desk's surface every second. A chip in the mouse compares each image with the one before to work out the direction and speed of the movement, and this data is sent to the computer to move the pointer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "LED shines light on the desk; light reflects back through a lens to a sensor; many images a second; images compared for direction and speed",
+            "requires": [
+              [
+                "LED"
+              ],
+              [
+                "reflects"
+              ],
+              [
+                "lens"
+              ],
+              [
+                "sensor"
+              ],
+              [
+                "images"
+              ],
+              [
+                "direction"
+              ],
+              [
+                "speed"
+              ]
+            ],
+            "forbids": [
+              "absorbs",
+              "ball"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mouse-glass",
+          "prompt": "The designer moves to a clear glass table, and her optical mouse pointer now jumps about or stops. Which reason fits how an optical mouse works?",
+          "hint": "Think about what each image the sensor takes must show for movement to be tracked.",
+          "options": [
+            {
+              "text": "the light passes through the glass, leaving no surface for the sensor",
+              "correct": true
+            },
+            {
+              "text": "the glass absorbs the light, so no images reach the sensor",
+              "correct": false
+            },
+            {
+              "text": "the smooth glass gives the mouse's ball nothing to grip",
+              "correct": false
+            },
+            {
+              "text": "the glass stops the microswitches from closing",
+              "correct": false
+            }
+          ],
+          "explain": "Clear glass lets most of the light pass through, and its smooth surface has almost no texture, so the sensor's images show no detail that moves from one image to the next. Glass doesn't absorb the light, so that reason is wrong. An optical mouse has no ball, and the microswitches are only for the buttons.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the light passes through the glass, leaving no surface for the sensor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "light-scanners",
+      "heading": "Scanners that read reflected light",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At a parcel locker, you hold a code on your phone under a small window and the door clicks open. Barcode scanners, QR code scanners and 2D scanners all use one idea: dark areas reflect less light than pale areas."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-1-reflected-light",
+          "alt": "Block diagram with four boxes. Top left, a box labelled Light source (LED or laser). An arrow labelled light shines on it points right to the top-right box, labelled Barcode, QR code, page or desk surface: dark parts reflect less light. An arrow labelled reflected light points down to the bottom-right box, labelled Light sensor. An arrow labelled electrical signal points left to the bottom-left box, labelled Converted to binary and sent to the CPU.",
+          "caption": "The shared principle. An optical mouse uses it too, with its own LED and the desk as the surface."
+        },
+        {
+          "type": "text",
+          "text": "Barcode scanner. A barcode is a row of black bars and white gaps of different widths that stands for a number. The scanner shines a red light or laser across it, and a light [[sensor|sensor]] measures the reflected light. The white gaps reflect a lot of light and the black bars reflect little."
+        },
+        {
+          "type": "text",
+          "text": "The pattern of reflections is converted into binary, giving the number. The barcode holds a number that identifies the item, not its price or name: the computer looks the number up in a [[database|database]] to find the details. On product barcodes, the last digit is a [[check-digit|check digit]], used to spot a misread ({{lesson:2.2.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-barcode-depot",
+          "question": "Each parcel at a sorting depot has a barcode label. Describe how a barcode scanner reads the barcode into the computer. [4]",
+          "steps": [
+            "The scanner shines a red light or laser across the barcode.",
+            "The white gaps reflect more light than the black bars.",
+            "A light sensor detects the pattern of reflected light.",
+            "The pattern is converted into binary, giving the parcel's number, which is sent to the computer."
+          ],
+          "answer": "The scanner shines a red light or laser across the barcode. The white gaps reflect more light than the black bars. A light sensor detects the pattern of reflected light. The pattern is converted into binary, giving the parcel's number, which is sent to the computer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "light or laser shone across barcode; white gaps reflect more than black bars; sensor detects the pattern; converted to binary and sent",
+            "requires": [
+              [
+                "shines"
+              ],
+              [
+                "reflect"
+              ],
+              [
+                "black bars"
+              ],
+              [
+                "sensor"
+              ],
+              [
+                "binary"
+              ]
+            ],
+            "forbids": [
+              "stores the price",
+              "bars reflect more"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-barcode-dark-bags",
+          "prompt": "The depot starts receiving bags from a shop that prints its barcodes in dark blue on black plastic. The scanner often fails to read them. Why?",
+          "hint": "Think about what the sensor measures, and how much of it comes back from each part of this barcode.",
+          "options": [
+            {
+              "text": "the bars and the gaps reflect similar amounts of light, so the sensor can't tell them apart",
+              "correct": true
+            },
+            {
+              "text": "dark colours reflect more light, so the sensor is dazzled",
+              "correct": false
+            },
+            {
+              "text": "the scanner reads bars by their colour, and it doesn't recognise blue",
+              "correct": false
+            },
+            {
+              "text": "the barcode has no corner squares, so the scanner can't find which way up it is",
+              "correct": false
+            }
+          ],
+          "explain": "The sensor only measures how much light comes back. Dark blue bars on black plastic both reflect little, so there is no clear pattern. Dark colours reflect less light, not more. Corner squares belong to QR codes, not barcodes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bars and the gaps reflect similar amounts of light, so the sensor can't tell them apart"
+          }
+        },
+        {
+          "type": "text",
+          "text": "QR code scanner. A QR (quick response) code is a square grid of black and white squares. It stores data across and down, so it holds far more than a barcode, such as a whole web address. Three large squares in its corners let the scanner find the code's position and angle, so it can be read from any direction."
+        },
+        {
+          "type": "text",
+          "text": "A QR code scanner, or a phone camera with an app, captures an image of the code. Software finds the corner squares, reads the black and white squares as binary and decodes the data, for example opening a web page."
+        },
+        {
+          "type": "check",
+          "id": "check-bike-dock-code",
+          "prompt": "A bike-hire dock must read a code shown on a customer's phone. The code holds a web address of about 60 characters, and customers hold their phones at many different angles. Which code and input device suit the dock best?",
+          "hint": "Compare how much data each code can hold, and how the scanner finds which way round the code is.",
+          "options": [
+            {
+              "text": "a QR code and a QR code scanner",
+              "correct": true
+            },
+            {
+              "text": "a barcode and a barcode scanner",
+              "correct": false
+            },
+            {
+              "text": "a QR code and a 2D scanner",
+              "correct": false
+            },
+            {
+              "text": "a QR code and a barcode scanner",
+              "correct": false
+            }
+          ],
+          "explain": "A barcode stores data in one direction, so it holds a short number, not a 60-character address. A QR code holds far more, and its corner squares let it be read at any angle. A barcode scanner sweeps one line across the bars, so it can't read a QR code's grid; a 2D scanner copies a flat page on its glass, not a code held at an angle.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a QR code and a QR code scanner"
+          }
+        },
+        {
+          "type": "text",
+          "text": "2D scanner. It makes a digital image of a flat document, such as a page or a photo, placed on its glass. A light moves across the document line by line, and mirrors and a lens direct the reflected light onto a sensor. The readings are converted into binary, one value for each pixel."
+        },
+        {
+          "type": "text",
+          "text": "3D scanner. It records the shape of a solid object. A laser or light is moved over or around the object, and sensors measure the distance to thousands of points on its surface. These give its width, height and depth, which are converted into binary and built into a 3D digital model."
+        },
+        {
+          "type": "text",
+          "text": "The model can be changed in CAD (computer-aided design) software or made with a 3D printer ({{lesson:3.2.2}}). Uses include custom-fitted products, medical models and copies of museum objects."
+        },
+        {
+          "type": "example",
+          "id": "ex-3d-scan-foot",
+          "question": "A shop makes custom insoles. It needs a digital model of each customer's foot so that the insole can be designed on a computer. Identify the input device the shop should use, and describe how it captures the shape of the foot. [4]",
+          "steps": [
+            "The device is a 3D scanner.",
+            "A laser or light is moved around the foot.",
+            "Sensors measure the distance to many points on the foot's surface, giving its width, height and depth.",
+            "The measurements are converted into binary and built into a 3D digital model of the foot."
+          ],
+          "answer": "The shop should use a 3D scanner. A laser or light is moved around the foot. Sensors measure the distance to many points on the foot's surface, recording its width, height and depth. The measurements are converted into binary and built into a 3D digital model of the foot.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "3D scanner; laser or light moved around the foot; distance to many points measured; width, height and depth; built into a 3D model",
+            "requires": [
+              [
+                "3D scanner"
+              ],
+              [
+                "laser",
+                "light"
+              ],
+              [
+                "distance"
+              ],
+              [
+                "depth"
+              ],
+              [
+                "model"
+              ]
+            ],
+            "forbids": [
+              "2D scanner"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-letter-scanner",
+          "prompt": "A family history society wants a digital copy of a hand-written letter from 1920 to show on its website. Which input device should it use, and why?",
+          "hint": "Decide what the website has to show, then match it to what each device records.",
+          "options": [
+            {
+              "text": "a 2D scanner, because it makes an image of the flat page",
+              "correct": true
+            },
+            {
+              "text": "a 3D scanner, because it measures the width, height and depth of the page",
+              "correct": false
+            },
+            {
+              "text": "a QR code scanner, because it reads dark marks on a pale background",
+              "correct": false
+            },
+            {
+              "text": "a 2D scanner, because it builds a model of the paper's surface",
+              "correct": false
+            }
+          ],
+          "explain": "A flat page only needs an image, which a 2D scanner makes pixel by pixel. A 3D scanner measures shape, which a flat letter barely has. A QR code scanner also reads dark and pale areas, but it decodes a code; it can't copy a whole page.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 2D scanner, because it makes an image of the flat page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "touch-screens",
+      "heading": "Touch screens: resistive, capacitive and infra-red",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone screen ignores you when you wear winter gloves, yet the screen on a self-service fuel pump may still respond. The difference is how each screen detects a touch."
+        },
+        {
+          "type": "text",
+          "text": "A touch screen is an input layer over a display. It works out the coordinates (the x and y position) of the touch and sends them to the computer, which decides what was touched. You need to know three technologies."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-1-touch-screens",
+          "alt": "Diagram of three rows of boxes, one row for each type of touch screen, all leading to one shared box on the right. Top row: a box labelled Resistive, a finger or stylus presses the flexible top layer, with an arrow right to a box labelled the top layer touches the bottom layer and completes a circuit. Middle row: a box labelled Capacitive, a bare finger touches the glass, with an arrow right to a box labelled the finger draws charge from the electric field, and sensors in the screen measure the change. Bottom row: a box labelled Infra-red, any object touches the screen, with an arrow right to a box labelled the object breaks infra-red beams, and sensors on the edges detect which beams are broken. An arrow from the second box of each row points right to the shared box, labelled the coordinates of the touch are calculated.",
+          "caption": "Each technology detects the touch in its own way, then calculates where it was."
+        },
+        {
+          "type": "text",
+          "text": "Resistive. The screen has two layers with a small gap between them: a flexible top layer and a rigid bottom layer, each with a conductive coating. Pressing the top layer pushes it onto the bottom layer, which completes a circuit so a current flows. The position where the layers meet is calculated from the change in the circuit."
+        },
+        {
+          "type": "text",
+          "text": "Capacitive. A glass layer with a conductive coating holds an electric (electrostatic) field, a small charge spread across the screen. A finger conducts electricity, so touching the glass draws some charge and changes the field at that point. Sensors in the screen measure the change, and the coordinates of the touch are calculated."
+        },
+        {
+          "type": "text",
+          "text": "Infra-red. LEDs along two edges of the screen send a grid of invisible infra-red beams across the surface to sensors on the opposite edges. A finger, a gloved hand or a pen blocks some of the beams. The sensors detect which beams are broken, and the coordinates are calculated from where those beams cross."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-capacitive-kitchen",
+          "question": "A chef follows a recipe on a kitchen tablet and taps Next with a bare finger. The tablet uses capacitive touch screen technology. Describe how the screen registers the chef's touch. [4]",
+          "steps": [
+            "An electric (electrostatic) field is spread across the screen's conductive glass layer.",
+            "Sensors in the screen monitor the field.",
+            "The chef's finger is conductive, so it draws charge and causes a change in the field where it touches.",
+            "The sensors measure the change, and the coordinates of the touch are calculated."
+          ],
+          "answer": "An electric (electrostatic) field is spread across the screen's conductive glass layer. Sensors in the screen monitor the field. The chef's finger is conductive, so touching the glass draws charge and causes a change in the field at that point. The sensors measure the change, and the coordinates of the touch are calculated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "electric field across the screen; sensors in the screen; conductive finger changes the field; change measured and coordinates calculated",
+            "requires": [
+              [
+                "field"
+              ],
+              [
+                "sensors"
+              ],
+              [
+                "conductive"
+              ],
+              [
+                "change"
+              ],
+              [
+                "coordinates"
+              ]
+            ],
+            "forbids": [
+              "pressure",
+              "completes a circuit",
+              "layers touch"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "How they compare:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} & \\text{Resistive} & \\text{Capacitive} & \\text{Infra-red} \\\\ \\hline \\text{Detects} & \\text{pressure} & \\text{a conductive touch} & \\text{broken beams} \\\\ \\text{Ordinary gloves} & \\text{work} & \\text{don't work} & \\text{work} \\\\ \\text{Multi-touch} & \\text{not normally} & \\text{yes} & \\text{yes} \\\\ \\text{Response} & \\text{needs a firm press} & \\text{light touch, quick} & \\text{light touch} \\\\ \\text{Cost to make} & \\text{low} & \\text{higher} & \\text{higher} \\\\ \\text{Picture} & \\text{less clear: extra layers} & \\text{clear} & \\text{clear} \\\\ \\text{Weak point} & \\text{top layer scratches} & \\text{needs a bare finger} & \\text{dirt can block beams} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-recommend-resistive",
+          "question": "A frozen-food warehouse is fitting a touch screen terminal to each of its 40 forklift trucks. Drivers wear thick insulated gloves and tap one button at a time. The company wants to keep the cost of the terminals low. Identify whether resistive or capacitive touch screen technology is more suitable, and explain your choice. [4]",
+          "steps": [
+            "Resistive technology is more suitable.",
+            "A resistive screen detects pressure, so a thick glove works, whereas a capacitive screen needs a conductive touch such as a bare finger.",
+            "Resistive screens are cheaper to manufacture, which keeps the cost of 40 terminals low.",
+            "Resistive screens don't normally support multi-touch, but the drivers only tap one button at a time."
+          ],
+          "answer": "Resistive touch screen technology should be used. A resistive screen detects pressure, so it responds to a driver's thick glove, whereas a capacitive screen needs a conductive touch, such as a bare finger, and does not work through thick gloves. Resistive screens are also cheaper to manufacture, which keeps the cost of 40 terminals low. Their lack of multi-touch does not matter, because the drivers tap one button at a time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "resistive: detects pressure so works with gloves, capacitive needs a conductive touch; cheaper to manufacture; no multi-touch needed",
+            "requires": [
+              [
+                "resistive"
+              ],
+              [
+                "pressure"
+              ],
+              [
+                "glove"
+              ],
+              [
+                "cheaper"
+              ],
+              [
+                "multi-touch"
+              ]
+            ],
+            "forbids": [
+              "capacitive touch screen technology should be used"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ski-lodge-table",
+          "prompt": "A ski lodge fits a large touch table where several visitors plan routes together, dragging maps at the same time. Many keep their ski gloves on. Which touch screen technology suits the table best?",
+          "hint": "Test each technology against both needs: several touches at once, and gloved hands.",
+          "options": [
+            {
+              "text": "infra-red",
+              "correct": true
+            },
+            {
+              "text": "capacitive",
+              "correct": false
+            },
+            {
+              "text": "resistive",
+              "correct": false
+            }
+          ],
+          "explain": "Infra-red detects any object that breaks its beams, gloved or not, and can track several touches at once. Capacitive supports multi-touch but needs a conductive touch, so gloves fail. Resistive works with gloves but normally detects only one touch at a time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "infra-red"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plastic-stylus",
+          "prompt": "A student's cheap plastic stylus does nothing on her tablet's touch screen, but a stylus with a conductive rubber tip works. What type of screen is it, and why?",
+          "hint": "Ask what the two styluses have in common and what is different about them, then match that to how each screen detects a touch.",
+          "options": [
+            {
+              "text": "capacitive, because a conductive tip changes the electric field",
+              "correct": true
+            },
+            {
+              "text": "resistive, because the plastic tip cannot press hard enough to join the layers",
+              "correct": false
+            },
+            {
+              "text": "capacitive, because the plastic tip is too cold for the screen to sense",
+              "correct": false
+            }
+          ],
+          "explain": "Both styluses press the screen, so pressure isn't what matters: a resistive screen would respond to either. The rubber tip conducts, and a conductive touch draws charge from a capacitive screen's field; plastic doesn't conduct. The screen senses charge, not heat.",
+          "verify": {
+            "kind": "choice",
+            "truth": "capacitive, because a conductive tip changes the electric field"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An input device captures data from outside a computer and sends it in, so that it can be converted into binary and processed. It is needed because the CPU can only process digital data, and real-world data such as sound, light and touch is not in that form."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Touch screens: resistive, pressing pushes the flexible top layer onto the bottom layer and completes a circuit; capacitive, a conductive finger changes the electric field, measured by sensors in the screen; infra-red, a touch breaks a grid of infra-red beams. Each then calculates the touch's coordinates."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Resistive screens are cheap and work with gloves but normally have no multi-touch. Capacitive screens have multi-touch, a quick response and a clear picture but need a conductive touch, such as a bare finger. Infra-red screens work with any object and have multi-touch."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Barcode, QR code and 2D scanners and the optical mouse: light reflects off a surface, dark parts reflect less light than pale parts, a light sensor measures the reflected light, and the readings are converted into binary. A barcode holds an item's number, not its price."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Keyboard: a key press completes a circuit, a code for the key's location is sent in binary, and a character map gives its character code. Microphone: sound makes a diaphragm vibrate, giving an analogue signal that an ADC converts to binary. Digital camera: light through the lens falls on an image sensor, one cell per pixel. 3D scanner: measures distances to points on an object to build a 3D model."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming an on-screen keyboard as an input device. It is software shown on the display; the input device is the touch screen.",
+    "Listing a monitor, speaker, printer or actuator as an input device. Each one sends data out of the computer, so it is an output device.",
+    "Writing that the surface absorbs an optical mouse's light. The light must reflect back through the lens to the sensor, or there would be nothing to measure.",
+    "Picking resistive as the more responsive screen because it needs a firm press. Capacitive responds to a light touch and is quicker.",
+    "Saying a barcode stores the price. It stores a number that identifies the item, and the price is looked up in a database.",
+    "Saying a keyboard stores what you type. It only sends a code for each key press to the computer; storage devices keep the data."
+  ],
+  "examTips": [
+    "\"Identify\" input devices built into a device such as a kiosk or smartwatch (Paper 1): name real hardware, such as a touch screen, microphone, camera or button, not an app or an on-screen keyboard.",
+    "\"Describe\" how a device works (Paper 1): give the steps in order, one per sentence, with the key words. For a resistive screen: two layers with a gap, the top layer pressed onto the bottom layer, a circuit completed, the position calculated.",
+    "\"Identify the most suitable\" device or screen and explain your choice (Paper 1): name it first, then tie each reason to a detail of the scenario, such as gloves, the number of touches, cost or the amount of data."
+  ],
+  "readingMinutes": 30
+}

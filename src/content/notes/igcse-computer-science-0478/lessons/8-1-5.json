@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.5",
+  "slug": "string-handling",
+  "title": "String handling",
+  "level": "0478",
+  "topic": 8,
+  "summary": "[[string-handling|String handling]] means working with the characters inside a [[string|string]]. [[pseudocode|Pseudocode]] has four routines for it: LENGTH counts the characters, [[substring|SUBSTRING]] takes out part of the string, and UCASE and LCASE change letters to upper or lower case. Paper 2 asks you to write, trace and correct statements that use them.",
+  "goals": [
+    {
+      "text": "Use LENGTH to count the characters in a string, spaces and punctuation included.",
+      "bullets": [
+        "8.1.5-1"
+      ]
+    },
+    {
+      "text": "Use UCASE and LCASE to change the case of letters, and to compare typed text whatever its case.",
+      "bullets": [
+        "8.1.5-1"
+      ]
+    },
+    {
+      "text": "Use SUBSTRING to extract part of a string, counting from position 1, or from 0 when a question says so.",
+      "bullets": [
+        "8.1.5-1"
+      ]
+    },
+    {
+      "text": "Loop through a string one character at a time to count, check or compare its characters.",
+      "bullets": [
+        "8.1.5-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "7.7",
+    "8.1.1",
+    "8.1.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "string functions pseudocode",
+    "substring pseudocode",
+    "length ucase lcase",
+    "string manipulation igcse",
+    "upper and lower case pseudocode"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-time-type",
+      "prompt": "A program stores a match's kick-off time as `\"19:45\"`. Which data type should the [[variable|variable]] be declared as?",
+      "hint": "Look at what is inside the value, not just the digits.",
+      "options": [
+        {
+          "text": "STRING",
+          "correct": true
+        },
+        {
+          "text": "INTEGER",
+          "correct": false
+        },
+        {
+          "text": "REAL",
+          "correct": false
+        },
+        {
+          "text": "CHAR",
+          "correct": false
+        }
+      ],
+      "explain": "It is several characters in double quotes, including a colon, so it is a STRING. It isn't a number you calculate with, and a [[char|CHAR]] holds one character only. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "STRING"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-for-passes",
+      "prompt": "How many times does the body of `FOR Index ← 3 TO 10` run?",
+      "hint": "List the values the loop variable takes, end value included.",
+      "answer": {
+        "value": 8,
+        "tolerance": 0
+      },
+      "explain": "`Index` takes 3, 4, …, 10: that is $10 - 3 + 1 = 8$ values. Answering 7 leaves out the end value. Revise it in {{lesson:8.1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "10 - 3 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "length-case",
+      "heading": "LENGTH, UCASE and LCASE",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A conference printer fits at most 12 characters on a name badge, and prints them in capitals. The program must count the characters in the name and change its letters to upper case."
+        },
+        {
+          "type": "definition",
+          "term": "string handling",
+          "statement": "Working with the characters of a string using library routines. In pseudocode these are LENGTH (the number of characters), SUBSTRING (part of the string), UCASE and LCASE (a copy in upper or lower case). The first character is position 1 or position 0, depending on the language or the question.",
+          "plain": "Counting, cutting up and changing the case of text."
+        },
+        {
+          "type": "text",
+          "text": "LENGTH. `LENGTH(Text)` returns an INTEGER: the number of characters in the [[string|string]] `Text`. Spaces, digits and punctuation all count. The empty string `\"\"` has length 0."
+        },
+        {
+          "type": "text",
+          "text": "UCASE and LCASE. `UCASE(Text)` returns a copy with every letter in upper case, and `LCASE(Text)` a copy in lower case. Digits, spaces and symbols stay as they are. Both also work on a [[char|CHAR]]: `UCASE('q')` returns `'Q'`."
+        },
+        {
+          "type": "text",
+          "text": "Each routine returns a new value and leaves the [[variable|variable]] unchanged. Output the result, use it in a condition, or store it: `Name ← UCASE(Name)`."
+        },
+        {
+          "type": "code",
+          "id": "code-badge",
+          "pseudocode": "DECLARE BadgeName : STRING\nOUTPUT \"Name for the badge?\"\nINPUT BadgeName\nIF LENGTH(BadgeName) <= 12\n  THEN\n    OUTPUT UCASE(BadgeName)\n  ELSE\n    OUTPUT \"Too long by \", LENGTH(BadgeName) - 12, \" characters\"\nENDIF",
+          "python": "print(\"Name for the badge?\")\nbadge_name = input()\nif len(badge_name) <= 12:\n    print(badge_name.upper())\nelse:\n    print(f\"Too long by {len(badge_name) - 12} characters\")",
+          "caption": "Checks a badge name's length, then prints it in capitals. Python uses `len()`, `.upper()` and `.lower()`."
+        },
+        {
+          "type": "text",
+          "text": "Comparing `LENGTH` with a limit, as this algorithm does, is a [[length-check|length check]] ({{lesson:7.7}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-badge",
+          "question": "The user types `Mei-Ling Ong` into the algorithm above. State what it outputs. [3]",
+          "steps": [
+            "The prompt is output first, then the name is input.",
+            "`LENGTH(BadgeName)` counts every character: 8 in Mei-Ling (the hyphen counts), 1 for the space, and 3 in Ong. That makes 12.",
+            "$12 \\le 12$ is TRUE, so the THEN branch runs.",
+            "`UCASE` changes each letter to a capital. The hyphen and the space are not letters, so they stay as they are."
+          ],
+          "answer": "It outputs: Name for the badge? MEI-LING ONG",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-badge",
+            "input": "Mei-Ling Ong"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-badge-long",
+          "prompt": "This time the user types `Rosa Delgado-Ruiz`. Which shows everything the algorithm outputs?",
+          "hint": "Count every character in the name, then follow the branch the condition picks.",
+          "options": [
+            {
+              "text": "Name for the badge? Too long by 5 characters",
+              "correct": true
+            },
+            {
+              "text": "Name for the badge? Too long by 4 characters",
+              "correct": false
+            },
+            {
+              "text": "Name for the badge? Too long by 3 characters",
+              "correct": false
+            },
+            {
+              "text": "Name for the badge? ROSA DELGADO-RUIZ",
+              "correct": false
+            }
+          ],
+          "explain": "Rosa (4), the space (1), Delgado (7), the hyphen (1) and Ruiz (4) make 17, and $17 - 12 = 5$. Leaving out the space gives 16 and \"4\"; counting letters only gives 15 and \"3\". 17 is more than 12, so the name isn't printed in capitals.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-badge",
+            "input": "Rosa Delgado-Ruiz"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Comparing typed text. `=` compares strings character by character, and 'Y' and 'y' are different characters. So `\"Yes\" = \"yes\"` is FALSE. To accept an answer however it is typed, change the input to one case first, then compare it with a string written in that same case: `IF LCASE(Reply) = \"yes\"`."
+        },
+        {
+          "type": "check",
+          "id": "check-case-compare",
+          "prompt": "A quiz accepts the answer Oslo however it is typed: `oslo`, `OSLO`, `Oslo` or `oSLo`. The input is stored in `Answer`. Which condition is TRUE for all of these?",
+          "hint": "Work out what each side of `=` holds when the user types oslo, then when they type Oslo.",
+          "options": [
+            {
+              "text": "UCASE(Answer) = \"OSLO\"",
+              "correct": true
+            },
+            {
+              "text": "UCASE(Answer) = \"Oslo\"",
+              "correct": false
+            },
+            {
+              "text": "Answer = UCASE(\"oslo\")",
+              "correct": false
+            },
+            {
+              "text": "Answer = \"Oslo\" OR Answer = \"OSLO\"",
+              "correct": false
+            }
+          ],
+          "explain": "`UCASE(Answer)` is \"OSLO\" for every input, and it is compared with \"OSLO\". Comparing it with \"Oslo\" is never TRUE, because the converted input has no lower-case letters. `UCASE(\"oslo\")` converts the wrong side, so only OSLO matches. Listing cases misses oslo and oSLo.",
+          "verify": {
+            "kind": "choice",
+            "truth": "UCASE(Answer) = \"OSLO\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "substring",
+      "heading": "SUBSTRING and character positions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many systems store a date as text in the form year-month-day, such as \"2027-06-18\". A UK web page shows it as 18/06/2027, so the program must cut the string into pieces."
+        },
+        {
+          "type": "definition",
+          "term": "substring",
+          "statement": "Part of a string: characters that sit next to each other in it. `SUBSTRING(Text, Start, Length)` returns the substring of `Text` that begins at position `Start` and is `Length` characters long.",
+          "plain": "A piece cut out of a string."
+        },
+        {
+          "type": "text",
+          "text": "The third value is the length of the [[substring|substring]]: how many characters to take, not where to stop. `SUBSTRING(\"2027-06-18\", 6, 2)` starts at position 6 and takes 2 characters: \"06\"."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-5-date-positions",
+          "alt": "Two rows of ten cells. Both hold the characters of the string 2027-06-18, one per cell, from left to right: 2, 0, 2, 7, hyphen, 0, 6, hyphen, 1, 8. The top row, labelled pseudocode position, has the numbers 1 to 10 written above its cells. The bottom row, labelled Python index, has the numbers 0 to 9 written above the same cells. In both rows the sixth and seventh cells, holding 0 and 6, are highlighted.",
+          "caption": "Count every character, hyphens included. The month starts at position 6 in pseudocode, which is index 5 in Python."
+        },
+        {
+          "type": "text",
+          "text": "Position 1 or position 0. Pseudocode normally counts the first character as position 1, and every question in this lesson does too unless it says otherwise. The syllabus allows either, so an exam question that depends on it usually states which one it uses: read that line before you count."
+        },
+        {
+          "type": "text",
+          "text": "Python counts from 0. `text[a:b]` takes the characters from index a up to, but not including, index b. So `SUBSTRING(Text, Start, Length)` is `text[Start - 1:Start - 1 + Length]` in the Python tabs."
+        },
+        {
+          "type": "code",
+          "id": "code-date",
+          "pseudocode": "DECLARE EventDate : STRING\nDECLARE Year : STRING\nDECLARE Month : STRING\nDECLARE Day : STRING\nEventDate ← \"2027-06-18\"\nYear ← SUBSTRING(EventDate, 1, 4)\nMonth ← SUBSTRING(EventDate, 6, 2)\nDay ← SUBSTRING(EventDate, 9, 2)\nOUTPUT Day, \"/\", Month, \"/\", Year",
+          "python": "event_date = \"2027-06-18\"\nyear = event_date[0:4]\nmonth = event_date[5:7]\nday = event_date[8:10]\nprint(f\"{day}/{month}/{year}\")",
+          "caption": "Rearranges a year-month-day date."
+        },
+        {
+          "type": "example",
+          "id": "ex-date",
+          "question": "State what the algorithm above outputs. [3]",
+          "steps": [
+            "Write the positions under the characters (figure above): 2027 is at positions 1 to 4, a hyphen at 5, 06 at 6 and 7, a hyphen at 8, and 18 at 9 and 10.",
+            "`SUBSTRING(EventDate, 1, 4)` starts at position 1 and takes 4 characters, so `Year` is \"2027\".",
+            "`SUBSTRING(EventDate, 6, 2)` gives \"06\" for `Month`, and `SUBSTRING(EventDate, 9, 2)` gives \"18\" for `Day`. Each is a STRING, so the leading 0 stays.",
+            "OUTPUT joins its values with nothing between them, so the slashes come from the \"/\" strings."
+          ],
+          "answer": "It outputs 18/06/2027.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-date"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-site-start",
+          "prompt": "A web address `\"www.tidepool.org\"` is stored in `Site`, and the first character is position 1. What value of `Start` makes `SUBSTRING(Site, Start, 8)` return \"tidepool\"?",
+          "hint": "Number every character from the left, starting at 1.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "The three w characters are at positions 1 to 3 and the dot is at 4, so the t is at position 5. Answering 4 counts from 0, or forgets the dot.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 1 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plate-zero",
+          "prompt": "A question says that the first character of a string is at position 0. `Plate` holds `\"KX27 PLM\"`. Which statement returns \"PLM\"?",
+          "hint": "Number the characters from 0, the space included, then decide what the third value means.",
+          "options": [
+            {
+              "text": "SUBSTRING(Plate, 5, 3)",
+              "correct": true
+            },
+            {
+              "text": "SUBSTRING(Plate, 6, 3)",
+              "correct": false
+            },
+            {
+              "text": "SUBSTRING(Plate, 5, 7)",
+              "correct": false
+            },
+            {
+              "text": "SUBSTRING(Plate, 4, 3)",
+              "correct": false
+            }
+          ],
+          "explain": "From 0: K 0, X 1, 2 2, 7 3, the space 4, P 5. So PLM starts at 5 and is 3 characters long. Starting at 6 counts from 1. A third value of 7 is the end position, not the number of characters. Starting at 4 takes the space, giving \" PL\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "SUBSTRING(Plate, 5, 3)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Joining routines. Most [[string-handling|string handling]] answers pass one routine's result straight into another. `UCASE(SUBSTRING(Code, 1, 2))` takes the first two characters, then changes them to capitals."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-town",
+          "question": "A delivery app stores each town name with a capital first letter and every other letter in lower case, however the user types it. Write the pseudocode to: output a prompt and input a town name of at least two characters into `Town`; output the name with its first letter in upper case and the rest in lower case. Use SUBSTRING, LENGTH, UCASE and LCASE. The first character is position 1. [5]",
+          "steps": [
+            "Output a prompt, then input the name into `Town`. (1 mark)",
+            "Take the first character with `SUBSTRING(Town, 1, 1)`. (1 mark)",
+            "Take the rest with `SUBSTRING(Town, 2, LENGTH(Town) - 1)`: it starts at position 2, and it is one character shorter than the whole name. (1 mark)",
+            "Apply `UCASE` to the first character and `LCASE` to the rest. (1 mark)",
+            "Output both parts in one OUTPUT statement, which joins them with nothing between. (1 mark)"
+          ],
+          "answer": "The algorithm outputs a prompt and inputs `Town`. It takes the first character with `SUBSTRING(Town, 1, 1)` and the rest with `SUBSTRING(Town, 2, LENGTH(Town) - 1)`. It outputs `UCASE` of the first character and `LCASE` of the rest in one OUTPUT statement. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompt and input; first character with SUBSTRING(Town, 1, 1); rest from position 2 with length LENGTH(Town) - 1; UCASE first, LCASE rest; one OUTPUT",
+            "requires": [
+              [
+                "prompt"
+              ],
+              [
+                "SUBSTRING(Town, 1, 1)"
+              ],
+              [
+                "LENGTH(Town) - 1"
+              ],
+              [
+                "UCASE"
+              ],
+              [
+                "LCASE"
+              ],
+              [
+                "one OUTPUT"
+              ]
+            ],
+            "forbids": [
+              "SUBSTRING(Town, 0",
+              "LENGTH(Town))"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-town",
+          "pseudocode": "DECLARE Town : STRING\nDECLARE Rest : STRING\nOUTPUT \"Enter a town name\"\nINPUT Town\nRest ← SUBSTRING(Town, 2, LENGTH(Town) - 1)\nOUTPUT UCASE(SUBSTRING(Town, 1, 1)), LCASE(Rest)",
+          "python": "print(\"Enter a town name\")\ntown = input()\nrest = town[1:len(town)]\nprint(f\"{town[0:1].upper()}{rest.lower()}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-town-two-words",
+          "prompt": "The user types `sT IVES` into the answer above. Which shows everything it outputs?",
+          "hint": "Work out `Rest` first, then apply each routine to its own part.",
+          "options": [
+            {
+              "text": "Enter a town name St ives",
+              "correct": true
+            },
+            {
+              "text": "Enter a town name St Ives",
+              "correct": false
+            },
+            {
+              "text": "Enter a town name ST IVES",
+              "correct": false
+            }
+          ],
+          "explain": "`Rest` is everything after the first character, \"T IVES\", and `LCASE` makes all of it lower case, the I after the space included. Only the first character of the whole string is changed to a capital, so \"St Ives\" would need more code.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-town",
+            "input": "sT IVES"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ticket-last-three",
+          "prompt": "A ticket code can be any length, but its last three characters always name the station, as in `\"T58203YRK\"`. The code is stored in `Ticket`, and the first character is position 1. Which statement returns the station code for a ticket code of any length?",
+          "hint": "Number the example's characters, then test each statement on a code of a different length.",
+          "options": [
+            {
+              "text": "SUBSTRING(Ticket, LENGTH(Ticket) - 3, 3)",
+              "correct": false
+            },
+            {
+              "text": "SUBSTRING(Ticket, LENGTH(Ticket) - 2, 3)",
+              "correct": true
+            },
+            {
+              "text": "SUBSTRING(Ticket, 7, 3)",
+              "correct": false
+            },
+            {
+              "text": "SUBSTRING(Ticket, 3, LENGTH(Ticket) - 2)",
+              "correct": false
+            }
+          ],
+          "explain": "The example has 9 characters, so YRK is at positions 7, 8 and 9: the start is $9 - 2 = 7$, and `LENGTH(Ticket) - 2` gives the start for any length. Subtracting 3 starts one too early, giving \"3YR\". A fixed 7 works only for 9-character codes. Putting `LENGTH(Ticket) - 2` third swaps the start and the length, giving \"8203YRK\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "SUBSTRING(Ticket, LENGTH(Ticket) - 2, 3)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "each-character",
+      "heading": "Working through a string one character at a time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A word game scores a phrase by its vowels, so the program must look at every character in turn. Loop from position 1 to `LENGTH(Phrase)` and take one character each pass with `SUBSTRING(Phrase, Position, 1)`. The same loop works for a string of any length."
+        },
+        {
+          "type": "code",
+          "id": "code-vowels",
+          "pseudocode": "DECLARE Phrase : STRING\nDECLARE Letter : CHAR\nDECLARE Position : INTEGER\nDECLARE Vowels : INTEGER\nVowels ← 0\nOUTPUT \"Enter a phrase\"\nINPUT Phrase\nFOR Position ← 1 TO LENGTH(Phrase)\n    Letter ← LCASE(SUBSTRING(Phrase, Position, 1))\n    IF Letter = 'a' OR Letter = 'e' OR Letter = 'i' OR Letter = 'o' OR Letter = 'u'\n      THEN\n        Vowels ← Vowels + 1\n    ENDIF\nNEXT Position\nOUTPUT \"Vowels: \", Vowels",
+          "python": "vowels = 0\nprint(\"Enter a phrase\")\nphrase = input()\nfor position in range(len(phrase)):\n    letter = phrase[position].lower()\n    if letter == \"a\" or letter == \"e\" or letter == \"i\" or letter == \"o\" or letter == \"u\":\n        vowels = vowels + 1\nprint(f\"Vowels: {vowels}\")",
+          "caption": "Counts the vowels in a phrase. Python's `range(len(phrase))` gives the indexes 0 to len − 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-vowels",
+          "question": "Complete a [[trace-table|trace table]] for the algorithm above when the user types `Go Up`, and state what it outputs. [4]",
+          "steps": [
+            "`Vowels` is set to 0, the prompt is output, and \"Go Up\" is input. `LENGTH(Phrase)` is 5, the space included, so the loop runs for positions 1 to 5.",
+            "Each pass takes one character and changes it to lower case, so the capital U is tested as 'u'. The space is a character too, so it gets a pass of its own.",
+            "One row per pass: $\\begin{array}{c|c|c|c|c} \\text{Vowels} & \\text{Phrase} & \\text{Position} & \\text{Letter} & \\text{OUTPUT} \\\\ \\hline 0 & \\text{\"Go Up\"} &  &  & \\text{\"Enter a phrase\"} \\\\  &  & 1 & \\text{\"g\"} &  \\\\ 1 &  & 2 & \\text{\"o\"} &  \\\\  &  & 3 & \\text{\" \"} &  \\\\ 2 &  & 4 & \\text{\"u\"} &  \\\\  &  & 5 & \\text{\"p\"} & \\text{\"Vowels: 2\"} \\end{array}$",
+            "After `NEXT Position`, the last OUTPUT runs once."
+          ],
+          "answer": "It outputs: Enter a phrase Vowels: 2",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-vowels",
+            "input": "Go Up"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vowels-output",
+          "prompt": "The user types `Up And Out` into the vowel counter. Which shows everything it outputs?",
+          "hint": "Work through the loop one position at a time, following every line of its body.",
+          "options": [
+            {
+              "text": "Enter a phrase Vowels: 4",
+              "correct": true
+            },
+            {
+              "text": "Enter a phrase Vowels: 1",
+              "correct": false
+            },
+            {
+              "text": "Enter a phrase Vowels: 3",
+              "correct": false
+            }
+          ],
+          "explain": "After `LCASE`, the vowels are u, a, o and u: 4. Skipping the conversion counts only the lower-case u in \"Out\", giving 1. Starting the loop at position 2 misses the first U, giving 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-vowels",
+            "input": "Up And Out"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A palindrome reads the same backwards, like \"level\". To test a word, compare the first character with the last, the second with the second-last, and so on up to the middle."
+        },
+        {
+          "type": "code",
+          "id": "code-palindrome-bug",
+          "pseudocode": "DECLARE Word : STRING\nDECLARE Size : INTEGER\nDECLARE Index : INTEGER\nDECLARE Same : BOOLEAN\nOUTPUT \"Enter a word\"\nINPUT Word\nWord ← LCASE(Word)\nSize ← LENGTH(Word)\nSame ← TRUE\nFOR Index ← 1 TO Size DIV 2\n    IF SUBSTRING(Word, Index, 1) <> SUBSTRING(Word, Size - Index, 1)\n      THEN\n        Same ← FALSE\n    ENDIF\nNEXT Index\nIF Same\n  THEN\n    OUTPUT Word, \" is a palindrome\"\n  ELSE\n    OUTPUT Word, \" is not a palindrome\"\nENDIF",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-palindrome-bug",
+          "prompt": "The algorithm above should say whether a word is a palindrome, but it says \"level\" is not one. Identify the line with the error and the correction that makes it right for every word.",
+          "hint": "Trace the loop for \"level\", writing down which two positions are compared on each pass.",
+          "options": [
+            {
+              "text": "line 11: Size - Index should be Size - Index + 1",
+              "correct": true
+            },
+            {
+              "text": "line 10: Size DIV 2 should be Size MOD 2",
+              "correct": false
+            },
+            {
+              "text": "line 11: <> should be =",
+              "correct": false
+            },
+            {
+              "text": "line 9: Same ← TRUE should be Same ← FALSE",
+              "correct": false
+            }
+          ],
+          "explain": "When `Index` is 1, `Size - Index` is 4, one before the last character, so \"level\" compares l with e and fails. Adding 1 compares position 1 with position 5. MOD gives the remainder, 1, so the loop would make only one pass. Changing `<>` to `=` happens to pass \"level\", but it sets `Same` to FALSE only when a pair matches, so \"lever\" would also be called a palindrome.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 11: Size - Index should be Size - Index + 1"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-palindrome",
+          "pseudocode": "DECLARE Word : STRING\nDECLARE Size : INTEGER\nDECLARE Index : INTEGER\nDECLARE Same : BOOLEAN\nOUTPUT \"Enter a word\"\nINPUT Word\nWord ← LCASE(Word)\nSize ← LENGTH(Word)\nSame ← TRUE\nFOR Index ← 1 TO Size DIV 2\n    IF SUBSTRING(Word, Index, 1) <> SUBSTRING(Word, Size - Index + 1, 1)\n      THEN\n        Same ← FALSE\n    ENDIF\nNEXT Index\nIF Same\n  THEN\n    OUTPUT Word, \" is a palindrome\"\n  ELSE\n    OUTPUT Word, \" is not a palindrome\"\nENDIF",
+          "python": "print(\"Enter a word\")\nword = input()\nword = word.lower()\nsize = len(word)\nsame = True\nfor index in range(1, size // 2 + 1):\n    if word[index - 1] != word[size - index]:\n        same = False\nif same:\n    print(f\"{word} is a palindrome\")\nelse:\n    print(f\"{word} is not a palindrome\")",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-palindrome-run",
+          "prompt": "The user types `Noon` into the corrected algorithm. Which shows everything it outputs?",
+          "hint": "Go through the lines in order, writing down what `Word` holds after each assignment.",
+          "options": [
+            {
+              "text": "Enter a word noon is a palindrome",
+              "correct": true
+            },
+            {
+              "text": "Enter a word Noon is a palindrome",
+              "correct": false
+            },
+            {
+              "text": "Enter a word Noon is not a palindrome",
+              "correct": false
+            },
+            {
+              "text": "Enter a word noon is not a palindrome",
+              "correct": false
+            }
+          ],
+          "explain": "`Word ← LCASE(Word)` stores the lower-case copy back in `Word`, so it compares \"noon\": n with n, then o with o, so `Same` stays TRUE. The output shows `Word` as it now is, in lower case. Without that line, N and n would differ and the word would fail.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-palindrome",
+            "input": "Noon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`SUBSTRING(Text, Start, Length)` returns `Length` characters of `Text`, starting at position `Start`. The third value is the number of characters, not the end position. Pseudocode counts the first character as position 1 unless the question says it is position 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`LENGTH(Text)` returns the number of characters in a string as an INTEGER. Spaces, digits and punctuation count; the empty string has length 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`UCASE` and `LCASE` return a copy of a string or character with its letters in upper or lower case. Other characters are unchanged, and the variable changes only if you assign the result back to it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To compare typed text whatever its case, convert it with UCASE or LCASE first, and compare it with a string written in that same case."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To visit every character of a string whose first character is position 1, loop `FOR Position ← 1 TO LENGTH(Text)` and use `SUBSTRING(Text, Position, 1)` inside the loop."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out spaces or punctuation when counting. LENGTH and SUBSTRING count every character, so one missed space moves every later position by one.",
+    "Writing the end position as the third value. To take positions 6 and 7, write `SUBSTRING(Text, 6, 2)`, not `SUBSTRING(Text, 6, 7)`.",
+    "Starting one position too early, so the result includes a separator such as a hyphen, a symbol or a space before the part you want. Check the first character of your answer.",
+    "Counting from 0 when the question says the first character is position 1, or the other way round. Read which numbering the question uses before you count.",
+    "Writing `UCASE(Name)` and expecting `Name` to change. The routine returns a new string: output it, or assign it with `Name ← UCASE(Name)`."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to extract a word from a given string, write the positions under the characters, spaces included, then write SUBSTRING with the start position and the number of characters.",
+    "If a Paper 2 question says output a string in upper case or give its length, the statement must output the result, such as `OUTPUT UCASE(Text)`. Converting it without OUTPUT doesn't earn the mark.",
+    "In the Paper 2 scenario question, use LENGTH for a length check on an input such as a code, and loop with `SUBSTRING(Text, Position, 1)` when each character must be checked."
+  ],
+  "readingMinutes": 24
+}

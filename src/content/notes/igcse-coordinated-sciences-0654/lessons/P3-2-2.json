@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P3.2.2",
+  "slug": "refraction-of-light",
+  "title": "Refraction of light",
+  "level": "Core",
+  "topic": 34,
+  "summary": "Light changes direction when it crosses from one material into another, because its speed changes. You measure that bending with the [[normal|normal]] and two angles. Extended adds [[refractive-index|refractive index]], the [[critical-angle|critical angle]], [[total-internal-reflection|total internal reflection]] and optical fibres.",
+  "goals": [
+    {
+      "text": "Define [[refraction|refraction]], and label a ray diagram with its normal and the angles of incidence and refraction.",
+      "bullets": [
+        "P3.2.2-1",
+        "P3.2.2-2"
+      ]
+    },
+    {
+      "text": "Describe how a ray of light behaves at the boundary between two materials, including its path through a rectangular block.",
+      "bullets": [
+        "P3.2.2-3"
+      ]
+    },
+    {
+      "text": "Define refractive index as a ratio of two speeds, and calculate with $n = \\frac{\\sin i}{\\sin r}$.",
+      "bullets": [
+        "P3.2.2-4",
+        "P3.2.2-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Define the critical angle and describe total internal reflection with ray diagrams.",
+      "bullets": [
+        "P3.2.2-6",
+        "P3.2.2-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe how optical fibres keep light inside them, and state where they are used.",
+      "bullets": [
+        "P3.2.2-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P3.1",
+    "P3.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "angle of refraction",
+    "light bending in glass",
+    "refractive index",
+    "critical angle",
+    "total internal reflection",
+    "optical fibres"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-head-on-ripples",
+      "prompt": "Straight ripples cross a straight boundary into shallower water, where they travel more slowly. In which case do they carry on in the same direction?",
+      "hint": "Compare when each end of one wavefront reaches the shallow water.",
+      "options": [
+        {
+          "text": "when their wavefronts are parallel to the boundary",
+          "correct": true
+        },
+        {
+          "text": "when their wavefronts meet the boundary at a slant",
+          "correct": false
+        },
+        {
+          "text": "in no case, because slowing down always turns a wave",
+          "correct": false
+        }
+      ],
+      "explain": "Head-on, the whole wavefront slows at the same moment, so no part gets ahead and the direction stays the same. At a slant, one end reaches the shallow water first and slows first, so the wavefront turns. Revise it in {{lesson:P3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "when their wavefronts are parallel to the boundary"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-reflected-ray",
+      "prompt": "A ray strikes a plane mirror with an angle of incidence of $30^\\circ$. Where should you draw the reflected ray?",
+      "hint": "Use the law of [[reflection|reflection]], and remember which line both angles are measured from.",
+      "options": [
+        {
+          "text": "on the other side of the normal, at 30° to it",
+          "correct": true
+        },
+        {
+          "text": "on the other side of the normal, at 60° to it",
+          "correct": false
+        },
+        {
+          "text": "on the same side of the normal, at 30° to it",
+          "correct": false
+        }
+      ],
+      "explain": "By the law of reflection, $r = i = 30^\\circ$, taken from the normal, with the reflected ray on the far side of it. $60^\\circ$ to the normal is $30^\\circ$ to the mirror; the same side would send the ray straight back along its path. Revise it in {{lesson:P3.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "on the other side of the normal, at 30° to it"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "bending",
+      "heading": "Bending at a boundary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Push a pencil into a glass of water and it looks broken at the surface. Light from the lower part has changed direction on its way out of the water. This is [[refraction|refraction]]."
+        },
+        {
+          "type": "definition",
+          "term": "refraction",
+          "statement": "The change in direction of a ray of light as it travels from one medium (material) into another.",
+          "plain": "Light bending as it crosses into a new material."
+        },
+        {
+          "type": "text",
+          "text": "The bending happens because light has a different speed in each material, as you saw for waves in {{lesson:P3.1}}. Light is slower in glass, water and clear plastic than in air."
+        },
+        {
+          "type": "text",
+          "text": "To describe a bend, draw the [[normal|normal]]: a dashed line at $90^\\circ$ to the boundary, through the point where the ray hits it. Both angles are measured from this line, just as for a mirror in {{lesson:P3.2.1}}."
+        },
+        {
+          "type": "definition",
+          "term": "angle of incidence",
+          "statement": "Symbol $i$: the angle measured from the normal to the incident ray, which is the ray arriving at the boundary.",
+          "plain": "How far the arriving ray leans away from the normal."
+        },
+        {
+          "type": "definition",
+          "term": "angle of refraction",
+          "statement": "Symbol $r$: the angle measured from the normal to the refracted ray, which is the ray that has crossed into the new medium.",
+          "plain": "How far the ray leans from the normal once it is in the new material."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-2-ray-terms",
+          "alt": "Light passing through a glass block that sits in air. The block is a wide rectangle. Coming in from the top left, the incident ray strikes the upper face, where a dashed normal stands at right angles to the face; i marks the angle from the normal to the incident ray. In the glass the refracted ray leans nearer the normal, and r marks its smaller angle from the normal. A faint weak reflected ray heads back up and to the right. At the lower face there is another dashed normal; the emergent ray leaves into the air leaning further from that normal, running parallel to the incident ray. Further right, a second ray travels straight down a normal and crosses the block without changing direction.",
+          "caption": "Every angle is measured between a ray and the normal."
+        },
+        {
+          "type": "example",
+          "id": "ex-turn-angle",
+          "question": "A ray of light in air meets the flat top of a clear plastic block with an angle of incidence of $40^\\circ$. As it enters the plastic it bends towards the normal, changing direction by $14^\\circ$. Calculate, in degrees, the angle of refraction and the angle between the refracted ray and the top of the block.",
+          "steps": [
+            "Angles at a boundary are taken from the normal, the dashed line standing square to the surface.",
+            "Bending towards the normal makes the ray's angle to the normal smaller: $r = 40^\\circ - 14^\\circ = 26^\\circ$.",
+            "The surface is at $90^\\circ$ to the normal, so the refracted ray makes $90^\\circ - 26^\\circ = 64^\\circ$ with the top of the block."
+          ],
+          "answer": "$26 \\text{ and } 64$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[40 - 14, 90 - (40 - 14)]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-protractor-reading",
+          "prompt": "A student traces a ray entering a plastic block. With a protractor she finds the incident ray makes $40^\\circ$ with the block's surface, and the refracted ray makes $58^\\circ$ with the surface. What is the angle of refraction?",
+          "hint": "Which line is the angle of refraction measured from?",
+          "options": [
+            {
+              "text": "$32^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$58^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$50^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$18^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "From the normal, $r = 90^\\circ - 58^\\circ = 32^\\circ$. $58^\\circ$ is measured from the surface, $50^\\circ$ is the angle of incidence, and $18^\\circ$ is how far the ray turned.",
+          "verify": {
+            "kind": "angle",
+            "truth": "90 - 58"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slower-faster",
+      "heading": "Slowing down and speeding up",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Slows down (air into glass or water): the ray swings towards the normal, and $r$ ends up smaller than $i$."
+        },
+        {
+          "type": "text",
+          "text": "Speeds up (glass or water into air): the ray swings away from the normal, and $r$ ends up larger than $i$."
+        },
+        {
+          "type": "text",
+          "text": "A ray that arrives along the normal ($i = 0^\\circ$) still changes speed, but it carries straight on. At every boundary a little of the light is also reflected, which is why you see a faint reflection in a shop window."
+        },
+        {
+          "type": "example",
+          "id": "ex-pool-lamp",
+          "question": "A lamp on the floor of a swimming pool shines a narrow beam upwards, at a small angle to the vertical, towards the water surface. Describe what happens to the beam at the surface, and explain why.",
+          "steps": [
+            "Name the two media, say whether the light speeds up or slows down, then give the direction of bending compared with the normal."
+          ],
+          "answer": "The light passes from water into air, where it travels faster. So it speeds up as it crosses the surface. It bends away from the normal, so the angle of refraction is larger than the angle of incidence. A small part of the light is reflected back down into the water.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "water to air; speeds up; bends away from the normal; angle of refraction larger than angle of incidence; some light reflected",
+            "requires": [
+              [
+                "speeds up",
+                "travels faster"
+              ],
+              "away from the normal",
+              [
+                "angle of refraction is larger",
+                "angle of refraction is greater"
+              ],
+              [
+                "reflected back",
+                "reflects back"
+              ]
+            ],
+            "forbids": [
+              "towards the normal",
+              "slows down"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-speed",
+          "prompt": "A ray of light passes at a slant from liquid X into liquid Y. In liquid Y it bends away from the normal. What can you deduce?",
+          "hint": "Link the direction of bending to a change of speed.",
+          "options": [
+            {
+              "text": "light is quicker in liquid Y than in liquid X",
+              "correct": true
+            },
+            {
+              "text": "light is quicker in liquid X than in liquid Y",
+              "correct": false
+            },
+            {
+              "text": "light has the same speed in both liquids",
+              "correct": false
+            },
+            {
+              "text": "the angle of refraction is smaller than the angle of incidence",
+              "correct": false
+            }
+          ],
+          "explain": "Bending away from the normal means the light sped up, so it is quicker in Y. If it were quicker in X, it would slow down and bend towards the normal, with $r$ smaller than $i$. With no change of speed it would not bend at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "light is quicker in liquid Y than in liquid X"
+          }
+        },
+        {
+          "type": "text",
+          "text": "When a ray crosses a rectangular block surrounded by air, the bend at the far face undoes the bend at the first face. The emergent ray leaving the opposite face is parallel to the incident ray, just shifted sideways."
+        },
+        {
+          "type": "check",
+          "id": "check-block-emerge",
+          "prompt": "A ray in air meets the top face of a rectangular glass block with an angle of incidence of $35^\\circ$. Inside the glass it makes $22^\\circ$ with the normal. It leaves through the bottom face into the air. What angle does the emergent ray make with the bottom face of the block?",
+          "hint": "Find the emergent ray's angle to the normal first: the light makes the reverse journey at the bottom.",
+          "options": [
+            {
+              "text": "$55^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$35^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$68^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$22^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "Glass to air reverses air to glass, so the ray bends back out to $35^\\circ$ from the normal, parallel to the incident ray. The face is at $90^\\circ$ to the normal, so the ray makes $90^\\circ - 35^\\circ = 55^\\circ$ with it. $35^\\circ$ is the angle to the normal, $68^\\circ$ is $90^\\circ - 22^\\circ$, the ray inside the glass, and $22^\\circ$ ignores the second bend and the face.",
+          "verify": {
+            "kind": "angle",
+            "truth": "90 - asind((sind(35)/sind(22))*sind(22))"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-results-table",
+          "prompt": "A student shines rays into a block at different angles. For $i = 20^\\circ, 40^\\circ$ and $60^\\circ$ she measures $r = 13^\\circ, 25^\\circ$ and $35^\\circ$. Which conclusion do her results support?",
+          "hint": "Test each claim against every row of the table.",
+          "options": [
+            {
+              "text": "r is smaller than i each time, so the block slows the light down",
+              "correct": true
+            },
+            {
+              "text": "r is smaller than i each time, so the block speeds the light up",
+              "correct": false
+            },
+            {
+              "text": "r rises by 12° each time i rises by 20°, so the steps are equal",
+              "correct": false
+            },
+            {
+              "text": "r doubles whenever i doubles, so r is proportional to i",
+              "correct": false
+            }
+          ],
+          "explain": "Every ray bends towards the normal, which means the light slowed down in the block. The steps are not equal: $r$ rises by $12^\\circ$, then by $10^\\circ$. Proportion fails on the third row: tripling $i$ from $20^\\circ$ would give $39^\\circ$, not $35^\\circ$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "r is smaller than i each time, so the block slows the light down"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Describe\" the path of light through a block: at each face, say whether the light slows down or speeds up and whether it bends towards or away from the normal. Each face earns its own marks."
+        }
+      ]
+    },
+    {
+      "id": "refractive-index",
+      "heading": "Refractive index",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A material that slows light a lot bends it a lot. Its [[refractive-index|refractive index]], $n$, puts a number on this."
+        },
+        {
+          "type": "definition",
+          "term": "refractive index",
+          "statement": "A wave's speed in one region divided by its speed in another. For light going into a material from air (or a vacuum), it is the speed in air divided by the speed in the material.",
+          "plain": "How many times slower light goes in the material than in air."
+        },
+        {
+          "type": "formula",
+          "tex": "n = \\frac{\\text{speed of light in air}}{\\text{speed of light in the material}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Two speeds divide to give a pure number, so $n$ has no unit. Light is slower in any transparent solid or liquid than in air, so $n$ is more than 1: water is about $1.33$ and most glass about $1.5$."
+        },
+        {
+          "type": "text",
+          "text": "The same number links the two angles. Here $i$ is the angle to the normal in air and $r$ the angle to the normal in the material:"
+        },
+        {
+          "type": "formula",
+          "tex": "n = \\frac{\\sin i}{\\sin r}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If the light is leaving the material, the angle in air still goes on top: it is now the angle of refraction."
+        },
+        {
+          "type": "example",
+          "id": "ex-glass-leaving",
+          "question": "A ray of light inside a glass block meets the boundary with the air and passes out. The ray is at $26.0^\\circ$ to the normal in the glass and at $42.0^\\circ$ to the normal in the air. Calculate the refractive index of the glass, to 3 significant figures.",
+          "steps": [
+            "Write the equation: $n = \\frac{\\sin i}{\\sin r}$, with the angle in air on top.",
+            "Here the light is leaving the glass, so the angle in air, $42.0^\\circ$, is the angle of refraction; it still goes on top.",
+            "Substitute the sines, not the angles: $n = \\frac{\\sin 42.0^\\circ}{\\sin 26.0^\\circ} = \\frac{0.6691}{0.4384}$.",
+            "$n = 1.526\\ldots$, which rounds to $1.53$. There is no unit.",
+            "Check: $n$ is more than 1, as it must be; putting the angle in the glass on top would give $0.655$."
+          ],
+          "answer": "$n \\approx 1.53$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "sind(42.0)/sind(26.0)",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rod-n",
+          "prompt": "A short pulse of light takes $2.90 \\times 10^{-9}\\ \\text{s}$ to travel along a glass rod $0.600\\ \\text{m}$ long. Light travels at $3.00 \\times 10^8\\ \\text{m/s}$ in air. Calculate the refractive index of the glass, to 3 significant figures.",
+          "hint": "Find the speed of light in the rod first, then use the speed form of the definition.",
+          "answer": {
+            "value": 1.45,
+            "tolerance": 0
+          },
+          "explain": "Speed in the rod $= \\frac{0.600}{2.90 \\times 10^{-9}} = 2.07 \\times 10^8\\ \\text{m/s}$, so $n = \\frac{3.00 \\times 10^8}{2.07 \\times 10^8} = 1.45$, with no unit. The speeds the other way up give $0.690$, which can't be right because $n$ is more than 1.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.00*10**8/(0.600/(2.90*10**-9))",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plastic-speed",
+          "prompt": "A polycarbonate plastic has a refractive index of $1.58$. Light travels at $3.0 \\times 10^8\\ \\text{m/s}$ in air. What is the speed of light in the plastic, to 2 significant figures?",
+          "hint": "Rearrange the speed form of the definition before you substitute.",
+          "options": [
+            {
+              "text": "$\\approx 1.9 \\times 10^{8}\\ \\text{m/s}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 4.7 \\times 10^{8}\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 3.0 \\times 10^{8}\\ \\text{m/s}$",
+              "correct": false
+            }
+          ],
+          "explain": "Speed in the plastic $= \\frac{3.0 \\times 10^8}{1.58} = 1.9 \\times 10^8\\ \\text{m/s}$. Multiplying by $1.58$ gives $4.7 \\times 10^8\\ \\text{m/s}$, faster than in air, which is impossible; $3.0 \\times 10^8\\ \\text{m/s}$ forgets that the light slows down in the plastic.",
+          "verify": {
+            "kind": "standard-form",
+            "truth": "3.0*10**8/1.58",
+            "sf": 2,
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-water-incidence",
+          "prompt": "Water has a refractive index of $1.33$. A ray from the air must travel through the water at $35^\\circ$ to the normal. At what angle of incidence must it strike the water surface, to 1 decimal place?",
+          "hint": "Rearrange $n = \\frac{\\sin i}{\\sin r}$ for $\\sin i$, then use inverse sine.",
+          "options": [
+            {
+              "text": "$\\approx 49.7^{\\circ}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 46.6^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 25.6^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 40.3^{\\circ}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\sin i = 1.33 \\times \\sin 35^\\circ = 0.763$, so $i = 49.7^\\circ$. Multiplying the angle itself gives $1.33 \\times 35 = 46.6^\\circ$; dividing $\\sin 35^\\circ$ by $1.33$ gives $25.6^\\circ$, smaller than $r$, which can't be right for light that slows down; $40.3^\\circ$ is the angle to the surface.",
+          "verify": {
+            "kind": "angle",
+            "truth": "asind(1.33*sind(35))",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "total-internal-reflection",
+      "heading": "Total internal reflection and optical fibres",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Now send light the other way: from inside glass towards air. At a small angle of incidence most of the light escapes into the air, bent away from the normal. A dim ray is reflected back into the glass."
+        },
+        {
+          "type": "text",
+          "text": "Turn the angle of incidence up and the escaping ray swings closer to the surface and gets dimmer, while the reflected ray gets brighter. At one particular angle of incidence the escaping ray skims along the surface, with an angle of refraction of $90^\\circ$."
+        },
+        {
+          "type": "definition",
+          "term": "critical angle",
+          "statement": "For light inside a material heading towards a boundary where it would speed up, the angle of incidence that gives an angle of refraction of $90^\\circ$. At any larger angle of incidence, all the light is totally internally reflected.",
+          "plain": "The angle of incidence beyond which no light can get out."
+        },
+        {
+          "type": "text",
+          "text": "Above the [[critical-angle|critical angle]], no light gets out. All of it bounces back inside, obeying the law of [[reflection|reflection]]: this is [[total-internal-reflection|total internal reflection]]. It needs two things together: light heading into a medium where it would travel faster, and an angle of incidence greater than the critical angle."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-2-critical-angle",
+          "alt": "Three identical half-disc glass blocks side by side, flat edge uppermost, with air above. In each, a ray aimed along a radius crosses the curved edge unbent and reaches the middle of the flat edge, where a dashed normal stands; i marks the ray's angle from that normal. First block, i less than c: most of the light passes up into the air, leaning further from the normal, while a weak ray goes back down into the glass. Second block, i equal to c: the escaping ray skims the flat edge at 90 degrees to the normal, and some light goes back down into the glass. Third block, i greater than c: nothing leaves, and the whole ray returns into the glass, making the same angle with the normal on the other side. A key says c is the critical angle and the dashed lines are normals.",
+          "caption": "Below the critical angle light escapes; at it, light skims the surface; above it, all the light reflects."
+        },
+        {
+          "type": "example",
+          "id": "ex-resin-range",
+          "question": "A ray travels inside a block of clear resin towards its flat top surface, with air above. It meets the surface at $47^\\circ$ to the normal, and no light leaves through the top. A second ray in the same block meets the surface at $36^\\circ$ to the normal, and most of its light passes out into the air. What can you deduce about the critical angle of the resin? Describe the path of each ray after it meets the surface.",
+          "steps": [
+            "Total internal reflection needs light heading into a medium where it would travel faster (here, resin into air) and an angle of incidence above the critical angle.",
+            "At $47^\\circ$ all the light reflects, so $47^\\circ$ is above the critical angle. At $36^\\circ$ light escapes, so $36^\\circ$ is below it.",
+            "Use the law of reflection for the first ray, and the direction of bending for the second."
+          ],
+          "answer": "The critical angle of the resin lies between $36^\\circ$ and $47^\\circ$. The first ray is totally internally reflected: no light escapes, and it goes back into the resin at $47^\\circ$ to the normal, on the other side of it. The second ray is below the critical angle, so most of it refracts out into the air. Light travels faster in air, so this ray bends away from the normal, making an angle of refraction larger than $36^\\circ$. A weak reflected ray goes back into the resin at $36^\\circ$ to the normal.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "critical angle between 36 and 47 degrees; first ray totally internally reflected at 47 degrees, none escapes; second ray refracts out, bends away from the normal, angle of refraction larger; weak reflection",
+            "requires": [
+              "lies between",
+              "totally internally reflected",
+              "no light escapes",
+              [
+                "back into the resin at 47",
+                "47 to the normal"
+              ],
+              "refracts out",
+              "away from the normal",
+              [
+                "larger than 36",
+                "bigger than 36"
+              ],
+              "weak reflected ray"
+            ],
+            "forbids": [
+              "towards the normal",
+              "smaller than 36",
+              "less than 36"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deduce-critical",
+          "prompt": "Inside a block of dense flint glass, a ray meets the top face at $37^\\circ$ to the normal, and its refracted ray just skims along the face. A second ray in the same block meets that face at $58^\\circ$ to the normal. What happens to the second ray?",
+          "hint": "First work out what the first ray tells you about this glass.",
+          "options": [
+            {
+              "text": "all of it reflects back inside, at 58° to the normal",
+              "correct": true
+            },
+            {
+              "text": "all of it reflects back inside, at 32° to the normal",
+              "correct": false
+            },
+            {
+              "text": "most of it leaves the block, bending away from the normal",
+              "correct": false
+            },
+            {
+              "text": "it skims along the face, like the first ray",
+              "correct": false
+            }
+          ],
+          "explain": "A refracted ray along the face means $37^\\circ$ is the critical angle. $58^\\circ$ is larger, so the light is totally internally reflected, at $58^\\circ$ to the normal. $32^\\circ$ is measured from the face. Light escapes only below $37^\\circ$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all of it reflects back inside, at 58° to the normal"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-air-into-glass",
+          "prompt": "A ray in air hits a glass block with an angle of incidence of $60^\\circ$. The critical angle for this glass is $42^\\circ$. What happens to the ray at the surface?",
+          "hint": "Check which way the light is travelling before you compare angles.",
+          "options": [
+            {
+              "text": "most enters the glass, bending towards the normal",
+              "correct": true
+            },
+            {
+              "text": "all of it reflects back into the air, as 60° is above 42°",
+              "correct": false
+            },
+            {
+              "text": "most enters the glass, bending away from the normal",
+              "correct": false
+            },
+            {
+              "text": "it travels along the surface of the glass",
+              "correct": false
+            }
+          ],
+          "explain": "The light slows down entering glass, so it bends towards the normal. The critical angle only applies to light inside the glass heading out, so $60^\\circ > 42^\\circ$ does not matter here.",
+          "verify": {
+            "kind": "choice",
+            "truth": "most enters the glass, bending towards the normal"
+          }
+        },
+        {
+          "type": "text",
+          "text": "An optical fibre is a hair-thin, bendable thread of highly transparent glass. Light shone into one end strikes the side at more than the critical angle, so none of it refracts out: every reflection is total. The light zig-zags down the fibre and emerges at the far end, even when the fibre curves gently."
+        },
+        {
+          "type": "figure",
+          "id": "P3-2-2-optical-fibre",
+          "alt": "A glass fibre shown as a long, narrow strip between two parallel lines, closed at the left. Labelled light in, a ray slants into the left end, bends slightly there, and then bounces up and down between the two sides along the whole length. One bounce has a dashed normal, and i marks the angle from the normal to the ray. One note says each meeting with the side gives total internal reflection; another says i is above the critical angle, so none of the light gets out.",
+          "caption": "Every reflection at the side is total, so the light stays in the fibre."
+        },
+        {
+          "type": "text",
+          "text": "Common uses: carrying telephone calls, internet data and cable television as pulses of light; endoscopes, which let doctors see inside the body; and decorative fibre-optic lamps."
+        },
+        {
+          "type": "example",
+          "id": "ex-fibre-light",
+          "question": "A doctor looks inside a patient's stomach with an endoscope. Light from a lamp outside the body travels to the tip of the endoscope along a bundle of thin glass fibres that curves gently down the throat. Describe how the light stays inside each fibre round the curves, and state one other common application of optical fibres.",
+          "steps": [
+            "Start with the side of a fibre: is the angle of incidence there above or below the critical angle, and what follows? Then give a use that is not medical."
+          ],
+          "answer": "The light enters one end of each glass fibre. Whenever it strikes the side, the angle of incidence there is greater than the critical angle, because the curves are gentle. As a result, it is totally internally reflected at every bounce, and no light escapes through the side. It zig-zags along the fibre and comes out at the tip inside the patient. Another application is carrying internet data as pulses of light.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "angle of incidence at the side greater than the critical angle; totally internally reflected each time; no light escapes; another use: internet, telephone or cable television signals",
+            "requires": [
+              "greater than the critical angle",
+              "totally internally reflected",
+              [
+                "no light escapes",
+                "none escapes"
+              ],
+              [
+                "internet",
+                "telephone",
+                "television"
+              ]
+            ],
+            "forbids": [
+              "less than the critical angle",
+              "refracted out",
+              "towards the normal"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fibre-bend",
+          "prompt": "Light is travelling along an optical fibre. Which change could make some light leak out through the side?",
+          "hint": "Think about what happens to the angle of incidence at the side.",
+          "options": [
+            {
+              "text": "a bend so sharp that the angle of incidence at the side falls below the critical angle",
+              "correct": true
+            },
+            {
+              "text": "a bend so sharp that the angle of incidence at the side rises above the critical angle",
+              "correct": false
+            },
+            {
+              "text": "a longer fibre, so that the light meets the side many more times",
+              "correct": false
+            }
+          ],
+          "explain": "Light escapes only where its angle of incidence is less than the critical angle, and a tight bend can do that. Above the critical angle the reflection stays total, however many times it happens.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a bend so sharp that the angle of incidence at the side falls below the critical angle"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Describe total internal reflection using a ray diagram\": make the reflected ray's angle to the normal match the incident ray's, leave out any ray escaping the material, and write that $i$ is bigger than the critical angle."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Refraction: the change in direction of light passing from one medium into another. Both $i$ (angle of incidence) and $r$ (angle of refraction) are taken from the normal, the line at $90^\\circ$ to the boundary."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Light that slows down (air into glass or water) bends towards the normal; light that speeds up (glass or water into air) bends away from it. A ray along the normal does not change direction."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A ray crossing a rectangular block surrounded by air comes out of the opposite face parallel to the incident ray; if it went in at an angle, it is also shifted sideways."
+        },
+        {
+          "type": "formula",
+          "tex": "n = \\frac{\\text{speed of light in air}}{\\text{speed of light in the material}} = \\frac{\\sin i}{\\sin r} \\quad (i \\text{ in air},\\ r \\text{ in the material};\\ n \\text{ has no unit})",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Critical angle: for light heading into a medium where it would be faster (such as glass into air), the angle of incidence that gives an angle of refraction of $90^\\circ$. Above it, all the light is totally internally reflected."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Optical fibres trap light by total internal reflection at their sides. Uses: telephone, internet and cable TV signals, endoscopes, decorative lamps."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing a ray straight through a boundary it meets at a slant. It must bend: towards the normal on the way into glass or water, away from it on the way out.",
+    "Getting the direction backwards. For a ray that crosses the boundary at a slant, slowing down means bending towards the normal, so $r$ is smaller than $i$; speeding up means bending away.",
+    "Using an angle measured to the surface. Change it to the angle from the normal by subtracting from $90^\\circ$.",
+    "Extended: dividing the angles instead of their sines in $n = \\frac{\\sin i}{\\sin r}$, or putting the angle in the material on top.",
+    "Extended: expecting total internal reflection for light going from air into glass. It only happens when light heads into a medium where it would be faster, at more than the critical angle."
+  ],
+  "examTips": [
+    "\"Define refraction\": say both parts, a change of direction and light passing from one medium into another.",
+    "Ray diagrams: rule the rays and put arrows on them, draw each normal dashed at $90^\\circ$ to the surface, and mark angles between the ray and the normal.",
+    "Extended: \"Calculate\" the refractive index: write $n = \\frac{\\sin i}{\\sin r}$, substitute the sines of angles to the normal, and give $n$ with no unit."
+  ],
+  "readingMinutes": 27
+}

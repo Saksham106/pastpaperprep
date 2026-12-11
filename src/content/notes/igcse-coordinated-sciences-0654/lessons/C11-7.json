@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C11.7",
+  "slug": "polymers",
+  "title": "Polymers",
+  "level": "Core",
+  "topic": 30,
+  "summary": "Thousands of small [[molecule|molecules]], called [[monomer|monomers]], can bond into one very large molecule: a [[polymer|polymer]]. Poly(ethene) forms when ethene molecules open their [[double-bond|double bonds]] and join into long chains. Extended adds drawing [[repeat-unit|repeat units]], and nylon, a polymer made in a different way.",
+  "goals": [
+    {
+      "text": "Say what polymers and monomers are, and pick out a polymer in a new example.",
+      "bullets": [
+        "C11.7-1"
+      ]
+    },
+    {
+      "text": "Describe how ethene molecules join to form poly(ethene) by [[addition-polymerisation|addition polymerisation]].",
+      "bullets": [
+        "C11.7-2"
+      ]
+    },
+    {
+      "text": "Identify the repeat unit of an addition polymer, draw it from a given monomer, and work back from a polymer to its monomer.",
+      "bullets": [
+        "C11.7-3",
+        "C11.7-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe how addition and [[condensation-polymerisation|condensation polymerisation]] differ.",
+      "bullets": [
+        "C11.7-5"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe and draw nylon as a [[polyamide|polyamide]], and identify its repeat unit.",
+      "bullets": [
+        "C11.7-3",
+        "C11.7-6"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.1",
+    "C11.1",
+    "C11.2",
+    "C11.5"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is a polymer",
+    "monomer and polymer meaning",
+    "how poly(ethene) is made",
+    "addition polymerisation of ethene",
+    "repeat unit of a polymer",
+    "nylon structure",
+    "addition vs condensation polymerisation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pick-unsaturated",
+      "prompt": "Which of these hydrocarbons is [[unsaturated|unsaturated]]?",
+      "hint": "Use the ending of each name to decide which family of hydrocarbons it belongs to.",
+      "options": [
+        {
+          "text": "butane",
+          "correct": false
+        },
+        {
+          "text": "hexene",
+          "correct": true
+        },
+        {
+          "text": "hexane",
+          "correct": false
+        },
+        {
+          "text": "octane",
+          "correct": false
+        }
+      ],
+      "explain": "A name ending in -ene marks an [[alkene|alkene]], whose molecules have a $\\ce{C=C}$ double bond, so hexene is unsaturated. Names ending in -ane are alkanes, with single bonds only. Hexane is the easy one to confuse: one letter apart, but saturated. Revise these in {{lesson:C11.1}} and {{lesson:C11.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "hexene"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ethene-formula",
+      "prompt": "Ethene is the alkene with two carbon atoms. Which is its molecular formula?",
+      "hint": "Draw the two carbons joined as an alkene, then give each carbon enough hydrogens for four bonds.",
+      "options": [
+        {
+          "text": "$\\ce{C2H6}$",
+          "correct": false
+        },
+        {
+          "text": "$\\ce{C2H4}$",
+          "correct": true
+        },
+        {
+          "text": "$\\ce{CH4}$",
+          "correct": false
+        }
+      ],
+      "explain": "Ethene's two carbons share a $\\ce{C=C}$ double bond, so each has room for only two hydrogen atoms: $\\ce{C2H4}$. $\\ce{C2H6}$ is ethane, the alkane with single bonds only, and $\\ce{CH4}$ is methane, with one carbon. Revise it in {{lesson:C11.2}}.",
+      "verify": {
+        "kind": "formula",
+        "truth": "molecular_formula(empirical_formula({\"C\": 2*12, \"H\": 2*2*1}), 2*12 + 2*2*1)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "monomers-polymers",
+      "heading": "Monomers and polymers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Think of a paper-clip chain. Each clip is small, but link thousands of them and you get one very long chain. Plastic bags, nylon rope and the starch in bread are all made of molecules built in this way."
+        },
+        {
+          "type": "definition",
+          "term": "polymer",
+          "statement": "A [[polymer|polymer]] is a very large molecule built from many smaller molecules, the [[monomer|monomers]], bonded to one another.",
+          "plain": "Each monomer is one paper clip; the polymer is the whole chain."
+        },
+        {
+          "type": "text",
+          "text": "The monomers are held together by covalent bonds, so the polymer is a single [[molecule|molecule]], not a heap of separate ones. Many polymers are named \"poly\", meaning many, followed by the monomer's name in brackets: many ethene molecules make poly(ethene)."
+        },
+        {
+          "type": "text",
+          "text": "Living things build polymers too, as you see in biology in {{lesson:B4.1}}: starch, glycogen and cellulose are made from glucose, and proteins from amino acids."
+        },
+        {
+          "type": "check",
+          "id": "check-which-makes-polymer",
+          "prompt": "Which change forms a polymer?",
+          "hint": "For each option ask two things: is the product one molecule, and is it built from many smaller molecules?",
+          "options": [
+            {
+              "text": "millions of water molecules freeze into a block of ice",
+              "correct": false
+            },
+            {
+              "text": "thousands of isoprene molecules bond into one long rubber molecule",
+              "correct": true
+            },
+            {
+              "text": "sodium ions and chloride ions pack together into a large crystal",
+              "correct": false
+            },
+            {
+              "text": "two hydrogen atoms bond together into one hydrogen molecule",
+              "correct": false
+            }
+          ],
+          "explain": "Only the isoprene molecules end up bonded covalently into one very large molecule. Ice is still separate water molecules lying close together, a salt crystal is made of ions rather than molecules, and a hydrogen molecule is built from just two atoms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "thousands of isoprene molecules bond into one long rubber molecule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poly-ethene",
+      "heading": "Making poly(ethene)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ethene, $\\ce{CH2=CH2}$, is the smallest [[alkene|alkene]]. A [[double-bond|double bond]] links its pair of carbons, so ethene is [[unsaturated|unsaturated]]."
+        },
+        {
+          "type": "text",
+          "text": "That double bond is what lets ethene act as a monomer. One of the two bonds in each $\\ce{C=C}$ opens. That leaves every carbon with one free bond, and it reaches across to a carbon from a neighbouring ethene."
+        },
+        {
+          "type": "text",
+          "text": "Repeat this thousands of times and the ethene molecules become one long chain: poly(ethene). The process is called [[addition-polymerisation|addition polymerisation]], because the monomers add on to each other. The finished chain has only single bonds."
+        },
+        {
+          "type": "figure",
+          "id": "C11-7-ethene-chain",
+          "alt": "Ethene molecules joining into poly(ethene). Top: three ethene molecules, added together; each is two carbon atoms linked by a coloured double bond, with two hydrogen atoms on every carbon. Label: ethene molecules, the monomers, each with a C=C double bond. A downward arrow says one bond of each C=C opens and the molecules join. Bottom: a chain of six carbon atoms linked by single bonds, two hydrogen atoms on every carbon, and a bond leaving each end because the chain carries on. Dashed boxes mark each pair of carbons that came from one ethene molecule, and the coloured single bonds between the boxes are labelled as new bonds that link the units. Label: part of one poly(ethene) molecule, the polymer, with only single bonds.",
+          "caption": "Each $\\ce{C=C}$ opens, and new single bonds join the former ethene molecules into one chain."
+        },
+        {
+          "type": "text",
+          "text": "No atoms are lost as the monomers link up: the chain is the one and only product.",
+          "level": "Extended"
+        },
+        {
+          "type": "example",
+          "id": "ex-ethene-not-ethane",
+          "question": "Ethene and ethane both have two carbon atoms in each molecule. Ethene can be made into poly(ethene), but ethane cannot be made into a polymer in this way. Describe how poly(ethene) forms from ethene, naming the type of polymerisation, and explain why ethane cannot take part.",
+          "steps": [
+            "Begin with the bond that ethene has and ethane lacks.",
+            "Say what happens to that bond, and what the molecules then do.",
+            "Name the process, then say what ethane is missing."
+          ],
+          "answer": "Ethene is the monomer. There is a $\\ce{C=C}$ double bond in every ethene molecule. Of its two bonds, one breaks open. Many ethene molecules then bond to each other, forming a long chain. This is addition polymerisation. Ethane is saturated: it has only single bonds, so it has no double bond to open and its molecules have no spare bond for linking.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ethene monomers; C=C double bond opens; molecules bond into a long chain; addition polymerisation; ethane saturated, no double bond to open",
+            "requires": [
+              "monomer",
+              "double bond",
+              [
+                "breaks open",
+                "opens"
+              ],
+              [
+                "bond to each other",
+                "join"
+              ],
+              "long chain",
+              "addition polymerisation",
+              [
+                "ethane is saturated",
+                "only single bonds"
+              ]
+            ],
+            "forbids": [
+              "poly(ethane)",
+              "condensation",
+              "water",
+              "ethane has a double bond"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing poly(ethane), or saying poly(ethene) is made from ethane. The monomer is ethene, the alkene, and the polymer keeps its name even though no double bonds are left."
+        },
+        {
+          "type": "check",
+          "id": "check-chain-section",
+          "prompt": "A student draws part of a poly(ethene) chain as $\\ce{-CH2-CH=CH-CH2-CH=CH-{}}$ and says it must be right, because every carbon atom has four bonds. What is wrong with the drawing?",
+          "hint": "Ask what happens to each $\\ce{C=C}$ as ethene molecules join, and whether anything leaves.",
+          "options": [
+            {
+              "text": "nothing is wrong, as every carbon atom has four bonds",
+              "correct": false
+            },
+            {
+              "text": "its C=C bonds should be single, and every carbon should carry two H atoms",
+              "correct": true
+            },
+            {
+              "text": "its C=C bonds should be single, and those carbons keep one H atom each",
+              "correct": false
+            }
+          ],
+          "explain": "The $\\ce{C=C}$ bonds open as the ethene molecules join, so the chain has single bonds only. No atoms leave, so every chain carbon keeps the two H atoms it had in ethene. Four bonds per carbon is needed but is not enough: the student's chain has lost hydrogen and kept double bonds. Making the bonds single but leaving one H on those carbons gives them only three bonds each.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its C=C bonds should be single, and every carbon should carry two H atoms"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bromine-polymer",
+          "prompt": "A student shakes small pieces of poly(ethene) with orange aqueous bromine. What does she see, and why?",
+          "hint": "Decide which bond aqueous bromine reacts with, then check whether the polymer chain still has it.",
+          "options": [
+            {
+              "text": "it turns colourless, as the chain is made from ethene, which has C=C bonds",
+              "correct": false
+            },
+            {
+              "text": "it stays orange, as no C=C bonds remain in the chain",
+              "correct": true
+            },
+            {
+              "text": "it turns colourless, as poly(ethene) is a hydrocarbon like ethene",
+              "correct": false
+            },
+            {
+              "text": "it stays orange, as polymer molecules do not dissolve in water",
+              "correct": false
+            }
+          ],
+          "explain": "Aqueous bromine loses its colour when it reacts with a $\\ce{C=C}$ bond. Those bonds opened during polymerisation, so the chain is saturated and the bromine stays orange. Being made from ethene doesn't matter: what counts is the bonds the polymer has now. Revise the test in {{lesson:C11.5}}.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stays orange, as no C=C bonds remain in the chain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeat-units",
+      "heading": "Repeat units of addition polymers",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Any alkene can be the monomer for an addition polymer, and so can other molecules with a $\\ce{C=C}$ bond. Each step is an [[addition-reaction|addition reaction]]: a double bond opens and another molecule bonds on."
+        },
+        {
+          "type": "text",
+          "text": "A real chain has thousands of units, so you draw one [[repeat-unit|repeat unit]] instead: the section that repeats along the whole chain. For an addition polymer whose monomer has one $\\ce{C=C}$, each monomer molecule supplies exactly one repeat unit: two carbons of backbone."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the two carbon atoms joined by the $\\ce{C=C}$. Only these two go into the chain."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw them joined by a single bond, and give each one the same atoms or groups it had in the monomer."
+        },
+        {
+          "type": "text",
+          "text": "3. Draw a continuation bond leaving each carbon sideways, to show the chain carries on. Put square brackets across these two bonds and write $n$ after the closing bracket."
+        },
+        {
+          "type": "figure",
+          "id": "C11-7-repeat-unit",
+          "alt": "Drawing the repeat unit of poly(ethene). Left: n, then ethene, two carbon atoms joined by a double bond with two hydrogen atoms on each carbon. An arrow points right to the repeat unit: the same two carbon atoms now joined by a single bond, each still with two hydrogen atoms, and a coloured continuation bond leaving each carbon and passing through a square bracket on each side, with n written after the right-hand bracket.",
+          "caption": "The repeat unit of poly(ethene): the double bond is now single, and the continuation bonds pass through the brackets."
+        },
+        {
+          "type": "text",
+          "text": "To work backwards from a chain, pick out two neighbouring carbon atoms that repeat as a pair. Cut their bonds to the rest of the chain, then make the bond between the pair double again."
+        },
+        {
+          "type": "example",
+          "id": "ex-dichloroethene-unit",
+          "question": "1,1-Dichloroethene, $\\ce{CH2=CCl2}$, forms an addition polymer used in food wrap. A student draws its repeat unit as $-\\left[\\ce{CHCl-CHCl}\\right]_n-$, sharing the two Cl atoms out one per carbon. Explain why this is wrong, then give the correct repeat unit and name the polymer.",
+          "steps": [
+            "Find the two carbons of the $\\ce{C=C}$: one carries two H atoms, the other two Cl atoms.",
+            "Opening the double bond moves no atoms, so each carbon keeps the atoms it had in the monomer.",
+            "Make the double bond single, then finish with a continuation bond from each carbon, a bracket across each one, and $n$."
+          ],
+          "answer": "Opening the double bond moves no atoms, so both Cl atoms stay on the same carbon. A unit with one Cl on each carbon would come from a different monomer, $\\ce{CHCl=CHCl}$. The correct repeat unit has two chain carbons held together by a single bond. One carries two H atoms and the other two Cl atoms, and each has a continuation bond through the brackets: $-\\left[\\ce{CH2-CCl2}\\right]_n-$. The polymer is poly(1,1-dichloroethene).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "atoms keep their places when the C=C opens, so both Cl stay on one carbon; CHCl-CHCl would need CHCl=CHCl; repeat unit CH2-CCl2 with single bond and continuation bonds; poly(1,1-dichloroethene)",
+            "requires": [
+              "moves no atoms",
+              "same carbon",
+              "two chain carbons",
+              "single bond",
+              "two Cl atoms",
+              "continuation bond",
+              "poly(1,1-dichloroethene)"
+            ],
+            "forbids": [
+              "poly(1,1-dichloroethane)",
+              "double bond remains",
+              "the student is right"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-acrylic-monomer",
+          "question": "Acrylic fibres in some jumpers are an addition polymer. Part of the chain is $\\ce{-CH(CN)-CH2-CH(CN)-CH2-CH(CN)-CH2-{}}$, where CN is a group of atoms that stays attached. Asha takes $\\ce{-CH(CN)-CH2-{}}$ as the repeat unit; Ben takes $\\ce{-CH2-CH(CN)-{}}$. Say who is right, and deduce the structural formula of the monomer.",
+          "steps": [
+            "Copy each pair end to end. Each holds one $\\ce{CH2}$ and one $\\ce{CH(CN)}$, so both rebuild the same chain: they just start it at a different point.",
+            "Take either pair, drop its two continuation bonds, then make the bond between its two carbons a $\\ce{C=C}$."
+          ],
+          "answer": "Both are right. Each pair holds one $\\ce{CH2}$ and one $\\ce{CH(CN)}$, and copying either end to end rebuilds the chain, so each is one repeat unit of two chain carbons. Making the bond between the pair double gives the monomer, $\\ce{CH2=CH-CN}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both pairs are one repeat unit (one CH2 and one CH(CN), two chain carbons); monomer CH2=CH-CN",
+            "requires": [
+              "Both are right",
+              "repeat unit",
+              "two chain carbons",
+              "double",
+              "CH2=CH-CN"
+            ],
+            "forbids": [
+              "CH2-CH(CN) is the monomer",
+              "only Ben",
+              "only Asha"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing a branch carbon as part of the backbone. The chain is built only from the two carbons that shared the double bond; a $\\ce{CH3}$ or longer group sits on the side."
+        },
+        {
+          "type": "check",
+          "id": "check-methylpropene-chain",
+          "prompt": "One molecule of poly(methylpropene) is made from $750$ molecules of methylpropene, $\\ce{CH2=C(CH3)2}$. How many carbon atoms are in its main chain?",
+          "hint": "Decide how many carbons each monomer adds to the chain, and where its other carbons end up.",
+          "options": [
+            {
+              "text": "$3000$",
+              "correct": false
+            },
+            {
+              "text": "$1500$",
+              "correct": true
+            },
+            {
+              "text": "$750$",
+              "correct": false
+            },
+            {
+              "text": "$2250$",
+              "correct": false
+            }
+          ],
+          "explain": "Each monomer puts only its two $\\ce{C=C}$ carbons into the chain, so $750 \\times 2 = 1500$. The two $\\ce{CH3}$ groups stay as branches: counting all four carbons gives $3000$, and pulling one $\\ce{CH3}$ into the chain gives $2250$. One carbon per monomer, $750$, would leave gaps in the chain.",
+          "verify": {
+            "kind": "exact",
+            "truth": "750*2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-styrene-formula",
+          "prompt": "Polystyrene foam is an addition polymer. Its repeat unit is $-\\left[\\ce{CH2-CH(C6H5)}\\right]_n-$. What is the molecular formula of the monomer?",
+          "hint": "Compare the atoms in one repeat unit with the atoms in one monomer molecule.",
+          "options": [
+            {
+              "text": "$\\ce{C8H10}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C16H16}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C8H6}$",
+              "correct": false
+            },
+            {
+              "text": "$\\ce{C8H8}$",
+              "correct": true
+            }
+          ],
+          "explain": "Addition polymerisation keeps every atom, so one monomer and one repeat unit have the same formula: $2 + 6 = 8$ carbon atoms and $2 + 1 + 5 = 8$ hydrogen atoms. Remaking the double bond adds and removes no hydrogen, which rules out $\\ce{C8H10}$ and $\\ce{C8H6}$; $\\ce{C16H16}$ counts two units.",
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": (2+6)*12, \"H\": (2+1+5)*1}), (2+6)*12 + (2+1+5)*1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nylon",
+      "heading": "Condensation polymers: nylon",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[condensation-polymerisation|Condensation polymerisation]] works differently. Its monomers need no $\\ce{C=C}$; instead, both ends of every monomer carry a group that can react. Each time two monomers bond, a small molecule, often water, is released."
+        },
+        {
+          "type": "text",
+          "text": "The nylon you need to know is made from two different monomers. One is a dicarboxylic acid, ending in $\\ce{-COOH}$ on both sides. The other is a diamine, ending in $\\ce{-NH2}$ on both sides. The carbon chain between the end groups is often drawn as a block."
+        },
+        {
+          "type": "text",
+          "text": "Where an acid end meets an amine end, the $\\ce{-COOH}$ loses $\\ce{-OH}$ and the $\\ce{-NH2}$ loses an H atom. These leave as water, and the carbon bonds to the nitrogen. The new link, $\\ce{-CO-NH-{}}$, is an amide link, so nylon is a [[polyamide|polyamide]]."
+        },
+        {
+          "type": "figure",
+          "id": "C11-7-nylon",
+          "alt": "Nylon as a block structure. Top: a dicarboxylic acid, drawn as a block labelled acid with COOH on both ends; next to it a diamine, a block labelled amine with NH2 on both ends. An arrow says many molecules join and a water molecule is lost at every link. Bottom: part of a nylon chain with a bond leaving each end. Acid blocks and amine blocks alternate. Every acid block has a carbon at each end with an oxygen double-bonded above it; every amine block has a nitrogen at each end with a hydrogen below it. Each carbon of a C=O is bonded to the nitrogen of an N-H; two of these C=O to N-H groups are boxed and labelled amide link. Square brackets, labelled one repeat unit, enclose one acid block and one amine block with their C=O and N-H groups; the brackets cut the bond at each end, the right-hand one cutting the C to N bond of the next amide link. Caption line: acid and amine units alternate, joined by amide links, CO-NH.",
+          "caption": "Acid and amine units alternate along nylon. One repeat unit holds one of each."
+        },
+        {
+          "type": "text",
+          "text": "Nylon's repeat unit holds one acid unit and one amine unit, with a continuation bond at each end. When you draw nylon, show the $\\ce{C=O}$ and the $\\ce{N-H}$ of every amide link in full."
+        },
+        {
+          "type": "text",
+          "text": "How the two kinds compare: 1. Monomers: addition uses molecules with a $\\ce{C=C}$ bond; condensation uses molecules that can react at both ends, and for nylon these are two different compounds. 2. Products: addition gives the polymer alone; condensation also gives a small molecule at every link. 3. The chain: an addition polymer's backbone is carbon atoms only, while nylon's has amide links in it."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-polymers",
+          "question": "Climbing ropes can be made of nylon, and food bags of poly(ethene). Describe two differences between how nylon forms and how poly(ethene) forms.",
+          "steps": [
+            "Name the type of polymerisation for each.",
+            "Compare the monomers: what each has that lets it join up.",
+            "Compare the products: is anything formed besides the polymer?"
+          ],
+          "answer": "Poly(ethene) forms by addition polymerisation and nylon by condensation polymerisation. Poly(ethene) has one monomer, ethene, with a $\\ce{C=C}$ double bond that opens; nylon has two monomers, a dicarboxylic acid and a diamine, each with a reactive group at both ends. Poly(ethene) is the only product, but water is also formed at every link as nylon forms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "addition vs condensation; ethene with C=C vs dicarboxylic acid and diamine; polymer only vs water also formed",
+            "requires": [
+              "addition polymerisation",
+              "condensation polymerisation",
+              "double bond",
+              [
+                "dicarboxylic acid",
+                "diamine"
+              ],
+              "only product",
+              "water"
+            ],
+            "forbids": [
+              "nylon by addition",
+              "poly(ethene) by condensation",
+              "water is formed as poly(ethene)"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling nylon an addition polymer because its monomers join together. A small molecule, such as water, forms at each link, so nylon is a condensation polymer."
+        },
+        {
+          "type": "check",
+          "id": "check-nylon-repeat",
+          "prompt": "Part of a nylon chain is $\\ce{-CO-(CH2)8-CO-NH-(CH2)4-NH-CO-(CH2)8-CO-NH-(CH2)4-NH-{}}$. Which is one repeat unit?",
+          "hint": "Look for the section that, copied end to end, rebuilds the chain, then check it has no extra atoms at its ends.",
+          "options": [
+            {
+              "text": "–CO–(CH₂)₈–CO–",
+              "correct": false
+            },
+            {
+              "text": "–CO–(CH₂)₈–CO–NH–(CH₂)₄–NH–",
+              "correct": true
+            },
+            {
+              "text": "–CO–NH–",
+              "correct": false
+            },
+            {
+              "text": "HOOC–(CH₂)₈–CO–NH–(CH₂)₄–NH₂",
+              "correct": false
+            }
+          ],
+          "explain": "The chain repeats after one acid unit and one amine unit, so the repeat unit holds one of each. The acid unit alone is only half of it, and $\\ce{-CO-NH-{}}$ is just the link. Writing $\\ce{HOOC-}$ and $\\ce{-NH2}$ at the ends puts back atoms that left as water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "–CO–(CH₂)₈–CO–NH–(CH₂)₄–NH–"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kevlar-monomers",
+          "level": "Extended",
+          "prompt": "Kevlar, used in stab vests, is a polyamide. Part of its chain is $\\ce{-NH-C6H4-NH-CO-C6H4-CO-NH-C6H4-NH-CO-C6H4-CO-{}}$, where $\\ce{C6H4}$ is a ring of carbon and hydrogen atoms that stays unchanged, like a block. Which monomers made it?",
+          "hint": "Cut each amide link, then work out what each piece looked like before it reacted.",
+          "options": [
+            {
+              "text": "–OC–C₆H₄–CO– and –HN–C₆H₄–NH–",
+              "correct": false
+            },
+            {
+              "text": "HOOC–C₆H₄–COOH and H₂N–C₆H₄–NH₂",
+              "correct": true
+            },
+            {
+              "text": "H₂N–C₆H₄–COOH only",
+              "correct": false
+            }
+          ],
+          "explain": "Cutting each $\\ce{-CO-NH-{}}$ link leaves rings with $\\ce{CO}$ at both ends and rings with $\\ce{NH}$ at both ends. Each $\\ce{CO}$ gets back its $\\ce{-OH}$ and each $\\ce{NH}$ its H, giving a dicarboxylic acid and a diamine. Stopping at the bare pieces forgets the water lost at every link. $\\ce{H2N-C6H4-COOH}$ would put one $\\ce{NH}$ and one $\\ce{CO}$ on every ring.",
+          "verify": {
+            "kind": "choice",
+            "truth": "HOOC–C₆H₄–COOH and H₂N–C₆H₄–NH₂"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-condensation-sign",
+          "prompt": "In a demonstration, a diamine reacts with a compound that has a $\\ce{-COCl}$ group at each end. A nylon thread forms, and hydrogen chloride is given off at every new link. Which fact shows that this is condensation polymerisation?",
+          "hint": "Pick the fact that is true here but never true of addition polymerisation.",
+          "options": [
+            {
+              "text": "the product is a long chain of many units",
+              "correct": false
+            },
+            {
+              "text": "the two monomers are different compounds",
+              "correct": false
+            },
+            {
+              "text": "the reaction releases a small molecule at each new link",
+              "correct": true
+            },
+            {
+              "text": "the monomers have double bonds that open",
+              "correct": false
+            }
+          ],
+          "explain": "A second product at every link, here hydrogen chloride rather than water, is what marks condensation. Both kinds of polymerisation make long chains, and two different monomers don't prove it on their own. Neither monomer here has a $\\ce{C=C}$ bond to open.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reaction releases a small molecule at each new link"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Polymer: one very large molecule built when many small molecules, the monomers, bond to one another.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Poly(ethene): one bond of the $\\ce{C=C}$ in each ethene molecule opens, and many ethene molecules join into a long chain with only single bonds. This is addition polymerisation.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Drawing an addition polymer's repeat unit: take the pair of carbons that shared the monomer's $\\ce{C=C}$, link them with one single bond, keep every other atom in place, then add a continuation bond through a bracket on each side and $n$ after.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Addition polymerisation: monomers with a $\\ce{C=C}$ bond, and the polymer is the only product. Condensation polymerisation: each monomer can react at both ends, and a small molecule such as water forms at every link.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Nylon is a polyamide: along the chain, a dicarboxylic acid unit, then a diamine unit, and so on, each linked to the next by an amide link, $\\ce{-CO-NH-{}}$. One repeat unit holds one unit of each.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up the two words. The small molecules that join are the monomers; the one large molecule they build is the polymer.",
+    "Leaving a double bond in the poly(ethene) chain. Once the monomers have joined, every carbon–carbon bond in the chain is single.",
+    "Extended: leaving out the continuation bonds or the $n$ when drawing a repeat unit. Without them the drawing shows one small molecule, not part of a chain.",
+    "Extended: leaving $\\ce{-OH}$ on an acid end or an extra H on an amine end inside a nylon chain. Those atoms left as water when each link formed."
+  ],
+  "examTips": [
+    "\"Describe\" the formation of poly(ethene) with four points: ethene is the monomer, it has a $\\ce{C=C}$ bond, one bond of it opens so that thousands of molecules link up as one long chain, and the process is addition polymerisation.",
+    "Extended: when you \"deduce\" a monomer from an addition polymer, check that it has exactly the atoms of one repeat unit, with the bond between the two chain carbons made double again.",
+    "Extended: when asked how the two kinds of polymerisation differ, write each point as a pair, one half for each type: \"addition gives only the polymer; condensation also gives a small molecule, such as water\"."
+  ],
+  "readingMinutes": 23
+}

@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "11.2",
+  "slug": "factorial-and-arrangement-notation",
+  "title": "Factorial and arrangement notation",
+  "level": "0606",
+  "topic": 11,
+  "summary": "$n!$, read “$n$ [[factorial|factorial]]”, is $n \\times (n - 1) \\times \\dots \\times 2 \\times 1$: the number of ways to put $n$ different items in a line, with $0! = 1$. With it, the number of [[permutation|permutations]] of $r$ items from $n$ is ${}^{n}\\mathrm{P}_{r} = \\frac{n!}{(n - r)!}$ and the number of [[combination|combinations]] is ${}^{n}\\mathrm{C}_{r} = \\frac{n!}{r!\\,(n - r)!}$. Exam questions use these to work out counts by hand and to solve equations for $n$ or $r$.",
+  "goals": [
+    {
+      "text": "Use $n!$ notation, write a larger factorial as a product ending in a smaller one, and cancel factorials by hand.",
+      "bullets": [
+        "11.2-s1"
+      ]
+    },
+    {
+      "text": "Know that $0! = 1$, explain why, and use it for arrangements of all the items and selections of none or all of them.",
+      "bullets": [
+        "11.2-n1",
+        "11.2-s1"
+      ]
+    },
+    {
+      "text": "Write ${}^n\\mathrm{P}_r$ and ${}^n\\mathrm{C}_r$ (also written $\\binom{n}{r}$) with factorials, work them out without a calculator, and use ${}^n\\mathrm{C}_r = {}^n\\mathrm{C}_{n - r}$.",
+      "bullets": [
+        "11.2-s1"
+      ]
+    },
+    {
+      "text": "Solve equations for $n$ or $r$, and show results, by writing each count with factorials.",
+      "bullets": [
+        "11.2-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "11.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "factorial notation",
+    "nPr formula",
+    "nCr formula",
+    "zero factorial",
+    "find n from nCr",
+    "n choose r"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ordered-roles",
+      "prompt": "A club of 9 members elects a president, a secretary and a treasurer: three different people. In how many ways can this be done?",
+      "hint": "Fill the three posts one at a time.",
+      "answer": {
+        "value": 504,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "9*8*7",
+        "dp": 0
+      },
+      "explain": "The posts are different, so order matters: 9 choices for president, then 8, then 7, giving $9 \\times 8 \\times 7 = 504$. Revise it in {{lesson:11.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-flavour-pairs",
+      "prompt": "A shop sells 7 ice-cream flavours. A cone has 2 different flavours, and their order doesn't matter. How many different cones are possible?",
+      "hint": "Count ordered pairs first, then ask how many times each cone was counted.",
+      "answer": {
+        "value": 21,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "binomial(7, 2)",
+        "dp": 0
+      },
+      "explain": "In order there are $7 \\times 6 = 42$ pairs. Each cone appears twice in that count, so there are $42 \\div 2 = 21$ cones. Revise it in {{lesson:11.1}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "factorial",
+      "heading": "Factorial notation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:11.1}} you counted orders by multiplying down: 4 different books stand in a row in $4 \\times 3 \\times 2 \\times 1 = 24$ ways. Products like this appear in every counting question, so they get a short name."
+        },
+        {
+          "type": "definition",
+          "term": "Factorial",
+          "statement": "For a positive integer $n$, $n$ [[factorial|factorial]] is $n! = n \\times (n - 1) \\times (n - 2) \\times \\dots \\times 2 \\times 1$.",
+          "plain": "$n!$ is the number of ways to put $n$ different items in a line."
+        },
+        {
+          "type": "text",
+          "text": "Factorials grow fast: $5! = 120$, $8! = 40\\,320$ and $10! = 3\\,628\\,800$. So on Paper 1 never multiply out a big factorial. Cancel first."
+        },
+        {
+          "type": "result",
+          "statement": "For every integer $n \\geqslant 2$, $n! = n \\times (n - 1)!$. In the same way $n! = n(n - 1) \\times (n - 2)!$ for $n \\geqslant 3$, and so on: you can write a larger factorial as a product that ends in a smaller one.",
+          "why": "$n!$ is $n$ times the product of every whole number from $n - 1$ down to 1, and that product is $(n - 1)!$."
+        },
+        {
+          "type": "example",
+          "id": "ex-factorial-cancel",
+          "question": "Without a calculator, (a) work out $\\frac{12!}{9!}$, (b) simplify $\\frac{(n + 2)!}{n!}$, where $n$ is a positive integer.",
+          "steps": [
+            "(a) Write the larger factorial so that it ends in the smaller one: $12! = 12 \\times 11 \\times 10 \\times 9!$.",
+            "Cancel $9!$: $\\frac{12 \\times 11 \\times 10 \\times 9!}{9!} = 12 \\times 11 \\times 10 = 1320$.",
+            "(b) Do the same with letters. Counting down from $n + 2$: $(n + 2)! = (n + 2)(n + 1) \\times n!$.",
+            "Cancel $n!$: $\\frac{(n + 2)(n + 1)\\,n!}{n!} = (n + 2)(n + 1)$.",
+            "Check (b) with $n = 3$: $\\frac{5!}{3!} = \\frac{120}{6} = 20$, and $(3 + 2)(3 + 1) = 20$."
+          ],
+          "answer": "(a) $1320$ (b) $(n + 2)(n + 1)$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Cancelling $\\frac{12!}{9!}$ to $\\frac{12}{9}$ or to $3!$. Factorials don't divide like that: what is left is the three factors $12 \\times 11 \\times 10$."
+        },
+        {
+          "type": "check",
+          "id": "check-factorial-difference",
+          "prompt": "Simplify $\\frac{(n + 1)! - n!}{(n - 1)!}$, where $n$ is a positive integer.",
+          "hint": "Write each factorial on the top as a product ending in $(n - 1)!$, then cancel.",
+          "options": [
+            {
+              "text": "$n^2 + 2n$",
+              "correct": false
+            },
+            {
+              "text": "$n^2$",
+              "correct": true
+            },
+            {
+              "text": "$n^2 + n - 1$",
+              "correct": false
+            },
+            {
+              "text": "$2n$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "combsimp((factorial(n + 1) - factorial(n))/factorial(n - 1))"
+          },
+          "explain": "$(n + 1)! = (n + 1)n \\times (n - 1)!$ and $n! = n \\times (n - 1)!$, so the fraction is $n(n + 1) - n = n^2$. $n^2 + 2n$ adds the $n$ instead of subtracting it. $n^2 + n - 1$ takes $\\frac{n!}{(n - 1)!}$ as 1 instead of $n$, and $2n$ takes it as $n(n - 1)$."
+        }
+      ]
+    },
+    {
+      "id": "formulas",
+      "heading": "Formulas for permutations and combinations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:11.1}} you counted [[permutation|permutations]] of $r$ items from $n$ by filling places: $n \\times (n - 1) \\times \\dots$, with $r$ factors. Factorials turn that product into one short formula."
+        },
+        {
+          "type": "text",
+          "text": "Take 3 items from 8: $8 \\times 7 \\times 6$ ways. Multiply top and bottom by the missing factors, $5!$: $8 \\times 7 \\times 6 = \\frac{8 \\times 7 \\times 6 \\times 5!}{5!} = \\frac{8!}{5!}$. The bottom is $(8 - 3)!$."
+        },
+        {
+          "type": "formula",
+          "tex": "{}^{n}\\mathrm{P}_{r} = \\frac{n!}{(n - r)!}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here ${}^{n}\\mathrm{P}_{r}$ is the [[npr|number of permutations]] of $r$ items from $n$ different items, for whole numbers $0 \\leqslant r \\leqslant n$. Each selection of $r$ items has $r!$ orders, so dividing by $r!$ gives the number of [[combination|combinations]]."
+        },
+        {
+          "type": "formula",
+          "tex": "{}^{n}\\mathrm{C}_{r} = \\binom{n}{r} = \\frac{n!}{r!\\,(n - r)!}",
+          "tag": "booklet",
+          "bookletId": "binomial"
+        },
+        {
+          "type": "text",
+          "text": "Papers write both ${}^{n}\\mathrm{C}_{r}$ and $\\binom{n}{r}$ for the [[ncr|number of combinations]]; they mean the same number. The List of formulas prints $\\binom{n}{r} = \\frac{n!}{(n - r)!\\,r!}$ as part of the binomial theorem, but not the ${}^{n}\\mathrm{P}_{r}$ formula, so learn that one."
+        },
+        {
+          "type": "text",
+          "text": "Now put $r = n$ into the permutation formula. All $n$ items in a line can be ordered in $n!$ ways, so ${}^{n}\\mathrm{P}_{n} = \\frac{n!}{0!}$ must equal $n!$. That only works if $0! = 1$."
+        },
+        {
+          "type": "result",
+          "statement": "$0! = 1$. With it, $n! = n \\times (n - 1)!$ holds for every positive integer $n$, ${}^{n}\\mathrm{P}_{n} = n!$, and ${}^{n}\\mathrm{C}_{0} = {}^{n}\\mathrm{C}_{n} = 1$.",
+          "why": "Put $n = 1$ into $n! = n \\times (n - 1)!$: $1 = 1 \\times 0!$, so $0! = 1$. In words: there is one way to choose nothing, and one way to choose everything."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 your calculator has keys for ${}^{n}\\mathrm{P}_{r}$ and ${}^{n}\\mathrm{C}_{r}$. On Paper 1 you work them out by cancelling, as below."
+        },
+        {
+          "type": "example",
+          "id": "ex-hand-values",
+          "question": "Without a calculator, work out (a) ${}^{9}\\mathrm{P}_{4}$, (b) ${}^{12}\\mathrm{C}_{3}$, (c) ${}^{5}\\mathrm{P}_{5}$.",
+          "steps": [
+            "(a) ${}^{9}\\mathrm{P}_{4} = \\frac{9!}{5!}$. Cancel $5!$ to leave four factors: $9 \\times 8 \\times 7 \\times 6 = 3024$.",
+            "(b) ${}^{12}\\mathrm{C}_{3} = \\frac{12!}{3!\\,9!}$. Cancel $9!$: $\\frac{12 \\times 11 \\times 10}{3 \\times 2 \\times 1}$.",
+            "Cancel before multiplying: $\\frac{12}{3 \\times 2} = 2$, so this is $2 \\times 11 \\times 10 = 220$.",
+            "(c) ${}^{5}\\mathrm{P}_{5} = \\frac{5!}{0!} = \\frac{120}{1} = 120$. Arranging all 5 items gives $5!$, as it should."
+          ],
+          "answer": "(a) $3024$ (b) $220$ (c) $120$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-perm-ratio",
+          "prompt": "Without a calculator, work out ${}^{10}\\mathrm{P}_{10} \\div {}^{10}\\mathrm{P}_{9}$.",
+          "hint": "Write each one with the formula $\\frac{n!}{(n - r)!}$ before you divide.",
+          "options": [
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{10}$",
+              "correct": false
+            },
+            {
+              "text": "$1$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "ff(10, 10)/ff(10, 9)"
+          },
+          "explain": "${}^{10}\\mathrm{P}_{10} = \\frac{10!}{0!} = 10!$ and ${}^{10}\\mathrm{P}_{9} = \\frac{10!}{1!} = 10!$, so the answer is $1$: once 9 items are placed, the last one has only one place left. $10$ takes ${}^{10}\\mathrm{P}_{9}$ as $9!$. $\\frac{1}{10}$ puts $r!$ on the bottom instead of $(n - r)!$, giving $\\frac{10!}{10!} \\div \\frac{10!}{9!}$."
+        },
+        {
+          "type": "result",
+          "statement": "${}^{n}\\mathrm{C}_{r} = {}^{n}\\mathrm{C}_{n - r}$ for whole numbers $0 \\leqslant r \\leqslant n$.",
+          "why": "Swapping $r$ and $n - r$ in $\\frac{n!}{r!\\,(n - r)!}$ gives the same fraction. Choosing the $r$ items to take is the same as choosing the $n - r$ items to leave."
+        },
+        {
+          "type": "check",
+          "id": "check-symmetry-value",
+          "prompt": "Without a calculator, work out ${}^{20}\\mathrm{C}_{17}$. Give your answer as an exact integer.",
+          "hint": "Rewrite it with a smaller lower number first.",
+          "answer": {
+            "value": 1140,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "binomial(20, 17)",
+            "dp": 0
+          },
+          "explain": "${}^{20}\\mathrm{C}_{17} = {}^{20}\\mathrm{C}_{3} = \\frac{20 \\times 19 \\times 18}{3 \\times 2 \\times 1} = 20 \\times 19 \\times 3 = 1140$. Working with $17!$ on the bottom gives the same value, but with far more cancelling."
+        }
+      ]
+    },
+    {
+      "id": "solve-n",
+      "heading": "Solving equations for n",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many questions give a link between two counts and ask for $n$. The method is the same each time."
+        },
+        {
+          "type": "text",
+          "text": "1. Write each count with its factorial formula."
+        },
+        {
+          "type": "text",
+          "text": "2. Cancel, writing each larger factorial as a product ending in the smaller one, number factorials too ($4! = 4 \\times 3!$). Small $r$ gives short products: ${}^{n}\\mathrm{C}_{2} = \\frac{n(n - 1)}{2}$ and ${}^{n}\\mathrm{P}_{3} = n(n - 1)(n - 2)$."
+        },
+        {
+          "type": "text",
+          "text": "3. Solve the equation that is left."
+        },
+        {
+          "type": "text",
+          "text": "4. Keep only whole numbers for which every top number is at least its lower number. $n$ counts items, so a negative or fractional root is rejected."
+        },
+        {
+          "type": "example",
+          "id": "ex-solve-n",
+          "question": "Find $n$, given that ${}^{n}\\mathrm{P}_{2} + {}^{n}\\mathrm{C}_{2} = 63$.",
+          "steps": [
+            "Write both with factorials: ${}^{n}\\mathrm{P}_{2} = \\frac{n!}{(n - 2)!} = n(n - 1)$ and ${}^{n}\\mathrm{C}_{2} = \\frac{n!}{2!\\,(n - 2)!} = \\frac{n(n - 1)}{2}$.",
+            "Add: $n(n - 1) + \\frac{n(n - 1)}{2} = \\frac{3n(n - 1)}{2}$, so $\\frac{3n(n - 1)}{2} = 63$.",
+            "Multiply both sides by $\\frac{2}{3}$: $n(n - 1) = 42$, so $n^2 - n - 42 = 0$.",
+            "Factorise: $(n - 7)(n + 6) = 0$, so $n = 7$ or $n = -6$.",
+            "$n$ is a number of items, so reject $-6$. Check: ${}^{7}\\mathrm{P}_{2} + {}^{7}\\mathrm{C}_{2} = 42 + 21 = 63$."
+          ],
+          "answer": "$n = 7$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(expand_func(ff(n, 2) + binomial(n, 2)), 63), n, S.Naturals)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-double-n",
+          "prompt": "Given that ${}^{2n}\\mathrm{C}_{2} - {}^{n}\\mathrm{C}_{2} = 117$, find $n$. Give your answer as an exact integer.",
+          "hint": "Use the formula for ${}^{n}\\mathrm{C}_{2}$ with $2n$ in place of $n$ everywhere.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq(expand_func(binomial(2*n, 2) - binomial(n, 2)), 117), n, S.Naturals).args[0]",
+            "dp": 0
+          },
+          "explain": "${}^{2n}\\mathrm{C}_{2} = \\frac{2n(2n - 1)}{2} = n(2n - 1)$, so $n(2n - 1) - \\frac{n(n - 1)}{2} = 117$. Multiply by 2: $3n^2 - n - 234 = 0$, so $(n - 9)(3n + 26) = 0$. Reject $-\\frac{26}{3}$: $n = 9$. Taking ${}^{2n}\\mathrm{C}_{2}$ as $2 \\times {}^{n}\\mathrm{C}_{2}$ gives ${}^{n}\\mathrm{C}_{2} = 117$, which has no whole-number solution."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-hence",
+          "question": "(a) Show that ${}^{n+3}\\mathrm{P}_{2} - {}^{n}\\mathrm{P}_{2} = 6n + 6$ for every integer $n \\geqslant 2$. (b) Hence find $n$ such that ${}^{n+3}\\mathrm{P}_{2} - {}^{n}\\mathrm{P}_{2} = 90$.",
+          "steps": [
+            "(a) Start from the left-hand side and write each term with factorials: ${}^{n+3}\\mathrm{P}_{2} = \\frac{(n + 3)!}{(n + 1)!}$ and ${}^{n}\\mathrm{P}_{2} = \\frac{n!}{(n - 2)!}$.",
+            "Cancel, using $(n + 3)! = (n + 3)(n + 2) \\times (n + 1)!$ and $n! = n(n - 1) \\times (n - 2)!$. So the left-hand side is $(n + 3)(n + 2) - n(n - 1)$.",
+            "Expand, keeping a bracket round the second product so both of its signs change: $(n^2 + 5n + 6) - (n^2 - n) = n^2 + 5n + 6 - n^2 + n$.",
+            "Collect terms: $6n + 6$, which is the right-hand side.",
+            "(b) “Hence” means use part (a): $6n + 6 = 90$, so $6n = 84$ and $n = 14$. Check: ${}^{17}\\mathrm{P}_{2} - {}^{14}\\mathrm{P}_{2} = 272 - 182 = 90$."
+          ],
+          "answer": "(a) ${}^{n+3}\\mathrm{P}_{2} - {}^{n}\\mathrm{P}_{2} = 6n + 6$ (b) $n = 14$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “show that”, the result is printed, so the marks are for the working. Write each term with factorials, show each cancellation and the expanded brackets, and end on the given expression."
+        },
+        {
+          "type": "check",
+          "id": "check-mixed-lower",
+          "prompt": "Given that ${}^{n+1}\\mathrm{P}_{4} = 84 \\times {}^{n}\\mathrm{C}_{3}$, find $n$. Give your answer as an exact integer.",
+          "hint": "Write each side as a short product, then divide both sides by the factors they share.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "solveset(Eq(expand_func(ff(n + 1, 4)), 84*expand_func(binomial(n, 3))), n, Interval(3, oo)).args[0]",
+            "dp": 0
+          },
+          "explain": "${}^{n+1}\\mathrm{P}_{4} = (n + 1)n(n - 1)(n - 2)$ and ${}^{n}\\mathrm{C}_{3} = \\frac{n(n - 1)(n - 2)}{3!}$. As $n \\geqslant 3$, $n(n - 1)(n - 2) \\neq 0$, so divide by it: $n + 1 = \\frac{84}{6} = 14$, so $n = 13$. Leaving out the $3!$ gives $n + 1 = 84$, so $n = 83$."
+        }
+      ]
+    },
+    {
+      "id": "find-r",
+      "heading": "Finding r",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When $n$ is known and $r$ is not, two tools help: the product the formula stands for, and ${}^{n}\\mathrm{C}_{r} = {}^{n}\\mathrm{C}_{n - r}$."
+        },
+        {
+          "type": "result",
+          "statement": "If ${}^{n}\\mathrm{C}_{a} = {}^{n}\\mathrm{C}_{b}$, where $a$ and $b$ are whole numbers from 0 to $n$, then $a = b$ or $a + b = n$.",
+          "why": "Along the row ${}^{n}\\mathrm{C}_{0}, {}^{n}\\mathrm{C}_{1}, \\dots, {}^{n}\\mathrm{C}_{n}$ the values rise to the middle and then fall back in the same steps, so a value appears only at $r$ and at $n - r$."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-r",
+          "question": "Find every value of $r$ for which ${}^{16}\\mathrm{C}_{r} = {}^{16}\\mathrm{C}_{2r - 2}$.",
+          "steps": [
+            "Both lower numbers must be whole numbers from 0 to 16. $0 \\leqslant 2r - 2 \\leqslant 16$ gives $1 \\leqslant r \\leqslant 9$.",
+            "Case 1, the lower numbers are equal: $r = 2r - 2$, so $r = 2$.",
+            "Case 2, the lower numbers add to 16: $r + (2r - 2) = 16$, so $3r = 18$ and $r = 6$.",
+            "Check: $r = 2$ gives ${}^{16}\\mathrm{C}_{2}$ on both sides, and $r = 6$ gives ${}^{16}\\mathrm{C}_{6} = {}^{16}\\mathrm{C}_{10}$. Both lie in $1 \\leqslant r \\leqslant 9$."
+          ],
+          "answer": "$r = 2 \\text{ or } r = 6$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-r",
+          "prompt": "Given that ${}^{8}\\mathrm{P}_{r} = 6720$, find $r$.",
+          "hint": "Write out the product that ${}^{8}\\mathrm{P}_{r}$ stands for, one factor at a time.",
+          "options": [
+            {
+              "text": "$r = 3$",
+              "correct": false
+            },
+            {
+              "text": "$r = 4$",
+              "correct": false
+            },
+            {
+              "text": "$r = 5$",
+              "correct": true
+            }
+          ],
+          "explain": "${}^{8}\\mathrm{P}_{r}$ is $r$ factors counting down from 8: $8 \\times 7 \\times 6 \\times 5 \\times 4 = 6720$ has five factors, so $r = 5$. $r = 4$ reads the last factor as $r$. $r = 3$ solves $(8 - r)! = \\frac{8!}{6720} = 6 = 3!$ but stops at $3$ instead of solving $8 - r = 3$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a positive integer $n$, $n! = n \\times (n - 1) \\times \\dots \\times 2 \\times 1$, the number of ways to arrange $n$ different items in a line. $0! = 1$, so $n! = n \\times (n - 1)!$ for every positive integer $n$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "${}^{n}\\mathrm{P}_{r} = \\frac{n!}{(n - r)!}$ is the number of permutations (ordered arrangements) of $r$ items from $n$ different items, for whole numbers $0 \\leqslant r \\leqslant n$."
+        },
+        {
+          "type": "fact",
+          "tag": "booklet",
+          "cheatSheet": true,
+          "text": "${}^{n}\\mathrm{C}_{r} = \\binom{n}{r} = \\frac{n!}{r!\\,(n - r)!}$ is the number of combinations (unordered selections) of $r$ items from $n$ different items, for whole numbers $0 \\leqslant r \\leqslant n$.",
+          "bookletId": "binomial"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "${}^{n}\\mathrm{C}_{r} = {}^{n}\\mathrm{C}_{n - r}$, ${}^{n}\\mathrm{P}_{n} = n!$ and ${}^{n}\\mathrm{C}_{0} = {}^{n}\\mathrm{C}_{n} = 1$, for whole numbers $0 \\leqslant r \\leqslant n$. If ${}^{n}\\mathrm{C}_{a} = {}^{n}\\mathrm{C}_{b}$ with $a$, $b$ whole numbers from 0 to $n$, then $a = b$ or $a + b = n$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find $n$ from an equation in ${}^{n}\\mathrm{P}_{r}$ or ${}^{n}\\mathrm{C}_{r}$: write each term with factorials, cancel, solve, and keep only whole numbers for which every top number is at least its lower number."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating $0!$ as 0. It is 1, so ${}^{n}\\mathrm{C}_{0} = 1$ and ${}^{n}\\mathrm{P}_{n} = n!$; a $0!$ on the bottom never makes a count undefined.",
+    "Cancelling the letter factorials but not the number ones. $\\frac{(n + 1)!}{4!} \\div \\frac{n!}{3!}$ is $\\frac{n + 1}{4}$, not $n + 1$: the $\\frac{3!}{4!}$ leaves a factor $\\frac{1}{4}$.",
+    "Leaving a pair such as $(15 - r)!$ and $(14 - r)!$ uncancelled. Write the larger as $(15 - r)(14 - r)!$, then cancel.",
+    "Keeping a negative or fractional root. $n$ and $r$ count items, so keep only whole numbers that make every top number at least its lower number.",
+    "Losing a sign when subtracting expanded products. Put a bracket round the second product, as in $(n^2 + 5n + 6) - (n^2 - n)$, before removing it.",
+    "Trying values on a calculator when the question asks for an algebraic method. Write each term with factorials and solve the equation, so the method is on the page."
+  ],
+  "examTips": [
+    "When you find $n$, show each cancellation, such as $(n + 1)! = (n + 1) \\times n!$, before the equation you solve. Then give one value and say why any other root is rejected.",
+    "“Hence” means use the result you have just shown. After proving an expression for a difference of counts, set that expression equal to the given number instead of starting again.",
+    "On Paper 2, use the calculator's ${}^{n}\\mathrm{P}_{r}$ and ${}^{n}\\mathrm{C}_{r}$ keys for numerical values, but write the expression, such as ${}^{12}\\mathrm{C}_{3}$, before its value."
+  ],
+  "readingMinutes": 17
+}

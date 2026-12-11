@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.7",
+  "slug": "procedures-and-functions",
+  "title": "Procedures and functions",
+  "level": "0478",
+  "topic": 8,
+  "summary": "A [[subroutine|subroutine]] is a named block of code you write once and run by name whenever you need it. A [[procedure|procedure]] carries out a task; a [[function|function]] also hands a value back. Paper 2 asks you to define and call both, with up to three [[parameter|parameters]], and to tell [[local-variable|local variables]] from global ones.",
+  "goals": [
+    {
+      "text": "Explain what procedures, functions and parameters are, and describe what happens when a subroutine is called.",
+      "bullets": [
+        "8.1.7-1"
+      ]
+    },
+    {
+      "text": "Define and call a procedure with no parameters or with up to three.",
+      "bullets": [
+        "8.1.7-1"
+      ]
+    },
+    {
+      "text": "Define a function with RETURNS and RETURN, and use the value it returns in an assignment, an OUTPUT or a condition.",
+      "bullets": [
+        "8.1.7-1"
+      ]
+    },
+    {
+      "text": "Tell [[local-variable|local variables]] from [[global-variable|global variables]] in a program and predict what it outputs.",
+      "bullets": [
+        "8.1.7-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.2",
+    "7.4",
+    "8.1.1",
+    "8.1.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "procedures and functions pseudocode",
+    "subroutines igcse computer science",
+    "difference between procedure and function",
+    "local and global variables",
+    "parameters in pseudocode",
+    "CALL and RETURN in pseudocode"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-declare",
+      "prompt": "A [[variable|variable]] `Paid` will record whether a club member has paid. Which line declares it correctly?",
+      "hint": "Check the order of the parts in a declaration, then the [[data-type|data type]] the value needs.",
+      "options": [
+        {
+          "text": "DECLARE Paid : BOOLEAN",
+          "correct": true
+        },
+        {
+          "text": "DECLARE Paid : STRING",
+          "correct": false
+        },
+        {
+          "text": "DECLARE BOOLEAN : Paid",
+          "correct": false
+        },
+        {
+          "text": "Paid ← BOOLEAN",
+          "correct": false
+        }
+      ],
+      "explain": "A declaration is DECLARE, the [[identifier|identifier]], a colon, then the data type. Paid or not paid is TRUE or FALSE, so the type is BOOLEAN; STRING would store a word that can't be tested as a condition. The type never comes before the identifier, and ← gives a variable a value rather than declaring it. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "DECLARE Paid : BOOLEAN"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-decompose",
+      "prompt": "A school app is planned as three parts: log in, view timetable and hand in homework. Each part is then split into smaller parts. What is this process called?",
+      "hint": "Think about the word for breaking a problem into sub-systems.",
+      "options": [
+        {
+          "text": "decomposition",
+          "correct": true
+        },
+        {
+          "text": "abstraction",
+          "correct": false
+        },
+        {
+          "text": "iteration",
+          "correct": false
+        },
+        {
+          "text": "validation",
+          "correct": false
+        }
+      ],
+      "explain": "Breaking a system into sub-systems, then breaking those down again, is [[decomposition|decomposition]]. Abstraction removes unnecessary detail instead. Revise it in {{lesson:7.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "decomposition"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "procedures",
+      "heading": "Subroutines, procedures and parameters",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sports day app prints the same heading on every results screen. Rather than copy those lines each time, the programmer writes them once, gives them a name and runs them by name."
+        },
+        {
+          "type": "definition",
+          "term": "subroutine",
+          "statement": "A named, self-contained block of code that carries out one task. It is written once and can be called by its name from elsewhere in the program, as often as needed. Procedures and functions are the two kinds.",
+          "plain": "A mini-program inside your program that you run by name."
+        },
+        {
+          "type": "text",
+          "text": "Subroutines turn [[decomposition|decomposition]] ({{lesson:7.2}}) into code: each sub-system becomes a [[subroutine|subroutine]] with a meaningful name. Code that would otherwise be repeated is written once, so a later fix means editing just that one block. That makes the program easier to maintain ({{lesson:8.1.8}})."
+        },
+        {
+          "type": "definition",
+          "term": "procedure",
+          "statement": "A subroutine that carries out a task and does not return a value. It is run with a CALL statement, which is a complete statement on its own.",
+          "plain": "A named set of steps you run with CALL."
+        },
+        {
+          "type": "text",
+          "text": "In [[pseudocode|pseudocode]], a [[procedure|procedure]] starts with `PROCEDURE` and its name and ends with `ENDPROCEDURE`. Procedures and functions are defined at the start of the program, before the main program that calls them. `CALL ShowHeader` runs a procedure that has no parameters."
+        },
+        {
+          "type": "definition",
+          "term": "parameter",
+          "statement": "A variable named, with its data type, in the first line of a subroutine. Each time the subroutine is called, it takes the value given for it in the call and is used like a variable inside the subroutine.",
+          "plain": "A slot that each call fills with a value."
+        },
+        {
+          "type": "text",
+          "text": "With [[parameter|parameters]], the first line lists each one with its data type: `PROCEDURE ShowEvent(EventName : STRING, Lane : INTEGER)`. The call gives a value for each: `CALL ShowEvent(\"Relay\", 2)`. In 0478, a procedure or function has no more than three parameters."
+        },
+        {
+          "type": "text",
+          "text": "Values are matched to parameters by position, not by name. The first value goes into the first parameter, the second into the second, and each value must have that parameter's data type."
+        },
+        {
+          "type": "text",
+          "text": "What happens at a procedure call. Control passes to the procedure. Each parameter takes its value from the call. The procedure's statements run. Then control goes back to the line straight after the call, and the program carries on."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-7-call-return",
+          "alt": "Two dashed frames side by side. The left frame, labelled Main program, holds four boxes from top to bottom: CALL ShowHeader, CALL ShowEvent(\"100 m\", 4), CALL ShowEvent(\"Relay\", 2) and CALL ShowHeader. The right frame, labelled PROCEDURE ShowEvent, holds three boxes from top to bottom: EventName ← \"100 m\" and Lane ← 4; OUTPUT EventName, \" - lane \", Lane; and ENDPROCEDURE. An arrow labelled 1. call: values passed in runs right and up from CALL ShowEvent(\"100 m\", 4) to the first procedure box. Arrows run down from the first procedure box to the OUTPUT box and from the OUTPUT box to ENDPROCEDURE. An arrow labelled 2. return to the next line runs left from ENDPROCEDURE to CALL ShowEvent(\"Relay\", 2).",
+          "caption": "One call to `ShowEvent`: (1) control and the values go into the procedure; (2) after `ENDPROCEDURE`, control comes back to the next line of the main program."
+        },
+        {
+          "type": "code",
+          "id": "code-sports",
+          "pseudocode": "PROCEDURE ShowHeader\n    OUTPUT \"== Sports Day ==\"\nENDPROCEDURE\n\nPROCEDURE ShowEvent(EventName : STRING, Lane : INTEGER)\n    OUTPUT EventName, \" - lane \", Lane\nENDPROCEDURE\n\nCALL ShowHeader\nCALL ShowEvent(\"100 m\", 4)\nCALL ShowEvent(\"Relay\", 2)\nCALL ShowHeader",
+          "python": "def show_header():\n    print(\"== Sports Day ==\")\n\ndef show_event(event_name, lane):\n    print(f\"{event_name} - lane {lane}\")\n\nshow_header()\nshow_event(\"100 m\", 4)\nshow_event(\"Relay\", 2)\nshow_header()",
+          "caption": "Two procedures, one without parameters and one with two."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-sports",
+          "question": "State what the algorithm above outputs. [3]",
+          "steps": [
+            "The two PROCEDURE blocks are only definitions: nothing in them runs until a CALL. The main program starts at `CALL ShowHeader`, which outputs == Sports Day ==.",
+            "`CALL ShowEvent(\"100 m\", 4)` puts \"100 m\" into `EventName` and 4 into `Lane`, so the procedure outputs 100 m - lane 4. Control then returns to the next line.",
+            "The next call runs the same statements with new values and outputs Relay - lane 2. The last line calls `ShowHeader` again."
+          ],
+          "answer": "It outputs == Sports Day ==, 100 m - lane 4, Relay - lane 2, == Sports Day ==.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-sports"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A match app shows the score with this procedure."
+        },
+        {
+          "type": "code",
+          "id": "code-score",
+          "pseudocode": "PROCEDURE ShowScore(Home : INTEGER, Away : INTEGER)\n    OUTPUT \"Home \", Home, \" Away \", Away\nENDPROCEDURE\n\nDECLARE Hosts : INTEGER\nDECLARE Visitors : INTEGER\nHosts ← 3\nVisitors ← 1\nCALL ShowScore(Visitors, Hosts)",
+          "python": "def show_score(home, away):\n    print(f\"Home {home} Away {away}\")\n\nhosts = 3\nvisitors = 1\nshow_score(visitors, hosts)",
+          "caption": "A procedure with two INTEGER parameters."
+        },
+        {
+          "type": "check",
+          "id": "check-score-order",
+          "prompt": "What does the program above output?",
+          "hint": "Write down which value goes into each parameter, in the order the call gives them.",
+          "options": [
+            {
+              "text": "Home 1 Away 3",
+              "correct": true
+            },
+            {
+              "text": "Home 3 Away 1",
+              "correct": false
+            },
+            {
+              "text": "Home Visitors Away Hosts",
+              "correct": false
+            },
+            {
+              "text": "Nothing, because Visitors and Hosts are not the parameter names",
+              "correct": false
+            }
+          ],
+          "explain": "The first value in the call, `Visitors` (1), goes into the first parameter, `Home`, and `Hosts` (3) goes into `Away`. Home 3 Away 1 matches by meaning, but the computer matches by position. The call's names don't need to match the parameters' names: only the values are passed.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-score"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-header",
+          "prompt": "A procedure `PrintLabel` must be given an item's name, how many items there are, and the price of one item, which has a decimal part. Which first line defines it correctly?",
+          "hint": "Check each part of the line in turn: the parameters, their data types and how the line ends.",
+          "options": [
+            {
+              "text": "PROCEDURE PrintLabel(Item : STRING, Quantity : INTEGER, Price : REAL)",
+              "correct": true
+            },
+            {
+              "text": "PROCEDURE PrintLabel(Item, Quantity, Price)",
+              "correct": false
+            },
+            {
+              "text": "PROCEDURE PrintLabel(Item : STRING, Quantity : INTEGER, Price : REAL) RETURNS REAL",
+              "correct": false
+            },
+            {
+              "text": "PROCEDURE PrintLabel(Item : STRING, Quantity : REAL, Price : INTEGER)",
+              "correct": false
+            }
+          ],
+          "explain": "The number of items is whole (INTEGER) and the price has a decimal part (REAL). Leaving out the data types loses marks. RETURNS belongs only on a function, and the last option swaps the two number types.",
+          "verify": {
+            "kind": "choice",
+            "truth": "PROCEDURE PrintLabel(Item : STRING, Quantity : INTEGER, Price : REAL)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "heading": "Functions: returning a value",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ticket machine works out a price and hands it back, so the till can add it to the total. A function is a subroutine that hands a value back in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "function",
+          "statement": "A subroutine that returns a single value to the place where it was called. Its first line states the data type of the value returned, and its call is used inside an expression, never on its own with CALL.",
+          "plain": "A subroutine that gives you an answer back."
+        },
+        {
+          "type": "text",
+          "text": "A [[function|function]]'s first line ends with `RETURNS` and a data type: `FUNCTION TicketPrice(Age : INTEGER) RETURNS INTEGER`. Inside, `RETURN` gives the value to send back and ends the function, and `ENDFUNCTION` closes it. A function with no parameters has no brackets: `FUNCTION RollDice RETURNS INTEGER`."
+        },
+        {
+          "type": "text",
+          "text": "A call such as `TicketPrice(12)` stands for the value it returns, so put it where a value can go: on the right of `←`, in an OUTPUT or in an IF condition. The returned value replaces the call, then the rest of the expression is worked out."
+        },
+        {
+          "type": "code",
+          "id": "code-ticket-fn",
+          "pseudocode": "FUNCTION TicketPrice(Age : INTEGER) RETURNS INTEGER\n    IF Age < 16\n      THEN\n        RETURN 6\n      ELSE\n        RETURN 9\n    ENDIF\nENDFUNCTION",
+          "python": "def ticket_price(age):\n    if age < 16:\n        return 6\n    else:\n        return 9",
+          "caption": "A function that returns the price of a cinema ticket for a given age."
+        },
+        {
+          "type": "code",
+          "id": "code-ticket-main",
+          "pseudocode": "DECLARE Total : INTEGER\nTotal ← TicketPrice(40) + TicketPrice(12)\nOUTPUT \"Total: \", Total\nOUTPUT TicketPrice(9) * 3",
+          "python": "total = ticket_price(40) + ticket_price(12)\nprint(f\"Total: {total}\")\nprint(ticket_price(9) * 3)",
+          "caption": "A main program that uses the function above."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-ticket",
+          "question": "State what the main program above outputs. [3]",
+          "steps": [
+            "`TicketPrice(40)`: $40 < 16$ is FALSE, so it returns 9. `TicketPrice(12)`: $12 < 16$ is TRUE, so it returns 6.",
+            "The returned values replace the calls, so the line works out `9 + 6`. `Total` is 15 and the first OUTPUT prints Total: 15.",
+            "`TicketPrice(9)` returns 6, and $6 \\times 3 = 18$, so the last line prints 18."
+          ],
+          "answer": "It outputs Total: 15, 18.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-ticket-main",
+            "uses": [
+              "code-ticket-fn"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A café's loyalty card gives stamps with this function."
+        },
+        {
+          "type": "code",
+          "id": "code-stamps",
+          "pseudocode": "FUNCTION Stamps(Coffees : INTEGER, Cakes : INTEGER) RETURNS INTEGER\n    RETURN Coffees * 3 + Cakes\nENDFUNCTION",
+          "python": "def stamps(coffees, cakes):\n    return coffees * 3 + cakes",
+          "caption": "A function with two INTEGER parameters."
+        },
+        {
+          "type": "check",
+          "id": "check-stamps-reverse",
+          "prompt": "A program runs `OUTPUT Stamps(Bought, 4)` and it outputs 19. What value does `Bought` hold?",
+          "hint": "Write down which parameter each value in the call goes into, then work backwards from the output.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "`Bought` is first in the call, so it goes into `Coffees`, and 4 goes into `Cakes`. So `Bought` $\\times 3 + 4 = 19$, `Bought` $\\times 3 = 15$ and `Bought` is 5. Check: $5 \\times 3 + 4 = 19$. Answering 7 puts `Bought` into `Cakes` ($4 \\times 3 + 7 = 19$), but values are matched by position.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-stamps",
+            "pseudocode": "DECLARE Bought : INTEGER\nFOR Bought ← 1 TO 30\n    IF Stamps(Bought, 4) = 19\n      THEN\n        OUTPUT Bought\n    ENDIF\nNEXT Bought",
+            "python": "for bought in range(1, 31):\n    if stamps(bought, 4) == 19:\n        print(bought)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Procedure or function? Both are subroutines, both are defined before the main program and both take up to three parameters. A procedure returns no value and is run by CALL, as a statement on its own. A function returns one value, of the type after RETURNS, and its call goes inside an expression."
+        },
+        {
+          "type": "text",
+          "text": "A student uses `TicketPrice` in a program that tells a visitor what to pay."
+        },
+        {
+          "type": "code",
+          "id": "code-ticket-bug",
+          "pseudocode": "DECLARE Age : INTEGER\nDECLARE Price : INTEGER\nOUTPUT \"Enter your age\"\nINPUT Age\nCALL TicketPrice(Age)\nOUTPUT \"Pay \", Price",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-ticket-bug",
+          "prompt": "The algorithm above should output the price for the age entered. Identify the line with the error and its correction.",
+          "hint": "Follow what happens to each value, one line at a time.",
+          "options": [
+            {
+              "text": "line 5 should be Price ← TicketPrice(Age)",
+              "correct": true
+            },
+            {
+              "text": "line 5 should be TicketPrice(Age) ← Price",
+              "correct": false
+            },
+            {
+              "text": "line 5 should be CALL TicketPrice(Price)",
+              "correct": false
+            },
+            {
+              "text": "line 4 should be INPUT Price",
+              "correct": false
+            }
+          ],
+          "explain": "Line 5 calls the function as a statement, so the returned price is thrown away and `Price` never gets a value. The arrow points into the variable being given a value, so the reversed line is wrong. `CALL TicketPrice(Price)` keeps the CALL and passes a variable that has no value yet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be Price ← TicketPrice(Age)"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-ticket-fixed",
+          "pseudocode": "DECLARE Age : INTEGER\nDECLARE Price : INTEGER\nOUTPUT \"Enter your age\"\nINPUT Age\nPrice ← TicketPrice(Age)\nOUTPUT \"Pay \", Price",
+          "python": "print(\"Enter your age\")\nage = int(input())\nprice = ticket_price(age)\nprint(f\"Pay {price}\")",
+          "caption": "The corrected algorithm (it uses the function above)."
+        },
+        {
+          "type": "check",
+          "id": "check-ticket-fixed",
+          "prompt": "A visitor types 16 into the corrected algorithm. Which shows everything it outputs?",
+          "hint": "Work out the value the function returns for this age, then follow each OUTPUT in order.",
+          "options": [
+            {
+              "text": "Enter your age Pay 9",
+              "correct": true
+            },
+            {
+              "text": "Enter your age Pay 6",
+              "correct": false
+            },
+            {
+              "text": "Pay 9",
+              "correct": false
+            },
+            {
+              "text": "Enter your age Pay Price",
+              "correct": false
+            }
+          ],
+          "explain": "$16 < 16$ is FALSE, so the function returns 9, and both OUTPUT lines run, the prompt first. Pay 6 reads `<` as `<=`, which gives the wrong price at exactly 16. `Price` is a variable, so its value is printed, not its name.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-ticket-fixed",
+            "uses": [
+              "code-ticket-fn"
+            ],
+            "input": "16"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-write-kennel",
+          "question": "A kennel charges 9 dollars for each dog for each night. If the owner wants the dogs bathed before they go home, it adds a one-off 4 dollars for each dog. The function `KennelCost(Nights, Dogs, Bath)` returns the cost as a whole number of dollars; `Nights` and `Dogs` are integers and `Bath` is TRUE or FALSE. Write pseudocode to: define the function; call it with `NightsBooked`, `DogCount` and `WantBath` and store the value it returns in `Price`; output `Price` with a message. [7]",
+          "steps": [
+            "Start with `FUNCTION KennelCost(` and list the three parameters, each with its data type: INTEGER, INTEGER, BOOLEAN. (1 mark)",
+            "End the first line with `RETURNS INTEGER`, because the cost is a whole number, and close the function with `ENDFUNCTION`. (1 mark)",
+            "Declare a local variable `Cost` and set it to `Nights * Dogs * 9`. (1 mark)",
+            "If `Bath` is TRUE, add `Dogs * 4` to `Cost`, inside IF … ENDIF. (1 mark)",
+            "Send the result back with `RETURN Cost`. (1 mark)",
+            "In the main program, call the function inside an assignment, `Price ← KennelCost(NightsBooked, DogCount, WantBath)`, with no CALL. (1 mark)",
+            "Output `Price` with a message, such as `OUTPUT \"Cost: \", Price`. (1 mark)"
+          ],
+          "answer": "The first line names three parameters with their data types and ends RETURNS INTEGER, and ENDFUNCTION closes the function. Inside, a local variable Cost is set to Nights * Dogs * 9, and if Bath is TRUE, Dogs * 4 is added. RETURN Cost sends the value back. The main program stores it with Price ← KennelCost(NightsBooked, DogCount, WantBath) and outputs Price with a message. It earns all 7 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "header with three typed parameters and RETURNS INTEGER; Cost = Nights * Dogs * 9; add Dogs * 4 if Bath; RETURN Cost; call in an assignment to Price; output with a message",
+            "requires": [
+              [
+                "RETURNS INTEGER"
+              ],
+              [
+                "ENDFUNCTION"
+              ],
+              [
+                "Nights * Dogs * 9"
+              ],
+              [
+                "Dogs * 4"
+              ],
+              [
+                "RETURN Cost"
+              ],
+              [
+                "Price ← KennelCost"
+              ],
+              [
+                "message"
+              ]
+            ],
+            "forbids": [
+              "CALL KennelCost",
+              "RETURNS REAL"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-kennel",
+          "pseudocode": "FUNCTION KennelCost(Nights : INTEGER, Dogs : INTEGER, Bath : BOOLEAN) RETURNS INTEGER\n    DECLARE Cost : INTEGER\n    Cost ← Nights * Dogs * 9\n    IF Bath = TRUE\n      THEN\n        Cost ← Cost + Dogs * 4\n    ENDIF\n    RETURN Cost\nENDFUNCTION\n\n// NightsBooked, DogCount and WantBath already hold values\nDECLARE Price : INTEGER\nPrice ← KennelCost(NightsBooked, DogCount, WantBath)\nOUTPUT \"Cost: \", Price",
+          "python": "def kennel_cost(nights, dogs, bath):\n    cost = nights * dogs * 9\n    if bath:\n        cost = cost + dogs * 4\n    return cost\n\n# nights_booked, dog_count and want_bath already hold values\nprice = kennel_cost(nights_booked, dog_count, want_bath)\nprint(f\"Cost: {price}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-kennel-output",
+          "prompt": "In the answer above, `NightsBooked` holds 2, `DogCount` holds 3 and `WantBath` holds TRUE. Which shows what it outputs?",
+          "hint": "Put each value into its parameter, then follow the function one line at a time.",
+          "options": [
+            {
+              "text": "Cost: 66",
+              "correct": true
+            },
+            {
+              "text": "Cost: 54",
+              "correct": false
+            },
+            {
+              "text": "Cost: 58",
+              "correct": false
+            },
+            {
+              "text": "Cost: 78",
+              "correct": false
+            }
+          ],
+          "explain": "`Nights * Dogs * 9` is $2 \\times 3 \\times 9 = 54$, and the bath adds $3 \\times 4 = 12$, so the function returns 66. Cost: 54 skips the IF, 58 adds 4 once instead of once per dog, and 78 also multiplies the bath charge by the nights ($54 + 2 \\times 3 \\times 4$).",
+          "verify": {
+            "kind": "output",
+            "truth": "code-kennel",
+            "setup": "DECLARE NightsBooked : INTEGER\nDECLARE DogCount : INTEGER\nDECLARE WantBath : BOOLEAN\nNightsBooked ← 2\nDogCount ← 3\nWantBath ← TRUE",
+            "pythonSetup": "nights_booked = 2\ndog_count = 3\nwant_bath = True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "heading": "Local and global variables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A notice in the school hall can be read and changed by anyone, but the notes on your own desk are seen only by you. Variables work the same way: where a variable is declared decides where it can be used."
+        },
+        {
+          "type": "definition",
+          "term": "global variable",
+          "statement": "A variable declared in the main program, outside every subroutine. It can be used and changed anywhere in the program, including inside procedures and functions.",
+          "plain": "A variable the whole program shares."
+        },
+        {
+          "type": "definition",
+          "term": "local variable",
+          "statement": "A variable declared inside a subroutine. It can be used only inside that subroutine, and it exists only while the subroutine runs.",
+          "plain": "A variable that belongs to one subroutine."
+        },
+        {
+          "type": "text",
+          "text": "The scope of a variable is the part of the program where it can be used. A [[global-variable|global variable]] has the whole program as its scope; a [[local-variable|local variable]] has only its own subroutine. The main program can't use a local variable: trying to stops the program with an error."
+        },
+        {
+          "type": "text",
+          "text": "Local variables are safer. Code elsewhere can't change them by mistake, and two subroutines can each have a local variable with the same name without a clash. A subroutine that uses only its parameters and local variables is easy to reuse in another program."
+        },
+        {
+          "type": "text",
+          "text": "In Python, a function that assigns a new value to a global variable must say so first, as `global score` does below. Without that line, Python treats `score` inside the function as a new local variable, so `score = score + bonus` stops with an error."
+        },
+        {
+          "type": "code",
+          "id": "code-bonus",
+          "pseudocode": "PROCEDURE AddBonus(Stars : INTEGER)\n    DECLARE Bonus : INTEGER\n    Bonus ← Stars * 10\n    Score ← Score + Bonus\nENDPROCEDURE\n\nDECLARE Score : INTEGER\nScore ← 45\nCALL AddBonus(3)\nCALL AddBonus(2)\nOUTPUT Score",
+          "python": "def add_bonus(stars):\n    global score\n    bonus = stars * 10\n    score = score + bonus\n\nscore = 45\nadd_bonus(3)\nadd_bonus(2)\nprint(score)",
+          "caption": "A game adds bonus points for the stars collected."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-bonus",
+          "question": "State what the program above outputs. [2]",
+          "steps": [
+            "`Score` is declared in the main program, so it is global and `AddBonus` can change it. It starts at 45.",
+            "`CALL AddBonus(3)`: `Stars` is 3, so `Bonus` is $3 \\times 10 = 30$, and `Score` becomes 75.",
+            "`CALL AddBonus(2)`: `Bonus` is worked out again, 20, so `Score` becomes 95, and `OUTPUT Score` prints it."
+          ],
+          "answer": "It outputs 95.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-bonus"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-scope",
+          "question": "In the game program above, explain why `Bonus` is a local variable and `Score` is a global variable. [4]",
+          "steps": [
+            "`Bonus` is declared inside the procedure `AddBonus`. (1 mark)",
+            "So its scope is only that procedure: it exists while `AddBonus` runs, and the main program can't use it. (1 mark)",
+            "`Score` is declared in the main program, outside every subroutine. (1 mark)",
+            "So its scope is the whole program: it can be used and changed anywhere, which is how `AddBonus` adds to it. (1 mark)"
+          ],
+          "answer": "Bonus is declared inside the procedure AddBonus, so it is local. Its scope is only that procedure, so it exists only while AddBonus runs and the main program can't use it. Score is declared in the main program, outside every subroutine, so it is global. Its scope is the whole program, so it can be used and changed anywhere, which is how AddBonus adds to it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Bonus declared inside AddBonus so local, scope only that procedure; Score declared in the main program so global, scope the whole program, can be changed anywhere",
+            "requires": [
+              [
+                "inside the procedure"
+              ],
+              [
+                "only that procedure"
+              ],
+              [
+                "declared in the main program"
+              ],
+              [
+                "whole program"
+              ],
+              [
+                "changed anywhere"
+              ]
+            ],
+            "forbids": [
+              "Score is local",
+              "Bonus is global"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A class vote program uses a procedure to count yes votes."
+        },
+        {
+          "type": "code",
+          "id": "code-vote-bug",
+          "pseudocode": "PROCEDURE CountVote(Choice : CHAR)\n    DECLARE Message : STRING\n    IF Choice = 'Y'\n      THEN\n        YesVotes ← YesVotes + 1\n    ENDIF\n    Message ← \"Vote counted\"\nENDPROCEDURE\nDECLARE YesVotes : INTEGER\nYesVotes ← 0\nCALL CountVote('Y')\nCALL CountVote('N')\nOUTPUT Message\nOUTPUT YesVotes",
+          "numbered": true,
+          "caption": "A program with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-vote-bug",
+          "prompt": "The program above stops with an error when it runs. Identify the line that causes the error and the reason.",
+          "hint": "For each variable, find where it is declared, then check every line that uses it.",
+          "options": [
+            {
+              "text": "line 13: Message is local to CountVote, so the main program can't use it",
+              "correct": true
+            },
+            {
+              "text": "line 5: YesVotes is global, so the procedure can't change it",
+              "correct": false
+            },
+            {
+              "text": "line 12: 'N' matches no branch of the IF statement",
+              "correct": false
+            },
+            {
+              "text": "line 9: YesVotes must be declared inside CountVote",
+              "correct": false
+            }
+          ],
+          "explain": "`Message` is declared on line 2, inside `CountVote`, so it exists only while the procedure runs, and line 13 in the main program can't use it. A global variable such as `YesVotes` can be changed inside a procedure, so line 5 is fine. An IF with no ELSE does nothing when its condition is FALSE.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 13: Message is local to CountVote, so the main program can't use it"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-vote",
+          "pseudocode": "PROCEDURE CountVote(Choice : CHAR)\n    DECLARE Message : STRING\n    IF Choice = 'Y'\n      THEN\n        YesVotes ← YesVotes + 1\n    ENDIF\n    Message ← \"Vote counted\"\n    OUTPUT Message\nENDPROCEDURE\nDECLARE YesVotes : INTEGER\nYesVotes ← 0\nCALL CountVote('Y')\nCALL CountVote('N')\nOUTPUT YesVotes",
+          "python": "def count_vote(choice):\n    global yes_votes\n    if choice == \"Y\":\n        yes_votes = yes_votes + 1\n    message = \"Vote counted\"\n    print(message)\n\nyes_votes = 0\ncount_vote(\"Y\")\ncount_vote(\"N\")\nprint(yes_votes)",
+          "caption": "The corrected program: OUTPUT Message has moved inside the procedure."
+        },
+        {
+          "type": "check",
+          "id": "check-vote",
+          "prompt": "Which shows everything the corrected program outputs?",
+          "hint": "Follow each CALL into the procedure and back, keeping track of `YesVotes`.",
+          "options": [
+            {
+              "text": "Vote counted Vote counted 1",
+              "correct": true
+            },
+            {
+              "text": "Vote counted Vote counted 0",
+              "correct": false
+            },
+            {
+              "text": "Vote counted Vote counted 2",
+              "correct": false
+            },
+            {
+              "text": "Vote counted 1",
+              "correct": false
+            }
+          ],
+          "explain": "Each call outputs Vote counted, whatever the vote, so it appears twice. Only the 'Y' call adds 1 to `YesVotes`. Because `YesVotes` is global, that change stays after the procedure ends, so the last line prints 1. Answering 0 treats the change as lost when the procedure ends, which happens only to local variables.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-vote"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A procedure returns no value and is run with `CALL Name(values)`, or `CALL Name` when it has no parameters, as a statement on its own. A function returns one value: its first line ends `RETURNS <type>`, it sends the value back with RETURN, and its call goes inside an expression, such as `Price ← TicketPrice(Age)`, never after CALL."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When a procedure is called, control passes to it, each parameter takes the value in the same position in the call, its statements run, and control returns to the line after the call. A function call works the same way, except that control returns to the expression that made the call, where the returned value replaces it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parameters are listed with their data types in the subroutine's first line, up to three in 0478: `PROCEDURE ShowEvent(EventName : STRING, Lane : INTEGER)`. Procedures and functions are defined before the main program."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A local variable is declared inside a subroutine and can be used only there, while the subroutine runs. A global variable is declared in the main program and can be used and changed anywhere in the program, including inside subroutines."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a function call on a line by itself, or after CALL. The value it returns is then lost: store it, as in `Price ← TicketPrice(Age)`, or use it in an OUTPUT or IF.",
+    "Leaving parts out of a first line. A function needs RETURNS and a data type, every parameter needs its data type, and a procedure never has RETURNS.",
+    "Expecting values to be matched to parameters by name. They are matched by position, so give them in the order the first line lists the parameters.",
+    "Using a local variable in the main program. It exists only inside its subroutine, so return the value from a function or use a global variable instead.",
+    "Saying what a function is in general when asked what happens when it is called. Give the steps in order: it is called by name, values pass into the parameters, its statements run, and a value is returned to the calling line."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to write pseudocode to define and call a function, write the first line with each parameter's data type and RETURNS, a RETURN statement and ENDFUNCTION, then the call inside an assignment, such as `Price ← KennelCost(NightsBooked, DogCount, WantBath)`.",
+    "To describe a difference between local and global variables, name both in each point: a local variable's scope is one subroutine, whereas a global variable's scope is the whole program.",
+    "In a Paper 2 output or trace question, nothing inside a PROCEDURE or FUNCTION runs until it is called, so start at the first line of the main program."
+  ],
+  "readingMinutes": 28
+}

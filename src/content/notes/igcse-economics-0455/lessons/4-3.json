@@ -1,0 +1,648 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.3",
+  "slug": "monetary-policy",
+  "title": "Monetary policy",
+  "level": "0455",
+  "topic": 4,
+  "summary": "[[monetary-policy|Monetary policy]] steers the whole economy through the cost of loans, the amount of cash and deposits, and the value of the currency. Tightening cools spending and inflation; loosening supports output and jobs. You'll trace each chain link by link, calculate what a rate change costs a household, and judge when the policy works.",
+  "goals": [
+    {
+      "text": "Define the [[money-supply|money supply]] and monetary policy well enough to earn both marks, and tell monetary policy apart from fiscal and supply-side measures.",
+      "bullets": [
+        "4.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe the three measures ([[interest-rate|interest rate]], money supply, exchange rate) and say whether a change is expansionary or contractionary.",
+      "bullets": [
+        "4.3.2-1"
+      ]
+    },
+    {
+      "text": "Trace, one link per sentence, how each measure affects spending, output, jobs, prices and the current account.",
+      "bullets": [
+        "4.3.3-1"
+      ]
+    },
+    {
+      "text": "Weigh time lags, confidence and conflicts between aims, then discuss whether a monetary change will meet an aim.",
+      "bullets": [
+        "4.3.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1",
+    "3.2",
+    "3.5",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "monetary policy measures",
+    "interest rates and inflation",
+    "expansionary monetary policy",
+    "contractionary monetary policy",
+    "money supply definition",
+    "quantitative easing igcse"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-savings-rise",
+      "prompt": "Tomas keeps 6,400 dollars in a bank deposit account. His bank raises the yearly rate it pays from 1.5% to 4%. How much more will he earn in a year, in dollars? Give a whole number.",
+      "hint": "Work out a year's earnings at each rate, then subtract.",
+      "answer": {
+        "value": 160,
+        "tolerance": 0
+      },
+      "explain": "He earns $6400 \\times 0.015 = 96$ dollars at the old rate and $6400 \\times 0.04 = 256$ at the new one, so 160 more. Answering 256 gives the whole new amount, not the extra. Revise it in {{lesson:3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "6400*0.04-6400*0.015",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-car-loan",
+      "prompt": "Which change is most likely to make a household borrow more to buy a new car?",
+      "hint": "Ask whether each change makes a loan cheaper, easier to repay or less worrying.",
+      "options": [
+        {
+          "text": "it expects its jobs to be secure",
+          "correct": true
+        },
+        {
+          "text": "the rate charged on car loans rises",
+          "correct": false
+        },
+        {
+          "text": "its income after tax falls",
+          "correct": false
+        },
+        {
+          "text": "the rate paid on savings rises",
+          "correct": false
+        }
+      ],
+      "explain": "Feeling secure about future income makes repayments seem safe, so households take out more loans. A higher loan rate makes the car dearer to finance. A higher rate on deposits pulls households towards putting income aside. Revise it in {{lesson:3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it expects its jobs to be secure"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-demand-part",
+      "prompt": "Households in a country cut their spending on furniture and holidays at home. Which part of the country's total spending falls directly?",
+      "hint": "Ask who is doing the spending and what they buy it for.",
+      "options": [
+        {
+          "text": "consumption",
+          "correct": true
+        },
+        {
+          "text": "investment",
+          "correct": false
+        },
+        {
+          "text": "government spending",
+          "correct": false
+        },
+        {
+          "text": "exports",
+          "correct": false
+        }
+      ],
+      "explain": "Households buying goods and services for their own use is exactly what the right answer measures. Firms' spending on machines and other capital goods is a different part, so furniture bought for a home isn't in it. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "consumption"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "definitions",
+      "heading": "Money supply and monetary policy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop takes notes, coins and card taps that come out of bank accounts. Add up all that spending power across a whole country and you have its money supply."
+        },
+        {
+          "type": "definition",
+          "term": "money supply",
+          "statement": "The money supply is the total amount of [[money|money]] in an economy at a point in time: the notes and coins held by people and firms plus their deposits in bank accounts.",
+          "plain": "All the cash and bank-account money that people and firms could spend."
+        },
+        {
+          "type": "text",
+          "text": "Most money is bank deposits, not cash. When a [[commercial-bank|commercial bank]] lends 10,000 dollars, it adds 10,000 dollars to the borrower's account. Nobody else's deposit falls, so the money supply rises. When a loan is repaid, that money disappears and the money supply falls."
+        },
+        {
+          "type": "definition",
+          "term": "monetary policy",
+          "statement": "Monetary policy is the use of changes in interest rates, the exchange rate and the money supply to influence [[total-demand|total demand]], and so help achieve the government's [[macroeconomic-aims|macroeconomic aims]] such as low inflation.",
+          "plain": "Steering the economy by changing the price and quantity of money."
+        },
+        {
+          "type": "text",
+          "text": "Who runs it. In most countries the [[central-bank|central bank]] ({{lesson:3.1}}) runs monetary policy, often to meet an inflation target the government sets. In a few countries the government decides. The measures are the same either way."
+        },
+        {
+          "type": "text",
+          "text": "How it differs from other policies. Fiscal policy changes government spending and taxes ({{lesson:4.2.3}}), and the government runs it. Supply-side policy aims to raise the economy's productive capacity over the long run ({{lesson:4.4}}). Monetary policy can push total demand either up or down."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a cut in income tax monetary policy because people end up with more money. A tax change is fiscal policy; monetary policy works through interest rates, the money supply and the exchange rate."
+        },
+        {
+          "type": "example",
+          "id": "ex-money-supply-growth",
+          "question": "The table shows the money supply of Pellora (an invented country), in billion dollars. Calculate the percentage change in the money supply from Year 1 to Year 2. Give your answer to 1 decimal place. [2]\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Notes and coins} & 21.4 & 22.0 \\\\ \\text{Bank deposits} & 186.6 & 202.4 \\end{array}$",
+          "steps": [
+            "The money supply is notes and coins plus deposits. Year 1: $21.4 + 186.6 = 208.0$ billion dollars.",
+            "Year 2: $22.0 + 202.4 = 224.4$ billion dollars.",
+            "Percentage change is (new − old) ÷ old × 100: $\\frac{224.4 - 208.0}{208.0} \\times 100 = 7.884\\ldots$",
+            "To 1 decimal place that is 7.9%. Using deposits alone would give 8.5%, which leaves out the cash."
+          ],
+          "answer": "$\\text{Percentage change in the money supply} \\approx 7.9\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((22.0+202.4)-(21.4+186.6))/(21.4+186.6)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-money-supply-week",
+          "prompt": "The table shows what happens in Lunaria's banks in one week, in million dollars. Calculate the change in Lunaria's money supply over the week, in million dollars. Give a whole number, with a minus sign for a fall.\n\n$\\begin{array}{l|r} \\text{New bank loans, paid into borrowers' accounts} & 40 \\\\ \\text{Cash taken out of bank accounts} & 6 \\\\ \\text{Bank loans repaid} & 15 \\\\ \\text{Card payments from shoppers to shops} & 9 \\end{array}$",
+          "hint": "For each row, ask whether the total of cash plus bank deposits changes, or money only changes form or owner.",
+          "answer": {
+            "value": 25,
+            "tolerance": 0
+          },
+          "explain": "New loans create 40 million of deposits and repayments remove 15 million, so the change is $40 - 15 = 25$ million dollars. A cash withdrawal swaps a deposit for notes, and a card payment moves a deposit to a shop: neither changes the total. Taking off the cash as well gives 19.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40-15",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-deposit-limit",
+          "prompt": "Velmor's central bank wants the money supply to grow by no more than 4.5% this year. Using the table, calculate the most that bank deposits can be at the end of this year, in billion dollars. Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c|c} & \\text{Last year} & \\text{This year (planned)} \\\\ \\hline \\text{Notes and coins} & 24.0 & 26.0 \\\\ \\text{Bank deposits} & 216.0 & ? \\end{array}$",
+          "hint": "Find the largest money supply the target allows, then take away the part that isn't deposits.",
+          "answer": {
+            "value": 224.8,
+            "tolerance": 0
+          },
+          "explain": "Last year's money supply was $24.0 + 216.0 = 240.0$, so the most allowed is $240.0 \\times 1.045 = 250.8$. Deposits can be $250.8 - 26.0 = 224.8$ billion dollars. Growing deposits alone by 4.5% gives 225.7, which ignores the extra cash.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(24.0+216.0)*1.045-26.0",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "measures",
+      "heading": "The three measures",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ana's bank writes to say her loan repayments will rise next month, because the central bank has raised its rate. One decision in the capital reaches millions of households like hers."
+        },
+        {
+          "type": "text",
+          "text": "1. The interest rate. The central bank sets the rate it charges when it lends to commercial banks, often called the policy rate or base rate. Commercial banks then change the rates they charge on loans and pay on [[saving|savings]]. A higher rate makes [[borrowing|borrowing]] dearer and saving more rewarding."
+        },
+        {
+          "type": "text",
+          "text": "2. The money supply. To add money, the central bank can create new money and use it to buy bonds from banks and investors. (A bond is a loan to the government or a firm that pays interest.) This is called quantitative easing. To hold money growth back, it does the reverse, or limits how much commercial banks may lend. More money to lend tends to push interest rates down."
+        },
+        {
+          "type": "text",
+          "text": "3. The foreign exchange rate. This is the price of the currency in another currency ({{lesson:6.3.1}}). To lower it, the central bank sells its own currency for foreign currency, or cuts interest rates so savers move money abroad. To raise it, the central bank buys its own currency with its reserves of foreign currency, or raises interest rates to attract savings from abroad."
+        },
+        {
+          "type": "text",
+          "text": "Each measure can be moved either way. Expansionary (loose) policy raises total demand; contractionary (tight) policy reduces it.\n\n$\\begin{array}{l|l|l} \\text{Measure} & \\text{Expansionary} & \\text{Contractionary} \\\\ \\hline \\text{Interest rate} & \\text{cut} & \\text{raise} \\\\ \\text{Money supply} & \\text{faster growth} & \\text{slower growth or a fall} \\\\ \\text{Exchange rate} & \\text{lower} & \\text{higher} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-mortgage-cost",
+          "question": "Leila's family has a variable-rate mortgage of 180,000 dollars. After a central bank decision, its bank raises the mortgage rate from 4.5% to 6% a year. Calculate the percentage increase in the family's yearly interest cost. Give your answer to 1 decimal place. [2]",
+          "steps": [
+            "Yearly interest before: $180{,}000 \\times 0.045 = 8{,}100$ dollars.",
+            "Yearly interest after: $180{,}000 \\times 0.06 = 10{,}800$ dollars.",
+            "Increase: $10{,}800 - 8{,}100 = 2{,}700$ dollars. Percentage increase: $\\frac{2{,}700}{8{,}100} \\times 100 = 33.33\\ldots$",
+            "So 33.3%. The rate rose by only 1.5 percentage points, but the family's interest bill rose by a third. That is why rate rises hit spending hard."
+          ],
+          "answer": "$\\text{Increase in yearly interest cost} \\approx 33.3\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(180000*0.06-180000*0.045)/(180000*0.045)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling a rise from 4.5% to 6% \"a 1.5% rise\". It is a rise of 1.5 percentage points; as a percentage change in the rate, it is 33.3%."
+        },
+        {
+          "type": "check",
+          "id": "check-chair-price",
+          "prompt": "Corvia's central bank sells corvas (its currency) for dollars, and the exchange rate changes as shown. A Corvian firm sells wooden chairs abroad for 2,400 corvas each and keeps that price. By what percentage does the dollar price of a chair fall? Give a whole number.\n\n$\\begin{array}{l|c|c} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Value of 1 dollar} & 3.2 \\text{ corvas} & 4.0 \\text{ corvas} \\end{array}$",
+          "hint": "Convert the chair's price into dollars at each rate, then find the percentage change.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Before: $2400 \\div 3.2 = 750$ dollars. After: $2400 \\div 4.0 = 600$ dollars. The fall is $150 \\div 750 \\times 100 = 20\\%$. Answering 25% uses the change in the exchange rate itself (3.2 to 4.0), not the change in the chair's dollar price.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2400/3.2-2400/4.0)/(2400/3.2)*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-currency",
+          "question": "Explain two ways a central bank could lower the value of its country's currency. [4]",
+          "steps": [
+            "Each way earns 1 mark for the measure and 1 for the development: why demand for the currency falls or its supply rises.",
+            "Use two different measures: the interest rate, and selling the currency directly."
+          ],
+          "answer": "First, the central bank could cut the interest rate. Saving in the country's banks then pays less than saving abroad, so savers sell the currency to move their money to other countries. The supply of the currency on the foreign exchange market rises and demand for it falls, so its value falls.\n\nSecond, the central bank could sell its own currency on the foreign exchange market in return for foreign currency, which it adds to its reserves. This adds to the supply of the currency, so its price is pushed down.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cut the interest rate: saving there pays less, savers sell the currency to move money abroad, supply rises and demand falls, value falls; sell its own currency for foreign currency added to reserves: adds to supply, price pushed down",
+            "requires": [
+              "cut the interest rate",
+              [
+                "move their money",
+                "savings abroad"
+              ],
+              "supply of the currency",
+              "sell its own currency",
+              "reserves",
+              "adds to the supply"
+            ],
+            "forbids": [
+              "raise the interest rate",
+              "buy its own currency"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-against-currency",
+          "prompt": "A central bank wants to raise the value of its currency. Which action would work against this aim?",
+          "hint": "Trace each action to its effect on interest rates or on the demand for and supply of the currency.",
+          "options": [
+            {
+              "text": "buying bonds with newly created money",
+              "correct": true
+            },
+            {
+              "text": "selling foreign currency from its reserves",
+              "correct": false
+            },
+            {
+              "text": "raising the rate it charges commercial banks",
+              "correct": false
+            },
+            {
+              "text": "limiting how much commercial banks may lend",
+              "correct": false
+            }
+          ],
+          "explain": "New money for bonds means more money to lend, so interest rates fall and savers move money abroad, lowering the currency. Selling foreign currency is tempting, but the central bank receives its own currency in return, so demand for it rises. Limiting bank lending pushes interest rates up: both help the aim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "buying bonds with newly created money"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-policy-stance",
+          "prompt": "Tavria's central bank made three changes this year, shown in the table. Which describes its policy?\n\n$\\begin{array}{l|c|c} & \\text{Last year} & \\text{This year} \\\\ \\hline \\text{Central bank interest rate (\\%)} & 4.0 & 2.75 \\\\ \\text{Growth of the money supply (\\%)} & 3 & 8 \\\\ \\text{Value of 1 tavro (dollars)} & 0.80 & 0.92 \\end{array}$",
+          "hint": "Judge each row on its own: does that change raise or reduce total demand?",
+          "options": [
+            {
+              "text": "two measures expansionary, one contractionary",
+              "correct": true
+            },
+            {
+              "text": "all three measures expansionary",
+              "correct": false
+            },
+            {
+              "text": "one measure expansionary, two contractionary",
+              "correct": false
+            }
+          ],
+          "explain": "The rate cut and the faster money growth both raise total demand. One tavro now buys more dollars, so the currency has risen: its goods cost more abroad, so that row is contractionary. All three expansionary is tempting if you read a higher number as a weaker tavro. One and two comes from reading the table from this year back to last year.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two measures expansionary, one contractionary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aims",
+      "heading": "How monetary policy reaches the aims",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Prices in one country are rising 9% a year, and its central bank wants 2%. Next door, output is shrinking and many people are out of work. The same tool, the interest rate, moves in opposite directions in the two countries."
+        },
+        {
+          "type": "text",
+          "text": "Low inflation (contractionary policy). The central bank raises the interest rate. Loans and credit cards cost more, and saving pays more. Households cut [[consumption|consumption]] of cars, furniture and holidays, and firms put off [[investment|investment]]. Total demand falls. Firms find it harder to raise prices, so the price level rises more slowly. Slower growth of the money supply works the same way, because less money to lend pushes interest rates up. A higher exchange rate helps too: imported materials cost less at home, so firms' costs rise more slowly (less cost-push inflation)."
+        },
+        {
+          "type": "text",
+          "text": "Growth and low unemployment (expansionary policy). The central bank cuts the interest rate or adds to the money supply. Repayments on variable-rate loans fall, so households have more [[disposable-income|disposable income]] left to spend after repayments. Borrowing to invest costs less, so firms buy more machinery. Total demand rises, so firms produce more and hire more workers. Output grows and unemployment caused by weak demand falls. The same moves can stop prices from falling (deflation)."
+        },
+        {
+          "type": "text",
+          "text": "[[balance-of-payments-stability|Balance of payments stability]]. A lower exchange rate makes [[exports|exports]] cheaper in foreign currency and [[imports|imports]] dearer at home. Foreign buyers buy more exports and households buy fewer imports, so a current account deficit can narrow ({{lesson:6.4.2}}). How much depends on how strongly buyers react to the price changes."
+        },
+        {
+          "type": "text",
+          "text": "Redistribution of income and the environment. Monetary policy is a blunt tool for these two aims. A rate change moves income between savers and borrowers, which can widen or narrow the gap between rich and poor. Cheaper loans help households and firms pay for solar panels or electric vans, but faster growth can also add pollution."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-savers",
+          "question": "Analyse how a rise in interest rates could affect the distribution of income between savers and borrowers. [6]",
+          "steps": [
+            "Plan three chains: what savers receive, what borrowers pay, and what that does to the gap between rich and poor.",
+            "Paper 2 awards the links, so write one link per sentence. A short \"however\" at the end shows the effect isn't the same for everyone."
+          ],
+          "answer": "A rise in interest rates means banks pay more interest on savings accounts. Savers' income from interest rises, so households with large savings, often older and better-off people, become better off.\n\nBorrowers with variable-rate loans and mortgages pay more interest each month. Their disposable income left after repayments falls, so they must cut spending on other things.\n\nBorrowers are often younger households and families on lower incomes who borrow to buy homes or cars. So income moves from poorer borrowers to richer savers, and the gap between rich and poor can widen. This works against the government's aim of redistribution of income.\n\nHowever, borrowers on fixed-rate loans feel the rise only when their fixed deal ends, so the shift happens slowly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "savers receive more interest so their income rises; borrowers on variable rates pay more, disposable income falls, spending cut; income moves from poorer borrowers to richer savers, gap widens, against redistribution; fixed-rate borrowers affected later",
+            "requires": [
+              "more interest on savings",
+              "income from interest rises",
+              "variable-rate",
+              "pay more interest",
+              "disposable income",
+              "cut spending",
+              "income moves",
+              "gap between rich and poor",
+              "redistribution of income",
+              "fixed-rate"
+            ],
+            "forbids": [
+              "borrowers gain",
+              "savers lose"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-variable-share",
+          "prompt": "In Lovania, households owe 360 billion dollars on mortgages. 35% of this debt is on variable rates; the rest is fixed for the next three years. After a central bank rise, variable mortgage rates go up by 0.75 percentage points. By how much does households' yearly mortgage interest rise over the next year, in million dollars? Give a whole number.",
+          "hint": "Decide which part of the debt feels the rise this year, then find one year's extra interest on it.",
+          "answer": {
+            "value": 945,
+            "tolerance": 0
+          },
+          "explain": "Only the variable-rate part feels the rise now: $0.35 \\times 360\\,000 = 126\\,000$ million dollars, and $126\\,000 \\times 0.0075 = 945$ million dollars. Applying the rise to all the debt gives 2,700 million: the fixed-rate loans are the time lag at work.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "360000*0.35*0.75/100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Conflicts between aims ({{lesson:4.1}}). A cut in interest rates that lowers unemployment can push inflation up if the economy is near full capacity. A rise that slows inflation can also slow growth and cost jobs. A rise that lifts the currency makes exports dearer, which can widen a current account deficit."
+        },
+        {
+          "type": "text",
+          "text": "Why it may not work as planned.\n\n1. Time lags. Many loans are fixed for a few years, so a change can take a year or more to have its full effect.\n2. Confidence. In a deep recession, households and firms may not borrow however cheap loans are, and banks may refuse to lend.\n3. Spare capacity. Near full capacity, extra demand mainly raises prices, not output.\n4. One rate for everyone. A rate that suits a booming region may hurt a struggling one."
+        },
+        {
+          "type": "check",
+          "id": "check-which-cut",
+          "prompt": "Four central banks are each thinking of cutting their interest rate to reduce unemployment. In which country is a cut most likely to raise spending and jobs without working against low inflation?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Inflation (\\%)} & \\text{Unemployment (\\%)} & \\text{Households expecting to lose their job (\\%)} \\\\ \\hline \\text{Esmor} & 1.2 & 10.5 & 12 \\\\ \\text{Brivo} & 7.9 & 10.8 & 14 \\\\ \\text{Calden} & 1.0 & 11.2 & 48 \\\\ \\text{Dunmar} & 1.4 & 3.2 & 6 \\end{array}$",
+          "hint": "For each country, ask whether households would borrow and spend more, and whether that extra spending would mainly raise output or prices.",
+          "options": [
+            {
+              "text": "Esmor",
+              "correct": true
+            },
+            {
+              "text": "Calden",
+              "correct": false
+            },
+            {
+              "text": "Brivo",
+              "correct": false
+            },
+            {
+              "text": "Dunmar",
+              "correct": false
+            }
+          ],
+          "explain": "Esmor has low inflation, many idle workers and fairly confident households, so a cut can raise spending and jobs. Calden is tempting, with the same slack, but nearly half its households fear losing their jobs, so they may not borrow however cheap loans are. Brivo's 7.9% inflation would rise faster, and Dunmar has few idle workers, so extra demand would mainly raise prices.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Esmor"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-link",
+          "prompt": "Which link completes this chain? The central bank cuts its interest rate → ______ → firms buy more machinery → output and employment rise.",
+          "hint": "Ask what a cut in the interest rate changes for a firm deciding whether to buy a machine.",
+          "options": [
+            {
+              "text": "loans for new equipment become cheaper",
+              "correct": true
+            },
+            {
+              "text": "saving earns a higher return",
+              "correct": false
+            },
+            {
+              "text": "the currency rises in value",
+              "correct": false
+            },
+            {
+              "text": "government spending on machinery rises",
+              "correct": false
+            }
+          ],
+          "explain": "A lower rate means cheaper loans, so more machines are worth buying. A cut lowers the return on saving and tends to lower the currency, so those two links run the wrong way. Government spending is fiscal policy, not a step in this chain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "loans for new equipment become cheaper"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask whether a change in interest rates, the money supply or the exchange rate will meet an aim, or who gains from it. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
+        },
+        {
+          "type": "text",
+          "text": "The case for a change follows its main chain: the measure, borrowing and spending, total demand, then output, jobs or prices."
+        },
+        {
+          "type": "text",
+          "text": "The case against comes from side effects and limits: conflicts between aims, the exchange-rate effect, savers or borrowers who lose, low confidence, and time lags."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The size of the change. Whether the economy is in recession or near full capacity. How confident households and firms are. How many loans are on variable rates. How far the exchange rate moves, and how strongly buyers react to price changes. Name the one or two that matter most."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-current-account",
+          "question": "Discuss whether or not a rise in interest rates will reduce a deficit on the current account of the balance of payments. [8]",
+          "steps": [
+            "Plan: for (borrowing and spending fall, fewer imports, slower price rises help exports); against (savings from abroad raise the currency, exports dearer, imports cheaper, less investment); judgement (how far the currency rises, the share of imports in spending, how strongly buyers react).",
+            "Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
+          ],
+          "answer": "Case for (analysis). A rise in interest rates makes loans and credit cards more expensive, so households borrow and spend less. Part of that spending was on imports such as phones, cars and holidays abroad, so imports fall. Firms also cut investment, so they buy fewer imported machines. With imports falling and exports unchanged, the deficit narrows. Over time, slower price rises at home make the country's goods more competitive, which can raise exports.\n\nCase against (analysis). However, higher interest rates attract savings from abroad, so foreigners buy more of the currency and its value rises. Exports become dearer in foreign currency, so foreign buyers purchase fewer of them. Imports become cheaper at home, so households switch from home-made goods to imports. Both effects widen the deficit. Lower investment can also leave firms less able to compete abroad in the long run.\n\nJudgement (evaluation). It depends on how far the currency rises and on how much of household spending goes on imports. If the currency barely moves and imports are a large share of spending, the rise is likely to reduce the deficit, at the cost of slower growth and fewer jobs. If savings flow in quickly and foreign demand for the exports is price elastic, the deficit may grow instead, so other measures may work better.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: borrowing and spending fall, imports fall, deficit narrows, slower inflation helps exports; against: savings from abroad raise the currency, exports dearer, imports cheaper, deficit widens; judgement: depends on how far the currency rises, import share of spending and price elasticity of export demand",
+            "requires": [
+              "borrow and spend less",
+              "imports fall",
+              "deficit narrows",
+              "more competitive",
+              "However",
+              "attract savings from abroad",
+              "value rises",
+              "Exports become dearer",
+              "Imports become cheaper",
+              "widen the deficit",
+              "Judgement",
+              "depends",
+              "how far the currency rises",
+              "price elastic"
+            ],
+            "forbids": [
+              "exports become cheaper",
+              "depreciation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plan-error",
+          "prompt": "A student plans a Discuss answer on whether or not a cut in interest rates will raise consumer spending. Which row of the plan contains an economics error?\n\n$\\begin{array}{c|l|l} \\text{Row} & \\text{Side} & \\text{Point} \\\\ \\hline 1 & \\text{For} & \\text{loans for cars cost less, so households borrow and spend more} \\\\ 2 & \\text{Against} & \\text{savers earn less interest, so some retired people spend less} \\\\ 3 & \\text{For} & \\text{saving becomes more rewarding, so households spend more} \\\\ 4 & \\text{Against} & \\text{households who fear job losses may not borrow, even cheaply} \\end{array}$",
+          "hint": "For each row, ask whether the first link really follows from a cut in interest rates.",
+          "options": [
+            {
+              "text": "row 3",
+              "correct": true
+            },
+            {
+              "text": "row 2",
+              "correct": false
+            },
+            {
+              "text": "row 4",
+              "correct": false
+            },
+            {
+              "text": "row 1",
+              "correct": false
+            }
+          ],
+          "explain": "A cut makes saving less rewarding, which is why households might spend more, so row 3 has the first link backwards. Row 2 is tempting because it argues against the cut working, but lower interest really does cut savers' income, so it is a sound point on the against side.",
+          "verify": {
+            "kind": "choice",
+            "truth": "row 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Percentage change} = \\frac{\\text{new value} - \\text{old value}}{\\text{old value}} \\times 100 \\text{ (e.g. the money supply or a yearly interest bill)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Interest for one year} = \\text{amount saved or borrowed} \\times \\text{yearly interest rate as a decimal}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Money supply: the total amount of money in an economy, notes and coins plus bank deposits. Monetary policy: changes in interest rates, the money supply or the exchange rate to influence total demand, usually run by the central bank."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Expansionary: cut the interest rate, faster money supply growth, lower exchange rate (total demand rises). Contractionary: the reverse (total demand falls)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Main chain: interest rate up → borrowing dearer, saving more rewarding → consumption and investment fall → total demand falls → inflation slows, but output and jobs may fall. Higher rates also tend to attract savings from abroad and raise the currency's value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Monetary policy may not work as planned because of time lags, low confidence, little spare capacity (extra demand raises prices) and conflicts between aims."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Getting the direction wrong. A rise in interest rates is contractionary and reduces total demand; a cut is expansionary.",
+    "Writing only the end point (\"rates rise, so inflation falls\"). Paper 2 awards each link: the cost of borrowing, spending, total demand, then prices or output.",
+    "Treating the money supply as only the notes and coins the central bank issues. Most of it is deposits in bank accounts.",
+    "Forgetting the exchange-rate effect. Higher interest rates tend to raise the currency's value, which makes exports dearer abroad and imports cheaper at home."
+  ],
+  "examTips": [
+    "Define monetary policy (2 marks): the June 2022 scheme credited the money supply, interest or exchange rates, and the purpose of affecting total demand or inflation, a mark each up to 2. Name the measures and the purpose.",
+    "Identify two monetary policy measures (2 marks): the November 2023 scheme credited changes in interest rates, the money supply and the exchange rate, and accepted quantitative easing for the money supply. Give two and stop; extra answers can't earn more.",
+    "Discuss a monetary change (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards. The state of the economy, confidence and the exchange-rate effect are usually the strongest \"it depends on\"."
+  ],
+  "readingMinutes": 29
+}

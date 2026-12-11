@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "12.3",
+  "slug": "recognising-arithmetic-and-geometric-progressions",
+  "title": "Recognising arithmetic and geometric progressions",
+  "level": "0606",
+  "topic": 12,
+  "summary": "An [[arithmetic-progression|arithmetic progression]] adds the same number at every step. A [[geometric-progression|geometric progression]] multiplies by the same number. To tell them apart, work out the differences and the ratios between every pair of neighbouring terms. Exam questions also give three terms containing an unknown and ask you to find it.",
+  "goals": [
+    {
+      "text": "Decide whether a sequence is an arithmetic progression, a geometric progression or neither, and find its [[common-difference|common difference]] or [[common-ratio|common ratio]].",
+      "bullets": [
+        "12.3-s1"
+      ]
+    },
+    {
+      "text": "Describe how adding a fixed amount and multiplying by a fixed factor make the two kinds of sequence behave differently.",
+      "bullets": [
+        "12.3-s1"
+      ]
+    },
+    {
+      "text": "Show that a set of terms, such as logarithms, forms an arithmetic progression.",
+      "bullets": [
+        "12.3-s1"
+      ]
+    },
+    {
+      "text": "Find an unknown in three consecutive terms of an arithmetic or geometric progression, then the common difference or ratio it gives.",
+      "bullets": [
+        "12.3-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.4",
+    "6.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "arithmetic or geometric sequence",
+    "AP vs GP",
+    "how to find the common difference",
+    "how to find the common ratio",
+    "difference between arithmetic and geometric progressions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-solve-quadratic",
+      "prompt": "Solve $3x^2 + 4x - 4 = 0$.",
+      "hint": "Factorise into two brackets, then set each bracket equal to $0$.",
+      "options": [
+        {
+          "text": "$x = \\frac{2}{3} \\text{ or } x = -2$",
+          "correct": true
+        },
+        {
+          "text": "$x = -\\frac{2}{3} \\text{ or } x = 2$",
+          "correct": false
+        },
+        {
+          "text": "$x = \\frac{3}{2} \\text{ or } x = -2$",
+          "correct": false
+        },
+        {
+          "text": "$x = 2 \\text{ or } x = -2$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "list",
+        "truth": "solve(Eq(3*x**2 + 4*x - 4, 0), x)"
+      },
+      "explain": "$3x^2 + 4x - 4 = (3x - 2)(x + 2)$, so $3x - 2 = 0$ or $x + 2 = 0$. The first gives $x = \\frac{2}{3}$, not $\\frac{3}{2}$, and not $2$ (you must divide by $3$). Revise it in {{lesson:2.4}}."
+    },
+    {
+      "type": "check",
+      "id": "before-log-subtract",
+      "prompt": "Write $\\lg 72 - \\lg 8$ as a single logarithm.",
+      "hint": "Which log law turns a subtraction into a single log?",
+      "options": [
+        {
+          "text": "$\\lg 64$",
+          "correct": false
+        },
+        {
+          "text": "$\\lg 9$",
+          "correct": true
+        },
+        {
+          "text": "$\\lg 576$",
+          "correct": false
+        },
+        {
+          "text": "$9$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "log(72, 10) - log(8, 10)"
+      },
+      "explain": "$\\lg A - \\lg B = \\lg \\frac{A}{B}$, so $\\lg 72 - \\lg 8 = \\lg 9$. Subtracting the numbers inside gives $\\lg 64$, which is wrong, and $\\lg 576$ comes from multiplying. Revise it in {{lesson:6.2}}."
+    },
+    {
+      "type": "check",
+      "id": "before-expand-square",
+      "prompt": "Expand $(2t - 3)^2$.",
+      "hint": "Write it as $(2t - 3)(2t - 3)$ and multiply every term by every term.",
+      "options": [
+        {
+          "text": "$4t^2 + 9$",
+          "correct": false
+        },
+        {
+          "text": "$4t^2 - 6t + 9$",
+          "correct": false
+        },
+        {
+          "text": "$4t^2 - 12t + 9$",
+          "correct": true
+        },
+        {
+          "text": "$2t^2 - 12t + 9$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "expand((2*t - 3)**2)",
+        "form": "expanded"
+      },
+      "explain": "$(2t - 3)(2t - 3) = 4t^2 - 6t - 6t + 9 = 4t^2 - 12t + 9$. Squaring each term on its own loses the middle term $-12t$. You will expand brackets like this when the terms of a progression contain an unknown."
+    }
+  ],
+  "sections": [
+    {
+      "id": "recognise",
+      "heading": "Adding or multiplying?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look at $5, 8, 11, 14, \\ldots$ You get each number by adding $3$ to the one before. Now look at $5, 10, 20, 40, \\ldots$ You get each number by multiplying the one before by $2$."
+        },
+        {
+          "type": "text",
+          "text": "A list of numbers in order is a sequence, and each number is a term. Adding the same amount each time and multiplying by the same amount each time are the two patterns you need to recognise."
+        },
+        {
+          "type": "definition",
+          "term": "Arithmetic progression",
+          "statement": "A sequence is an [[arithmetic-progression|arithmetic progression]] (AP) when every term minus the term before it gives the same number, the [[common-difference|common difference]] $d$. With first term $a$, the terms are $a,\\ a + d,\\ a + 2d,\\ a + 3d, \\ldots$",
+          "plain": "You add the same number every time."
+        },
+        {
+          "type": "definition",
+          "term": "Geometric progression",
+          "statement": "A sequence is a [[geometric-progression|geometric progression]] (GP) when every term divided by the term before it gives the same number, the [[common-ratio|common ratio]] $r$. With first term $a$, the terms are $a,\\ ar,\\ ar^2,\\ ar^3, \\ldots$, where $a \\neq 0$ and $r \\neq 0$.",
+          "plain": "You multiply by the same number every time."
+        },
+        {
+          "type": "text",
+          "text": "$d$ can be negative, so the terms fall: $20, 14, 8, 2$ has $d = -6$. $r$ can be a fraction or negative. In $24, -12, 6, -3$ the ratio is $r = -\\frac{1}{2}$: the signs alternate and the sizes halve."
+        },
+        {
+          "type": "text",
+          "text": "To test a sequence, work through it in this order."
+        },
+        {
+          "type": "text",
+          "text": "1. Subtract each term from the next one. If every difference is the same, it is an AP, and that difference is $d$."
+        },
+        {
+          "type": "text",
+          "text": "2. Divide each term by the one before it. If every ratio is the same, it is a GP, and that ratio is $r$."
+        },
+        {
+          "type": "text",
+          "text": "3. If neither the differences nor the ratios stay the same, the sequence is neither."
+        },
+        {
+          "type": "mistake",
+          "text": "Testing only the first two terms. Any two non-zero numbers have both a difference and a ratio, so two terms prove nothing; check every neighbouring pair."
+        },
+        {
+          "type": "example",
+          "id": "ex-classify",
+          "question": "For each sequence, state whether it is an arithmetic progression, a geometric progression or neither. Give the common difference or common ratio where there is one. (a) $23, 16, 9, 2$ (b) $40, -10, \\frac{5}{2}, -\\frac{5}{8}$ (c) $3, 6, 12, 21$",
+          "steps": [
+            "(a) Differences, later term minus earlier term: $16 - 23 = -7$, $9 - 16 = -7$ and $2 - 9 = -7$. All three agree, so it is an AP with $d = -7$.",
+            "(b) Differences: $-10 - 40 = -50$ but $\\frac{5}{2} - (-10) = \\frac{25}{2}$. They differ, so it is not an AP.",
+            "Ratios: $\\frac{-10}{40} = -\\frac{1}{4}$, then $\\frac{5}{2} \\div (-10) = -\\frac{1}{4}$, then $-\\frac{5}{8} \\div \\frac{5}{2} = -\\frac{5}{8} \\times \\frac{2}{5} = -\\frac{1}{4}$. All three agree, so it is a GP with $r = -\\frac{1}{4}$.",
+            "(c) Differences: $3$, $6$, $9$. They differ, so it is not an AP.",
+            "Ratios: $\\frac{6}{3} = 2$ and $\\frac{12}{6} = 2$, but $\\frac{21}{12} = \\frac{7}{4}$. The first two ratios agree and the last does not, so it is not a GP either."
+          ],
+          "answer": "(a) an AP with $d = -7$ (b) a GP with $r = -\\frac{1}{4}$ (c) neither an AP nor a GP",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-classify",
+          "prompt": "Which statement describes the sequence $2 + \\sqrt{3}$, $1$, $2 - \\sqrt{3}$?",
+          "hint": "Work out every difference and every ratio. Rationalise any surd denominator before you compare two ratios.",
+          "options": [
+            {
+              "text": "A geometric progression with $r = 2 + \\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "Neither an arithmetic nor a geometric progression",
+              "correct": false
+            },
+            {
+              "text": "An arithmetic progression with $d = -1 - \\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "A geometric progression with $r = 2 - \\sqrt{3}$",
+              "correct": true
+            }
+          ],
+          "explain": "The ratios are $\\frac{1}{2 + \\sqrt{3}} = \\frac{2 - \\sqrt{3}}{(2 + \\sqrt{3})(2 - \\sqrt{3})} = \\frac{2 - \\sqrt{3}}{4 - 3} = 2 - \\sqrt{3}$ and $\\frac{2 - \\sqrt{3}}{1} = 2 - \\sqrt{3}$: equal, so $r = 2 - \\sqrt{3}$. “Neither” stops before rationalising, when the two ratios only look different. $2 + \\sqrt{3}$ divides each term by the next one. $d = -1 - \\sqrt{3}$ uses only the first gap: the next is $1 - \\sqrt{3}$."
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "heading": "How the two patterns behave",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An AP changes by the same amount at every step. A GP changes by the same factor at every step. That one difference decides how each sequence behaves."
+        },
+        {
+          "type": "text",
+          "text": "Plot each term against its position $n$. An AP's points lie on a straight line, because every step up (or down) is $d$. Unless $r = 1$, a GP's steps are not equal: each step is $r$ times the step before, so its points do not lie on a straight line."
+        },
+        {
+          "type": "figure",
+          "id": "12-3-ap-gp-growth",
+          "alt": "Terms plotted against their position n, for n from 1 to 5. The arithmetic progression 2, 5, 8, 11, 14 lies on a straight dashed line, rising by 3 each step. The geometric progression 1, 2, 4, 8, 16 lies on a curve that gets steeper, because each term is double the one before.",
+          "caption": "The AP climbs by $3$ every step. The GP's steps double: $1, 2, 4, 8$."
+        },
+        {
+          "type": "text",
+          "text": "An AP with $d > 0$ rises steadily for ever, and one with $d < 0$ falls steadily."
+        },
+        {
+          "type": "text",
+          "text": "For a GP, the size of $r$ decides what happens. When $r > 1$ or $r < -1$, the terms grow in size, faster and faster. When $-1 < r < 1$, they shrink in size towards $0$ without reaching it. When $r < 0$, the signs alternate."
+        },
+        {
+          "type": "result",
+          "statement": "A sequence is both an AP and a GP only when every term is the same non-zero number. Then $d = 0$ and $r = 1$.",
+          "why": "If non-zero terms $a, b, c$ have equal differences and equal ratios, then $b = \\frac{a + c}{2}$ and $b^2 = ac$. So $\\frac{(a + c)^2}{4} = ac$, which gives $(a - c)^2 = 0$. So $a = c$, and then $b = a$ too."
+        },
+        {
+          "type": "text",
+          "text": "Logarithms turn multiplying into adding, because $\\lg(ar) = \\lg a + \\lg r$. So if a GP has positive terms, their logarithms form an AP: with $\\lg$ the common difference is $\\lg r$, and with $\\ln$ it is $\\ln r$. The log laws are in {{lesson:6.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-lg-show",
+          "question": "Show that $\\lg 5$, $\\lg 15$ and $\\lg 45$ are consecutive terms of an arithmetic progression, and state the common difference.",
+          "steps": [
+            "An AP needs equal differences, so work out both, later term minus earlier term.",
+            "First difference, using $\\lg A - \\lg B = \\lg \\frac{A}{B}$: $\\lg 15 - \\lg 5 = \\lg \\frac{15}{5} = \\lg 3$.",
+            "Second difference: $\\lg 45 - \\lg 15 = \\lg \\frac{45}{15} = \\lg 3$.",
+            "The two differences are equal, so the terms form an AP with $d = \\lg 3$. Leave it as $\\lg 3$: it is exact, and Paper 1 has no calculator.",
+            "Notice why: $5, 15, 45$ is a GP with $r = 3$, and the logarithms turn that ratio into the difference $\\lg 3$."
+          ],
+          "answer": "Both differences are $\\lg 3$, so the terms form an arithmetic progression with $d = \\lg 3$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-ln-d",
+          "prompt": "The terms $\\ln 48$, $\\ln 12$, $\\ln 3$ form an arithmetic progression. What is the common difference, as an exact value?",
+          "hint": "Subtract a term from the one after it, then use a log law.",
+          "options": [
+            {
+              "text": "$d = \\ln 4$",
+              "correct": false
+            },
+            {
+              "text": "$d = -\\ln 4$",
+              "correct": true
+            },
+            {
+              "text": "$d = -\\ln 36$",
+              "correct": false
+            },
+            {
+              "text": "$d = \\frac{1}{4}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "log(12) - log(48)"
+          },
+          "explain": "$\\ln 12 - \\ln 48 = \\ln \\frac{12}{48} = \\ln \\frac{1}{4} = -\\ln 4$. Subtracting the earlier term from the later one gives the minus sign; the other order gives $\\ln 4$. $-\\ln 36$ takes $\\ln 48 - \\ln 12$ as $\\ln(48 - 12)$, subtracting the numbers inside the logs. $\\frac{1}{4}$ is the ratio of $48, 12, 3$, not the difference of their logs."
+        }
+      ]
+    },
+    {
+      "id": "unknowns",
+      "heading": "Finding an unknown from three terms",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Exam questions often give three consecutive terms containing an unknown and tell you which kind of progression they form. Write that kind's condition as an equation, then solve it."
+        },
+        {
+          "type": "result",
+          "statement": "Three consecutive terms $a$, $b$, $c$ form an AP when $b - a = c - b$, which is the same as $2b = a + c$. They form a GP when $\\frac{b}{a} = \\frac{c}{b}$, which is the same as $b^2 = ac$ with $a$, $b$ and $c$ all non-zero.",
+          "why": "Equal steps mean equal differences, and equal factors mean equal ratios. Multiplying $\\frac{b}{a} = \\frac{c}{b}$ by $ab$ gives $b^2 = ac$."
+        },
+        {
+          "type": "text",
+          "text": "Subtract the same way both times: later term minus earlier term. Mixing the order flips the sign of one difference."
+        },
+        {
+          "type": "example",
+          "id": "ex-ap-square",
+          "question": "An arithmetic progression begins $h^2$, $2h + 1$, $3h - 4$. Work out each possible value of $h$, with its common difference.",
+          "steps": [
+            "Equal differences: $(2h + 1) - h^2 = (3h - 4) - (2h + 1)$.",
+            "Simplify the right-hand side: $3h - 4 - 2h - 1 = h - 5$. So $2h + 1 - h^2 = h - 5$.",
+            "Collect everything on one side: $h^2 - h - 6 = 0$, so $(h - 3)(h + 2) = 0$, giving $h = 3$ or $h = -2$.",
+            "When $h = 3$, the terms are $9, 7, 5$, so $d = -2$.",
+            "When $h = -2$, the terms are $4, -3, -10$, so $d = -7$. Both sets of terms are fine, so keep both answers."
+          ],
+          "answer": "$h = 3, d = -2 \\text{ or } h = -2, d = -7$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq((2*h + 1) - h**2, (3*h - 4) - (2*h + 1)), Eq(d, (2*h + 1) - h**2)], [h, d], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-gp-cancel",
+          "question": "A geometric progression begins $m - 3$, $m$, $m + 6$. Work out $m$ and the common ratio.",
+          "steps": [
+            "Equal ratios: $\\frac{m}{m - 3} = \\frac{m + 6}{m}$.",
+            "Cross-multiply: $m^2 = (m - 3)(m + 6) = m^2 + 3m - 18$.",
+            "The $m^2$ terms cancel, leaving $0 = 3m - 18$, so $m = 6$. Here there is only one answer.",
+            "The terms are $3, 6, 12$. Check both ratios: $\\frac{6}{3} = 2$ and $\\frac{12}{6} = 2$, and no term is $0$."
+          ],
+          "answer": "$m = 6, r = 2$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(m/(m - 3), (m + 6)/m), Eq(r, m/(m - 3))], [m, r], dict=True)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-lg-x",
+          "prompt": "The terms $\\lg 2$, $\\lg x$, $\\lg 32$ form an arithmetic progression. Find $x$.",
+          "hint": "Use $2b = a + c$, then combine the logarithms on the right into one.",
+          "options": [
+            {
+              "text": "$x = 17$",
+              "correct": false
+            },
+            {
+              "text": "$x = 64$",
+              "correct": false
+            },
+            {
+              "text": "$x = 8$",
+              "correct": true
+            },
+            {
+              "text": "$x = 4$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solveset(Eq(2*log(x, 10), log(2, 10) + log(32, 10)), x, Interval.open(0, oo)).args[0]"
+          },
+          "explain": "$2\\lg x = \\lg 2 + \\lg 32 = \\lg 64$, so $\\lg x^2 = \\lg 64$ and $x = 8$ ($\\lg x$ needs $x > 0$, so not $-8$). $17$ is the middle of $2$ and $32$, which treats the numbers, not their logs, as the AP. $64$ forgets the $2$ in $2\\lg x$, and $4$ uses $\\lg 32 - \\lg 2$ in place of the sum."
+        },
+        {
+          "type": "check",
+          "id": "check-gp-positive",
+          "prompt": "A geometric progression with only positive terms begins $p - 2$, $p + 1$, $2p - 6$. What is its common ratio?",
+          "hint": "Write $b^2 = ac$, solve for $p$, then test each value against the condition in the question.",
+          "options": [
+            {
+              "text": "$\\frac{3}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$-2$",
+              "correct": false
+            },
+            {
+              "text": "$11$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{4}{3}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "((p + 1)/(p - 2)).subs(p, solveset(Eq((p + 1)**2, (p - 2)*(2*p - 6)), p, Interval.open(3, oo)).args[0])"
+          },
+          "explain": "$(p + 1)^2 = (p - 2)(2p - 6)$ gives $p^2 - 12p + 11 = 0$, so $p = 1$ or $p = 11$. $p = 1$ gives $-1, 2, -4$, with $r = -2$, but those terms are not all positive. $p = 11$ gives $9, 12, 16$, so $r = \\frac{12}{9} = \\frac{4}{3}$; $\\frac{3}{4}$ divides the wrong way."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Arithmetic progression (AP): every term minus the term before it is the same number, the common difference $d$, so the terms are $a,\\ a + d,\\ a + 2d, \\ldots$ ($a$ is the first term; $d$ may be negative or $0$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Geometric progression (GP): every term divided by the term before it is the same number, the common ratio $r$, so the terms are $a,\\ ar,\\ ar^2, \\ldots$ ($a$ is the first term; $a \\neq 0$, $r \\neq 0$; $r$ may be negative or a fraction)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To recognise a progression, test every neighbouring pair of terms: equal differences mean an AP, equal ratios mean a GP, and neither means it is neither."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Consecutive terms $a$, $b$, $c$ are in AP when $2b = a + c$, and in GP when $b^2 = ac$ with $a$, $b$, $c$ all non-zero."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Only a sequence whose terms all equal the same non-zero number is both an AP (with $d = 0$) and a GP (with $r = 1$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If a GP with common ratio $r$ has positive terms, their base-10 logarithms form an AP with common difference $\\lg r$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Working out one difference as later minus earlier and the other as earlier minus later. That flips one sign; always subtract the earlier term from the later one.",
+    "Squaring a bracket term by term, such as writing $(y + 4)^2$ as $y^2 + 16$. Multiply it out in full: $y^2 + 8y + 16$.",
+    "Finding a ratio as an earlier term divided by a later one. For $54, 18, 6$ the common ratio is $\\frac{18}{54} = \\frac{1}{3}$, not $3$.",
+    "Calling a sequence “neither” because its signs alternate. A negative common ratio makes the signs alternate, so work out the ratios before you decide.",
+    "Deciding from the first two terms only. Every neighbouring pair must give the same difference, or the same ratio."
+  ],
+  "examTips": [
+    "“Show that” terms form an AP: work out every difference in full, write that they are equal, and then state $d$. The result is given, so the marks are for those steps.",
+    "Give a common ratio or difference exactly, such as $-\\frac{2}{3}$ or $\\lg 3$, unless the question asks for a rounded value.",
+    "When the condition gives a quadratic, find every value of the unknown and its own $d$ or $r$. Reject a value only when it breaks a condition in the question (such as positive terms), makes a term undefined (a log of a number that is not positive) or makes a term of a GP zero."
+  ],
+  "readingMinutes": 17
+}

@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "2.4",
+  "slug": "solving-quadratic-equations",
+  "title": "Solving quadratic equations",
+  "level": "0606",
+  "topic": 2,
+  "summary": "A quadratic equation $ax^2 + bx + c = 0$ has at most two [[real-roots|real roots]]. Factorise when it splits neatly, use the quadratic formula for any quadratic, and complete the square when the question leads you there. Paper 1 has no calculator, so answers stay exact: fractions and simplified surds.",
+  "goals": [
+    {
+      "text": "Rearrange a quadratic equation so one side is $0$, then solve it by factorising, including when one [[root|root]] is given and a constant is unknown.",
+      "bullets": [
+        "2.4-s1",
+        "2.4-n1"
+      ]
+    },
+    {
+      "text": "Solve any quadratic equation with the quadratic formula, giving exact answers or answers to 3 significant figures.",
+      "bullets": [
+        "2.4-s1",
+        "2.4-n1"
+      ]
+    },
+    {
+      "text": "Solve a quadratic equation by [[completing-the-square|completing the square]], including straight after writing it in the form $a(x + b)^2 + c$.",
+      "bullets": [
+        "2.4-n1"
+      ]
+    },
+    {
+      "text": "Solve quadratics with surd coefficients without a calculator, and keep only the roots a real-life set-up allows.",
+      "bullets": [
+        "2.4-s1"
+      ]
+    },
+    {
+      "text": "Know when a calculator answer on Paper 2 earns the marks without working, and when the question needs the working.",
+      "bullets": [
+        "2.4-n2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "solve a quadratic equation",
+    "quadratic formula",
+    "factorise to solve",
+    "completing the square to solve",
+    "quadratic with surds",
+    "roots of a quadratic"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-complete-square",
+      "prompt": "Write $x^2 - 8x + 5$ in the form $(x - p)^2 + q$. What is $q$? Give an exact integer.",
+      "hint": "Halve the coefficient of $x$ to find the bracket, then subtract its square.",
+      "answer": {
+        "value": -11,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "minimum(x**2 - 8*x + 5, x, S.Reals)",
+        "dp": 0
+      },
+      "explain": "$x^2 - 8x = (x - 4)^2 - 16$, so $x^2 - 8x + 5 = (x - 4)^2 - 11$. Revise it in {{lesson:2.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-nature",
+      "prompt": "How many real solutions does $2x^2 - 3x + 4 = 0$ have? Give a whole number.",
+      "hint": "Work out $b^2 - 4ac$ and look at its sign.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "Poly(2*x**2 - 3*x + 4, x).count_roots()",
+        "dp": 0
+      },
+      "explain": "$b^2 - 4ac = (-3)^2 - 4(2)(4) = 9 - 32 = -23$. It is negative, so no real number solves the equation. Revise it in {{lesson:2.3}}.",
+      "answer": {
+        "value": 0,
+        "tolerance": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "factorise",
+      "heading": "Solving by factorising",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A root of an equation is a value of $x$ that makes it true. Some quadratic equations have two different real roots, some have two [[equal-roots|equal roots]], and some have none: {{lesson:2.3}} tells them apart."
+        },
+        {
+          "type": "text",
+          "text": "Factorising rests on one fact: if $AB = 0$, then $A = 0$ or $B = 0$. It only works when one side is $0$. If $AB = 12$, then $A$ and $B$ could be $3$ and $4$, or $24$ and $\\frac{1}{2}$, or anything else."
+        },
+        {
+          "type": "text",
+          "text": "1. Rearrange so one side is $0$: $ax^2 + bx + c = 0$."
+        },
+        {
+          "type": "text",
+          "text": "2. Factorise the other side into two brackets."
+        },
+        {
+          "type": "text",
+          "text": "3. Set each bracket equal to $0$ and solve."
+        },
+        {
+          "type": "example",
+          "id": "ex-expand-first",
+          "question": "Solve $(2x - 5)(x + 4) = 15$.",
+          "steps": [
+            "The right side is $15$, not $0$, so expand first: $(2x - 5)(x + 4) = 2x^2 + 8x - 5x - 20 = 2x^2 + 3x - 20$.",
+            "Subtract $15$ from both sides: $2x^2 + 3x - 35 = 0$.",
+            "Factorise. Find two numbers that multiply to $2 \\times (-35) = -70$ and add to $3$: they are $10$ and $-7$. So $2x^2 + 10x - 7x - 35 = 2x(x + 5) - 7(x + 5) = (2x - 7)(x + 5)$.",
+            "Set each bracket to $0$: $2x - 7 = 0$ gives $x = \\frac{7}{2}$, and $x + 5 = 0$ gives $x = -5$.",
+            "Check $x = -5$ in the question: $(-10 - 5)(-5 + 4) = (-15)(-1) = 15$. Correct."
+          ],
+          "answer": "$x = -5 \\text{ or } x = \\frac{7}{2}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq((2*x - 5)*(x + 4), 15), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Setting each bracket equal to $15$ gives $x = 10$ or $x = 11$, and both are wrong: $x = 10$ gives $15 \\times 14 = 210$. Get $0$ on one side before you factorise."
+        },
+        {
+          "type": "text",
+          "text": "With no constant term, the factor $x$ comes out: $2x^2 = 9x$ becomes $2x^2 - 9x = 0$, so $x(2x - 9) = 0$. Never divide both sides by $x$: that throws away the root $x = 0$."
+        },
+        {
+          "type": "check",
+          "id": "check-zero-root",
+          "prompt": "Solve $x(3x + 4) = 6x$.",
+          "hint": "Bring every term to one side, then look for a common factor.",
+          "options": [
+            {
+              "text": "$x = 0 \\text{ or } x = \\frac{2}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\frac{2}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0 \\text{ or } x = -\\frac{2}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0 \\text{ or } x = -\\frac{10}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq(x*(3*x + 4), 6*x), x)"
+          },
+          "explain": "$3x^2 + 4x - 6x = 0$, so $3x^2 - 2x = 0$ and $x(3x - 2) = 0$, giving $x = 0$ or $x = \\frac{2}{3}$. Dividing by $x$ loses $x = 0$. Adding $6x$ instead of subtracting it gives $3x^2 + 10x = 0$ and $x = -\\frac{10}{3}$."
+        },
+        {
+          "type": "text",
+          "text": "Exams also work backwards: they give one root and an unknown constant. Substitute the root to find the constant. The given root then tells you one bracket."
+        },
+        {
+          "type": "example",
+          "id": "ex-root-given-k",
+          "question": "The equation $3x^2 + kx - 14 = 0$, where $k$ is a constant, has $x = -2$ as one root. Find $k$ and the other root.",
+          "steps": [
+            "$x = -2$ makes the equation true, so substitute it: $3(-2)^2 + k(-2) - 14 = 0$.",
+            "Simplify: $12 - 2k - 14 = 0$, so $-2k = 2$ and $k = -1$.",
+            "The equation is $3x^2 - x - 14 = 0$. Since $x = -2$ is a root, $(x + 2)$ is a factor. The other bracket must be $(3x - 7)$ to give $3x^2$ and $-14$.",
+            "Check the middle term: $(x + 2)(3x - 7) = 3x^2 - 7x + 6x - 14 = 3x^2 - x - 14$. Correct.",
+            "Set $3x - 7 = 0$: the other root is $x = \\frac{7}{3}$."
+          ],
+          "answer": "$k = -1, \\; x = \\frac{7}{3}$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{\"k\": solve(Eq((3*x**2 + k*x - 14).subs(x, -2), 0), k)[0], \"x\": Max(solve((3*x**2 + k*x - 14).subs(k, solve(Eq((3*x**2 + k*x - 14).subs(x, -2), 0), k)[0]), x)[0], solve((3*x**2 + k*x - 14).subs(k, solve(Eq((3*x**2 + k*x - 14).subs(x, -2), 0), k)[0]), x)[1])}"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-other-root",
+          "prompt": "The equation $2x^2 + kx + 12 = 0$, where $k$ is a constant, has $x = 4$ as one root. What is the other root?",
+          "hint": "Find $k$ first, then use the bracket that $x = 4$ gives you.",
+          "options": [
+            {
+              "text": "$x = 3$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{3}{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x = -\\frac{3}{2}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset((2*x**2 + k*x + 12).subs(k, solve(Eq((2*x**2 + k*x + 12).subs(x, 4), 0), k)[0]), x, S.Reals) - FiniteSet(4)"
+          },
+          "explain": "$32 + 4k + 12 = 0$ gives $k = -11$, and $2x^2 - 11x + 12 = (x - 4)(2x - 3)$, so $x = \\frac{3}{2}$. $x = 3$ forgets the $2$ in front of $x^2$: the brackets must multiply to $2x^2$. $x = -\\frac{3}{2}$ comes from a sign slip that gives $k = 11$."
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "heading": "The quadratic formula",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many quadratics don't factorise with whole numbers. The quadratic formula solves every one, so use it whenever factors don't appear quickly."
+        },
+        {
+          "type": "formula",
+          "tex": "ax^2 + bx + c = 0 \\ (a \\neq 0) \\quad\\Rightarrow\\quad x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+          "tag": "booklet",
+          "bookletId": "quadratic-formula",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "It's on the List of formulas, so you don't need to memorise it. The $\\pm$ gives the two roots: one with $+$, one with $-$."
+        },
+        {
+          "type": "text",
+          "text": "The part under the square root, $b^2 - 4ac$, is the [[discriminant|discriminant]]. Work it out first. If it is negative, there are no real roots, so stop. If it is $0$, the two roots are equal."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-roots-on-graph",
+          "alt": "Graph of y equals 2x squared minus 6x plus 1. The U-shaped curve crosses the y-axis at 0, 1 and has its minimum point at 1.5, minus 3.5, on the dashed line x equals 1.5. It crosses the x-axis at x equals 3 minus root 7, all over 2, about 0.18, and at x equals 3 plus root 7, all over 2, about 2.82. The two crossings are the same distance either side of x equals 1.5.",
+          "caption": "The roots of $2x^2 - 6x + 1 = 0$ are where the curve crosses the $x$-axis, $\\frac{\\sqrt{7}}{2}$ either side of the line of symmetry $x = \\frac{3}{2}$."
+        },
+        {
+          "type": "text",
+          "text": "The graph shows why the formula looks as it does. $x = -\\frac{b}{2a}$ is the line of symmetry, and the $\\pm$ part moves the same distance either side of it to reach the two roots."
+        },
+        {
+          "type": "example",
+          "id": "ex-formula-exact",
+          "question": "Solve $2x^2 - 6x + 1 = 0$, giving your answers in exact form.",
+          "steps": [
+            "It doesn't factorise, so use the formula with $a = 2$, $b = -6$, $c = 1$.",
+            "Discriminant first: $b^2 - 4ac = (-6)^2 - 4(2)(1) = 36 - 8 = 28$. It is positive, so there are two roots.",
+            "Simplify the surd: $\\sqrt{28} = \\sqrt{4 \\times 7} = 2\\sqrt{7}$.",
+            "Substitute: $x = \\frac{-(-6) \\pm 2\\sqrt{7}}{2 \\times 2} = \\frac{6 \\pm 2\\sqrt{7}}{4}$.",
+            "Divide every term by $2$: $x = \\frac{3 \\pm \\sqrt{7}}{2}$. These are the two crossings on the graph."
+          ],
+          "answer": "$x = \\frac{3 \\pm \\sqrt{7}}{2}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(2*x**2 - 6*x + 1, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Sign slips with a negative $b$. If $b = -5$, then $-b = 5$ and $b^2 = (-5)^2 = 25$, not $-25$. Put negative values in brackets before you square them."
+        },
+        {
+          "type": "check",
+          "id": "check-formula-exact",
+          "prompt": "Solve $x(3x + 2) = 2$, giving your answers in exact form.",
+          "hint": "Expand and get $0$ on one side before you read off $a$, $b$ and $c$.",
+          "options": [
+            {
+              "text": "$x = \\frac{1 \\pm \\sqrt{7}}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{-2 \\pm 2\\sqrt{7}}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{-1 \\pm \\sqrt{7}}{3}$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\frac{-2 \\pm \\sqrt{7}}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq(x*(3*x + 2), 2), x)"
+          },
+          "explain": "$3x^2 + 2x - 2 = 0$, so $b^2 - 4ac = 4 + 24 = 28$ and $x = \\frac{-2 \\pm 2\\sqrt{7}}{6} = \\frac{-1 \\pm \\sqrt{7}}{3}$. Dividing by $a = 3$ instead of $2a = 6$ gives $\\frac{-2 \\pm 2\\sqrt{7}}{3}$. Halving only the surd gives $\\frac{-2 \\pm \\sqrt{7}}{3}$, and $\\frac{1 \\pm \\sqrt{7}}{3}$ uses $b$ instead of $-b$."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 you have a calculator. Give each root to 3 significant figures unless the question asks for something else. Keep the full value until the last step."
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2, a correct answer with no working still earns the marks. A wrong answer with no working earns nothing, so write the formula with your numbers in. If a Paper 2 question says not to use a calculator in it, or asks for an algebraic method, the working is required."
+        },
+        {
+          "type": "example",
+          "id": "ex-formula-3sf",
+          "question": "Solve $4x^2 = 7x + 3$, giving your answers to 3 significant figures.",
+          "steps": [
+            "Rearrange: $4x^2 - 7x - 3 = 0$, so $a = 4$, $b = -7$, $c = -3$.",
+            "$b^2 - 4ac = (-7)^2 - 4(4)(-3) = 49 + 48 = 97$.",
+            "Write the formula line: $x = \\frac{7 \\pm \\sqrt{97}}{8}$. This line earns the method mark even if a value slips later.",
+            "Evaluate: $\\frac{7 + \\sqrt{97}}{8} = 2.1061\\ldots$ and $\\frac{7 - \\sqrt{97}}{8} = -0.35610\\ldots$",
+            "Round to 3 significant figures: $2.11$ and $-0.356$. If your calculator has an equation solver, use it to check both values."
+          ],
+          "answer": "$x \\approx -0.356 \\text{ or } x \\approx 2.11$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(Eq(4*x**2, 7*x + 3), x)",
+            "sf": 3
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-formula-3sf",
+          "prompt": "Solve $2x^2 + 5x = 4$. Give the positive root to 3 significant figures.",
+          "hint": "Rearrange so one side is $0$, then read off $a$, $b$ and $c$.",
+          "answer": {
+            "value": 0.637,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "Max(solve(Eq(2*x**2 + 5*x, 4), x)[0], solve(Eq(2*x**2 + 5*x, 4), x)[1])",
+            "sf": 3
+          },
+          "explain": "$2x^2 + 5x - 4 = 0$, so $b^2 - 4ac = 25 + 32 = 57$ and $x = \\frac{-5 + \\sqrt{57}}{4} = 0.63745\\ldots \\approx 0.637$. Using $c = +4$ gives $25 - 32 < 0$, which wrongly suggests there are no real roots."
+        }
+      ]
+    },
+    {
+      "id": "complete-square",
+      "heading": "Solving by completing the square",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Completing the square ({{lesson:2.1}}) rewrites $x^2 + bx + c$ as $\\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2 + c$. Now $x$ appears only once, so you can undo each step to reach it."
+        },
+        {
+          "type": "text",
+          "text": "Take care at the square root. If $y^2 = 9$, then $y = 3$ or $y = -3$, so write $\\pm$."
+        },
+        {
+          "type": "example",
+          "id": "ex-cts-solve",
+          "question": "Solve $x^2 + 10x + 18 = 0$ by completing the square. Give your answers in exact form.",
+          "steps": [
+            "Halve the coefficient of $x$: $\\frac{10}{2} = 5$. So $x^2 + 10x = (x + 5)^2 - 25$.",
+            "The equation becomes $(x + 5)^2 - 25 + 18 = 0$, that is $(x + 5)^2 - 7 = 0$.",
+            "Add $7$ to both sides: $(x + 5)^2 = 7$.",
+            "Square root both sides, with $\\pm$: $x + 5 = \\pm\\sqrt{7}$.",
+            "Subtract $5$: $x = -5 \\pm \\sqrt{7}$."
+          ],
+          "answer": "$x = -5 \\pm \\sqrt{7}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(x**2 + 10*x + 18, x)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "If you reach $(x + p)^2 = q$ with $q$ negative, there are no real roots: no real number squares to a negative number."
+        },
+        {
+          "type": "text",
+          "text": "When the coefficient of $x^2$ is not $1$, take it out of the $x$ terms first. Questions often ask for the completed square in one part, then say “hence” solve: use the form you found."
+        },
+        {
+          "type": "example",
+          "id": "ex-cts-hence",
+          "question": "(a) Write $3x^2 + 12x + 7$ in the form $a(x + b)^2 + c$. (b) Hence solve $3x^2 + 12x + 7 = 0$, giving your answers in exact form.",
+          "steps": [
+            "(a) Take $3$ out of the $x$ terms: $3x^2 + 12x + 7 = 3(x^2 + 4x) + 7$.",
+            "Complete the square inside: $x^2 + 4x = (x + 2)^2 - 4$. So the expression is $3\\left[(x + 2)^2 - 4\\right] + 7 = 3(x + 2)^2 - 12 + 7 = 3(x + 2)^2 - 5$.",
+            "(b) Use part (a): $3(x + 2)^2 - 5 = 0$, so $(x + 2)^2 = \\frac{5}{3}$.",
+            "Square root with $\\pm$: $x + 2 = \\pm\\sqrt{\\frac{5}{3}}$. Rationalise: $\\sqrt{\\frac{5}{3}} = \\frac{\\sqrt{5}}{\\sqrt{3}} = \\frac{\\sqrt{5} \\times \\sqrt{3}}{3} = \\frac{\\sqrt{15}}{3}$.",
+            "Subtract $2$: $x = -2 \\pm \\frac{\\sqrt{15}}{3}$."
+          ],
+          "answer": "$3x^2 + 12x + 7 = 3(x + 2)^2 - 5$; $x = -2 \\pm \\frac{\\sqrt{15}}{3}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-cts",
+          "prompt": "Solve $x^2 - 6x - 11 = 0$ by completing the square.",
+          "hint": "Halve the coefficient of $x$, then collect the numbers on the right-hand side.",
+          "options": [
+            {
+              "text": "$x = -3 \\pm 2\\sqrt{5}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 3 \\pm \\sqrt{11}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 3 \\pm \\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 3 \\pm 2\\sqrt{5}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solve(x**2 - 6*x - 11, x)"
+          },
+          "explain": "$(x - 3)^2 - 9 - 11 = 0$, so $(x - 3)^2 = 20$ and $x = 3 \\pm \\sqrt{20} = 3 \\pm 2\\sqrt{5}$. Forgetting the $-9$ gives $(x - 3)^2 = 11$. Working out $11 - 9$ instead of $11 + 9$ gives $3 \\pm \\sqrt{2}$, and $-3 \\pm 2\\sqrt{5}$ has the wrong sign inside the bracket."
+        }
+      ]
+    },
+    {
+      "id": "surds-context",
+      "heading": "Surds and real-life set-ups",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 1 questions may put surds in the coefficients and ask for answers in a form such as $a + b\\sqrt{3}$. The formula still works: treat each surd as a number."
+        },
+        {
+          "type": "text",
+          "text": "Three surd facts do most of the work: $\\sqrt{3} \\times \\sqrt{3} = 3$, $\\sqrt{48} = \\sqrt{16} \\times \\sqrt{3} = 4\\sqrt{3}$, and $\\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$. The last one rationalises the denominator: multiply top and bottom by $\\sqrt{3}$. When the denominator is $p + \\sqrt{q}$, multiply top and bottom by the conjugate $\\sqrt{q} - p$: the bottom becomes $q - p^2$, with no surd left."
+        },
+        {
+          "type": "example",
+          "id": "ex-surd-leading",
+          "question": "Without using a calculator, solve $\\sqrt{3}x^2 + 2x - 5\\sqrt{3} = 0$. Give your answers in the form $k\\sqrt{3}$, where $k$ is rational.",
+          "steps": [
+            "Read off $a = \\sqrt{3}$, $b = 2$, $c = -5\\sqrt{3}$.",
+            "$4ac = 4 \\times \\sqrt{3} \\times (-5\\sqrt{3}) = -20 \\times 3 = -60$, so $b^2 - 4ac = 4 + 60 = 64$. The surds multiply out, so the square root is a whole number: $\\sqrt{64} = 8$.",
+            "$x = \\frac{-2 \\pm 8}{2\\sqrt{3}}$, so $x = \\frac{6}{2\\sqrt{3}} = \\frac{3}{\\sqrt{3}}$ or $x = \\frac{-10}{2\\sqrt{3}} = -\\frac{5}{\\sqrt{3}}$.",
+            "Rationalise each: $\\frac{3}{\\sqrt{3}} = \\frac{3\\sqrt{3}}{3} = \\sqrt{3}$ and $-\\frac{5}{\\sqrt{3}} = -\\frac{5\\sqrt{3}}{3}$.",
+            "Check $x = \\sqrt{3}$: $\\sqrt{3} \\times 3 + 2\\sqrt{3} - 5\\sqrt{3} = 0$. Correct."
+          ],
+          "answer": "$x = -\\frac{5\\sqrt{3}}{3} \\text{ or } x = \\sqrt{3}$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve(sqrt(3)*x**2 + 2*x - 5*sqrt(3), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-surd-conjugate",
+          "question": "Without using a calculator, solve $(2 + \\sqrt{6})x^2 - (2 + 2\\sqrt{6})x + \\sqrt{6} = 0$. Give your answers in the form $p + q\\sqrt{6}$, where $p$ and $q$ are integers.",
+          "steps": [
+            "Read off $a = 2 + \\sqrt{6}$, $b = -(2 + 2\\sqrt{6})$ and $c = \\sqrt{6}$. Keep each one in brackets.",
+            "$b^2 = (2 + 2\\sqrt{6})^2 = 4 + 8\\sqrt{6} + 24 = 28 + 8\\sqrt{6}$, and $4ac = 4\\sqrt{6}(2 + \\sqrt{6}) = 8\\sqrt{6} + 24$.",
+            "So $b^2 - 4ac = 28 + 8\\sqrt{6} - 24 - 8\\sqrt{6} = 4$. The surd terms cancel (questions like this are built so they do), and $\\sqrt{4} = 2$.",
+            "$x = \\frac{2 + 2\\sqrt{6} \\pm 2}{2(2 + \\sqrt{6})}$. With $+$: $x = \\frac{4 + 2\\sqrt{6}}{2(2 + \\sqrt{6})} = \\frac{2(2 + \\sqrt{6})}{2(2 + \\sqrt{6})} = 1$. With $-$: $x = \\frac{2\\sqrt{6}}{2(2 + \\sqrt{6})} = \\frac{\\sqrt{6}}{2 + \\sqrt{6}}$.",
+            "Multiply top and bottom by the conjugate $\\sqrt{6} - 2$. The bottom is $(\\sqrt{6} + 2)(\\sqrt{6} - 2) = 6 - 4 = 2$ and the top is $\\sqrt{6}(\\sqrt{6} - 2) = 6 - 2\\sqrt{6}$, so $x = \\frac{6 - 2\\sqrt{6}}{2} = 3 - \\sqrt{6}$.",
+            "Check $x = 1$: the coefficients add to $(2 + \\sqrt{6}) - (2 + 2\\sqrt{6}) + \\sqrt{6} = 0$. Correct."
+          ],
+          "answer": "$x = 3 - \\sqrt{6} \\text{ or } x = 1$",
+          "verify": {
+            "kind": "list",
+            "truth": "solve((2 + sqrt(6))*x**2 - (2 + 2*sqrt(6))*x + sqrt(6), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-surd-leading",
+          "prompt": "Without using a calculator, solve $\\sqrt{2}x^2 + 4x - \\sqrt{2} = 0$. Give your answers in simplest surd form, with rational denominators.",
+          "hint": "Find $b^2 - 4ac$ and simplify its square root before you divide.",
+          "options": [
+            {
+              "text": "$x = -2 \\pm \\sqrt{6}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -\\sqrt{2} \\pm \\sqrt{3}$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\sqrt{2} \\pm \\sqrt{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -\\sqrt{2} \\pm 1$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solve(sqrt(2)*x**2 + 4*x - sqrt(2), x)"
+          },
+          "explain": "$b^2 - 4ac = 16 + 8 = 24$ and $\\sqrt{24} = 2\\sqrt{6}$, so $x = \\frac{-4 \\pm 2\\sqrt{6}}{2\\sqrt{2}} = \\frac{-2 \\pm \\sqrt{6}}{\\sqrt{2}}$. Multiply top and bottom by $\\sqrt{2}$: $\\frac{-2\\sqrt{2} \\pm \\sqrt{12}}{2} = -\\sqrt{2} \\pm \\sqrt{3}$. Dividing by $2$ instead of $2\\sqrt{2}$ gives $-2 \\pm \\sqrt{6}$, and taking $b^2 - 4ac$ as $16 - 8$ gives $-\\sqrt{2} \\pm 1$."
+        },
+        {
+          "type": "text",
+          "text": "A question set in a real situation often leads to a quadratic. Solve it, then keep only the roots the situation allows: a length or a time can't be negative. If nothing in the question rules a root out, keep it."
+        },
+        {
+          "type": "example",
+          "id": "ex-context-show",
+          "question": "A rectangle is $x$ cm wide and $(x + 2\\sqrt{3})$ cm long. Its area is $6\\text{ cm}^2$. (a) Show that $x^2 + 2\\sqrt{3}x - 6 = 0$. (b) Hence find $x$, in the form $p + q\\sqrt{3}$, where $p$ and $q$ are integers.",
+          "steps": [
+            "(a) Area is width times length: $x(x + 2\\sqrt{3}) = 6$.",
+            "Expand and subtract $6$: $x^2 + 2\\sqrt{3}x - 6 = 0$, as required.",
+            "(b) $a = 1$, $b = 2\\sqrt{3}$, $c = -6$. $b^2 = (2\\sqrt{3})^2 = 4 \\times 3 = 12$, so $b^2 - 4ac = 12 + 24 = 36$.",
+            "$x = \\frac{-2\\sqrt{3} \\pm 6}{2} = -\\sqrt{3} \\pm 3$. So $x = 3 - \\sqrt{3}$ or $x = -3 - \\sqrt{3}$.",
+            "$-3 - \\sqrt{3}$ is negative, and a width can't be negative, so reject it. $3 - \\sqrt{3} \\approx 1.27$ is positive, so it is the width."
+          ],
+          "answer": "$x^2 + 2\\sqrt{3}x - 6 = 0$; $x = 3 - \\sqrt{3}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-triangle",
+          "prompt": "A right-angled triangle has shorter sides $x$ cm and $(x + 4)$ cm, and its hypotenuse is $8$ cm. Find the exact value of $x$.",
+          "hint": "Use Pythagoras' theorem to form a quadratic, then decide which root a length can be.",
+          "options": [
+            {
+              "text": "$x = 2 + 2\\sqrt{7}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -4 + 4\\sqrt{7}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 2\\sqrt{6}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2 + 2\\sqrt{7}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "Max(solve(Eq(x**2 + (x + 4)**2, 8**2), x)[0], solve(Eq(x**2 + (x + 4)**2, 8**2), x)[1])"
+          },
+          "explain": "$x^2 + (x + 4)^2 = 64$ gives $2x^2 + 8x - 48 = 0$, so $x^2 + 4x - 24 = 0$ and $x = -2 \\pm \\sqrt{28} = -2 \\pm 2\\sqrt{7}$. Only $-2 + 2\\sqrt{7} \\approx 3.29$ is positive. Writing $(x + 4)^2$ as $x^2 + 16$ gives $2\\sqrt{6}$, and dividing by $a$ instead of $2a$ in $2x^2 + 8x - 48 = 0$ gives $-4 + 4\\sqrt{7}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To solve a quadratic equation, first rearrange it to $ax^2 + bx + c = 0$. Factorising works because $AB = 0$ means $A = 0$ or $B = 0$; with any other number on the right, setting each bracket equal to it is wrong."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With no constant term, take out the factor $x$: $x(ax + b) = 0$ gives $x = 0$ or $x = -\\frac{b}{a}$. Never divide by $x$, or you lose the root $x = 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Completing the square: write the equation as $(x + p)^2 = q$ (take out the coefficient of $x^2$ first if it isn't $1$). If $q \\geqslant 0$, then $x = -p \\pm \\sqrt{q}$; if $q < 0$, there are no real roots."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 (no calculator): give exact roots, with surds simplified and denominators rationalised. Paper 2: give non-exact roots to 3 significant figures unless told otherwise; a correct answer with no working earns the marks unless the question says not to use a calculator in it or asks for an algebraic method."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a real situation, reject a root only for a reason: a length or time that would be negative, or a condition the question states (such as $x > 0$). Otherwise keep every root."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking only the positive square root. $(x - 1)^2 = 9$ gives $x - 1 = 3$ or $x - 1 = -3$, so $x = 4$ or $x = -2$.",
+    "Setting each bracket equal to a number that isn't $0$. $(x - 2)(x + 1) = 4$ does not give $x = 6$ or $x = 3$; expand to $x^2 - x - 6 = 0$, which gives $x = 3$ or $x = -2$.",
+    "Dividing both sides by $x$. It loses the root $x = 0$; take out $x$ as a factor instead.",
+    "Rejecting a negative root for no reason. If the question allows any real $x$, a negative root counts; reject one only when the situation or a stated condition rules it out.",
+    "Reading roots off a graph or a calculator table when the question asks for an algebraic method or says an accurate drawing won't be accepted. Only the algebra earns those marks."
+  ],
+  "examTips": [
+    "“Show that” prints the answer, so the marks are for the steps. Write each line from the facts given, and finish with the equation exactly as printed.",
+    "“Hence” means use the part you have just done: after writing $a(x + b)^2 + c$, solve from that form rather than starting again with the formula.",
+    "“Exact” means leave surds and fractions in your answer: $x = \\frac{3 \\pm \\sqrt{7}}{2}$, not $x \\approx 2.82$ or $x \\approx 0.177$.",
+    "“Give” non-exact answers to 3 significant figures on Paper 2 unless the question asks otherwise. Write the formula with your numbers in first: it earns the method mark if the final value slips."
+  ],
+  "readingMinutes": 23
+}

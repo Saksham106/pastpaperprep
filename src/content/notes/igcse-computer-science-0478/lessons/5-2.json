@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "5.2",
+  "slug": "digital-currency-and-blockchain",
+  "title": "Digital currency and blockchain",
+  "level": "0478",
+  "topic": 5,
+  "summary": "A [[digital-currency|digital currency]] is money that exists only electronically: there are no coins or notes. Many digital currencies track every payment with a [[blockchain|blockchain]], a time-stamped chain of records that cannot be altered. Paper 1 asks you to state what these are and describe how a payment is recorded.",
+  "goals": [
+    {
+      "text": "State what a digital currency is, and tell it apart from an electronic payment in an ordinary currency.",
+      "bullets": [
+        "5.2-1"
+      ]
+    },
+    {
+      "text": "Describe how digital currencies are used: held in a digital wallet, sent over the [[internet|internet]], often with no central bank.",
+      "bullets": [
+        "5.2-1"
+      ]
+    },
+    {
+      "text": "Describe the steps that record a digital currency payment on a blockchain.",
+      "bullets": [
+        "5.2-2"
+      ]
+    },
+    {
+      "text": "Explain how linked hashes and time-stamps mean records cannot be altered, so every transaction can be tracked.",
+      "bullets": [
+        "5.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "5.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is a digital currency",
+    "blockchain explained",
+    "how does blockchain work",
+    "digital ledger",
+    "cryptocurrency IGCSE",
+    "blockchain time-stamp hash"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-symmetric-key",
+      "prompt": "Jo encrypts a spreadsheet using symmetric encryption and sends it to Sam. Which key does Sam need to decrypt it?",
+      "hint": "Think about how many different keys symmetric encryption uses.",
+      "options": [
+        {
+          "text": "the same key, which Jo used to encrypt it",
+          "correct": true
+        },
+        {
+          "text": "Sam's own private key, which only Sam holds",
+          "correct": false
+        },
+        {
+          "text": "Jo's public key, which anyone can have",
+          "correct": false
+        },
+        {
+          "text": "no key, as the software reverses the steps",
+          "correct": false
+        }
+      ],
+      "explain": "Symmetric encryption uses one key to encrypt and decrypt, so Sam needs a copy of Jo's key. A private key and a public key belong to asymmetric encryption, where the two keys differ. Without the key, the ciphertext can't be turned back into the spreadsheet. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same key, which Jo used to encrypt it"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-what-carries-data",
+      "prompt": "A payment app on a phone in Peru sends data to a computer in Japan. What carries the data between the two devices?",
+      "hint": "Decide which option carries data between devices, and which are content, software or a part inside one device.",
+      "options": [
+        {
+          "text": "the internet, a worldwide network of networks",
+          "correct": true
+        },
+        {
+          "text": "the World Wide Web, a collection of web pages",
+          "correct": false
+        },
+        {
+          "text": "a web browser on the phone",
+          "correct": false
+        },
+        {
+          "text": "the phone's data bus",
+          "correct": false
+        }
+      ],
+      "explain": "The internet is the infrastructure: the connected networks and devices that carry the data. The web is the pages reached over it, and a browser is software. A data bus only joins parts inside one computer. Revise it in {{lesson:5.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the internet, a worldwide network of networks"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "digital-currency",
+      "heading": "What a digital currency is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A gaming app lets you earn tokens and spend them on new outfits. You never hold a token in your hand: it is only a number stored on computers. Money that works like this is a digital currency."
+        },
+        {
+          "type": "definition",
+          "term": "digital currency",
+          "statement": "A currency that exists only electronically. It has no physical form, such as coins or notes, and is stored and spent only as digital records.",
+          "plain": "Money that lives only on computers."
+        },
+        {
+          "type": "text",
+          "text": "A [[digital-currency|digital currency]] is kept in a digital wallet, an app or account on a phone or computer. The wallet doesn't hold coins. It holds the records that show how much currency belongs to you."
+        },
+        {
+          "type": "text",
+          "text": "How it is used. You pay for goods and services online or in shops that accept it. You send it to another person's wallet over the [[internet|internet]], even in another country, without handing anything over. Each payment is recorded so that it can be tracked."
+        },
+        {
+          "type": "text",
+          "text": "Many digital currencies are decentralised. No single bank or government keeps the records: copies are held on many computers across the internet. Others are run by one organisation. Both kinds are digital currencies, because neither has a physical form."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-cash-digital",
+          "question": "Compare paying for a meal with cash and paying for it with a digital currency. [3]",
+          "steps": [
+            "Cash is physical notes and coins, whereas a digital currency exists only electronically.",
+            "Cash is handed over in person, whereas a digital currency is sent from a digital wallet to someone anywhere.",
+            "A cash payment leaves no record of who paid whom, whereas each digital currency payment is recorded and can be tracked."
+          ],
+          "answer": "Cash is physical notes and coins, whereas a digital currency exists only electronically. Cash is handed over in person, whereas a digital currency is sent electronically from a digital wallet, so it can be paid to someone anywhere. A cash payment leaves no record of who paid whom, whereas each digital currency payment is recorded so it can be tracked.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cash physical whereas digital currency only electronic; handed over in person whereas sent from a digital wallet; cash leaves no record whereas digital payments recorded and tracked",
+            "requires": [
+              "exists only electronically",
+              "whereas",
+              "digital wallet",
+              [
+                "recorded",
+                "record"
+              ],
+              "tracked"
+            ],
+            "forbids": [
+              "digital currency is physical",
+              "cash is recorded"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-house-points",
+          "prompt": "A school pays pupils in \"house points\" that they can spend in the tuck shop. The points exist only as numbers in the school's database, and the school alone keeps that database. Which statement is correct?",
+          "hint": "Test the points against the definition, then check the reason given in each option.",
+          "options": [
+            {
+              "text": "they are a digital currency, because they have no physical form",
+              "correct": true
+            },
+            {
+              "text": "they are not a digital currency, because one organisation controls them",
+              "correct": false
+            },
+            {
+              "text": "they are not a digital currency, because no blockchain tracks them",
+              "correct": false
+            },
+            {
+              "text": "they are a digital currency, because they are spent over the internet",
+              "correct": false
+            }
+          ],
+          "explain": "The points are spent like money and exist only as electronic records, so they fit the definition. Being decentralised or using a blockchain is common, but neither is needed. The last option reaches the right verdict for a wrong reason: the points are spent in the tuck shop, and an internet payment can move an ordinary currency too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are a digital currency, because they have no physical form"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-card-in-pounds",
+          "prompt": "Zara pays a shop 40 pounds with her bank card. No notes change hands, and the bank records the payment. Is the currency she used a digital currency?",
+          "hint": "Ask whether the currency itself, not the payment, has a physical form.",
+          "options": [
+            {
+              "text": "no, because pounds also exist as coins and notes",
+              "correct": true
+            },
+            {
+              "text": "yes, because the money moved only electronically",
+              "correct": false
+            },
+            {
+              "text": "yes, because the bank keeps a record of the payment",
+              "correct": false
+            },
+            {
+              "text": "no, because only a central bank can create money",
+              "correct": false
+            }
+          ],
+          "explain": "A digital currency exists only electronically, and pounds also exist as coins and notes. An electronic payment or a bank's record doesn't change what the currency is. The last option has the right answer for a false reason: a digital currency need not be created by any bank.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no, because pounds also exist as coins and notes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blockchain",
+      "heading": "How blockchain tracks payments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a club's lending book. Every member has an identical copy, each new line is dated, and lines are only ever added. Nobody can secretly rewrite an old line, because everyone else's copy would disagree."
+        },
+        {
+          "type": "definition",
+          "term": "blockchain",
+          "statement": "A digital ledger: a time-stamped series of records of transactions, stored in blocks that are each linked to the block before. Copies are held on many computers, and a record cannot be altered once it is added, so every transaction can be tracked.",
+          "plain": "A shared record book that can only be added to."
+        },
+        {
+          "type": "text",
+          "text": "A ledger is a list of transactions: who paid, who was paid, and how much. In a [[blockchain|blockchain]] the payer and receiver are shown by their wallet addresses. The transactions are grouped into blocks."
+        },
+        {
+          "type": "text",
+          "text": "Each block holds its transactions, a time-stamp and two hash values. A hash is a code worked out from everything in the block. If anything in the block changes, even one digit, its hash changes too."
+        },
+        {
+          "type": "text",
+          "text": "The second hash is the previous block's hash. Copying it in links each block to the one before, so the blocks form a chain in time order."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-chain-of-blocks",
+          "alt": "Diagram of a blockchain of three blocks in a row, from left to right. Block 1: time-stamp 09:15, transactions, previous hash 0000, hash 7C2E. Block 2: time-stamp 09:25, transactions, previous hash 7C2E, hash B41D. Block 3: time-stamp 09:35, transactions, previous hash B41D, hash 92FA. An arrow labelled 7C2E points right from block 1 to block 2, and an arrow labelled B41D points right from block 2 to block 3, showing each block's hash stored as the previous hash in the next block.",
+          "caption": "Each block stores the hash of the block before it. Real hashes are much longer than four characters."
+        },
+        {
+          "type": "text",
+          "text": "A payment is recorded in four steps."
+        },
+        {
+          "type": "text",
+          "text": "1. The payer's digital wallet secures the payment details using [[encryption|encryption]] and sends them over the internet to the network."
+        },
+        {
+          "type": "text",
+          "text": "2. Computers in the network check the payment is valid, for example that the payer has enough currency. The transaction is given a time-stamp."
+        },
+        {
+          "type": "text",
+          "text": "3. The transaction is stored in a new block with other transactions. The block is given its hash and holds the previous block's hash."
+        },
+        {
+          "type": "text",
+          "text": "4. When the block is complete, it joins the end of the blockchain (mark schemes call it a full block). Every computer that holds a copy adds it to its own copy."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-payment-steps",
+          "alt": "Diagram of how a digital currency payment is recorded, in four boxes joined by arrows. Top left, box 1: Payer's digital wallet, secures the payment with encryption and sends it. An arrow labelled sent over the internet points right to box 2, top right: Network of computers, checks the payment is valid and adds a time-stamp. An arrow labelled recorded points down to box 3, bottom right: New block, holds this payment and others, and is given a hash. An arrow labelled when the block is full points left to box 4, bottom left: Blockchain, the block is added to the end of every copy.",
+          "caption": "The four steps, as you would draw and annotate them in an exam."
+        },
+        {
+          "type": "check",
+          "id": "check-next-step-not-full",
+          "prompt": "A shopper's payment has just been checked by the network and given a time-stamp. The current block still has room. What happens to the payment next?",
+          "hint": "Follow the recording steps in order from where the payment is now.",
+          "options": [
+            {
+              "text": "it is stored in the current block with other payments",
+              "correct": true
+            },
+            {
+              "text": "it is added to the end of every copy of the chain by itself",
+              "correct": false
+            },
+            {
+              "text": "it is sent back to the shopper's wallet to be encrypted",
+              "correct": false
+            },
+            {
+              "text": "it waits on the shopper's device until a block is full",
+              "correct": false
+            }
+          ],
+          "explain": "After the check and time-stamp, a payment goes into the block being filled. Only a complete block is added to the chain, so adding the payment by itself skips step 3. Encryption happened in step 1, before the payment left the wallet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is stored in the current block with other payments"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why records can't be altered. Suppose someone edits a payment in an old block. That block's hash, worked out again, changes. If a later block follows it, that block still holds the old hash, so the link breaks and the change is detected."
+        },
+        {
+          "type": "text",
+          "text": "The many copies protect it too. Every other computer still has the original block, so a changed copy doesn't match theirs and is rejected. New transactions can only be added at the end."
+        },
+        {
+          "type": "text",
+          "text": "How this tracks currency. Every payment sits in the chain with its time-stamp and wallet addresses, and the records can't be changed. So anyone with a copy can follow the currency from wallet to wallet, back to where it started."
+        },
+        {
+          "type": "example",
+          "id": "ex-charity-tracking",
+          "question": "A wildlife charity receives donations in a digital currency and pays its suppliers with it. Donors want to check how the money is spent. Describe how blockchain lets each payment the charity makes be tracked. [4]",
+          "steps": [
+            "Each payment is recorded as a transaction: the paying wallet, the receiving wallet and the amount.",
+            "It is given a time-stamp and stored in a block with other transactions.",
+            "Each block holds the hash of the block before, so the blocks form a chain in time order.",
+            "Copies are held on many computers, and records cannot be altered without detection, so donors can rely on what they follow."
+          ],
+          "answer": "Each payment the charity makes is recorded as a transaction, showing the paying wallet, the receiving wallet and the amount. The transaction is given a time-stamp and stored in a block with other transactions. Each block holds the hash of the block before it, so the blocks form a chain in time order. Copies of the blockchain are held on many computers, so donors can follow each payment, and the records cannot be altered without the change being detected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "payment recorded as a transaction with wallets and amount; time-stamped and stored in a block; block holds previous block's hash forming a chain; copies on many computers, records cannot be altered, so payments can be followed",
+            "requires": [
+              "transaction",
+              "time-stamp",
+              "block",
+              [
+                "hash of the block before",
+                "previous hash"
+              ],
+              "many computers",
+              "cannot be altered"
+            ],
+            "forbids": [
+              "one central server",
+              "can be edited"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-blockchain-not-secret",
+          "prompt": "A shop owner says: \"Our payments use blockchain, so no one can ever intercept or see them.\" Which correction is right?",
+          "hint": "Separate what keeps a ledger unchanged from what protects data while it travels.",
+          "options": [
+            {
+              "text": "blockchain stops records being changed; interception is still possible",
+              "correct": true
+            },
+            {
+              "text": "blockchain stops interception; records can still be changed",
+              "correct": false
+            },
+            {
+              "text": "the claim is right, because blockchain encrypts every block",
+              "correct": false
+            },
+            {
+              "text": "blockchain hides payments on one central server for the bank",
+              "correct": false
+            }
+          ],
+          "explain": "A blockchain makes records impossible to alter without detection, and copies are held on many computers, so the records are widely visible. Protecting data in transit is encryption's job. Saying blockchain stops interception but not changes swaps the two jobs round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "blockchain stops records being changed; interception is still possible"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-detect-change",
+          "question": "Look at the chain in the first figure. Someone changes the amount of a payment in block 2 of their copy. Explain why the change is detected. [3]",
+          "steps": [
+            "Block 2's hash is worked out from its contents, so the new amount gives a new hash, not B41D.",
+            "Block 3 still holds B41D as its previous hash, so the link between block 2 and block 3 no longer matches.",
+            "The other computers' copies still hold the original block 2, so the changed copy doesn't match them."
+          ],
+          "answer": "Block 2's hash is worked out from its contents, so changing the amount changes the hash and it is no longer B41D. Block 3 still holds B41D as its previous hash, so the link between block 2 and block 3 no longer matches. The other computers still hold the original block 2, so the changed copy does not match theirs and is rejected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "changing contents changes block 2's hash; block 3 still holds old hash so link no longer matches; other copies still hold the original so changed copy rejected",
+            "requires": [
+              "changes the hash",
+              "previous hash",
+              [
+                "no longer matches",
+                "does not match"
+              ],
+              "other computers"
+            ],
+            "forbids": [
+              "block 3's hash changes",
+              "encrypted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-block-changed",
+          "prompt": "A checker works out each block's hash again and compares it with the previous hash stored in the next block. Only one pair fails: block 6's new hash differs from the previous hash in block 7. Block 7's new hash still matches block 8. What does this show?",
+          "hint": "For each option, work out which comparisons it would make fail, then match the result.",
+          "options": [
+            {
+              "text": "block 6 was changed after block 7 was added",
+              "correct": true
+            },
+            {
+              "text": "block 7 was changed after it was added",
+              "correct": false
+            },
+            {
+              "text": "block 8 was added with the wrong time-stamp",
+              "correct": false
+            },
+            {
+              "text": "nothing changed: neighbouring blocks have different hashes",
+              "correct": false
+            }
+          ],
+          "explain": "Any change to block 7 would change its hash, breaking its link to block 8 as well. So only block 6 was altered. The last option compares block 6's hash with block 7's own hash, not with the previous hash stored in block 7.",
+          "verify": {
+            "kind": "choice",
+            "truth": "block 6 was changed after block 7 was added"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rewrite-cascade",
+          "prompt": "Kofi's copy of a blockchain has 9 blocks. He edits a payment in block 3, then updates hashes so that every link in his own copy matches again. Not counting block 3, how many blocks must he change? Give a whole number.",
+          "hint": "Work along the chain one link at a time, starting from block 3.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "Block 4 must store block 3's new hash, which changes block 4's own hash, so block 5 must change, and so on to block 9: blocks 4 to 9, which is 6. Answering 1 stops at block 4 and forgets its hash changes too. Even after all 6 edits, the other computers still hold the original chain, so Kofi's copy is rejected.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "9 - 3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A digital currency exists only electronically, with no coins or notes. It is kept in a digital wallet and used to pay for goods and services and to send money over the internet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Blockchain is a digital ledger: a time-stamped series of records of transactions that cannot be altered. Many digital currencies use it so every payment can be followed from wallet to wallet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Recording a blockchain payment: the payer's wallet secures and sends it; computers in the network check it and time-stamp it; it is stored in a block with other transactions; once the block is complete, it joins the end of every copy of the chain."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Each block holds its transactions, a time-stamp, its own hash and the previous block's hash. Changing a block changes its hash, so the block no longer matches the other computers' copies or, if a block follows it, the previous hash stored there, and the change is detected."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Many digital currencies are decentralised: no single bank or government keeps the records, and copies of the blockchain are held on many computers."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling any electronic payment a digital currency. A card payment in pounds is electronic, but pounds also exist as notes and coins; a digital currency exists only electronically.",
+    "Saying a blockchain is stored on one central server. Copies are held on many computers, which is why a changed copy is spotted.",
+    "Writing that blockchain encrypts payments or stops them being intercepted. It stops records being altered without detection; encryption protects data in transit.",
+    "Leaving out the time-stamp or the link to the previous block when describing blockchain. Both are what make the records a chain that can be tracked.",
+    "Saying a payment is added to the chain straight away. It goes into a block with other transactions first, and the block is added once it is complete."
+  ],
+  "examTips": [
+    "\"State what is meant by\" the term digital currency (Paper 1): one that exists only electronically. Saying it is \"used online\" doesn't earn the mark, because ordinary currencies are paid online too.",
+    "\"Give the name of the process\" that uses a time-stamped digital ledger: write blockchain (Paper 1). A 1-mark naming question needs only the word.",
+    "\"Describe\" how a payment is recorded on a blockchain (Paper 1): one step per sentence, in order: sent from the wallet; checked and time-stamped; stored in a block with a hash and the previous block's hash; full block added to every copy of the chain.",
+    "\"Draw and annotate\" a digital currency payment (Paper 1): draw a box for each stage (wallet, network, block, blockchain), join them with arrows, and write what happens at each stage beside its box."
+  ],
+  "readingMinutes": 21
+}

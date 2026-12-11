@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "7.1",
+  "slug": "equations-of-straight-lines",
+  "title": "Equations of straight lines",
+  "level": "0606",
+  "topic": 7,
+  "summary": "Every straight line has an equation linking $x$ and $y$, fixed by its [[gradient|gradient]] and one point on it. Once you can write that equation and read it back, you can test whether a point is on a line, find where two lines meet and show that three points lie on one line. Every method here works by hand, so it suits Paper 1.",
+  "goals": [
+    {
+      "text": "Find the gradient of a line from two points, and write its equation as $y = mx + c$, $y - y_1 = m(x - x_1)$ or $ax + by = c$.",
+      "bullets": [
+        "7.1-s1"
+      ]
+    },
+    {
+      "text": "Read the gradient and [[intercept|intercepts]] from any form of a line's equation.",
+      "bullets": [
+        "7.1-s1"
+      ]
+    },
+    {
+      "text": "Use the fact that a point on a line satisfies its equation, including finding an unknown coordinate.",
+      "bullets": [
+        "7.1-s1"
+      ]
+    },
+    {
+      "text": "Find where two lines meet, and use the result to find lengths and areas.",
+      "bullets": [
+        "7.1-s1"
+      ]
+    },
+    {
+      "text": "Show that three points are [[collinear|collinear]], or find an unknown that makes them so.",
+      "bullets": [
+        "7.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "equation of a line",
+    "y = mx + c",
+    "gradient of a line between two points",
+    "y - y1 = m(x - x1)",
+    "where do two lines intersect",
+    "collinear points"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gradient-points",
+      "prompt": "Work out the gradient of the line through $(-3, 5)$ and $(1, -7)$. Give an exact integer.",
+      "hint": "Change in $y$ divided by change in $x$, subtracting in the same order on top and bottom.",
+      "answer": {
+        "value": -3,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "Rational(-7 - 5, 1 - (-3))",
+        "dp": 0
+      },
+      "explain": "$\\frac{-7 - 5}{1 - (-3)} = \\frac{-12}{4} = -3$. The line falls as $x$ increases, so a negative gradient makes sense."
+    },
+    {
+      "type": "check",
+      "id": "before-rearrange",
+      "prompt": "Make $y$ the subject of $3x - 4y = 12$.",
+      "hint": "Move the $x$ term across first, then divide every term by the number in front of $y$.",
+      "options": [
+        {
+          "text": "$y = -\\frac{3}{4}x + 3$",
+          "correct": false
+        },
+        {
+          "text": "$y = \\frac{3}{4}x - 3$",
+          "correct": true
+        },
+        {
+          "text": "$y = \\frac{3}{4}x + 3$",
+          "correct": false
+        },
+        {
+          "text": "$y = 3x - 12$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "equation",
+        "truth": "Eq(3*x - 4*y, 12)"
+      },
+      "explain": "$-4y = 12 - 3x$, then divide every term by $-4$: $y = \\frac{3}{4}x - 3$. Dividing by $4$ instead of $-4$ gives $y = -\\frac{3}{4}x + 3$; flipping the sign of the $x$ term but not the constant gives $y = \\frac{3}{4}x + 3$; changing the signs without dividing by $4$ gives $y = 3x - 12$."
+    },
+    {
+      "type": "check",
+      "id": "before-simultaneous",
+      "prompt": "Solve the simultaneous equations $2x + y = 11$ and $x - 3y = 2$.",
+      "hint": "Make one letter the subject of one equation and substitute it into the other.",
+      "options": [
+        {
+          "text": "$x = 5, \\; y = 1$",
+          "correct": true
+        },
+        {
+          "text": "$x = 1, \\; y = 5$",
+          "correct": false
+        },
+        {
+          "text": "$x = 4, \\; y = 3$",
+          "correct": false
+        },
+        {
+          "text": "$x = -7, \\; y = 25$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "assignments",
+        "truth": "solve([Eq(2*x + y, 11), Eq(x - 3*y, 2)], [x, y])"
+      },
+      "explain": "From the first, $y = 11 - 2x$. Then $x - 3(11 - 2x) = 2$, so $7x = 35$ and $x = 5$, $y = 1$. Check in the second: $5 - 3 = 2$. Losing the minus sign when expanding $-3(11 - 2x)$ gives $x = -7$, $y = 25$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "gradient-and-forms",
+      "heading": "Gradient, and three ways to write a line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk along a straight line from one point to another. The rise divided by the run is the same wherever you start, and that fixed number is the line's [[gradient|gradient]]."
+        },
+        {
+          "type": "formula",
+          "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1} \\quad \\text{for the line through } (x_1, y_1) \\text{ and } (x_2, y_2),\\ x_1 \\neq x_2",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A positive gradient climbs to the right; a negative one falls. Subtract in the same order on top and bottom: $(y_2 - y_1)$ over $(x_2 - x_1)$, never $(y_2 - y_1)$ over $(x_1 - x_2)$."
+        },
+        {
+          "type": "text",
+          "text": "An [[equation-of-a-straight-line|equation of a straight line]] is a rule that every point $(x, y)$ on the line obeys, and no other point does. You will meet it in three forms."
+        },
+        {
+          "type": "formula",
+          "tex": "y = mx + c \\quad \\text{(gradient } m\\text{, crossing the } y\\text{-axis at } (0, c)\\text{)}",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "y - y_1 = m(x - x_1) \\quad \\text{(gradient } m\\text{, through the point } (x_1, y_1)\\text{)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The third form is $ax + by = c$ (or $ax + by + c = 0$) with whole numbers $a$, $b$ and $c$. Questions often ask for it to clear the fractions. The $c$ in this form is not the [[intercept|intercept]]."
+        },
+        {
+          "type": "text",
+          "text": "Two special cases have no $y$ or no $x$ in them. A horizontal line through $(0, 4)$ has gradient $0$ and equation $y = 4$. A vertical line through $(3, 0)$ is $x = 3$; its run is $0$, so it has no gradient."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-two-points",
+          "question": "The points $A(-2, 7)$ and $B(4, -2)$ lie on a line. Find the equation of the line $AB$ in the form $ax + by = c$, where $a$, $b$ and $c$ are integers.",
+          "steps": [
+            "Gradient, subtracting $A$ from $B$ on top and bottom: $m = \\frac{-2 - 7}{4 - (-2)} = \\frac{-9}{6} = -\\frac{3}{2}$.",
+            "Use $y - y_1 = m(x - x_1)$ with $A(-2, 7)$. Keep the brackets: $y - 7 = -\\frac{3}{2}\\big(x - (-2)\\big) = -\\frac{3}{2}(x + 2)$.",
+            "Multiply every term by $2$ to clear the fraction: $2y - 14 = -3x - 6$.",
+            "Collect the letters on the left: $3x + 2y = 8$.",
+            "Check with $B$: $3(4) + 2(-2) = 12 - 4 = 8$. Both points fit."
+          ],
+          "answer": "$3x + 2y = 8$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y - 7, Rational(-2 - 7, 4 - (-2))*(x - (-2)))"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "Checking that your equation fits the second point takes ten seconds and catches most sign slips. Any non-zero multiple of the right equation, such as $6x + 4y = 16$, is also right, but give the simplest whole-number form when one is asked for."
+        },
+        {
+          "type": "check",
+          "id": "check-y-intercept",
+          "prompt": "A line passes through $(-5, 4)$ and $(3, -2)$. Find the $y$-coordinate of the point where it crosses the $y$-axis.",
+          "hint": "Find the gradient from the two points first, then put one point into $y = mx + c$ and solve for $c$.",
+          "options": [
+            {
+              "text": "$\\frac{31}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{8}{3}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "4 + Rational(-2 - 4, 3 - (-5))*(0 - (-5))"
+          },
+          "explain": "$m = \\frac{-2 - 4}{3 - (-5)} = -\\frac{3}{4}$. Then $4 = -\\frac{3}{4}(-5) + c = \\frac{15}{4} + c$, so $c = \\frac{1}{4}$; check: $-\\frac{3}{4}(3) + \\frac{1}{4} = -2$. Taking $-\\frac{3}{4} \\times (-5)$ as $-\\frac{15}{4}$ gives $\\frac{31}{4}$; using the gradient upside down, $-\\frac{4}{3}$, gives $-\\frac{8}{3}$; putting $y = 0$ finds where it crosses the $x$-axis, $x = \\frac{1}{3}$."
+        }
+      ]
+    },
+    {
+      "id": "reading-equations",
+      "heading": "Reading an equation, and points on a line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To read the gradient from $ax + by = c$, rearrange it to $y = mx + c$ first. The number in front of $x$ is then the gradient, and the constant is the $y$-intercept."
+        },
+        {
+          "type": "example",
+          "id": "ex-gradient-from-general",
+          "question": "The line $L$ has equation $2x + 5y = 15$. Write it in the form $y = mx + c$, and state the values of $m$ and $c$.",
+          "steps": [
+            "Move the $x$ term across: $5y = 15 - 2x$.",
+            "Divide every term by $5$: $y = 3 - \\frac{2}{5}x$, that is $y = -\\frac{2}{5}x + 3$.",
+            "Read off the number in front of $x$ and the constant."
+          ],
+          "answer": "$m = -\\frac{2}{5}, \\; c = 3$",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{\"m\": diff(solve(Eq(2*x + 5*y, 15), y)[0], x), \"c\": solve(Eq(2*x + 5*y, 15), y)[0].subs(x, 0)}"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Reading the gradient of $2x + 5y = 15$ as $2$. That is only the number in front of $x$ once $y$ stands alone on one side, with a coefficient of $1$."
+        },
+        {
+          "type": "check",
+          "id": "check-match-line",
+          "prompt": "Which equation is a line with gradient $\\frac{3}{2}$ that crosses the $y$-axis at $(0, -2)$?",
+          "hint": "Rearrange each option to $y = \\ldots$ before you compare.",
+          "options": [
+            {
+              "text": "$3x + 2y = 4$",
+              "correct": false
+            },
+            {
+              "text": "$2x - 3y = 6$",
+              "correct": false
+            },
+            {
+              "text": "$3x - 2y = 4$",
+              "correct": true
+            },
+            {
+              "text": "$3x - 2y = -4$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, Rational(3, 2)*x + (-2))"
+          },
+          "explain": "$3x - 2y = 4$ gives $2y = 3x - 4$, so $y = \\frac{3}{2}x - 2$. $3x + 2y = 4$ has gradient $-\\frac{3}{2}$: the sign flips when $2y$ moves across. $2x - 3y = 6$ swaps the gradient to $\\frac{2}{3}$. $3x - 2y = -4$ gives $y = \\frac{3}{2}x + 2$, which crosses at $(0, 2)$: the constant's sign is wrong."
+        },
+        {
+          "type": "text",
+          "text": "A point lies on a line exactly when its coordinates make the equation true. That gives a test, and it also gives an equation whenever a coordinate is unknown."
+        },
+        {
+          "type": "text",
+          "text": "The intercepts follow the same idea. Every point on the $y$-axis has $x = 0$, and every point on the $x$-axis has $y = 0$, so substitute $0$ for the other letter."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-k",
+          "question": "The point $(2k + 1, k - 4)$ lies on the line $3x - 2y + 1 = 0$. Find the value of $k$.",
+          "steps": [
+            "The point is on the line, so its coordinates satisfy the equation. Substitute $x = 2k + 1$ and $y = k - 4$, keeping brackets: $3(2k + 1) - 2(k - 4) + 1 = 0$.",
+            "Expand. The $-2$ multiplies $-4$ to give $+8$: $6k + 3 - 2k + 8 + 1 = 0$.",
+            "Collect terms: $4k + 12 = 0$, so $k = -3$.",
+            "Check: the point is $(-5, -7)$, and $3(-5) - 2(-7) + 1 = -15 + 14 + 1 = 0$."
+          ],
+          "answer": "$k = -3$",
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq(3*(2*k + 1) - 2*(k - 4) + 1, 0), k)[0]"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-area-axes",
+          "prompt": "The line $2x - 3y = 18$ meets the $x$-axis at $P$ and the $y$-axis at $Q$. $O$ is the origin. Find the area of triangle $OPQ$. Give an exact integer.",
+          "hint": "Find each intercept by putting the other coordinate equal to $0$. A sketch shows which lengths form the right angle.",
+          "answer": {
+            "value": 27,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "Rational(1, 2)*Abs(solve(Eq(2*x, 18), x)[0])*Abs(solve(Eq(-3*y, 18), y)[0])",
+            "dp": 0
+          },
+          "explain": "$y = 0$ gives $x = 9$, so $P = (9, 0)$; $x = 0$ gives $y = -6$, so $Q = (0, -6)$. The legs are $9$ and $6$ (a length is never negative), so the area is $\\frac{1}{2} \\times 9 \\times 6 = 27$. Leaving out the $\\frac{1}{2}$ gives $54$."
+        }
+      ]
+    },
+    {
+      "id": "intersections-collinear",
+      "heading": "Where lines meet, and collinear points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Where two lines cross, one point lies on both, so its coordinates satisfy both equations. Solving the two equations simultaneously gives that point."
+        },
+        {
+          "type": "text",
+          "text": "Two lines with the same gradient and different intercepts are parallel ({{lesson:7.2}}), so they never meet and their equations have no solution."
+        },
+        {
+          "type": "example",
+          "id": "ex-intersection-area",
+          "question": "The lines $2x + y = 10$ and $5x - 4y = 12$ meet at $P$. They cross the $y$-axis at $A$ and $B$. Find the coordinates of $P$ and the area of triangle $ABP$.",
+          "steps": [
+            "From the first line, $y = 10 - 2x$. Substitute into the second: $5x - 4(10 - 2x) = 12$.",
+            "Expand and solve: $5x - 40 + 8x = 12$, so $13x = 52$ and $x = 4$. Then $y = 10 - 8 = 2$, so $P = (4, 2)$. Check in the second line: $20 - 8 = 12$.",
+            "Put $x = 0$ in each line: $y = 10$, so $A = (0, 10)$; $-4y = 12$, so $B = (0, -3)$.",
+            "Take $AB$ as the base. It lies along the $y$-axis, so its length is $10 - (-3) = 13$.",
+            "The height is the distance from $P$ to the $y$-axis, which is the $x$-coordinate of $P$, $4$. Area $= \\frac{1}{2} \\times 13 \\times 4 = 26$."
+          ],
+          "answer": "$P = (4, 2); \\text{area} = 26$",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "7-1-two-lines-triangle",
+          "alt": "The lines 2x plus y equals 10, falling from left to right, and 5x minus 4y equals 12, rising from left to right. The first crosses the y-axis at A(0, 10) and the second at B(0, minus 3). They meet at P(4, 2). The triangle ABP is shaded.",
+          "caption": "The base $AB$ lies on the $y$-axis, so the height is the $x$-coordinate of $P$."
+        },
+        {
+          "type": "mistake",
+          "text": "Stopping once you have $x = 4$. A point needs both coordinates, so substitute back into one equation for $y$, and check in the other."
+        },
+        {
+          "type": "check",
+          "id": "check-intersection",
+          "prompt": "The line $L$ passes through $(-4, 9)$ and has gradient $-\\frac{1}{2}$. Find where $L$ meets the line $3x - 2y = 6$.",
+          "hint": "Write the equation of $L$ first, then solve the pair of equations together.",
+          "options": [
+            {
+              "text": "$\\left(7, \\frac{15}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(5, \\frac{9}{2}\\right)$",
+              "correct": true
+            },
+            {
+              "text": "$(2, 6)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(\\frac{9}{2}, 5\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "(solve([Eq(3*x - 2*y, 6), Eq(y - 9, Rational(-1, 2)*(x + 4))], [x, y])[x], solve([Eq(3*x - 2*y, 6), Eq(y - 9, Rational(-1, 2)*(x + 4))], [x, y])[y])"
+          },
+          "explain": "$y - 9 = -\\frac{1}{2}(x + 4)$ gives $y = -\\frac{1}{2}x + 7$. Then $3x - 2\\left(-\\frac{1}{2}x + 7\\right) = 6$, so $4x = 20$, $x = 5$ and $y = \\frac{9}{2}$. Writing $(x - 4)$ for $\\big(x - (-4)\\big)$ gives $y = -\\frac{1}{2}x + 11$ and the point $\\left(7, \\frac{15}{2}\\right)$. Rearranging $3x - 2y = 6$ as $y = \\frac{3}{2}x + 3$, with the constant's sign wrong, gives $(2, 6)$."
+        },
+        {
+          "type": "text",
+          "text": "Points are [[collinear|collinear]] when they all lie on one straight line. For $A$, $B$ and $C$, show that $AB$ and $BC$ have the same gradient. Equal gradients alone only make the lines parallel; because $B$ is on both, they are the same line."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-collinear",
+          "question": "The points $A$, $B$ and $C$ have coordinates $(-7, -6)$, $(-1, 4)$ and $(2, 9)$. Show that $A$, $B$ and $C$ are collinear.",
+          "steps": [
+            "Gradient of $AB$: $\\frac{4 - (-6)}{-1 - (-7)} = \\frac{10}{6} = \\frac{5}{3}$.",
+            "Gradient of $BC$: $\\frac{9 - 4}{2 - (-1)} = \\frac{5}{3}$.",
+            "The gradients are equal, so $AB$ and $BC$ are parallel. They share the point $B$, so they are parts of one line.",
+            "Write the conclusion in words: the marks need it."
+          ],
+          "answer": "$m_{AB} = m_{BC} = \\frac{5}{3}$, and $B$ lies on both $AB$ and $BC$, so $A$, $B$ and $C$ are collinear.",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "In a “Show that” question the result is given, so the marks are for the working. Write both gradients in full and finish with a sentence that names the shared point and the word collinear."
+        },
+        {
+          "type": "check",
+          "id": "check-collinear-p",
+          "prompt": "The points $A(-3, 8)$, $B(1, 2)$ and $C(p, -7)$ are collinear. Find the value of $p$.",
+          "hint": "Find the gradient of $AB$, then write the gradient of $BC$ in terms of $p$ and set them equal.",
+          "options": [
+            {
+              "text": "$-5$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{29}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$7$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "solve(Eq((-7 - 2)/(p - 1), Rational(2 - 8, 1 - (-3))), p)[0]"
+          },
+          "explain": "$m_{AB} = \\frac{2 - 8}{1 - (-3)} = -\\frac{3}{2}$. Then $\\frac{-7 - 2}{p - 1} = -\\frac{3}{2}$, so $p - 1 = 6$ and $p = 7$. Losing the minus sign of the gradient gives $p - 1 = -6$, so $p = -5$; using $-\\frac{2}{3}$ instead gives $p = \\frac{29}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Gradient through } (x_1, y_1),\\ (x_2, y_2) \\text{ with } x_1 \\neq x_2\\text{:}\\quad m = \\frac{y_2 - y_1}{x_2 - x_1}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Line with gradient } m \\text{ through } (x_1, y_1)\\text{:}\\quad y - y_1 = m(x - x_1)",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In $y = mx + c$, $m$ is the gradient and the line crosses the $y$-axis at $(0, c)$. Rearrange $ax + by = c$ into this form (when $b \\neq 0$) before reading either."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A point lies on a line exactly when its coordinates satisfy the line's equation. Intercepts: put $x = 0$ for the $y$-axis and $y = 0$ for the $x$-axis."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two lines meet where both equations hold: solve them simultaneously and give both coordinates. Lines with equal gradients and different intercepts never meet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$A$, $B$ and $C$ are collinear when the gradients of $AB$ and $BC$ are equal, because $B$ lies on both; if both lines are vertical, the points are collinear when they share the same $x$-coordinate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A horizontal line has gradient $0$ and equation $y = k$; a vertical line has no gradient and equation $x = k$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Subtracting the coordinates in one order on top and the other order underneath. Take point 2 minus point 1 in both, or the gradient's sign flips.",
+    "Writing $y - 5 = m(x - 3)$ for the point $(-3, 5)$. With a negative coordinate, $x - (-3)$ becomes $x + 3$: write the bracket in full first.",
+    "Reading the $y$-intercept of $3x + 2y = 8$ as $8$. Put $x = 0$: $2y = 8$, so the line crosses the $y$-axis at $(0, 4)$.",
+    "Using the $y$-coordinate of $P$ as the height of a triangle whose base lies on the $y$-axis. The height is the distance from $P$ to the $y$-axis: the size of $P$'s $x$-coordinate.",
+    "Saying three points are collinear because two gradients are equal, without naming the shared point. Parallel lines also have equal gradients."
+  ],
+  "examTips": [
+    "When a question asks for a form, such as $y = mx + c$ or $ax + by = c$ with integers, give exactly that form. An equivalent equation in another form may not earn the final mark.",
+    "Some questions say that accurate drawing will not be accepted. Then every coordinate must come from algebra, even if a sketch helps you plan.",
+    "“Write down” the gradient of $y = 4 - 3x$ means read it off with no working: $-3$."
+  ],
+  "readingMinutes": 17
+}

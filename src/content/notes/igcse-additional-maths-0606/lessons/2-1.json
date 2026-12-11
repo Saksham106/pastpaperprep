@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "2.1",
+  "slug": "quadratic-maximum-and-minimum-values",
+  "title": "Quadratic maximum and minimum values",
+  "level": "0606",
+  "topic": 2,
+  "summary": "Every [[quadratic-function|quadratic function]] $\\mathrm{f}(x) = ax^2 + bx + c$ has one turning point: a lowest point when $a > 0$, a highest point when $a < 0$. You find it in two ways. [[completing-the-square|Completing the square]] writes f as $a(x + p)^2 + q$, so the [[minimum-value|minimum value]] or [[maximum-value|maximum value]] is $q$, at $x = -p$. [[differentiation|Differentiation]] finds the $x$ where the gradient is $0$.",
+  "goals": [
+    {
+      "text": "Complete the square on $ax^2 + bx + c$, including when $a$ is not $1$ or is negative.",
+      "bullets": [
+        "2.1-s1"
+      ]
+    },
+    {
+      "text": "Read the maximum or minimum value, the $x$ where it occurs and the turning point from $a(x + p)^2 + q$.",
+      "bullets": [
+        "2.1-s1"
+      ]
+    },
+    {
+      "text": "Find the maximum or minimum value by differentiation, solving $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$.",
+      "bullets": [
+        "2.1-s1"
+      ]
+    },
+    {
+      "text": "Work backwards from a given maximum or minimum to an unknown constant.",
+      "bullets": [
+        "2.1-s1"
+      ]
+    },
+    {
+      "text": "Find the greatest or least value of a quantity, such as an area or a height, given by a quadratic.",
+      "bullets": [
+        "2.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "completing the square",
+    "maximum value of a quadratic",
+    "minimum point of a parabola",
+    "vertex of a quadratic",
+    "turning point of a quadratic",
+    "a(x+b)^2+c form"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-expand-square",
+      "prompt": "Expand $(x - 6)^2$.",
+      "hint": "Write it as $(x - 6)(x - 6)$ and multiply every term by every term.",
+      "options": [
+        {
+          "text": "$x^2 + 36$",
+          "correct": false
+        },
+        {
+          "text": "$x^2 - 12x + 36$",
+          "correct": true
+        },
+        {
+          "text": "$x^2 - 6x + 36$",
+          "correct": false
+        },
+        {
+          "text": "$x^2 - 36$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "expand((x - 6)**2)"
+      },
+      "explain": "$(x - 6)(x - 6) = x^2 - 6x - 6x + 36 = x^2 - 12x + 36$. Squaring each term alone, $x^2 + 36$, loses the two middle terms; you will undo this expansion in every example below."
+    },
+    {
+      "type": "check",
+      "id": "before-value-negative",
+      "prompt": "Given $\\mathrm{f}(x) = 7 - 2x^2$, work out $\\mathrm{f}(-3)$ as an exact integer.",
+      "hint": "Square $-3$ first, then multiply by $2$.",
+      "answer": {
+        "value": -11,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "(7 - 2*x**2).subs(x, -3)",
+        "dp": 0
+      },
+      "explain": "$(-3)^2 = 9$, so $\\mathrm{f}(-3) = 7 - 2(9) = -11$. Squaring before the minus sign is applied matters: $-2 \\times (-3)^2$ is $-18$, not $+18$. Revise it in {{lesson:1.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "complete-square",
+      "heading": "Minimum values by completing the square",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A square is never negative: $(x + 7)^2 \\geqslant 0$ for every $x$, and it equals $0$ only when $x = -7$. So $(x + 7)^2 + 3$ is never less than $3$, and it equals $3$ at $x = -7$."
+        },
+        {
+          "type": "text",
+          "text": "That is the whole idea. If you can rewrite a quadratic as a square plus a number, you can read off its smallest value."
+        },
+        {
+          "type": "definition",
+          "term": "Completing the square",
+          "statement": "Writing $ax^2 + bx + c$ ($a \\neq 0$) in the form $a(x + p)^2 + q$, where $p$ and $q$ are constants.",
+          "plain": "Turn the x-terms into one squared bracket, then fix up the number left over."
+        },
+        {
+          "type": "text",
+          "text": "The key step: $(x + \\frac{b}{2})^2 = x^2 + bx + \\frac{b^2}{4}$ has one extra $\\frac{b^2}{4}$, so take it away again."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2"
+        },
+        {
+          "type": "text",
+          "text": "So halve the coefficient of $x$, put it in the bracket with its own sign, and subtract its square."
+        },
+        {
+          "type": "text",
+          "text": "Once you have $a(x + p)^2 + q$ with $a > 0$, the smallest value is $q$, at $x = -p$. The lowest point of the [[parabola|parabola]] $y = ax^2 + bx + c$ is its [[vertex|vertex]], $(-p, q)$."
+        },
+        {
+          "type": "example",
+          "id": "ex-cs-even",
+          "question": "Write $x^2 + 14x + 52$ in the form $(x + p)^2 + q$. Hence find the least value the expression can take, and the $x$ at which it takes it.",
+          "steps": [
+            "Halve the coefficient of $x$: half of $14$ is $7$. So the bracket is $(x + 7)^2 = x^2 + 14x + 49$.",
+            "That has $49$ where you want $52$. Take $49$ away and add $52$: $x^2 + 14x + 52 = (x + 7)^2 - 49 + 52$.",
+            "Tidy the numbers: $x^2 + 14x + 52 = (x + 7)^2 + 3$.",
+            "$(x + 7)^2 \\geqslant 0$, so the expression is never less than $3$. It equals $3$ when $x + 7 = 0$, that is $x = -7$.",
+            "Check by expanding: $(x + 7)^2 + 3 = x^2 + 14x + 49 + 3 = x^2 + 14x + 52$. ✓"
+          ],
+          "answer": "$x^2 + 14x + 52 = (x + 7)^2 + 3$, so the minimum value is $3$, at $x = -7$.",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $(x - 7)^2$ for $x^2 + 14x$. The sign in the bracket is the sign of the $x$ term, so $+14x$ gives $(x + 7)^2$; the minimum is then at $x = -7$, left of the $y$-axis."
+        },
+        {
+          "type": "check",
+          "id": "check-cs-odd-b",
+          "prompt": "What is the minimum value of $x^2 - 5x + 2$?",
+          "hint": "Complete the square: halve the coefficient of $x$, even though it is odd, and keep its sign.",
+          "options": [
+            {
+              "text": "$\\frac{33}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{17}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$-23$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{5}{2}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "minimum(x**2 - 5*x + 2, x, S.Reals)"
+          },
+          "explain": "$x^2 - 5x + 2 = \\left(x - \\frac{5}{2}\\right)^2 - \\frac{25}{4} + 2 = \\left(x - \\frac{5}{2}\\right)^2 - \\frac{17}{4}$. Adding the $\\frac{25}{4}$ instead of subtracting it gives $\\frac{33}{4}$; subtracting $5^2$ gives $-23$; $\\frac{5}{2}$ is the $x$ where the minimum occurs, not the value."
+        },
+        {
+          "type": "text",
+          "text": "When $a \\neq 1$, take $a$ out of the $x^2$ and $x$ terms first. Then complete the square inside the bracket, and multiply the subtracted square by $a$ as you remove the bracket."
+        },
+        {
+          "type": "example",
+          "id": "ex-cs-show-that",
+          "question": "Show that $2x^2 + 10x + 7 = 2\\left(x + \\frac{5}{2}\\right)^2 - \\frac{11}{2}$. Hence state the coordinates of the turning point of the curve $y = 2x^2 + 10x + 7$, and say whether it is a maximum or a minimum.",
+          "steps": [
+            "Take $2$ out of the $x$ terms only: $2x^2 + 10x + 7 = 2(x^2 + 5x) + 7$.",
+            "Complete the square inside: half of $5$ is $\\frac{5}{2}$, so $x^2 + 5x = \\left(x + \\frac{5}{2}\\right)^2 - \\frac{25}{4}$.",
+            "Put it back, multiplying both parts by $2$: $2\\left(x + \\frac{5}{2}\\right)^2 - 2 \\times \\frac{25}{4} + 7 = 2\\left(x + \\frac{5}{2}\\right)^2 - \\frac{25}{2} + 7$.",
+            "Combine the numbers: $-\\frac{25}{2} + \\frac{14}{2} = -\\frac{11}{2}$. So $2x^2 + 10x + 7 = 2\\left(x + \\frac{5}{2}\\right)^2 - \\frac{11}{2}$, as required.",
+            "“Hence” means use this form. The squared term is $0$ at $x = -\\frac{5}{2}$, giving $y = -\\frac{11}{2}$. The $2$ in front is positive, so this is the lowest point: a minimum."
+          ],
+          "answer": "$2x^2 + 10x + 7 = 2\\left(x + \\frac{5}{2}\\right)^2 - \\frac{11}{2}$; the turning point is the minimum point $\\left(-\\frac{5}{2}, -\\frac{11}{2}\\right)$.",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Another way is [[equating-coefficients|equating coefficients]]. Expand $2(x + p)^2 + q = 2x^2 + 4px + 2p^2 + q$ and match it with $2x^2 + 10x + 7$: $4p = 10$, so $p = \\frac{5}{2}$, and $2p^2 + q = 7$, so $q = 7 - \\frac{25}{2} = -\\frac{11}{2}$."
+        },
+        {
+          "type": "check",
+          "id": "check-cs-a-not-1",
+          "prompt": "Write $3x^2 + 18x + 23$ in the form $a(x + b)^2 + c$.",
+          "hint": "Take $3$ out of the first two terms, complete the square inside, then multiply back by $3$.",
+          "options": [
+            {
+              "text": "$3(x + 3)^2 + 14$",
+              "correct": false
+            },
+            {
+              "text": "$3(x - 3)^2 - 4$",
+              "correct": false
+            },
+            {
+              "text": "$3(x + 9)^2 - 220$",
+              "correct": false
+            },
+            {
+              "text": "$3(x + 3)^2 - 4$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "3*x**2 + 18*x + 23"
+          },
+          "explain": "$3(x^2 + 6x) + 23 = 3\\left[(x + 3)^2 - 9\\right] + 23 = 3(x + 3)^2 - 27 + 23 = 3(x + 3)^2 - 4$. Forgetting to multiply the $9$ by $3$ gives $+14$; halving $18$ instead of $6$ gives $3(x + 9)^2 - 220$; $(x - 3)$ has the wrong sign."
+        },
+        {
+          "type": "check",
+          "id": "check-cs-quarters",
+          "prompt": "Complete the square to find where $y = 2x^2 + 7x + 5$ has its lowest point. Give both coordinates.",
+          "hint": "Take $2$ out of the $x$ terms. The coefficient of $x$ inside the bracket is then a fraction: halve it like any other number.",
+          "options": [
+            {
+              "text": "$\\left(-\\frac{7}{4}, \\frac{31}{16}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(-\\frac{7}{4}, -\\frac{9}{8}\\right)$",
+              "correct": true
+            },
+            {
+              "text": "$\\left(-\\frac{7}{2}, -\\frac{39}{2}\\right)$",
+              "correct": false
+            },
+            {
+              "text": "$\\left(\\frac{7}{4}, -\\frac{9}{8}\\right)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "[solve(diff(2*x**2 + 7*x + 5, x), x)[0], minimum(2*x**2 + 7*x + 5, x, S.Reals)]"
+          },
+          "explain": "$2\\left(x^2 + \\frac{7}{2}x\\right) + 5$, and half of $\\frac{7}{2}$ is $\\frac{7}{4}$, so this is $2\\left[\\left(x + \\frac{7}{4}\\right)^2 - \\frac{49}{16}\\right] + 5 = 2\\left(x + \\frac{7}{4}\\right)^2 - \\frac{49}{8} + \\frac{40}{8} = 2\\left(x + \\frac{7}{4}\\right)^2 - \\frac{9}{8}$. Not multiplying the $\\frac{49}{16}$ by $2$ gives $\\frac{31}{16}$; halving $7$ instead of $\\frac{7}{2}$ gives $\\left(-\\frac{7}{2}, -\\frac{39}{2}\\right)$; $\\frac{7}{4}$ has the wrong sign."
+        }
+      ]
+    },
+    {
+      "id": "maximum",
+      "heading": "Maximum values and unknown constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When $a < 0$ the parabola opens downwards. Now $a(x + p)^2$ is never positive, so $a(x + p)^2 + q$ is never more than $q$: $q$ is the maximum value, at $x = -p$."
+        },
+        {
+          "type": "text",
+          "text": "Exam questions often write these as $q - k(x - r)^2$ with $k > 0$. It is the same thing with the number first."
+        },
+        {
+          "type": "text",
+          "text": "To get there, take the negative number out of the $x$ terms, with its minus sign. Then work inside the bracket exactly as before."
+        },
+        {
+          "type": "example",
+          "id": "ex-cs-negative-a",
+          "question": "Express $4 + 20x - 5x^2$ as $p - q(x - r)^2$, finding the constants $p$, $q$ and $r$. Then state the maximum value of $4 + 20x - 5x^2$, and say which $x$ gives it.",
+          "steps": [
+            "Take $-5$ out of the $x$ terms: $4 + 20x - 5x^2 = 4 - 5(x^2 - 4x)$. Check the sign: $-5 \\times (-4x) = +20x$. ✓",
+            "Complete the square inside: half of $-4$ is $-2$, so $x^2 - 4x = (x - 2)^2 - 4$.",
+            "Put it back: $4 - 5\\left[(x - 2)^2 - 4\\right] = 4 - 5(x - 2)^2 + 20$, because $-5 \\times (-4) = +20$.",
+            "So $4 + 20x - 5x^2 = 24 - 5(x - 2)^2$, with $p = 24$, $q = 5$, $r = 2$.",
+            "$5(x - 2)^2 \\geqslant 0$, so you always subtract something from $24$, except at $x = 2$, where you subtract $0$."
+          ],
+          "answer": "$4 + 20x - 5x^2 = 24 - 5(x - 2)^2$, so the maximum value is $24$, at $x = 2$.",
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "2-1-min-max",
+          "alt": "Two graphs side by side. Left: the U-shaped parabola y equals x squared plus 14x plus 52, with its minimum point at minus 7, 3 marked and a dashed vertical line of symmetry x equals minus 7. The whole curve lies above the x-axis. Right: the upside-down parabola y equals 4 plus 20x minus 5x squared, with its maximum point at 2, 24 marked and a dashed vertical line of symmetry x equals 2. It crosses the y-axis at 4.",
+          "caption": "Positive $a$: a minimum point. Negative $a$: a maximum point. Each sits on the parabola's [[line-of-symmetry|line of symmetry]], $x = -p$."
+        },
+        {
+          "type": "mistake",
+          "text": "Losing a sign when the factor outside is negative. In $4 - 5\\left[(x - 2)^2 - 4\\right]$ the $-4$ becomes $+20$, not $-20$; multiply out the outer factor term by term and expand your answer to check it."
+        },
+        {
+          "type": "check",
+          "id": "check-max-point",
+          "prompt": "Find the coordinates of the maximum point of the curve $y = 3 - 24x - 4x^2$.",
+          "hint": "Take $-4$ out of the two $x$ terms, watching the sign of the $x$ term inside the bracket.",
+          "options": [
+            {
+              "text": "$(3, 39)$",
+              "correct": false
+            },
+            {
+              "text": "$(-3, -33)$",
+              "correct": false
+            },
+            {
+              "text": "$(-3, 39)$",
+              "correct": true
+            },
+            {
+              "text": "$(-3, 12)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "[solve(diff(3 - 24*x - 4*x**2, x), x)[0], maximum(3 - 24*x - 4*x**2, x, S.Reals)]"
+          },
+          "explain": "$3 - 4(x^2 + 6x) = 3 - 4\\left[(x + 3)^2 - 9\\right] = 39 - 4(x + 3)^2$, so the maximum point is $(-3, 39)$. $(3, 39)$ flips the sign in the bracket; $-33$ comes from $3 - 36$ instead of $3 + 36$; $12$ forgets to multiply the $9$ by $4$."
+        },
+        {
+          "type": "text",
+          "text": "Papers also run this backwards: they give the maximum or minimum value and ask for a constant in the quadratic. Complete the square with the letter in place, then set the constant term equal to the given value."
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-k",
+          "question": "The curve $y = x^2 + kx + 20$, where $k$ is a positive constant, has minimum value $11$. Find $k$.",
+          "steps": [
+            "Halve the coefficient of $x$: it is $\\frac{k}{2}$. So $x^2 + kx + 20 = \\left(x + \\frac{k}{2}\\right)^2 - \\frac{k^2}{4} + 20$.",
+            "The minimum value is the number left over: $20 - \\frac{k^2}{4}$.",
+            "Set it equal to $11$: $20 - \\frac{k^2}{4} = 11$, so $\\frac{k^2}{4} = 9$ and $k^2 = 36$.",
+            "So $k = 6$ or $k = -6$. The question says $k$ is positive, so $k = 6$.",
+            "Check: $x^2 + 6x + 20 = (x + 3)^2 + 11$, minimum $11$. ✓"
+          ],
+          "answer": "$k = 6$",
+          "verify": {
+            "kind": "exact",
+            "truth": "Max(solve(Eq((x**2 + k*x + 20).subs(x, -k/2), 11), k)[0], solve(Eq((x**2 + k*x + 20).subs(x, -k/2), 11), k)[1])"
+          },
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "differentiation",
+      "heading": "Using differentiation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At the vertex the parabola is level for an instant: its gradient is $0$. [[differentiation|Differentiation]] gives a formula for the gradient, so you can solve for where it is $0$. You will meet it fully in {{lesson:14.1}} and {{lesson:14.3}}; here you need only one rule."
+        },
+        {
+          "type": "text",
+          "text": "To differentiate $x^n$, multiply by the power and reduce the power by $1$. So $x^2$ gives $2x$, $x$ gives $1$, and a constant gives $0$."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": false,
+          "tex": "y = ax^2 + bx + c \\quad\\Rightarrow\\quad \\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2ax + b"
+        },
+        {
+          "type": "text",
+          "text": "1. Differentiate and set $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$. Solve for $x$."
+        },
+        {
+          "type": "text",
+          "text": "2. Substitute that $x$ into the original quadratic to get the maximum or minimum value."
+        },
+        {
+          "type": "text",
+          "text": "3. Decide which it is from the sign of $a$: $a > 0$ gives a minimum, $a < 0$ a maximum. For other curves, {{lesson:14.9}} gives the tests to use."
+        },
+        {
+          "type": "example",
+          "id": "ex-diff-max",
+          "question": "Use differentiation to find the greatest value of $\\mathrm{f}(x) = 1 + 5x - 3x^2$, and the $x$ that produces it.",
+          "steps": [
+            "Differentiate term by term: $\\mathrm{f}'(x) = 5 - 6x$.",
+            "Set it equal to $0$: $5 - 6x = 0$, so $x = \\frac{5}{6}$.",
+            "Substitute into f, keeping fractions: $\\mathrm{f}\\left(\\frac{5}{6}\\right) = 1 + \\frac{25}{6} - 3 \\times \\frac{25}{36} = 1 + \\frac{25}{6} - \\frac{25}{12}$.",
+            "Use twelfths: $\\frac{12}{12} + \\frac{50}{12} - \\frac{25}{12} = \\frac{37}{12}$.",
+            "The coefficient of $x^2$ is $-3 < 0$, so the parabola opens downwards and this is a maximum."
+          ],
+          "answer": "The maximum value is $\\frac{37}{12}$, at $x = \\frac{5}{6}$.",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Completing the square here means working with $\\left(x - \\frac{5}{6}\\right)^2$. When the bracket would hold awkward fractions and the question lets you choose, differentiation is often quicker."
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-diff",
+          "prompt": "The curve $y = 2x^2 + bx + c$ has a minimum point at $(-3, 4)$. Find $b$ and $c$.",
+          "hint": "Use the gradient being 0 at the minimum point to find one constant, then the point lying on the curve to find the other.",
+          "options": [
+            {
+              "text": "$b = 6, \\; c = 4$",
+              "correct": false
+            },
+            {
+              "text": "$b = -12, \\; c = -50$",
+              "correct": false
+            },
+            {
+              "text": "$b = 12, \\; c = 58$",
+              "correct": false
+            },
+            {
+              "text": "$b = 12, \\; c = 22$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "assignments",
+            "truth": "solve([Eq(diff(2*x**2 + b*x + c, x).subs(x, -3), 0), Eq((2*x**2 + b*x + c).subs(x, -3), 4)], [b, c])"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x + b = 0$ at $x = -3$, so $b = 12$. Then $2(9) + 12(-3) + c = 4$, so $c = 22$. Differentiating $2x^2$ as $2x$ gives $b = 6$; taking $(-3)^2$ as $-9$ gives $c = 58$."
+        },
+        {
+          "type": "text",
+          "text": "The same method finds the greatest or least value of a real quantity. Build the quadratic from the situation first."
+        },
+        {
+          "type": "example",
+          "id": "ex-pen-area",
+          "question": "A farmer has $60$ m of fencing to make three sides of a rectangular pen. A long wall forms the fourth side. The two sides at right angles to the wall are each $x$ m long. (a) Show that the area of the pen, $A\\text{ m}^2$, is given by $A = 60x - 2x^2$. (b) Find the greatest possible area, and the value of $x$ that gives it.",
+          "steps": [
+            "(a) The fence covers two sides of $x$ m and the side opposite the wall, so that side is $60 - 2x$ m.",
+            "Area is length times width: $A = x(60 - 2x) = 60x - 2x^2$, as required.",
+            "(b) Differentiate: $\\frac{\\mathrm{d}A}{\\mathrm{d}x} = 60 - 4x$. Set it to $0$: $x = 15$.",
+            "Substitute back: $A = 60(15) - 2(15)^2 = 900 - 450 = 450$.",
+            "The coefficient of $x^2$ is $-2 < 0$, so this is a maximum. The pen is $15$ m by $30$ m."
+          ],
+          "answer": "$A = 60x - 2x^2$; the greatest area is $450\\text{ m}^2$, when $x = 15$.",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-ball-height",
+          "prompt": "A ball is thrown upwards. After $t$ seconds its height is $h = 1.5 + 12t - 4.9t^2$ metres. Find its greatest height, in metres to 3 significant figures.",
+          "hint": "Solve $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 0$, and keep the full value of $t$ when you substitute.",
+          "answer": {
+            "value": 8.85,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "maximum(Rational(3, 2) + 12*x - Rational(49, 10)*x**2, x, S.Reals)",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 12 - 9.8t = 0$ gives $t = 1.2244\\ldots$, and then $h = 8.8469\\ldots \\approx 8.85$ m. Rounding $t$ to $1.2$ first gives $8.844$, which rounds to $8.84$: keep full accuracy until the end."
+        },
+        {
+          "type": "examTip",
+          "text": "On Paper 2 your calculator handles the decimals, but write the equation $\\frac{\\mathrm{d}h}{\\mathrm{d}t} = 0$ and the substitution first: those lines earn the method marks. On Paper 1 keep exact fractions throughout."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $\\mathrm{f}(x) = a(x + p)^2 + q$ with $a \\neq 0$, the vertex of $y = \\mathrm{f}(x)$ is $(-p, q)$. For $a > 0$, $q$ is the minimum value of $\\mathrm{f}(x)$; for $a < 0$, it is the maximum value. Either way it occurs at $x = -p$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For $y = ax^2 + bx + c$ with $a \\neq 0$, $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2ax + b$, which is $0$ at $x = -\\frac{b}{2a}$: the $x$-coordinate of the vertex. Substitute it into the quadratic to get the maximum or minimum value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A maximum or minimum value is a $y$-value, $\\mathrm{f}(x)$; the $x$ where it occurs is a separate answer. For a quadratic $ax^2 + bx + c$, the sign of $a$ decides which: $a > 0$ minimum, $a < 0$ maximum."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the wrong sign in the bracket. $x^2 - 10x$ becomes $(x - 5)^2 - 25$, and $(x - 5)^2 = 0$ at $x = +5$; $x^2 + 10x$ gives $(x + 5)^2$, which is $0$ at $x = -5$.",
+    "Forgetting to multiply the subtracted square by $a$. In $2\\left[(x + \\frac{5}{2})^2 - \\frac{25}{4}\\right]$ the $\\frac{25}{4}$ becomes $\\frac{25}{2}$; expand your answer to check it.",
+    "Mishandling a negative factor: $-5\\left[(x - 2)^2 - 4\\right]$ gives $+20$. Take the minus sign out with the number and multiply each term inside by it.",
+    "Giving the $x$-coordinate as the maximum or minimum value. The value is $q$ (a $y$-value); the $x$ is $-p$.",
+    "Calling a turning point a maximum because its $y$-value is large. For a quadratic $ax^2 + bx + c$, decide from the sign of $a$: positive $a$ always gives a minimum."
+  ],
+  "examTips": [
+    "“Show that” a quadratic equals a given form: write each line, from taking out the factor to combining the numbers, and finish with the exact form printed in the question.",
+    "After “Hence”, “Write down” or “State” the turning point straight from your completed square, with no new working. If your form was wrong but you read it correctly, you can often still earn a follow-through mark.",
+    "If a question names the method (“by completing the square”), use it: a different method may not earn the marks. Otherwise either method is fine.",
+    "“Find the maximum value and the value of $x$” asks for two answers. Give both, and label which is which."
+  ],
+  "readingMinutes": 19
+}

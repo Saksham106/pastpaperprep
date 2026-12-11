@@ -77,7 +77,7 @@ function assessmentGroups(papers: AssessmentPaper[]) {
     }));
 }
 
-export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, businessManagementNotesHref, mathsAiNotesHref, igcseChemistryNotesHref, igcseBiologyNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; igcseChemistryNotesHref?: string; igcseBiologyNotesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; businessManagementNotesHref?: string; mathsAiNotesHref?: string }) {
+export function QualificationHub({ qualification, title, intro, notesHref, chemistryNotesHref, physicsNotesHref, biologyNotesHref, economicsNotesHref, computerScienceNotesHref, businessManagementNotesHref, mathsAiNotesHref, igcseChemistryNotesHref, igcseBiologyNotesHref, igcseAdditionalMathsNotesHref, igcseCoordinatedSciencesNotesHref, igcseComputerScienceNotesHref, igcseEconomicsNotesHref }: { qualification: Qualification; title: string; intro: string; notesHref?: string; igcseChemistryNotesHref?: string; igcseBiologyNotesHref?: string; igcseAdditionalMathsNotesHref?: string; igcseCoordinatedSciencesNotesHref?: string; igcseComputerScienceNotesHref?: string; igcseEconomicsNotesHref?: string; chemistryNotesHref?: string; physicsNotesHref?: string; biologyNotesHref?: string; economicsNotesHref?: string; computerScienceNotesHref?: string; businessManagementNotesHref?: string; mathsAiNotesHref?: string }) {
   const banks = getCatalogBanksForDisplay().filter((bank) => bank.qualification === qualification);
   const path = qualificationInfo(qualification).hubPath;
   const updated = lastUpdated(banks.flatMap((bank) => [`/banks/${bank.slug}`, `/past-papers/${subjectSlugForBank(bank.slug)}`]));
@@ -130,9 +130,13 @@ export function QualificationHub({ qualification, title, intro, notesHref, chemi
         <section className="landing-method" aria-labelledby="igcse-resources-heading">
           <div><Target aria-hidden="true" /><h2 id="igcse-resources-heading">Choose a free past-paper archive</h2></div>
           {notesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={notesHref}>Notes: IGCSE Maths 0580 course notes</Link> with worked examples and checks for every topic.</p> : null}
+          {igcseAdditionalMathsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseAdditionalMathsNotesHref}>Notes: IGCSE Additional Maths 0606 course notes</Link> with worked examples and checks for every topic.</p> : null}
           {physicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={physicsNotesHref}>Notes: IGCSE Physics 0625 course notes</Link> with worked examples and checks for every topic.</p> : null}
           {igcseChemistryNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseChemistryNotesHref}>Notes: IGCSE Chemistry 0620 course notes</Link> with worked examples, equations and checks for every topic.</p> : null}
           {igcseBiologyNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseBiologyNotesHref}>Notes: IGCSE Biology 0610 course notes</Link> with diagrams, worked examples and checks for every topic.</p> : null}
+          {igcseCoordinatedSciencesNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseCoordinatedSciencesNotesHref}>Notes: IGCSE Co-ordinated Sciences 0654 course notes</Link> covering biology, chemistry and physics for the double award.</p> : null}
+          {igcseComputerScienceNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseComputerScienceNotesHref}>Notes: IGCSE Computer Science 0478 course notes</Link> with pseudocode, trace tables, worked examples and checks for every topic.</p> : null}
+          {igcseEconomicsNotesHref ? <p><Link transitionTypes={PAGE_NAVIGATION} href={igcseEconomicsNotesHref}>Notes: IGCSE Economics 0455 course notes</Link> with diagrams, worked calculations and exam-style answers for every topic.</p> : null}
           <p>Need complete papers rather than a topic set? Compare the <Link transitionTypes={PAGE_NAVIGATION} href="/articles/best-free-igcse-past-paper-websites">best free IGCSE past-paper websites</Link> by exam board, subject and access.</p>
         </section>
       )}

@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "4.7.1",
+  "slug": "inflation-and-deflation-definitions-and-measurement",
+  "title": "Inflation and deflation: definitions and measurement",
+  "level": "0455",
+  "topic": 4,
+  "summary": "[[inflation|Inflation]] is a sustained rise in the general price level, and [[deflation|deflation]] is a sustained fall. Countries measure it with a [[consumer-prices-index|Consumer Prices Index (CPI)]], which tracks the prices of a weighted basket of goods and services households buy. You'll build a CPI, turn it into a [[rate-of-inflation|rate of inflation]] and read inflation data without mixing up prices rising more slowly with prices falling.",
+  "goals": [
+    {
+      "text": "Define inflation and deflation, and tell a lower rate of inflation apart from deflation.",
+      "bullets": [
+        "4.7.1-1"
+      ]
+    },
+    {
+      "text": "Read a table of inflation rates to say in which years prices rose, rose more slowly or fell.",
+      "bullets": [
+        "4.7.1-1",
+        "4.7.2-1"
+      ]
+    },
+    {
+      "text": "Explain how a CPI is built from a basket of goods and services, weights and a base year.",
+      "bullets": [
+        "4.7.2-1"
+      ]
+    },
+    {
+      "text": "Calculate a weighted price index and a rate of inflation from CPI values, and work back from a rate to the index.",
+      "bullets": [
+        "4.7.2-1"
+      ]
+    },
+    {
+      "text": "Discuss whether the CPI shows how the cost of living changes for every household.",
+      "bullets": [
+        "4.7.1-1",
+        "4.7.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.6.1",
+    "4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "what is inflation",
+    "inflation and deflation definition",
+    "consumer price index",
+    "how is the CPI calculated",
+    "weighted price index",
+    "calculate the inflation rate from the CPI"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ticket-rise",
+      "prompt": "A cinema ticket rises from 8.00 dollars to 8.60 dollars. By what percentage has its price risen?",
+      "hint": "Divide the change in price by the price you started from.",
+      "options": [
+        {
+          "text": "$7.5\\%$",
+          "correct": true
+        },
+        {
+          "text": "$0.6\\%$",
+          "correct": false
+        },
+        {
+          "text": "$7.0\\%$",
+          "correct": false
+        },
+        {
+          "text": "$107.5\\%$",
+          "correct": false
+        }
+      ],
+      "explain": "The rise is 0.60 dollars, and $0.60 \\div 8.00 \\times 100 = 7.5\\%$. Dividing by the new price gives 7.0%, and 0.6 is the change in dollars, not a percentage. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "(8.60-8.00)/8.00*100"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pass-fall",
+      "prompt": "A monthly bus pass falls from 25.00 dollars to 23.50 dollars. By what percentage did its price change? Give your answer to 1 decimal place, with a minus sign for a fall.",
+      "hint": "Take the old price from the new one, divide by the old price, then multiply by 100.",
+      "answer": {
+        "value": -6,
+        "tolerance": 0
+      },
+      "explain": "$(23.50 - 25.00) \\div 25.00 \\times 100 = -6.0\\%$. Dividing by the new price, 23.50, gives −6.4%. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(23.50-25.00)/25.00*100",
+        "dp": 1,
+        "signed": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "definitions",
+      "heading": "Inflation, deflation and the rate of inflation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In Teralia, a family's weekly shop cost 80 dollars three years ago and costs 92 dollars today. Rent, bus fares and haircuts have gone up too."
+        },
+        {
+          "type": "definition",
+          "term": "inflation",
+          "statement": "Inflation is a sustained rise in the general price level.",
+          "plain": "Prices in general keep rising, so the same money buys less."
+        },
+        {
+          "type": "text",
+          "text": "Two phrases carry the meaning. The general price level is the average of all the prices households pay, not one price. Sustained means the rise carries on over months and years, not a one-off jump."
+        },
+        {
+          "type": "text",
+          "text": "One price rising is not inflation. Coffee can cost more after a poor harvest while phones get cheaper. When prices in general keep rising, each dollar buys less: the value of money falls."
+        },
+        {
+          "type": "definition",
+          "term": "deflation",
+          "statement": "Deflation is a fall in the general price level that is sustained over time.",
+          "plain": "Prices in general keep falling, so the same money buys more."
+        },
+        {
+          "type": "definition",
+          "term": "rate of inflation",
+          "statement": "The rate of inflation is the [[percentage-change|percentage change]] in the general price level over a year. It is measured as the percentage change in a price index, such as the CPI in the next section.",
+          "plain": "How fast prices in general are rising."
+        },
+        {
+          "type": "text",
+          "text": "Low and stable inflation is one of a government's [[macroeconomic-aims|macroeconomic aims]] ({{lesson:4.1}}), so the rate of inflation is reported every month."
+        },
+        {
+          "type": "text",
+          "text": "Read the sign first. A positive rate means the price level rose that year. A lower positive rate means prices still rose, only more slowly. A negative rate means the price level fell; in exam data, that year counts as deflation."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{Year} & \\text{Rate of inflation (\\%)} & \\text{Price level at end of year (year 0 = 100)} \\\\ \\hline 0 & - & 100.0 \\\\ 1 & 6 & 106.0 \\\\ 2 & 4 & 110.2 \\\\ 3 & 2 & 112.4 \\\\ 4 & -1 & 111.3 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The rate of inflation falls in years 2 and 3, yet the price level still climbs. It falls only in year 4, when the rate turns negative."
+        },
+        {
+          "type": "example",
+          "id": "ex-corvia-deflation",
+          "question": "The table shows Corvia's rate of inflation over three years.\n\n$\\begin{array}{l|c|c|c} & \\text{Year 1} & \\text{Year 2} & \\text{Year 3} \\\\ \\hline \\text{Rate of inflation (\\%)} & 5.2 & 1.8 & -0.7 \\end{array}$\n\n(a) Define deflation. [2]\n(b) Explain what happened to Corvia's general price level in year 2. [2]",
+          "steps": [
+            "(a) Give both elements: a fall in the general price level, and that the fall is sustained over time.",
+            "(b) Read the sign before the size: the rate fell from year 1 to year 2, but it stayed above zero."
+          ],
+          "answer": "(a) Deflation is a fall in the general price level that is sustained over time.\n(b) In year 2 the rate of inflation fell from 5.2% to 1.8%, but it was still positive. So the general price level still rose, only more slowly than in year 1. This is not deflation; that came in year 3, when the rate turned negative.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) a fall in the general price level, sustained over time; (b) the rate fell but stayed positive, so the price level still rose, more slowly; not deflation",
+            "requires": [
+              "sustained over time",
+              "general price level",
+              "still positive",
+              "still rose",
+              "more slowly",
+              "not deflation"
+            ],
+            "forbids": [
+              "price level fell in year 2",
+              "deflation in year 2"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-deflation",
+          "prompt": "Which of these situations in Velmora is deflation?",
+          "hint": "Test each situation against both parts of the definition.",
+          "options": [
+            {
+              "text": "the average price of household goods and services falls month after month for a year",
+              "correct": true
+            },
+            {
+              "text": "the price of televisions falls by a quarter in a year while most other prices go up",
+              "correct": false
+            },
+            {
+              "text": "prices in general rise by 1% this year after rising by 4% last year",
+              "correct": false
+            },
+            {
+              "text": "food prices fall for one month after a good harvest, then climb again",
+              "correct": false
+            }
+          ],
+          "explain": "Only the household basket shows prices in general falling and continuing to fall. Prices rising 1% after 4% is a lower rate of inflation, so prices still rose. Televisions are one product, and food falling for a single month is neither general nor sustained.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the average price of household goods and services falls month after month for a year"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-negative-rising",
+          "prompt": "The table shows Sarnia's rate of inflation over six years. In which year did the general price level fall, even though the rate of inflation was higher than in the year before?\n\n$\\begin{array}{l|c|c|c|c|c|c} \\text{Year} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Rate of inflation (\\%)} & 2.8 & 3.5 & 1.9 & -0.6 & -0.2 & 0.5 \\end{array}$",
+          "hint": "For each year, read the sign of the rate to see what prices did, then compare the rate with the year before.",
+          "options": [
+            {
+              "text": "year 5",
+              "correct": true
+            },
+            {
+              "text": "year 4",
+              "correct": false
+            },
+            {
+              "text": "year 3",
+              "correct": false
+            },
+            {
+              "text": "year 6",
+              "correct": false
+            }
+          ],
+          "explain": "In year 5 the rate rose from −0.6% to −0.2%, but it was still negative, so prices kept falling, only more slowly. In year 3 the rate fell, but it stayed positive, so prices rose. Year 4 had falling prices and a falling rate, and in year 6 prices rose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "year 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpi",
+      "heading": "Measuring inflation with the CPI",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Teralia's statistics office can't follow every price in the country. So it tracks a sample of prices and turns them into one number each month."
+        },
+        {
+          "type": "definition",
+          "term": "Consumer Prices Index (CPI)",
+          "statement": "A Consumer Prices Index (CPI) is a measure of inflation and the cost of living, based on the prices of a weighted basket of goods and services that households buy.",
+          "plain": "One number that shows how much a typical household's spending costs compared with a base year."
+        },
+        {
+          "type": "text",
+          "text": "Building a CPI takes five steps."
+        },
+        {
+          "type": "text",
+          "text": "1. Choose the basket. A survey of household spending shows what households buy: food, rent, energy, transport, phones, haircuts and hundreds more goods and services. Things households don't buy, such as vegetables they grow themselves, are left out."
+        },
+        {
+          "type": "text",
+          "text": "2. Set the weights. Each item's weight is its share of household spending. If households spend 30% of their budget on housing, housing gets a weight of 30 out of 100, or 300 out of 1,000."
+        },
+        {
+          "type": "text",
+          "text": "3. Pick a base year. The CPI is set at 100 in the base year, so a CPI of 112 means prices are on average 12% higher than in the base year."
+        },
+        {
+          "type": "text",
+          "text": "4. Collect prices. Officials record the price of every item in the basket, in many shops and regions, every month."
+        },
+        {
+          "type": "text",
+          "text": "5. Calculate. Turn each item's price into a price index, then take the weighted average of the price indices."
+        },
+        {
+          "type": "text",
+          "text": "Why weights? Households spend far more on food than on matches. A 10% rise in food prices hurts a typical household much more than a 10% rise in the price of matches, so food must count for more in the CPI."
+        },
+        {
+          "type": "check",
+          "id": "check-food-weight",
+          "prompt": "A spending survey in Lunaria finds that the average household spends 1,600 dollars a month, of which 360 dollars goes on food. Lunaria's CPI weights add up to 1,000. What weight should food get?",
+          "hint": "Work out food's share of spending first, then scale it to the total of the weights.",
+          "options": [
+            {
+              "text": "$225$",
+              "correct": true
+            },
+            {
+              "text": "$360$",
+              "correct": false
+            },
+            {
+              "text": "$22.5$",
+              "correct": false
+            }
+          ],
+          "explain": "Food's share is $360 \\div 1{,}600 = 0.225$, so its weight is $0.225 \\times 1{,}000 = 225$. 22.5 is the share as a percentage, which fits weights adding to 100, not 1,000. 360 is spending in dollars, not a weight.",
+          "verify": {
+            "kind": "exact",
+            "truth": "360/1600*1000"
+          }
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{price index of an item} = \\dfrac{\\text{price this year}}{\\text{price in the base year}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A loaf cost 2.00 dollars in the base year and costs 2.16 dollars now. Its price index is $2.16 \\div 2.00 \\times 100 = 108$: the loaf's price has risen 8% since the base year."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{CPI} = \\dfrac{\\text{sum of (weight} \\times \\text{price index) for every item}}{\\text{sum of the weights}} \\quad (\\text{base year} = 100)",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-weighted-cpi",
+          "question": "The table shows the weights and this year's price indices (base year = 100) in Teralia's CPI. Calculate Teralia's CPI this year. [2]\n\n$\\begin{array}{l|c|c} \\text{Item} & \\text{Weight} & \\text{Price index} \\\\ \\hline \\text{food and drink} & 40 & 108 \\\\ \\text{housing and energy} & 30 & 104 \\\\ \\text{transport} & 20 & 110 \\\\ \\text{leisure} & 10 & 95 \\end{array}$",
+          "steps": [
+            "Multiply each price index by its weight: $40 \\times 108 = 4{,}320$, $30 \\times 104 = 3{,}120$, $20 \\times 110 = 2{,}200$ and $10 \\times 95 = 950$.",
+            "Add the four products: $4{,}320 + 3{,}120 + 2{,}200 + 950 = 10{,}590$.",
+            "Divide by the total of the weights, $40 + 30 + 20 + 10 = 100$: $10{,}590 \\div 100 = 105.9$.",
+            "Check: 105.9 lies between the lowest index (95) and the highest (110), close to food's 108 because food has the biggest weight. Prices are on average 5.9% higher than in the base year. A plain average of the four indices, 104.25, ignores the weights."
+          ],
+          "answer": "$\\text{CPI} = 105.9$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(40*108+30*104+20*110+10*95)/(40+30+20+10)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-index",
+          "prompt": "Dorvia's CPI has three groups. The table shows their weights and this year's price indices (base year = 100). Dorvia's CPI this year is 106.0. Calculate the price index for transport, to 1 decimal place.\n\n$\\begin{array}{l|c|c} \\text{Group} & \\text{Weight} & \\text{Price index} \\\\ \\hline \\text{food} & 50 & 104 \\\\ \\text{housing} & 30 & 107 \\\\ \\text{transport} & 20 & ? \\end{array}$",
+          "hint": "Multiply the CPI by the total of the weights: that gives the sum of weight × price index for all three groups.",
+          "answer": {
+            "value": 109.5,
+            "tolerance": 0
+          },
+          "explain": "Weight × index must add to $106.0 \\times 100 = 10{,}600$. Food and housing give $5{,}200 + 3{,}210 = 8{,}410$, so transport gives $2{,}190$, and $2{,}190 \\div 20 = 109.5$. Treating the CPI as a plain average gives $3 \\times 106 - 104 - 107 = 107$, which ignores the weights.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(106.0*(50+30+20) - 50*104 - 30*107)/20",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "The basket and its weights don't stay fixed. Statistics offices update them every year or so, as the next example explains."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-basket",
+          "question": "Explain two reasons why a statistics office changes the basket of goods and services, and its weights, in a CPI over time. [4]",
+          "steps": [
+            "Each reason needs a point, then a development that says why it matters for the CPI.",
+            "Pick one reason about which items are in the basket and one about how much each item counts."
+          ],
+          "answer": "First, new products appear and old ones fade. When households start buying new products, such as streaming subscriptions or electric scooters, these are added to the basket, and items few people buy any more are removed. This keeps the basket showing what households actually buy.\n\nSecond, spending patterns change. As incomes rise, households may spend a smaller share of their budget on food and a larger share on services such as travel. The weights are revised to match the new shares, so each price change counts as much as it matters to household budgets.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "new products are added and old ones removed so the basket shows what households buy; spending patterns change, so weights are revised to match the new shares of spending",
+            "requires": [
+              [
+                "new products",
+                "new goods"
+              ],
+              "removed",
+              "actually buy",
+              "spending patterns",
+              "share",
+              "weights are revised"
+            ],
+            "forbids": [
+              "weights show prices",
+              "higher weight means a higher price"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-weight-change",
+          "prompt": "Brannock's CPI weights add up to 1,000. The weight of eating out rose from 70 in year 1 to 90 in year 2. The average household spent 3,000 dollars a month in year 1 and 3,200 dollars a month in year 2. By how much did the average household's monthly spending on eating out rise?",
+          "hint": "Turn each year's weight into a share of spending, then work out each year's spending on eating out.",
+          "options": [
+            {
+              "text": "$78$ dollars",
+              "correct": true
+            },
+            {
+              "text": "$60$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$288$ dollars",
+              "correct": false
+            },
+            {
+              "text": "$20$ dollars",
+              "correct": false
+            }
+          ],
+          "explain": "Spending on eating out was $0.070 \\times 3{,}000 = 210$ dollars in year 1 and $0.090 \\times 3{,}200 = 288$ dollars in year 2, a rise of 78 dollars. Multiplying the change in weight by year 1's spending gives 60 dollars, which misses the rise in total spending. 288 dollars is year 2's spending, not the rise, and 20 is a change in weight, not in dollars. The bigger weight shows a bigger share of spending; on its own it doesn't show that eating out got dearer.",
+          "verify": {
+            "kind": "money",
+            "truth": "90/1000*3200 - 70/1000*3000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "From the CPI to the rate of inflation. The rate of inflation is the [[percentage-change|percentage change]] in the CPI, usually over one year."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{rate of inflation (\\%)} = \\dfrac{\\text{CPI this year} - \\text{CPI last year}}{\\text{CPI last year}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Index points are not percentages. A CPI that rises from 160 to 172 has gone up by 12 points, but by 7.5%, because you divide by the starting value."
+        },
+        {
+          "type": "example",
+          "id": "ex-rate-from-cpi",
+          "question": "Marelia's CPI was 132.0 last year and is 138.6 this year. Calculate Marelia's rate of inflation this year. [2]",
+          "steps": [
+            "Change in the CPI: $138.6 - 132.0 = 6.6$ index points.",
+            "Divide by last year's CPI, the starting value, and multiply by 100: $6.6 \\div 132.0 \\times 100 = 5$.",
+            "So the general price level rose by 5% this year. Writing 6.6% would confuse index points with a percentage."
+          ],
+          "answer": "$\\text{Rate of inflation} = 5\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(138.6-132.0)/132.0*100"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Working backwards. To get from one year's CPI to the next, multiply by 1 + rate ÷ 100. From a CPI of 120.0, a rate of 3% gives $120.0 \\times 1.03 = 123.6$, and a rate of −1% gives $120.0 \\times 0.99 = 118.8$."
+        },
+        {
+          "type": "check",
+          "id": "check-same-points",
+          "prompt": "Pelland's CPI was 150.0 in year 1, 156.0 in year 2 and 162.0 in year 3. A news report says inflation was the same in both years, because the CPI rose by the same number of points each time. Calculate Pelland's rate of inflation in year 3, to 1 decimal place.",
+          "hint": "Divide the change in the CPI by the CPI of the year before, then multiply by 100.",
+          "answer": {
+            "value": 3.8,
+            "tolerance": 0
+          },
+          "explain": "$(162.0 - 156.0) \\div 156.0 \\times 100 = 3.846...$, so 3.8%. Year 2's rate was $6.0 \\div 150.0 \\times 100 = 4.0\\%$: the same rise in points is a smaller percentage of a bigger starting value, so the report is wrong. Writing 6.0 confuses points with percent.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(162.0-156.0)/156.0*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rate-to-cpi",
+          "prompt": "Calvera's CPI was 100 in year 1, its base year. Its rate of inflation was 5.0% in year 2 and −2.0% in year 3. What was Calvera's CPI in year 3?",
+          "hint": "Apply each year's rate to the CPI of the year before, one year at a time.",
+          "options": [
+            {
+              "text": "$102.9$",
+              "correct": true
+            },
+            {
+              "text": "$103.0$",
+              "correct": false
+            },
+            {
+              "text": "$107.1$",
+              "correct": false
+            },
+            {
+              "text": "$98.0$",
+              "correct": false
+            }
+          ],
+          "explain": "Year 2: $100 \\times 1.05 = 105.0$. Year 3: $105.0 \\times 0.98 = 102.9$. Adding the rates to 100 gives 103.0, which takes the 2% fall from 100 instead of from 105. Treating −2.0% as a rise gives 107.1; using only year 3's rate gives 98.0.",
+          "verify": {
+            "kind": "exact",
+            "truth": "100*(1+5.0/100)*(1-2.0/100)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Teralia's CPI says prices rose 3% this year. A retired teacher on the radio says her bills rose far more. Can both be right?"
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 can ask you to discuss whether the CPI measures what happens to everyone's cost of living. What you know about the basket and the weights gives you both sides."
+        },
+        {
+          "type": "text",
+          "text": "The case for. The basket comes from what households really buy, and the weights match average spending. So the CPI tracks the cost of living well for a household that spends like the average."
+        },
+        {
+          "type": "text",
+          "text": "The case against. Few households are average. Older people, renters, drivers and families with babies spend different shares on each item. The basket is updated only from time to time, and people switch to cheaper goods when prices rise, which a fixed basket misses."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on: how close a household's spending is to the CPI weights, whether some prices rise much faster than others, and how recently the basket and weights were updated."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-cpi",
+          "question": "Discuss whether or not the rate of inflation measured by the CPI shows how much the cost of living has risen for every household. [6]",
+          "steps": [
+            "Plan. For: basket from real spending, weights from average shares, prices from many shops. Against: households that spend differently, items that rise fastest, a basket updated only now and then. Judgement: the conditions.",
+            "Write each side as a chain of reasons, then a judgement that says what the answer depends on."
+          ],
+          "answer": "Case for (analysis). The CPI basket comes from a survey of what households buy, so it covers the main items most families pay for, such as food, housing, energy and transport. Each item's weight is its share of average spending, so a big item such as food moves the CPI more than a small one. For a household that spends like the average, the rate of inflation is a fair guide.\n\nCase against (analysis). However, many households don't spend like the average. A retired couple may spend a larger share on heating than the CPI weights show. If energy prices rise much faster than other prices, their cost of living rises faster than the CPI. The basket is also updated only from time to time, so it can miss new products.\n\nJudgement (evaluation). It depends on how close a household's spending is to the CPI weights, and on whether some prices rise much faster than others. When most prices rise at similar rates, the CPI is a good guide for nearly everyone; when energy or rent jumps, households that spend most on it face higher inflation than the CPI shows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: basket from household spending and weights from average shares, so a fair guide for an average household; against: a retired couple spending more on heating faces faster inflation when energy prices rise, and the basket is updated only occasionally; judgement: depends on how close spending is to the weights and whether some prices rise much faster",
+            "requires": [
+              "Case for",
+              "basket",
+              "share of average spending",
+              "However",
+              "larger share on heating",
+              "rises faster than the CPI",
+              "Judgement",
+              "depends",
+              "CPI weights"
+            ],
+            "forbids": [
+              "weights show prices",
+              "measures every household exactly"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-household-rate",
+          "prompt": "Velmar's CPI shows a rate of inflation of 4.0% this year. The table shows how the Arani family splits its spending and how the prices of those items changed. What was the Arani family's own rate of inflation?\n\n$\\begin{array}{l|c|c} \\text{Item} & \\text{Share of family's spending (\\%)} & \\text{Price change this year (\\%)} \\\\ \\hline \\text{food} & 50 & -1 \\\\ \\text{housing} & 30 & +3 \\\\ \\text{clothing} & 20 & +6 \\end{array}$",
+          "hint": "Weight each price change by its share of the family's spending, as the CPI does.",
+          "options": [
+            {
+              "text": "$1.6\\%$",
+              "correct": true
+            },
+            {
+              "text": "$2.7\\%$",
+              "correct": false
+            },
+            {
+              "text": "$8.0\\%$",
+              "correct": false
+            },
+            {
+              "text": "$2.6\\%$",
+              "correct": false
+            }
+          ],
+          "explain": "$(50 \\times (-1) + 30 \\times 3 + 20 \\times 6) \\div 100 = 1.6\\%$, well below the CPI's 4.0%, because half the family's budget goes on food, whose price fell. A plain average gives 2.7%, dropping food's minus sign gives 2.6%, and adding the changes gives 8.0%.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(50*(-1)+30*3+20*6)/100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-analysis-sentence",
+          "prompt": "A student's Discuss answer begins: \"The CPI may understate the rise in the cost of living for some households.\" Which sentence develops this point into analysis?",
+          "hint": "Analysis gives a reason that links a cause to the effect claimed; look for the option that does.",
+          "options": [
+            {
+              "text": "a family that spends twice the average share on rent faces faster inflation when rents rise fastest",
+              "correct": true
+            },
+            {
+              "text": "the CPI is worked out every month by the statistics office from prices in many shops",
+              "correct": false
+            },
+            {
+              "text": "many households feel that the prices they pay rise much faster than the CPI suggests",
+              "correct": false
+            },
+            {
+              "text": "the CPI is a weighted average, so it measures every household's cost of living exactly",
+              "correct": false
+            }
+          ],
+          "explain": "The rent sentence gives a reason: this family's spending shares differ from the CPI weights, so a fast rise in one item raises its costs more than the CPI shows. The feeling about prices is an assertion with no reason. The monthly sentence is true but doesn't support the point, and the last one contradicts it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a family that spends twice the average share on rent faces faster inflation when rents rise fastest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{rate of inflation (\\%)} = \\dfrac{\\text{CPI this year} - \\text{CPI last year}}{\\text{CPI last year}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{CPI} = \\dfrac{\\text{sum of (weight} \\times \\text{price index) for every item}}{\\text{sum of the weights}}, \\quad \\text{price index of an item} = \\dfrac{\\text{price this year}}{\\text{price in the base year}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inflation is a sustained rise in the general price level; deflation is a sustained fall. A lower but positive rate of inflation (4% → 1%) is not deflation: prices still rise, more slowly. Only a negative rate means prices fell."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A CPI prices a basket of goods and services households buy; each item's weight is its share of household spending, and the base year is 100. A bigger weight means a bigger share of spending, not a higher price."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a lower but still positive rate of inflation deflation. If inflation falls from 6% to 2%, prices are still rising, only more slowly; deflation needs a negative rate.",
+    "Calling a rise in one product's price inflation. Inflation is a rise in the general price level, the average of all prices, and it has to be sustained.",
+    "Reading index points as a percentage. A CPI rise from 240 to 252 is 12 points but a 5% rate of inflation: divide the change by the starting value.",
+    "Taking a plain average of price indices. A CPI is a weighted average, so multiply each price index by its weight and divide by the total of the weights.",
+    "Reading a bigger weight as a higher price. A weight shows an item's share of household spending; a rise in food's weight means households spend a bigger share on food, not that food prices rose."
+  ],
+  "examTips": [
+    "Define inflation (2 marks): a rise in the general price level, plus that it lasts over time (sustained). The October/November 2022 mark scheme gave only 1 mark for \"a rise in price\".",
+    "Define Consumer Prices Index (2 marks): say it measures inflation or the cost of living, then say it uses a weighted basket of goods and services. The October/November 2023 mark scheme gave 1 mark for each.",
+    "Calculate a rate of inflation: divide the change in the CPI by the earlier year's CPI, show the working, and give the % sign (with a minus sign for a fall).",
+    "In Paper 1 inflation data, read the sign of each rate before you decide: a positive rate that falls still means rising prices; only a negative rate means prices fell."
+  ],
+  "readingMinutes": 26
+}

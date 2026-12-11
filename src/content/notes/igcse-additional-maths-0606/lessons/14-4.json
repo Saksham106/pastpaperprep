@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.4",
+  "slug": "product-and-quotient-rules",
+  "title": "Product and quotient rules",
+  "level": "0606",
+  "topic": 14,
+  "summary": "The [[product-rule|product rule]] differentiates two functions multiplied together, such as $x^3\\cos x$. The [[quotient-rule|quotient rule]] differentiates one function divided by another, such as $\\frac{\\mathrm{e}^x}{x^2 + 4}$. Exam questions use them to find exact gradients, to show that a [[derivative|derivative]] has a given form, and to find an unknown constant.",
+  "goals": [
+    {
+      "text": "Differentiate a product $uv$ with the product rule, using the [[chain-rule|chain rule]] inside each factor.",
+      "bullets": [
+        "14.4-s1"
+      ]
+    },
+    {
+      "text": "Differentiate a quotient $\\frac{u}{v}$ with the quotient rule, keeping the two terms on top in the right order.",
+      "bullets": [
+        "14.4-s1"
+      ]
+    },
+    {
+      "text": "Take out common factors to write a derivative in a given form, and show that a derivative equals a given expression.",
+      "bullets": [
+        "14.4-s1"
+      ]
+    },
+    {
+      "text": "Find exact gradients, the points where the gradient is zero, and unknown constants from products and quotients.",
+      "bullets": [
+        "14.4-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "14.1",
+    "14.2",
+    "14.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "product rule",
+    "quotient rule",
+    "differentiate a product",
+    "differentiate a fraction",
+    "u dv/dx + v du/dx",
+    "differentiate x times e to the x"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-chain-sin",
+      "prompt": "Differentiate $\\sin 4x$ with respect to $x$.",
+      "hint": "Differentiate the outside, then multiply by the derivative of the inside.",
+      "options": [
+        {
+          "text": "$\\cos 4x$",
+          "correct": false
+        },
+        {
+          "text": "$4\\cos 4x$",
+          "correct": true
+        },
+        {
+          "text": "$-4\\cos 4x$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{1}{4}\\cos 4x$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(sin(4*x), x)"
+      },
+      "explain": "The outside gives $\\cos 4x$ and the inside, $4x$, has derivative $4$, so the answer is $4\\cos 4x$. Leaving out the $4$ gives $\\cos 4x$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-chain-exp",
+      "prompt": "Differentiate $\\mathrm{e}^{-3x}$ with respect to $x$.",
+      "hint": "The power is a function of $x$: multiply by its derivative.",
+      "options": [
+        {
+          "text": "$\\mathrm{e}^{-3x}$",
+          "correct": false
+        },
+        {
+          "text": "$3\\mathrm{e}^{-3x}$",
+          "correct": false
+        },
+        {
+          "text": "$-\\frac{1}{3}\\mathrm{e}^{-3x}$",
+          "correct": false
+        },
+        {
+          "text": "$-3\\mathrm{e}^{-3x}$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(exp(-3*x), x)"
+      },
+      "explain": "The derivative of the power $-3x$ is $-3$, so $\\mathrm{e}^{-3x}$ becomes $-3\\mathrm{e}^{-3x}$. Dividing by $-3$ instead, $-\\frac{1}{3}\\mathrm{e}^{-3x}$, is what integrating does. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-factorise-powers",
+      "prompt": "Factorise $3x^2(x + 1)^4 + 4x^3(x + 1)^3$ fully.",
+      "hint": "Take out the lowest power of $x$ and the lowest power of $(x + 1)$, then see what is left of each term.",
+      "options": [
+        {
+          "text": "$x^2(x + 1)^3(4x + 3)$",
+          "correct": false
+        },
+        {
+          "text": "$x^2(x + 1)^3(7x + 1)$",
+          "correct": false
+        },
+        {
+          "text": "$x^2(x + 1)^3(7x + 3)$",
+          "correct": true
+        },
+        {
+          "text": "$x^2(x + 1)^3(3x + 7)$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "3*x**2*(x + 1)**4 + 4*x**3*(x + 1)**3",
+        "form": "factorised"
+      },
+      "explain": "Taking out $x^2(x + 1)^3$ leaves $3(x + 1)$ from the first term and $4x$ from the second: $3x + 3 + 4x = 7x + 3$. Forgetting the leftover $(x + 1)$ gives $3 + 4x$, so $4x + 3$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "product",
+      "heading": "The product rule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Try $y = x^2 \\times x^3$. This is $x^5$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 5x^4$. Multiplying the two derivatives gives $2x \\times 3x^2 = 6x^3$, which is wrong. A product needs its own rule."
+        },
+        {
+          "type": "result",
+          "statement": "If $y = uv$, where $u$ and $v$ are both functions of $x$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$.",
+          "why": "Think of $uv$ as the area of a rectangle with sides $u$ and $v$. A small step $\\delta x$ changes the sides by $\\delta u$ and $\\delta v$, so the area grows by $u\\,\\delta v + v\\,\\delta u + \\delta u\\,\\delta v$. Divide by $\\delta x$ and let $\\delta x \\to 0$: the last piece shrinks to nothing."
+        },
+        {
+          "type": "formula",
+          "tex": "y = uv \\;\\Rightarrow\\; \\frac{\\mathrm{d}y}{\\mathrm{d}x} = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In words: first times the derivative of the second, plus second times the derivative of the first. The two terms are added, so their order doesn't matter. Test it on $x^2 \\times x^3$: $x^2 \\cdot 3x^2 + x^3 \\cdot 2x = 5x^4$. ✓"
+        },
+        {
+          "type": "text",
+          "text": "1. Name the two factors $u$ and $v$."
+        },
+        {
+          "type": "text",
+          "text": "2. Find $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ on a line of their own, using the chain rule where a factor has an inside."
+        },
+        {
+          "type": "text",
+          "text": "3. Substitute into the rule, then tidy up. Trigonometric functions need $x$ in radians."
+        },
+        {
+          "type": "example",
+          "id": "ex-product-poly-sin",
+          "question": "Differentiate $y = (x^2 + 5)\\sin 3x$ with respect to $x$.",
+          "steps": [
+            "Name the factors: $u = x^2 + 5$ and $v = \\sin 3x$.",
+            "Differentiate each: $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$, and by the chain rule $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 3\\cos 3x$.",
+            "Substitute into $u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = (x^2 + 5)(3\\cos 3x) + (\\sin 3x)(2x)$.",
+            "Tidy each term, numbers first: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3(x^2 + 5)\\cos 3x + 2x\\sin 3x$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3(x^2 + 5)\\cos 3x + 2x\\sin 3x$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff((x**2 + 5)*sin(3*x), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying the two derivatives. The derivative of $x^3\\mathrm{e}^x$ is not $3x^2\\mathrm{e}^x$: it is $x^3\\mathrm{e}^x + 3x^2\\mathrm{e}^x$, one term from each factor."
+        },
+        {
+          "type": "check",
+          "id": "check-product-exp-cos",
+          "prompt": "Differentiate $y = \\mathrm{e}^{-x}\\cos 2x$ with respect to $x$.",
+          "hint": "Write down $u$, $v$ and both derivatives, with the chain rule, before you combine them.",
+          "options": [
+            {
+              "text": "$-\\mathrm{e}^{-x}\\cos 2x - \\mathrm{e}^{-x}\\sin 2x$",
+              "correct": false
+            },
+            {
+              "text": "$-\\mathrm{e}^{-x}\\cos 2x - 2\\mathrm{e}^{-x}\\sin 2x$",
+              "correct": true
+            },
+            {
+              "text": "$\\mathrm{e}^{-x}\\cos 2x - 2\\mathrm{e}^{-x}\\sin 2x$",
+              "correct": false
+            },
+            {
+              "text": "$-\\mathrm{e}^{-x}\\cos 2x + 2\\mathrm{e}^{-x}\\sin 2x$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(exp(-x)*cos(2*x), x)"
+          },
+          "explain": "$u = \\mathrm{e}^{-x}$ gives $-\\mathrm{e}^{-x}$, and $v = \\cos 2x$ gives $-2\\sin 2x$. So $u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x} = -2\\mathrm{e}^{-x}\\sin 2x - \\mathrm{e}^{-x}\\cos 2x$. Dropping the $2$ from the chain rule on $\\cos 2x$ gives $-\\mathrm{e}^{-x}\\sin 2x$ for the second term."
+        },
+        {
+          "type": "text",
+          "text": "Exam questions often ask for the derivative in a factorised form. Take out the lowest power of each factor that is in both terms. A negative power is lower than a positive one: $(2x + 1)^{\\frac{1}{2}} = (2x + 1)^{-\\frac{1}{2}} \\times (2x + 1)$, so $(2x + 1)^{-\\frac{1}{2}}$ comes out."
+        },
+        {
+          "type": "example",
+          "id": "ex-product-factor-form",
+          "question": "Given that $y = (x - 4)^3\\sqrt{2x + 1}$ for $x > -\\frac{1}{2}$, find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in the form $\\frac{(x - 4)^2(Ax + B)}{\\sqrt{2x + 1}}$, where $A$ and $B$ are integers.",
+          "steps": [
+            "Write the root as a power: $u = (x - 4)^3$ and $v = (2x + 1)^{\\frac{1}{2}}$.",
+            "Chain rule on each: $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 3(x - 4)^2$, and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\frac{1}{2}(2x + 1)^{-\\frac{1}{2}} \\times 2 = (2x + 1)^{-\\frac{1}{2}}$.",
+            "Product rule: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = (x - 4)^3(2x + 1)^{-\\frac{1}{2}} + 3(x - 4)^2(2x + 1)^{\\frac{1}{2}}$.",
+            "Take out the lowest powers, $(x - 4)^2$ and $(2x + 1)^{-\\frac{1}{2}}$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = (x - 4)^2(2x + 1)^{-\\frac{1}{2}}\\big[(x - 4) + 3(2x + 1)\\big]$.",
+            "Simplify the bracket: $x - 4 + 6x + 3 = 7x - 1$. Then $(2x + 1)^{-\\frac{1}{2}} = \\frac{1}{\\sqrt{2x + 1}}$, so $A = 7$ and $B = -1$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(x - 4)^2(7x - 1)}{\\sqrt{2x + 1}}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff((x - 4)**3*sqrt(2*x + 1), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-product-gradient-zero",
+          "prompt": "Find every value of $x$ at which the curve $y = x^2(2x - 5)^4$ has gradient $0$.",
+          "hint": "Use the product rule, then take out every common factor before you solve.",
+          "options": [
+            {
+              "text": "$x = 0 \\text{ or } x = \\frac{5}{4} \\text{ or } x = \\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0 \\text{ or } x = \\frac{1}{2} \\text{ or } x = \\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{5}{6} \\text{ or } x = \\frac{5}{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 0 \\text{ or } x = \\frac{5}{6} \\text{ or } x = \\frac{5}{2}$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff(x**2*(2*x - 5)**4, x), 0), x, S.Reals)"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x(2x - 5)^4 + 8x^2(2x - 5)^3 = 2x(2x - 5)^3(6x - 5)$, and each factor can be $0$. Leaving out the chain rule's $2$ gives the bracket $4x - 5$, so $\\frac{5}{4}$. Taking out $2x(2x - 5)^3$ but leaving $8x$, not $4x$, in the bracket gives $10x - 5$, so $\\frac{1}{2}$. Dividing both sides by $x$ loses $x = 0$."
+        }
+      ]
+    },
+    {
+      "id": "quotient",
+      "heading": "The quotient rule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A quotient $\\frac{u}{v}$ is the product $u \\times v^{-1}$. The product rule and the chain rule together give a rule you can use straight away."
+        },
+        {
+          "type": "result",
+          "statement": "If $y = \\frac{u}{v}$, where $u$ and $v$ are both functions of $x$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$, wherever $v \\neq 0$.",
+          "why": "By the chain rule, $v^{-1}$ has derivative $-v^{-2}\\frac{\\mathrm{d}v}{\\mathrm{d}x}$. The product rule on $u \\times v^{-1}$ gives $v^{-1}\\frac{\\mathrm{d}u}{\\mathrm{d}x} - uv^{-2}\\frac{\\mathrm{d}v}{\\mathrm{d}x}$, which is the same fraction over $v^2$."
+        },
+        {
+          "type": "formula",
+          "tex": "y = \\frac{u}{v} \\;\\Rightarrow\\; \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In words: bottom times the derivative of the top, minus top times the derivative of the bottom, all over the bottom squared. Here order matters. Swapping the two terms on top gives the negative of the right answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-quotient-poly",
+          "question": "Differentiate $y = \\frac{4x}{x^2 + 1}$ with respect to $x$, simplifying your answer.",
+          "steps": [
+            "Top and bottom: $u = 4x$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 4$; $v = x^2 + 1$, so $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 2x$.",
+            "Quotient rule, bottom first: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(x^2 + 1)(4) - (4x)(2x)}{(x^2 + 1)^2}$.",
+            "Expand the top only: $4x^2 + 4 - 8x^2 = 4 - 4x^2 = 4(1 - x^2)$.",
+            "Leave the bottom as a square: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4(1 - x^2)}{(x^2 + 1)^2}$.",
+            "Check: near $x = 0$ the curve is close to $y = 4x$, and the formula gives gradient $4$ at $x = 0$. ✓"
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4(1 - x^2)}{(x^2 + 1)^2}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(4*x/(x**2 + 1), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "example",
+          "id": "ex-quotient-exp-exact",
+          "question": "Find the exact gradient of the curve $y = \\frac{\\mathrm{e}^{2x}}{\\mathrm{e}^{2x} + 3}$ at the point where $x = \\ln 3$.",
+          "steps": [
+            "Top and bottom: $u = \\mathrm{e}^{2x}$ and $v = \\mathrm{e}^{2x} + 3$. Both have derivative $2\\mathrm{e}^{2x}$.",
+            "Quotient rule: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(\\mathrm{e}^{2x} + 3)(2\\mathrm{e}^{2x}) - \\mathrm{e}^{2x}(2\\mathrm{e}^{2x})}{(\\mathrm{e}^{2x} + 3)^2}$.",
+            "The two $2\\mathrm{e}^{4x}$ terms cancel: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{6\\mathrm{e}^{2x}}{(\\mathrm{e}^{2x} + 3)^2}$.",
+            "At $x = \\ln 3$: $2\\ln 3 = \\ln 9$, so $\\mathrm{e}^{2x} = \\mathrm{e}^{\\ln 9} = 9$ (see {{lesson:6.2}}).",
+            "Substitute: $\\frac{6 \\times 9}{(9 + 3)^2} = \\frac{54}{144} = \\frac{3}{8}$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{3}{8}$",
+          "verify": {
+            "kind": "exact",
+            "truth": "diff(exp(2*x)/(exp(2*x) + 3), x).subs(x, log(3))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $\\mathrm{e}^{2\\ln 3}$ as $6$. Move the $2$ inside the log first: $2\\ln 3 = \\ln 9$, so $\\mathrm{e}^{2\\ln 3} = 9$."
+        },
+        {
+          "type": "check",
+          "id": "check-quotient-cos",
+          "prompt": "Differentiate $y = \\frac{\\cos x}{x^2}$ with respect to $x$, simplifying your answer.",
+          "hint": "Write $u$, $v$ and their derivatives first, then use the rule with the bottom's term first.",
+          "options": [
+            {
+              "text": "$\\frac{x\\sin x + 2\\cos x}{x^3}$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{x\\sin x - 2\\cos x}{x^3}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{x\\sin x + 2\\cos x}{x^3}$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{x\\sin x + 2\\cos x}{x}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(cos(x)/x**2, x)"
+          },
+          "explain": "$\\frac{x^2(-\\sin x) - (\\cos x)(2x)}{x^4}$; cancel one $x$ to get $-\\frac{x\\sin x + 2\\cos x}{x^3}$. Starting with the top's term instead gives the same fraction with the opposite sign. Dividing by $x^2$, not $x^4$, gives the option over $x$."
+        },
+        {
+          "type": "text",
+          "text": "A root in a quotient leaves a fraction inside a fraction. Multiply the top and the bottom by the root to clear it."
+        },
+        {
+          "type": "example",
+          "id": "ex-quotient-root-form",
+          "question": "Given that $y = \\frac{x^2}{\\sqrt{2x + 5}}$ for $x > -\\frac{5}{2}$, find $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ in the form $\\frac{x(Ax + B)}{(2x + 5)^{\\frac{3}{2}}}$, where $A$ and $B$ are integers.",
+          "steps": [
+            "Top and bottom: $u = x^2$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 2x$; $v = (2x + 5)^{\\frac{1}{2}}$, so by the chain rule $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\frac{1}{2}(2x + 5)^{-\\frac{1}{2}} \\times 2 = (2x + 5)^{-\\frac{1}{2}}$.",
+            "Quotient rule, with $v^2 = 2x + 5$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2x(2x + 5)^{\\frac{1}{2}} - x^2(2x + 5)^{-\\frac{1}{2}}}{2x + 5}$.",
+            "Multiply the top and the bottom by $(2x + 5)^{\\frac{1}{2}}$: the top becomes $2x(2x + 5) - x^2$ and the bottom $(2x + 5)^{\\frac{3}{2}}$.",
+            "Simplify the top: $4x^2 + 10x - x^2 = 3x^2 + 10x = x(3x + 10)$, so $A = 3$ and $B = 10$."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{x(3x + 10)}{(2x + 5)^{\\frac{3}{2}}}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(x**2/sqrt(2*x + 5), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "On Paper 2 a gradient may be asked to 3 significant figures. Find the derivative first, then substitute with your calculator set to radians."
+        },
+        {
+          "type": "check",
+          "id": "check-quotient-tan-value",
+          "prompt": "Find the gradient of the curve $y = \\frac{\\tan x}{x}$ at the point where $x = 1.2$. Give your answer to 3 significant figures.",
+          "hint": "Use $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\tan x) = \\sec^2 x = \\frac{1}{\\cos^2 x}$ in the quotient rule, and work in radians.",
+          "answer": {
+            "value": 4.56,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "diff(tan(x)/x, x).subs(x, Rational(6, 5))",
+            "sf": 3
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{x\\sec^2 x - \\tan x}{x^2}$. At $x = 1.2$ in radians this is $\\frac{9.139... - 2.572...}{1.44} = 4.560...$, so $4.56$."
+        }
+      ]
+    },
+    {
+      "id": "exam-forms",
+      "heading": "Choosing a rule, show that and unknown constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pick the rule from the shape. Two functions of $x$ multiplied: product rule. One function of $x$ divided by another: quotient rule."
+        },
+        {
+          "type": "text",
+          "text": "Two shortcuts save time. A number on top, such as $\\frac{5}{x^2 + 1} = 5(x^2 + 1)^{-1}$, is quicker with the chain rule alone. A sum of powers of $x$ over a single power of $x$, such as $\\frac{x^3 + 2}{x}$, splits into $x^2 + 2x^{-1}$ (see {{lesson:14.3}}). The quotient rule still gives the same answer."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-quotient-trig",
+          "question": "Given that $y = \\frac{\\sin x}{1 + \\cos x}$ for $0 < x < \\pi$, show that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{1 + \\cos x}$.",
+          "steps": [
+            "Top and bottom: $u = \\sin x$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = \\cos x$; $v = 1 + \\cos x$, so $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -\\sin x$.",
+            "Quotient rule: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(1 + \\cos x)\\cos x - \\sin x(-\\sin x)}{(1 + \\cos x)^2}$.",
+            "The two minus signs make a plus, so the top is $\\cos x + \\cos^2 x + \\sin^2 x$.",
+            "Use $\\sin^2 x + \\cos^2 x = 1$ (see {{lesson:10.4}}): the top is $\\cos x + 1$.",
+            "For $0 < x < \\pi$, $1 + \\cos x > 0$, so cancel one factor of $1 + \\cos x$: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{1 + \\cos x}$, as required."
+          ],
+          "answer": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{1 + \\cos x}$",
+          "verify": {
+            "kind": "expression",
+            "truth": "diff(sin(x)/(1 + cos(x)), x)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "**Show that**: the result is printed, so the marks are for the working. Write $u$, $v$ and both derivatives, then the rule with everything substituted, then each simplifying step until you reach exactly the printed form."
+        },
+        {
+          "type": "text",
+          "text": "In the reverse question the function has an unknown constant, and you are told a gradient. Differentiate with the constant kept as a letter, substitute the $x$-value, then solve."
+        },
+        {
+          "type": "example",
+          "id": "ex-find-k-quotient",
+          "question": "The curve $y = \\frac{x + k}{x^2 + 5}$, where $k$ is a constant, has gradient $-\\frac{1}{3}$ at the point where $x = 1$. Find the value of $k$.",
+          "steps": [
+            "Top and bottom: $u = x + k$, so $\\frac{\\mathrm{d}u}{\\mathrm{d}x} = 1$; $v = x^2 + 5$, so $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 2x$.",
+            "Quotient rule: $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(x^2 + 5)(1) - (x + k)(2x)}{(x^2 + 5)^2}$.",
+            "Substitute $x = 1$: $\\frac{6 - 2(1 + k)}{36} = \\frac{4 - 2k}{36}$.",
+            "Set it equal to $-\\frac{1}{3}$: $4 - 2k = -12$, so $2k = 16$ and $k = 8$.",
+            "Check: $\\frac{4 - 16}{36} = -\\frac{12}{36} = -\\frac{1}{3}$. ✓"
+          ],
+          "answer": "$k = 8$",
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff((x + k)/(x**2 + 5), x).subs(x, 1), -Rational(1, 3)), k, S.Reals)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-find-k-product",
+          "prompt": "The curve $y = (x - k)\\mathrm{e}^{3x}$, where $k$ is a constant, has gradient $7$ at the point where it crosses the $y$-axis. Find the value of $k$.",
+          "hint": "Differentiate with $k$ kept as a letter, then substitute the $x$-coordinate of a point on the $y$-axis.",
+          "options": [
+            {
+              "text": "$k = -6$",
+              "correct": false
+            },
+            {
+              "text": "$k = 2$",
+              "correct": false
+            },
+            {
+              "text": "$k = -\\frac{7}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$k = -2$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "list",
+            "truth": "solveset(Eq(diff((x - k)*exp(3*x), x).subs(x, 0), 7), k, S.Reals)"
+          },
+          "explain": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\mathrm{e}^{3x} + 3(x - k)\\mathrm{e}^{3x}$. At $x = 0$ this is $1 - 3k = 7$, so $k = -2$. Leaving out the chain rule's $3$ gives $1 - k = 7$, so $k = -6$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Product rule: if $y = uv$, where $u$ and $v$ are functions of $x$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Quotient rule: if $y = \\frac{u}{v}$, where $u$ and $v$ are functions of $x$, then $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}}{v^2}$ wherever $v \\neq 0$. The bottom's term comes first; swapping the order changes the sign.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Find $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ first, with the chain rule for any factor that has an inside, such as $\\mathrm{e}^{3x} \\to 3\\mathrm{e}^{3x}$. The derivative of a product is never just the product of the derivatives.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "To write a derivative in a given factorised form, take out the lowest power of each factor common to both terms, for example $(2x + 1)^{-\\frac{1}{2}}$ from $(2x + 1)^{\\frac{1}{2}}$ and $(2x + 1)^{-\\frac{1}{2}}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A constant over a function, such as $\\frac{5}{x^2 + 1} = 5(x^2 + 1)^{-1}$, is quicker with the chain rule alone; the quotient rule gives the same answer.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dropping the inside's derivative within a factor. $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\mathrm{e}^{4x} = 4\\mathrm{e}^{4x}$ and $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln 2x = \\frac{2}{2x} = \\frac{1}{x}$: write $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ in full on their own line before using the rule.",
+    "Swapping the terms on top of the quotient rule. It is $v\\frac{\\mathrm{d}u}{\\mathrm{d}x} - u\\frac{\\mathrm{d}v}{\\mathrm{d}x}$, bottom first; the other order gives the negative of the right answer.",
+    "Losing a minus sign from $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$. With $v = 2 - x$, $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = -1$, so $-u\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ becomes $+u$. Put $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ in brackets when you substitute.",
+    "Forgetting to square the bottom, or expanding it. The denominator is $v^2$: leave it as a bracket squared, such as $(x^2 + 1)^2$, so a factor can cancel with the top.",
+    "Taking out a power that is too high when factorising. Take out the lowest power of each common factor, negative powers included, or a negative power is left inside the bracket."
+  ],
+  "examTips": [
+    "**Show that** a derivative has a given form: write $u$, $v$ and both derivatives, then the unsimplified rule, then each tidying step. The final form is printed, so the working is what earns the marks.",
+    "**Hence**: a part after a product-rule derivative often asks for an integral. Use the derivative you have just found, read backwards; {{lesson:14.10}} shows how.",
+    "On Paper 1 give gradients exactly, leaving fractions, surds, $\\ln$ and $\\mathrm{e}$ in the answer. On Paper 2, unless the question asks for an exact value, give answers to 3 significant figures, with your calculator in radians for any trigonometric function."
+  ],
+  "readingMinutes": 19
+}

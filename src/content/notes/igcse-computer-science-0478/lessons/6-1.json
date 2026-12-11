@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "6.1",
+  "slug": "automated-systems",
+  "title": "Automated systems",
+  "level": "0478",
+  "topic": 6,
+  "summary": "An [[automated-system|automated system]] does a job with no person in charge. A [[sensor|sensor]] measures, a [[microprocessor|microprocessor]] compares the data with stored values and decides, and an [[actuator|actuator]] acts, again and again. Paper 1 asks you to describe this loop for a given system, and to weigh up its advantages and disadvantages.",
+  "goals": [
+    {
+      "text": "Describe the job of the sensor, the microprocessor and the actuator in an [[automated-system|automated system]].",
+      "bullets": [
+        "6.1-1"
+      ]
+    },
+    {
+      "text": "Describe, step by step, how the three parts work together in a continuous loop, using the stored values a question gives.",
+      "bullets": [
+        "6.1-1"
+      ]
+    },
+    {
+      "text": "Explain how stored ranges, two sensors and timers decide when the actuators act.",
+      "bullets": [
+        "6.1-1"
+      ]
+    },
+    {
+      "text": "Weigh up the benefits and drawbacks of automation in a given scenario, such as a factory, a farm, a weather buoy or a game.",
+      "bullets": [
+        "6.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.2",
+    "3.2.2",
+    "3.2.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "sensor microprocessor actuator",
+    "how does an automated system work",
+    "automated system advantages and disadvantages",
+    "microprocessor compares with stored value",
+    "control loop with sensors",
+    "benefits of automation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sensor-input",
+      "prompt": "A pressure sensor under a car seat sends readings to the car's microprocessor. In the input–process–output model, what kind of device is the sensor?",
+      "hint": "Ask which way its data flows: into the computer, or out of it.",
+      "options": [
+        {
+          "text": "an input device",
+          "correct": true
+        },
+        {
+          "text": "an output device",
+          "correct": false
+        },
+        {
+          "text": "a processing device",
+          "correct": false
+        },
+        {
+          "text": "a storage device",
+          "correct": false
+        }
+      ],
+      "explain": "Its readings flow into the computer, so a sensor is an [[input-device|input device]]. It does no processing and stores nothing. Revise it in {{lesson:3.2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an input device"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-actuator",
+      "prompt": "Which of these is an actuator?",
+      "hint": "An actuator turns a signal into one particular kind of output.",
+      "options": [
+        {
+          "text": "a motor that slides a door open",
+          "correct": true
+        },
+        {
+          "text": "a speaker that plays a beep",
+          "correct": false
+        },
+        {
+          "text": "a humidity sensor",
+          "correct": false
+        },
+        {
+          "text": "a memory card",
+          "correct": false
+        }
+      ],
+      "explain": "An actuator turns an electrical signal into physical movement, as the motor does. A speaker is an [[output-device|output device]], but its output is sound, not movement. Revise it in {{lesson:3.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a motor that slides a door open"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "working-together",
+      "heading": "Sensors, microprocessors and actuators working together",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk towards a shop's sliding door and it opens before you touch it. Nobody pressed a button: a sensor sent readings, a chip decided, and a motor moved the door."
+        },
+        {
+          "type": "definition",
+          "term": "automated system",
+          "statement": "A system that carries out actions without human intervention. Sensors measure and send data continually, a microprocessor compares the data with stored values, and it sends signals to actuators or other output devices to carry out the actions.",
+          "plain": "A system that watches, decides and acts on its own."
+        },
+        {
+          "type": "text",
+          "text": "Each part has one job. Learn them, because Paper 1 gives a mark for each part doing its own job, and none for a part doing another's."
+        },
+        {
+          "type": "text",
+          "text": "Sensor. An [[input-device|input device]] that measures a physical property, such as temperature, light or distance, and sends the readings to the microprocessor. It does not decide anything."
+        },
+        {
+          "type": "text",
+          "text": "Microprocessor. The [[microprocessor|microprocessor]] holds the stored values, such as a limit or a range, in its memory. It compares each reading with them and decides whether anything must happen. It is often part of an [[embedded-system|embedded system]] inside the device ({{lesson:3.1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Actuator. When the microprocessor sends it a signal, the [[actuator|actuator]] turns that signal into movement: a motor turns, a solenoid pushes a bolt, a pump moves a liquid. Some systems also signal other [[output-device|output devices]], such as a warning light or a buzzer."
+        },
+        {
+          "type": "text",
+          "text": "Many sensors give [[analogue-data|analogue data]], but a microprocessor can only process [[digital-data|digital data]]. So an analogue-to-digital converter (ADC) converts the readings first. A sensor that already sends digital data needs no ADC."
+        },
+        {
+          "type": "text",
+          "text": "The parts work in a loop that never stops while the system is on. The actuator changes the conditions, the [[sensor|sensor]] measures the new conditions, and the microprocessor checks again."
+        },
+        {
+          "type": "figure",
+          "id": "6-1-control-loop",
+          "alt": "Flowchart of an automated system's control loop. A terminator labelled Start leads down to an input/output box: Sensor sends a reading. An arrow leads down to a process box: ADC converts the reading to digital. An arrow leads down to a process box: Microprocessor compares the reading with stored values. An arrow leads down to a decision diamond: Action needed? The arrow labelled No leaves the left of the diamond and loops up to the left side of the Sensor sends a reading box. The arrow labelled Yes leads down to a process box: Microprocessor sends a signal to the actuator. An arrow leads down to a process box: Actuator acts and changes the conditions. From there an arrow leaves the right side and loops up to the right side of the Sensor sends a reading box, so the loop repeats.",
+          "caption": "The loop in every automated system. The ADC step is needed only when the sensor's readings are analogue."
+        },
+        {
+          "type": "example",
+          "id": "ex-bottle-level",
+          "question": "A juice factory fills bottles on a conveyor belt. Each bottle must be filled to a height of at least 18 cm. A level sensor checks each bottle as it passes, and any bottle filled too low is pushed off the belt. Describe how the sensor, a microprocessor and an actuator work together to remove the under-filled bottles. [6]",
+          "steps": [
+            "The sensor measures the height of juice in each bottle and sends its readings to the microprocessor continually.",
+            "An ADC turns the analogue readings into digital data.",
+            "The microprocessor compares each reading with 18 cm, the minimum height stored in its memory.",
+            "If a reading is under 18 cm, it signals the actuator, a motor-driven arm, which pushes the bottle off the belt.",
+            "If the reading is 18 cm or more, no action is taken and the bottle moves on.",
+            "The process repeats for every bottle until the line is switched off."
+          ],
+          "answer": "The level sensor measures the height of the juice in each bottle and sends the readings to the microprocessor continually. An ADC turns the analogue readings into digital data. The microprocessor compares each reading with 18 cm, the minimum height stored in its memory. If a reading is under 18 cm, the microprocessor signals an actuator, a motor-driven arm, which pushes the bottle off the belt. If the reading is 18 cm or more, no action is taken and the bottle carries on. The process repeats for every bottle until the line is switched off.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sensor sends readings continually; ADC converts to digital; microprocessor compares with stored 18 cm; below 18 cm signal to actuator; actuator pushes bottle off; otherwise no action; repeats",
+            "requires": [
+              "sends the readings",
+              [
+                "ADC",
+                "analogue-to-digital"
+              ],
+              "compares each reading with 18 cm",
+              "stored in its memory",
+              "signals an actuator",
+              "pushes the bottle off",
+              "no action",
+              "repeats"
+            ],
+            "forbids": [
+              "sensor compares",
+              "sensor decides",
+              "sensor pushes",
+              "sensor signals",
+              "sensor sends a signal to the actuator"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-car-wash-fault",
+          "prompt": "At a car wash, a proximity sensor should start the brushes once a car is in position. An engineer finds that the microprocessor receives correct readings and sends the start signal at the right moment, but the brushes never turn. Which part is faulty?",
+          "hint": "Follow the loop part by part, and cross off every part the engineer's tests show is working.",
+          "options": [
+            {
+              "text": "the actuator, the motor that turns the brushes",
+              "correct": true
+            },
+            {
+              "text": "the proximity sensor that measures the distance",
+              "correct": false
+            },
+            {
+              "text": "the ADC that converts the readings to digital",
+              "correct": false
+            },
+            {
+              "text": "the stored value the readings are compared with",
+              "correct": false
+            }
+          ],
+          "explain": "Correct readings reach the microprocessor, so the sensor and the ADC work. The signal goes out at the right moment, so the stored value is right. The fault is after the signal: the motor that should turn it into movement.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the actuator, the motor that turns the brushes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-vent-answer",
+          "prompt": "A server room has a vent that a motor opens when the temperature is above 27 °C. A student describes how the system works. Which of the student's sentences earns no mark?",
+          "hint": "Check each sentence against the job of the part it names.",
+          "options": [
+            {
+              "text": "The temperature sensor opens the vent when it gets too hot.",
+              "correct": true
+            },
+            {
+              "text": "An ADC changes the analogue readings into digital data.",
+              "correct": false
+            },
+            {
+              "text": "The microprocessor compares each reading with 27 °C.",
+              "correct": false
+            },
+            {
+              "text": "The process repeats until the system is switched off.",
+              "correct": false
+            }
+          ],
+          "explain": "A sensor only measures and sends data, so it cannot open anything. The microprocessor decides and signals the motor, which opens the vent. The other three sentences each give a correct step of the loop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The temperature sensor opens the vent when it gets too hot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ranges-timers",
+      "heading": "Stored ranges, two sensors and timers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lab incubator keeps cells warm, but not too warm. One limit is not enough here: the microprocessor needs a range."
+        },
+        {
+          "type": "text",
+          "text": "Stored range. The microprocessor stores a lowest and a highest value. Below the range it sends a signal that switches one device on (a heater), above it a signal that switches another on (a fan), and inside it no change is needed. Read whether the limits are inclusive: that decides what happens at exactly a limit."
+        },
+        {
+          "type": "example",
+          "id": "ex-cellar-humidity",
+          "question": "A cheese maker ripens cheeses in a cellar. The humidity must stay between 80% and 90% inclusive. If the air is too dry, a mister sprays a fine mist of water; if it is too damp, an extractor fan removes damp air. Describe how a humidity sensor, a microprocessor and actuators keep the humidity in this range. [8]",
+          "steps": [
+            "The humidity sensor measures the humidity of the air and sends its readings to the microprocessor continually.",
+            "An ADC converts the analogue readings to digital.",
+            "The microprocessor compares every reading with its stored range of 80% to 90%.",
+            "Below 80%: it signals the mister to switch on and the fan to switch off.",
+            "Above 90%: it signals the fan to switch on and the mister to switch off.",
+            "From 80% to 90% inclusive: no action is taken.",
+            "The actuators carry out the signals: the pump in the mister sprays water, the motor in the fan turns.",
+            "The process repeats continuously while the system is on."
+          ],
+          "answer": "The humidity sensor measures the humidity of the air and sends its readings to the microprocessor continually. An ADC converts the analogue readings to digital. The microprocessor compares every reading with its stored range of 80% to 90%. When a reading falls below 80%, the microprocessor signals the mister to switch on and the extractor fan to switch off. When a reading rises above 90%, it signals the extractor fan to switch on and the mister to switch off. When a reading is from 80% to 90% inclusive, no action is taken. The actuators carry out the signals: the pump in the mister sprays the water and the motor in the fan turns. The process repeats continuously while the system is on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sensor sends readings continually; ADC converts; microprocessor compares with stored range 80% to 90%; below 80% mister on, fan off; above 90% fan on, mister off; inside range no action; actuators (pump, motor) act; repeats",
+            "requires": [
+              "sends its readings",
+              [
+                "ADC",
+                "analogue-to-digital"
+              ],
+              "stored range",
+              "below 80%",
+              "above 90%",
+              "no action",
+              [
+                "actuators carry out",
+                "the pump",
+                "the motor"
+              ],
+              "repeats"
+            ],
+            "forbids": [
+              "sensor compares",
+              "sensor decides",
+              "sensor switches",
+              "sensor sends a signal",
+              "above 80%",
+              "below 90%"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two sensors. Some actions need two conditions at once, such as a sprinkler that waters a sports pitch only when the soil is dry and nobody is moving on it. The microprocessor checks both readings and signals the actuator only when both match their stored values."
+        },
+        {
+          "type": "text",
+          "text": "Timers. The microprocessor can start a timer when it sends a signal. When the timer reaches its stored time, it sends a second signal, for example to switch something off. In some systems, such as lights that stay on while people move about, new readings that show the event again before the time is up reset the timer to zero."
+        },
+        {
+          "type": "example",
+          "id": "ex-level-crossing",
+          "question": "A level crossing has two magnetic field sensors beside the railway track. Sensor 1 is 1 km before the crossing and sensor 2 is just after it. When a train reaches sensor 1, warning lights flash; 20 seconds later, motors lower the barriers. When the train passes sensor 2, the barriers rise and the lights go off. Describe how the sensors and a microprocessor control the crossing. [6]",
+          "steps": [
+            "Both sensors send readings to the microprocessor continually, converted to digital by an ADC if they are analogue.",
+            "The microprocessor compares sensor 1's readings with the stored value that shows a train is present.",
+            "When a reading shows a train, it signals the warning lights to flash and starts a timer.",
+            "When the timer reaches 20 seconds, it sends a signal to the actuators, the motors, which lower the barriers.",
+            "When sensor 2's readings show the train has passed, it sends signals to raise the barriers and switch off the lights.",
+            "The process repeats continuously, for every train."
+          ],
+          "answer": "Both magnetic field sensors send their readings to the microprocessor continually. The microprocessor compares the readings from sensor 1 with a stored value that shows a train is present. When a reading shows that a train has arrived, the microprocessor signals the warning lights to flash and starts a timer. When the timer reaches 20 seconds, it sends a signal to the actuators, the motors, which lower the barriers. When the readings from sensor 2 show the train has passed, the microprocessor sends signals to raise the barriers and switch off the lights. The process repeats continuously, for every train.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sensors send readings continually; microprocessor compares sensor 1 with stored value; lights on and timer started; after 20 seconds signal motors to lower barriers; sensor 2 shows train passed, barriers raised and lights off; repeats",
+            "requires": [
+              "send their readings",
+              "compares",
+              "stored value",
+              "starts a timer",
+              "20 seconds",
+              "lower the barriers",
+              [
+                "sensor 2",
+                "second sensor"
+              ],
+              "raise the barriers",
+              "repeats"
+            ],
+            "forbids": [
+              "sensor 1 lowers",
+              "sensor lowers",
+              "sensor decides"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-escalator-timer",
+          "prompt": "An escalator runs slowly when empty. When the readings from a pressure sensor at its entrance show a person, the microprocessor speeds it up and starts a 45-second timer; each new person resets the timer to zero. At 45 seconds, the escalator slows down. One shopper steps on, then a second 25 seconds later, then nobody. How many seconds after the first shopper does it slow down? Give a whole number.",
+          "hint": "Follow the timer: note each moment it starts or is reset, then count on from the last one.",
+          "answer": {
+            "value": 70,
+            "tolerance": 0
+          },
+          "explain": "The second shopper resets the timer at 25 seconds, so it reaches 45 at 25 + 45 = 70 seconds. 45 forgets the reset.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "25 + 45",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-incubator-range",
+          "prompt": "A lab incubator must stay between 36 °C and 38 °C inclusive. Below 36 °C the microprocessor switches a heater on; above 38 °C it switches a fan on. The readings, one a minute, are 37.4, 37.8, 38.0, 38.3 and 38.6 °C. Which reading first makes it switch the fan on? Give it in °C to 1 decimal place.",
+          "hint": "Compare each reading with the stored limits in turn, and check how the question treats a reading equal to a limit.",
+          "answer": {
+            "value": 38.3,
+            "tolerance": 0
+          },
+          "explain": "The limits are inclusive, so 38.0 °C is inside the range and nothing changes. 38.3 °C is the first reading above 38 °C. 38.0 treats the top limit as too hot.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Min(38.3, 38.6)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Advantages and disadvantages in a given scenario",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A farm can water its fields by hand or let an [[automated-system|automated system]] of moisture sensors and pumps do it. Which is better depends on the farm, so Paper 1 always gives you a scenario."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. It works continually, day and night, with no breaks. It reacts faster and more consistently than a person, and does not get tired. People need not go into dangerous places. Fewer staff may be needed, so wage costs can fall, and staff are freed for other work."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. The equipment is expensive to buy and install, and needs regular maintenance. A faulty sensor or program can make the system act wrongly, and it may not cope with a situation it was not programmed for. Workers may lose their jobs or need retraining. A system connected to a network can be hacked."
+        },
+        {
+          "type": "text",
+          "text": "Choose the points that fit the scenario, and say who gains or loses. Here is one example system for each area the syllabus names."
+        },
+        {
+          "type": "text",
+          "text": "Industry. Sensors check each product on a production line and actuators reject faulty ones. Quality is consistent day and night, but set-up costs are high and some line workers may no longer be needed."
+        },
+        {
+          "type": "text",
+          "text": "Transport. Driverless trains and automatic barriers react faster than a person and never tire. But a sensor fault can put passengers at risk, so the system needs frequent checks."
+        },
+        {
+          "type": "text",
+          "text": "Agriculture. Moisture or level sensors send readings, and the microprocessor controls watering and feeding, so crops and animals get what they need and less water is wasted. The equipment is costly, and the farmer may need training to run it."
+        },
+        {
+          "type": "text",
+          "text": "Weather. Automated weather stations take readings every minute with no observer on duty, so far more data is collected. A faulty sensor sends wrong data until someone notices it."
+        },
+        {
+          "type": "text",
+          "text": "Gaming. Sensors such as accelerometers and pressure pads measure a player's moves and send the data, and the game responds at once. The extra hardware adds cost, and a faulty or badly placed sensor makes the game feel unfair."
+        },
+        {
+          "type": "text",
+          "text": "Lighting. Light and movement sensors send readings, and the microprocessor switches the lights on only when they are needed, so they use less energy than lights left on all the time. But lights may switch off while someone sits still, and a fault can leave an area dark."
+        },
+        {
+          "type": "text",
+          "text": "Science. Experiments are controlled and measured more often and more precisely than a person could manage, even with dangerous substances. The sensors must be checked regularly, or every result is wrong."
+        },
+        {
+          "type": "example",
+          "id": "ex-airport-shuttle",
+          "question": "An airport replaces the drivers of its terminal shuttle train with an automated system. Sensors on the train and the track send data to a microprocessor that controls the motors, brakes and doors. Describe two advantages and two disadvantages to the airport of this automated system. [4]",
+          "steps": [
+            "Advantage: it can run continually without breaks or shift changes.",
+            "Advantage: wage costs fall over time, as no drivers are paid.",
+            "Disadvantage: the set-up cost of the sensors, software and installation is high.",
+            "Disadvantage: a sensor or software fault can stop the trains, or make them unsafe, until engineers fix it."
+          ],
+          "answer": "One advantage is that the shuttle can run 24 hours a day, with no breaks or shift changes. Another advantage is that the airport saves on drivers' wages over time. One disadvantage is the high set-up cost of the sensors, software and installation. Another disadvantage is that if a sensor or the software fails, the trains may stop, or run unsafely, until engineers fix it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "runs 24 hours without breaks; saves drivers' wages; high set-up cost; failure stops trains or makes them unsafe until fixed",
+            "requires": [
+              [
+                "24 hours",
+                "no breaks"
+              ],
+              "wages",
+              [
+                "set-up cost",
+                "installation"
+              ],
+              [
+                "fails",
+                "fault"
+              ]
+            ],
+            "forbids": [
+              "no maintenance",
+              "never fails"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-buoy-advantage",
+          "prompt": "A weather service anchors an automated buoy far out at sea. Its sensors measure wind speed, wave height and air pressure every minute, all year, and it sends the data to the forecasting office. Which is an advantage of automation in this scenario?",
+          "hint": "Test each option against this buoy's own situation, not against automated systems in general.",
+          "options": [
+            {
+              "text": "readings go on through storms, when it is unsafe for a person to be there",
+              "correct": true
+            },
+            {
+              "text": "the buoy needs no maintenance once it has been put in place",
+              "correct": false
+            },
+            {
+              "text": "the sensors work out the forecast before sending the data",
+              "correct": false
+            },
+            {
+              "text": "it costs less to set up than one trip by a person to take readings",
+              "correct": false
+            }
+          ],
+          "explain": "A person could not safely stay on a buoy in a storm, but the sensors keep measuring. Every automated system still needs maintenance, and set-up costs are high. Sensors only measure: forecasting is done with the data later.",
+          "verify": {
+            "kind": "choice",
+            "truth": "readings go on through storms, when it is unsafe for a person to be there"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-escape-room-drawback",
+          "prompt": "An escape-room company automates its rooms. When players place the right objects on a shelf, sensors detect them and a microprocessor signals a solenoid to unlock the next door. Which is a disadvantage of this system for the company?",
+          "hint": "Decide whether each option is a drawback of this automated system, an advantage of it, or a point about the manual system.",
+          "options": [
+            {
+              "text": "if a sensor fails, players are stuck until a technician fixes it",
+              "correct": true
+            },
+            {
+              "text": "players must wait for a member of staff to check every puzzle",
+              "correct": false
+            },
+            {
+              "text": "the door unlocks at the same moment for every correct answer",
+              "correct": false
+            },
+            {
+              "text": "the microprocessor needs a person to compare each reading",
+              "correct": false
+            }
+          ],
+          "explain": "If a sensor fails, the microprocessor never sends the unlock signal, so players are stuck until it is repaired. Waiting for staff describes the old manual system. An instant, identical unlock is an advantage. The microprocessor compares readings itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "if a sensor fails, players are stuck until a technician fixes it"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-street-light-marks",
+          "prompt": "A council's street lights used to be lit by a timer from 4 pm to 8 am every day, so in summer they stayed on for hours in daylight. It fits new lights that switch on when light sensors show it is getting dark. Which answer earns both marks for \"Explain one advantage to the council of this automated system\"?",
+          "hint": "An explain mark needs a point and a reason, both about the person the question names.",
+          "options": [
+            {
+              "text": "It cuts energy bills, because the lamps are lit for fewer hours.",
+              "correct": true
+            },
+            {
+              "text": "It is cheaper, more reliable and more modern than the old lights.",
+              "correct": false
+            },
+            {
+              "text": "Residents feel safer, because streets are lit as soon as it gets dark.",
+              "correct": false
+            },
+            {
+              "text": "The light sensors switch the lamps on, so nobody has to decide.",
+              "correct": false
+            }
+          ],
+          "explain": "The key gives a point (lower energy bills) and the reason, both for the council. Residents feeling safer is a true advantage, but for residents, not the council. A list of words gives no reason, and a sensor never switches anything.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It cuts energy bills, because the lamps are lit for fewer hours."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Automated system loop: the sensor measures and sends data continually; an ADC converts analogue readings to digital; the microprocessor compares each reading with its stored value or range; if action is needed it signals an actuator, otherwise nothing changes; the loop repeats."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A sensor only measures and sends data, and an actuator only acts on a signal. The microprocessor makes every decision, using stored values, stored ranges and timers."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Advantages of automation (choose those that fit the scenario): works continually without breaks; reacts faster and more consistently than a person; keeps people out of dangerous places; can cut wage costs and free staff for other work."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Disadvantages of automation: high set-up and maintenance costs; a faulty sensor or program makes it act wrongly; it may not cope with situations it was not programmed for; workers may lose jobs or need retraining; it can be hacked if it is connected to a network."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the sensor decides, or switches something on. A sensor only measures and sends data; the microprocessor compares it with the stored value and sends the signal.",
+    "Leaving out the comparison. Say what the microprocessor compares the reading with, using the value or range the question gives.",
+    "Naming the actuator without its action. Say what it does in this system, such as \"a motor closes the window\", not just \"an actuator\".",
+    "Forgetting the \"otherwise\" and the loop. Say that no action is taken when the reading is within the stored range, and that the process repeats continuously.",
+    "Giving vague advantages such as \"it is easier\" or \"it is better\". Name the benefit, and say why it applies to this scenario and to the person the question names."
+  ],
+  "examTips": [
+    "\"Describe how the sensor and the microprocessor…\" (Paper 1, up to 8 marks): write one step per sentence, in order: sensor sends data continually; ADC if analogue; microprocessor compares with the stored value; signal to the actuator, with its action; no action otherwise; repeats.",
+    "Use the question's own numbers and actions. If it gives a range, say what happens below it, above it and inside it; if it gives a time, start a timer and say what happens when the time is reached.",
+    "\"Explain one advantage\" (Paper 1): give the point, then the reason it applies to this scenario, for the person the question names: the owner, the workers or the customers. A point with no reason earns only one mark."
+  ],
+  "readingMinutes": 27
+}

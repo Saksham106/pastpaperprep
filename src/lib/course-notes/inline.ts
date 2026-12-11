@@ -7,7 +7,7 @@ export type InlineNode =
   | { kind: "code"; value: string };
 
 const TERM = /^\[\[([a-z0-9-]+)\|([^\]|]+)\]\]/;
-const LESSON = /^\{\{lesson:(\d+(?:\.\d+)+)\}\}/;
+const LESSON = /^\{\{lesson:([A-Z]{0,2}\d+(?:\.\d+)+)\}\}/;
 
 export function parseInline(text: string): InlineNode[] {
   const nodes: InlineNode[] = [];

@@ -25,6 +25,10 @@ let restoreComputerScience: (() => void) | undefined;
 let restoreChemistry0620: (() => void) | undefined;
 let restoreBiology0610: (() => void) | undefined;
 let restoreBusinessManagement: (() => void) | undefined;
+let restoreAdditionalMaths: (() => void) | undefined;
+let restoreCoordinated0654: (() => void) | undefined;
+let restoreComputerScience0478: (() => void) | undefined;
+let restoreEconomics0455: (() => void) | undefined;
 afterEach(() => {
   restoreMathsAi?.();
   restoreMathsAi = undefined;
@@ -42,6 +46,14 @@ afterEach(() => {
   restoreBiology0610 = undefined;
   restoreBusinessManagement?.();
   restoreBusinessManagement = undefined;
+  restoreAdditionalMaths?.();
+  restoreAdditionalMaths = undefined;
+  restoreCoordinated0654?.();
+  restoreCoordinated0654 = undefined;
+  restoreComputerScience0478?.();
+  restoreComputerScience0478 = undefined;
+  restoreEconomics0455?.();
+  restoreEconomics0455 = undefined;
   restorePhysics?.();
   restorePhysics = undefined;
   restoreChem?.();
@@ -113,6 +125,10 @@ describe("surface lookups follow visibility", () => {
     restoreChemistry0620 = setCoursePublishedForTests(false, "igcse-chemistry-0620");
     restoreBiology0610 = setCoursePublishedForTests(false, "igcse-biology-0610");
     restoreBusinessManagement = setCoursePublishedForTests(false, "ib-business-management");
+    restoreAdditionalMaths = setCoursePublishedForTests(false, "igcse-additional-maths-0606");
+    restoreCoordinated0654 = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
+    restoreComputerScience0478 = setCoursePublishedForTests(false, "igcse-computer-science-0478");
+    restoreEconomics0455 = setCoursePublishedForTests(false, "igcse-economics-0455");
     vi.stubEnv("NOTES_PREVIEW", "");
     expect(course.published).toBe(false);
     expect(notesLinksForBank("ib-hl")).toBeUndefined();
@@ -131,8 +147,9 @@ describe("surface lookups follow visibility", () => {
     expect(notesTopicLinksForBank("ib-hl")).toHaveProperty("Calculus");
     // The preview flag shows every course: igcse links go to 0580 lessons only.
     expect(Object.values(notesLinksForBank("igcse") ?? {}).every((link) => link.href.startsWith("/revision-notes/igcse-maths-0580/"))).toBe(true);
-    expect(notesLinksForBank("igcse-additional")).toBeUndefined();
-    expect(notesTopicLinksForBank("igcse-additional")).toBeUndefined();
+    expect(Object.values(notesLinksForBank("igcse-additional") ?? {}).every((link) => link.href.startsWith("/revision-notes/igcse-additional-maths-0606/"))).toBe(true);
+    expect(notesLinksForBank("a-level-maths-9709")).toBeUndefined();
+    expect(notesTopicLinksForBank("a-level-maths-9709")).toBeUndefined();
   });
   it("0580 links follow the 0580 course's visibility alone: keyed by official code, Core and Extended", () => {
     vi.stubEnv("NOTES_PREVIEW", "");

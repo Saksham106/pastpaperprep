@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "11.1",
+  "slug": "paper-1-computer-systems",
+  "title": "Paper 1: Computer Systems",
+  "level": "0478",
+  "topic": 11,
+  "summary": "Paper 1 is 1 hour 45 minutes of short-answer and structured questions on topics 1–6, worth 75 marks and half of your IGCSE. Most marks are one correct point each, and the command word tells you what kind of point. This lesson turns that into a time plan and an answer plan for each type of question.",
+  "goals": [
+    {
+      "text": "Describe Paper 1's length, marks, topics and question style, and plan your time at about 1.4 minutes per mark.",
+      "bullets": [
+        "11.1-1"
+      ]
+    },
+    {
+      "text": "Use each Paper 1 command word to decide what an answer needs and how many points earn the marks.",
+      "bullets": [
+        "11.1-1"
+      ]
+    },
+    {
+      "text": "Write describe, explain and difference answers tied to the scenario, and draw annotated diagrams.",
+      "bullets": [
+        "11.1-1"
+      ]
+    },
+    {
+      "text": "Set out calculations, conversions, tick boxes and complete-from-a-list answers, without a calculator, so every mark can be given.",
+      "bullets": [
+        "11.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "2.1.1",
+    "1.2.2",
+    "1.3.1",
+    "1.3.2",
+    "3.3.3",
+    "3.4",
+    "5.3.2",
+    "6.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "IGCSE computer science paper 1",
+    "0478 paper 1 exam technique",
+    "computer systems paper how to answer",
+    "0478 command words",
+    "paper 1 time plan",
+    "IGCSE CS describe explain difference"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bits-in-kib",
+      "prompt": "How many [[bit|bits]] are there in 2 KiB? Give a whole number.",
+      "hint": "Go down one step to [[byte|bytes]], then from bytes to bits.",
+      "answer": {
+        "value": 16384,
+        "tolerance": 0
+      },
+      "explain": "2 KiB is $2 \\times 1024 = 2048$ bytes, and $2048 \\times 8 = 16\\,384$ bits. Using 1000 instead of 1024 gives $16\\,000$. Revise it in {{lesson:1.3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2*1024*8",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-fridge-compare",
+      "prompt": "A smart fridge keeps its food cold with an [[automated-system|automated system]]. Which part compares each temperature reading with the stored value?",
+      "hint": "Follow a reading from where it is measured to where a decision is made.",
+      "options": [
+        {
+          "text": "the microprocessor",
+          "correct": true
+        },
+        {
+          "text": "the temperature sensor",
+          "correct": false
+        },
+        {
+          "text": "the actuator that switches the cooling on",
+          "correct": false
+        },
+        {
+          "text": "the display on the door",
+          "correct": false
+        }
+      ],
+      "explain": "The [[sensor|sensor]] only measures and sends readings; the [[microprocessor|microprocessor]] compares them and signals the [[actuator|actuator]], which acts. The display just shows information. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the microprocessor"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "paper",
+      "heading": "What Paper 1 is, and how to spend the time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A runner who knows the length of the course can pace the race. Paper 1 has a fixed length and a fixed number of marks, so you can plan every minute."
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 Computer Systems lasts 1 hour 45 minutes and is out of 75 marks: half of your IGCSE. Its questions cover topics 1–6, from data representation to automated systems and AI. Every question is compulsory, you write your answers on the question paper, and calculators are not allowed."
+        },
+        {
+          "type": "text",
+          "text": "Papers since 2023 have had between five and thirteen questions. Most open with a short scenario, such as a shop, a [[robot|robot]] or a website, and then ask several parts about it."
+        },
+        {
+          "type": "text",
+          "text": "Most parts are worth 1 or 2 marks, and the longest are worth up to about 8. Besides written answers, every recent paper has tick-box parts and a table or paragraph to complete, often from a list of terms, and most have a diagram to draw and annotate. Some parts ask you to circle terms, convert a number or calculate a file size."
+        },
+        {
+          "type": "text",
+          "text": "About 60% of Paper 1's marks are for knowing and understanding the facts (AO1). About 20% are for applying them to the scenario (AO2), and 20% for evaluating and making judgements (AO3)."
+        },
+        {
+          "type": "text",
+          "text": "Time plan. $105 \\text{ minutes} \\div 75 \\text{ marks} = 1.4$ minutes per mark, so a 10-mark question gets about 14 minutes."
+        },
+        {
+          "type": "text",
+          "text": "Move quickly through 1-mark give and state parts. That banks time for explain parts and a last check. If a part stops you, leave it, mark it in the margin and come back."
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 has the same length and marks, but tests algorithms, programming and logic: see {{lesson:11.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-parts",
+          "question": "An invented Paper 1 question: A bakery's oven has an [[embedded-system|embedded system]] that keeps it at the temperature the baker sets. (a) Identify the type of sensor the oven needs. [1] (b) Describe how the system keeps the oven at the set temperature. [3] (c) Explain why the oven's control system is called an embedded system. [2] Say what each part asks for, and how long to spend on the whole question.",
+          "steps": [
+            "Find each command word and its marks: identify [1], describe [3], explain [2].",
+            "Plan one correct point per mark: 6 points in all.",
+            "Time: $6 \\times 1.4 = 8.4$, so about 8 minutes."
+          ],
+          "answer": "Part (a) asks you to identify, so write only the name: a temperature sensor. Part (b) asks you to describe, so give three steps in order: the sensor sends readings to the microprocessor, the microprocessor compares each reading with the set temperature, and it signals an actuator to switch the heater on or off. Part (c) asks you to explain, so give a reason linked to the oven: the system has one dedicated function, and it is built into the larger oven. The question is worth 6 marks, so spend about 8 minutes on it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) name only: temperature sensor; (b) three ordered steps: sensor sends, microprocessor compares, signal to actuator; (c) dedicated function inside a larger device; about 8 minutes",
+            "requires": [
+              "temperature sensor",
+              "compares",
+              [
+                "actuator"
+              ],
+              "dedicated function",
+              [
+                "built into",
+                "inside"
+              ],
+              "8 minutes"
+            ],
+            "forbids": [
+              "the sensor compares",
+              "sensor decides",
+              "sensor makes the decision"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-time-ahead",
+          "prompt": "After 49 minutes of Paper 1, a student has finished questions worth 40 marks. By the 1.4 minutes-per-mark plan, how many minutes ahead of plan are they? Give a whole number.",
+          "hint": "Work out how many minutes the plan allows for 40 marks, then compare it with the time used.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "The plan allows $40 \\times 1.4 = 56$ minutes for 40 marks, and $56 - 49 = 7$, so they are 7 minutes ahead. Counting 1 minute per mark gives $40 - 49 = -9$, which wrongly looks like 9 minutes behind.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40*105/75 - 49",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "marking",
+      "heading": "How marks are given, and what each command word wants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A teacher marking a quiz ticks each right fact. Most of Paper 1 is marked the same way: one tick for each correct point."
+        },
+        {
+          "type": "text",
+          "text": "1. Most marks are one distinct, correct point each, so the number in brackets tells you how many points to make."
+        },
+        {
+          "type": "text",
+          "text": "2. A point repeated in new words earns its mark once. Two benefits that both mean \"it saves time\" score as one."
+        },
+        {
+          "type": "text",
+          "text": "3. A fact the question already gives earns nothing. If the stem names one sensor and asks for another, naming the first again scores zero."
+        },
+        {
+          "type": "text",
+          "text": "4. A part can't earn more than its marks, so a fourth point on a 3-mark part only uses up time."
+        },
+        {
+          "type": "text",
+          "text": "5. Any wording with the same meaning as the mark scheme earns the mark. Precise terms, such as \"the address of the next instruction\", make that meaning clear."
+        },
+        {
+          "type": "text",
+          "text": "The command words on the syllabus list, and what each asks for in Paper 1:"
+        },
+        {
+          "type": "text",
+          "text": "Give, state, identify. A short answer: a name, a fact or a value, one per mark, with no reason needed. Give can come from the scenario or from memory."
+        },
+        {
+          "type": "text",
+          "text": "Define. The precise meaning of a term, with the detail that makes it exact. Paper 1 more often asks \"describe what is meant by…\", which wants the meaning and then further features, one per mark."
+        },
+        {
+          "type": "text",
+          "text": "Describe. The main features, or the steps of a process in order, one per mark."
+        },
+        {
+          "type": "text",
+          "text": "Explain. Reasons why or how, each cause linked to its effect."
+        },
+        {
+          "type": "text",
+          "text": "Suggest. Apply what you know to a new situation where several answers are possible. Any sensible answer that fits earns the mark. In Paper 1 it has asked for a corrected version of a statement you found to be wrong."
+        },
+        {
+          "type": "text",
+          "text": "Demonstrate. Show how something works, or give an example. In Paper 1 it comes inside \"draw and annotate a diagram to demonstrate…\"."
+        },
+        {
+          "type": "text",
+          "text": "Calculate. Work out a value from the figures given, and write the working that reaches it."
+        },
+        {
+          "type": "text",
+          "text": "In the Paper 1s from 2023 to June 2026, the commonest command words are give, explain, identify, state and describe. Outline (the main points only), compare (similarities or differences, naming both items in each point), evaluate (weighing strengths and weaknesses to reach a judgement) and show that (the steps to a result you are given) are on the syllabus list too, but none of those papers used them. They ask for differences with describe or explain, as in \"describe two differences between…\", and for benefits or drawbacks with give or explain."
+        },
+        {
+          "type": "example",
+          "id": "ex-ladder-two-step",
+          "question": "A ferry company's booking website protects customer accounts. (a) Identify the security method that asks for a code sent to the customer's phone after the password. [1] (b) Describe how this method works when a customer logs in. [2] (c) Explain why it protects an account whose password has been stolen. [2]",
+          "steps": [
+            "(a) Identify [1]: the name only.",
+            "(b) Describe [2]: two steps of the log-in, in order.",
+            "(c) Explain [2]: what the thief lacks, then the effect."
+          ],
+          "answer": "(a) [[two-step-verification|Two-step verification]]. (b) After the customer enters the correct password, the website sends a one-time code to the customer's phone. The customer must type in this code before the account opens. (c) A thief who has only the password also needs the code, which goes to the customer's phone. Without the phone, the thief can't log in.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) two-step verification; (b) correct password, then one-time code sent to the phone must be typed in; (c) thief lacks the code on the phone, so can't log in",
+            "requires": [
+              "two-step verification",
+              "one-time code",
+              "phone",
+              "password",
+              [
+                "can't log in",
+                "cannot log in"
+              ]
+            ],
+            "forbids": [
+              "encrypts the password",
+              "encrypted"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identify-reason",
+          "prompt": "A 1-mark part asks: \"Identify the sensor a smart plant pot uses to tell when the soil is dry.\" A student writes: \"A moisture sensor, because it measures the water in the soil and sends readings to the microprocessor.\" What does the answer earn?",
+          "hint": "Look at what the command word asks for, and the number of marks on offer.",
+          "options": [
+            {
+              "text": "1 mark: the name earns it, and the reason adds nothing",
+              "correct": true
+            },
+            {
+              "text": "2 marks: one for the name and one for the reason",
+              "correct": false
+            },
+            {
+              "text": "0 marks: identify wants a name only, so the reason cancels it",
+              "correct": false
+            },
+            {
+              "text": "1 mark, but it is given for the reason, not the name",
+              "correct": false
+            }
+          ],
+          "explain": "Identify wants the name, and the part has one mark, so the correct name earns it. A correct reason can't earn a second mark the part doesn't have, and it doesn't cancel the first. It only used up time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1 mark: the name earns it, and the reason adds nothing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "written-answers",
+      "heading": "Answer plans: describe, explain, differences, diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A detective's case falls apart if one link in the chain of evidence is missing. A long answer works the same way: each missing link loses its mark."
+        },
+        {
+          "type": "text",
+          "text": "Describe plan. One fact or step per mark, in order for a process. Name each part involved, such as the sensor, the microprocessor and the actuator."
+        },
+        {
+          "type": "text",
+          "text": "Explain plan. Cause, then how it works, then the effect: one link per sentence. Words such as \"so\" and \"because\" show the links."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-colour-depth",
+          "question": "A video-calling app lowers the [[colour-depth|colour depth]] of each frame when the connection is slow. Explain how this helps the call keep running smoothly. [3]",
+          "steps": [
+            "Explain [3]: three links from cause to effect, one sentence each.",
+            "Cause: fewer bits for each [[pixel|pixel]]. Mechanism: each frame is less data. Effect: less to send each second, so frames arrive in time."
+          ],
+          "answer": "A lower colour depth means fewer bits are used to store the colour of each pixel. So each frame of the video is made of less data. Less data has to be sent each second, so the frames still arrive in time over the slow connection and the picture doesn't freeze.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fewer bits per pixel; each frame less data; less data sent each second, so frames arrive in time",
+            "requires": [
+              "fewer bits",
+              "pixel",
+              "less data",
+              [
+                "each second",
+                "per second"
+              ],
+              [
+                "arrive in time",
+                "freeze"
+              ]
+            ],
+            "forbids": [
+              "more bits",
+              "higher colour depth"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-explain-missing",
+          "prompt": "A 2-mark part asks: \"Explain why a laptop runs slowly while it uses [[virtual-memory|virtual memory]].\" An answer reads: \"Virtual memory is used when RAM is full.\" It gives the cause but not why it slows the laptop. Which sentence completes the explanation?",
+          "hint": "Which sentence says why using virtual memory costs time?",
+          "options": [
+            {
+              "text": "Virtual memory is on secondary storage, which takes longer to access than RAM.",
+              "correct": true
+            },
+            {
+              "text": "RAM is volatile, so its contents are lost when the laptop is switched off.",
+              "correct": false
+            },
+            {
+              "text": "The laptop's clock speed is lowered while virtual memory is in use.",
+              "correct": false
+            },
+            {
+              "text": "Virtual memory is an extra type of RAM that holds the programs in use.",
+              "correct": false
+            }
+          ],
+          "explain": "The missing link is the mechanism: virtual memory uses [[secondary-storage|secondary storage]], which takes longer to access than RAM. Volatility is true but doesn't explain speed. The [[clock|clock]] speed doesn't change, and virtual memory is not RAM. Revise it in {{lesson:3.3.3}}.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Virtual memory is on secondary storage, which takes longer to access than RAM."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Differences plan. Mark schemes give a mark for each side of a difference, and can cap the marks for an answer about one item only. So every point names both items: \"X…, whereas Y…\". Two separate descriptions can lose marks, because neither sentence states a difference."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-ip",
+          "question": "A school's [[web-server|web server]] has a [[static-ip-address|static IP address]], and the pupils' laptops get [[dynamic-ip-address|dynamic IP addresses]]. Describe two differences between static and dynamic IP addresses. [4]",
+          "steps": [
+            "Describe two differences [4]: a mark for each side of each difference, so each sentence names both kinds.",
+            "Difference 1: whether the address changes. Difference 2: which devices each suits, using the school's devices."
+          ],
+          "answer": "A static IP address does not change, so the device has the same address every time it connects, whereas a dynamic IP address is allocated each time the device connects, usually by a [[router|router]], and can change. A static address suits the school's web server, because browsers must always find it at the same address, whereas dynamic addresses suit the pupils' laptops, which don't need to be found at a fixed address.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "static does not change whereas dynamic is allocated each time the device connects and can change; static suits the web server, found at the same address, whereas dynamic suits the laptops",
+            "requires": [
+              "does not change",
+              "whereas",
+              "each time",
+              [
+                "can change"
+              ],
+              "web server",
+              "laptops"
+            ],
+            "forbids": [
+              "static IP address can change",
+              "dynamic IP address does not change",
+              "dynamic IP address stays the same"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compare-sentence",
+          "prompt": "A 2-mark part asks: \"Explain one difference between lossy and [[lossless-compression|lossless compression]].\" Which answer is most likely to earn both marks?",
+          "hint": "A difference mark is given for each side, so the answer must say something correct about both methods.",
+          "options": [
+            {
+              "text": "Lossy compression permanently removes some data, whereas lossless compression lets the original file be restored.",
+              "correct": true
+            },
+            {
+              "text": "Lossy compression permanently removes some data from the file, which makes the file much smaller.",
+              "correct": false
+            },
+            {
+              "text": "Lossless compression is better than lossy compression for most of the files on a computer.",
+              "correct": false
+            },
+            {
+              "text": "Lossless compression permanently removes some data, whereas lossy compression lets the original file be restored.",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first gives a correct side for each method, one mark each. The second is about lossy alone, so at most 1 mark. \"Better\" gives no difference at all, and the last has the two methods the wrong way round. Revise them in {{lesson:1.3.2}}.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Lossy compression permanently removes some data, whereas lossless compression lets the original file be restored."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Explain-your-choice plan. \"Identify the most suitable… Explain your choice\" gives one mark for the choice. The rest are for reasons, each tied to the scenario with \"so\": \"[[simplex|simplex]], because the weather station only sends readings to the base station, so no data needs to travel back\"."
+        },
+        {
+          "type": "text",
+          "text": "Draw-and-annotate plan. Draw a box for each device or part, and an arrow for each movement of data, numbered in order. Beside each box or arrow, write what happens there. Each mark is for a step or fact that the diagram shows, not for neat drawing, so a [4] diagram needs four annotated points."
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-router",
+          "question": "A family's laptop requests a web page from a web server on the [[internet|internet]]. The request leaves the house through the family's [[router|router]]. Draw and annotate a diagram to show the role of the router. [4]",
+          "steps": [
+            "Draw and annotate [4]: four annotated points about the router, one per mark.",
+            "Boxes, left to right: laptop, router, internet, web server, joined by arrows numbered 1, 2 and 3.",
+            "Annotate in order: what arrives, what the router reads, where it sends each [[packet|packet]], and what it connects. Revise the router's role in {{lesson:2.1.1}}."
+          ],
+          "answer": "The diagram has four boxes in a row: laptop, router, internet and web server, joined by arrows 1, 2 and 3. Note on the laptop: \"sends the request as packets\". Notes on the router: \"reads the header of each packet\", \"finds the destination IP address, forwards the packet towards it\" and \"connects the home network to the internet\". Note on the internet: \"other routers choose each packet's route\". Arrow 3 shows the packets reaching the web server.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "router reads each packet's header, finds the destination IP address, forwards it towards the web server with routers choosing the route, connects the home network to the internet",
+            "requires": [
+              "header",
+              "destination IP address",
+              [
+                "forwards"
+              ],
+              "route",
+              "connects the home network to the internet"
+            ],
+            "forbids": [
+              "router stores the web page",
+              "router decides the web page",
+              "laptop chooses the route"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "11-1-router-answer",
+          "alt": "Four boxes in a row, left to right: Laptop, Router, Internet (drawn as a cloud) and Web server. Arrow 1 goes from Laptop to Router, arrow 2 from Router to Internet, and arrow 3 from Internet to Web server. Dashed lines join five notes to the boxes. Below Laptop: sends the request as packets. Above Router, on the left: reads the header of each packet. Above Router, on the right: finds the destination IP address and forwards the packet towards it. Below Router: connects the home network to the internet. Below Internet: other routers choose each packet's route.",
+          "caption": "Answer to the example above: each note is a marking point."
+        },
+        {
+          "type": "check",
+          "id": "check-scenario-cloud",
+          "prompt": "A hiking guide keeps her trail maps in [[cloud-storage|cloud storage]] and opens them on her phone during walks. A 2-mark part asks: \"Explain one drawback of this for the guide.\" Which answer is most likely to earn both marks?",
+          "hint": "Which answer gives a drawback and links it to this guide's walks?",
+          "options": [
+            {
+              "text": "She needs an internet connection to open the maps, and the signal is often weak on remote trails.",
+              "correct": true
+            },
+            {
+              "text": "Cloud storage keeps files on remote servers that are reached over the internet.",
+              "correct": false
+            },
+            {
+              "text": "Cloud storage is less secure than storing the maps on her own phone.",
+              "correct": false
+            },
+            {
+              "text": "She has to buy and maintain the servers that store all of her maps.",
+              "correct": false
+            }
+          ],
+          "explain": "The first names a drawback and ties it to her walks. The second describes cloud storage but gives no drawback. Less secure is a point with no reason or link to her, so at most one mark. The provider maintains the servers, not the guide.",
+          "verify": {
+            "kind": "choice",
+            "truth": "She needs an internet connection to open the maps, and the signal is often weak on remote trails."
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculations",
+      "heading": "Calculations, conversions, tick boxes and gap fills",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A till receipt lists every item, so anyone can check the total. In Paper 1 your working is the receipt the examiner checks."
+        },
+        {
+          "type": "text",
+          "text": "No calculator, so the numbers in a question are chosen to divide cleanly. Look for powers of 2, such as 512 and 1024, that cancel before you multiply."
+        },
+        {
+          "type": "text",
+          "text": "Calculate. Papers usually add \"show all your working\", and the mark scheme gives marks for stages of the working as well as for the answer. Write each step: pixels or samples, times bits, divide by 8 for bytes, then divide by 1024 for each step up to KiB, MiB or GiB. Give the answer in the unit the question asks for. Revise the method in {{lesson:1.3.1}}."
+        },
+        {
+          "type": "text",
+          "text": "Convert. Write the full width: an 8-bit answer has 8 digits, leading zeros included, and each [[hexadecimal|hexadecimal]] digit stands for 4 bits. Revise conversions in {{lesson:1.1.1}}."
+        },
+        {
+          "type": "text",
+          "text": "Complete, tick and circle. Fill every row or gap of a table, tick the number of boxes each row asks for, and circle only as many items as the question says. Many tick questions ask which one is not, or which statement is incorrect: underline that word before you choose."
+        },
+        {
+          "type": "text",
+          "text": "Complete from a list. Read the whole paragraph before you fill any gap. Each term must fit both the meaning and the words around it, such as \"an\" before a vowel. Read the instruction with the list: it says whether some terms are spares and whether a term can be used more than once."
+        },
+        {
+          "type": "check",
+          "id": "check-gap-fill-text",
+          "prompt": "A 4-mark gap-fill gives the list ASCII, [[binary|binary]], [[character-set|character set]], [[denary|denary]], pixel, [[unicode|Unicode]] (each used at most once). \"A phone gives each character a unique code from a ____ and stores the code in ____. ____ uses 7 bits per character, too few for most languages. ____ uses more bits, so it can include emojis.\" Which answers, in gap order, earn all 4 marks?",
+          "hint": "Read the whole description first, then test each term in each gap for meaning.",
+          "options": [
+            {
+              "text": "character set, binary, ASCII, Unicode",
+              "correct": true
+            },
+            {
+              "text": "character set, denary, ASCII, Unicode",
+              "correct": false
+            },
+            {
+              "text": "character set, binary, Unicode, ASCII",
+              "correct": false
+            },
+            {
+              "text": "ASCII, binary, character set, Unicode",
+              "correct": false
+            }
+          ],
+          "explain": "Codes come from a character set and are stored in binary; [[ascii|ASCII]] is the 7-bit set. Denary in gap 2 is the tempting slip: code tables list denary values, but the phone stores binary, so it earns 3 marks. Either swap earns 2.",
+          "verify": {
+            "kind": "choice",
+            "truth": "character set, binary, ASCII, Unicode"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tick-not",
+          "prompt": "A 1-mark part says: \"Tick one box to show which of these is not secondary storage.\" The boxes are HDD, RAM, SSD and Blu-ray disc. Which box earns the mark?",
+          "hint": "Find the word that turns the question round before you look at the boxes.",
+          "options": [
+            {
+              "text": "RAM",
+              "correct": true
+            },
+            {
+              "text": "HDD",
+              "correct": false
+            },
+            {
+              "text": "SSD",
+              "correct": false
+            },
+            {
+              "text": "Blu-ray disc",
+              "correct": false
+            }
+          ],
+          "explain": "\"Not\" asks for the odd one out. RAM (random access memory) is [[primary-storage|primary storage]], and the others are secondary storage: magnetic (hard disk drive), solid-state (solid-state drive) and optical. Ticking any of those answers the question without the \"not\". Revise storage in {{lesson:3.3.1}}.",
+          "verify": {
+            "kind": "choice",
+            "truth": "RAM"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-show-image-size",
+          "question": "A drawing tablet saves a picture 640 pixels wide and 512 pixels high, with a colour depth of 24 bits. Calculate the file size of the picture in KiB. Show all your working. [3]",
+          "steps": [
+            "Pixels: $640 \\times 512 = 327\\,680$.",
+            "Bits to bytes: 24 bits is 3 bytes, so $327\\,680 \\times 3 = 983\\,040$ bytes.",
+            "Bytes to KiB: $983\\,040 \\div 1024 = 960$.",
+            "Without a calculator: $512 \\div 1024 = \\tfrac{1}{2}$, so the size is $640 \\times 3 \\div 2 = 960$ KiB."
+          ],
+          "answer": "$\\text{File size} = 640 \\times 512 \\times 24 \\div 8 \\div 1024 = 960\\text{ KiB}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "640*512*24/8/1024"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sound-size",
+          "prompt": "A city walking-tour app stores a 20-second commentary with a [[sample-rate|sample rate]] of 8192 Hz and a [[sample-resolution|sample resolution]] of 16 bits. Calculate the file size in KiB. Give a whole number.",
+          "hint": "Multiply the three figures, then convert bits to bytes and bytes to KiB.",
+          "answer": {
+            "value": 320,
+            "tolerance": 0
+          },
+          "explain": "$8192 \\times 16 \\times 20 = 2\\,621\\,440$ bits, $\\div 8 = 327\\,680$ bytes, $\\div 1024 = 320$ KiB. Forgetting to divide by 8 gives 2560, and dividing by 1000 gives about 328.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8192*16*20/8/1024",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-convert-37",
+          "prompt": "A games console stores a score of 37 in an 8-bit [[register|register]]. Which answer earns the mark for \"Convert 37 into an 8-bit [[binary|binary]] number\"?",
+          "hint": "Use the place values 128 down to 1, and count the digits you write.",
+          "options": [
+            {
+              "text": "00100101",
+              "correct": true
+            },
+            {
+              "text": "100101",
+              "correct": false
+            },
+            {
+              "text": "10100100",
+              "correct": false
+            },
+            {
+              "text": "00100110",
+              "correct": false
+            }
+          ],
+          "explain": "$37 = 32 + 4 + 1$, so the 32, 4 and 1 bits are 1: 00100101. 100101 has the right value but only 6 bits. 10100100 is the right pattern written backwards, and 00100110 is 38.",
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(37)",
+            "base": 2,
+            "bits": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 Computer Systems: 1 hour 45 minutes, 75 marks, 50% of the IGCSE, questions on topics 1–6, all compulsory, answers on the question paper, no calculator. Budget about 1.4 minutes per mark ($105 \\div 75$)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 marking: most marks are one distinct, correct point each, so the marks tell you how many points to make. A repeated point earns its mark once, and a fact the question already gives earns nothing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 command words: give, state or identify, the answer only; define or \"describe what is meant by\", the precise meaning; describe, the features or steps in order; explain, reasons with each cause linked to its effect; describe or explain a difference, both items named in each point, joined by \"whereas\"."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Paper 1 file-size working: pixels or samples × bits, ÷ 8 for bytes, ÷ 1024 for each step up (KiB, MiB, GiB), in the unit asked. A fixed-width binary answer keeps its leading zeros."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Repeating what the question already tells you, such as naming the sensor the stem has just described. Read the stem first and give something new.",
+    "Writing \"it is faster\" or \"it is better\" with no reason. Say what makes it faster, and why that matters in the scenario.",
+    "Making the same point twice in different words, such as two benefits that both mean \"saves time\". Each mark needs a different point.",
+    "Describing only one item in a difference answer. Name both in every point, joined by \"whereas\".",
+    "Giving general points that don't fit the scenario. Tie each benefit or drawback to the people and system in the question.",
+    "Missing the word \"not\" in a tick-box question, and ticking a correct example instead of the odd one out.",
+    "Dividing by 1000 instead of 1024 in a file size, or dropping the leading zeros from an 8-bit answer."
+  ],
+  "examTips": [
+    "Paper 1 \"give\", \"state\" and \"identify\": write the answer only, one per mark, and spend the time saved on \"explain\" parts, where each mark needs a linked reason.",
+    "Paper 1 \"explain one difference between X and Y\": write the feature of X and the matching feature of Y in one sentence, joined by \"whereas\". Describing X alone gives only half the difference.",
+    "Paper 1 \"show all your working\": write each step of a calculation (pixels, times bits, divide by 8, divide by 1024), so the examiner can credit the method as well as the answer."
+  ],
+  "readingMinutes": 31
+}

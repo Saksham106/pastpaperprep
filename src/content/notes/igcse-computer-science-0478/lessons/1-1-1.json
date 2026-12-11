@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.1.1",
+  "slug": "binary-and-denary",
+  "title": "Binary and denary",
+  "level": "0478",
+  "topic": 1,
+  "summary": "A computer stores every photo, song and message as [[binary|binary]]: patterns of 0s and 1s, because its circuits are switches that are either on or off. Paper 1 asks you to explain why, and to convert between binary and [[denary|denary]] in both directions.",
+  "goals": [
+    {
+      "text": "Explain why a computer must convert every form of data to binary, linking it to logic gates and registers.",
+      "bullets": [
+        "1.1.1-1"
+      ]
+    },
+    {
+      "text": "Describe the denary, binary and hexadecimal number systems and give the base of each.",
+      "bullets": [
+        "1.1.1-2"
+      ]
+    },
+    {
+      "text": "Convert a positive binary number of up to 16 [[bit|bits]] to denary.",
+      "bullets": [
+        "1.1.1-2"
+      ]
+    },
+    {
+      "text": "Convert a positive denary integer to binary with a given number of bits, by subtracting place values or by repeated division by 2.",
+      "bullets": [
+        "1.1.1-2"
+      ]
+    },
+    {
+      "text": "Work out the largest value a number of bits can hold, and how many bits a value needs.",
+      "bullets": [
+        "1.1.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "binary to denary",
+    "denary to binary",
+    "convert decimal to binary",
+    "why computers use binary",
+    "bits and bytes",
+    "binary place values"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-denary-place",
+      "prompt": "In the number 4705, what is the digit 7 worth?",
+      "hint": "Name the column the 7 sits in: ones, tens, hundreds or thousands.",
+      "answer": {
+        "value": 700,
+        "tolerance": 0
+      },
+      "explain": "From the right the columns are ones, tens, hundreds and thousands. The 7 is in the hundreds column, so it is worth $7 \\times 100 = 700$.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "7*100",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-doubling",
+      "prompt": "Start at 1 and keep doubling: 1, 2, 4, 8, … What is the eighth number in this list?",
+      "hint": "Keep doubling and count the numbers as you write them.",
+      "answer": {
+        "value": 128,
+        "tolerance": 0
+      },
+      "explain": "1, 2, 4, 8, 16, 32, 64, 128: the eighth number is 128. Stopping one too soon gives 64.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2**7",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-binary",
+      "heading": "Why computers use binary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your phone holds photos, songs, messages and apps. Inside it, every one of them is stored the same way: as long rows of 0s and 1s."
+        },
+        {
+          "type": "definition",
+          "term": "binary",
+          "statement": "A number system with base 2. It uses only the two digits 0 and 1, and each place value is double the one to its right: 1, 2, 4, 8, 16 and so on.",
+          "plain": "Counting with just 0 and 1."
+        },
+        {
+          "type": "definition",
+          "term": "bit",
+          "statement": "A binary digit: a single 0 or 1. It is the smallest unit of data a computer stores.",
+          "plain": "One 0 or 1."
+        },
+        {
+          "type": "text",
+          "text": "Why only two digits? A processor is built from a huge number of tiny electronic switches called transistors. They are wired together into [[logic-gate|logic gates]]."
+        },
+        {
+          "type": "text",
+          "text": "Each switch is either on or off, with nothing in between. On is written as 1 and off as 0. So the circuits can only work with data made of 1s and 0s."
+        },
+        {
+          "type": "text",
+          "text": "That is why any form of data must be converted to [[binary|binary]] before a computer can process it. Text, numbers, images, sound and the program's own instructions all become patterns of [[bit|bits]]. You'll see how text is converted in {{lesson:1.2.1}}, and sound and images in {{lesson:1.2.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Inside the processor, logic gates do the processing: they combine bits to add, compare and decide. The bits being worked on are held in [[register|registers]]: small stores inside the processor, each a fixed number of bits wide, such as 8 or 16."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-1-data-to-binary",
+          "alt": "Flow diagram. On the left are four boxes, one above the other, labelled Text, Numbers, Images and Sound. An arrow points right from each of them into one box in the middle labelled Converted to binary (0s and 1s). An arrow points right from that box into a dashed frame labelled Processor. Inside the frame are two boxes, one above the other: Logic gates process the bits, and below it Registers hold the bits. The arrow from the middle box ends at the logic gates box, and a two-headed arrow joins the logic gates box and the registers box.",
+          "caption": "Every form of data is converted to binary before the processor can use it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-binary",
+          "question": "A museum's audio guide stores floor maps as images and spoken commentary as sound. Explain why the guide's processor needs this data in binary. [2]",
+          "steps": [
+            "The processor is made of logic gates, built from switches that have only two states: on and off.",
+            "Those two states represent 1 and 0, so the processor can only process data that is in binary."
+          ],
+          "answer": "The guide's processor is made of logic gates, built from switches that each have only two states, on and off. Those two states stand for 1 and 0, so the processor can only process data made of 1s and 0s. The maps and commentary therefore have to be turned into binary first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "logic gates/switches have two states (on/off); they represent 1 and 0, so only binary can be processed",
+            "requires": [
+              [
+                "logic gates",
+                "switches",
+                "transistors"
+              ],
+              "two states",
+              [
+                "1 and 0",
+                "0 and 1",
+                "1s and 0s"
+              ]
+            ],
+            "forbids": [
+              "hexadecimal"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sketch-answer",
+          "prompt": "A drawing app saves each sketch a user makes with a stylus on a tablet. A test asks: \"Explain why the sketch must be converted to binary before the tablet's processor can use it. [2]\" Which student answer earns both marks?",
+          "hint": "A 2-mark explain needs a true reason and the effect it has on the data. Test each answer's reason.",
+          "options": [
+            {
+              "text": "Binary is quicker for a processor to work with, so the sketch is converted to make the app run faster.",
+              "correct": false
+            },
+            {
+              "text": "Its circuits are switches with only two states, on and off, so a sketch has to be held as 1s and 0s.",
+              "correct": true
+            },
+            {
+              "text": "Binary numbers take up less storage space than denary ones, so converting the sketch saves memory.",
+              "correct": false
+            },
+            {
+              "text": "A computer can only understand binary, so each sketch the user draws must be turned into 1s and 0s.",
+              "correct": false
+            }
+          ],
+          "explain": "Both marks need the cause and its effect: the switches have only two states, so the data must be 1s and 0s. \"A computer can only understand binary\" is true but gives no reason, so it earns at most one mark. Binary is not quicker for the processor, and it doesn't save space: a binary number needs more digits than the same value in denary.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Its circuits are switches with only two states, on and off, so a sketch has to be held as 1s and 0s."
+          }
+        }
+      ]
+    },
+    {
+      "id": "number-systems",
+      "heading": "Number systems and binary to denary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When you write 352 you already use place value: 3 hundreds, 5 tens and 2 ones. [[binary|Binary]] works the same way, with different place values."
+        },
+        {
+          "type": "definition",
+          "term": "denary",
+          "statement": "A number system with base 10. It uses the ten digits 0 to 9, and each place value is ten times the one to its right: 1, 10, 100, 1000 and so on.",
+          "plain": "The everyday number system."
+        },
+        {
+          "type": "text",
+          "text": "The base of a number system is how many different digits it uses. It is also what each place value is multiplied by as you move one place to the left."
+        },
+        {
+          "type": "text",
+          "text": "You need three number systems: [[denary|denary]] (base 10), binary (base 2) and [[hexadecimal|hexadecimal]] (base 16, with the digits 0 to 9 and then A to F). Hexadecimal is taught in {{lesson:1.1.2}}."
+        },
+        {
+          "type": "text",
+          "text": "A small number after a value shows its base. $101_2$ is binary for five, but $101_{10}$ is the denary number one hundred and one."
+        },
+        {
+          "type": "definition",
+          "term": "byte",
+          "statement": "A group of 8 bits, handled as one unit of data.",
+          "plain": "Eight bits together."
+        },
+        {
+          "type": "text",
+          "text": "In a [[byte|byte]] the place values, from right to left, are 1, 2, 4, 8, 16, 32, 64 and 128. The rightmost bit is always worth 1."
+        },
+        {
+          "type": "text",
+          "text": "To convert binary to denary, write the place values above the [[bit|bits]]. Then add up the place values that have a 1 under them, and ignore those with a 0."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-1-place-values",
+          "alt": "Two rows of eight cells, one above the other, lined up in columns. The top row, labelled place value, reads 128, 64, 32, 16, 8, 4, 2, 1 from left to right. The bottom row, labelled bits, reads 1, 1, 0, 0, 1, 1, 0, 1, so each bit sits under its place value. The place values 128, 64, 8, 4 and 1, the ones with a 1 under them, are highlighted.",
+          "caption": "The place values of a byte, with the bits of the example below. The highlighted place values are the ones to add."
+        },
+        {
+          "type": "example",
+          "id": "ex-1100-1101",
+          "question": "Convert the 8-bit binary number $1100\\,1101$ to denary. [1]",
+          "steps": [
+            "Write the place values above the bits: $\\begin{array}{c|c|c|c|c|c|c|c} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 \\end{array}$",
+            "The 1s sit under 128, 64, 8, 4 and 1.",
+            "Add those place values: $128 + 64 + 8 + 4 + 1 = 205$."
+          ],
+          "answer": "$1100\\,1101_2 = 205$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "128 + 64 + 8 + 4 + 1",
+            "base": 10
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quiz-score",
+          "prompt": "A quiz app stores each player's score in one byte. Ana's score is stored as $0110\\,1011$. What is her score in denary?",
+          "hint": "Write the place values above the bits, with 1 over the rightmost bit.",
+          "answer": {
+            "value": 107,
+            "tolerance": 0
+          },
+          "explain": "The 1s sit under 64, 32, 8, 2 and 1, so $64 + 32 + 8 + 2 + 1 = 107$. Writing the place values from the left (1, 2, 4, …) reads the bits backwards and gives $214$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "64 + 32 + 8 + 2 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Bigger numbers need more bits. Each extra bit on the left doubles the place value again: 256, 512, 1024, 2048 and so on, up to 32 768 for the 16th bit."
+        },
+        {
+          "type": "example",
+          "id": "ex-16-bit-map-x",
+          "question": "A racing game stores the x-coordinate of each car on its track map as a 16-bit binary number. One car's x-coordinate is stored as $0000\\,1011\\,0110\\,0001$. Convert this coordinate to denary. [1]",
+          "steps": [
+            "Split the 16 bits into two bytes. The left byte has place values 32 768 down to 256: $\\begin{array}{c|c|c|c|c|c|c|c} 32768 & 16384 & 8192 & 4096 & 2048 & 1024 & 512 & 256 \\\\ \\hline 0 & 0 & 0 & 0 & 1 & 0 & 1 & 1 \\end{array}$",
+            "The right byte has the usual place values: $\\begin{array}{c|c|c|c|c|c|c|c} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline 0 & 1 & 1 & 0 & 0 & 0 & 0 & 1 \\end{array}$",
+            "The 1s sit under 2048, 512 and 256 in the left byte, and under 64, 32 and 1 in the right byte.",
+            "Add them: $2048 + 512 + 256 + 64 + 32 + 1 = 2913$."
+          ],
+          "answer": "$0000\\,1011\\,0110\\,0001_2 = 2913$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "2048 + 512 + 256 + 64 + 32 + 1",
+            "base": 10
+          }
+        },
+        {
+          "type": "text",
+          "text": "How big can a number get? With n bits there are $2^n$ different patterns. Read as a positive binary number, the smallest is all 0s, which is 0. Counting starts at 0, so the largest, all 1s, is $2^n - 1$."
+        },
+        {
+          "type": "text",
+          "text": "For one byte that is $2^8 = 256$ patterns, so a byte holds 0 to 255. The largest value is 255, not 256."
+        },
+        {
+          "type": "check",
+          "id": "check-10-bit-max",
+          "prompt": "A greenhouse sensor sends each reading to a microprocessor as a 10-bit binary number. What is the largest denary value a reading can have?",
+          "hint": "Work out how many patterns 10 bits give, then remember where counting starts.",
+          "answer": {
+            "value": 1023,
+            "tolerance": 0
+          },
+          "explain": "10 bits give $2^{10} = 1024$ patterns, from 0 up to $1024 - 1 = 1023$, which is ten 1s. Answering 1024 gives the number of patterns, not the largest value.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**10 - 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "denary-to-binary",
+      "heading": "Denary to binary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school's lunch system stores the number of meals served each day in one [[byte|byte]]. Each day's count has to be turned into 8 bits."
+        },
+        {
+          "type": "text",
+          "text": "Method 1: subtract place values. Work from the largest place value down, asking each time whether it fits into what is left."
+        },
+        {
+          "type": "text",
+          "text": "1. Write the place values 128, 64, 32, 16, 8, 4, 2, 1. For more than 8 bits, keep doubling to the left until there is one place value for every bit."
+        },
+        {
+          "type": "text",
+          "text": "2. If a place value is less than or equal to what is left, write 1 under it and subtract it. If it is bigger, write 0."
+        },
+        {
+          "type": "text",
+          "text": "3. Move to the next place value and repeat until you have filled the 1 column. Keep every leading 0, so the answer has all the bits asked for."
+        },
+        {
+          "type": "example",
+          "id": "ex-186-meals",
+          "question": "On Monday the lunch system records 186 meals. Convert 186 to an 8-bit binary number. [1]",
+          "steps": [
+            "$128$ fits into 186: write 1, leaving $186 - 128 = 58$.",
+            "$64$ is bigger than 58: write 0. $32$ fits: write 1, leaving $58 - 32 = 26$.",
+            "$16$ fits: write 1, leaving $26 - 16 = 10$. $8$ fits: write 1, leaving $10 - 8 = 2$.",
+            "$4$ is bigger than 2: write 0. $2$ fits: write 1, leaving 0. $1$ doesn't fit into 0: write 0.",
+            "Read the bits in order: $\\begin{array}{c|c|c|c|c|c|c|c} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline 1 & 0 & 1 & 1 & 1 & 0 & 1 & 0 \\end{array}$",
+            "Check by adding back: $128 + 32 + 16 + 8 + 2 = 186$."
+          ],
+          "answer": "$186 = 1011\\,1010_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(186)",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "Method 2: divide by 2. Divide the number by 2 again and again, writing down each remainder (0 or 1), until the answer reaches 0."
+        },
+        {
+          "type": "text",
+          "text": "The first remainder is the rightmost bit, so read the remainders from the bottom up. Then add 0s on the left until you have the number of bits asked for."
+        },
+        {
+          "type": "example",
+          "id": "ex-77-division",
+          "question": "Use repeated division by 2 to convert 77 to an 8-bit binary number. Show your working. [1]",
+          "steps": [
+            "Divide by 2 until you reach 0, noting each remainder: $\\begin{array}{c|c|c} \\text{number} & \\div 2 \\text{ (whole number)} & \\text{remainder} \\\\ \\hline 77 & 38 & 1 \\\\ 38 & 19 & 0 \\\\ 19 & 9 & 1 \\\\ 9 & 4 & 1 \\\\ 4 & 2 & 0 \\\\ 2 & 1 & 0 \\\\ 1 & 0 & 1 \\end{array}$",
+            "Read the remainders from the bottom up: $100\\,1101$. That is only 7 bits.",
+            "Add one 0 on the left to make 8 bits: $0100\\,1101$.",
+            "Check: $64 + 8 + 4 + 1 = 77$."
+          ],
+          "answer": "$77 = 0100\\,1101_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(77)",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gym-118",
+          "prompt": "A gym's turnstile stores the number of visitors in each hour in one byte. One hour it records 118 visitors. Which 8-bit binary number does it store?",
+          "hint": "Use either method, then add the place values of your answer to check it.",
+          "options": [
+            {
+              "text": "$0111\\,0110_2$",
+              "correct": true
+            },
+            {
+              "text": "$0011\\,0111_2$",
+              "correct": false
+            },
+            {
+              "text": "$1110\\,1100_2$",
+              "correct": false
+            }
+          ],
+          "explain": "$118 = 64 + 32 + 16 + 4 + 2$, giving $0111\\,0110$. Reading the division remainders from the top down gives $0011\\,0111$, which is 55. Adding the padding 0 on the right instead of the left gives $1110\\,1100$, which is 236.",
+          "verify": {
+            "kind": "base",
+            "truth": "Integer(118)",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clip-12-bit",
+          "prompt": "A video editor stores the length of each clip, in seconds, as a 12-bit binary number. A clip lasts 1450 seconds. Which 12-bit binary number is stored?",
+          "hint": "Write one place value for each of the 12 bits, then work down from the leftmost one.",
+          "options": [
+            {
+              "text": "$0010\\,1101\\,0101_2$",
+              "correct": false
+            },
+            {
+              "text": "$0101\\,1010\\,1010_2$",
+              "correct": true
+            },
+            {
+              "text": "$1011\\,0101\\,0100_2$",
+              "correct": false
+            },
+            {
+              "text": "$0010\\,1010\\,1101_2$",
+              "correct": false
+            }
+          ],
+          "explain": "The 12 place values run from 2048 down to 1, and $1450 = 1024 + 256 + 128 + 32 + 8 + 2$, giving $0101\\,1010\\,1010$. Starting at $2^{12} = 4096$ instead shifts every bit one place right: $0010\\,1101\\,0101$ is 725, half of 1450. Padding on the right gives 2900, and reading the remainders from the top down gives 685.",
+          "verify": {
+            "kind": "base",
+            "truth": "1024 + 256 + 128 + 32 + 8 + 2",
+            "base": 2,
+            "bits": 12
+          }
+        },
+        {
+          "type": "text",
+          "text": "A value bigger than the register's largest value can't be stored in it. To find how many bits a value needs, find the smallest n for which $2^n - 1$ is at least that value."
+        },
+        {
+          "type": "check",
+          "id": "check-drone-bits",
+          "prompt": "A drone stores its height above the ground, in whole metres, as a positive binary number. It is never flown higher than 1200 metres. What is the fewest bits that can store every height from 0 to 1200 metres?",
+          "hint": "Work out the largest value each number of bits can hold.",
+          "answer": {
+            "value": 11,
+            "tolerance": 0
+          },
+          "explain": "10 bits hold at most $2^{10} - 1 = 1023$, which is less than 1200. 11 bits hold up to $2^{11} - 1 = 2047$, so 11 bits are enough. Answering 10 comes from seeing that $2^{10} = 1024$ is below 1200, but 1024 is the place value of the eleventh bit, not the tenth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "floor(log(1200, 2)) + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary to denary: write the place values above the bits (128, 64, 32, 16, 8, 4, 2, 1 for 8 bits) and add the place values that have a 1 under them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Denary to binary: from the largest place value down, write 1 and subtract wherever the place value fits into what is left, and 0 where it doesn't. Keep the leading 0s so the answer has every bit asked for."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Computers use binary because they are built from logic gates made of switches with only two states, on (1) and off (0). So every form of data must be converted to binary to be processed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "As a positive binary number, n bits give $2^n$ different values, from 0 to $2^n - 1$. One byte (8 bits) holds 0 to 255."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Denary is base 10 (digits 0 to 9), binary is base 2 (digits 0 and 1) and hexadecimal is base 16 (digits 0 to 9 and A to F)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving off the leading 0s. If a question asks for 8 bits, 37 is $0010\\,0101$, not 100101: write every bit.",
+    "Giving 256 as the largest 8-bit value. A byte has 256 patterns, but the first one is 0, so the largest value is 255.",
+    "Reading the division remainders from the top down. The first remainder is the rightmost bit, so read them from the bottom up.",
+    "Putting the place value 1 on the left. The rightmost bit is always worth 1, and in a positive 8-bit binary number the leftmost bit is worth 128.",
+    "Saying computers use binary because it is easier or faster. Give the real reason: the circuits are switches with only two states, on and off."
+  ],
+  "examTips": [
+    "In a Paper 1 conversion, give a binary answer with exactly the number of bits asked for: 8 for a byte, 12 or 16 for a wider register.",
+    "Check every conversion the other way: add the place values under the 1s of your binary answer and make sure you get the denary number back.",
+    "When Paper 1 asks you to explain why computers use binary, link the cause to the effect: logic gates or switches have only two states, so data must be in 1s and 0s to be processed."
+  ],
+  "readingMinutes": 21
+}

@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Describe the structure of a packet', or 'name each section of the packet and write an example of what it stores' → give the three parts in order, each with what it holds: the header holds the destination address (where the packet is going), the originator's address (the device that sent it) and the packet number (its place in the order); the payload holds the actual data, one piece of the file or message; the trailer shows where the packet ends and usually holds error-checking data, such as a checksum. For 'identify two items in the header', write which address, not just 'address'; the payload and trailer are never header items ({{lesson:2.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how the file is transmitted using packet switching' → one point per sentence, in this order: the data is broken into packets; each packet gets a header with the destination address, the originator's address and a packet number; each packet may take a different route; routers control the route, each one reading the destination address and forwarding the packet; the packets can reach the receiver out of order; when every packet is in, the receiver uses the packet numbers to rebuild the data in the right order. For 'draw and annotate', draw the sender, several routers and the receiver, show packets on different paths, and label the out-of-order arrival and the reordering ({{lesson:2.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the device that controls the path of each packet', 'give the purpose of a router', or 'explain why packets arrive in the wrong order' → the router, not the sending computer or a server: it receives each packet, reads the destination address in its header and forwards it towards that destination along the route it chooses; packets arrive out of order because each one can take a different route, and some routes are longer or busier than others, so a packet sent later can arrive first ({{lesson:2.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a serial half-duplex link sends the data' (or any named method and direction) → make the method and the direction separate points, one per sentence. Method: serial sends the bits one at a time, one after another, down a single wire; parallel sends several bits at the same time, each down its own wire. Direction: simplex is one direction only; half-duplex is both directions, but just one way at a time; full-duplex is both directions at the same time ({{lesson:2.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw and annotate a diagram' of a named method such as serial half-duplex → draw and label both devices; join them with one wire for serial (several wires, one bit on each, for parallel); show the bits one behind another on the wire (side by side for parallel); put an arrowhead at one end for simplex or at both ends for half-duplex or full-duplex; then annotate the direction rule: 'one direction only', 'one direction at a time' or 'both directions at the same time'. Each annotation is a separate marking point ({{lesson:2.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why serial transmission is suitable', 'give a benefit of serial', or 'give a benefit of using parallel instead' → give each feature with its effect, tied to the scenario. Serial: one wire, so the bits reach the receiver in the order they left and are not skewed; fewer wires, so less interference (crosstalk) and fewer changed bits; so it is reliable over a long cable, and the cable is cheaper. Parallel instead: several bits travel at once, so data can be sent faster, but only over a short distance, such as inside a computer: over a long cable its bits skew, wires side by side interfere, and the cable costs more ({{lesson:2.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Recommend a method of data transmission and justify it', or 'state whether it should be serial or parallel' and 'simplex, half-duplex or full-duplex' → name one choice of each, such as serial simplex, and justify each with a fact from the scenario: serial for any link longer than a short one (the bits stay in order, with less interference); parallel only over a short distance, such as inside a computer or a cable of a metre or two, when speed matters or the cable has one data wire per bit. Direction from what each device sends: only one device ever sends → simplex; both send but never need to at the same moment → half-duplex; both must send at the same time → full-duplex ({{lesson:2.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State what is meant by a USB interface' or 'explain how data is sent using the USB connection' → USB is an industry-standard interface that sets the connector and the rules for connecting devices to a computer; its data travels by serial transmission, one bit after another along a single wire (other wires in the cable carry power); when a device is plugged in, the computer detects it automatically and loads its driver. Data can travel both ways; if the question gives the direction of the link, use that one ({{lesson:2.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give two benefits' or 'give one drawback' of a USB connection for the device in the question → make each benefit different and fit the device, and never repeat one the question already gives: an industry standard, so most computers have a port; detected automatically with its driver loaded; the connector can't be put in the wrong way; the cable can power or charge the device; it supports different transfer speeds. Drawbacks: the maximum cable length is only a few metres; a lower transfer rate than some other interfaces; the device stays tied to the computer by its cable. 'Slow' or 'expensive' alone earns nothing: say compared with what ({{lesson:2.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how errors can occur during data transmission' → interference, for example from other cables, motors, radio signals or crosstalk between wires, distorts the signal, so the receiver reads some bits wrongly; the result is data loss (bits never arrive), data gain (extra bits arrive) or data change (a bit flips, 0 to 1 or 1 to 0). To name the error in a received pattern, compare it with what was sent: more bits is a gain, fewer bits a loss, the same number with a bit different a change ({{lesson:2.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give the parity bit for each byte', 'identify the byte with an error', or 'explain why the error was not detected' → first read whether odd or even parity is agreed; to add a parity bit, count the 1s in the data bits and choose a single 0 or 1 (never the count) that makes the total, parity bit included, odd or even as agreed; to check a received byte, count all its bits, parity bit included: the wrong kind of total means an error. A question's 'odd parity byte check' with one parity bit per byte is this check. It misses an error when an even number of bits in one byte change, such as two bits swapped, because the count of 1s stays odd or even ({{lesson:2.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the byte and the bit with the error, and explain how you found it' in a block sent with a parity byte → count the 1s across every byte (row) and down every column, the parity byte's row included; name the one byte and the one column whose count breaks the agreed parity, giving each count; the wrong bit is where they cross; when only one bit has changed, flipping it corrects the data without a resend; check that the corrected byte and column now pass ({{lesson:2.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a checksum detects errors after transmission' → one step per sentence, in order: before sending, the sender calculates a checksum from the data using an agreed algorithm; the checksum is sent with the data; the receiver recalculates a checksum from the data it received with the same algorithm; it compares the two; if they match no error is detected, and if they differ there is an error and the data is sent again. If the question gives the algorithm, such as adding the values and subtracting 256 while the total is 256 or more, follow it exactly ({{lesson:2.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how an echo check works', or 'which method does not use a calculated value' → the echo check: the receiver sends a copy of the data it received back to the sender; the sender, not the receiver, compares the copy with the data it originally sent; any difference means an error, so the data is sent again. For 'give a drawback': all the data travels twice, so it takes longer, and the sender can't tell whether the error happened on the way there or on the way back, so correct data may be resent ({{lesson:2.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the table (or the statements) with the error detection method', or 'give two other error detection methods' → match each clue to its method: counting 1s against odd or even → parity check; a value calculated by an algorithm, sent with the data and recalculated → checksum; a copy sent back and compared by the sender → echo check; acknowledgements and a timeout → automatic repeat query (ARQ); a digit recalculated when a number is typed or scanned → check digit. For errors after transmission, give only parity check, checksum or echo check, and never one the question has already named ({{lesson:2.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how a check digit detects data-entry errors' → one step per sentence: the check digit was calculated from the other digits with an algorithm when the number was created, and added to it; when the number is typed or scanned, the check digit is recalculated from the other digits with the same algorithm; it is compared with the check digit entered; a match means no error is detected, a mismatch means an error, so the number is entered again. It catches a wrong digit or two digits swapped, not a different valid number; examples: ISBNs and product barcodes ({{lesson:2.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Calculate the check digit', 'show whether the number is valid' or 'find the missing digit' → use exactly the method the question gives, writing every product and the total. For a 13-digit ISBN or barcode: weight the first 12 digits 1, 3, 1, 3, … from the left, add the products, divide by 10 and take the remainder; the check digit is 10 minus the remainder, but 0 when the remainder is 0. To check a number, compare your result with its last digit. For a missing digit, add the products of the known digits and the check digit, then find the one digit 0 to 9 that, times its own weight, brings the total to a multiple of 10 ({{lesson:2.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how ARQ is used to establish that the data is received without error' → describe the version the question names, one step per sentence: the sender sends a packet and starts a timer; the receiver checks it with an error detection method, such as a checksum; with positive acknowledgements, an error-free packet gets a positive acknowledgement and the next packet is sent, and if none arrives before the timeout the sender resends, repeating until one arrives or an attempt limit is reached; with negative acknowledgements, a packet with an error gets one and is resent, and with negative acknowledgements only, no reply before the timeout means the packet arrived. Only the sender resends ({{lesson:2.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State the purpose of encryption', 'explain why the data is encrypted' or 'state what is meant by an encryption key' → data crossing a network passes other devices, such as routers, so it could be intercepted; encryption uses an algorithm and a key to turn the plaintext into ciphertext (the name for encrypted data); intercepted ciphertext is meaningless to anyone without the key. Never say encryption stops the data being intercepted. The key is a string of characters or bits the algorithm uses to encrypt (and decrypt) the data; each extra bit doubles the number of possible keys, so a longer key takes longer to find by brute force ({{lesson:2.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe symmetric encryption', 'describe the differences between symmetric and asymmetric encryption', or 'give a reason to use asymmetric instead' → symmetric: one secret key encrypts and decrypts, and a copy must be sent to the receiver, where it could be intercepted. Asymmetric: the receiver has a matching pair; the sender encrypts with the receiver's public key, which anyone may have; only the receiver's private key, which is never sent, can decrypt. For 'differences', name both in each point, joined by 'whereas'; the reason to choose asymmetric is that the private key is never transmitted. In a paragraph to complete, the public key goes in the encrypt gap and the private key in the decrypt gap ({{lesson:2.3}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

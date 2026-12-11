@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "5.1",
+  "slug": "solving-simultaneous-equations",
+  "title": "Solving simultaneous equations",
+  "level": "0606",
+  "topic": 5,
+  "summary": "[[simultaneous-equations|Simultaneous equations]] are two equations that must both be true for the same $x$ and $y$. In Additional Maths one of them is often not linear, so you substitute from the simpler equation, solve the quadratic you get, and pair each $x$ with its own $y$. The same two moves, elimination and substitution, also handle surd coefficients, fractions and products of the unknowns.",
+  "goals": [
+    {
+      "text": "Solve two linear equations by elimination or substitution, including ones with surd coefficients, leaving the answers exact.",
+      "bullets": [
+        "5.1-s1"
+      ]
+    },
+    {
+      "text": "Solve a linear and a non-linear equation together by substituting from the linear one, and give every solution as a matched pair.",
+      "bullets": [
+        "5.1-s1",
+        "5.1-n1"
+      ]
+    },
+    {
+      "text": "Clear fractions, or divide one equation by the other, before substituting.",
+      "bullets": [
+        "5.1-n1"
+      ]
+    },
+    {
+      "text": "Eliminate an unknown between two non-linear equations, including when the result is a quadratic in $x^2$.",
+      "bullets": [
+        "5.1-s1",
+        "5.1-n1"
+      ]
+    },
+    {
+      "text": "Work backwards from a given solution to find an unknown constant, then find the other solution.",
+      "bullets": [
+        "5.1-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "non-linear simultaneous equations",
+    "simultaneous equations linear and quadratic",
+    "where does a line meet a curve",
+    "substitution method",
+    "elimination method",
+    "simultaneous equations with surds"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-linear",
+      "prompt": "Solve the pair $3x + 2y = 4$ and $5x - 2y = 12$.",
+      "hint": "Add the two equations so that one unknown cancels.",
+      "options": [
+        {
+          "text": "$x = 2,\\ y = -1$",
+          "correct": true
+        },
+        {
+          "text": "$x = 2,\\ y = 1$",
+          "correct": false
+        },
+        {
+          "text": "$x = -1,\\ y = \\frac{7}{2}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "solutions",
+        "truth": "solve([Eq(3*x + 2*y, 4), Eq(5*x - 2*y, 12)], [x, y], dict=True)"
+      },
+      "explain": "Adding removes $y$: $8x = 16$, so $x = 2$. Then $6 + 2y = 4$ gives $y = -1$. Writing $2y = 6 - 4$ gives the wrong sign, $y = 1$; $x = -1$ comes from $4 - 12$ instead of $4 + 12$."
+    },
+    {
+      "type": "check",
+      "id": "before-quadratic",
+      "prompt": "Solve $2x^2 + x - 6 = 0$.",
+      "hint": "Factorise into two brackets, then set each bracket equal to zero.",
+      "options": [
+        {
+          "text": "$x = 2 \\text{ or } x = -\\frac{3}{2}$",
+          "correct": false
+        },
+        {
+          "text": "$x = -2 \\text{ or } x = \\frac{3}{2}$",
+          "correct": true
+        },
+        {
+          "text": "$x = -2 \\text{ or } x = 3$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "list",
+        "truth": "solve(2*x**2 + x - 6, x)"
+      },
+      "explain": "$(2x - 3)(x + 2) = 0$, so $x = \\frac{3}{2}$ or $x = -2$. The answer $x = 3$ forgets to divide by the $2$ in $2x - 3$, and the first option has both signs flipped. Revise it in {{lesson:2.4}}."
+    },
+    {
+      "type": "check",
+      "id": "before-roots",
+      "prompt": "How many real roots does $3x^2 + 4x + 2 = 0$ have? Give an exact integer.",
+      "hint": "Work out $b^2 - 4ac$ and look at its sign.",
+      "answer": {
+        "value": 0,
+        "tolerance": 0
+      },
+      "verify": {
+        "kind": "numeric",
+        "truth": "count_roots(3*x**2 + 4*x + 2)",
+        "dp": 0
+      },
+      "explain": "$b^2 - 4ac = 16 - 24 = -8$, which is negative, so there are no real roots: the answer is $0$. Answering $2$ forgets to check the sign first. Revise it in {{lesson:2.3}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "linear",
+      "heading": "Two linear equations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two equations with two unknowns usually can't be solved one at a time. You need values of $x$ and $y$ that make both true at once."
+        },
+        {
+          "type": "definition",
+          "term": "Simultaneous equations",
+          "statement": "Two equations in the unknowns $x$ and $y$ that must hold at the same time. A solution is a pair of values, one $x$ with its matching $y$, that satisfies both.",
+          "plain": "Find the $x$ and $y$ that work in both equations together."
+        },
+        {
+          "type": "text",
+          "text": "You already know two methods from IGCSE Mathematics. **Elimination:** add or subtract the equations, after multiplying if needed, so one unknown cancels. **Substitution:** make one unknown the subject of one equation and put it into the other."
+        },
+        {
+          "type": "text",
+          "text": "Both still work when the coefficients are surds. Use $\\sqrt{2} \\times \\sqrt{2} = 2$ to match coefficients, and keep every surd exact."
+        },
+        {
+          "type": "example",
+          "id": "ex-surd-elimination",
+          "question": "Solve the simultaneous equations $\\sqrt{2}\\,x + y = 5$ and $x + \\sqrt{2}\\,y = 4$. Give each answer in the form $a + b\\sqrt{2}$, where $a$ and $b$ are integers.",
+          "steps": [
+            "Label them (1) $\\sqrt{2}\\,x + y = 5$ and (2) $x + \\sqrt{2}\\,y = 4$. Multiply (2) by $\\sqrt{2}$ so its $x$ term matches (1): $\\sqrt{2}\\,x + 2y = 4\\sqrt{2}$.",
+            "Subtract (1) to remove $x$: $2y - y = 4\\sqrt{2} - 5$, so $y = -5 + 4\\sqrt{2}$.",
+            "Substitute into (2), rearranged as $x = 4 - \\sqrt{2}\\,y$: $x = 4 - \\sqrt{2}(-5 + 4\\sqrt{2}) = 4 + 5\\sqrt{2} - 8$, so $x = -4 + 5\\sqrt{2}$.",
+            "Check in (1): $\\sqrt{2}(-4 + 5\\sqrt{2}) + (-5 + 4\\sqrt{2}) = -4\\sqrt{2} + 10 - 5 + 4\\sqrt{2} = 5$, as required."
+          ],
+          "answer": "$x = -4 + 5\\sqrt{2},\\ y = -5 + 4\\sqrt{2}$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(sqrt(2)*x + y, 5), Eq(x + sqrt(2)*y, 4)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "A calculator decimal can't be written in the form $a + b\\sqrt{2}$. When a question asks for surd form, work by hand and rationalise any surd denominator."
+        },
+        {
+          "type": "check",
+          "id": "check-surd-sub",
+          "prompt": "Solve the simultaneous equations $x - y = 2$ and $\\sqrt{5}\\,x + y = 6$. Give each answer in the form $a + b\\sqrt{5}$.",
+          "hint": "Add the equations to remove $y$, then rationalise the denominator.",
+          "options": [
+            {
+              "text": "$x = 1 + \\sqrt{5},\\ y = 1 - \\sqrt{5}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2 + 2\\sqrt{5},\\ y = 2\\sqrt{5}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2 + 2\\sqrt{5},\\ y = -4 + 2\\sqrt{5}$",
+              "correct": true
+            },
+            {
+              "text": "$x = 2 - 2\\sqrt{5},\\ y = -2\\sqrt{5}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(x - y, 2), Eq(sqrt(5)*x + y, 6)], [x, y], dict=True)"
+          },
+          "explain": "Adding gives $(1 + \\sqrt{5})x = 8$, so $x = \\frac{8(\\sqrt{5} - 1)}{4} = -2 + 2\\sqrt{5}$ and $y = x - 2$. Rearranging $x - y = 2$ as $y = 2 - x$ leads to $x = 1 + \\sqrt{5}$; dropping the minus sign in $(1 + \\sqrt{5})(1 - \\sqrt{5}) = -4$ leads to $x = 2 - 2\\sqrt{5}$; using $y = x + 2$ gives $y = 2\\sqrt{5}$."
+        }
+      ]
+    },
+    {
+      "id": "line-curve",
+      "heading": "A line and a curve: substitute",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When one equation is linear and the other is not, elimination rarely cancels anything. Substitute from the linear equation instead:"
+        },
+        {
+          "type": "text",
+          "text": "1. Make $x$ or $y$ the subject of the linear equation. Pick whichever avoids fractions."
+        },
+        {
+          "type": "text",
+          "text": "2. Substitute it into the other equation, in brackets, and collect everything on one side."
+        },
+        {
+          "type": "text",
+          "text": "3. Solve the quadratic you get."
+        },
+        {
+          "type": "text",
+          "text": "4. Put each root into the linear equation to find its partner. Write the answers as pairs."
+        },
+        {
+          "type": "text",
+          "text": "Each pair is a point where the line meets the curve. That is why \"find the points of intersection\" is the same job as \"solve the simultaneous equations\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-line-parabola",
+          "question": "The line $y = x + 1$ crosses the curve $y = x^2 - 4x + 5$ at two points. Find their coordinates.",
+          "steps": [
+            "Both equations give $y$, so set the right-hand sides equal (this substitutes for $y$): $x^2 - 4x + 5 = x + 1$.",
+            "Collect terms on one side: $x^2 - 5x + 4 = 0$.",
+            "Factorise: $(x - 1)(x - 4) = 0$, so $x = 1$ or $x = 4$.",
+            "Find each $y$ from the line, the simpler equation: $x = 1$ gives $y = 2$, and $x = 4$ gives $y = 5$.",
+            "Check in the curve: $1 - 4 + 5 = 2$ and $16 - 16 + 5 = 5$."
+          ],
+          "answer": "$(1, 2) \\text{ and } (4, 5)$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, x + 1), Eq(y, x**2 - 4*x + 5)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "figure",
+          "id": "5-1-line-meets-parabola",
+          "alt": "The parabola y equals x squared minus 4x plus 5 and the straight line y equals x plus 1. The line crosses the parabola at two points, 1, 2 and 4, 5, with dashed lines down to x equals 1 and x equals 4 on the x-axis.",
+          "caption": "Each solution pair is a crossing point: $(1, 2)$ and $(4, 5)$."
+        },
+        {
+          "type": "check",
+          "id": "check-line-curve",
+          "prompt": "Solve the simultaneous equations $y = x - 1$ and $y^2 = 2x + 6$.",
+          "hint": "Substitute the line into the curve, solve the quadratic in $x$, then find each partner value.",
+          "options": [
+            {
+              "text": "$x = 5,\\ y = -4 \\text{ or } x = -1,\\ y = 2$",
+              "correct": false
+            },
+            {
+              "text": "$x = 5,\\ y = 4 \\text{ or } x = -1,\\ y = 2$",
+              "correct": false
+            },
+            {
+              "text": "$x = 4,\\ y = 5 \\text{ or } x = -2,\\ y = -1$",
+              "correct": false
+            },
+            {
+              "text": "$x = 5,\\ y = 4 \\text{ or } x = -1,\\ y = -2$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(y, x - 1), Eq(y**2, 2*x + 6)], [x, y], dict=True)"
+          },
+          "explain": "$(x - 1)^2 = 2x + 6$ gives $x^2 - 4x - 5 = 0$, so $x = 5$ or $x = -1$, and the line gives $y = 4$ and $y = -2$. Using the curve instead, $y^2 = 4$ when $x = -1$; taking only the positive root, $y = 2$, gives a pair that is not on the line. Writing each pair the wrong way round, $y$ first, gives $x = 4,\\ y = 5$."
+        },
+        {
+          "type": "mistake",
+          "text": "Squaring a bracket term by term. $(2y + 1)^2$ is $(2y + 1)(2y + 1) = 4y^2 + 4y + 1$, not $4y^2 + 1$."
+        },
+        {
+          "type": "example",
+          "id": "ex-xy-curve",
+          "question": "Solve the simultaneous equations $x - 2y = 1$ and $x^2 - 2xy + 3y^2 = 6$.",
+          "steps": [
+            "Make $x$ the subject of the linear equation, which avoids fractions: $x = 2y + 1$.",
+            "Substitute into the other equation, keeping brackets: $(2y + 1)^2 - 2(2y + 1)y + 3y^2 = 6$.",
+            "Expand: $4y^2 + 4y + 1 - 4y^2 - 2y + 3y^2 = 6$, so $3y^2 + 2y - 5 = 0$.",
+            "Factorise: $(y - 1)(3y + 5) = 0$, so $y = 1$ or $y = -\\frac{5}{3}$.",
+            "Use $x = 2y + 1$ for each: $y = 1$ gives $x = 3$, and $y = -\\frac{5}{3}$ gives $x = -\\frac{10}{3} + 1 = -\\frac{7}{3}$."
+          ],
+          "answer": "$x = 3,\\ y = 1 \\text{ or } x = -\\frac{7}{3},\\ y = -\\frac{5}{3}$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(x - 2*y, 1), Eq(x**2 - 2*x*y + 3*y**2, 6)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "On P1 the quadratic may not factorise. Use the quadratic formula, keep the surds exact, and find each partner from the linear equation so every $x$ keeps its own $y$."
+        },
+        {
+          "type": "check",
+          "id": "check-surd-pairs",
+          "prompt": "Find the exact solutions of the simultaneous equations $x + y = 4$ and $x^2 + xy + y^2 = 14$.",
+          "hint": "Substitute from the linear equation, then use the quadratic formula and keep the surds.",
+          "options": [
+            {
+              "text": "$x = 2 + \\sqrt{2},\\ y = 2 - \\sqrt{2} \\text{ or } x = 2 - \\sqrt{2},\\ y = 2 + \\sqrt{2}$",
+              "correct": true
+            },
+            {
+              "text": "$x = 2 + \\sqrt{2},\\ y = 2 + \\sqrt{2} \\text{ or } x = 2 - \\sqrt{2},\\ y = 2 - \\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = -2 + \\sqrt{2},\\ y = 6 - \\sqrt{2} \\text{ or } x = -2 - \\sqrt{2},\\ y = 6 + \\sqrt{2}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 2 + \\sqrt{6},\\ y = 2 - \\sqrt{6} \\text{ or } x = 2 - \\sqrt{6},\\ y = 2 + \\sqrt{6}$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(x + y, 4), Eq(x**2 + x*y + y**2, 14)], [x, y], dict=True)"
+          },
+          "explain": "With $y = 4 - x$: $x^2 + x(4 - x) + (4 - x)^2 = 14$ gives $x^2 - 4x + 2 = 0$, so $x = \\frac{4 \\pm \\sqrt{8}}{2} = 2 \\pm \\sqrt{2}$, and $y = 4 - x$ pairs the larger $x$ with the smaller $y$. Squaring $(4 - x)^2$ term by term as $16 + x^2$ gives $x^2 + 4x + 2 = 0$, so $x = -2 \\pm \\sqrt{2}$; writing $b^2 - 4ac$ as $16 + 8$ gives $\\sqrt{6}$."
+        },
+        {
+          "type": "text",
+          "text": "Some questions run backwards: they give you one solution and ask for a constant. A solution satisfies both equations, so substitute it into the one that holds the constant."
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-k",
+          "question": "The simultaneous equations $y = 2x - 1$ and $x^2 + kxy = 16$, where $k$ is a constant, have the solution $x = 2,\\ y = 3$. Find $k$ and the other solution.",
+          "steps": [
+            "Substitute $x = 2,\\ y = 3$ into the equation with $k$: $4 + 6k = 16$, so $k = 2$.",
+            "Now solve with $k = 2$. Substitute $y = 2x - 1$: $x^2 + 2x(2x - 1) = 16$, so $5x^2 - 2x - 16 = 0$.",
+            "You know $x = 2$ is a root, so $(x - 2)$ is a factor: $(x - 2)(5x + 8) = 0$. The other root is $x = -\\frac{8}{5}$.",
+            "Its partner, from the line: $y = 2\\left(-\\frac{8}{5}\\right) - 1 = -\\frac{21}{5}$."
+          ],
+          "answer": "$k = 2;\\ x = -\\frac{8}{5},\\ y = -\\frac{21}{5}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "The quadratic you get after substituting can have two roots, one repeated root or none. Its [[discriminant|discriminant]] tells you which: two pairs, one pair (the line is a tangent to the curve), or no pairs (the line misses the curve). {{lesson:2.3}} uses this to find tangents."
+        },
+        {
+          "type": "check",
+          "id": "check-count",
+          "prompt": "How many solution pairs do the equations $x + y = 6$ and $x^2 + y^2 = 18$ have? Give an exact integer.",
+          "hint": "Substitute from the linear equation, then look closely at the quadratic in $x$.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "count_roots(x**2 + (6 - x)**2 - 18)",
+            "dp": 0
+          },
+          "explain": "$x^2 + (6 - x)^2 = 18$ gives $2x^2 - 12x + 18 = 0$, so $x^2 - 6x + 9 = 0$, with $b^2 - 4ac = 36 - 36 = 0$. The repeated root $x = 3$ gives one pair, $x = 3,\\ y = 3$: the line is a tangent to the circle. Answering $2$ counts the repeated root twice."
+        }
+      ]
+    },
+    {
+      "id": "fractions-products",
+      "heading": "Fractions and products of the unknowns",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some pairs need tidying before you substitute. If an equation has $x$ or $y$ in a denominator, multiply every term, on both sides, by the product of the denominators. This assumes neither denominator is $0$, so check that no answer makes one zero."
+        },
+        {
+          "type": "example",
+          "id": "ex-fractions",
+          "question": "Solve the simultaneous equations $\\frac{1}{x} + \\frac{4}{y} = 1$ and $y = x + 3$.",
+          "steps": [
+            "Clear the fractions: multiply every term of the first equation by $xy$, so $y + 4x = xy$.",
+            "Substitute $y = x + 3$: $x + 3 + 4x = x(x + 3)$, so $5x + 3 = x^2 + 3x$.",
+            "Collect terms: $x^2 - 2x - 3 = 0$, so $(x - 3)(x + 1) = 0$ and $x = 3$ or $x = -1$.",
+            "Partners from the line: $x = 3$ gives $y = 6$, and $x = -1$ gives $y = 2$.",
+            "No value is $0$, so both pairs are valid. Check: $\\frac{1}{3} + \\frac{4}{6} = 1$ and $\\frac{1}{-1} + \\frac{4}{2} = 1$."
+          ],
+          "answer": "$x = 3,\\ y = 6 \\text{ or } x = -1,\\ y = 2$",
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(1/x + 4/y, 1), Eq(y, x + 3)], [x, y], dict=True)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-frac",
+          "prompt": "Solve the simultaneous equations $\\frac{2}{x} + \\frac{3}{y} = 1$ and $y = 2x$.",
+          "hint": "Replace $y$ first, then multiply every term by the common denominator.",
+          "options": [
+            {
+              "text": "$x = \\frac{5}{3},\\ y = \\frac{10}{3}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 4,\\ y = 8$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{6}{7},\\ y = \\frac{12}{7}$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\frac{7}{2},\\ y = 7$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(2/x + 3/y, 1), Eq(y, 2*x)], [x, y], dict=True)"
+          },
+          "explain": "With $y = 2x$: $\\frac{2}{x} + \\frac{3}{2x} = 1$. Multiply by $2x$: $4 + 3 = 2x$, so $x = \\frac{7}{2}$ and $y = 7$. Adding tops and bottoms, $\\frac{5}{3x} = 1$, gives $x = \\frac{5}{3}$; putting $2x$ under the $2$ instead of the $3$ gives $x = 4$; turning the fractions upside down, $\\frac{x}{2} + \\frac{2x}{3} = 1$, gives $x = \\frac{6}{7}$."
+        },
+        {
+          "type": "text",
+          "text": "When both equations are products of powers, such as $x^2y$ and $xy^2$, divide one equation by the other. The powers cancel and leave a simple link between $x$ and $y$."
+        },
+        {
+          "type": "example",
+          "id": "ex-divide",
+          "question": "Solve the simultaneous equations $x^2y = 12$ and $xy^2 = 18$.",
+          "steps": [
+            "Neither $x$ nor $y$ can be $0$, since the right-hand sides are not $0$. So you may divide the first equation by the second: $\\frac{x^2y}{xy^2} = \\frac{12}{18}$.",
+            "Cancel: $\\frac{x}{y} = \\frac{2}{3}$, so $y = \\frac{3}{2}x$.",
+            "Substitute into $x^2y = 12$: $x^2 \\times \\frac{3}{2}x = 12$, so $x^3 = 8$.",
+            "A cube has only one real root: $x = 2$. Then $y = \\frac{3}{2}(2) = 3$.",
+            "Check in the second equation: $2 \\times 3^2 = 18$."
+          ],
+          "answer": "$x = 2,\\ y = 3$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $x = \\pm 2$ from $x^3 = 8$. A cube root has one real value, because $(-2)^3 = -8$. Only an equation like $x^2 = c$ with $c > 0$ gives two roots, $\\pm\\sqrt{c}$."
+        },
+        {
+          "type": "check",
+          "id": "check-div",
+          "prompt": "Solve the simultaneous equations $x^3y = 80$ and $xy = 5$.",
+          "hint": "Divide one equation by the other to remove $y$.",
+          "options": [
+            {
+              "text": "$x = 4,\\ y = \\frac{5}{4} \\text{ or } x = -4,\\ y = \\frac{5}{4}$",
+              "correct": false
+            },
+            {
+              "text": "$x = 4,\\ y = \\frac{5}{4} \\text{ or } x = -4,\\ y = -\\frac{5}{4}$",
+              "correct": true
+            },
+            {
+              "text": "$x = \\frac{1}{4},\\ y = 20 \\text{ or } x = -\\frac{1}{4},\\ y = -20$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(x**3*y, 80), Eq(x*y, 5)], [x, y], dict=True)"
+          },
+          "explain": "Dividing gives $x^2 = 16$, so $x = 4$ or $x = -4$. Then $y = \\frac{5}{x}$ gives $y = \\frac{5}{4}$ and $y = -\\frac{5}{4}$. Keeping $y = \\frac{5}{4}$ for $x = -4$ fails $xy = 5$. Dividing the second by the first gives $\\frac{1}{x^2} = \\frac{1}{16}$; forgetting to flip it gives $x^2 = \\frac{1}{16}$."
+        }
+      ]
+    },
+    {
+      "id": "two-non-linear",
+      "heading": "Two non-linear equations",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When neither equation is linear, look for a way to remove one unknown. Rearrange the simpler equation (from $xy = c$ with $c \\neq 0$, $y = \\frac{c}{x}$), or add or subtract when both equations share a term such as $x^2$."
+        },
+        {
+          "type": "text",
+          "text": "Substituting $y = \\frac{c}{x}$ into an equation such as $x^2 + y^2 = k$, then multiplying every term by $x^2$, gives a quartic. If it has only $x^4$, $x^2$ and number terms, it is a quadratic in $x^2$ ({{lesson:4.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-that",
+          "question": "(a) Show that eliminating $y$ from $x^2 - y^2 = 5$ and $xy = 6$ gives $x^4 - 5x^2 - 36 = 0$. (b) Hence solve the simultaneous equations.",
+          "steps": [
+            "(a) From $xy = 6$, $x \\neq 0$ and $y = \\frac{6}{x}$. Substitute: $x^2 - \\frac{36}{x^2} = 5$.",
+            "Multiply every term by $x^2$: $x^4 - 36 = 5x^2$, so $x^4 - 5x^2 - 36 = 0$, as required.",
+            "(b) \"Hence\" means use part (a). Factorise as a quadratic in $x^2$: $(x^2 - 9)(x^2 + 4) = 0$.",
+            "$x^2 = 9$ gives $x = 3$ or $x = -3$. $x^2 = -4$ has no real roots, so reject it.",
+            "Partners from $y = \\frac{6}{x}$: $x = 3$ gives $y = 2$, and $x = -3$ gives $y = -2$. Check: $9 - 4 = 5$ both times."
+          ],
+          "answer": "$x^4 - 5x^2 - 36 = 0;\\ x = 3,\\ y = 2 \\text{ or } x = -3,\\ y = -2$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-elim",
+          "prompt": "Solve the simultaneous equations $x^2 + 2y = 9$ and $x^2 - y = 3$.",
+          "hint": "Subtract one equation from the other to remove $x^2$.",
+          "options": [
+            {
+              "text": "$x = \\sqrt{5},\\ y = 2 \\text{ or } x = -\\sqrt{5},\\ y = -2$",
+              "correct": false
+            },
+            {
+              "text": "$x = 3,\\ y = 6 \\text{ or } x = -3,\\ y = 6$",
+              "correct": false
+            },
+            {
+              "text": "$x = \\sqrt{5},\\ y = 2 \\text{ or } x = -\\sqrt{5},\\ y = 2$",
+              "correct": true
+            },
+            {
+              "text": "$x = 1,\\ y = 2 \\text{ or } x = -1,\\ y = 2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "solutions",
+            "truth": "solve([Eq(x**2 + 2*y, 9), Eq(x**2 - y, 3)], [x, y], dict=True)"
+          },
+          "explain": "Subtracting gives $2y - (-y) = 9 - 3$, so $3y = 6$ and $y = 2$. Then $x^2 = 3 + 2 = 5$, so $x = \\pm\\sqrt{5}$, both with $y = 2$. Writing $2y - y$ gives $y = 6$ and $x = \\pm 3$; rearranging as $x^2 = 3 - y$ gives $x = \\pm 1$."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A linear and a non-linear equation: make $x$ or $y$ the subject of the linear one, substitute into the other, solve the quadratic, then find each partner from the linear equation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Give solutions as pairs, each $x$ with its own $y$. If substituting a line into a curve gives a quadratic: two distinct roots mean two pairs, a repeated root means one pair (the line is a tangent), no real roots mean they do not meet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With $x$ or $y$ in a denominator, multiply every term on both sides by the denominators' product, then reject any answer that makes a denominator $0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Products of powers (such as $x^2y = 12$ and $xy^2 = 18$, with $x, y \\neq 0$): divide one equation by the other. $x^3 = c$ has one real root; $x^2 = c$ has two, $\\pm\\sqrt{c}$, only when $c > 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two non-linear equations: add or subtract to remove a shared term such as $x^2$, or substitute $y = \\frac{c}{x}$ from $xy = c$ ($c \\neq 0$). If the result has only $x^4$, $x^2$ and number terms, solve it as a quadratic in $x^2$ and reject $x^2 < 0$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Given one solution and an unknown constant: substitute both values of the solution into the equation that contains the constant."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Finding the two $x$ values and stopping. Each $x$ needs its own $y$, so substitute every root back.",
+    "Finding the partner from the curve instead of the line. A squared term gives $\\pm$, and only one sign lies on the line; use the linear equation.",
+    "Mixing up the pairs, such as writing the larger $x$ with the smaller $y$. Write each solution as $x = \\ldots,\\ y = \\ldots$ or as a point, one at a time.",
+    "Multiplying only the fraction terms by $xy$ and leaving the other side unchanged. Every term on both sides is multiplied.",
+    "Keeping a root that can't exist, such as $x^2 = -4$ or $x = -2$ from $x^3 = 8$. Check each candidate in both original equations."
+  ],
+  "examTips": [
+    "\"Solve the simultaneous equations\" needs every pair. Show the substitution, the quadratic and its roots, then each partner value; list answers as pairs, not as all the $x$ values followed by all the $y$ values.",
+    "In a \"Show that\" part the result is given, so the marks are for the working: write the substitution, the line where you clear fractions and the rearranged equation. \"Hence\" means use that result in the next part.",
+    "On P1, leave answers exact (fractions and surds). On P2 a calculator can solve the quadratic, but still write the quadratic down; give non-exact answers to 3 significant figures unless told otherwise."
+  ],
+  "readingMinutes": 21
+}

@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.1.5",
+  "slug": "twos-complement",
+  "title": "Two's complement",
+  "level": "0478",
+  "topic": 1,
+  "summary": "Ordinary [[binary|binary]] has no minus sign. [[twos-complement|Two's complement]] fixes that by giving the leftmost [[bit|bit]] a negative place value, so one [[byte|byte]] holds every whole number from −128 to +127. Paper 1 asks you to convert both ways between [[denary|denary]] and 8-bit two's complement, for positive and negative numbers.",
+  "goals": [
+    {
+      "text": "Explain how 8-bit two's complement represents positive and negative integers, using the place value −128.",
+      "bullets": [
+        "1.1.5-1"
+      ]
+    },
+    {
+      "text": "Convert an 8-bit two's complement integer, positive or negative, to denary.",
+      "bullets": [
+        "1.1.5-1"
+      ]
+    },
+    {
+      "text": "Convert a positive or negative denary integer to 8-bit two's complement, including the flip-and-add-1 method.",
+      "bullets": [
+        "1.1.5-1"
+      ]
+    },
+    {
+      "text": "State the range of 8-bit two's complement and explain why a number outside it can't be stored.",
+      "bullets": [
+        "1.1.5-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "1.1.3",
+    "1.1.4"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "negative binary numbers",
+    "twos complement",
+    "signed binary",
+    "flip and add 1",
+    "two's complement to denary",
+    "convert negative denary to binary"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-binary-denary",
+      "prompt": "Convert the 8-bit binary number $0101\\,1010$ to denary.",
+      "hint": "Write 128, 64, 32, … above the bits and add the place values under each 1.",
+      "answer": {
+        "value": 90,
+        "tolerance": 0
+      },
+      "explain": "$64 + 16 + 8 + 2 = 90$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "64 + 16 + 8 + 2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-add-one",
+      "prompt": "Add 1 to the 8-bit binary number $0101\\,0111$.",
+      "hint": "Add from the right: $1 + 1$ is 0, carry 1.",
+      "options": [
+        {
+          "text": "$0101\\,1000_2$",
+          "correct": true
+        },
+        {
+          "text": "$0101\\,0110_2$",
+          "correct": false
+        },
+        {
+          "text": "$0101\\,0100_2$",
+          "correct": false
+        }
+      ],
+      "explain": "Each 1 on the right becomes 0 and passes its carry left, until the carry lands on a 0. Dropping the first carry gives $0101\\,0110$. Revise it in {{lesson:1.1.3}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "64 + 16 + 4 + 2 + 1 + 1",
+        "base": 2,
+        "bits": 8
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "heading": "How two's complement works",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lift's controller stores the floor number in one byte. The car park floors below the ground floor are −1 and −2, so that byte must hold negative numbers too."
+        },
+        {
+          "type": "text",
+          "text": "Ordinary [[binary|binary]] from {{lesson:1.1.1}} has no minus sign: 8 [[bit|bits]] hold only 0 to 255. [[twos-complement|Two's complement]] changes the value of one bit, so the same 8 bits can hold negative numbers as well."
+        },
+        {
+          "type": "definition",
+          "term": "two's complement",
+          "statement": "A binary system for representing positive and negative integers, in which the [[most-significant-bit|most significant bit (MSB)]] has a negative place value. In 8-bit two's complement the MSB is worth −128 and the other seven bits keep their usual values: 64, 32, 16, 8, 4, 2 and 1.",
+          "plain": "Binary with the minus sign built into the leftmost bit."
+        },
+        {
+          "type": "text",
+          "text": "The MSB tells you the sign at a glance. An MSB of 0 means the number is positive or zero, and you read it exactly like ordinary binary."
+        },
+        {
+          "type": "text",
+          "text": "An MSB of 1 means the number is negative. The −128 outweighs everything the other seven bits can add, which is at most $64 + 32 + 16 + 8 + 4 + 2 + 1 = 127$."
+        },
+        {
+          "type": "text",
+          "text": "To convert to denary, write the place values above the bits and add the ones under each 1, counting the MSB as −128."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-5-place-values",
+          "alt": "Two rows of eight cells, one above the other, lined up in columns. The top row, labelled place value, reads −128, 64, 32, 16, 8, 4, 2, 1 from left to right, and its −128 cell is highlighted. The bottom row, labelled bits, reads 1, 1, 0, 1, 0, 0, 1, 0, so each bit sits under its place value.",
+          "caption": "The 8-bit two's complement place values, with the bits of the example below."
+        },
+        {
+          "type": "example",
+          "id": "ex-1101-0010",
+          "question": "The 8-bit two's complement integer $1101\\,0010$ is stored. Convert it to denary. Show your working. [2]",
+          "steps": [
+            "Write the place values above the bits: $\\begin{array}{c|c|c|c|c|c|c|c} -128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline 1 & 1 & 0 & 1 & 0 & 0 & 1 & 0 \\end{array}$",
+            "The MSB is 1, so the number is negative.",
+            "Add the place values under each 1: $-128 + 64 + 16 + 2 = -46$.",
+            "Check: the seven bits after the MSB make $64 + 16 + 2 = 82$, and $-128 + 82 = -46$."
+          ],
+          "answer": "$1101\\,0010 = -46$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-128 + 64 + 16 + 2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "With an MSB of 0 nothing changes. $0101\\,1011$ is $64 + 16 + 8 + 2 + 1 = 91$, the same as in ordinary binary."
+        },
+        {
+          "type": "check",
+          "id": "check-1110-0101",
+          "prompt": "Convert the 8-bit two's complement integer $1110\\,0101$ to denary.",
+          "hint": "Write the place values above the bits, with −128 over the MSB, then add.",
+          "options": [
+            {
+              "text": "$-27$",
+              "correct": true
+            },
+            {
+              "text": "$229$",
+              "correct": false
+            },
+            {
+              "text": "$-26$",
+              "correct": false
+            },
+            {
+              "text": "$-101$",
+              "correct": false
+            }
+          ],
+          "explain": "$-128 + 64 + 32 + 4 + 1 = -27$. Counting the MSB as +128 gives 229. Flipping the bits without adding 1 gives $0001\\,1010 = 26$, so −26. Reading the MSB as only a minus sign gives $64 + 32 + 4 + 1 = 101$, so −101.",
+          "verify": {
+            "kind": "exact",
+            "truth": "-128 + 64 + 32 + 4 + 1"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rating",
+          "prompt": "A chess app stores each player's rating change after a game as an 8-bit two's complement integer. After one game it stores $1111\\,0110$. What was the rating change? Give a whole number with its sign.",
+          "hint": "Look at the MSB first, then add the place values.",
+          "answer": {
+            "value": -10,
+            "tolerance": 0
+          },
+          "explain": "$-128 + 64 + 32 + 16 + 4 + 2 = -10$, so the rating fell by 10. Reading the byte as ordinary binary gives 246, which ignores the MSB's negative place value.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "-128 + 64 + 32 + 16 + 4 + 2",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-denary",
+      "heading": "Denary to two's complement",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A golf app stores each hole's score against par in one byte: −2 for two under par, +1 for one over. It has to turn each [[denary|denary]] score into a bit pattern."
+        },
+        {
+          "type": "text",
+          "text": "Positive numbers. Convert as ordinary binary and write all 8 bits. The MSB must be 0: $+38 = 32 + 4 + 2$, so it is $0010\\,0110$."
+        },
+        {
+          "type": "text",
+          "text": "Negative numbers. Use flip and add 1, in three steps."
+        },
+        {
+          "type": "text",
+          "text": "1. Write the number without its minus sign as an 8-bit binary number."
+        },
+        {
+          "type": "text",
+          "text": "2. Flip every bit: each 0 becomes 1 and each 1 becomes 0."
+        },
+        {
+          "type": "text",
+          "text": "3. Add 1, carrying as in binary addition ({{lesson:1.1.3}})."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-5-flip-add-one",
+          "alt": "Three rows of eight cells, one above the other, lined up in columns. The top row, labelled +52, reads 0, 0, 1, 1, 0, 1, 0, 0. The middle row, labelled flip every bit, reads 1, 1, 0, 0, 1, 0, 1, 1. The bottom row, labelled add 1 gives −52, reads 1, 1, 0, 0, 1, 1, 0, 0, and its last three cells are highlighted because adding 1 changed them.",
+          "caption": "Flip and add 1 for −52. Adding 1 carries through the two 1s on the right."
+        },
+        {
+          "type": "example",
+          "id": "ex-minus-52",
+          "question": "Convert the denary number −52 to an 8-bit two's complement integer. Show your working. [2]",
+          "steps": [
+            "Write 52 in 8 bits: $52 = 32 + 16 + 4$, so it is $0011\\,0100$.",
+            "Flip every bit: $1100\\,1011$.",
+            "Add 1 from the right. $1 + 1 = 10$: write 0, carry 1. The next 1 plus the carry is again 0, carry 1. The 0 plus the carry is 1, and the carry stops there. The result is $1100\\,1100$.",
+            "Check with the place values: $-128 + 64 + 8 + 4 = -52$."
+          ],
+          "answer": "$-52 = 1100\\,1100_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "2**8 - 52",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "Another route for negatives. Start from −128 and work out what the other seven bits must add: $-52 = -128 + 76$, and $76 = 64 + 8 + 4$. It gives the same $1100\\,1100$, so it makes a quick check."
+        },
+        {
+          "type": "check",
+          "id": "check-minus-40",
+          "prompt": "Convert the denary number −40 to an 8-bit two's complement integer.",
+          "hint": "Write the positive number in 8 bits first, then follow the steps.",
+          "options": [
+            {
+              "text": "$1101\\,1000_2$",
+              "correct": true
+            },
+            {
+              "text": "$1101\\,0111_2$",
+              "correct": false
+            },
+            {
+              "text": "$1010\\,1000_2$",
+              "correct": false
+            },
+            {
+              "text": "$0010\\,1000_2$",
+              "correct": false
+            }
+          ],
+          "explain": "40 is $0010\\,1000$; flipped it is $1101\\,0111$; adding 1 carries through three 1s to give $1101\\,1000$, and $-128 + 64 + 16 + 8 = -40$. Stopping after the flip gives $1101\\,0111$, which is −41. Just setting the MSB gives $1010\\,1000$, which is −88.",
+          "verify": {
+            "kind": "base",
+            "truth": "2**8 - 40",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plus-86",
+          "prompt": "Convert the denary number +86 to an 8-bit two's complement integer.",
+          "hint": "Decide from the sign whether any flipping is needed.",
+          "options": [
+            {
+              "text": "$0101\\,0110_2$",
+              "correct": true
+            },
+            {
+              "text": "$1010\\,1010_2$",
+              "correct": false
+            },
+            {
+              "text": "$0011\\,0101_2$",
+              "correct": false
+            },
+            {
+              "text": "$1010\\,1100_2$",
+              "correct": false
+            }
+          ],
+          "explain": "+86 is positive, so it is ordinary binary: $64 + 16 + 4 + 2$ gives $0101\\,0110$. Flipping and adding 1 gives $1010\\,1010$, which is −86. Reading the remainders of repeated division top to bottom gives $0011\\,0101$, which is 53. Putting the padding 0 on the right gives $1010\\,1100$.",
+          "verify": {
+            "kind": "base",
+            "truth": "64 + 16 + 4 + 2",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "Flip and add 1 also works backwards. For a pattern whose MSB is 1, flip every bit and add 1, then read the result as ordinary binary. That is the size of the negative number."
+        },
+        {
+          "type": "example",
+          "id": "ex-1011-1000",
+          "question": "Use flip and add 1 to convert the 8-bit two's complement integer $1011\\,1000$ to denary. Show your working. [2]",
+          "steps": [
+            "The leftmost bit is 1, which tells you the value is below zero.",
+            "Change each 0 to a 1 and each 1 to a 0: $0100\\,0111$.",
+            "Add 1: $0100\\,0111 + 1 = 0100\\,1000$.",
+            "Read it as ordinary binary: $64 + 8 = 72$. The number is negative, so it is −72.",
+            "Check with the place values: $-128 + 32 + 16 + 8 = -72$."
+          ],
+          "answer": "$1011\\,1000 = -72$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "-(64 + 8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "heading": "Range and limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[byte|byte]] has $2^8 = 256$ bit patterns. Ordinary binary uses them for 0 to 255. Two's complement shares them out: 128 patterns for the negatives and 128 for zero and the positives."
+        },
+        {
+          "type": "text",
+          "text": "The smallest number is $1000\\,0000 = -128$: the MSB alone. The largest is $0111\\,1111 = +127$: every bit except the MSB. So 8-bit two's complement holds −128 to +127."
+        },
+        {
+          "type": "text",
+          "text": "A number outside this range can't be stored in 8-bit two's complement: it needs more bits."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-140",
+          "question": "A shop's stock system stores each day's change in the number of umbrellas in stock as an 8-bit two's complement integer. On a rainy day a delivery adds 140 umbrellas. Explain why the change of +140 cannot be stored. [2]",
+          "steps": [
+            "The largest number 8-bit two's complement can hold is +127 ($0111\\,1111$), and +140 is greater than that.",
+            "Writing 140 would need the MSB set to 1, but the MSB is worth −128, so the pattern would stand for a negative number."
+          ],
+          "answer": "The largest number 8-bit two's complement can hold is +127, which is $0111\\,1111$. +140 is greater than +127. Storing it would need the most significant bit to be 1, but an MSB of 1 is worth −128, so the pattern would represent a negative number.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "largest value is +127; 140 needs the MSB, which has place value -128 and makes the number negative",
+            "requires": [
+              "127",
+              [
+                "most significant bit",
+                "MSB"
+              ],
+              "negative"
+            ],
+            "forbids": [
+              "255"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-plus-130",
+          "prompt": "A savings app stores each week's change in a child's savings, in pence, as an 8-bit two's complement integer. A gift of +130 pence is written into it as the ordinary 8-bit binary for 130. What denary value does the app read back?",
+          "hint": "Convert 130 to 8 bits, then read that pattern as two's complement.",
+          "options": [
+            {
+              "text": "$-126$",
+              "correct": true
+            },
+            {
+              "text": "$+130$",
+              "correct": false
+            },
+            {
+              "text": "$-2$",
+              "correct": false
+            },
+            {
+              "text": "$-125$",
+              "correct": false
+            }
+          ],
+          "explain": "130 is $1000\\,0010$, so the app reads $-128 + 2 = -126$: +130 is above +127, and its MSB of 1 counts as −128. Reading the MSB as only a minus sign gives −2. Flipping to $0111\\,1101$ without adding 1 gives −125.",
+          "verify": {
+            "kind": "exact",
+            "truth": "130 - 2**8"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-all-ones",
+          "prompt": "What denary value does $1111\\,1111$ represent in 8-bit two's complement?",
+          "hint": "Add the place values, with −128 for the MSB.",
+          "options": [
+            {
+              "text": "$-1$",
+              "correct": true
+            },
+            {
+              "text": "$255$",
+              "correct": false
+            },
+            {
+              "text": "$-127$",
+              "correct": false
+            },
+            {
+              "text": "$-128$",
+              "correct": false
+            }
+          ],
+          "explain": "$-128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1$. Read as ordinary binary it is 255. Reading the MSB as just a minus sign gives −127. The most negative number is $1000\\,0000$, not all 1s.",
+          "verify": {
+            "kind": "exact",
+            "truth": "-128 + 127"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "8-bit two's complement place values: −128 for the MSB, then 64, 32, 16, 8, 4, 2, 1. To convert to denary, add the place values under each 1."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Negative denary to 8-bit two's complement: write the number without its minus sign in 8-bit binary, flip every bit, then add 1. Positive numbers are ordinary 8-bit binary with an MSB of 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In 8-bit two's complement, an MSB of 0 means the number is positive or zero, and an MSB of 1 means it is negative."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "8-bit two's complement holds −128 ($1000\\,0000$) to +127 ($0111\\,1111$). A number outside that range can't be stored in 8-bit two's complement."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Flipping the bits but not adding 1. For −52 the flipped pattern $1100\\,1011$ is only halfway: add 1 to get $1100\\,1100$.",
+    "Losing a carry when you add 1. If the flipped pattern ends in 1s, each becomes 0 and the carry moves left until it reaches a 0.",
+    "Writing fewer than 8 bits. +38 is $0010\\,0110$, not 100110: in two's complement the leading 0 is what makes it positive.",
+    "Counting the MSB as +128. $1101\\,0010$ is −46, not 210, because the MSB is worth −128.",
+    "Flipping a positive number. Only negative numbers are flipped and have 1 added; a positive number is ordinary binary with an MSB of 0.",
+    "Just setting the MSB to 1 on the positive pattern. That isn't two's complement: $1011\\,0100$ is −76, not −52."
+  ],
+  "examTips": [
+    "When a Paper 1 conversion says \"Show all your working\", write each stage: the 8-bit positive pattern, the flipped pattern and the result of adding 1, or the place-value sum with −128.",
+    "Check every conversion the other way. Adding the place values with −128 for the MSB takes seconds and catches a missed +1 or a lost carry.",
+    "Give a binary answer as all 8 bits and a negative denary answer with its minus sign."
+  ],
+  "readingMinutes": 15
+}

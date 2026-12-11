@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img" aria-labelledby="t">
+  <title id="t">Magnified view, not to scale, of the end of one bronchiole opening into a bunch of seven alveoli. A capillary winds over the alveoli. Blood enters it at the lower left, coloured blue because it is deoxygenated, and leaves at the right, coloured red because it is now oxygenated. Labels: bronchiole, alveolus, capillary, blood in, blood out.</title>
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--t1-ink)"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--t5-ink)"/></marker>
+  </defs>
+  <!-- bronchiole -->
+  <path d="M60 40 L205 150" stroke="var(--muted)" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <!-- alveoli -->
+  <g fill="var(--t3-ink)" fill-opacity="0.18" stroke="currentColor" stroke-width="1.4">
+    <circle cx="230" cy="160" r="34"/>
+    <circle cx="285" cy="150" r="34"/>
+    <circle cx="205" cy="215" r="34"/>
+    <circle cx="262" cy="212" r="34"/>
+    <circle cx="318" cy="200" r="34"/>
+    <circle cx="240" cy="268" r="34"/>
+    <circle cx="298" cy="262" r="34"/>
+  </g>
+  <!-- capillary: blue (deoxygenated) in, red (oxygenated) out -->
+  <path d="M30 300 C100 300 150 270 185 250 C215 233 235 186 262 182" stroke="var(--t1-ink)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M262 182 C290 178 300 236 330 232 C360 228 380 190 420 180 L515 180" stroke="var(--t5-ink)" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#ar)"/>
+  <path d="M14 300 L26 300" stroke="var(--t1-ink)" stroke-width="3" marker-end="url(#ab)"/>
+  <!-- leader lines -->
+  <g fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M135 97 L225 55"/>
+    <path d="M350 190 L440 110"/>
+    <path d="M121 287 L160 318"/>
+  </g>
+  <g font-family="inherit" font-size="15" fill="currentColor">
+    <text x="230" y="58">bronchiole</text>
+    <text x="445" y="112">alveolus</text>
+    <text x="165" y="328">capillary</text>
+    <text x="14" y="328">blood in</text>
+    <text x="545" y="210" text-anchor="end">blood out</text>
+  </g>
+</svg>

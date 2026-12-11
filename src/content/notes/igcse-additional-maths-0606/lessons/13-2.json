@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "13.2",
+  "slug": "position-vectors-and-unit-vectors",
+  "title": "Position vectors and unit vectors",
+  "level": "0606",
+  "topic": 13,
+  "summary": "A [[position-vector|position vector]] ties a point to the origin: the position vector of $A$ is $\\overrightarrow{OA} = \\mathbf{a}$. With position vectors you find the [[vector|vector]] between two points, $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$, and points part-way along a line. A [[unit-vector|unit vector]] has length 1: divide a vector by its length to get one, then scale it to any length you need.",
+  "goals": [
+    {
+      "text": "Write the position vector of a point relative to an origin, and find the vector between two points as $\\mathbf{b} - \\mathbf{a}$.",
+      "bullets": [
+        "13.2-s1"
+      ]
+    },
+    {
+      "text": "Find a point from a known point and a vector, including the missing corner of a parallelogram.",
+      "bullets": [
+        "13.2-s1"
+      ]
+    },
+    {
+      "text": "Find the position vector of the midpoint of a line, or of a point that divides it in a given ratio.",
+      "bullets": [
+        "13.2-s1"
+      ]
+    },
+    {
+      "text": "Divide a vector $\\mathbf{a}$ by its length to get a unit vector pointing the same way, $\\frac{\\mathbf{a}}{|\\mathbf{a}|}$, then scale it to any given length.",
+      "bullets": [
+        "13.2-s1",
+        "13.2-n1"
+      ]
+    },
+    {
+      "text": "Find an unknown [[component|component]] from a given distance between two points.",
+      "bullets": [
+        "13.2-s1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "13.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "position vector",
+    "unit vector",
+    "vector AB from position vectors",
+    "magnitude of a vector",
+    "point dividing a line in a ratio",
+    "vector of given length in a direction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-reverse",
+      "prompt": "Given that $\\overrightarrow{KL} = \\begin{pmatrix}-4\\\\9\\end{pmatrix}$, which is $\\overrightarrow{LK}$?",
+      "hint": "Compare where $\\overrightarrow{LK}$ starts and ends with $\\overrightarrow{KL}$, then match each number to $\\mathbf{i}$ or $\\mathbf{j}$.",
+      "options": [
+        {
+          "text": "$-4\\mathbf{i} + 9\\mathbf{j}$",
+          "correct": false
+        },
+        {
+          "text": "$4\\mathbf{i} - 9\\mathbf{j}$",
+          "correct": true
+        },
+        {
+          "text": "$9\\mathbf{i} - 4\\mathbf{j}$",
+          "correct": false
+        },
+        {
+          "text": "$-9\\mathbf{i} + 4\\mathbf{j}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\overrightarrow{LK} = -\\overrightarrow{KL} = \\begin{pmatrix}4\\\\-9\\end{pmatrix} = 4\\mathbf{i} - 9\\mathbf{j}$. $-4\\mathbf{i} + 9\\mathbf{j}$ forgets to reverse. $-9\\mathbf{i} + 4\\mathbf{j}$ reverses but reads the bottom number as the $\\mathbf{i}$ part. Revise it in {{lesson:13.1}}."
+    },
+    {
+      "type": "check",
+      "id": "before-surd",
+      "prompt": "Write $\\sqrt{8^2 + (-4)^2}$ as a surd in its simplest form.",
+      "hint": "Square each number, add, then take out the largest square factor.",
+      "options": [
+        {
+          "text": "$4\\sqrt{3}$",
+          "correct": false
+        },
+        {
+          "text": "$12$",
+          "correct": false
+        },
+        {
+          "text": "$4\\sqrt{5}$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "sqrt(8**2 + (-4)**2)"
+      },
+      "explain": "$8^2 + (-4)^2 = 64 + 16 = 80 = 16 \\times 5$, so the root is $4\\sqrt{5}$. $4\\sqrt{3}$ squares $-4$ as $-16$. $12$ takes the two roots separately, but $\\sqrt{64 + 16} \\neq \\sqrt{64} + \\sqrt{16}$. Pythagoras and surds come from IGCSE Mathematics."
+    }
+  ],
+  "sections": [
+    {
+      "id": "position",
+      "heading": "Position vectors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A point is a place, and a [[vector|vector]] is a move. A [[position-vector|position vector]] joins the two: it is the move from a fixed origin $O$ to the point."
+        },
+        {
+          "type": "definition",
+          "term": "position vector",
+          "statement": "Measured from an origin $O$, a point $A$ has position vector $\\overrightarrow{OA}$, usually written $\\mathbf{a}$. When $O$ is the origin of the axes, the point $(x, y)$ has position vector $x\\mathbf{i} + y\\mathbf{j} = \\begin{pmatrix}x\\\\y\\end{pmatrix}$.",
+          "plain": "The arrow from the origin to the point: its components are the point's coordinates."
+        },
+        {
+          "type": "text",
+          "text": "So the point $(-5, 2)$ has position vector $-5\\mathbf{i} + 2\\mathbf{j}$. The numbers are the same, but now they describe a move: 5 left and 2 up from $O$. Papers say “relative to an origin $O$” to tell you where these arrows start."
+        },
+        {
+          "type": "text",
+          "text": "To get from $A$ to $B$, go back from $A$ to $O$, then out to $B$: $\\overrightarrow{AB} = \\overrightarrow{AO} + \\overrightarrow{OB} = -\\mathbf{a} + \\mathbf{b}$."
+        },
+        {
+          "type": "result",
+          "statement": "$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$: the position vector of the end minus the position vector of the start.",
+          "why": "The route $A \\to O \\to B$ is $-\\mathbf{a}$ and then $+\\mathbf{b}$. It is “end minus start” for coordinates, written with vectors."
+        },
+        {
+          "type": "figure",
+          "id": "13-2-position-vectors",
+          "alt": "Axes with origin O. Point A is at (−5, 2) and point B is at (4, −3). A blue arrow from O to A is labelled a, an orange arrow from O to B is labelled b, and a green arrow from A to B is labelled b − a, the vector AB.",
+          "caption": "$\\overrightarrow{AB}$ goes back along $\\mathbf{a}$ to $O$, then out along $\\mathbf{b}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-ab",
+          "question": "With $O$ as the origin, the points $A$ and $B$ have position vectors $\\mathbf{a} = -5\\mathbf{i} + 2\\mathbf{j}$ and $\\mathbf{b} = 4\\mathbf{i} - 3\\mathbf{j}$, as in the figure. (a) Find $\\overrightarrow{AB}$. (b) The point $D$ is such that $\\overrightarrow{BD} = -2\\mathbf{i} + 7\\mathbf{j}$. Find the position vector of $D$.",
+          "steps": [
+            "(a) End minus start: $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a} = (4\\mathbf{i} - 3\\mathbf{j}) - (-5\\mathbf{i} + 2\\mathbf{j})$.",
+            "Subtract the $\\mathbf{i}$ parts and the $\\mathbf{j}$ parts separately: $4 - (-5) = 9$ and $-3 - 2 = -5$. So $\\overrightarrow{AB} = 9\\mathbf{i} - 5\\mathbf{j}$.",
+            "Check on the figure: from $A(-5, 2)$ to $B(4, -3)$ is 9 right and 5 down.",
+            "(b) Go from $O$ to $B$, then on to $D$: $\\overrightarrow{OD} = \\overrightarrow{OB} + \\overrightarrow{BD}$.",
+            "$\\overrightarrow{OD} = (4\\mathbf{i} - 3\\mathbf{j}) + (-2\\mathbf{i} + 7\\mathbf{j}) = 2\\mathbf{i} + 4\\mathbf{j}$, so $D$ is the point $(2, 4)$."
+          ],
+          "answer": "(a) $\\overrightarrow{AB} = 9\\mathbf{i} - 5\\mathbf{j}$ (b) $\\overrightarrow{OD} = 2\\mathbf{i} + 4\\mathbf{j}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing $\\overrightarrow{AB} = \\mathbf{a} - \\mathbf{b}$. That is $\\overrightarrow{BA}$, the reverse. Say “end minus start”, and check one component against a quick sketch."
+        },
+        {
+          "type": "text",
+          "text": "The same idea finds a missing corner. In a parallelogram, opposite sides traced the same way are equal vectors ({{lesson:13.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallelogram",
+          "question": "$ABCD$ is a parallelogram, with its vertices in that order. With $O$ as the origin, the position vectors of $A$, $B$ and $C$ are $\\begin{pmatrix}-1\\\\-3\\end{pmatrix}$, $\\begin{pmatrix}6\\\\-1\\end{pmatrix}$ and $\\begin{pmatrix}4\\\\5\\end{pmatrix}$. Find the position vector of $D$.",
+          "steps": [
+            "Sketch $ABCD$ in order round the shape. Side $AD$ is opposite $BC$, and both run the same way, so $\\overrightarrow{AD} = \\overrightarrow{BC}$.",
+            "$\\overrightarrow{BC} = \\mathbf{c} - \\mathbf{b} = \\begin{pmatrix}4 - 6\\\\5 - (-1)\\end{pmatrix} = \\begin{pmatrix}-2\\\\6\\end{pmatrix}$.",
+            "Start at $A$ and make the same move: $\\overrightarrow{OD} = \\mathbf{a} + \\overrightarrow{AD} = \\begin{pmatrix}-1 + (-2)\\\\-3 + 6\\end{pmatrix} = \\begin{pmatrix}-3\\\\3\\end{pmatrix}$.",
+            "Check the other pair of sides: $\\overrightarrow{DC} = \\begin{pmatrix}4 - (-3)\\\\5 - 3\\end{pmatrix} = \\begin{pmatrix}7\\\\2\\end{pmatrix}$ and $\\overrightarrow{AB} = \\begin{pmatrix}6 - (-1)\\\\-1 - (-3)\\end{pmatrix} = \\begin{pmatrix}7\\\\2\\end{pmatrix}$. They match."
+          ],
+          "answer": "$\\overrightarrow{OD} = \\begin{pmatrix}-3\\\\3\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-parallelogram-l",
+          "prompt": "$KLMN$ is a parallelogram, with its vertices in that order. With $O$ as the origin, the position vectors of $K$, $M$ and $N$ are $2\\mathbf{i} + 5\\mathbf{j}$, $9\\mathbf{i} - \\mathbf{j}$ and $-3\\mathbf{i} + \\mathbf{j}$. Find the position vector of $L$.",
+          "hint": "Sketch $KLMN$ in order and find the side that runs parallel to $KL$, the same way. Then make that move from $K$.",
+          "options": [
+            {
+              "text": "$-10\\mathbf{i} + 7\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$4\\mathbf{i} - 5\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$14\\mathbf{i} + 3\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$14\\mathbf{i} + 5\\mathbf{j}$",
+              "correct": false
+            }
+          ],
+          "explain": "$KL$ is opposite $NM$ and runs the same way, so $\\overrightarrow{KL} = \\overrightarrow{NM} = \\mathbf{m} - \\mathbf{n} = 12\\mathbf{i} - 2\\mathbf{j}$. Then $\\mathbf{l} = \\mathbf{k} + \\overrightarrow{NM} = 14\\mathbf{i} + 3\\mathbf{j}$. Check: $\\overrightarrow{LM} = -5\\mathbf{i} - 4\\mathbf{j} = \\overrightarrow{KN}$. $-10\\mathbf{i} + 7\\mathbf{j}$ uses $\\overrightarrow{MN}$, the wrong way. $4\\mathbf{i} - 5\\mathbf{j}$ takes the diagonal $KM$ as a side, using $\\overrightarrow{NL} = \\overrightarrow{KM}$. $14\\mathbf{i} + 5\\mathbf{j}$ works out the $\\mathbf{j}$ part of $\\overrightarrow{NM}$ as $-1 + 1$."
+        }
+      ]
+    },
+    {
+      "id": "on-a-line",
+      "heading": "Points on a line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To reach a point part-way along a line, start at one end and travel a fraction of the vector along the line."
+        },
+        {
+          "type": "text",
+          "text": "Say $P$ lies on the line segment $AB$ with $AP : PB = m : n$. Cut $AB$ into $m + n$ equal parts. $P$ is $m$ parts from $A$, so $\\overrightarrow{AP} = \\frac{m}{m + n}\\overrightarrow{AB}$, and its position vector is:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\mathbf{p} = \\mathbf{a} + \\frac{m}{m + n}(\\mathbf{b} - \\mathbf{a})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For the midpoint, $m = n = 1$: $\\mathbf{a} + \\frac{1}{2}(\\mathbf{b} - \\mathbf{a}) = \\frac{1}{2}(\\mathbf{a} + \\mathbf{b})$. The midpoint's position vector is the average of the two ends."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading the ratio as a fraction. $AP : PB = 1 : 3$ makes $1 + 3 = 4$ parts, so $P$ is $\\frac{1}{4}$ of the way from $A$, not $\\frac{1}{3}$."
+        },
+        {
+          "type": "figure",
+          "id": "13-2-ratio-point",
+          "alt": "Line segment from A at (−7, 5) down to B at (8, −5), marked off into five equal parts by small ticks. Point P at (−1, 1) sits at the second tick from A, so AP is 2 parts and PB is 3 parts: AP : PB = 2 : 3.",
+          "caption": "Five equal parts: $P$ is 2 of them from $A$."
+        },
+        {
+          "type": "example",
+          "id": "ex-ratio",
+          "question": "With $O$ as the origin, the points $A$ and $B$ have position vectors $\\begin{pmatrix}-7\\\\5\\end{pmatrix}$ and $\\begin{pmatrix}8\\\\-5\\end{pmatrix}$. The point $P$ lies on $AB$ with $AP : PB = 2 : 3$. Show that the position vector of $P$ is $\\begin{pmatrix}-1\\\\1\\end{pmatrix}$.",
+          "steps": [
+            "Find the vector along the line: $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a} = \\begin{pmatrix}8 - (-7)\\\\-5 - 5\\end{pmatrix} = \\begin{pmatrix}15\\\\-10\\end{pmatrix}$.",
+            "There are $2 + 3 = 5$ equal parts, and $P$ is 2 of them from $A$. So $\\overrightarrow{AP} = \\frac{2}{5}\\overrightarrow{AB} = \\begin{pmatrix}6\\\\-4\\end{pmatrix}$.",
+            "Start at $A$: $\\overrightarrow{OP} = \\mathbf{a} + \\overrightarrow{AP} = \\begin{pmatrix}-7 + 6\\\\5 + (-4)\\end{pmatrix} = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$, as required.",
+            "Check from the other end. $P$ is $\\frac{3}{5}$ of the way from $B$ back to $A$: $\\begin{pmatrix}8\\\\-5\\end{pmatrix} + \\frac{3}{5}\\begin{pmatrix}-15\\\\10\\end{pmatrix} = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$ too."
+          ],
+          "answer": "$\\overrightarrow{OP} = \\begin{pmatrix}-1\\\\1\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-midpoint-reverse",
+          "prompt": "With $O$ as the origin, the point $P$ has position vector $\\begin{pmatrix}6\\\\-1\\end{pmatrix}$. The midpoint of $PQ$ has position vector $\\begin{pmatrix}2\\\\3\\end{pmatrix}$. Find the position vector of $Q$.",
+          "hint": "Write the midpoint's position vector in terms of $\\mathbf{p}$ and $\\mathbf{q}$, then solve for $\\mathbf{q}$.",
+          "options": [
+            {
+              "text": "$\\begin{pmatrix}4\\\\1\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}-4\\\\4\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}10\\\\-5\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}-2\\\\7\\end{pmatrix}$",
+              "correct": true
+            }
+          ],
+          "explain": "$\\mathbf{m} = \\frac{1}{2}(\\mathbf{p} + \\mathbf{q})$, so $\\mathbf{q} = 2\\mathbf{m} - \\mathbf{p} = \\begin{pmatrix}4 - 6\\\\6 - (-1)\\end{pmatrix} = \\begin{pmatrix}-2\\\\7\\end{pmatrix}$. $\\begin{pmatrix}4\\\\1\\end{pmatrix}$ is the midpoint of $P$ and $M$, not the far end. $\\begin{pmatrix}-4\\\\4\\end{pmatrix}$ is $\\overrightarrow{PM}$, a move rather than a position. $\\begin{pmatrix}10\\\\-5\\end{pmatrix}$ is $2\\mathbf{p} - \\mathbf{m}$, a point on the wrong side of $P$."
+        },
+        {
+          "type": "check",
+          "id": "check-ratio-from-b",
+          "prompt": "With $O$ as the origin, the points $A$ and $B$ have position vectors $\\begin{pmatrix}7\\\\-4\\end{pmatrix}$ and $\\begin{pmatrix}-3\\\\11\\end{pmatrix}$. The point $Q$ lies on $AB$ with $BQ : QA = 1 : 4$. Find the position vector of $Q$.",
+          "hint": "Sketch the line and mark the parts in the order the ratio names the letters.",
+          "options": [
+            {
+              "text": "$\\begin{pmatrix}5\\\\-1\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}-1\\\\8\\end{pmatrix}$",
+              "correct": true
+            },
+            {
+              "text": "$\\begin{pmatrix}-0.5\\\\7.25\\end{pmatrix}$",
+              "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}4.5\\\\-0.25\\end{pmatrix}$",
+              "correct": false
+            }
+          ],
+          "explain": "There are 5 parts, and $Q$ is 1 part from $B$. $\\overrightarrow{BA} = \\begin{pmatrix}10\\\\-15\\end{pmatrix}$, so $\\mathbf{q} = \\mathbf{b} + \\frac{1}{5}\\overrightarrow{BA} = \\begin{pmatrix}-1\\\\8\\end{pmatrix}$. $\\begin{pmatrix}5\\\\-1\\end{pmatrix}$ measures the 1 part from $A$ instead. $\\begin{pmatrix}-0.5\\\\7.25\\end{pmatrix}$ reads $1 : 4$ as $\\frac{1}{4}$ of the way from $B$, and $\\begin{pmatrix}4.5\\\\-0.25\\end{pmatrix}$ takes $\\frac{1}{4}$ of the way from $A$."
+        }
+      ]
+    },
+    {
+      "id": "unit",
+      "heading": "Magnitude and unit vectors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[magnitude|magnitude]] of a vector is its length. The vector $x\\mathbf{i} + y\\mathbf{j}$ is the hypotenuse of a right-angled triangle with sides $|x|$ and $|y|$, so Pythagoras gives its length."
+        },
+        {
+          "type": "definition",
+          "term": "magnitude",
+          "statement": "The magnitude of $\\mathbf{a} = x\\mathbf{i} + y\\mathbf{j}$ is $|\\mathbf{a}| = \\sqrt{x^2 + y^2}$. It is never negative, and it is 0 only for the zero vector.",
+          "plain": "How long the arrow is, whichever way it points."
+        },
+        {
+          "type": "text",
+          "text": "The bars are the [[modulus|modulus]] from {{lesson:1.4}}: size without direction. With position vectors, the distance between $A$ and $B$ is $|\\overrightarrow{AB}| = |\\mathbf{b} - \\mathbf{a}|$. Magnitudes in longer problems are in {{lesson:13.3}}."
+        },
+        {
+          "type": "check",
+          "id": "check-distance",
+          "prompt": "With $O$ as the origin, the points $C$ and $D$ have position vectors $-\\mathbf{i} + 6\\mathbf{j}$ and $3\\mathbf{i} - \\mathbf{j}$. Find the distance $CD$, correct to 3 significant figures.",
+          "hint": "Find $\\overrightarrow{CD}$ first, then its length.",
+          "answer": {
+            "value": 8.06,
+            "tolerance": 0
+          },
+          "verify": {
+            "kind": "numeric",
+            "truth": "sqrt((3 - (-1))**2 + (-1 - 6)**2)",
+            "sf": 3
+          },
+          "explain": "$\\overrightarrow{CD} = (3 - (-1))\\mathbf{i} + (-1 - 6)\\mathbf{j} = 4\\mathbf{i} - 7\\mathbf{j}$. So $CD = \\sqrt{4^2 + (-7)^2} = \\sqrt{65} \\approx 8.06$. Squaring $-7$ gives $+49$: a square is never negative."
+        },
+        {
+          "type": "text",
+          "text": "A [[unit-vector|unit vector]] is a vector of magnitude 1, such as $\\mathbf{i}$ or $\\mathbf{j}$. To make one that points along $\\mathbf{a}$, divide $\\mathbf{a}$ by its own length. The direction stays the same and the length becomes 1."
+        },
+        {
+          "type": "definition",
+          "term": "unit vector",
+          "statement": "A unit vector has magnitude 1. For any non-zero vector $\\mathbf{a}$, the unit vector pointing the same way as $\\mathbf{a}$ is $\\frac{\\mathbf{a}}{|\\mathbf{a}|}$.",
+          "plain": "The same arrow, shrunk or stretched to length 1 without turning it."
+        },
+        {
+          "type": "example",
+          "id": "ex-unit",
+          "question": "With $O$ as the origin, the points $A$ and $B$ have position vectors $\\begin{pmatrix}7\\\\2\\end{pmatrix}$ and $\\begin{pmatrix}1\\\\6\\end{pmatrix}$. Find the exact unit vector in the direction of $\\overrightarrow{AB}$.",
+          "steps": [
+            "$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a} = \\begin{pmatrix}1 - 7\\\\6 - 2\\end{pmatrix} = \\begin{pmatrix}-6\\\\4\\end{pmatrix}$.",
+            "Its magnitude: $|\\overrightarrow{AB}| = \\sqrt{(-6)^2 + 4^2} = \\sqrt{52}$. Simplify the surd: $\\sqrt{52} = \\sqrt{4 \\times 13} = 2\\sqrt{13}$.",
+            "Divide by the magnitude: $\\frac{1}{2\\sqrt{13}}\\begin{pmatrix}-6\\\\4\\end{pmatrix} = \\frac{1}{\\sqrt{13}}\\begin{pmatrix}-3\\\\2\\end{pmatrix}$.",
+            "Check that its length is 1: $\\frac{1}{\\sqrt{13}}\\sqrt{(-3)^2 + 2^2} = \\frac{\\sqrt{13}}{\\sqrt{13}} = 1$."
+          ],
+          "answer": "$\\frac{1}{\\sqrt{13}}\\begin{pmatrix}-3\\\\2\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "examTip",
+          "text": "Without a calculator (P1), leave the magnitude as a surd: $\\frac{1}{\\sqrt{13}}\\begin{pmatrix}-3\\\\2\\end{pmatrix}$ is exact, but decimals are not. $\\frac{1}{2\\sqrt{13}}\\begin{pmatrix}-6\\\\4\\end{pmatrix}$ is the same vector, not simplified."
+        },
+        {
+          "type": "check",
+          "id": "check-unit-qp",
+          "prompt": "With $O$ as the origin, the points $P$ and $Q$ have position vectors $4\\mathbf{i} - 5\\mathbf{j}$ and $6\\mathbf{i} - 11\\mathbf{j}$. Which is the unit vector that points along $\\overrightarrow{QP}$?",
+          "hint": "Find the vector from $Q$ to $P$, then divide it by its magnitude, simplifying the surd.",
+          "options": [
+            {
+              "text": "$\\frac{1}{\\sqrt{10}}(\\mathbf{i} - 3\\mathbf{j})$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{\\sqrt{10}}(-2\\mathbf{i} + 6\\mathbf{j})$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{1}{\\sqrt{10}}(-\\mathbf{i} + 3\\mathbf{j})$",
+              "correct": true
+            },
+            {
+              "text": "$\\frac{1}{20}(-\\mathbf{i} + 3\\mathbf{j})$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\overrightarrow{QP} = \\mathbf{p} - \\mathbf{q} = -2\\mathbf{i} + 6\\mathbf{j}$, with magnitude $\\sqrt{4 + 36} = \\sqrt{40} = 2\\sqrt{10}$. Dividing gives $\\frac{1}{\\sqrt{10}}(-\\mathbf{i} + 3\\mathbf{j})$. $\\frac{1}{\\sqrt{10}}(\\mathbf{i} - 3\\mathbf{j})$ points from $P$ to $Q$. $\\frac{1}{\\sqrt{10}}(-2\\mathbf{i} + 6\\mathbf{j})$ has length 2: the 2 of $2\\sqrt{10}$ was dropped. $\\frac{1}{20}(-\\mathbf{i} + 3\\mathbf{j})$ divides by 40, forgetting the square root."
+        },
+        {
+          "type": "text",
+          "text": "A unit vector is a pure direction, so it scales to any length. For $k > 0$, the vector of magnitude $k$ in the direction of $\\mathbf{a}$ is $k\\frac{\\mathbf{a}}{|\\mathbf{a}|}$. A speed in a given direction works the same way ({{lesson:13.4}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-drone",
+          "question": "Distances are in metres. With $O$ as the origin, a drone starts at the point with position vector $4\\mathbf{i} + 6\\mathbf{j}$. It flies 35 m in a straight line in the direction of $-9\\mathbf{i} + 12\\mathbf{j}$, and stops at $C$. Find the position vector of $C$.",
+          "steps": [
+            "The magnitude of the direction vector: $|-9\\mathbf{i} + 12\\mathbf{j}| = \\sqrt{81 + 144} = \\sqrt{225} = 15$.",
+            "The unit vector in that direction: $\\frac{1}{15}(-9\\mathbf{i} + 12\\mathbf{j}) = -\\frac{3}{5}\\mathbf{i} + \\frac{4}{5}\\mathbf{j}$.",
+            "The move is 35 m along it: $35\\left(-\\frac{3}{5}\\mathbf{i} + \\frac{4}{5}\\mathbf{j}\\right) = -21\\mathbf{i} + 28\\mathbf{j}$. Check its length: $\\sqrt{21^2 + 28^2} = \\sqrt{1225} = 35$.",
+            "Add the move to the start: $\\overrightarrow{OC} = (4\\mathbf{i} + 6\\mathbf{j}) + (-21\\mathbf{i} + 28\\mathbf{j}) = -17\\mathbf{i} + 34\\mathbf{j}$."
+          ],
+          "answer": "$\\overrightarrow{OC} = -17\\mathbf{i} + 34\\mathbf{j}$",
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying the direction vector by the distance straight away. $35(-9\\mathbf{i} + 12\\mathbf{j})$ has length $35 \\times 15$, not 35. Divide by the direction vector's own magnitude first."
+        },
+        {
+          "type": "check",
+          "id": "check-scale-ac",
+          "prompt": "With $O$ as the origin, the points $A$ and $C$ have position vectors $-5\\mathbf{i} + \\mathbf{j}$ and $15\\mathbf{i} - 14\\mathbf{j}$. The point $B$ lies on $AC$ with $AB = 10$. Find the position vector of $B$.",
+          "hint": "Turn $\\overrightarrow{AC}$ into a vector of length 10, then add it on at the right point.",
+          "options": [
+            {
+              "text": "$8\\mathbf{i} - 6\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$3\\mathbf{i} - 5\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$195\\mathbf{i} - 149\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$7\\mathbf{i} - 8\\mathbf{j}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\overrightarrow{AC} = 20\\mathbf{i} - 15\\mathbf{j}$, of length $\\sqrt{400 + 225} = 25$. The move of length 10 is $\\frac{10}{25}(20\\mathbf{i} - 15\\mathbf{j}) = 8\\mathbf{i} - 6\\mathbf{j}$, so $\\mathbf{b} = \\mathbf{a} + 8\\mathbf{i} - 6\\mathbf{j} = 3\\mathbf{i} - 5\\mathbf{j}$. $8\\mathbf{i} - 6\\mathbf{j}$ is the move, not the position. $7\\mathbf{i} - 8\\mathbf{j}$ measures the 10 back from $C$. $195\\mathbf{i} - 149\\mathbf{j}$ multiplies $\\overrightarrow{AC}$ by 10 without dividing by 25."
+        },
+        {
+          "type": "text",
+          "text": "Papers also run this backwards: they give a distance and ask for an unknown component. Write $|\\overrightarrow{AB}|^2$ in terms of the unknown and solve. Squaring can give two answers, and both count unless the question rules one out."
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse-k",
+          "question": "With $O$ as the origin, the points $A$ and $B$ have position vectors $3\\mathbf{i} - \\mathbf{j}$ and $k\\mathbf{i} + 5\\mathbf{j}$, where $k$ is a constant. The distance $AB$ is 10. Find the possible values of $k$.",
+          "steps": [
+            "$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a} = (k - 3)\\mathbf{i} + (5 - (-1))\\mathbf{j} = (k - 3)\\mathbf{i} + 6\\mathbf{j}$.",
+            "Set the magnitude equal to 10 and square both sides: $(k - 3)^2 + 6^2 = 100$.",
+            "So $(k - 3)^2 = 64$, which gives $k - 3 = 8$ or $k - 3 = -8$.",
+            "Hence $k = 11$ or $k = -5$. Check $k = -5$: $\\overrightarrow{AB} = -8\\mathbf{i} + 6\\mathbf{j}$, of length $\\sqrt{64 + 36} = 10$."
+          ],
+          "answer": "$k = -5 \\text{ or } k = 11$",
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Measured from an origin $O$, a point $A$ has position vector $\\mathbf{a} = \\overrightarrow{OA}$. When $O$ is the origin of the axes, the point $(x, y)$ has position vector $x\\mathbf{i} + y\\mathbf{j}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For points $A$ and $B$ with position vectors $\\mathbf{a}$ and $\\mathbf{b}$: $\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$ (end minus start), and the distance $AB$ is $|\\mathbf{b} - \\mathbf{a}|$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If $P$ lies on the line segment $AB$ with $AP : PB = m : n$, then $\\mathbf{p} = \\mathbf{a} + \\frac{m}{m + n}(\\mathbf{b} - \\mathbf{a})$. The midpoint of $AB$ has position vector $\\frac{1}{2}(\\mathbf{a} + \\mathbf{b})$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The magnitude (length) of the vector $x\\mathbf{i} + y\\mathbf{j}$ is $\\sqrt{x^2 + y^2}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For a non-zero vector $\\mathbf{a}$, the unit vector pointing the same way is $\\frac{\\mathbf{a}}{|\\mathbf{a}|}$, and the vector of magnitude $k$ (with $k > 0$) in that direction is $k\\frac{\\mathbf{a}}{|\\mathbf{a}|}$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Subtracting the wrong way round: $\\mathbf{a} - \\mathbf{b}$ is $\\overrightarrow{BA}$, not $\\overrightarrow{AB}$. The vector from a point is the end's position vector minus the start's.",
+    "Turning a ratio straight into a fraction. $AC : CB = 3 : 2$ puts $C$ at $\\frac{3}{5}$ of the way from $A$, because the line has $3 + 2$ parts. Read which letter each number belongs to before you start.",
+    "Scaling a direction vector by the required length without first making it a unit vector. Divide by its magnitude, then multiply by the length you want.",
+    "Dividing by $x^2 + y^2$ instead of $\\sqrt{x^2 + y^2}$, or losing a factor while simplifying the surd. A unit vector has length 1, so check it.",
+    "Giving one value when squaring gives two. If $(k - 2)^2 = 49$, then $k = 9$ or $k = -5$, and both are answers unless the question restricts $k$."
+  ],
+  "examTips": [
+    "In a “show that”, the answer is printed, so the marks are for the route. Write the fraction of $\\overrightarrow{AB}$ you use and the point you start from before the final vector.",
+    "“Write down” $\\overrightarrow{AB}$ needs little working, but the vector must still run the right way: the end's position vector minus the start's.",
+    "When an answer is a unit vector, check that its length is 1. When the question asks for an exact answer, keep surds such as $\\sqrt{13}$ in it."
+  ],
+  "readingMinutes": 20
+}

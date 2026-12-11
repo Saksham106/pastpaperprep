@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "13.1",
+  "slug": "vector-notation",
+  "title": "Vector notation",
+  "level": "0606",
+  "topic": 13,
+  "summary": "A [[vector|vector]] has a size and a direction; a [[scalar|scalar]] has only a size. Papers write vectors in four ways: as a column vector, as $\\overrightarrow{AB}$, as a bold letter such as $\\mathbf{a}$, and as $a\\mathbf{i} + b\\mathbf{j}$. You need to read every form, switch between them, and write them correctly yourself.",
+  "goals": [
+    {
+      "text": "Write a vector as a column vector and in the form $a\\mathbf{i} + b\\mathbf{j}$, and convert between the two.",
+      "bullets": [
+        "13.1-s1",
+        "13.1-n1"
+      ]
+    },
+    {
+      "text": "Read a vector from a grid or from a description in words, as the steps from its start to its end.",
+      "bullets": [
+        "13.1-s1",
+        "13.1-n1"
+      ]
+    },
+    {
+      "text": "Use $\\overrightarrow{AB}$ and bold letters, knowing that $\\overrightarrow{BA} = -\\overrightarrow{AB}$ and that equal vectors have equal [[component|components]].",
+      "bullets": [
+        "13.1-s1",
+        "13.1-n1"
+      ]
+    },
+    {
+      "text": "Write vectors correctly by hand: underlined letters, an arrow over both letters, and vectors kept apart from points and lengths.",
+      "bullets": [
+        "13.1-n2"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "column vector",
+    "i and j notation",
+    "vector AB with an arrow",
+    "how to write vectors",
+    "underline vectors",
+    "vector components"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-translation",
+      "prompt": "A translation moves the point $(3, -1)$ to the point $(-2, 4)$. Which column vector describes the translation?",
+      "hint": "Work out how far across and how far up the point moves.",
+      "options": [
+        {
+          "text": "$\\begin{pmatrix}5\\\\-5\\end{pmatrix}$",
+          "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}-5\\\\5\\end{pmatrix}$",
+          "correct": true
+        },
+        {
+          "text": "$\\begin{pmatrix}1\\\\3\\end{pmatrix}$",
+          "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}-2\\\\4\\end{pmatrix}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "vector",
+        "truth": "[-2 - 3, 4 - (-1)]"
+      },
+      "explain": "Across: $-2 - 3 = -5$, so 5 to the left. Up: $4 - (-1) = 5$. Start minus end gives $\\begin{pmatrix}5\\\\-5\\end{pmatrix}$, the move back. Adding the coordinates gives $\\begin{pmatrix}1\\\\3\\end{pmatrix}$, and $\\begin{pmatrix}-2\\\\4\\end{pmatrix}$ is just the image point."
+    },
+    {
+      "type": "check",
+      "id": "before-image",
+      "prompt": "The point $(-4, 2)$ is translated by the vector $\\begin{pmatrix}6\\\\-1\\end{pmatrix}$. Where does it end up?",
+      "hint": "The top number moves the point across and the bottom number moves it up or down.",
+      "options": [
+        {
+          "text": "$(-10, 3)$",
+          "correct": false
+        },
+        {
+          "text": "$(-5, 8)$",
+          "correct": false
+        },
+        {
+          "text": "$(2, 1)$",
+          "correct": true
+        }
+      ],
+      "verify": {
+        "kind": "point",
+        "truth": "[-4 + 6, 2 + (-1)]"
+      },
+      "explain": "$x$: $-4 + 6 = 2$. $y$: $2 + (-1) = 1$. Subtracting the vector instead gives $(-10, 3)$. Using the top number for $y$ and the bottom one for $x$ gives $(-5, 8)$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "forms",
+      "heading": "Four ways to write a vector",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "“5 km” tells you how far. “5 km north-east” also tells you which way. A quantity with a size and a direction is a [[vector|vector]]. A quantity with only a size, such as a distance, a time or a plain number, is a [[scalar|scalar]]."
+        },
+        {
+          "type": "definition",
+          "term": "vector",
+          "statement": "A vector is a quantity with both a magnitude (size) and a direction. A scalar has a magnitude only.",
+          "plain": "A vector is an arrow: how long it is, and which way it points."
+        },
+        {
+          "type": "text",
+          "text": "In two dimensions, a vector is two steps: one across (the $x$-direction) and one up (the $y$-direction). These two numbers are its [[component|components]]."
+        },
+        {
+          "type": "text",
+          "text": "A column vector stacks the components, $x$ on top. So $\\begin{pmatrix}2\\\\-6\\end{pmatrix}$ means 2 to the right and 6 down. A negative top number means left; a negative bottom number means down."
+        },
+        {
+          "type": "text",
+          "text": "The special vectors [[i-and-j|i and j]], written $\\mathbf{i}$ and $\\mathbf{j}$, are each 1 unit long: $\\mathbf{i}$ points along the positive $x$-axis and $\\mathbf{j}$ up the positive $y$-axis. Any vector is some number of $\\mathbf{i}$ steps plus some number of $\\mathbf{j}$ steps."
+        },
+        {
+          "type": "formula",
+          "tex": "\\begin{pmatrix} a \\\\ b \\end{pmatrix} = a\\mathbf{i} + b\\mathbf{j}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A zero component is left out of the $\\mathbf{i}$, $\\mathbf{j}$ form: $\\begin{pmatrix}0\\\\-2\\end{pmatrix} = -2\\mathbf{j}$ and $3\\mathbf{i} = \\begin{pmatrix}3\\\\0\\end{pmatrix}$."
+        },
+        {
+          "type": "figure",
+          "id": "13-1-grid-vectors",
+          "alt": "Square grid with x-axis from 0 to 9 and y-axis from 0 to 7. At the origin O, a short arrow i of length 1 points along the x-axis and a short arrow j of length 1 points up the y-axis. A blue arrow goes from P at (1, 5) to Q at (6, 2); dashed lines show its steps, 5 to the right and 3 down. An orange arrow goes from C at (8, 1) to D at (4, 6).",
+          "caption": "Each arrow is a journey: count the steps across, then the steps up, from its start to its end."
+        },
+        {
+          "type": "example",
+          "id": "ex-grid",
+          "question": "Use the grid to write $\\overrightarrow{PQ}$ as a column vector and in the form $a\\mathbf{i} + b\\mathbf{j}$.",
+          "steps": [
+            "Start at $P(1, 5)$ and finish at $Q(6, 2)$. Across: from $x = 1$ to $x = 6$ is $6 - 1 = 5$ to the right, so the $x$-component is $5$.",
+            "Up: from $y = 5$ to $y = 2$ is $2 - 5 = -3$, which is 3 down. So the $y$-component is $-3$.",
+            "Stack them, $x$ on top: $\\overrightarrow{PQ} = \\begin{pmatrix}5\\\\-3\\end{pmatrix}$.",
+            "That is five $\\mathbf{i}$ steps and minus three $\\mathbf{j}$ steps: $\\overrightarrow{PQ} = 5\\mathbf{i} - 3\\mathbf{j}$."
+          ],
+          "answer": "$\\overrightarrow{PQ} = 5\\mathbf{i} - 3\\mathbf{j} = \\begin{pmatrix}5\\\\-3\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "In the $\\mathbf{i}$, $\\mathbf{j}$ form the terms can come in either order. Match each number to its letter, not to its place in the line."
+        },
+        {
+          "type": "example",
+          "id": "ex-convert",
+          "question": "Write $\\mathbf{w} = 6\\mathbf{j} - \\mathbf{i}$ as a column vector.",
+          "steps": [
+            "Find the $\\mathbf{i}$ term, wherever it sits. It is $-\\mathbf{i}$, which means $-1\\mathbf{i}$, so the $x$-component is $-1$.",
+            "The $\\mathbf{j}$ term is $6\\mathbf{j}$, so the $y$-component is $6$.",
+            "Put $x$ on top: $\\mathbf{w} = \\begin{pmatrix}-1\\\\6\\end{pmatrix}$.",
+            "Check by reading it back: $\\begin{pmatrix}-1\\\\6\\end{pmatrix} = -\\mathbf{i} + 6\\mathbf{j}$, the same two terms as $6\\mathbf{j} - \\mathbf{i}$."
+          ],
+          "answer": "$\\mathbf{w} = \\begin{pmatrix}-1\\\\6\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-grid-cd",
+          "prompt": "In the same figure, the orange arrow goes from $C$ to $D$. Which is $\\overrightarrow{CD}$?",
+          "hint": "Count from the start point to the end point: across first, then up.",
+          "options": [
+            {
+              "text": "$4\\mathbf{i} - 5\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$4\\mathbf{i} + 6\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$-4\\mathbf{i} + 5\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$5\\mathbf{i} - 4\\mathbf{j}$",
+              "correct": false
+            }
+          ],
+          "explain": "From $C(8, 1)$ to $D(4, 6)$: across $4 - 8 = -4$, up $6 - 1 = 5$. $4\\mathbf{i} - 5\\mathbf{j}$ counts from $D$ to $C$, the wrong way. $4\\mathbf{i} + 6\\mathbf{j}$ is just the coordinates of $D$, and $5\\mathbf{i} - 4\\mathbf{j}$ swaps the components."
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "heading": "Naming a vector by its start and end",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "$\\overrightarrow{AB}$ is the vector from point $A$ to point $B$. The arrow runs over both letters, and the order matters: start at the first letter, finish at the second."
+        },
+        {
+          "type": "result",
+          "statement": "$\\overrightarrow{BA} = -\\overrightarrow{AB}$. Going back keeps the length and reverses the direction, so every component changes sign.",
+          "why": "The steps from $B$ to $A$ undo the steps from $A$ to $B$: if $\\overrightarrow{AB} = \\begin{pmatrix}p\\\\q\\end{pmatrix}$, then $\\overrightarrow{BA} = \\begin{pmatrix}-p\\\\-q\\end{pmatrix}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-reverse",
+          "question": "Given that $\\overrightarrow{EF} = -6\\mathbf{i} + 5\\mathbf{j}$, write $\\overrightarrow{FE}$ as a column vector.",
+          "steps": [
+            "$\\overrightarrow{FE}$ starts at $F$ and ends at $E$: the journey of $\\overrightarrow{EF}$ backwards. So $\\overrightarrow{FE} = -\\overrightarrow{EF}$.",
+            "Change the sign of each component: $-(-6\\mathbf{i} + 5\\mathbf{j}) = 6\\mathbf{i} - 5\\mathbf{j}$.",
+            "As a column vector, $x$ on top: $\\overrightarrow{FE} = \\begin{pmatrix}6\\\\-5\\end{pmatrix}$.",
+            "Check in words: $E$ to $F$ is 6 left and 5 up, so $F$ to $E$ is 6 right and 5 down."
+          ],
+          "answer": "$\\overrightarrow{FE} = \\begin{pmatrix}6\\\\-5\\end{pmatrix}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-zero",
+          "prompt": "Given that $\\overrightarrow{NM} = \\begin{pmatrix}0\\\\8\\end{pmatrix}$, which is $\\overrightarrow{MN}$?",
+          "hint": "Compare where $\\overrightarrow{MN}$ starts and ends with $\\overrightarrow{NM}$, then match each number to $\\mathbf{i}$ or $\\mathbf{j}$.",
+          "options": [
+            {
+              "text": "$8\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$-8\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$-8\\mathbf{i}$",
+              "correct": false
+            },
+            {
+              "text": "$8\\mathbf{i}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\overrightarrow{MN} = -\\overrightarrow{NM} = \\begin{pmatrix}0\\\\-8\\end{pmatrix}$. A zero $x$-component means no $\\mathbf{i}$ term, so it is $-8\\mathbf{j}$. $8\\mathbf{j}$ forgets to reverse. $-8\\mathbf{i}$ reads the bottom number as the $\\mathbf{i}$ part, but the bottom number is always the $\\mathbf{j}$ part. $8\\mathbf{i}$ makes both slips."
+        },
+        {
+          "type": "check",
+          "id": "check-start-point",
+          "prompt": "Given that $\\overrightarrow{AB} = 4\\mathbf{i} - 7\\mathbf{j}$ and that $B$ is the point $(1, 3)$, find the coordinates of $A$.",
+          "hint": "Write each component of $\\overrightarrow{AB}$ as end minus start, then work backwards from $B$.",
+          "options": [
+            {
+              "text": "$(5, -4)$",
+              "correct": false
+            },
+            {
+              "text": "$(3, -10)$",
+              "correct": false
+            },
+            {
+              "text": "$(-3, 10)$",
+              "correct": true
+            },
+            {
+              "text": "$(8, -1)$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "point",
+            "truth": "[1 - 4, 3 - (-7)]"
+          },
+          "explain": "$\\overrightarrow{AB}$ is $B$ minus $A$ for each coordinate, so $A$ is $B$ minus $\\overrightarrow{AB}$: $x = 1 - 4 = -3$ and $y = 3 - (-7) = 10$. Check: from $(-3, 10)$ to $(1, 3)$ is 4 right and 7 down. $(5, -4)$ adds the vector to $B$, as if $B$ were the start. $(3, -10)$ comes from $\\overrightarrow{AB}$ minus $B$, and $(8, -1)$ swaps the components."
+        },
+        {
+          "type": "text",
+          "text": "A single bold letter, such as $\\mathbf{a}$, also names a vector. Then $-\\mathbf{a}$ has the same length as $\\mathbf{a}$ and the opposite direction."
+        },
+        {
+          "type": "text",
+          "text": "More generally, $k\\mathbf{a}$, with $k$ a non-zero scalar, is parallel to $\\mathbf{a}$ and $|k|$ times as long. It points the same way as $\\mathbf{a}$ when $k > 0$ and the opposite way when $k < 0$. You work with these in {{lesson:13.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Two vectors are equal when they have the same length and the same direction, wherever they are drawn. So equal vectors have equal components. In a parallelogram, two opposite sides traced the same way are equal vectors."
+        },
+        {
+          "type": "text",
+          "text": "To get from one point to another by a route, follow the arrows end to start: $\\overrightarrow{XZ} = \\overrightarrow{XY} + \\overrightarrow{YZ}$. The inner letters match. Adding vectors is taught in full in {{lesson:13.3}}."
+        },
+        {
+          "type": "figure",
+          "id": "13-1-parallelogram",
+          "alt": "Parallelogram OABC with O at the bottom left, A at the bottom right, B at the top right and C at the top left. The side OA carries an arrow from O to A labelled a, and the side OC carries an arrow from O to C labelled c. The sides CB and AB are drawn without arrows.",
+          "caption": "$\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OC} = \\mathbf{c}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-parallelogram",
+          "question": "$OABC$ is a parallelogram, as in the figure, with $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OC} = \\mathbf{c}$. (a) Write down $\\overrightarrow{CB}$ and $\\overrightarrow{BA}$ in terms of $\\mathbf{a}$ and $\\mathbf{c}$. (b) Show that $\\overrightarrow{AC} = \\mathbf{c} - \\mathbf{a}$.",
+          "steps": [
+            "(a) $CB$ is opposite $OA$ and runs the same way, left to right. So it has the same length and direction: $\\overrightarrow{CB} = \\overrightarrow{OA} = \\mathbf{a}$.",
+            "$BA$ is opposite $OC$ but runs the other way, from top to bottom. So $\\overrightarrow{BA} = -\\overrightarrow{OC} = -\\mathbf{c}$.",
+            "(b) Write a route from $A$ to $C$ as letters first, through $O$: $\\overrightarrow{AC} = \\overrightarrow{AO} + \\overrightarrow{OC}$.",
+            "$\\overrightarrow{AO}$ is $\\overrightarrow{OA}$ backwards, so $\\overrightarrow{AO} = -\\mathbf{a}$. Then $\\overrightarrow{AC} = -\\mathbf{a} + \\mathbf{c} = \\mathbf{c} - \\mathbf{a}$, as required.",
+            "Check with the other route, through $B$: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\mathbf{c} + (-\\mathbf{a})$, the same vector."
+          ],
+          "answer": "(a) $\\overrightarrow{CB} = \\mathbf{a}$ and $\\overrightarrow{BA} = -\\mathbf{c}$. (b) $\\overrightarrow{AC} = -\\mathbf{a} + \\mathbf{c} = \\mathbf{c} - \\mathbf{a}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-sq",
+          "prompt": "$PQRS$ is a parallelogram with its vertices in that order. $\\overrightarrow{PQ} = \\mathbf{u}$ and $\\overrightarrow{QR} = \\mathbf{v}$. Which is $\\overrightarrow{SQ}$?",
+          "hint": "Sketch it. Write a route from $S$ to $Q$ as letters, then replace each piece.",
+          "options": [
+            {
+              "text": "$\\mathbf{v} - \\mathbf{u}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathbf{u} + \\mathbf{v}$",
+              "correct": false
+            },
+            {
+              "text": "$-\\mathbf{u} - \\mathbf{v}$",
+              "correct": false
+            },
+            {
+              "text": "$\\mathbf{u} - \\mathbf{v}$",
+              "correct": true
+            }
+          ],
+          "explain": "Go $S \\to P \\to Q$. $PS$ is opposite $QR$ and runs the same way, so $\\overrightarrow{PS} = \\mathbf{v}$ and $\\overrightarrow{SP} = -\\mathbf{v}$. Then $\\overrightarrow{SQ} = -\\mathbf{v} + \\mathbf{u}$. Taking $\\overrightarrow{SP}$ as $+\\mathbf{v}$ gives $\\mathbf{u} + \\mathbf{v}$, which is $\\overrightarrow{PR}$. $\\mathbf{v} - \\mathbf{u}$ is $\\overrightarrow{QS}$, the reverse, and $-\\mathbf{u} - \\mathbf{v}$ is $\\overrightarrow{RP}$."
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "heading": "Writing vectors correctly",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In print, vector letters are bold. You can't write bold by hand, so underline the letter instead: write $\\underline{a}$ for $\\mathbf{a}$, and $\\underline{i}$ and $\\underline{j}$ for $\\mathbf{i}$ and $\\mathbf{j}$. The syllabus expects correct vector notation in your answers."
+        },
+        {
+          "type": "text",
+          "text": "Keep three things apart. $\\begin{pmatrix}4\\\\-1\\end{pmatrix}$ is a vector: a move. $(4, -1)$ is a point: a place. $AB$ with no arrow, also written $|\\overrightarrow{AB}|$, is the length of $\\overrightarrow{AB}$: a scalar, found in {{lesson:13.2}}."
+        },
+        {
+          "type": "text",
+          "text": "So never set a vector equal to a plain number, and never add a number to a vector. A line such as “$\\overrightarrow{AB} = 5$” mixes a vector with a length."
+        },
+        {
+          "type": "text",
+          "text": "In a context, the question says what $\\mathbf{i}$ and $\\mathbf{j}$ stand for, often unit vectors due east and due north. Then west and south are the negative directions. A unit goes after the whole vector, in a bracket: $(2\\mathbf{i} - \\mathbf{j})$ km."
+        },
+        {
+          "type": "example",
+          "id": "ex-context",
+          "question": "The vectors $\\mathbf{i}$ and $\\mathbf{j}$ are unit vectors due east and due north, and distances are in kilometres. An island $I$ is 9 km west and 4 km north of a port $F$. Write $\\overrightarrow{FI}$ in the form $a\\mathbf{i} + b\\mathbf{j}$ and as a column vector.",
+          "steps": [
+            "$\\overrightarrow{FI}$ starts at the port and ends at the island.",
+            "West is the negative $\\mathbf{i}$ direction, so 9 km west is $-9\\mathbf{i}$. North is the positive $\\mathbf{j}$ direction, so 4 km north is $4\\mathbf{j}$.",
+            "So $\\overrightarrow{FI} = (-9\\mathbf{i} + 4\\mathbf{j})$ km. As a column vector, $x$ on top: $\\begin{pmatrix}-9\\\\4\\end{pmatrix}$ km.",
+            "By hand, write $\\overrightarrow{FI} = (-9\\underline{i} + 4\\underline{j})$ km: the arrow over both letters and a line under $i$ and $j$."
+          ],
+          "answer": "$\\overrightarrow{FI} = (-9\\mathbf{i} + 4\\mathbf{j})\\text{ km} = \\begin{pmatrix}-9\\\\4\\end{pmatrix}\\text{ km}$",
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-context",
+          "prompt": "With $\\mathbf{i}$ and $\\mathbf{j}$ as unit vectors due east and due north, a buoy $B$ is 2 km east and 7 km south of a jetty $J$. Which is $\\overrightarrow{BJ}$, in km?",
+          "hint": "Read the letters: where does $\\overrightarrow{BJ}$ start, and where does it end?",
+          "options": [
+            {
+              "text": "$2\\mathbf{i} - 7\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$-2\\mathbf{i} + 7\\mathbf{j}$",
+              "correct": true
+            },
+            {
+              "text": "$-2\\mathbf{i} - 7\\mathbf{j}$",
+              "correct": false
+            },
+            {
+              "text": "$7\\mathbf{i} - 2\\mathbf{j}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\overrightarrow{JB} = 2\\mathbf{i} - 7\\mathbf{j}$, since south is negative. $\\overrightarrow{BJ}$ is the way back: $-2\\mathbf{i} + 7\\mathbf{j}$. $2\\mathbf{i} - 7\\mathbf{j}$ is $\\overrightarrow{JB}$, the wrong way round. $-2\\mathbf{i} - 7\\mathbf{j}$ comes from taking south as positive and then reversing, and $7\\mathbf{i} - 2\\mathbf{j}$ swaps the components."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A vector has a size and a direction (a displacement, a velocity). A scalar has a size only (a distance, a time, a number)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A two-dimensional vector is written $\\begin{pmatrix} a \\\\ b \\end{pmatrix} = a\\mathbf{i} + b\\mathbf{j}$, where $\\mathbf{i}$ and $\\mathbf{j}$ are vectors of length 1 in the positive $x$ and $y$ directions: $a$ is the $x$-step (on top) and $b$ the $y$-step (underneath)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$\\overrightarrow{AB}$ is the vector from point $A$ to point $B$, and $\\overrightarrow{BA} = -\\overrightarrow{AB}$: reversing a vector changes the sign of every component."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Two vectors are equal when they have the same length and the same direction, wherever they are drawn, so their components are equal. In a parallelogram $OABC$ (vertices in that order), $\\overrightarrow{CB} = \\overrightarrow{OA}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "By hand, underline vector letters ($\\underline{a}$, $\\underline{i}$, $\\underline{j}$) and put the arrow over both letters of $\\overrightarrow{AB}$. $(a, b)$ is a point and $AB$ is a length: neither is a vector."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Getting a direction backwards, such as writing $\\overrightarrow{AB}$ for a journey from $B$ to $A$. The vector starts at its first letter and ends at its second, and $\\overrightarrow{BA} = -\\overrightarrow{AB}$.",
+    "Swapping the components when the $\\mathbf{j}$ term comes first: $3\\mathbf{j} - 2\\mathbf{i}$ is $\\begin{pmatrix}-2\\\\3\\end{pmatrix}$, not $\\begin{pmatrix}3\\\\-2\\end{pmatrix}$. Match each number to its letter.",
+    "Using the end point's coordinates as the vector. A vector on a grid is the steps from start to end: end minus start, for each coordinate.",
+    "Writing a vector like a point, $(5, -3)$, or a column vector with a fraction line. $(5, -3)$ is a place; $\\begin{pmatrix}5\\\\-3\\end{pmatrix}$ is a move, with no line between the numbers.",
+    "Leaving vector letters plain in handwritten answers. Underline them, $\\underline{a}$, and put the arrow on $\\overrightarrow{AB}$: without these, $a$ reads as a number and $AB$ as a length."
+  ],
+  "examTips": [
+    "“Write down” means no significant working is needed. The vector must still point the right way and carry its notation: an arrow over both letters, or underlined letters.",
+    "“Write” in a stated form, such as $p\\mathbf{i} + q\\mathbf{j}$ or a column vector, means give exactly that form. Both forms are the same vector, so converting at the end costs one line.",
+    "In a “show that” with vectors, write the route in letters first, such as $\\overrightarrow{AC} = \\overrightarrow{AO} + \\overrightarrow{OC}$, then replace each piece. The answer is printed, so the marks are for that working."
+  ],
+  "readingMinutes": 18
+}

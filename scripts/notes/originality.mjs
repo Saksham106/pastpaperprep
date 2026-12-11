@@ -93,7 +93,9 @@ export function packSources(pack) {
   for (const key of ["content", "guidance"]) (pack.guide?.[key] ?? []).forEach((line, i) => add(`guide.${key}[${i}]`, line));
   add("guide.notes", pack.guide?.notes);
   for (const entry of [...(pack.booklet?.entries ?? []), ...(pack.booklet?.priorLearning ?? [])]) add(`booklet ${entry.id}`, entry.label);
-  for (const [level, block] of Object.entries(pack.questions ?? {})) {
+  // Most packs key questions by level ({SL: {questions}}); a single-tier pack holds one block ({label, questions}).
+  const blocks = Array.isArray(pack.questions?.questions) ? [["pack", pack.questions]] : Object.entries(pack.questions ?? {});
+  for (const [level, block] of blocks) {
     for (const question of block?.questions ?? []) {
       add(`${level} ${question.id} text`, question.text);
       add(`${level} ${question.id} mark scheme`, question.markScheme);

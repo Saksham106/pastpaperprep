@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "edition": "0606-2025",
+  "item": "14.11",
+  "slug": "integrating-powers-and-reciprocal-functions",
+  "title": "Integrating powers and reciprocal functions",
+  "level": "0606",
+  "topic": 14,
+  "summary": "To integrate a power of $x$, add one to the power and divide by the new power. Roots, products and fractions are rewritten as sums of powers first, while $\\frac{1}{x}$ and $\\frac{1}{ax + b}$ integrate to [[natural-logarithm|natural logarithms]]. Every [[indefinite-integral|indefinite integral]] ends with $+\\,c$.",
+  "goals": [
+    {
+      "text": "Integrate a sum of terms in powers of $x$, including roots and negative powers, after writing each term as $kx^n$.",
+      "bullets": [
+        "14.11-s1"
+      ]
+    },
+    {
+      "text": "Expand a product, or divide by a one-term denominator, to turn an [[integrand|integrand]] into a sum of powers.",
+      "bullets": [
+        "14.11-s1"
+      ]
+    },
+    {
+      "text": "Integrate $\\frac{1}{x}$ and $\\frac{k}{ax + b}$ to logarithms, and combine log terms into a single logarithm when asked.",
+      "bullets": [
+        "14.11-s1"
+      ]
+    },
+    {
+      "text": "Write $+\\,c$ on every indefinite integral, and find $c$ (or two constants) from a point and a gradient on the curve.",
+      "bullets": [
+        "14.11-s1",
+        "14.11-n1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "6.1",
+    "6.2",
+    "14.3",
+    "14.10"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "power rule for integration",
+    "integrate 1/x",
+    "integral of 1/(ax+b)",
+    "integrate a fraction by splitting",
+    "constant of integration",
+    "find the equation of a curve from its gradient"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-index-form",
+      "prompt": "Write $\\frac{5}{x\\sqrt{x}}$ in the form $kx^n$.",
+      "hint": "Write $\\sqrt{x}$ as a power of $x$, add the powers on the bottom, then move the whole power to the top.",
+      "options": [
+        {
+          "text": "$5x^{-\\frac{1}{2}}$",
+          "correct": false
+        },
+        {
+          "text": "$5x^{-\\frac{3}{2}}$",
+          "correct": true
+        },
+        {
+          "text": "$5x^{\\frac{3}{2}}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{1}{5}x^{-\\frac{3}{2}}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "5/(x*sqrt(x))"
+      },
+      "explain": "$x\\sqrt{x} = x^1 \\times x^{\\frac{1}{2}} = x^{\\frac{3}{2}}$, and dividing by it makes the power negative: $5x^{-\\frac{3}{2}}$. The $5$ stays as it is. This is IGCSE index work, which the papers use without testing it directly."
+    },
+    {
+      "type": "check",
+      "id": "before-diff-ln",
+      "prompt": "Differentiate $y = 4\\ln(2x - 1)$ with respect to $x$.",
+      "hint": "Use the chain rule: the derivative of $\\ln(\\text{bracket})$ is the bracket's derivative over the bracket.",
+      "options": [
+        {
+          "text": "$\\frac{4}{2x - 1}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{2}{2x - 1}$",
+          "correct": false
+        },
+        {
+          "text": "$\\frac{8}{2x - 1}$",
+          "correct": true
+        },
+        {
+          "text": "$\\frac{4}{2x}$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "expression",
+        "truth": "diff(4*log(2*x - 1), x)"
+      },
+      "explain": "$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(2x - 1) = \\frac{2}{2x - 1}$, so $y' = \\frac{8}{2x - 1}$. Leaving out the $2$ from the bracket gives $\\frac{4}{2x - 1}$. Revise it in {{lesson:14.3}}."
+    },
+    {
+      "type": "check",
+      "id": "before-single-log",
+      "prompt": "Write $2\\ln 6 - \\ln 4$ as a single logarithm.",
+      "hint": "Move the $2$ inside as a power first, then use the subtraction law.",
+      "options": [
+        {
+          "text": "$\\ln 3$",
+          "correct": false
+        },
+        {
+          "text": "$\\ln 9$",
+          "correct": true
+        },
+        {
+          "text": "$\\ln 8$",
+          "correct": false
+        },
+        {
+          "text": "$\\ln 32$",
+          "correct": false
+        }
+      ],
+      "verify": {
+        "kind": "exact",
+        "truth": "2*log(6) - log(4)"
+      },
+      "explain": "$2\\ln 6 = \\ln 36$, and $\\ln 36 - \\ln 4 = \\ln\\frac{36}{4} = \\ln 9$. Doubling inside instead ($\\ln 12$) gives $\\ln 3$. Revise it in {{lesson:6.2}}."
+    }
+  ],
+  "sections": [
+    {
+      "id": "powers",
+      "heading": "Powers of x and their sums",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In {{lesson:14.10}} you met [[integration|integration]] as differentiation in reverse. To differentiate $x^n$, you multiply by the power, then take one off the power. To integrate, undo both moves in the opposite order: add one to the power, then divide by the new power."
+        },
+        {
+          "type": "formula",
+          "tex": "\\int x^n\\,\\mathrm{d}x = \\frac{x^{n+1}}{n+1} + c, \\quad n \\neq -1",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This works for any rational power: positive, negative or a fraction. Differentiating $\\frac{x^{n+1}}{n+1}$ gives back $x^n$, so you can check any [[integral|integral]] you find this way."
+        },
+        {
+          "type": "text",
+          "text": "It fails only for $n = -1$: the new power would be $0$, and you can't divide by $0$. That case, $\\frac{1}{x}$, has its own rule later in this lesson."
+        },
+        {
+          "type": "result",
+          "statement": "Integrate a sum term by term, and keep a constant multiple in front: $\\int \\big(k\\,\\mathrm{f}(x) + \\mathrm{g}(x)\\big)\\,\\mathrm{d}x = k\\int \\mathrm{f}(x)\\,\\mathrm{d}x + \\int \\mathrm{g}(x)\\,\\mathrm{d}x$.",
+          "why": "Differentiation works term by term and keeps constant multiples, so its reverse does too."
+        },
+        {
+          "type": "text",
+          "text": "A constant term $k$ is $kx^0$, so it integrates to $kx$. The papers expect an [[arbitrary-constant|arbitrary constant]] on every indefinite integral: write one $+\\,c$ for the whole answer, not one per term."
+        },
+        {
+          "type": "example",
+          "id": "ex-powers-sum",
+          "question": "Find $\\int (8x^3 - 6x + 5)\\,\\mathrm{d}x$.",
+          "steps": [
+            "Integrate each term on its own. For $8x^3$ the new power is $4$: $\\frac{8x^4}{4} = 2x^4$.",
+            "$-6x$ is $-6x^1$, so the new power is $2$: $\\frac{-6x^2}{2} = -3x^2$.",
+            "$5$ is $5x^0$, so the new power is $1$: $\\frac{5x^1}{1} = 5x$.",
+            "Add one $+\\,c$ for the whole answer.",
+            "Check by differentiating: $8x^3 - 6x + 5$. ✓"
+          ],
+          "answer": "$\\int (8x^3 - 6x + 5)\\,\\mathrm{d}x = 2x^4 - 3x^2 + 5x + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "8*x**3 - 6*x + 5"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Roots and fractions must become powers first: $\\sqrt[3]{x} = x^{\\frac{1}{3}}$ and $\\frac{6}{x^4} = 6x^{-4}$. A number on the bottom stays a number: $\\frac{1}{2\\sqrt{x}} = \\frac{1}{2}x^{-\\frac{1}{2}}$, not $2x^{-\\frac{1}{2}}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-powers-roots",
+          "question": "Find $\\int \\left(4\\sqrt[3]{x} - \\frac{6}{x^4} + \\frac{1}{2\\sqrt{x}}\\right)\\mathrm{d}x$.",
+          "steps": [
+            "Write each term as a power of $x$: $4x^{\\frac{1}{3}} - 6x^{-4} + \\frac{1}{2}x^{-\\frac{1}{2}}$.",
+            "$4x^{\\frac{1}{3}}$: the new power is $\\frac{1}{3} + 1 = \\frac{4}{3}$. Dividing by $\\frac{4}{3}$ is multiplying by $\\frac{3}{4}$, so you get $4 \\times \\frac{3}{4}x^{\\frac{4}{3}} = 3x^{\\frac{4}{3}}$.",
+            "$-6x^{-4}$: the new power is $-4 + 1 = -3$, so $\\frac{-6x^{-3}}{-3} = 2x^{-3}$. Two negatives make a positive.",
+            "$\\frac{1}{2}x^{-\\frac{1}{2}}$: the new power is $\\frac{1}{2}$, so $\\frac{1}{2}x^{\\frac{1}{2}} \\div \\frac{1}{2} = x^{\\frac{1}{2}}$.",
+            "Write negative and half powers back as fractions and roots if you like, then add $+\\,c$."
+          ],
+          "answer": "$\\int \\left(4\\sqrt[3]{x} - \\frac{6}{x^4} + \\frac{1}{2\\sqrt{x}}\\right)\\mathrm{d}x = 3x^{\\frac{4}{3}} + \\frac{2}{x^3} + \\sqrt{x} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "4*x**(1/3) - 6/x**4 + 1/(2*sqrt(x))"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "With a negative power, adding one moves the power towards zero: $x^{-4}$ becomes $x^{-3}$, not $x^{-5}$. Then divide by that negative new power, which flips the sign."
+        },
+        {
+          "type": "check",
+          "id": "check-powers-negative",
+          "prompt": "Find $\\int \\left(\\frac{2}{x^3} - 9\\sqrt{x}\\right)\\mathrm{d}x$.",
+          "hint": "Write both terms as powers of $x$ first. Then add one to each power and divide by the new power.",
+          "options": [
+            {
+              "text": "$\\frac{1}{x^2} - 6x^{\\frac{3}{2}} + c$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{x^2} - 6x^{\\frac{3}{2}} + c$",
+              "correct": true
+            },
+            {
+              "text": "$-\\frac{1}{2x^4} - 6x^{\\frac{3}{2}} + c$",
+              "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{x^2} - \\frac{27}{2}x^{\\frac{3}{2}} + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "2/x**3 - 9*sqrt(x)"
+          },
+          "explain": "$2x^{-3} \\to \\frac{2x^{-2}}{-2} = -\\frac{1}{x^2}$ and $-9x^{\\frac{1}{2}} \\to \\frac{-9x^{\\frac{3}{2}}}{\\frac{3}{2}} = -6x^{\\frac{3}{2}}$. Dropping the minus from dividing by $-2$ gives $+\\frac{1}{x^2}$; taking the power down to $-4$ gives $-\\frac{1}{2x^4}$; multiplying by $\\frac{3}{2}$ gives $-\\frac{27}{2}x^{\\frac{3}{2}}$."
+        }
+      ]
+    },
+    {
+      "id": "rewrite",
+      "heading": "Expand or divide before you integrate",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There is no product rule or quotient rule for integration in this course. You can't integrate the two factors of a product separately, or the top and bottom of a fraction separately."
+        },
+        {
+          "type": "text",
+          "text": "Instead, turn the integrand into a sum of powers first:"
+        },
+        {
+          "type": "text",
+          "text": "1. Expand any brackets."
+        },
+        {
+          "type": "text",
+          "text": "2. If the denominator is a single term, such as $x^2$ or $\\sqrt{x}$, divide every term of the numerator by it, subtracting powers."
+        },
+        {
+          "type": "text",
+          "text": "3. Integrate term by term and add $+\\,c$."
+        },
+        {
+          "type": "example",
+          "id": "ex-rewrite-product",
+          "question": "Find $\\int \\frac{(2x - 1)(x + 3)}{\\sqrt{x}}\\,\\mathrm{d}x$.",
+          "steps": [
+            "Expand the top: $(2x - 1)(x + 3) = 2x^2 + 6x - x - 3 = 2x^2 + 5x - 3$.",
+            "Divide each term by $\\sqrt{x} = x^{\\frac{1}{2}}$, subtracting $\\frac{1}{2}$ from each power: $2x^{\\frac{3}{2}} + 5x^{\\frac{1}{2}} - 3x^{-\\frac{1}{2}}$.",
+            "$2x^{\\frac{3}{2}} \\to \\frac{2x^{\\frac{5}{2}}}{\\frac{5}{2}} = \\frac{4}{5}x^{\\frac{5}{2}}$.",
+            "$5x^{\\frac{1}{2}} \\to \\frac{5x^{\\frac{3}{2}}}{\\frac{3}{2}} = \\frac{10}{3}x^{\\frac{3}{2}}$, and $-3x^{-\\frac{1}{2}} \\to \\frac{-3x^{\\frac{1}{2}}}{\\frac{1}{2}} = -6x^{\\frac{1}{2}}$.",
+            "Add $+\\,c$."
+          ],
+          "answer": "$\\int \\frac{(2x - 1)(x + 3)}{\\sqrt{x}}\\,\\mathrm{d}x = \\frac{4}{5}x^{\\frac{5}{2}} + \\frac{10}{3}x^{\\frac{3}{2}} - 6x^{\\frac{1}{2}} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "(2*x - 1)*(x + 3)/sqrt(x)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Integrating the top and bottom of a fraction separately. $\\int \\frac{x^2 + 4}{x^2}\\,\\mathrm{d}x$ is $\\int (1 + 4x^{-2})\\,\\mathrm{d}x = x - \\frac{4}{x} + c$: split the fraction first."
+        },
+        {
+          "type": "check",
+          "id": "check-rewrite-quotient",
+          "prompt": "Find $\\int \\frac{3x^4 - 2}{x^3}\\,\\mathrm{d}x$.",
+          "hint": "Divide each term of the numerator by $x^3$ before you integrate.",
+          "options": [
+            {
+              "text": "$\\frac{3}{2}x^2 - \\frac{1}{x^2} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{2}x^2 + \\frac{2}{3x^2} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{12}{5}x - \\frac{8}{x^3} + c$",
+              "correct": false
+            },
+            {
+              "text": "$\\frac{3}{2}x^2 + \\frac{1}{x^2} + c$",
+              "correct": true
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "(3*x**4 - 2)/x**3"
+          },
+          "explain": "$\\frac{3x^4 - 2}{x^3} = 3x - 2x^{-3}$, and $-2x^{-3} \\to \\frac{-2x^{-2}}{-2} = +\\frac{1}{x^2}$. Dividing by the old power $-3$ gives $\\frac{2}{3x^2}$. Integrating top and bottom separately gives $\\frac{\\frac{3}{5}x^5 - 2x}{\\frac{1}{4}x^4} = \\frac{12}{5}x - \\frac{8}{x^3}$."
+        }
+      ]
+    },
+    {
+      "id": "reciprocal",
+      "heading": "Reciprocals: 1/x and 1/(ax + b)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The power rule breaks for $x^{-1} = \\frac{1}{x}$. But you already know a function whose derivative is $\\frac{1}{x}$: in {{lesson:14.3}}, $\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$."
+        },
+        {
+          "type": "result",
+          "statement": "$\\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln x + c$ for $x > 0$. For any $x \\neq 0$, $\\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln|x| + c$.",
+          "why": "$\\frac{\\mathrm{d}}{\\mathrm{d}x}(\\ln x) = \\frac{1}{x}$ for $x > 0$, and for $x < 0$ the chain rule gives $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(-x) = \\frac{-1}{-x} = \\frac{1}{x}$."
+        },
+        {
+          "type": "text",
+          "text": "A constant multiple comes along: $\\int \\frac{k}{x}\\,\\mathrm{d}x = k\\ln x + c$ for $x > 0$. Questions usually state a domain such as $x > 0$, so you can write $\\ln x$ without the modulus."
+        },
+        {
+          "type": "example",
+          "id": "ex-reciprocal-x",
+          "question": "Find $\\int \\frac{x^3 - 4x + 6}{x^2}\\,\\mathrm{d}x$, for $x > 0$.",
+          "steps": [
+            "Divide each term by $x^2$: $x - \\frac{4}{x} + \\frac{6}{x^2}$, which is $x - 4x^{-1} + 6x^{-2}$.",
+            "$x \\to \\frac{x^2}{2}$.",
+            "$-\\frac{4}{x}$ is the $n = -1$ case, so it gives $-4\\ln x$, not a power.",
+            "$6x^{-2} \\to \\frac{6x^{-1}}{-1} = -\\frac{6}{x}$.",
+            "Add $+\\,c$. No modulus is needed, because $x > 0$."
+          ],
+          "answer": "$\\int \\frac{x^3 - 4x + 6}{x^2}\\,\\mathrm{d}x = \\frac{x^2}{2} - 4\\ln x - \\frac{6}{x} + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "(x**3 - 4*x + 6)/x**2"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Now put a linear expression $ax + b$ on the bottom. By the chain rule, $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln(ax + b) = \\frac{a}{ax + b}$, which is $a$ times too big. So divide by $a$."
+        },
+        {
+          "type": "formula",
+          "tex": "\\int \\frac{1}{ax + b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax + b| + c, \\quad a \\neq 0",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Where $ax + b > 0$, as in most questions, write $\\frac{1}{a}\\ln(ax + b) + c$. The same bracket raised to other powers, $(ax + b)^n$, is in {{lesson:14.12}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-reciprocal-linear",
+          "question": "Find $\\int \\frac{12}{4x + 1}\\,\\mathrm{d}x$, for $x > -\\frac{1}{4}$.",
+          "steps": [
+            "The answer is a multiple of $\\ln(4x + 1)$.",
+            "Divide by $4$, the coefficient of $x$: $12 \\times \\frac{1}{4}\\ln(4x + 1) = 3\\ln(4x + 1)$.",
+            "No modulus: $x > -\\frac{1}{4}$ makes $4x + 1 > 0$.",
+            "Check by differentiating: $3 \\times \\frac{4}{4x + 1} = \\frac{12}{4x + 1}$. ✓"
+          ],
+          "answer": "$\\int \\frac{12}{4x + 1}\\,\\mathrm{d}x = 3\\ln(4x + 1) + c$",
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "12/(4*x + 1)"
+          },
+          "video": null
+        },
+        {
+          "type": "check",
+          "id": "check-reciprocal-negative",
+          "prompt": "Find $\\int \\frac{8}{3 - 2x}\\,\\mathrm{d}x$, for $x < \\frac{3}{2}$.",
+          "hint": "Write the bracket as $ax + b$ and pick out $a$, sign included. Then differentiate your answer to check it.",
+          "options": [
+            {
+              "text": "$4\\ln(3 - 2x) + c$",
+              "correct": false
+            },
+            {
+              "text": "$-16\\ln(3 - 2x) + c$",
+              "correct": false
+            },
+            {
+              "text": "$-4\\ln(3 - 2x) + c$",
+              "correct": true
+            },
+            {
+              "text": "$8\\ln(3 - 2x) + c$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "antiderivative",
+            "truth": "8/(3 - 2*x)"
+          },
+          "explain": "Here $a = -2$, so divide by $-2$: $8 \\times \\left(-\\frac{1}{2}\\right)\\ln(3 - 2x) = -4\\ln(3 - 2x)$. Differentiating $4\\ln(3 - 2x)$ gives $\\frac{-8}{3 - 2x}$, the wrong sign; multiplying by $-2$ instead of dividing gives $-16$."
+        },
+        {
+          "type": "text",
+          "text": "Exam questions often hide these terms in a fraction you must split first. Part (a) says “Show that” the fraction equals the split form; part (b) says “Hence” integrate it, often asking for the log terms as a single logarithm."
+        },
+        {
+          "type": "example",
+          "id": "ex-show-split-hence",
+          "question": "(a) Show that $\\frac{6x^2 + 11x + 5}{x(3x + 1)} = 2 + \\frac{5}{x} - \\frac{6}{3x + 1}$. (b) Hence find $\\int \\frac{6x^2 + 11x + 5}{x(3x + 1)}\\,\\mathrm{d}x$ for $x > 0$, giving the log terms as a single logarithm.",
+          "steps": [
+            "(a) Start from the right-hand side. Put the three terms over the common denominator $x(3x + 1)$: $\\frac{2x(3x + 1) + 5(3x + 1) - 6x}{x(3x + 1)}$.",
+            "Expand the numerator: $6x^2 + 2x + 15x + 5 - 6x = 6x^2 + 11x + 5$. This is the left-hand side, as required.",
+            "(b) “Hence” means integrate the split form term by term: $2 \\to 2x$ and $\\frac{5}{x} \\to 5\\ln x$.",
+            "$\\frac{6}{3x + 1} \\to 6 \\times \\frac{1}{3}\\ln(3x + 1) = 2\\ln(3x + 1)$, so the last term gives $-2\\ln(3x + 1)$. No modulus is needed, because $x > 0$.",
+            "Combine the logs with the laws from {{lesson:6.2}}: $5\\ln x - 2\\ln(3x + 1) = \\ln x^5 - \\ln(3x + 1)^2 = \\ln\\frac{x^5}{(3x + 1)^2}$."
+          ],
+          "answer": "(a) $\\frac{6x^2 + 11x + 5}{x(3x + 1)} = 2 + \\frac{5}{x} - \\frac{6}{3x + 1}$, as required. (b) $\\int \\frac{6x^2 + 11x + 5}{x(3x + 1)}\\,\\mathrm{d}x = 2x + \\ln\\frac{x^5}{(3x + 1)^2} + c$",
+          "video": null
+        }
+      ]
+    },
+    {
+      "id": "constant",
+      "heading": "Finding the constant c",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An indefinite integral gives a family of curves, and one known point picks out the curve through it ({{lesson:14.10}}): integrate with $+\\,c$, substitute both coordinates of the point, and solve for $c$. This works as long as the domain is one unbroken interval such as $x > 0$, which matters once $\\ln x$ appears."
+        },
+        {
+          "type": "example",
+          "id": "ex-curve-through-point",
+          "question": "The gradient of a curve is given by $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 6\\sqrt{x} - \\frac{4}{x}$ for $x > 0$, and the point $(1, 3)$ lies on the curve. Find $y$ in terms of $x$.",
+          "steps": [
+            "Integrate: $6x^{\\frac{1}{2}} \\to \\frac{6x^{\\frac{3}{2}}}{\\frac{3}{2}} = 4x^{\\frac{3}{2}}$ and $-\\frac{4}{x} \\to -4\\ln x$. So $y = 4x^{\\frac{3}{2}} - 4\\ln x + c$.",
+            "Substitute $x = 1$ and $y = 3$, using $\\ln 1 = 0$: $3 = 4 - 0 + c$.",
+            "So $c = -1$.",
+            "Check: at $x = 1$, $y = 4 - 0 - 1 = 3$. ✓"
+          ],
+          "answer": "$y = 4x^{\\frac{3}{2}} - 4\\ln x - 1$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(6*sqrt(t) - 4/t, (t, 1, x)) + 3)"
+          },
+          "video": null
+        },
+        {
+          "type": "text",
+          "text": "Some questions give $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$ instead. Integrate twice, with a new constant each time: a known gradient fixes the first, and a known point fixes the second."
+        },
+        {
+          "type": "example",
+          "id": "ex-second-derivative",
+          "question": "A curve has $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x^2 + \\frac{1}{x^2}$ for $x > 0$. The curve passes through $(1, -2)$, and its gradient there is $5$. Find the equation of the curve.",
+          "steps": [
+            "Integrate once. $x^{-2} \\to \\frac{x^{-1}}{-1}$, so $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 4x^3 - \\frac{1}{x} + c_1$.",
+            "The gradient is $5$ when $x = 1$: $5 = 4 - 1 + c_1$, so $c_1 = 2$. Find it now, because the next integration needs its value.",
+            "Integrate $4x^3 - \\frac{1}{x} + 2$. The $-\\frac{1}{x}$ term is the $n = -1$ case: $y = x^4 - \\ln x + 2x + c_2$.",
+            "The curve passes through $(1, -2)$: $-2 = 1 - 0 + 2 + c_2$, so $c_2 = -5$."
+          ],
+          "answer": "$y = x^4 - \\ln x + 2x - 5$",
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(integrate(12*t**2 + 1/t**2, (t, 1, s)) + 5, (s, 1, x)) - 2)"
+          },
+          "video": null
+        },
+        {
+          "type": "mistake",
+          "text": "Writing the point's $y$-coordinate as $c$. That only works when every other term is $0$ at that point. Always substitute both coordinates and solve for $c$."
+        },
+        {
+          "type": "check",
+          "id": "check-constant-value",
+          "prompt": "A curve has $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x + \\frac{6}{3x - 2}$ for $x > \\frac{2}{3}$, and passes through $(1, 4)$. Find the exact $y$-coordinate of the point on the curve where $x = 2$.",
+          "hint": "Integrate with $+\\,c$ and find $c$ from the given point. Then substitute $x = 2$.",
+          "options": [
+            {
+              "text": "$y = 8 + 4\\ln 2$",
+              "correct": false
+            },
+            {
+              "text": "$y = 7 + 4\\ln 2$",
+              "correct": true
+            },
+            {
+              "text": "$y = 4 + 4\\ln 2$",
+              "correct": false
+            },
+            {
+              "text": "$y = 7 + 12\\ln 2$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "exact",
+            "truth": "integrate(2*t + 6/(3*t - 2), (t, 1, 2)) + 4"
+          },
+          "explain": "$y = x^2 + 2\\ln(3x - 2) + c$. At $(1, 4)$: $4 = 1 + 2\\ln 1 + c$, so $c = 3$. At $x = 2$: $y = 4 + 2\\ln 4 + 3 = 7 + 4\\ln 2$. Forgetting to divide by $3$ gives $6\\ln(3x - 2)$ and $7 + 12\\ln 2$; taking $c = 4$ from the point gives $8 + 4\\ln 2$."
+        },
+        {
+          "type": "check",
+          "id": "check-stationary-two-constants",
+          "prompt": "A curve has $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 15\\sqrt{x} - \\frac{2}{x^2}$ for $x > 0$, and $(1, -3)$ is a stationary point of the curve. Find $y$ in terms of $x$.",
+          "hint": "A stationary point gives you two facts: the gradient there and a point on the curve. Use them in that order, one after each integration.",
+          "options": [
+            {
+              "text": "$y = 4x^{\\frac{5}{2}} + 2\\ln x - 7$",
+              "correct": false
+            },
+            {
+              "text": "$y = 4x^{\\frac{5}{2}} + 2\\ln x - 12x - 3$",
+              "correct": false
+            },
+            {
+              "text": "$y = 4x^{\\frac{5}{2}} + 2\\ln x - 12x + 5$",
+              "correct": true
+            },
+            {
+              "text": "$y = 4x^{\\frac{5}{2}} - 2\\ln x - 8x + 1$",
+              "correct": false
+            }
+          ],
+          "verify": {
+            "kind": "equation",
+            "truth": "Eq(y, integrate(integrate(15*sqrt(t) - 2/t**2, (t, 1, s)), (s, 1, x)) - 3)"
+          },
+          "explain": "Stationary means $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 0$ at $x = 1$. First $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 10x^{\\frac{3}{2}} + \\frac{2}{x} + c_1$, and $0 = 12 + c_1$ gives $c_1 = -12$. Then $y = 4x^{\\frac{5}{2}} + 2\\ln x - 12x + c_2$, and $-3 = 4 - 12 + c_2$ gives $c_2 = 5$. Leaving out $c_1$ gives $-7$; writing $c_2 = -3$ skips the substitution; integrating $-\\frac{2}{x^2}$ to $-\\frac{2}{x}$ flips the log's sign."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Powers: $\\int kx^n\\,\\mathrm{d}x = \\frac{kx^{n+1}}{n+1} + c$ for a constant $k$ and any rational $n \\neq -1$. Add one to the power, then divide by the new power.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Before integrating, write roots and reciprocals as powers ($\\sqrt{x} = x^{\\frac{1}{2}}$, $\\frac{1}{x^3} = x^{-3}$), expand products, and divide a fraction by its one-term denominator. Never integrate the top and bottom of a fraction separately.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "$\\int \\frac{1}{x}\\,\\mathrm{d}x = \\ln|x| + c$ for $x \\neq 0$, which is $\\ln x + c$ when $x > 0$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "$\\int \\frac{1}{ax + b}\\,\\mathrm{d}x = \\frac{1}{a}\\ln|ax + b| + c$ for constants $a \\neq 0$ and $b$. Where $ax + b > 0$, write $\\frac{1}{a}\\ln(ax + b) + c$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Every indefinite integral needs $+\\,c$. On one unbroken interval such as $x > 0$, one known point on $y = \\mathrm{f}(x)$ fixes $c$: substitute both coordinates and solve.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Given $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$, integrate twice with two constants. On one unbroken interval such as $x > 0$, a known gradient fixes the first, then a known point fixes the second.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving out $+\\,c$ on an indefinite integral. The papers expect it every time, and the final mark is lost without it.",
+    "Treating $\\frac{k}{x}$ as a power. The power rule on $\\frac{4}{x} = 4x^{-1}$ would divide by the new power $0$; it integrates to $4\\ln x + c$ for $x > 0$.",
+    "Forgetting the $\\frac{1}{a}$. For $x > -\\frac{5}{3}$, $\\int \\frac{2}{3x + 5}\\,\\mathrm{d}x = \\frac{2}{3}\\ln(3x + 5) + c$, not $2\\ln(3x + 5) + c$.",
+    "Losing the sign when $a$ is negative. For $x < \\frac{7}{2}$, $\\int \\frac{1}{7 - 2x}\\,\\mathrm{d}x = -\\frac{1}{2}\\ln(7 - 2x) + c$.",
+    "Multiplying by the new power instead of dividing. $\\int x^{\\frac{2}{3}}\\,\\mathrm{d}x = \\frac{3}{5}x^{\\frac{5}{3}} + c$, not $\\frac{5}{3}x^{\\frac{5}{3}} + c$."
+  ],
+  "examTips": [
+    "**Show that** a fraction splits into given terms: go from one side to the other and write every line, because the answer is given and the marks are for the working. Then “hence” means integrate the split form.",
+    "When the answer must be a single logarithm, or a set form such as $px + \\ln \\mathrm{f}(x) + c$, combine the log terms with the log laws before you stop. Leave $\\ln$ exact; don't turn it into a decimal.",
+    "Check every integral by differentiating your answer. It takes seconds and catches a missing $\\frac{1}{a}$ or a sign slip."
+  ],
+  "readingMinutes": 20
+}

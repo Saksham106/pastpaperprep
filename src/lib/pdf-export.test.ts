@@ -3,6 +3,7 @@ import {
   MAX_PDF_QUESTIONS,
   PDF_BOOK_LOGO_SVG,
   darkenPdfPixel,
+  inferredPdfDpiForBank,
   paginatePdfText,
   pdfFooterText,
   pdfHeldNotice,
@@ -78,6 +79,19 @@ describe("questionsForPdf", () => {
     expect(placement.scale).toBe(1);
     expect(placement.widthMm).toBeGreaterThan(209);
     expect(placement.widthMm).toBeLessThanOrEqual(210);
+  });
+
+  it("prints IB Maths full-page crops upright at their true size", () => {
+    // AA HL, AI HL and AI SL render at 1.75 px/pt (1042 px = A4 width); AA SL at 2 px/pt (1191 px).
+    for (const bank of ["ib-hl", "ib-ai-hl", "ib-ai-sl"] as const) expect(inferredPdfDpiForBank(bank)).toBe(126);
+    expect(inferredPdfDpiForBank("ib-sl")).toBe(144);
+    for (const [bank, w, h] of [["ib-hl", 1042, 1322], ["ib-sl", 1191, 1500]] as const) {
+      const placement = planWholePdfImage(w, h, undefined, false, inferredPdfDpiForBank(bank));
+      expect(placement.orientation).toBe("portrait");
+      expect(placement.scale).toBe(1);
+      expect(placement.widthMm).toBe(210);
+      expect(placement.heldReason).toBeNull();
+    }
   });
 
   it("keeps a full-width landscape practical mark scheme on A4 at source scale", () => {

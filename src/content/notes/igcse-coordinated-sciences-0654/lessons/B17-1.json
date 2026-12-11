@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "B17.1",
+  "slug": "variation",
+  "title": "Variation",
+  "level": "Core",
+  "topic": 17,
+  "summary": "Members of one [[species|species]] are never all the same, and those differences are [[variation|variation]]. Measured features such as body length spread across a range ([[continuous-variation|continuous variation]]), while features such as blood group fall into a few separate groups ([[discontinuous-variation|discontinuous variation]]). Every new [[allele|allele]] behind these differences first appeared through [[mutation|mutation]].",
+  "goals": [
+    {
+      "text": "Describe variation, and tell it apart from differences between two different species.",
+      "bullets": [
+        "B17.1-1"
+      ]
+    },
+    {
+      "text": "State what continuous variation is, with body length as an example, and recognise it in data and charts.",
+      "bullets": [
+        "B17.1-2"
+      ]
+    },
+    {
+      "text": "State what discontinuous variation is, with ABO blood groups as an example, and explain why a feature belongs to it.",
+      "bullets": [
+        "B17.1-3"
+      ]
+    },
+    {
+      "text": "Describe mutation as a genetic change and explain how it gives rise to new alleles.",
+      "bullets": [
+        "B17.1-4",
+        "B17.1-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "B15.2",
+    "B16.1",
+    "B16.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "continuous and discontinuous variation",
+    "examples of discontinuous variation",
+    "what is a mutation",
+    "how are new alleles formed",
+    "variation histogram and bar chart",
+    "is blood group continuous or discontinuous"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-allele-gene",
+      "prompt": "Which statement about [[gene|genes]] and alleles is correct?",
+      "hint": "Think about which word names the length of [[dna|DNA]] and which names its different forms.",
+      "options": [
+        {
+          "text": "an allele is one form of a gene",
+          "correct": true
+        },
+        {
+          "text": "a gene is one form of an allele",
+          "correct": false
+        },
+        {
+          "text": "an allele is a length of protein",
+          "correct": false
+        },
+        {
+          "text": "a gene is one form of a chromosome",
+          "correct": false
+        }
+      ],
+      "explain": "A gene is a stretch of DNA carrying the code for one protein, and its alternative forms are alleles. Swapping the two words is the usual slip. Revise it in {{lesson:B16.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an allele is one form of a gene"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cat-hair",
+      "prompt": "A cat has short hair. It carries one allele for short hair and one allele for long hair. Which word describes \"short hair\" for this cat?",
+      "hint": "One word means the alleles an organism has; another means what you can see.",
+      "options": [
+        {
+          "text": "its phenotype",
+          "correct": true
+        },
+        {
+          "text": "its genotype",
+          "correct": false
+        },
+        {
+          "text": "a dominant gene",
+          "correct": false
+        },
+        {
+          "text": "its allele",
+          "correct": false
+        }
+      ],
+      "explain": "Short hair is an observable feature, so it is the [[phenotype|phenotype]]. The [[genotype|genotype]] is the pair of alleles it carries, one for short hair and one for long hair. Revise it in {{lesson:B16.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its phenotype"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-same-species",
+      "prompt": "Two animals belong to the same species when they can do which of these?",
+      "hint": "Think about what must be true of the young, not just whether young are born.",
+      "options": [
+        {
+          "text": "breed together to give fertile offspring",
+          "correct": true
+        },
+        {
+          "text": "breed together to give offspring, fertile or not",
+          "correct": false
+        },
+        {
+          "text": "live together in the same habitat",
+          "correct": false
+        },
+        {
+          "text": "share most of their visible features",
+          "correct": false
+        }
+      ],
+      "explain": "The young must themselves be able to breed. Some pairs of different species mate and have young that are infertile, so having offspring is not enough. Revise it in {{lesson:B15.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "breed together to give fertile offspring"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-variation-is",
+      "heading": "What variation means",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk through a field of sunflowers. Some stand taller than you, some reach your waist. Heads differ in width, and petals differ in number. Yet every plant is the same [[species|species]]."
+        },
+        {
+          "type": "definition",
+          "term": "variation",
+          "statement": "Differences between individuals of the same species.",
+          "plain": "No two sunflowers, dogs or people are identical in every feature."
+        },
+        {
+          "type": "text",
+          "text": "The words \"same species\" matter. A sunflower and a daisy differ, but that is a difference between two species, not variation."
+        },
+        {
+          "type": "text",
+          "text": "Variation is also not the change in one individual as it grows. A seedling and the tall plant it becomes are the same individual at two ages."
+        },
+        {
+          "type": "text",
+          "text": "Variation matters because it is what natural selection and selective breeding work on, as you'll see in {{lesson:B17.2}}."
+        },
+        {
+          "type": "check",
+          "id": "check-fox-ears",
+          "prompt": "A student measures the ear length of 30 foxes in a wildlife park. The lengths range from 70 mm to 110 mm, and she calls the whole range variation. Her teacher says part of the range may not be variation at all. Which fact about the foxes would show that the teacher is right?",
+          "hint": "Test each fact against the definition of variation: what must be true of the individuals being compared?",
+          "options": [
+            {
+              "text": "some are red foxes and the rest are Arctic foxes",
+              "correct": true
+            },
+            {
+              "text": "the foxes come from several different litters",
+              "correct": false
+            },
+            {
+              "text": "some of the foxes are male and some are female",
+              "correct": false
+            },
+            {
+              "text": "the foxes are fed different amounts of food",
+              "correct": false
+            }
+          ],
+          "explain": "Variation is the differences between individuals of one species. If the park keeps two species, part of the range is a difference between red foxes and Arctic foxes, so it is not variation. Foxes from different litters, of either sex or fed differently are still one species, so their differences all count as variation, whatever causes them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "some are red foxes and the rest are Arctic foxes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "continuous",
+      "heading": "Continuous variation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some features are measured with a ruler or a balance. Between the smallest and the largest individual, every value in between is possible."
+        },
+        {
+          "type": "definition",
+          "term": "continuous variation",
+          "statement": "Variation in which the phenotypes form a range, with an extreme at each end and every value between them possible.",
+          "plain": "Individuals spread smoothly from one end of a scale to the other."
+        },
+        {
+          "type": "text",
+          "text": "Body length is the classic example. Each [[phenotype|phenotype]] here is a length, and a mouse could measure 81 mm, 81.5 mm or anything else between the shortest and the longest mouse. Body mass, height and leaf length behave the same way."
+        },
+        {
+          "type": "text",
+          "text": "To chart a continuous feature, sort the measurements into equal classes and draw a histogram, with the bars touching along a number scale. The shape is usually a hump: most individuals sit in the middle classes and few sit at either extreme."
+        },
+        {
+          "type": "figure",
+          "id": "B17-1-mouse-lengths",
+          "alt": "Histogram of number of mice against body length in millimetres, for 60 adult house mice. The horizontal axis is a scale from 70 to 95 millimetres in steps of 5. Five bars with no gaps between them hold 4 mice (70 to 74 millimetres), 11 mice (75 to 79), 21 mice (80 to 84), 16 mice (85 to 89) and 8 mice (90 to 94). The vertical axis runs from 0 to 24, labelled every 4, with faint grid lines every 1.",
+          "caption": "Body lengths of 60 adult house mice from one barn."
+        },
+        {
+          "type": "example",
+          "id": "ex-mouse-histogram",
+          "question": "Use the histogram of the 60 house mice. State the type of variation shown by body length, and give two pieces of evidence from the chart that support your answer. [3]",
+          "steps": [
+            "Ask whether a mouse could have a length between two of the classes. It could, so name the type.",
+            "Find the evidence at the two ends of the chart: the shortest and longest classes are the extremes.",
+            "Find the evidence in the shape: where are most mice, and are there any gaps?"
+          ],
+          "answer": "Body length shows continuous variation. The lengths form a range between two extremes, from about 70 mm to about 95 mm. The bars touch with no gaps, because a mouse can have any length in that range, so there are intermediates. The middle class, 80–84 mm, holds the most mice, with fewer towards each extreme.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "continuous; a range between two extremes (70 to 95 mm); any length possible, no gaps; most in the middle class",
+            "requires": [
+              "continuous variation",
+              [
+                "two extremes",
+                "range"
+              ],
+              [
+                "any length",
+                "intermediates"
+              ],
+              [
+                "middle class",
+                "most mice"
+              ]
+            ],
+            "forbids": [
+              "discontinuous variation",
+              "limited number of phenotypes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mice-two-barns",
+          "prompt": "Use the histogram. A second barn gives 40 more adult house mice, and 7 of them are in the 80–84 mm class. What percentage of all 100 mice are in the 80–84 mm class? Give your answer to the nearest whole number.",
+          "hint": "Add the counts from both barns before you divide, rather than working out a percentage for each barn.",
+          "answer": {
+            "value": 28,
+            "tolerance": 0
+          },
+          "explain": "The first barn has 21 mice in the 80–84 mm class, so $21 + 7 = 28$ of the 100 mice are in it, and $\\frac{28}{100} \\times 100 = 28\\%$. The first barn alone gives $\\frac{21}{60} \\times 100 = 35\\%$ and the second alone $\\frac{7}{40} \\times 100 = 17.5\\%$. Averaging those two gives about $26\\%$, which is wrong because the barns' samples are different sizes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(21+7)/(60+40)*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mussel-groups",
+          "prompt": "A student measures the shell length of 40 mussels. She sorts them into four groups, short, medium, long and very long, and says shell length shows discontinuous variation because there are four groups. Which comment is correct?",
+          "hint": "Decide the type from the mussels themselves, not from the way the results were sorted.",
+          "options": [
+            {
+              "text": "she is wrong, as a shell can have any length in the range",
+              "correct": true
+            },
+            {
+              "text": "she is right, as each mussel can fit into only one group",
+              "correct": false
+            },
+            {
+              "text": "she is right, as the groups have names, not numbers",
+              "correct": false
+            },
+            {
+              "text": "she is wrong, as discontinuous variation has only two groups",
+              "correct": false
+            }
+          ],
+          "explain": "Shells can take any length from the smallest to the largest, so the variation is continuous. The four groups are her choice of classes: grouping the data does not change the type. Discontinuous features can have more than two groups, as blood groups show.",
+          "verify": {
+            "kind": "choice",
+            "truth": "she is wrong, as a shell can have any length in the range"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ivy-chart",
+          "prompt": "A student collects 50 ivy leaves and records one feature of each leaf. Her chart is a histogram: the bars touch along a number scale, and most leaves are in the middle classes, with few at either end. Which feature did she record?",
+          "hint": "Decide which type of variation this chart shape shows, then which feature has that type.",
+          "options": [
+            {
+              "text": "the width of each leaf",
+              "correct": true
+            },
+            {
+              "text": "whether each leaf is lobed or unlobed",
+              "correct": false
+            },
+            {
+              "text": "the number of lobed and unlobed leaves",
+              "correct": false
+            }
+          ],
+          "explain": "Touching bars on a number scale with a hump in the middle show continuous variation, and leaf width can take any value in a range. Lobed or unlobed is two groups with no intermediates, which needs a bar chart with gaps. The number of leaves in each group is what the vertical axis shows, not a feature of one leaf.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the width of each leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discontinuous",
+      "heading": "Discontinuous variation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Other features don't sit on a scale at all. Each individual belongs to one of a small set of groups, and nobody falls between two of them."
+        },
+        {
+          "type": "definition",
+          "term": "discontinuous variation",
+          "statement": "Variation with a limited number of distinct phenotypes and no intermediates between them.",
+          "plain": "You are in one group or another, never partly in each."
+        },
+        {
+          "type": "text",
+          "text": "The ABO blood groups are the classic example. Every person has blood group A, B, AB or O. Nobody is \"a bit more A\" than someone else in group A."
+        },
+        {
+          "type": "text",
+          "text": "For a discontinuous feature, the chart is a bar chart. Count how many individuals are in each group, then draw a separate bar for each, with equal widths and a space between neighbouring bars. The groups have names, so there is no number scale along the bottom."
+        },
+        {
+          "type": "figure",
+          "id": "B17-1-blood-groups",
+          "alt": "Bar chart of number of donors against blood group, for 80 blood donors. Four separate bars of equal width with gaps between them: O with 36 donors, A with 30, B with 10 and AB with 4. The vertical axis runs from 0 to 40, labelled every 10, with faint grid lines every 5.",
+          "caption": "Blood groups of 80 donors at one clinic."
+        },
+        {
+          "type": "example",
+          "id": "ex-ab-claim",
+          "question": "A student looks at the blood-group bar chart and writes: \"Group AB sits halfway between group A and group B, so the ABO blood groups show continuous variation.\" Explain why the student is wrong. [3]",
+          "steps": [
+            "Name the type of variation the ABO groups really show.",
+            "Count the phenotypes and ask whether anyone falls between two of them.",
+            "Deal with AB directly: is it a point on a scale or a group of its own?"
+          ],
+          "answer": "The ABO blood groups show discontinuous variation. Every donor is in exactly one of four groups, A, B, AB or O, so the number of phenotypes is limited. AB is a separate group of its own, not a point on a scale between A and B. No donor has a blood group partway between two groups, so there are no intermediates.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "discontinuous; limited number of phenotypes (four groups); AB is a separate group, not a point between A and B; no intermediates",
+            "requires": [
+              "discontinuous variation",
+              [
+                "number of phenotypes is limited",
+                "four groups"
+              ],
+              "separate group",
+              "no intermediates"
+            ],
+            "forbids": [
+              "abo blood groups show continuous",
+              "ab is an intermediate"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling AB an in-between blood group. AB is a fourth group with its own phenotype, so the ABO groups still have no intermediates."
+        },
+        {
+          "type": "check",
+          "id": "check-budgie-features",
+          "prompt": "In a pet shop, 50 budgerigars are measured and checked. Wing length ranges from 90 mm to 110 mm, body mass from 28 g to 42 g and beak length from 13 mm to 17 mm. Each bird's feathers are green, blue, yellow or white. Which feature shows discontinuous variation?",
+          "hint": "For each feature, ask whether a bird could fall between two of the values or groups.",
+          "options": [
+            {
+              "text": "feather colour",
+              "correct": true
+            },
+            {
+              "text": "beak length",
+              "correct": false
+            },
+            {
+              "text": "wing length",
+              "correct": false
+            },
+            {
+              "text": "body mass",
+              "correct": false
+            }
+          ],
+          "explain": "Feather colour gives four separate groups with no in-between colours, so it is discontinuous. Beak length covers only a narrow range, 13 mm to 17 mm, but a beak can still be any length inside it, so it is continuous, like wing length and mass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "feather colour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutation",
+      "heading": "Mutation: how new alleles appear",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Blood group comes in four kinds because the [[gene|gene]] that controls it has more than one [[allele|allele]]. How did one gene end up with several alleles?"
+        },
+        {
+          "type": "definition",
+          "term": "mutation",
+          "statement": "A genetic change, such as a change to the [[dna|DNA]] in a gene.",
+          "plain": "Part of a cell's genetic instructions gets altered."
+        },
+        {
+          "type": "check",
+          "id": "check-spot-mutation",
+          "prompt": "Which of these is a mutation?",
+          "hint": "Ask which change happens to the genetic material itself, rather than to a feature you can see.",
+          "options": [
+            {
+              "text": "a pollen grain forms with an altered copy of a gene",
+              "correct": true
+            },
+            {
+              "text": "a seedling gets a new mix of its parents' alleles",
+              "correct": false
+            },
+            {
+              "text": "a plant kept in the dark grows pale leaves",
+              "correct": false
+            },
+            {
+              "text": "a runner's leg muscles grow larger with training",
+              "correct": false
+            }
+          ],
+          "explain": "Only the pollen grain has an altered gene, so only that is a genetic change. The seedling's alleles all came from its parents, so they were already there. Pale leaves and bigger muscles are effects of the surroundings; the genes are unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a pollen grain forms with an altered copy of a gene"
+          }
+        },
+        {
+          "type": "text",
+          "text": "When a mutation alters a gene, the gene may now code for a slightly different protein. The altered gene is a new allele. Every new allele is formed by mutation: [[sexual-reproduction|sexual reproduction]] makes new mixes of alleles that already exist, but it creates none."
+        },
+        {
+          "type": "text",
+          "text": "Offspring inherit a new allele only if the mutation is in a cell they grow from. In [[sexual-reproduction|sexual reproduction]], that is a [[gamete|gamete]] or a cell that makes gametes. In [[asexual-reproduction|asexual reproduction]], it is a cell in the part of the parent that the offspring grows from."
+        },
+        {
+          "type": "text",
+          "text": "Mutations happen by chance, not because an organism needs a new feature, and they are rare. X-rays, gamma rays and other [[ionising-radiation|ionising radiation]] can cause them, which is why physics treats these rays as a hazard ({{lesson:P3.3}}, {{lesson:P5.2.5}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-rose-stem",
+          "question": "A rose bush has red flowers. One year a single stem grows white flowers, while every other stem on the bush still grows red ones. Cuttings taken from the white-flowered stem are grown in a different garden, and they also grow white flowers. (a) Suggest what caused the white flowers. (b) Explain why the cuttings also have white flowers. [4]",
+          "steps": [
+            "The whole bush shares one set of conditions, yet only one stem changed. Think about what could differ inside that stem.",
+            "Name the process and say what it does to a gene.",
+            "For (b), say where the cuttings' cells came from and what they carry, then use the new garden to rule out the surroundings."
+          ],
+          "answer": "(a) A mutation happened in a cell that the white-flowered stem grew from. A mutation is a genetic change: here it altered the gene for flower colour and formed a new allele. (b) The cuttings grew from cells of that stem by asexual reproduction, so they carry the new allele too. They stay white in a different garden, so the cause is a change in the genes and not the surroundings.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) a mutation (a genetic change) in the gene for flower colour formed a new allele; (b) cuttings grow from that stem's cells by asexual reproduction, so they carry the new allele; white in a new garden shows it is genetic",
+            "requires": [
+              "mutation",
+              "genetic change",
+              "new allele",
+              "asexual reproduction",
+              "carry the new allele",
+              "change in the genes"
+            ],
+            "forbids": [
+              "the plant needed",
+              "caused by the soil"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-enzyme-form",
+          "prompt": "Scientists find a plant whose cells all make a slightly different form of one enzyme, a form never found in its species before. The plant's offspring make the new form too. Where did the change that caused this happen?",
+          "hint": "Trace the change back: first ask what the offspring inherit from the plant, then what decides the form of the enzyme.",
+          "options": [
+            {
+              "text": "in the gene that codes for the enzyme",
+              "correct": true
+            },
+            {
+              "text": "in the enzyme molecules themselves",
+              "correct": false
+            },
+            {
+              "text": "in the soil the plant was growing in",
+              "correct": false
+            },
+            {
+              "text": "in the fertilisation that formed the offspring",
+              "correct": false
+            }
+          ],
+          "explain": "The offspring inherit the new form, so the change is in a gene: a mutation in the gene for the enzyme formed a new allele. Changing the enzyme molecules is the tempting slip, but each cell makes its proteins from the gene's code, and proteins are not passed on. Soil acts on the plant, not its genes, and fertilisation only mixes alleles that already exist.",
+          "verify": {
+            "kind": "choice",
+            "truth": "in the gene that codes for the enzyme"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Variation: the differences between individuals that belong to one species.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Continuous variation: the phenotypes form a range from one extreme to the other, and any value in between can occur (body length is an example). Chart it as a histogram, bars touching.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Discontinuous variation: a limited number of distinct phenotypes and no intermediates (the ABO blood groups A, B, AB and O are an example). Chart it as a bar chart, bars separated by gaps.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mutation is a genetic change. Every new allele is formed by mutation. X-rays, gamma rays and other ionising radiation can cause mutations.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a measured feature discontinuous because the results were sorted into classes or named groups. Decide from the organism: if any value in the range is possible, it is continuous.",
+    "Counting differences between two species, such as a horse and a donkey, as variation. Variation is only the differences between individuals of one species.",
+    "Writing that a mutation happens because the organism needs a new feature. Mutations happen by chance; the organism's needs play no part.",
+    "Mixing up mutation and variation. Mutation is the genetic change that forms a new allele; variation is the differences between individuals that result."
+  ],
+  "examTips": [
+    "For a \"state the type and give a reason\" question, name the type first, then quote its evidence: \"a range of phenotypes between two extremes\" for continuous, or \"a limited number of phenotypes, no intermediates\" for discontinuous.",
+    "For a histogram or frequency curve, the two extremes are where the bars or the curve start and end along the horizontal axis, not the ends of the axis. Read them off and quote them with their unit when you describe continuous variation.",
+    "Describe mutation as \"a genetic change\". If the question asks how new alleles arise, add that mutation is the way they are formed."
+  ],
+  "readingMinutes": 21
+}

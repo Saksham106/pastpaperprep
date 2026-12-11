@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.5.1",
+  "slug": "electromagnetic-induction",
+  "title": "Electromagnetic induction",
+  "level": "Extended",
+  "topic": 35,
+  "summary": "A magnet can make a voltage without any battery. Sweep a conductor through a [[magnetic-field|magnetic field]], or vary the field threading a coil, and an [[electromotive-force|e.m.f.]] is induced across it. Faster movement, a stronger field and more turns of wire all make that e.m.f. larger. Power-station [[generator|generators]] work this way.",
+  "goals": [
+    {
+      "text": "Know the two ways to induce an e.m.f.: a conductor cutting through field lines as it moves, or a conductor linked by a field that is changing.",
+      "bullets": [
+        "P4.5.1-1"
+      ]
+    },
+    {
+      "text": "Decide whether a given situation induces an e.m.f., and when that e.m.f. drives a current.",
+      "bullets": [
+        "P4.5.1-1"
+      ]
+    },
+    {
+      "text": "State the factors that affect the size of an induced e.m.f., and use them to predict a change.",
+      "bullets": [
+        "P4.5.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P4.1",
+    "P4.2.3",
+    "P1.6.3"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "induced emf",
+    "how a moving magnet makes electricity",
+    "factors affecting induced emf",
+    "cutting magnetic field lines",
+    "changing magnetic field and a coil"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-work-from-emf",
+      "prompt": "A cell of e.m.f. $1.5\\ \\text{V}$ drives $4.0\\ \\text{C}$ of charge round a circuit. How much work does the cell do on this charge, in J, to 2 significant figures?",
+      "hint": "Recall what an e.m.f. of one volt means for each coulomb of charge.",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "explain": "An e.m.f. of $1.5\\ \\text{V}$ means $1.5\\ \\text{J}$ of work on each coulomb, so the work is $1.5 \\times 4.0 = 6.0\\ \\text{J}$. Revise it in {{lesson:P4.2.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1.5*4.0",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-compass-gap",
+      "prompt": "Two magnets face each other with an N pole on the left and an S pole on the right. A plotting compass is placed in the gap between them. Which way does the N end of the compass needle point?",
+      "hint": "Field direction is defined by the push on an N pole.",
+      "options": [
+        {
+          "text": "to the right, towards the S pole",
+          "correct": true
+        },
+        {
+          "text": "to the left, towards the N pole",
+          "correct": false
+        },
+        {
+          "text": "up the page, along the gap",
+          "correct": false
+        }
+      ],
+      "explain": "The N end is pushed away from the N pole and pulled towards the S pole, so it points right. That is the field direction: from N to S. Revise it in {{lesson:P4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "to the right, towards the S pole"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-ways",
+      "heading": "Two ways to induce an e.m.f.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cell gives a circuit its [[electromotive-force|e.m.f.]] using chemical energy ({{lesson:P4.2.3}}). A magnet can do the same job with movement instead. Sweep a wire through the [[magnetic-field|magnetic field]] between two poles, and an e.m.f. builds up from one end of the wire to the other."
+        },
+        {
+          "type": "definition",
+          "term": "electromagnetic induction",
+          "statement": "The setting up of an e.m.f. across a conductor when it moves across a magnetic field, or when the magnetic field that links it changes.",
+          "plain": "Change the magnetism around a wire, and a voltage appears in it."
+        },
+        {
+          "type": "text",
+          "text": "[[electromagnetic-induction|Electromagnetic induction]] happens in two ways."
+        },
+        {
+          "type": "text",
+          "text": "1. A conductor moves across a magnetic field, cutting through its field lines. Only the relative movement matters: a magnet swept past a wire that stays put has the same effect as the wire moving."
+        },
+        {
+          "type": "text",
+          "text": "2. The magnetic field linking a conductor changes, with nothing moving at all. A coil near an electromagnet has an e.m.f. induced in it for a moment just as the electromagnet is switched on, and again just as it is switched off."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-1-rod-cases",
+          "alt": "Three panels side by side. In each, a magnet's N pole is drawn above its S pole, field lines run straight down between them, and a metal rod is seen end-on as a small circle in the middle. Left panel: an arrow shows the rod moving sideways to the right, across the field lines; the label says e.m.f. induced. Middle panel: an arrow shows the rod moving straight down, along the field lines; the label says no e.m.f. Right panel: the rod has no arrow and is held still; the label says no e.m.f.",
+          "caption": "Only movement across the field lines induces an e.m.f. in the rod."
+        },
+        {
+          "type": "text",
+          "text": "No cutting and no change means no e.m.f. A wire held still in a steady field has none, and so does a straight wire sliding along the field lines, because it cuts none of them."
+        },
+        {
+          "type": "text",
+          "text": "The e.m.f. is there even if the conductor's ends are not connected. A current is induced only when the ends are joined into a complete circuit, for example through a sensitive centre-zero meter, whose needle can swing either way."
+        },
+        {
+          "type": "example",
+          "id": "ex-guitar-pickup",
+          "question": "An electric guitar pickup is a small permanent magnet with a coil of fine wire wound round it. The steel string just above it is magnetised by the magnet. Explain why an e.m.f. is induced in the coil while the string vibrates, but not while the string is still.",
+          "steps": [
+            "Nothing in the coil moves, so look for a changing magnetic field.",
+            "Say what the vibrating string does to the field that links the coil.",
+            "Then compare with the string at rest."
+          ],
+          "answer": "The magnetised steel string adds to the magnetic field that links the coil. When the string vibrates, it moves towards and away from the coil, so the magnetic field linking the coil keeps changing. A changing magnetic field linking a conductor induces an e.m.f. across it, so there is an e.m.f. in the coil. When the string is still, the field linking the coil is steady, so no e.m.f. is induced.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "magnetised string adds to the field linking the coil; vibration keeps changing that field; changing field induces e.m.f.; still string means steady field and no e.m.f.",
+            "requires": [
+              [
+                "keeps changing",
+                "changing magnetic field"
+              ],
+              [
+                "induces an e.m.f.",
+                "e.m.f. is induced",
+                "induced e.m.f."
+              ],
+              [
+                "steady",
+                "not changing"
+              ],
+              [
+                "no e.m.f."
+              ]
+            ],
+            "forbids": [
+              "the string carries a current",
+              "the coil moves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rod-on-rails",
+          "prompt": "A copper rod rests across two metal rails, in the gap of a large magnet whose field lines run vertically through the rod. The rails are wired to a sensitive meter. In which case does the meter show a reading?",
+          "hint": "For each case, ask whether the rod is cutting through field lines.",
+          "options": [
+            {
+              "text": "the rod rolls sideways along the rails",
+              "correct": true
+            },
+            {
+              "text": "the rod rests on the rails without moving",
+              "correct": false
+            },
+            {
+              "text": "the rod and the magnet are moved together at the same speed",
+              "correct": false
+            },
+            {
+              "text": "a thicker copper rod is laid on the rails and left at rest",
+              "correct": false
+            }
+          ],
+          "explain": "Rolling sideways moves the rod across the vertical field lines, so it cuts them and an e.m.f. drives a current round the meter. Moving the rod and magnet together is the tempting slip: the rod moves, but not relative to the field, so it cuts no lines. A still rod cuts none either, thick or thin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the rod rolls sideways along the rails"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ac-electromagnet",
+          "prompt": "A small coil joined to a lamp sits next to an electromagnet. With the electromagnet on a steady d.c. supply, the lamp stays dark. With an a.c. supply of the same voltage, the lamp glows. Why?",
+          "hint": "Compare what each supply does to the magnetic field linking the small coil over time.",
+          "options": [
+            {
+              "text": "the a.c. makes the field linking the coil keep changing",
+              "correct": true
+            },
+            {
+              "text": "the a.c. makes the field linking the coil much stronger",
+              "correct": false
+            },
+            {
+              "text": "the a.c. jumps across the gap into the coil",
+              "correct": false
+            }
+          ],
+          "explain": "An alternating current keeps reversing, so the field it makes keeps changing, and a changing field linking the coil induces an e.m.f. A steady d.c. field, however strong, links the coil without changing, so it induces nothing. No current crosses the gap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the a.c. makes the field linking the coil keep changing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "heading": "What sets the size of the e.m.f.",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Anything that makes a conductor cut more field lines each second, or makes the field linking a coil change more quickly, raises the induced e.m.f. So four factors affect its size:"
+        },
+        {
+          "type": "text",
+          "text": "1. The speed of the movement (or how fast the field changes): faster gives a larger e.m.f."
+        },
+        {
+          "type": "text",
+          "text": "2. The strength of the magnetic field: a stronger magnet gives a larger e.m.f."
+        },
+        {
+          "type": "text",
+          "text": "3. The number of turns on a coil: each turn has its own e.m.f., and the turns add up, so more turns give a larger total."
+        },
+        {
+          "type": "text",
+          "text": "4. For a straight conductor, the length of it that is inside the field: a longer piece cuts more field lines."
+        },
+        {
+          "type": "text",
+          "text": "Two things do not change the size. Reversing the movement at the same speed reverses the e.m.f. but keeps its size. The resistance of the wire changes the induced current, not the e.m.f."
+        },
+        {
+          "type": "example",
+          "id": "ex-shake-torch",
+          "question": "A shake torch has a strong magnet that slides to and fro through a coil when the torch is shaken. The coil supplies the energy for an LED. State three ways to increase the induced e.m.f., and explain why one of them works.",
+          "steps": [
+            "Go through the factors: speed, field strength, number of turns.",
+            "Give each as a change with a direction word.",
+            "Explain one in terms of the changing field linking the coil."
+          ],
+          "answer": "Shake the torch faster, so the magnet moves through the coil faster. Use a stronger magnet. Wind the coil with more turns. Moving the magnet faster makes the magnetic field linking each turn change faster, so a larger e.m.f. is induced in every turn.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "shake faster; stronger magnet; more turns; faster movement makes the field linking each turn change faster so a larger e.m.f.",
+            "requires": [
+              [
+                "faster"
+              ],
+              [
+                "stronger magnet"
+              ],
+              [
+                "more turns"
+              ],
+              [
+                "change faster",
+                "changes faster"
+              ],
+              [
+                "larger e.m.f.",
+                "bigger e.m.f."
+              ]
+            ],
+            "forbids": [
+              "bigger magnet",
+              "longer shake"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rod-speeds",
+          "prompt": "A motorised track pushes a metal rod through a magnetic field at steady speeds. The induced e.m.f. is $0.8\\ \\text{mV}$ at $0.10\\ \\text{m/s}$, $1.6\\ \\text{mV}$ at $0.20\\ \\text{m/s}$ and $2.4\\ \\text{mV}$ at $0.30\\ \\text{m/s}$. Use the pattern to predict the e.m.f. at $0.45\\ \\text{m/s}$, in mV, to 2 significant figures.",
+          "hint": "Work out how many mV each $0.10\\ \\text{m/s}$ of speed is worth, then scale up.",
+          "answer": {
+            "value": 3.6,
+            "tolerance": 0
+          },
+          "explain": "Each $0.10\\ \\text{m/s}$ adds $0.8\\ \\text{mV}$, so the e.m.f. is proportional to the speed: $0.8 \\times \\frac{0.45}{0.10} = 3.6\\ \\text{mV}$. Answering $3.2$ treats $0.45\\ \\text{m/s}$ as just one more step after $0.30\\ \\text{m/s}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "0.8*0.45/0.10",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aircraft-wings",
+          "prompt": "An aircraft flies level through the Earth's magnetic field, and its metal wings cut the field lines. A small e.m.f. is induced from one wing tip to the other. Which of these would give a larger e.m.f.?",
+          "hint": "For each option, ask how many field lines the wings cut every second.",
+          "options": [
+            {
+              "text": "a plane with a longer wingspan, flying at the same speed",
+              "correct": true
+            },
+            {
+              "text": "a plane of the same size whose wings are made of a lower-resistance metal",
+              "correct": false
+            },
+            {
+              "text": "the same plane flying more slowly, so it stays in the field for longer",
+              "correct": false
+            }
+          ],
+          "explain": "Longer wings moving at the same speed cut more field lines each second, so the e.m.f. is larger. Flying slowly is the tempting slip: the wings stay in the field longer but cut fewer lines each second, so the e.m.f. falls. Resistance could change a current, not the e.m.f.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a plane with a longer wingspan, flying at the same speed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-charging-pad",
+          "prompt": "A wireless charging pad has a coil whose current keeps changing. A coil inside a phone lying on the pad has a small e.m.f. induced in it. Which single change would make that e.m.f. twice as large?",
+          "hint": "Test each change against the factors that set the size of the e.m.f., not the current.",
+          "options": [
+            {
+              "text": "the pad's current changing twice as fast, between the same values",
+              "correct": true
+            },
+            {
+              "text": "the phone's coil wound from wire with half the resistance",
+              "correct": false
+            },
+            {
+              "text": "the phone's coil wound with half the turns of thicker wire",
+              "correct": false
+            },
+            {
+              "text": "the pad's current changing half as fast, between the same values",
+              "correct": false
+            }
+          ],
+          "explain": "A current changing twice as fast makes the field linking the phone's coil change twice as fast, so the e.m.f. doubles. Halving the resistance could double a current, not the e.m.f. Half the turns, or a current changing half as fast, halves the e.m.f.; thicker wire only lowers the resistance.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the pad's current changing twice as fast, between the same values"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "When you \"State\" the factors, give each as a change with a direction: \"move it faster\", \"use a stronger magnet\", \"use more turns\". \"Change the magnet\" or \"a bigger magnet\" does not score."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An e.m.f. is induced across a conductor that moves across a magnetic field (cutting field lines), or that is linked by a changing magnetic field. A still conductor in a steady field, or a straight wire moving along the field lines, has no induced e.m.f."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An induced e.m.f. makes a current flow only when the conductor's ends are joined into a complete circuit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "If the other factors are unchanged, the induced e.m.f. is larger for faster movement (or a faster-changing field), a stronger magnetic field, more turns on the coil, or a longer conductor in the field. Reversing the movement reverses the e.m.f. without changing its size."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying an e.m.f. is induced because a wire is in a magnetic field. The wire must cut field lines, or the field linking it must change.",
+    "Expecting an e.m.f. from a magnet resting inside a coil. A steady field linking a still coil induces nothing.",
+    "Listing a lower-resistance wire as a way to raise the induced e.m.f. Resistance changes the current, not the e.m.f."
+  ],
+  "examTips": [
+    "\"Explain\" an induced e.m.f. as a chain: relative movement or a changing field, then field lines cut or the field linking the coil changing, then an e.m.f. induced, then a current only if the circuit is complete."
+  ],
+  "readingMinutes": 14
+}

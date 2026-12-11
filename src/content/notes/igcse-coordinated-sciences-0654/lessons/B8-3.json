@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "B8.3",
+  "slug": "transpiration",
+  "title": "Transpiration",
+  "level": "Core",
+  "topic": 8,
+  "summary": "Most of the water a plant takes in escapes again as water vapour from its leaves. This is [[transpiration|transpiration]]: water evaporates inside the leaf, then the vapour diffuses out through tiny pores. Warm air and wind both speed it up, and you need to measure and describe those effects.",
+  "goals": [
+    {
+      "text": "Describe transpiration, and state where water evaporates in a leaf and how the vapour gets out.",
+      "bullets": [
+        "B8.3-1",
+        "B8.3-2"
+      ]
+    },
+    {
+      "text": "Measure how temperature and wind speed affect the rate of transpiration, and describe the results.",
+      "bullets": [
+        "B8.3-3"
+      ]
+    },
+    {
+      "text": "Explain why warmth, wind and humid air each change how fast a leaf transpires.",
+      "bullets": [
+        "B8.3-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain why a plant wilts and what happens in its cells when it does.",
+      "bullets": [
+        "B8.3-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "B3.1",
+    "B3.2",
+    "B6.2",
+    "B8.1",
+    "B8.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "what is transpiration",
+    "how does water leave a leaf",
+    "transpiration rate experiment",
+    "effect of wind and temperature on transpiration",
+    "why do plants wilt"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-towel-dries",
+      "prompt": "A wet towel hangs on a washing line on a mild 18 °C day. By the afternoon it is dry. What happened to the water in it?",
+      "hint": "Compare the air temperature with the temperature water needs to boil.",
+      "options": [
+        {
+          "text": "it evaporated from the towel's surface",
+          "correct": true
+        },
+        {
+          "text": "it boiled away in the sunshine",
+          "correct": false
+        },
+        {
+          "text": "it condensed into the air",
+          "correct": false
+        }
+      ],
+      "explain": "Water can turn to vapour at its surface far below boiling point, as here. Condensing is the reverse change, gas to liquid. Revise it in {{lesson:C1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it evaporated from the towel's surface"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-onion-kitchen",
+      "prompt": "Someone chops an onion at one end of a kitchen with no draughts. Soon people at the far end smell it. Which describes the net movement of its smell particles?",
+      "hint": "Think about where the particles start out most crowded.",
+      "options": [
+        {
+          "text": "from where they are more concentrated to where they are less concentrated",
+          "correct": true
+        },
+        {
+          "text": "from where they are less concentrated to where they are more concentrated",
+          "correct": false
+        },
+        {
+          "text": "none, as no draught carries them",
+          "correct": false
+        }
+      ],
+      "explain": "Moving at random, the particles spread out from the crowded region near the onion to the rest of the room; no draught is needed. Revise it in {{lesson:B3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from where they are more concentrated to where they are less concentrated"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "leaving-the-leaf",
+      "heading": "How water leaves a leaf",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plant keeps only a small share of the water its roots take in. Most escapes from the leaves as water vapour, the gas form of water."
+        },
+        {
+          "type": "text",
+          "text": "Biologists call it [[transpiration|transpiration]]: the loss of water vapour from leaves."
+        },
+        {
+          "type": "text",
+          "text": "Water reaches a leaf through the [[xylem|xylem]] in its veins and soaks into the mesophyll cells ({{lesson:B8.2}}). It then leaves the leaf in two steps."
+        },
+        {
+          "type": "text",
+          "text": "1. [[evaporation|Evaporation]]: the surfaces of the mesophyll cells are always damp. Water there changes into water vapour, which collects in the air spaces between the cells."
+        },
+        {
+          "type": "text",
+          "text": "2. [[diffusion|Diffusion]]: vapour builds up in the air spaces until its concentration there is higher than in the air beyond the leaf. It then spreads out through the [[stomata|stomata]], the tiny pores in the leaf surface (in most leaves, mainly on the underside)."
+        },
+        {
+          "type": "figure",
+          "id": "B8-3-water-path",
+          "alt": "Enlarged section through the underside of a leaf. Liquid water flows along a xylem vessel and down into a spongy mesophyll cell; each mesophyll cell has a cell wall, cell membrane, cytoplasm, nucleus, vacuole and chloroplasts. Dots in the air space stand for water vapour. Arrow 1, evaporation, runs from a damp cell surface into the air space. Arrow 2, diffusion of water vapour, runs out through the stoma between two guard cells to the outside air, where the dots are sparser. Labels name the stoma, guard cell, lower epidermis, air space, chloroplast, spongy mesophyll cell, xylem vessel, liquid water and air outside the leaf.",
+          "caption": "Step 1 happens inside the leaf; only step 2 goes through the stomata."
+        },
+        {
+          "type": "text",
+          "text": "Evaporation here is the same change you meet in chemistry: a liquid turning to gas at its surface, below its boiling point ({{lesson:C1.1}})."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that water evaporates through the stomata. The evaporation happens inside the leaf, from the mesophyll cell surfaces; what passes through the stomata is water vapour, by diffusion."
+        },
+        {
+          "type": "example",
+          "id": "ex-bag-on-branch",
+          "question": "A clear plastic bag is tied around one leafy branch of a shrub on a sunny morning. By midday, drops of liquid water cover the inside of the bag. Describe how this water left the leaves.",
+          "steps": [
+            "Start inside the leaf, on the mesophyll cells, and name the change of state there.",
+            "Say which process carries the vapour out, and through which pores.",
+            "Finish with what happens on the cooler plastic."
+          ],
+          "answer": "Inside each leaf, water evaporated from the damp mesophyll cell surfaces into the air spaces as water vapour. The air spaces then held more water vapour than the air in the bag. So the water vapour diffused out of the leaves through the stomata. In the bag, the vapour met the cooler plastic and condensed into liquid drops.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "water evaporates from mesophyll cell surfaces into air spaces; water vapour diffuses out through stomata; condenses on the bag",
+            "requires": [
+              "evaporated from the damp mesophyll cell surfaces",
+              "air spaces",
+              "diffused out of the leaves through the stomata",
+              "condensed"
+            ],
+            "forbids": [
+              "evaporated through the stomata",
+              "osmosis",
+              "liquid water diffused"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-water-lily",
+          "prompt": "A water lily leaf floats flat on a pond, its lower surface touching the water. All of its stomata are in its upper surface. Through which surface does it lose most of its water vapour?",
+          "hint": "Recall which part of a leaf the vapour has to pass through to get out.",
+          "options": [
+            {
+              "text": "the upper surface",
+              "correct": true
+            },
+            {
+              "text": "the lower surface",
+              "correct": false
+            },
+            {
+              "text": "both surfaces equally",
+              "correct": false
+            },
+            {
+              "text": "neither surface, as it sits on water",
+              "correct": false
+            }
+          ],
+          "explain": "Water vapour diffuses out through stomata, so it leaves wherever they are: here, the upper surface. The lower surface is the usual answer for land plants, but this leaf has no stomata there. Resting on water does not stop vapour leaving into the air above.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the upper surface"
+          }
+        }
+      ]
+    },
+    {
+      "id": "investigate",
+      "heading": "Measuring the effect of temperature and wind",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Keep every other condition the same, and a leafy shoot transpires faster in warmer air. It also transpires faster as the wind speed over its leaves goes up."
+        },
+        {
+          "type": "text",
+          "text": "A cut shoot takes in water about as fast as its leaves lose it. So how fast it takes up water gives a good estimate of how fast it transpires."
+        },
+        {
+          "type": "figure",
+          "id": "B8-3-bubble-apparatus",
+          "alt": "Apparatus for measuring water uptake by a cut leafy shoot, held by an airtight seal in a short tube of water. A long capillary tube leads sideways from it beside a scale and bends down into a beaker of water. An air bubble in the capillary tube moves towards the shoot as the leaves lose water. A reservoir with a tap joins near the shoot for resetting the bubble. Labels name the beaker of water, scale, air bubble, capillary tube, tap, reservoir, water, airtight seal and leafy shoot.",
+          "caption": "A potometer: as the leaves lose water, the shoot draws water along the tube and the bubble moves."
+        },
+        {
+          "type": "text",
+          "text": "1. Make the cut with the stem end held under water, and assemble everything under water too: an air pocket in the xylem would block the flow. Seal each joint."
+        },
+        {
+          "type": "text",
+          "text": "2. Allow a single bubble of air into the narrow capillary tube. Measure how far it travels along the scale in a fixed time, such as 5 minutes, then reset it with the reservoir tap."
+        },
+        {
+          "type": "text",
+          "text": "3. Work out the rate: distance moved by the bubble ÷ time, in mm/min."
+        },
+        {
+          "type": "text",
+          "text": "4. Change one factor only. For temperature, set up the apparatus in places at different temperatures. For wind speed, use a fan on different settings. The factor you change is the [[independent-variable|independent variable]]; the rate is the [[dependent-variable|dependent variable]]."
+        },
+        {
+          "type": "text",
+          "text": "5. Keep the [[control-variable|control variables]] the same: the same shoot, the same light intensity, the same humidity (how much water vapour the air holds), and whichever of temperature or wind you are not testing. Repeat each reading and work out a [[mean|mean]]."
+        },
+        {
+          "type": "text",
+          "text": "You can also weigh the loss: stand the shoot in water on a balance, with a thin film of oil on the water so none evaporates from its surface."
+        },
+        {
+          "type": "example",
+          "id": "ex-coleus-rate",
+          "question": "A student puts a coleus shoot in a potometer in a lab at $18\\ ^\\circ\\text{C}$. The bubble moves $18\\ \\text{mm}$ along the scale in $4$ minutes $30$ seconds. Calculate the rate of water uptake.",
+          "steps": [
+            "Convert the time to minutes: $30$ seconds is half a minute, so the time is $4.5$ minutes, not $4.3$.",
+            "Rate = distance moved by the bubble ÷ time: $18 \\div 4.5 = 4.0$",
+            "The distance is in mm and the time in minutes, so the unit is mm/min."
+          ],
+          "answer": "$\\text{rate} = 4.0\\ \\text{mm/min}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "18/4.5",
+            "unit": "mm/min"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fuchsia-time",
+          "prompt": "In a warmer room at $28\\ ^\\circ\\text{C}$, a fuchsia shoot in a potometer takes up water at a rate of $7.5\\ \\text{mm/min}$. How long, in minutes, will the bubble take to move $50\\ \\text{mm}$? Give your answer to 1 decimal place.",
+          "hint": "Rearrange rate = distance ÷ time to make time the subject.",
+          "answer": {
+            "value": 6.7,
+            "tolerance": 0
+          },
+          "explain": "Time = distance ÷ rate $= 50 \\div 7.5 \\approx 6.7$ minutes. Multiplying instead gives 375, which would mean the bubble crawls 50 mm in over six hours at a rate of 7.5 mm/min.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "50/7.5",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ivy-fan",
+          "question": "A student tests one ivy shoot in a potometer at $20\\ ^\\circ\\text{C}$, with a fan on four settings. Results: fan off, $2.4\\ \\text{mm/min}$; low, $3.8\\ \\text{mm/min}$; medium, $5.4\\ \\text{mm/min}$; high, $6.8\\ \\text{mm/min}$. She concludes: \"The rate doubled each time the fan setting went up.\" (a) Use the results to show that her conclusion is wrong. (b) Describe the results correctly.",
+          "steps": [
+            "Test the claim on the first step: work out double $2.4\\ \\text{mm/min}$ and compare it with the low-setting result.",
+            "Give the overall trend, quote the end values with units, and compare the rises: $3.8 - 2.4 = 1.4$, $5.4 - 3.8 = 1.6$, $6.8 - 5.4 = 1.4$."
+          ],
+          "answer": "(a) Doubling 2.4 mm/min would give 4.8 mm/min on the low setting, but the rate was only 3.8 mm/min. (b) The rate of water uptake went up with every rise in wind speed, from 2.4 mm/min with the fan off to 6.8 mm/min on high. Each step up in fan setting raised the rate by a similar amount, about 1.5 mm/min, rather than doubling it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) double 2.4 is 4.8 mm/min but low gave 3.8 mm/min; (b) rate rises with wind speed, 2.4 mm/min (off) to 6.8 mm/min (high), by a similar amount, about 1.5 mm/min, per setting",
+            "requires": [
+              "4.8",
+              "went up with every rise in wind speed",
+              "2.4",
+              "6.8",
+              "similar amount"
+            ],
+            "forbids": [
+              "went down",
+              "levels off"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corridor-fix",
+          "prompt": "A student compares water uptake by the same leafy shoot in a shaded corridor at $15\\ ^\\circ\\text{C}$ and on a bench beside a sunny window at $29\\ ^\\circ\\text{C}$. Neither place is draughty, and the rate is higher by the window. Which change to her method would make this a fair test of the effect of temperature?",
+          "hint": "Look for a condition, other than temperature, that differs between the two places.",
+          "options": [
+            {
+              "text": "block out the daylight and light the shoot with one lamp at a fixed distance each time",
+              "correct": true
+            },
+            {
+              "text": "repeat the reading three times in each place and calculate a mean for each",
+              "correct": false
+            },
+            {
+              "text": "use a fresh shoot from the same plant for the reading beside the window",
+              "correct": false
+            },
+            {
+              "text": "move the window bench somewhere that stays as cool as the corridor",
+              "correct": false
+            }
+          ],
+          "explain": "Shade and a sunny window differ in light intensity as well as temperature, so the higher rate could come from either; the light must be made the same for both readings. Repeats make results more reliable but can't remove the effect of the light. A fresh shoot adds another difference, and matching the temperatures removes the very factor being tested.",
+          "verify": {
+            "kind": "choice",
+            "truth": "block out the daylight and light the shoot with one lamp at a fixed distance each time"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-laurel-times",
+          "prompt": "With a laurel shoot in a potometer, a student times how long the bubble takes to move $36\\ \\text{mm}$ at three temperatures, keeping everything else the same: $10\\ ^\\circ\\text{C}$, $12.0$ minutes; $20\\ ^\\circ\\text{C}$, $6.5$ minutes; $30\\ ^\\circ\\text{C}$, $4.0$ minutes. Which describes the effect of temperature?",
+          "hint": "Work out what a shorter time for the same distance says about the rate.",
+          "options": [
+            {
+              "text": "transpiration got faster as the temperature rose",
+              "correct": true
+            },
+            {
+              "text": "transpiration got slower as the temperature rose",
+              "correct": false
+            },
+            {
+              "text": "transpiration stayed the same, as the bubble moved 36 mm each time",
+              "correct": false
+            }
+          ],
+          "explain": "The same 36 mm took less time in warmer air, so the rate rose: $36 \\div 12.0 = 3.0$ up to $36 \\div 4.0 = 9.0\\ \\text{mm/min}$. Choosing \"slower\" reads the falling times as falling rates. The student fixed the distance, so it can't show a change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "transpiration got faster as the temperature rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "explaining-factors",
+      "heading": "Why temperature, wind and humidity matter",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two steps set the rate: evaporation inside the leaf, then diffusion of the vapour out. Diffusion speeds up when the water vapour [[concentration-gradient|concentration gradient]] is steeper, meaning a bigger difference between the air spaces and the air beyond the leaf."
+        },
+        {
+          "type": "text",
+          "text": "Temperature: in warmer conditions the water molecules have more [[kinetic-energy|kinetic energy]]. More of them escape from the damp cell surfaces each second, and the vapour diffuses out faster."
+        },
+        {
+          "type": "text",
+          "text": "Wind speed: still air just outside the stomata soon fills with water vapour. Wind keeps replacing it with drier air, so the gradient stays steep and diffusion is faster. Physics names warmth and moving air as factors that speed up evaporation from any liquid ({{lesson:P2.2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Humidity measures the water vapour already in the air. In humid air the outside concentration is closer to that in the air spaces. The gradient is shallower, so diffusion through the stomata slows and so does transpiration."
+        },
+        {
+          "type": "example",
+          "id": "ex-bottle-fern",
+          "question": "A fern is planted in a glass bottle garden and the lid is sealed. At first the fern transpires quickly, but a day later it loses water vapour very slowly, though the temperature has not changed and the air inside is still. Explain why.",
+          "steps": [
+            "Ask where the water vapour the fern loses goes once the bottle is sealed.",
+            "Link that change in the air inside to the gradient, then to diffusion through the stomata."
+          ],
+          "answer": "The water vapour the fern loses cannot escape from the sealed bottle, so the air inside becomes more and more humid. So the difference in water vapour concentration between the air spaces in the fronds and the air around them gets smaller. With this less steep concentration gradient, water vapour diffuses out through the stomata more slowly. So the fern transpires at a lower rate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "vapour cannot escape the sealed bottle; air inside becomes more humid; smaller difference so less steep gradient; slower diffusion through stomata; lower rate",
+            "requires": [
+              "cannot escape",
+              "more humid",
+              "less steep concentration gradient",
+              "diffuses out through the stomata more slowly"
+            ],
+            "forbids": [
+              "steeper concentration gradient",
+              "less kinetic energy",
+              "diffuses into the fronds"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ivy-bag",
+          "level": "Extended",
+          "prompt": "The student repeats the high fan setting on the ivy shoot with a clear polythene bag tied loosely round its leaves. The temperature stays at $20\\ ^\\circ\\text{C}$, but the rate falls back to near its fan-off value. Which explains the fall?",
+          "hint": "Ask what the fan was doing for the leaves before the bag went on, and whether it still can.",
+          "options": [
+            {
+              "text": "moist air stays trapped round the leaves, so the gradient stays shallow",
+              "correct": true
+            },
+            {
+              "text": "trapped vapour diffuses back into the leaves through the stomata",
+              "correct": false
+            },
+            {
+              "text": "the bag dims the light, so the leaves stop needing water",
+              "correct": false
+            }
+          ],
+          "explain": "The fan sped transpiration up by replacing the moist air outside the stomata with drier air. Inside the bag, the vapour the leaves lose builds up whatever the fan does, so the gradient stays shallow and diffusion slows. Vapour would move into the leaves only if the bag held more than the air spaces, so the loss slows rather than reverses. The bag is clear, and most of the water a shoot takes up is lost as vapour, not used in photosynthesis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "moist air stays trapped round the leaves, so the gradient stays shallow"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hairdryer-heat",
+          "level": "Extended",
+          "prompt": "A student blows air from a hairdryer over a shoot in a potometer, first on its cool setting and then on its warm setting, at the same air speed. The rate is higher with warm air. Which explains the difference?",
+          "hint": "Find the one condition that differs between the two settings, then link it to the first step of water loss from a leaf.",
+          "options": [
+            {
+              "text": "the warm air gives water in the leaf more kinetic energy, so more evaporates",
+              "correct": true
+            },
+            {
+              "text": "the warm air moves faster, so it sweeps the vapour away more quickly",
+              "correct": false
+            },
+            {
+              "text": "the warm air holds more water vapour, so the gradient becomes steeper",
+              "correct": false
+            }
+          ],
+          "explain": "Warm air heats the leaf, so its water molecules have more kinetic energy: more evaporate from the mesophyll cell surfaces each second, and the vapour diffuses out faster. The air speed was the same on both settings, so sweeping vapour away can't explain the difference. More water vapour outside would make the gradient shallower, not steeper.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the warm air gives water in the leaf more kinetic energy, so more evaporates"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wilting",
+      "heading": "How and why plants wilt",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Water keeps soft parts of a plant firm. A plant cell that has taken in plenty of water is [[turgid|turgid]]: its swollen contents press out against the cell wall, and that pressure props up leaves and young stems ({{lesson:B3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Why a plant wilts: it is losing water by transpiration faster than its roots can take water in. Hot, dry or windy weather speeds up the loss; dry soil or damaged roots cut the uptake."
+        },
+        {
+          "type": "text",
+          "text": "How it wilts: the cells lose water by [[osmosis|osmosis]] and become [[flaccid|flaccid]]. Their contents press only weakly on the cell walls, so the leaves and soft stems lose their support and droop."
+        },
+        {
+          "type": "example",
+          "id": "ex-coriander-pot",
+          "question": "A pot of coriander stands on a sunny windowsill. Nobody waters it for a week, and its compost dries out. Its leaves and stems droop. Explain how and why this happens.",
+          "steps": [
+            "Why: compare the water lost with the water the roots can take in.",
+            "How: say what happens to water in the cells, and what that does to the leaves."
+          ],
+          "answer": "The leaves keep losing water vapour by transpiration, quickly in the warm sun. But the roots can take in very little water from the dry compost. So the plant loses water faster than it gains it. Its cells lose water by osmosis and become flaccid. Their contents no longer push firmly against the cell walls, so the leaves and stems lose their support and droop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transpiration continues; little uptake from dry compost; loss faster than gain; cells lose water by osmosis, become flaccid, lose support, droop",
+            "requires": [
+              "transpiration",
+              "take in very little water",
+              "loses water faster than it gains it",
+              "lose water by osmosis",
+              "flaccid",
+              "lose their support"
+            ],
+            "forbids": [
+              "gain water by osmosis",
+              "become turgid",
+              "cells burst"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-salted-hedge",
+          "level": "Extended",
+          "prompt": "Salt spread on a road in winter washes into the soil beside a privet hedge. In spring the hedge wilts, though the soil is moist. Which explains this?",
+          "hint": "Work out how dissolved salt changes the soil water, then compare uptake with loss.",
+          "options": [
+            {
+              "text": "the soil water's water potential falls, so the roots take in less water than the leaves lose",
+              "correct": true
+            },
+            {
+              "text": "the soil water's water potential rises, so the roots take in more water than the leaves lose",
+              "correct": false
+            },
+            {
+              "text": "the soil water's water potential falls, so the roots take in more water than the leaves lose",
+              "correct": false
+            },
+            {
+              "text": "the soil water's water potential rises, so the roots take in less water than the leaves lose",
+              "correct": false
+            }
+          ],
+          "explain": "Dissolved salt lowers the [[water-potential|water potential]] of the soil water, so less water enters the root hair cells by osmosis. Loss from the leaves now beats uptake, and the cells go flaccid. Salt does not raise water potential, and a plant gaining more than it loses stays firm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the soil water's water potential falls, so the roots take in less water than the leaves lose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Transpiration: leaves losing water vapour. Inside the leaf, water evaporates from the mesophyll cells' damp surfaces into air spaces, and the water vapour diffuses out through the stomata.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "If nothing else changes, a rise in temperature or a rise in wind speed makes transpiration faster.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Potometer: rate of water uptake = distance the bubble moves ÷ time (e.g. mm/min). Uptake by a cut shoot is used to estimate its rate of transpiration.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Warmer: water molecules have more kinetic energy, so evaporation and diffusion speed up. Windier: vapour is swept away from outside the leaf, so the water vapour concentration gradient stays steep. More humid: a shallower gradient, so transpiration slows.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "text": "Wilting: when water loss by transpiration is faster than water uptake by the roots, the cells lose water by osmosis and become flaccid, so leaves and soft stems lose support and droop.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining transpiration as the plant \"losing water\". Write \"loss of water vapour from the leaves\": liquid water does not diffuse out of a leaf.",
+    "Extended: saying wind \"blows the water away\". Say it removes the water vapour gathering outside the leaf, so the concentration gradient stays steep and the vapour diffuses out faster.",
+    "Extended: writing only that humid air \"has more water in it\". Link the extra water vapour to a less steep concentration gradient and slower diffusion out of the leaf."
+  ],
+  "examTips": [
+    "\"State\" how water leaves a leaf with both steps and both places: evaporation from mesophyll cell surfaces into the air spaces, then the vapour diffusing out via the stomata.",
+    "\"Describe\" experiment results by giving the trend, then quoting values with units such as mm/min.",
+    "Extended: to \"Explain\" a factor, link it in a chain: factor → evaporation or the water vapour concentration gradient → speed of diffusion through the stomata → rate of transpiration."
+  ],
+  "readingMinutes": 25
+}

@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.4",
+  "slug": "density",
+  "title": "Density",
+  "level": "Core",
+  "topic": 32,
+  "summary": "[[density|Density]] says how much [[mass|mass]] is packed into each cubic centimetre (or cubic metre) of a material: $\\rho = \\frac{m}{V}$. You find the mass on a balance, find the volume with a ruler, a measuring cylinder or by displacement, then divide. Comparing the density of an object with the density of a liquid tells you whether the object floats.",
+  "goals": [
+    {
+      "text": "Define density and use $\\rho = \\frac{m}{V}$ to find a density, a mass or a volume, in g/cm³ or kg/m³.",
+      "bullets": [
+        "P1.4-1"
+      ]
+    },
+    {
+      "text": "Explain, step by step, how to find the density of a liquid, of a regular solid and of an irregular solid that sinks, then work it out from the results.",
+      "bullets": [
+        "P1.4-2"
+      ]
+    },
+    {
+      "text": "Use density data to predict whether an object will float or sink.",
+      "bullets": [
+        "P1.4-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.1",
+    "P1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "density equation",
+    "rho = m/V",
+    "displacement method for volume",
+    "will it float or sink",
+    "measure density of a liquid",
+    "g/cm3 to kg/m3"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cylinder-scale",
+      "prompt": "On a measuring cylinder, the numbered marks $40$ and $50\\ \\text{cm}^3$ have five equal spaces between them. The bottom of the meniscus is level with the third small mark above $40$. What volume of water is in the cylinder, in $\\text{cm}^3$?",
+      "hint": "Work out what one small division is worth first.",
+      "answer": {
+        "value": 46,
+        "tolerance": 0
+      },
+      "explain": "Each space is $(50 - 40) \\div 5 = 2\\ \\text{cm}^3$, so the reading is $40 + 3 \\times 2 = 46\\ \\text{cm}^3$. Counting each small mark as $1\\ \\text{cm}^3$ gives $43$. Revise it in {{lesson:P1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "40 + 3*(50 - 40)/5",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-kilogram-quantity",
+      "prompt": "A geologist records several measurements of a rock sample. Which one is given in kilograms?",
+      "hint": "Kilograms belong to the quantity that counts how much matter there is.",
+      "options": [
+        {
+          "text": "its mass",
+          "correct": true
+        },
+        {
+          "text": "its weight",
+          "correct": false
+        },
+        {
+          "text": "its volume",
+          "correct": false
+        }
+      ],
+      "explain": "Mass is the quantity of matter, in kg. Weight is a force, in N, and volume is the space taken up, in cm³ or m³. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its mass"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-density",
+      "heading": "Density: mass in each unit of volume",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fill one 1-litre bottle with water and an identical bottle with honey. The volumes match, but the honey bottle has a lot more mass. Every cubic centimetre of honey holds more grams than the same space filled with water, so honey is denser."
+        },
+        {
+          "type": "definition",
+          "term": "density",
+          "statement": "The [[density|density]] of a material is its mass per unit volume.",
+          "plain": "How many grams fit into each cubic centimetre of the material."
+        },
+        {
+          "type": "formula",
+          "tex": "\\rho = \\frac{m}{V}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In this equation $m$ is the mass, $V$ the volume and $\\rho$ (rho, a Greek letter) the density. To find a mass, multiply: $m = \\rho V$. To find a volume, divide: $V = \\frac{m}{\\rho}$."
+        },
+        {
+          "type": "text",
+          "text": "The unit of density depends on the units you divide. Grams over cubic centimetres gives g/cm³; kilograms over cubic metres gives kg/m³. A cubic metre holds a million cubic centimetres, so $1\\ \\text{g/cm}^3 = 1000\\ \\text{kg/m}^3$. Pure water is about $1.0\\ \\text{g/cm}^3$."
+        },
+        {
+          "type": "text",
+          "text": "Chemistry uses density too: {{lesson:C8.2}} compares how dense the Group I metals are."
+        },
+        {
+          "type": "example",
+          "id": "ex-soap-bar-density",
+          "question": "A bar of soap has a volume of $120\\ \\text{cm}^3$ and a mass of $132\\ \\text{g}$. Calculate the density of the soap.",
+          "steps": [
+            "Write the equation: $\\rho = \\frac{m}{V}$.",
+            "Substitute, mass on top: $\\rho = \\frac{132}{120}$.",
+            "$\\rho = 1.10$. Grams divided by cubic centimetres gives g/cm³."
+          ],
+          "answer": "$\\rho = 1.10\\ \\text{g/cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "132/120",
+            "unit": "g/cm^3"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-aluminium-beam-volume",
+          "question": "An aluminium beam has a mass of $540\\ \\text{kg}$. The density of aluminium is $2700\\ \\text{kg/m}^3$. Calculate the volume of the beam.",
+          "steps": [
+            "Rearrange $\\rho = \\frac{m}{V}$ for the volume: $V = \\frac{m}{\\rho}$.",
+            "Substitute: $V = \\frac{540}{2700} = 0.20$.",
+            "Kilograms divided by kg/m³ leaves m³. Check: $2700 \\times 0.20 = 540\\ \\text{kg}$."
+          ],
+          "answer": "$V = 0.20\\ \\text{m}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "540/2700",
+            "unit": "m^3"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing the volume by the mass. Density is mass ÷ volume, so check that your unit reads grams (or kilograms) per unit of volume."
+        },
+        {
+          "type": "check",
+          "id": "check-foam-pool-float",
+          "prompt": "A foam float for a swimming pool has a volume of $0.015\\ \\text{m}^3$. The foam has a density of $30\\ \\text{kg/m}^3$. What is the mass of the float, in kg? Give 2 significant figures.",
+          "hint": "Choose the rearranged equation that gives a mass.",
+          "answer": {
+            "value": 0.45,
+            "tolerance": 0
+          },
+          "explain": "$m = \\rho V = 30 \\times 0.015 = 0.45\\ \\text{kg}$. Dividing $0.015$ by $30$ instead gives $0.0005$, a mass far too small for a pool float.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30*0.015",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-block-mixed-units",
+          "prompt": "A metal block of mass $3.0\\ \\text{kg}$ takes up $400\\ \\text{cm}^3$. What is its density in kg/m³?",
+          "hint": "Change the volume to m³ before you divide, or work in g and cm³ and convert at the end.",
+          "options": [
+            {
+              "text": "$7500\\ \\text{kg/m}^3$",
+              "correct": true
+            },
+            {
+              "text": "$7.5\\ \\text{kg/m}^3$",
+              "correct": false
+            },
+            {
+              "text": "$0.0075\\ \\text{kg/m}^3$",
+              "correct": false
+            },
+            {
+              "text": "$7\\,500\\,000\\ \\text{kg/m}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "$400\\ \\text{cm}^3 = 0.000400\\ \\text{m}^3$, so $\\rho = \\frac{3.0}{0.000400} = 7500\\ \\text{kg/m}^3$. $7.5$ is the right number in g/cm³ with the wrong unit; $0.0075$ divides kg by cm³; $7\\,500\\,000$ puts the mass in grams over the volume in m³.",
+          "verify": {
+            "kind": "exact",
+            "truth": "3.0/(400*10**-6)",
+            "unit": "kg/m^3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring-density",
+      "heading": "Measuring density",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every method needs the mass, read from a balance, and the volume. Then divide: $\\rho = \\frac{m}{V}$. What changes from one sample to the next is how you get the volume."
+        },
+        {
+          "type": "text",
+          "text": "Liquid. Put an empty measuring cylinder on the balance and note its mass. Pour in the liquid, then take the volume from the lowest point of the curved surface, keeping your eye level with it. Note the new balance reading; the liquid's mass is the difference between the two readings."
+        },
+        {
+          "type": "text",
+          "text": "Regular solid, such as a cuboid. Measure each side with a ruler to the nearest $0.1\\ \\text{cm}$ and multiply: $V = \\text{length} \\times \\text{width} \\times \\text{height}$. Then find the mass on the balance."
+        },
+        {
+          "type": "text",
+          "text": "Irregular solid that sinks, such as a pebble. Its shape is too awkward to measure, so measure the water it pushes aside instead. Once the solid is completely under water, the level in the cylinder has risen by exactly the solid's own volume."
+        },
+        {
+          "type": "figure",
+          "id": "P1-4-ore-displacement",
+          "alt": "Two identical measuring cylinders, each marked in cubic centimetres from 30 to 70, with a number every 10 and a small mark every 2. The first, labelled before, holds only water, and the bottom of its meniscus lines up with 38. The second, labelled after, has a lump of iron ore hanging from a thread, completely covered by the water, and the bottom of its meniscus lines up with 56.",
+          "caption": "The water rises by the volume of the iron ore."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-ore-density",
+          "question": "The diagram shows the water level before and after a lump of iron ore, mass $81.0\\ \\text{g}$, is lowered into the cylinder. The supplier says the lump is pure haematite, which has a density of $5.3\\ \\text{g/cm}^3$. Use the readings to test this claim.",
+          "steps": [
+            "Read each level at the bottom of the meniscus: $38\\ \\text{cm}^3$ before, $56\\ \\text{cm}^3$ after.",
+            "The rise is the ore's volume: $V = 56 - 38 = 18\\ \\text{cm}^3$.",
+            "Use $\\rho = \\frac{m}{V} = \\frac{81.0}{18}$.",
+            "$\\rho = 4.5$, in g/cm³, because the mass is in g and the volume in cm³.",
+            "Compare: $4.5\\ \\text{g/cm}^3$ is well below the $5.3\\ \\text{g/cm}^3$ of haematite."
+          ],
+          "answer": "$\\rho = 4.5\\ \\text{g/cm}^3$, less than haematite's $5.3\\ \\text{g/cm}^3$, so the lump is not pure haematite: it probably also contains less dense rock.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "V = 56 - 38 = 18 cm3; density = 81.0/18 = 4.5 g/cm3; below 5.3 g/cm3 so not pure haematite",
+            "requires": [
+              [
+                "less than haematite"
+              ],
+              [
+                "not pure haematite"
+              ],
+              [
+                "less dense rock"
+              ]
+            ],
+            "forbids": [
+              "is pure haematite"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-pebble-method",
+          "question": "Describe how a student can determine the density of a small, irregularly shaped pebble that sinks in water. She has a balance, a measuring cylinder, water and some thread.",
+          "steps": [
+            "Begin with the mass, the easy measurement.",
+            "Give the first water reading, and say why there must be enough water.",
+            "Give the second reading, and say how the pebble goes in.",
+            "Finish with the subtraction and the division."
+          ],
+          "answer": "Measure the mass of the pebble on the balance. Pour enough water into the measuring cylinder to cover the pebble, and note the level at the bottom of the meniscus. Tie the thread to the pebble and lower it gently until it is completely under water. Note the new level. The volume of the pebble is the new reading minus the first reading. Divide the mass by this volume to get the density, $\\rho = \\frac{m}{V}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mass on a balance; water to cover the pebble, first reading at the meniscus; lower on thread fully under water; second reading; volume is the difference; density = mass divided by volume",
+            "requires": [
+              [
+                "mass of the pebble on the balance"
+              ],
+              [
+                "meniscus"
+              ],
+              [
+                "completely under water"
+              ],
+              [
+                "new reading minus the first reading"
+              ],
+              [
+                "divide the mass by this volume"
+              ]
+            ],
+            "forbids": [
+              "divide the volume by the mass",
+              "the new reading is the volume of the pebble"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Using a single balance reading for a liquid. That reading includes the container, so subtract the empty container's mass before you divide."
+        },
+        {
+          "type": "check",
+          "id": "check-milk-bottle-poured",
+          "prompt": "A bottle of milk has a mass of $512.6\\ \\text{g}$. A student pours some milk into a measuring cylinder until it reads $40.0\\ \\text{cm}^3$, and the bottle's mass falls to $471.4\\ \\text{g}$. What is the density of the milk?",
+          "hint": "First work out the mass of the milk that went into the cylinder.",
+          "options": [
+            {
+              "text": "$1.03\\ \\text{g/cm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$12.8\\ \\text{g/cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$11.8\\ \\text{g/cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$0.971\\ \\text{g/cm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "The milk poured out has a mass of $512.6 - 471.4 = 41.2\\ \\text{g}$, so $\\rho = \\frac{41.2}{40.0} = 1.03\\ \\text{g/cm}^3$. $12.8$ and $11.8$ divide a whole-bottle reading by the volume; $0.971$ divides the volume by the mass.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(512.6 - 471.4)/40.0",
+            "unit": "g/cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paving-slab",
+          "prompt": "A square paving slab measures $40\\ \\text{cm} \\times 40\\ \\text{cm} \\times 5.0\\ \\text{cm}$ and has a mass of $18.4\\ \\text{kg}$. What is its density in kg/m³? Give 2 significant figures.",
+          "hint": "Change each length to metres before you find the volume.",
+          "answer": {
+            "value": 2300,
+            "tolerance": 0
+          },
+          "explain": "$V = 0.40 \\times 0.40 \\times 0.050 = 0.0080\\ \\text{m}^3$, so $\\rho = \\frac{18.4}{0.0080} = 2300\\ \\text{kg/m}^3$. Using the lengths in cm gives $8000\\ \\text{cm}^3$ and $0.0023$, kg per cm³, the wrong unit.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18.4/(0.40*0.40*0.050)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pebble-not-covered",
+          "prompt": "A student finds the density of a stone by displacement. She puts too little water in the measuring cylinder, so when the stone rests on the bottom its top still sticks out above the water. Her mass reading is correct. How does her calculated density compare with the true density of the stone?",
+          "hint": "Decide which measurement is affected, which way it is wrong, and where it goes in $\\rho = \\frac{m}{V}$.",
+          "options": [
+            {
+              "text": "larger than the true value, because her volume is too small",
+              "correct": true
+            },
+            {
+              "text": "smaller than the true value, because her volume is too small",
+              "correct": false
+            },
+            {
+              "text": "larger than the true value, because her mass is too large",
+              "correct": false
+            },
+            {
+              "text": "equal to the true value, because the stone's mass is unchanged",
+              "correct": false
+            }
+          ],
+          "explain": "Only the part under water pushes water aside, so the rise in level is less than the stone's volume. Dividing the correct mass by a volume that is too small gives a density that is too large. Choosing \"smaller\" forgets that the volume is on the bottom of the fraction; the mass was read correctly, and the volume error does change the result.",
+          "verify": {
+            "kind": "choice",
+            "truth": "larger than the true value, because her volume is too small"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Paper 5/6: write ruler lengths to $0.1\\ \\text{cm}$ (so $6.0\\ \\text{cm}$, not $6\\ \\text{cm}$) and give a calculated density to the number of significant figures the question asks for."
+        }
+      ]
+    },
+    {
+      "id": "floating",
+      "heading": "Floating or sinking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To predict what an object does in a liquid, compare the two densities. An object that is less dense than the liquid floats. One that is denser sinks. If the densities are equal, it neither rises nor sinks, but stays where it is placed."
+        },
+        {
+          "type": "text",
+          "text": "Size alone decides nothing: a large block of ice floats in water, yet a tiny steel nut sinks. For a hollow or sealed object, use its average density: its total mass divided by its whole outside volume, air included."
+        },
+        {
+          "type": "example",
+          "id": "ex-cola-cans",
+          "question": "Two sealed drink cans each have an outside volume of $375\\ \\text{cm}^3$. The diet cola can is $368\\ \\text{g}$; the regular cola can, full of dissolved sugar, is $386\\ \\text{g}$. The density of water is $1.00\\ \\text{g/cm}^3$. Determine whether each can floats or sinks in a tank of water.",
+          "steps": [
+            "Diet can: $\\rho = \\frac{368}{375} = 0.981\\ \\text{g/cm}^3$ (3 s.f.).",
+            "Regular can: $\\rho = \\frac{386}{375} = 1.03\\ \\text{g/cm}^3$ (3 s.f.).",
+            "Compare each with the water's $1.00\\ \\text{g/cm}^3$."
+          ],
+          "answer": "The diet can has an average density of $0.981\\ \\text{g/cm}^3$. That is lower than the density of water, so the diet can floats. The regular can has an average density of $1.03\\ \\text{g/cm}^3$. That is higher than the density of water, so the regular can sinks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "diet 0.981 g/cm3, less than water, floats; regular 1.03 g/cm3, greater than water, sinks",
+            "requires": [
+              [
+                "0.981g/cm3"
+              ],
+              [
+                "1.03g/cm3"
+              ],
+              [
+                "lower than the density of water"
+              ],
+              [
+                "diet can floats"
+              ],
+              [
+                "higher than the density of water"
+              ],
+              [
+                "regular can sinks"
+              ]
+            ],
+            "forbids": [
+              "diet can sinks",
+              "regular can floats"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Expecting an object to float when its density is only a little above the liquid's, or because it feels light in the hand. Floating needs a density lower than the liquid's."
+        },
+        {
+          "type": "check",
+          "id": "check-plastic-beads",
+          "prompt": "A recycling plant sorts plastic beads. Each bead is dropped into tap water (density $1.00\\ \\text{g/cm}^3$) and then into a salt solution (density $1.10\\ \\text{g/cm}^3$). Which bead sinks in the tap water but floats in the salt solution?",
+          "hint": "Test each bead against both liquids in turn.",
+          "options": [
+            {
+              "text": "bead Q, density 1.06 g/cm³",
+              "correct": true
+            },
+            {
+              "text": "bead P, density 0.92 g/cm³",
+              "correct": false
+            },
+            {
+              "text": "bead R, density 1.15 g/cm³",
+              "correct": false
+            },
+            {
+              "text": "bead S, density 1.10 g/cm³",
+              "correct": false
+            }
+          ],
+          "explain": "Bead Q is denser than tap water ($1.06 > 1.00$), so it sinks there, and less dense than the salt solution ($1.06 < 1.10$), so it floats there. P floats in both, R sinks in both, and S, at exactly the solution's density, stays where it is put instead of floating.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bead Q, density 1.06 g/cm³"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sealed-bottle-sand",
+          "prompt": "An empty sealed plastic bottle has a mass of $45\\ \\text{g}$ and an outside volume of $750\\ \\text{cm}^3$. Sand is added until the bottle's average density equals that of water, $1.00\\ \\text{g/cm}^3$; any more sand would make it sink. What mass of sand is added, in grams? Give 3 significant figures.",
+          "hint": "Find the total mass that gives this density for the whole bottle, then allow for the bottle itself.",
+          "answer": {
+            "value": 705,
+            "tolerance": 0
+          },
+          "explain": "Total mass $= \\rho V = 1.00 \\times 750 = 750\\ \\text{g}$. The bottle is $45\\ \\text{g}$ of that, so the sand is $750 - 45 = 705\\ \\text{g}$. Forgetting the bottle gives $750\\ \\text{g}$, which would make it sink.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.00*750 - 45",
+            "sf": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\rho = \\frac{m}{V} \\quad (\\rho \\text{ the density},\\ m \\text{ the mass},\\ V \\text{ the volume})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Density = mass per unit volume. Use g/cm³ when the mass is in grams and the volume in cubic centimetres, or kg/m³ for kilograms and cubic metres; $1\\ \\text{g/cm}^3 = 1000\\ \\text{kg/m}^3$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Measuring density: mass from a balance, then a volume. Liquid: read the measuring cylinder, and take the liquid's mass as (cylinder with liquid) minus (empty cylinder). Regular solid: length × width × height. Irregular solid that sinks: the rise in water level once it is fully submerged."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a liquid, an object floats if its density is lower than the liquid's and sinks if it is higher. For a hollow or sealed object, compare its average density (total mass ÷ outside volume)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the volume on top of the fraction. Density is mass ÷ volume: grams per cm³ or kilograms per m³.",
+    "Mixing units, such as kilograms with cubic centimetres. Match them first: g with cm³, or kg with m³.",
+    "Taking the balance reading for container plus liquid as the liquid's mass. Subtract the empty container's mass.",
+    "Reading the water level only once when using displacement, or leaving part of the solid above the surface. Take a reading before and after, with the solid fully covered, and subtract.",
+    "Deciding that an object floats because it feels light, or because its density nearly matches the liquid's. It floats only when its density is lower."
+  ],
+  "examTips": [
+    "\"Define\" density in words as mass per unit volume; if you use $\\rho = \\frac{m}{V}$, say what each symbol stands for.",
+    "\"Describe\" a density method as numbered steps: the instrument for each reading, how the volume is found, any subtraction, and the final division.",
+    "\"Determine\" whether something floats: calculate its density, write the comparison with the liquid's density using both numbers, then state floats or sinks."
+  ],
+  "readingMinutes": 19
+}

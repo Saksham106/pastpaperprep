@@ -14,7 +14,7 @@ import type { CourseLevels, PerView } from "./types";
  */
 export type PracticeConfig =
   | { kind: "aa-items" }
-  | { kind: "official-codes"; source: "igcse-0580-section-retrieval-v3"; refPrefix: string; codes: PerView<string> }
+  | { kind: "official-codes"; source: "igcse-0580-section-retrieval-v3" | "igcse-0606-section-retrieval-v3"; refPrefix: string; codes: PerView<string> }
   | { kind: "bank-subtopics"; routes?: Record<string, "core" | "extended"> };
 
 /** Words that differ per course. Everything else is built from `name` and the level labels. */

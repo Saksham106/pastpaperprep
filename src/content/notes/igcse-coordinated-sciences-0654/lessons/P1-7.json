@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.7",
+  "slug": "pressure",
+  "title": "Pressure",
+  "level": "Core",
+  "topic": 32,
+  "summary": "[[pressure|Pressure]] tells you how hard a [[force|force]] presses on each square metre (or square centimetre) of a surface: $p = \\frac{F}{A}$. A bigger force raises the pressure; spreading the same force over a bigger area lowers it. That is why a stiletto heel can dent a floor that a heavier person's flat shoes leave unmarked, and why an axe edge is ground thin.",
+  "goals": [
+    {
+      "text": "Define pressure as the force acting on each unit of area, measured in Pa (N/m²) or N/cm².",
+      "bullets": [
+        "P1.7-2"
+      ]
+    },
+    {
+      "text": "Calculate pressure with $p = \\frac{F}{A}$, and rearrange it to find a force or an area.",
+      "bullets": [
+        "P1.7-2"
+      ]
+    },
+    {
+      "text": "Describe how pressure changes when the force or the area changes, and explain everyday designs with it.",
+      "bullets": [
+        "P1.7-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.3",
+    "P1.5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "pressure equation p = F/A",
+    "force per unit area",
+    "pascal N/m2",
+    "why snow shoes and sharp blades work",
+    "how to calculate pressure"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-box-on-table",
+      "prompt": "A box rests on a level table. What force does the box exert on the table?",
+      "hint": "Think about which force pulls the box towards the table, and its direction.",
+      "options": [
+        {
+          "text": "a force equal to its weight, acting downwards",
+          "correct": true
+        },
+        {
+          "text": "a force equal to its weight, acting upwards",
+          "correct": false
+        },
+        {
+          "text": "a force equal to its mass, acting downwards",
+          "correct": false
+        },
+        {
+          "text": "no force at all, because the box is not moving",
+          "correct": false
+        }
+      ],
+      "explain": "The box's weight pulls it down, so it presses down on the table with a force equal to its weight, in newtons. Mass is in kg and is not a force, and an object at rest still pushes on whatever holds it up. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a force equal to its weight, acting downwards"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cm2-in-m2",
+      "prompt": "A square of side $1\\ \\text{m}$ is also $100\\ \\text{cm}$ by $100\\ \\text{cm}$. How many square centimetres are there in $1\\ \\text{m}^2$?",
+      "hint": "Work out the area of the square using its side in cm.",
+      "options": [
+        {
+          "text": "$10\\,000$",
+          "correct": true
+        },
+        {
+          "text": "$100$",
+          "correct": false
+        },
+        {
+          "text": "$200$",
+          "correct": false
+        },
+        {
+          "text": "$1\\,000\\,000$",
+          "correct": false
+        }
+      ],
+      "explain": "$100 \\times 100 = 10\\,000$, so $1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2$. Using $100$ forgets that both sides change, $200$ adds the two sides instead of multiplying them, and $1\\,000\\,000$ is the number of cm³ in a m³.",
+      "verify": {
+        "kind": "exact",
+        "truth": "100*100"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "pressure-equation",
+      "heading": "Pressure: force on each unit of area",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Push a coin into modelling clay flat side down, then on its edge, with the same force. On its edge it sinks much further. The force hasn't changed, but it now acts on a much smaller area."
+        },
+        {
+          "type": "definition",
+          "term": "pressure",
+          "statement": "Pressure is force per unit area: the force acting at right angles to a surface, divided by the area it acts on.",
+          "plain": "Pressure says how much force presses on each square metre (or square centimetre) of a surface."
+        },
+        {
+          "type": "formula",
+          "tex": "p = \\frac{F}{A}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "In this equation $F$ is the force in newtons (N), $A$ is the area in m², and $p$ is the pressure in pascals (Pa), where $1\\ \\text{Pa} = 1\\ \\text{N/m}^2$. Use an area in cm² and you get a pressure in N/cm² instead."
+        },
+        {
+          "type": "text",
+          "text": "Something resting on level ground presses down with its [[weight|weight]], so use the weight as $F$. If it stands on several feet or wheels, add their contact areas. To find a force, use $F = pA$; to find an area, use $A = \\frac{F}{p}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-student-standing",
+          "question": "A student of weight $540\\ \\text{N}$ stands still on both feet. Each shoe has $150\\ \\text{cm}^2$ in contact with the floor. Work out the pressure the student exerts on the floor, in Pa.",
+          "steps": [
+            "Total contact area: $2 \\times 150 = 300\\ \\text{cm}^2$.",
+            "Change to m², dividing by $10\\,000$: $A = 0.030\\ \\text{m}^2$.",
+            "Write the equation and substitute: $p = \\frac{F}{A} = \\frac{540}{0.030}$.",
+            "$p = 18\\,000$. Newtons divided by square metres gives pascals."
+          ],
+          "answer": "$p = 18\\,000\\ \\text{Pa}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "540/(2*150/10000)",
+            "unit": "Pa"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-hot-tub-area",
+          "question": "A filled hot tub has a weight of $24\\,000\\ \\text{N}$. The wooden deck it stands on is safe up to a pressure of $6000\\ \\text{Pa}$. Calculate the smallest base area the tub can have.",
+          "steps": [
+            "Rearrange $p = \\frac{F}{A}$ for the area: $A = \\frac{F}{p}$.",
+            "Substitute: $A = \\frac{24\\,000}{6000} = 4.0$.",
+            "Newtons divided by pascals gives square metres. A smaller base would push the pressure above $6000\\ \\text{Pa}$."
+          ],
+          "answer": "$A = 4.0\\ \\text{m}^2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "24000/6000"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing by 100 to change cm² into m². A square metre holds $100 \\times 100 = 10\\,000$ square centimetres, so divide by $10\\,000$."
+        },
+        {
+          "type": "check",
+          "id": "check-rubber-stamp",
+          "prompt": "A rubber stamp with a face of area $12\\ \\text{cm}^2$ is pressed onto paper with a force of $30\\ \\text{N}$. What is the pressure on the paper, in N/cm²?",
+          "hint": "Match the unit of area to the unit of pressure the question asks for.",
+          "answer": {
+            "value": 2.5,
+            "tolerance": 0
+          },
+          "explain": "$p = \\frac{F}{A} = \\frac{30}{12} = 2.5\\ \\text{N/cm}^2$. Dividing the area by the force gives $0.4$, which has the equation upside down.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30/12",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sledge-runners",
+          "prompt": "A loaded sledge rests on snow on two runners. Each runner touches the snow over $160\\ \\text{cm}^2$, and the pressure under each runner is $1.5\\ \\text{N/cm}^2$. What is the total weight of the sledge and its load?",
+          "hint": "Rearrange for the force, and decide which area carries the whole weight.",
+          "options": [
+            {
+              "text": "$480\\ \\text{N}$",
+              "correct": true
+            },
+            {
+              "text": "$240\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$213\\ \\text{N}$",
+              "correct": false
+            },
+            {
+              "text": "$107\\ \\text{N}$",
+              "correct": false
+            }
+          ],
+          "explain": "The weight is shared by both runners: $F = pA = 1.5 \\times (2 \\times 160) = 480\\ \\text{N}$. Using one runner's area gives $240\\ \\text{N}$; dividing the total area by the pressure gives $213$, and dividing one runner's area by the pressure gives $107$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1.5*2*160",
+            "unit": "N"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sculpture-base",
+          "prompt": "To find the pressure under a clay sculpture with an uneven base, a student stands it on a kitchen balance, which reads $2.60\\ \\text{kg}$. She draws round the base on paper ruled in $1\\ \\text{cm}$ squares and counts every square at least half inside the outline: $140$ squares. Taking $g = 9.8\\ \\text{N/kg}$, what pressure does the sculpture exert, in Pa, to 3 significant figures?",
+          "hint": "Change the balance reading into a force and the count into an area in m² before you divide.",
+          "options": [
+            {
+              "text": "$1820\\ \\text{Pa}$",
+              "correct": true
+            },
+            {
+              "text": "$186\\ \\text{Pa}$",
+              "correct": false
+            },
+            {
+              "text": "$18.2\\ \\text{Pa}$",
+              "correct": false
+            },
+            {
+              "text": "$1.86\\ \\text{Pa}$",
+              "correct": false
+            }
+          ],
+          "explain": "Weight $= 2.60 \\times 9.8 = 25.48\\ \\text{N}$; area $= 140\\ \\text{cm}^2 = 0.0140\\ \\text{m}^2$; $p = \\frac{25.48}{0.0140} = 1820\\ \\text{Pa}$. Using the mass, $2.60$, as the force gives $186\\ \\text{Pa}$; dividing $140$ by $100$ instead of $10\\,000$ gives $18.2\\ \\text{Pa}$; both slips together give $1.86\\ \\text{Pa}$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2.60*9.8/(140/10000)",
+            "unit": "Pa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "force-and-area",
+      "heading": "Changing the force or the area",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The equation $p = \\frac{F}{A}$ gives two rules. On the same area, a bigger force gives a bigger pressure: double the force and the pressure doubles. With the same force, a bigger area gives a smaller pressure: double the area and the pressure halves."
+        },
+        {
+          "type": "text",
+          "text": "Designs that must cut or pierce put the force on a tiny area, so the pressure is high: an axe edge, a cheese wire, the point of a thorn. Designs that must not sink or hurt spread the force over a large area: a camel's broad feet, a wide base plate under a scaffold pole, a padded handle on a heavy shopping bag."
+        },
+        {
+          "type": "example",
+          "id": "ex-stiletto-floor",
+          "question": "A woman of weight $550\\ \\text{N}$ walks across a wooden floor in stiletto heels and leaves small dents. A man of weight $850\\ \\text{N}$ walks across the same floor in flat trainers and leaves none. Explain why the lighter person dents the floor.",
+          "steps": [
+            "Compare the forces: who presses on the floor harder?",
+            "Compare the areas those forces act on.",
+            "Use $p = \\frac{F}{A}$ to decide which change wins, and what that does to the floor."
+          ],
+          "answer": "The man is heavier, so he presses on the floor with the bigger force. But a stiletto heel touches the floor over a tiny area, while a flat trainer sole spreads the force over a much larger area. Pressure is force per unit area, so the tiny area under her heel gives a greater pressure than under his shoes, even though her force is smaller. The wood dents where the pressure is high enough.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "man has the bigger force; heel has a tiny area, trainer a much larger one; pressure is force per unit area, so the pressure under the heel is greater; high pressure dents the wood",
+            "requires": [
+              [
+                "bigger force",
+                "greater force",
+                "larger force"
+              ],
+              [
+                "tiny area",
+                "small area",
+                "smaller area"
+              ],
+              [
+                "force per unit area"
+              ],
+              [
+                "greater pressure",
+                "higher pressure",
+                "bigger pressure",
+                "larger pressure"
+              ]
+            ],
+            "forbids": [
+              "she is heavier",
+              "her weight is greater",
+              "smaller pressure under her heel"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying that lying down, or a wide base, makes something lighter. The weight stays the same; only the area it acts on changes, and so the pressure."
+        },
+        {
+          "type": "check",
+          "id": "check-clay-rod",
+          "prompt": "A student pushes the flat end of a rod into damp sand, first with a force of $5\\ \\text{N}$ and then with $20\\ \\text{N}$. What happens to the pressure on the sand?",
+          "hint": "Ask whether the area changes, then compare the two forces.",
+          "options": [
+            {
+              "text": "it becomes four times as big",
+              "correct": true
+            },
+            {
+              "text": "it stays the same, as the area of the rod is unchanged",
+              "correct": false
+            },
+            {
+              "text": "it becomes four times smaller",
+              "correct": false
+            }
+          ],
+          "explain": "The area of the rod's end is the same both times, and the force is $\\frac{20}{5} = 4$ times as big, so the pressure is 4 times as big. The same area doesn't mean the same pressure: pressure depends on the force as well. A smaller pressure would need a bigger area, not a bigger force.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it becomes four times as big"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brick-faces",
+          "prompt": "A brick of weight $30\\ \\text{N}$ measures $0.20\\ \\text{m}$ by $0.10\\ \\text{m}$ by $0.05\\ \\text{m}$. It can rest on any face. What is the smallest pressure it can exert on the ground?",
+          "hint": "Work out the area of each face, then decide which one spreads the weight most.",
+          "options": [
+            {
+              "text": "$1500\\ \\text{Pa}$",
+              "correct": true
+            },
+            {
+              "text": "$6000\\ \\text{Pa}$",
+              "correct": false
+            },
+            {
+              "text": "$3000\\ \\text{Pa}$",
+              "correct": false
+            },
+            {
+              "text": "$0.60\\ \\text{Pa}$",
+              "correct": false
+            }
+          ],
+          "explain": "The largest face is $0.20 \\times 0.10 = 0.020\\ \\text{m}^2$, so $p = \\frac{30}{0.020} = 1500\\ \\text{Pa}$. $6000\\ \\text{Pa}$ uses the smallest face, which gives the greatest pressure, and $3000\\ \\text{Pa}$ uses the middle face. $0.60$ comes from the smallest face in cm², $\\frac{30}{50}$, which is in N/cm², not Pa.",
+          "verify": {
+            "kind": "exact",
+            "truth": "30/(0.20*0.10)",
+            "unit": "Pa"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drawing-pin",
+          "prompt": "A thumb pushes a drawing pin into a cork board with a force of $20\\ \\text{N}$. The pin's flat head has an area of $1.0\\ \\text{cm}^2$, and its point an area of $0.010\\ \\text{cm}^2$. The pin passes the whole force on to the board. How many times greater is the pressure under the point than the pressure on the thumb?",
+          "hint": "Write $p = \\frac{F}{A}$ for each end of the pin, then divide one pressure by the other.",
+          "answer": {
+            "value": 100,
+            "tolerance": 0
+          },
+          "explain": "On the thumb: $p = \\frac{20}{1.0} = 20\\ \\text{N/cm}^2$. Under the point: $p = \\frac{20}{0.010} = 2000\\ \\text{N/cm}^2$. So the point's pressure is $\\frac{2000}{20} = 100$ times greater, which is why the point goes in and the thumb is unhurt. Answering $0.01$ puts the ratio the wrong way up.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(20/0.010)/(20/1.0)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pressure is force per unit area, counting only the part of the force perpendicular to the surface. Unit: the pascal, $1\\ \\text{Pa} = 1\\ \\text{N/m}^2$; with the area in cm², the pressure is in N/cm²."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For pressure $p = \\frac{F}{A}$: on the same area, a bigger force gives a bigger pressure; with the same force, a smaller area gives a bigger pressure and a larger area a smaller one."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2$. Something resting on level ground presses with its weight, spread over all of its contact areas."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the area of one foot, wheel or tyre when several share the weight. Total the contact areas before you divide.",
+    "Getting the equation upside down or multiplying. Pressure is the force divided by the area, never area ÷ force or force × area.",
+    "Using a mass in kg as the force. Work out the weight first."
+  ],
+  "examTips": [
+    "\"Define\" pressure in words: the force acting on each unit of area. An equation on its own needs every symbol named.",
+    "\"Calculate\" a pressure: show the equation, the values substituted and the answer with a unit that matches the area: Pa (N/m²) for m², N/cm² for cm².",
+    "\"Explain\" an everyday example in three linked steps: what doesn't change (usually the weight), what does (the area), and what happens to the pressure and so to the ground, the skin or the material."
+  ],
+  "readingMinutes": 14
+}

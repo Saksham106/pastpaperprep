@@ -43,7 +43,7 @@ describe("notesCardForBank", () => {
   });
 
   it("is undefined for a bank without notes, or while the course is hidden", () => {
-    expect(notesCardForBank("igcse-economics-0455")).toBeUndefined();
+    expect(notesCardForBank("a-level-economics-9708")).toBeUndefined();
     vi.stubEnv("NOTES_PREVIEW", "");
     const restore = setCoursePublishedForTests(false, "ib-chemistry");
     try {

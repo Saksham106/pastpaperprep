@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.3",
+  "slug": "file-handling",
+  "title": "File handling",
+  "level": "0478",
+  "topic": 8,
+  "summary": "A [[file|file]] keeps data after a program closes, so the program, or another one, can use it again later. In [[pseudocode|pseudocode]] you open a file FOR READ or FOR WRITE, use READFILE or WRITEFILE, then close it with CLOSEFILE. Paper 2 asks why files are used and asks you to write these statements.",
+  "goals": [
+    {
+      "text": "Explain why a program stores data in a file instead of only in [[variable|variables]].",
+      "bullets": [
+        "8.3-1"
+      ]
+    },
+    {
+      "text": "Open a file FOR WRITE, write single items and a line of text to it, then close it.",
+      "bullets": [
+        "8.3-2"
+      ]
+    },
+    {
+      "text": "Open a file FOR READ and read single items and a line of text back into variables, in the right order.",
+      "bullets": [
+        "8.3-2"
+      ]
+    },
+    {
+      "text": "Trace, correct and write algorithms that use files, including one that reads a file into an [[array|array]] with a loop.",
+      "bullets": [
+        "8.3-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "8.1.1",
+    "8.1.3",
+    "8.2.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "file handling pseudocode",
+    "OPENFILE READFILE WRITEFILE CLOSEFILE",
+    "read from a text file",
+    "write to a text file",
+    "why store data in a file",
+    "file handling in python"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-string-type",
+      "prompt": "A variable will hold a whole line of text, such as `Turn left at the bakery`. Which data type should it be declared with?",
+      "hint": "Think about what kind of value it holds: one character, a number, a TRUE/FALSE flag, or text of any length.",
+      "options": [
+        {
+          "text": "STRING",
+          "correct": true
+        },
+        {
+          "text": "CHAR",
+          "correct": false
+        },
+        {
+          "text": "INTEGER",
+          "correct": false
+        },
+        {
+          "text": "BOOLEAN",
+          "correct": false
+        }
+      ],
+      "explain": "A line of text is made of many characters, so it needs [[string|STRING]]. CHAR holds only one character, so it can't hold the whole line. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "STRING"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-array-total",
+      "prompt": "`Prices[1]` holds 4, `Prices[2]` holds 9 and `Prices[3]` holds 2. `Total` starts at 0, then a loop `FOR i ← 1 TO 3` runs `Total ← Total + Prices[i]`. What does `Total` hold after the loop?",
+      "hint": "Take one pass at a time: `i` picks which element is added.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "The passes add `Prices[1]`, `Prices[2]` and `Prices[3]`: $4 + 9 + 2 = 15$. Revise it in {{lesson:8.2.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4 + 9 + 2",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "purpose",
+      "heading": "Why programs store data in files",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You add ten names to a raffle program, then close it. Open it again and the names are gone, because they were only held in variables."
+        },
+        {
+          "type": "definition",
+          "term": "file",
+          "statement": "A named collection of data stored in secondary storage, so the data is kept after the program that wrote it closes and can be read again later by that program or another one. In pseudocode a file is opened for READ or WRITE, used, then closed.",
+          "plain": "Somewhere a program can save data and find it again next time."
+        },
+        {
+          "type": "text",
+          "text": "While a program runs, its [[variable|variables]] and [[array|arrays]] are held in RAM. Their values disappear as soon as the program stops running or the power goes off."
+        },
+        {
+          "type": "text",
+          "text": "Data written to a [[file|file]] is stored permanently in secondary storage, such as a hard disk or SSD. So the data is still there the next time the program runs, and the user doesn't have to enter it again. Another program can read the same file, and the file can be copied to another computer."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-file-keeps-data",
+          "alt": "Three boxes in a row joined by arrows, and one box below the first. Left: Program on Monday, variables in RAM. An arrow labelled WRITEFILE points right from it to a cylinder in the middle: Plant.txt, in secondary storage. An arrow labelled READFILE points right from the cylinder to the right-hand box: Program on Tuesday, variables in RAM. From the Monday program an arrow labelled OUTPUT points down to a box: Screen, shows data but keeps none.",
+          "caption": "WRITEFILE stores data in a file, and READFILE brings it back on a later run. OUTPUT only shows data on the screen."
+        },
+        {
+          "type": "text",
+          "text": "Four pseudocode statements handle files: OPENFILE, READFILE, WRITEFILE and CLOSEFILE. Don't mix them up with INPUT, which takes data from the keyboard, or OUTPUT, which displays data on the screen and stores nothing."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-file-purpose",
+          "question": "A school's lost-property program records each item handed in. At the moment it keeps the records only in an array. Explain why the program should store the records in a file. [2]",
+          "steps": [
+            "An array is held in RAM while the program runs, so the records are lost once the program stops running or the power goes off. (1 mark)",
+            "A file is stored permanently in secondary storage, so the records can be read back the next time the program runs, or by another program. (1 mark)"
+          ],
+          "answer": "The array is held in RAM, so its records are lost once the program stops running or the power goes off. A file stores the records permanently in secondary storage, so the program can read them back the next time it runs, and another program can use them too.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "array in RAM is lost when the program closes; a file stores the data permanently so it can be read back next time or by another program",
+            "requires": [
+              [
+                "lost"
+              ],
+              [
+                "permanently",
+                "permanent"
+              ],
+              [
+                "next time",
+                "read them back"
+              ]
+            ],
+            "forbids": [
+              "OUTPUT"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-score-kept",
+          "prompt": "A quiz program keeps each player's best score in a variable. Every time the program starts, the best score is back to 0. Which change lets the program still know the best score the next time it runs?",
+          "hint": "Ask where each option keeps the score, and whether that place still holds it once the program has closed.",
+          "options": [
+            {
+              "text": "write it to a file before closing, and read it back when the program starts",
+              "correct": true
+            },
+            {
+              "text": "store it in an array before closing, and read the array when the program starts",
+              "correct": false
+            },
+            {
+              "text": "declare it as a constant, so its value can't be lost when the program closes",
+              "correct": false
+            },
+            {
+              "text": "OUTPUT it before closing, so the screen keeps it for the next run",
+              "correct": false
+            }
+          ],
+          "explain": "Only a file is kept in secondary storage after the program closes. An array is held in RAM like any variable, so it is lost too. A constant can't change while the program runs, so it couldn't record a new best score, and OUTPUT only displays the value.",
+          "verify": {
+            "kind": "choice",
+            "truth": "write it to a file before closing, and read it back when the program starts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "heading": "Opening, writing and closing a file",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A plant-care app saves which plant to water and how often, so the reminder is still set tomorrow."
+        },
+        {
+          "type": "text",
+          "text": "OPENFILE. `OPENFILE \"Plant.txt\" FOR WRITE` opens a file so the program can store data in it. The file name is a [[string|string]], so it goes in double quotes, and you write it exactly the same in every statement that uses the file."
+        },
+        {
+          "type": "text",
+          "text": "FOR WRITE creates a new file. If a file with that name already exists, everything in it is lost. FOR READ, in the next section, opens an existing file to read it. A file is open in one mode at a time."
+        },
+        {
+          "type": "text",
+          "text": "WRITEFILE. `WRITEFILE \"Plant.txt\", Days` stores the value of `Days` in the file. Each WRITEFILE stores one item on its own line: a single item such as a number, or a whole line of text held in a STRING variable."
+        },
+        {
+          "type": "text",
+          "text": "CLOSEFILE. `CLOSEFILE \"Plant.txt\"` closes the file when the program has finished with it. Close every file you open, so the data is saved and the file can be opened again, in either mode."
+        },
+        {
+          "type": "code",
+          "id": "code-save-plant",
+          "pseudocode": "DECLARE PlantNote : STRING\nDECLARE Days : INTEGER\nPlantNote ← \"Spider plant on the kitchen shelf\"\nDays ← 4\nOPENFILE \"Plant.txt\" FOR WRITE\nWRITEFILE \"Plant.txt\", PlantNote\nWRITEFILE \"Plant.txt\", Days\nCLOSEFILE \"Plant.txt\"",
+          "python": "plant_note = \"Spider plant on the kitchen shelf\"\ndays = 4\nplant_file = open(\"Plant.txt\", \"w\")\nplant_file.write(plant_note + \"\\n\")\nplant_file.write(str(days) + \"\\n\")\nplant_file.close()",
+          "caption": "Writes a line of text, then a single number, to Plant.txt."
+        },
+        {
+          "type": "text",
+          "text": "After it runs, Plant.txt holds two lines: `Spider plant on the kitchen shelf`, then `4`. In the Python tab, `open(\"Plant.txt\", \"w\")` opens the file for writing. `write` needs a string, so the number goes through `str()`, and `\"\\n\"` ends each line."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-cans",
+          "question": "A school recycling drive records one class's collection. Write the pseudocode to: declare the variables you use; input the class name and the number of cans the class collected (a whole number), each after a prompt; store the class name and then the number of cans in a file called Cans.txt; close the file. [6]",
+          "steps": [
+            "Declare `ClassName : STRING` and `Cans : INTEGER`, because the class name is text and the number of cans is a whole number. (1 mark)",
+            "Output a prompt before each INPUT: `OUTPUT \"Class?\"`, then `INPUT ClassName`, and the same for `Cans`. (1 mark)",
+            "Open the file for writing, with its name in double quotes: `OPENFILE \"Cans.txt\" FOR WRITE`. (1 mark)",
+            "Write the class name first: `WRITEFILE \"Cans.txt\", ClassName`. (1 mark)",
+            "Then write the number: `WRITEFILE \"Cans.txt\", Cans`. A program that reads the file gets the items back in this order. (1 mark)",
+            "Close the file with `CLOSEFILE \"Cans.txt\"`, using exactly the same file name. (1 mark)"
+          ],
+          "answer": "The algorithm declares `ClassName` as STRING and `Cans` as INTEGER, and outputs a prompt before each INPUT. It opens Cans.txt FOR WRITE, writes `ClassName` and then `Cans` with two WRITEFILE statements, and closes the file with CLOSEFILE. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "declare STRING and INTEGER; prompts before INPUT; OPENFILE FOR WRITE; WRITEFILE class name then cans; CLOSEFILE",
+            "requires": [
+              [
+                "STRING"
+              ],
+              [
+                "INTEGER"
+              ],
+              [
+                "prompt"
+              ],
+              [
+                "FOR WRITE"
+              ],
+              [
+                "WRITEFILE"
+              ],
+              [
+                "CLOSEFILE"
+              ]
+            ],
+            "forbids": [
+              "FOR READ",
+              "OUTPUT ClassName"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-cans",
+          "pseudocode": "DECLARE ClassName : STRING\nDECLARE Cans : INTEGER\nOUTPUT \"Class?\"\nINPUT ClassName\nOUTPUT \"Cans?\"\nINPUT Cans\nOPENFILE \"Cans.txt\" FOR WRITE\nWRITEFILE \"Cans.txt\", ClassName\nWRITEFILE \"Cans.txt\", Cans\nCLOSEFILE \"Cans.txt\"",
+          "python": "print(\"Class?\")\nclass_name = input()\nprint(\"Cans?\")\ncans = int(input())\ncans_file = open(\"Cans.txt\", \"w\")\ncans_file.write(class_name + \"\\n\")\ncans_file.write(str(cans) + \"\\n\")\ncans_file.close()",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-cans-overwrite",
+          "prompt": "Cans.txt holds `10B` and `28` from yesterday. Today a teacher runs the answer above and types 9A, then 32. Then `DECLARE FirstLine : STRING`, `OPENFILE \"Cans.txt\" FOR READ`, `READFILE \"Cans.txt\", FirstLine`, `CLOSEFILE \"Cans.txt\"` and `OUTPUT FirstLine` run. Which shows everything that is output?",
+          "hint": "Work out what Cans.txt holds after the answer opens it FOR WRITE, then which line the first READFILE gets.",
+          "options": [
+            {
+              "text": "Class? Cans? 9A",
+              "correct": true
+            },
+            {
+              "text": "Class? Cans? 10B",
+              "correct": false
+            },
+            {
+              "text": "Class? Cans? 9A 32",
+              "correct": false
+            },
+            {
+              "text": "Class? Cans? 32",
+              "correct": false
+            }
+          ],
+          "explain": "Opening Cans.txt FOR WRITE starts a new file, so 10B and 28 are lost and line 1 is 9A. 10B comes from thinking WRITE adds to the end of the old file. One READFILE reads one line, not the whole file, and it reads the first line, not the last one written.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-cans",
+            "input": "9A\n32",
+            "setup": "OPENFILE \"Cans.txt\" FOR WRITE\nWRITEFILE \"Cans.txt\", \"10B\"\nWRITEFILE \"Cans.txt\", 28\nCLOSEFILE \"Cans.txt\"",
+            "pythonSetup": "old_file = open(\"Cans.txt\", \"w\")\nold_file.write(\"10B\\n28\\n\")\nold_file.close()",
+            "pseudocode": "DECLARE FirstLine : STRING\nOPENFILE \"Cans.txt\" FOR READ\nREADFILE \"Cans.txt\", FirstLine\nCLOSEFILE \"Cans.txt\"\nOUTPUT FirstLine",
+            "python": "check_file = open(\"Cans.txt\", \"r\")\nfirst_line = check_file.readline().rstrip(\"\\n\")\ncheck_file.close()\nprint(first_line)"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-delivery-bug",
+          "pseudocode": "DECLARE Postcode : STRING\nOUTPUT \"Enter your postcode\"\nINPUT Postcode\nOPENFILE \"Delivery.txt\" FOR READ\nWRITEFILE \"Delivery.txt\", Postcode\nCLOSEFILE \"Delivery.txt\"",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-delivery-bug",
+          "prompt": "This algorithm should store the postcode a customer enters in Delivery.txt. Identify the line with the error and its correction.",
+          "hint": "Check each line against the task: what must happen to the postcode, and does each statement do its part?",
+          "options": [
+            {
+              "text": "line 4 should be OPENFILE \"Delivery.txt\" FOR WRITE",
+              "correct": true
+            },
+            {
+              "text": "line 5 should be READFILE \"Delivery.txt\", Postcode",
+              "correct": false
+            },
+            {
+              "text": "line 5 should be OUTPUT Postcode",
+              "correct": false
+            },
+            {
+              "text": "line 4 should be OPENFILE Postcode FOR WRITE",
+              "correct": false
+            }
+          ],
+          "explain": "Line 4 opens the file FOR READ, so WRITEFILE on line 5 can't store anything. Changing line 5 to READFILE matches the mode but reads from the file instead of saving the postcode. OUTPUT only displays it. `OPENFILE Postcode` fixes the mode but uses the postcode itself as the file name, so Delivery.txt never gets it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 4 should be OPENFILE \"Delivery.txt\" FOR WRITE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "heading": "Reading a file, and using both modes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The next morning, the plant-care app starts again and reads the plant and the number of days back from Plant.txt."
+        },
+        {
+          "type": "text",
+          "text": "`OPENFILE \"Plant.txt\" FOR READ` opens a file that already exists. `READFILE \"Plant.txt\", Note` reads the next item from the file and assigns it to `Note`. The first READFILE gets line 1, the second gets line 2, and so on."
+        },
+        {
+          "type": "text",
+          "text": "So read the items in the order they were written, each into a variable of the right data type. A line of text goes into a STRING variable, spaces and all; a whole number goes into an INTEGER. The variable names don't have to match the ones used when the file was written."
+        },
+        {
+          "type": "code",
+          "id": "code-read-plant",
+          "pseudocode": "DECLARE Note : STRING\nDECLARE Gap : INTEGER\nOPENFILE \"Plant.txt\" FOR READ\nREADFILE \"Plant.txt\", Note\nREADFILE \"Plant.txt\", Gap\nCLOSEFILE \"Plant.txt\"\nOUTPUT \"Water the \", Note, \" every \", Gap, \" days\"",
+          "python": "plant_file = open(\"Plant.txt\", \"r\")\nnote = plant_file.readline().rstrip(\"\\n\")\ngap = int(plant_file.readline())\nplant_file.close()\nprint(f\"Water the {note} every {gap} days\")",
+          "caption": "Reads Plant.txt back, after the program in the previous section has written it."
+        },
+        {
+          "type": "text",
+          "text": "In Python, `readline()` returns the next line with its line ending, `\"\\n\"`. `rstrip(\"\\n\")` removes it from text, and `int()` turns a line into a whole number."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-plant",
+          "question": "Plant.txt was written by the program in the previous section. State what the reading algorithm above outputs. [2]",
+          "steps": [
+            "The first READFILE reads line 1, the whole line of text, into `Note`: Spider plant on the kitchen shelf.",
+            "The second READFILE reads the next line, 4, into the INTEGER `Gap`.",
+            "OUTPUT joins its four values with no separator. The spaces are inside the quotes, so the words don't run together."
+          ],
+          "answer": "It outputs Water the Spider plant on the kitchen shelf every 4 days.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-read-plant",
+            "uses": [
+              "code-save-plant"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-read-twice",
+          "pseudocode": "DECLARE Customer : STRING\nOPENFILE \"Queue.txt\" FOR READ\nREADFILE \"Queue.txt\", Customer\nREADFILE \"Queue.txt\", Customer\nCLOSEFILE \"Queue.txt\"\nOUTPUT Customer",
+          "python": "queue_file = open(\"Queue.txt\", \"r\")\ncustomer = queue_file.readline().rstrip(\"\\n\")\ncustomer = queue_file.readline().rstrip(\"\\n\")\nqueue_file.close()\nprint(customer)",
+          "caption": "A student's algorithm that reads Queue.txt."
+        },
+        {
+          "type": "check",
+          "id": "check-read-twice",
+          "prompt": "A hairdresser's Queue.txt holds three lines: Ana, Ben and Cleo. What does the student's algorithm above output?",
+          "hint": "Follow the file one READFILE at a time and write down what `Customer` holds after each one.",
+          "options": [
+            {
+              "text": "Ben",
+              "correct": true
+            },
+            {
+              "text": "Ana",
+              "correct": false
+            },
+            {
+              "text": "Ana Ben",
+              "correct": false
+            }
+          ],
+          "explain": "The first READFILE puts line 1, Ana, in `Customer`, then the second reads the next line, Ben, and replaces it. Ana assumes every READFILE starts again at line 1. Ana Ben can't be output, because `Customer` holds only its latest value.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-read-twice",
+            "setup": "OPENFILE \"Queue.txt\" FOR WRITE\nWRITEFILE \"Queue.txt\", \"Ana\"\nWRITEFILE \"Queue.txt\", \"Ben\"\nWRITEFILE \"Queue.txt\", \"Cleo\"\nCLOSEFILE \"Queue.txt\"",
+            "pythonSetup": "setup_file = open(\"Queue.txt\", \"w\")\nsetup_file.write(\"Ana\\nBen\\nCleo\\n\")\nsetup_file.close()"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-read-book",
+          "pseudocode": "DECLARE Title : STRING\nDECLARE Author : STRING\nOPENFILE \"Book.txt\" FOR READ\nREADFILE \"Book.txt\", Title\nREADFILE \"Book.txt\", Author\nCLOSEFILE \"Book.txt\"\nOUTPUT Title, \" by \", Author",
+          "python": "book_file = open(\"Book.txt\", \"r\")\ntitle = book_file.readline().rstrip(\"\\n\")\nauthor = book_file.readline().rstrip(\"\\n\")\nbook_file.close()\nprint(f\"{title} by {author}\")",
+          "caption": "Another student's algorithm, which reads Book.txt."
+        },
+        {
+          "type": "check",
+          "id": "check-read-book",
+          "prompt": "A library app wrote Book.txt with `WRITEFILE \"Book.txt\", Author` and then `WRITEFILE \"Book.txt\", Title`, so line 1 is Mina Okafor and line 2 is Salt and Lanterns. What does the student's algorithm above output?",
+          "hint": "Follow the file one READFILE at a time and note which line each variable gets.",
+          "options": [
+            {
+              "text": "Mina Okafor by Salt and Lanterns",
+              "correct": true
+            },
+            {
+              "text": "Salt and Lanterns by Mina Okafor",
+              "correct": false
+            },
+            {
+              "text": "Mina Okafor by Mina Okafor",
+              "correct": false
+            }
+          ],
+          "explain": "READFILE takes the next line, whatever the variable is called. The first READFILE puts line 1, Mina Okafor, into `Title`, and the second puts Salt and Lanterns into `Author`, so the output comes out backwards. Salt and Lanterns by Mina Okafor assumes READFILE finds the item that matches the variable's name. To fix it, swap the two READFILE lines.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-read-book",
+            "setup": "OPENFILE \"Book.txt\" FOR WRITE\nWRITEFILE \"Book.txt\", \"Mina Okafor\"\nWRITEFILE \"Book.txt\", \"Salt and Lanterns\"\nCLOSEFILE \"Book.txt\"",
+            "pythonSetup": "setup_file = open(\"Book.txt\", \"w\")\nsetup_file.write(\"Mina Okafor\\nSalt and Lanterns\\n\")\nsetup_file.close()"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Reading with a loop. If line 1 of a file says how many items follow, the program can read it first and use a FOR loop ([[iteration|iteration]]) to read the rest into an [[array|array]]."
+        },
+        {
+          "type": "code",
+          "id": "code-rain",
+          "pseudocode": "DECLARE Days : INTEGER\nDECLARE Day : INTEGER\nDECLARE Total : INTEGER\nDECLARE Rain : ARRAY[1:7] OF INTEGER\nOPENFILE \"Rain.txt\" FOR READ\nREADFILE \"Rain.txt\", Days\nTotal ← 0\nFOR Day ← 1 TO Days\n    READFILE \"Rain.txt\", Rain[Day]\n    Total ← Total + Rain[Day]\nNEXT Day\nCLOSEFILE \"Rain.txt\"\nOUTPUT \"Total rainfall \", Total, \" mm\"",
+          "python": "rain = [0] * 7\nrain_file = open(\"Rain.txt\", \"r\")\ndays = int(rain_file.readline())\ntotal = 0\nfor day in range(days):\n    rain[day] = int(rain_file.readline())\n    total = total + rain[day]\nrain_file.close()\nprint(f\"Total rainfall {total} mm\")",
+          "caption": "Reads a number of days, then that many daily rainfall readings, into an array."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-rain",
+          "question": "A weather station saves its readings in Rain.txt: $\\begin{array}{c|c} \\text{Line} & \\text{Contents} \\\\ \\hline 1 & 3 \\\\ 2 & 8 \\\\ 3 & 15 \\\\ 4 & 4 \\end{array}$ Complete a trace table for the algorithm above and state what it outputs. [5]",
+          "steps": [
+            "The first READFILE reads line 1, 3, into `Days`, then `Total` is set to 0. Both go in the first row.",
+            "The loop runs for `Day` = 1 to 3. Each pass reads the next line into `Rain[Day]` and adds it to `Total`, so each array element gets its own column.",
+            "One row per pass: $\\begin{array}{c|c|c|c|c|c|c} \\text{Days} & \\text{Total} & \\text{Day} & \\text{Rain[1]} & \\text{Rain[2]} & \\text{Rain[3]} & \\text{OUTPUT} \\\\ \\hline 3 & 0 &  &  &  &  &  \\\\  & 8 & 1 & 8 &  &  &  \\\\  & 23 & 2 &  & 15 &  &  \\\\  & 27 & 3 &  &  & 4 & \\text{\"Total rainfall 27 mm\"} \\end{array}$",
+            "After the loop the file is closed, and the total is output once."
+          ],
+          "answer": "It outputs Total rainfall 27 mm.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-rain",
+            "setup": "OPENFILE \"Rain.txt\" FOR WRITE\nWRITEFILE \"Rain.txt\", 3\nWRITEFILE \"Rain.txt\", 8\nWRITEFILE \"Rain.txt\", 15\nWRITEFILE \"Rain.txt\", 4\nCLOSEFILE \"Rain.txt\"",
+            "pythonSetup": "setup_file = open(\"Rain.txt\", \"w\")\nsetup_file.write(\"3\\n8\\n15\\n4\\n\")\nsetup_file.close()"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Python's list starts at index 0, so in the Python tab `rain[0]` holds the first reading, where the pseudocode uses `Rain[1]`."
+        },
+        {
+          "type": "check",
+          "id": "check-rain-reverse",
+          "prompt": "The next week, line 1 of Rain.txt holds 4 and lines 2 to 4 hold 9, 6 and 11. The algorithm outputs Total rainfall 31 mm. What number is on line 5 of the file?",
+          "hint": "Work out which lines the loop reads and what they must add up to.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "Line 1 says 4 readings follow, so the loop reads lines 2 to 5 and adds them. $31 - 9 - 6 - 11 = 5$. Answering 1 adds the count on line 1 into the total, which the program never does.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "31 - 9 - 6 - 11",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Using both modes. A program can read a file, close it, then open it again FOR WRITE to replace what it holds. It must close the file in between, because a file is open in one mode at a time."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-best",
+          "question": "A game keeps its best score, a whole number, in Best.txt. Write the pseudocode to: declare the variables you use; read the best score from Best.txt; input the player's new score after a prompt; if the new score is higher than the best score, store the new score in Best.txt instead and output the message New best score. Close the file after each use. [7]",
+          "steps": [
+            "Declare `BestScore` and `NewScore` as INTEGER. (1 mark)",
+            "Open the file for reading and read the stored score: `OPENFILE \"Best.txt\" FOR READ`, then `READFILE \"Best.txt\", BestScore`. (1 mark)",
+            "Close the file before using it again: `CLOSEFILE \"Best.txt\"`. (1 mark)",
+            "Output a prompt, then `INPUT NewScore`. (1 mark)",
+            "Compare: `IF NewScore > BestScore`. (1 mark)",
+            "Inside THEN, open the file FOR WRITE, which empties it, and write `NewScore`, so it replaces the old score. (1 mark)",
+            "Close the file again, then output the message. (1 mark)"
+          ],
+          "answer": "The algorithm declares `BestScore` and `NewScore` as INTEGER. It opens Best.txt FOR READ, reads the stored score into `BestScore` and closes the file. It outputs a prompt and inputs `NewScore`. If `NewScore > BestScore`, it opens Best.txt FOR WRITE, writes `NewScore`, closes the file and outputs New best score. It earns all 7 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "declare INTEGERs; OPENFILE FOR READ and READFILE; CLOSEFILE; prompt and INPUT; IF NewScore > BestScore; OPENFILE FOR WRITE and WRITEFILE NewScore; CLOSEFILE and message",
+            "requires": [
+              [
+                "INTEGER"
+              ],
+              [
+                "FOR READ"
+              ],
+              [
+                "closes the file"
+              ],
+              [
+                "prompt"
+              ],
+              [
+                "NewScore > BestScore"
+              ],
+              [
+                "FOR WRITE"
+              ],
+              [
+                "writes `NewScore`",
+                "writes NewScore"
+              ],
+              [
+                "New best score"
+              ]
+            ],
+            "forbids": [
+              "NewScore < BestScore"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-best",
+          "pseudocode": "DECLARE BestScore : INTEGER\nDECLARE NewScore : INTEGER\nOPENFILE \"Best.txt\" FOR READ\nREADFILE \"Best.txt\", BestScore\nCLOSEFILE \"Best.txt\"\nOUTPUT \"Enter your score\"\nINPUT NewScore\nIF NewScore > BestScore\n  THEN\n    OPENFILE \"Best.txt\" FOR WRITE\n    WRITEFILE \"Best.txt\", NewScore\n    CLOSEFILE \"Best.txt\"\n    OUTPUT \"New best score\"\nENDIF",
+          "python": "best_file = open(\"Best.txt\", \"r\")\nbest_score = int(best_file.readline())\nbest_file.close()\nprint(\"Enter your score\")\nnew_score = int(input())\nif new_score > best_score:\n    best_file = open(\"Best.txt\", \"w\")\n    best_file.write(str(new_score) + \"\\n\")\n    best_file.close()\n    print(\"New best score\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-best-tie",
+          "prompt": "Best.txt holds 715. A player runs the answer above and also scores 715. Then `DECLARE Stored : INTEGER`, `OPENFILE \"Best.txt\" FOR READ`, `READFILE \"Best.txt\", Stored`, `CLOSEFILE \"Best.txt\"` and `OUTPUT Stored` run. Which shows everything that is output?",
+          "hint": "Test the IF condition with the two scores, then work out what Best.txt holds when it is read at the end.",
+          "options": [
+            {
+              "text": "Enter your score 715",
+              "correct": true
+            },
+            {
+              "text": "Enter your score New best score 715",
+              "correct": false
+            },
+            {
+              "text": "715 Enter your score 715",
+              "correct": false
+            }
+          ],
+          "explain": "715 > 715 is FALSE, so the THEN part is skipped: no message, and Best.txt still holds 715. Printing New best score treats > as >=. READFILE puts the stored score in a variable without displaying it, so 715 isn't output at the start.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-best",
+            "input": "715",
+            "setup": "OPENFILE \"Best.txt\" FOR WRITE\nWRITEFILE \"Best.txt\", 715\nCLOSEFILE \"Best.txt\"",
+            "pythonSetup": "setup_file = open(\"Best.txt\", \"w\")\nsetup_file.write(\"715\\n\")\nsetup_file.close()",
+            "pseudocode": "DECLARE Stored : INTEGER\nOPENFILE \"Best.txt\" FOR READ\nREADFILE \"Best.txt\", Stored\nCLOSEFILE \"Best.txt\"\nOUTPUT Stored",
+            "python": "check_file = open(\"Best.txt\", \"r\")\nstored = int(check_file.readline())\ncheck_file.close()\nprint(stored)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data stored in a file is kept permanently in secondary storage, so it survives after the program stops running or the power goes off, and the same program or another one can read it later. Data held only in variables or arrays is lost when the program ends."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To write: `OPENFILE \"Scores.txt\" FOR WRITE`, then `WRITEFILE \"Scores.txt\", Score` for each item, then `CLOSEFILE \"Scores.txt\"`. Opening a file FOR WRITE creates a new file, and any data already in it is lost."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To read: `OPENFILE \"Scores.txt\" FOR READ`, then each `READFILE \"Scores.txt\", Score` reads the next item (the next line) into the variable, in the order the items were written; then `CLOSEFILE \"Scores.txt\"`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A file is open in one mode at a time, READ or WRITE, so close it before opening it in the other mode. The file name is a string: write it in double quotes, exactly the same in every statement."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Opening the file in the wrong mode. Use FOR WRITE when the program stores data and FOR READ when it reads data back; a file opened FOR READ can't be written to.",
+    "Leaving out CLOSEFILE. Close every file you open, using the same file name as in OPENFILE.",
+    "Using OUTPUT to store data. OUTPUT only displays data on the screen; WRITEFILE is what stores it in a file.",
+    "Writing the file name without double quotes, or spelling it differently in different statements. Copy the file name exactly into OPENFILE, READFILE or WRITEFILE, and CLOSEFILE.",
+    "Expecting FOR WRITE to add to the end of a file. It starts a new, empty file, so anything already in the file is lost.",
+    "Reading items in a different order from the one they were written in. Each READFILE gets the next line, so read the items in order, into variables of the right data type."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to write the pseudocode to store a variable in a file, write all three statements: OPENFILE with the file name and FOR WRITE, WRITEFILE with the file name and the variable, and CLOSEFILE with the file name.",
+    "For a Paper 2 question that reads a line of text from a file into a variable, declare a STRING variable, then write OPENFILE … FOR READ, READFILE into that variable, and CLOSEFILE. The June 2026 mark scheme for such a question gave a mark for each of these four statements.",
+    "When Paper 2 asks you to state or explain why data is stored in a file, say what happens to the data: it is kept permanently, so it isn't lost when the program closes and can be used again later or by another program."
+  ],
+  "readingMinutes": 26
+}

@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.5.4",
+  "slug": "force-on-a-current-carrying-conductor",
+  "title": "Force on a current-carrying conductor",
+  "level": "Extended",
+  "topic": 35,
+  "summary": "Put a wire carrying a current in a [[magnetic-field|magnetic field]] and the wire is pushed. We call this push the [[motor-effect|motor effect]]. Flip the current or flip the field and the push flips too; flip both and it doesn't. Fleming's [[left-hand-rule|left-hand rule]] tells you exactly which way the push acts.",
+  "goals": [
+    {
+      "text": "State that a conductor carrying a current in a magnetic field feels a [[force|force]], and predict what reversing the current, the field or both does to it.",
+      "bullets": [
+        "P4.5.4-1"
+      ]
+    },
+    {
+      "text": "Use Fleming's left-hand rule to find the direction of the force from the directions of the field and the current.",
+      "bullets": [
+        "P4.5.4-2"
+      ]
+    },
+    {
+      "text": "Work backwards with the rule, from the force to the direction of the current.",
+      "bullets": [
+        "P4.5.4-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.5.1",
+    "P4.1",
+    "P4.2.2",
+    "P4.5.3"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "motor effect",
+    "Fleming's left hand rule",
+    "push on a wire between magnet poles",
+    "current in a magnetic field direction of force",
+    "reversing the force on a wire"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-field-beyond-s",
+      "prompt": "A bar magnet lies on a bench. Which way does its magnetic field point at a spot on the magnet's axis, just beyond its S pole?",
+      "hint": "Recall where field lines leave a magnet and where they go back into it.",
+      "options": [
+        {
+          "text": "towards the S pole",
+          "correct": true
+        },
+        {
+          "text": "away from the S pole",
+          "correct": false
+        },
+        {
+          "text": "across the axis, at right angles to it",
+          "correct": false
+        }
+      ],
+      "explain": "Field lines leave a magnet at its N pole and go back in at its S pole, so just beyond the S pole they point towards it. Away from the pole is the direction just beyond the N pole. Revise it in {{lesson:P4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "towards the S pole"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-dot-symbol",
+      "prompt": "On an end-on diagram, a straight wire is drawn as a small circle with a dot (•) at its centre. Which way does the current in it flow?",
+      "hint": "Picture the current as an arrow, and ask which end of the arrow you would see.",
+      "options": [
+        {
+          "text": "out of the page, towards you",
+          "correct": true
+        },
+        {
+          "text": "into the page, away from you",
+          "correct": false
+        },
+        {
+          "text": "round the circle, anticlockwise",
+          "correct": false
+        }
+      ],
+      "explain": "The dot is the tip of an arrow coming at you, so it shows a current coming out of the page; a cross (×) is the tail of an arrow flying away, for current into the page. The circle is the wire itself, not a path round it. Revise it in {{lesson:P4.5.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "out of the page, towards you"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "force",
+      "heading": "The motor effect",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Any current has its own [[magnetic-field|magnetic field]] ({{lesson:P4.5.3}}). Place the wire in the field of a [[permanent-magnet|permanent magnet]] or a [[solenoid|solenoid]], and the two fields act on each other. The result is a [[force|force]] on the wire."
+        },
+        {
+          "type": "definition",
+          "term": "motor effect",
+          "statement": "The force on a conductor that carries a current across a magnetic field.",
+          "plain": "Current and magnet together give the wire a push."
+        },
+        {
+          "type": "text",
+          "text": "To see the [[motor-effect|motor effect]], place a short bare wire that is free to move between the poles of a strong magnet, and connect it to a low-voltage d.c. supply. Close the switch and the wire jumps sideways. Open it and the push disappears: no current, no force."
+        },
+        {
+          "type": "text",
+          "text": "1. Reverse the current (swap the supply leads) and the force reverses."
+        },
+        {
+          "type": "text",
+          "text": "2. Reverse the field (turn the magnet round, so its poles swap) and the force reverses."
+        },
+        {
+          "type": "text",
+          "text": "3. Reverse both and the two flips cancel: the force acts the original way."
+        },
+        {
+          "type": "text",
+          "text": "Reversing changes only which way the force acts, never its size. To make the force bigger, increase the current or use a stronger magnet. Electric motors are built on this effect ({{lesson:P4.5.5}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-newton-meter-rod",
+          "question": "A stiff copper rod hangs level from a newton meter by two insulating threads. Flexible leads join it to a d.c. supply, and its middle sits between the poles of a magnet, across the field. With the supply off, the meter reads $0.50\\ \\text{N}$; with the current on, it reads $0.42\\ \\text{N}$. (a) State the size and direction of the magnetic force on the rod. (b) The supply leads are swapped. Predict the new reading. (c) One change is then made to the magnet, and the reading goes back to $0.42\\ \\text{N}$. Suggest what the change was.",
+          "steps": [
+            "(a) The reading fell, so the magnetic force pulls up on the rod: $0.50 - 0.42 = 0.08\\ \\text{N}$.",
+            "(b) Swapping the leads reverses the current. The force flips to downwards but keeps its size, so the reading is $0.50 + 0.08 = 0.58\\ \\text{N}$.",
+            "(c) The force is upwards again while the current is still reversed, so the field must have been reversed too: two reversals cancel."
+          ],
+          "answer": "(a) The magnetic force is $0.08\\ \\text{N}$ upwards. (b) The meter reads $0.58\\ \\text{N}$: reversing the current reverses the force, which now acts downwards with the same size. (c) The magnet was turned round so its poles swapped, reversing the field. With both the current and the field reversed, the force acts upwards again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) 0.50 - 0.42 = 0.08 N upwards; (b) 0.50 + 0.08 = 0.58 N; (c) poles swapped: field reversed as well, two reversals cancel",
+            "requires": [
+              "0.08N upwards",
+              "0.58N",
+              "reverses the force",
+              "poles swapped",
+              [
+                "both the current and the field reversed"
+              ]
+            ],
+            "forbids": [
+              "stronger magnet",
+              "weaker magnet",
+              "0.08N downwards"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-down-and-bigger",
+          "prompt": "A horizontal wire carries a current through the gap of a magnet, across the field, and feels an upward force of $0.12\\ \\text{N}$. Which change gives a downward force bigger than $0.12\\ \\text{N}$?",
+          "hint": "Deal with direction and size separately: which changes reverse the force, and which make it bigger?",
+          "options": [
+            {
+              "text": "reversing the current and making it larger",
+              "correct": true
+            },
+            {
+              "text": "reversing the current and swapping the magnet's poles",
+              "correct": false
+            },
+            {
+              "text": "making the current larger, in the same direction",
+              "correct": false
+            },
+            {
+              "text": "using a weaker magnet with its poles swapped",
+              "correct": false
+            }
+          ],
+          "explain": "Reversing the current flips the force downwards, and a larger current makes it more than 0.12 N. Reversing the current and the poles together cancels, so the force stays upwards. A weaker magnet with swapped poles does push down, but with less than 0.12 N.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reversing the current and making it larger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lhr",
+      "heading": "Fleming's left-hand rule",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The force always acts at right angles to the current and at right angles to the field. It is largest when the wire runs at 90° to the field lines. A current running along the field lines feels no force at all."
+        },
+        {
+          "type": "text",
+          "text": "When the current is perpendicular to the field, Fleming's [[left-hand-rule|left-hand rule]] gives the direction. Hold your left thumb, first finger and second finger so that each is at right angles to the other two."
+        },
+        {
+          "type": "text",
+          "text": "Point the first finger along the field (N to S) and the second finger along the [[conventional-current|conventional current]] (+ to −). Your thumb then points the way the force acts, which is the way the wire moves."
+        },
+        {
+          "type": "text",
+          "text": "Memory aid: Field with the First finger, Current with the seCond, Motion with the thuMb."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-4-force-end-on",
+          "alt": "A magnet with its S pole at the top and its N pole at the bottom. Four dashed field lines run straight up the page between them, from N to S. Between the poles a wire passes through the page, shown as a small circle containing a cross, meaning current into the page. A thick arrow from the wire points to the right and is labelled force.",
+          "caption": "Field up the page, current into the page: the left thumb points to the right."
+        },
+        {
+          "type": "example",
+          "id": "ex-hanging-wire-north",
+          "question": "A horseshoe magnet lies flat on a bench with its N pole to the east and its S pole to the west. A vertical wire hangs in the gap between the poles, and the conventional current in it flows downwards. In which direction is the wire pushed?",
+          "steps": [
+            "Write down the field and the current first. Field: from N to S, so towards the west. Current: downwards.",
+            "Left hand: first finger pointing west, second finger pointing down.",
+            "Your thumb points north. Check: north is at right angles to both west and down, as the force must be."
+          ],
+          "answer": "The field points west, from N to S, and the current flows downwards, so the wire is pushed towards the north.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "B west, I down: force north",
+            "requires": [
+              "field points west",
+              "pushed towards the north"
+            ],
+            "forbids": [
+              "south",
+              "east"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "In a Paper 2 direction question, mark the field (N to S) and the current on the diagram before you use your hand. Any option along the wire or along the field can be crossed out at once."
+        },
+        {
+          "type": "check",
+          "id": "check-find-current",
+          "prompt": "A straight wire lies flat in the plane of the page. The N pole of a magnet is to its left and the S pole to its right. When there is a current, the wire is pushed into the page, away from you. Which way does the conventional current flow in the wire?",
+          "hint": "Set your first finger along the field and your thumb along the force, then read off your second finger.",
+          "options": [
+            {
+              "text": "up the page",
+              "correct": true
+            },
+            {
+              "text": "down the page",
+              "correct": false
+            },
+            {
+              "text": "from left to right",
+              "correct": false
+            },
+            {
+              "text": "into the page",
+              "correct": false
+            }
+          ],
+          "explain": "First finger to the right (N to S), thumb into the page: the second finger points up the page. Down the page comes from using the right hand. Left to right runs along the field, where there would be no force. Into the page is impossible, because current and force are always perpendicular.",
+          "verify": {
+            "kind": "choice",
+            "truth": "up the page"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-solenoid-as-magnet",
+          "prompt": "A solenoid lies on a bench from left to right. Seen from its right-hand end, the current in its turns goes clockwise. A vertical wire stands on the solenoid's axis just beyond that end, with the current in it flowing upwards. Which way is the wire pushed?",
+          "hint": "Find the pole at the right-hand end first ({{lesson:P4.5.3}}), then the field direction at the wire, then use the left-hand rule.",
+          "options": [
+            {
+              "text": "towards you, the front of the bench",
+              "correct": true
+            },
+            {
+              "text": "away from you, towards the back of the bench",
+              "correct": false
+            },
+            {
+              "text": "to the left, towards the solenoid",
+              "correct": false
+            },
+            {
+              "text": "upwards, along the wire",
+              "correct": false
+            }
+          ],
+          "explain": "Clockwise seen end-on makes the right-hand end an S pole, so the field just beyond it points left, back into the solenoid. First finger left, second finger up: the thumb points towards you. Away from you comes from taking that end as N. Left is the field's direction and up the current's; the force is perpendicular to both.",
+          "verify": {
+            "kind": "choice",
+            "truth": "towards you, the front of the bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Motor effect: a current-carrying conductor that crosses the lines of a magnetic field is pushed by a force. There is no force when there is no current, or when the current runs along the field lines."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Flipping the current alone, or the field alone, flips the direction of the force; flipping both leaves it as it was. Neither flip changes the size of the force."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The force is perpendicular to both the current and the field. Fleming's left-hand rule, when the current is perpendicular to the field: first finger along the field (N to S), second finger along the conventional current (+ to −), thumb along the force (motion)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying that reversing both the current and the field reverses the force. The two reversals cancel.",
+    "Saying that reversing the current changes the size of the force. Only its direction changes; to make it bigger, increase the current or use a stronger magnet.",
+    "Taking the field between two poles as running from S to N. It runs from the N pole to the S pole.",
+    "Using the way the electrons move as the current direction. The left-hand rule needs the conventional current, which flows the opposite way.",
+    "Giving a force along the wire or along the field. The push is perpendicular to the wire and to the field."
+  ],
+  "examTips": [
+    "Asked to \"state\" a way to reverse the force, give a single change, such as \"swap the supply leads\" or \"turn the magnet round\". \"Change the current\" is too vague, and making both changes leaves the force as it was.",
+    "For a direction question, write the field and current directions first, then give the force, and check it is at right angles to both."
+  ],
+  "readingMinutes": 13
+}

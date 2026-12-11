@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.7",
+  "slug": "validation-and-verification",
+  "title": "Validation and verification",
+  "level": "0478",
+  "topic": 7,
+  "summary": "[[validation|Validation]] is the computer checking that input data is sensible before it accepts it. [[verification|Verification]] checks that data was typed or copied accurately from its source. Paper 2 asks you to name the checks, explain why they are needed, and write them in [[pseudocode|pseudocode]].",
+  "goals": [
+    {
+      "text": "Explain why input data is validated, and choose a range, length, type, presence or [[format-check|format check]] or a [[check-digit|check digit]] for a given rule.",
+      "bullets": [
+        "7.7-1"
+      ]
+    },
+    {
+      "text": "Write and trace pseudocode that validates an input with REPEAT … UNTIL and an error message, and correct a faulty one.",
+      "bullets": [
+        "7.7-1"
+      ]
+    },
+    {
+      "text": "Explain the purpose of verification and how a [[visual-check|visual check]] and a [[double-entry-check|double entry check]] work.",
+      "bullets": [
+        "7.7-2"
+      ]
+    },
+    {
+      "text": "Write [[algorithm|algorithms]] that carry out a double entry check and a visual check.",
+      "bullets": [
+        "7.7-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2.2",
+    "7.1",
+    "7.3",
+    "7.4"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "validation and verification",
+    "types of validation check",
+    "range check pseudocode",
+    "presence length format check",
+    "double entry check",
+    "visual check"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-check-digit",
+      "prompt": "A library card number ends in a check digit. A librarian types a card number into the loans system. What does the computer do with the check digit?",
+      "hint": "Think about what the check digit was made from when the number was issued.",
+      "options": [
+        {
+          "text": "recalculates it from the other digits and compares the two",
+          "correct": true
+        },
+        {
+          "text": "counts the digits to make sure there are enough of them",
+          "correct": false
+        },
+        {
+          "text": "sends the whole number back to the card for comparison",
+          "correct": false
+        },
+        {
+          "text": "adds it to the other digits and stores the total instead",
+          "correct": false
+        }
+      ],
+      "explain": "The computer repeats the calculation on the other digits and compares the result with the digit typed; a mismatch means a mistyped digit. Sending data back is an echo check. Revise it in {{lesson:2.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "recalculates it from the other digits and compares the two"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-repeat-count",
+      "prompt": "A loop inputs a number, then repeats until the number is greater than 5, testing after each input. The user types 4, then 9, then 2. How many numbers are input?",
+      "hint": "Test each number straight after it is input, and stop as soon as the test is passed.",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "explain": "4 fails the test, so the loop repeats; 9 passes, so it stops and 2 is never read. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "validation",
+      "heading": "Validation: why it is needed and the six checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A youth football league takes registrations online, and parents type each player's details at home. If the form stored an age of 140 or a blank surname, team lists and fees would be worked out from nonsense."
+        },
+        {
+          "type": "definition",
+          "term": "validation",
+          "statement": "An automatic check made by the computer as data is input, to make sure the data is reasonable and meets set rules before it is accepted. Data that fails is rejected, usually with an error message, and must be entered again. Validation can't show that the data is correct.",
+          "plain": "The computer checks each entry is sensible before it accepts it."
+        },
+        {
+          "type": "text",
+          "text": "Why validate? People make typing slips, and impossible or missing data gives wrong results later. [[validation|Validation]] tests every entry by the same rules as it is input. A mistyped value that still meets every rule is accepted, though: the computer can't know what was meant."
+        },
+        {
+          "type": "definition",
+          "term": "range check",
+          "statement": "A validation check that a value is not below a lower limit and not above an upper limit, such as an age from 5 to 18. It works on letters too, because characters have an order (A to M).",
+          "plain": "Is the value between the smallest and largest allowed?"
+        },
+        {
+          "type": "definition",
+          "term": "length check",
+          "statement": "A validation check that data has an exact number of characters, or a number of characters between a set minimum and maximum. Spaces and punctuation count as characters.",
+          "plain": "Has the entry got the right number of characters?"
+        },
+        {
+          "type": "definition",
+          "term": "type check",
+          "statement": "A validation check that data is of the correct data type, for example a whole number rather than a decimal or text.",
+          "plain": "Is the entry the right kind of data?"
+        },
+        {
+          "type": "definition",
+          "term": "presence check",
+          "statement": "A validation check that data has been entered, so a required field is not left empty.",
+          "plain": "Has anything been typed at all?"
+        },
+        {
+          "type": "definition",
+          "term": "format check",
+          "statement": "A validation check that data follows a set pattern of characters, for example one digit followed by one capital letter, such as 8C.",
+          "plain": "Are the right kinds of character in the right places?"
+        },
+        {
+          "type": "text",
+          "text": "[[check-digit|Check digit]]. The last digit of a code such as a barcode is calculated from the others. On input the computer recalculates it and compares, which detects most mistyped or swapped digits ({{lesson:2.2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "One field may need several checks. A shirt number needs a [[type-check|type check]] (a whole number) and a [[range-check|range check]] (1 to 99). In the exam, choose the check that matches the rule the question describes."
+        },
+        {
+          "type": "example",
+          "id": "ex-league-checks",
+          "question": "A youth football league's online form asks parents for: (i) the player's surname, which must not be left blank; (ii) the player's age in whole years, from 5 to 18; (iii) a parent's mobile number, which must be exactly 11 characters long; (iv) the player's school class, which must be one digit followed by one capital letter, such as 8C. (a) Explain why the form should validate these entries as they are input. [2] (b) Identify the most suitable validation check for each of (i) to (iv). [4]",
+          "steps": [
+            "(a) Validation is automatic: the computer checks each entry as it is input. (1 mark)",
+            "(a) It tests that the data is sensible and meets the form's rules, so unreasonable data is rejected and re-entered before it is stored. (1 mark)",
+            "(b)(i) A field that must not be blank needs a presence check. (1 mark)",
+            "(b)(ii) A value between two limits, 5 and 18, needs a range check. (1 mark)",
+            "(b)(iii) Exactly 11 characters is a length check: it counts characters, it doesn't test the size of the number. (1 mark)",
+            "(b)(iv) A digit then a capital letter is a pattern, so it needs a format check. (1 mark)"
+          ],
+          "answer": "(a) Parents make typing mistakes, and impossible or missing values would give wrong team lists. Validation is an automatic check, made as each entry is input, that the data is sensible and follows the form's rules, so unreasonable data is rejected and must be entered again before it is stored. (b) The surname needs a presence check. The age needs a range check. The mobile number needs a length check. The class needs a format check.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "automatic check on input that data is sensible, rejecting unreasonable data; surname presence, age range, mobile length, class format",
+            "requires": [
+              [
+                "automatic"
+              ],
+              [
+                "sensible",
+                "reasonable"
+              ],
+              [
+                "rejected"
+              ],
+              [
+                "surname needs a presence check"
+              ],
+              [
+                "age needs a range check"
+              ],
+              [
+                "mobile number needs a length check"
+              ],
+              [
+                "class needs a format check"
+              ]
+            ],
+            "forbids": [
+              "checks the data is correct",
+              "verification",
+              "age needs a length check",
+              "mobile number needs a range check"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-row-letter",
+          "prompt": "A cinema's booking app asks for a seat row, which must be a single capital letter from A to M. A customer types Q. Which validation check rejects it?",
+          "hint": "Test Q against each rule in turn: how many characters, what kind of character, and where it comes in order.",
+          "options": [
+            {
+              "text": "a range check, because Q is after M in the alphabet",
+              "correct": true
+            },
+            {
+              "text": "a format check, because Q does not fit the row pattern",
+              "correct": false
+            },
+            {
+              "text": "a presence check, because the cinema has no row Q",
+              "correct": false
+            },
+            {
+              "text": "a type check, because a row must be stored as a number",
+              "correct": false
+            }
+          ],
+          "explain": "Q is one capital letter, so it passes the length, type and format rules. Rows run from A to M and Q is outside those limits, so a range check rejects it. A presence check only asks whether anything was typed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a range check, because Q is after M in the alphabet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "validation-code",
+      "heading": "Writing validation checks in pseudocode",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a check fails, the program must say why and ask again, for as long as the data is invalid. A [[post-condition-loop|post-condition loop]] (REPEAT … UNTIL, {{lesson:8.1.3}}) fits, because the value must be input at least once."
+        },
+        {
+          "type": "text",
+          "text": "The pattern. Inside REPEAT: output a prompt, input the value, and use IF to output an error message when it fails. UNTIL holds the condition for valid data, so the loop ends only once the value passes."
+        },
+        {
+          "type": "text",
+          "text": "A [[range-check|range check]] tests both limits. Invalid means less than the lower limit OR greater than the upper one. Valid means at least the lower limit AND at most the upper one."
+        },
+        {
+          "type": "figure",
+          "id": "7-7-shirt-flowchart",
+          "alt": "Flowchart. START leads down to an output box, OUTPUT \"Shirt number (1 to 99)\", then an input box, INPUT Shirt, then a decision diamond: Shirt < 1 OR Shirt > 99? The Yes exit goes right to an output box, OUTPUT \"Rejected: out of range\", and from there an arrow runs up and back into the prompt box, so the number is asked for again. The No exit goes down to an output box, OUTPUT \"Saved shirt \", Shirt, then STOP.",
+          "caption": "A range check on a shirt number as a [[flowchart|flowchart]]. The Yes exit loops back, so an invalid number is never saved."
+        },
+        {
+          "type": "code",
+          "id": "code-shirt",
+          "pseudocode": "DECLARE Shirt : INTEGER\nREPEAT\n    OUTPUT \"Shirt number (1 to 99)\"\n    INPUT Shirt\n    IF Shirt < 1 OR Shirt > 99\n      THEN\n        OUTPUT \"Rejected: out of range\"\n    ENDIF\nUNTIL Shirt >= 1 AND Shirt <= 99\nOUTPUT \"Saved shirt \", Shirt",
+          "caption": "The same range check in pseudocode."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-shirt",
+          "question": "A coach enters a new player's shirt number with the algorithm above. The coach types 0, then 140, then 27. Complete a trace table and state what the algorithm outputs. [4]",
+          "steps": [
+            "The body runs before any test: the prompt is output and 0 is input. $0 < 1$ is TRUE, so the IF outputs the error message, and at UNTIL $0 \\ge 1$ is FALSE, so the loop runs again.",
+            "140 is above 99, so it is rejected the same way. 27 passes both tests: the IF outputs nothing and the UNTIL condition is TRUE, so the loop stops.",
+            "Prompts go in the OUTPUT column too: $\\begin{array}{c|c} \\text{Shirt} & \\text{OUTPUT} \\\\ \\hline 0 & \\text{\"Shirt number (1 to 99)\"} \\\\  & \\text{\"Rejected: out of range\"} \\\\ 140 & \\text{\"Shirt number (1 to 99)\"} \\\\  & \\text{\"Rejected: out of range\"} \\\\ 27 & \\text{\"Shirt number (1 to 99)\"} \\\\  & \\text{\"Saved shirt 27\"} \\end{array}$"
+          ],
+          "answer": "It outputs: Shirt number (1 to 99) Rejected: out of range Shirt number (1 to 99) Rejected: out of range Shirt number (1 to 99) Saved shirt 27.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-shirt",
+            "input": "0\n140\n27"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[type-check|Type check]]. To reject a decimal such as 2.5, declare the variable REAL so it can hold one. Then `ROUND(Eggs, 0) = Eggs` is TRUE only for a whole number. A student wrote this check for a recipe app that needs a whole number of eggs from 1 to 12."
+        },
+        {
+          "type": "code",
+          "id": "code-eggs-bug",
+          "pseudocode": "DECLARE Eggs : REAL\nREPEAT\n    OUTPUT \"Eggs (1 to 12)\"\n    INPUT Eggs\n    IF Eggs < 1 OR Eggs > 12 OR ROUND(Eggs, 0) <> Eggs\n      THEN\n        OUTPUT \"Invalid\"\n    ENDIF\nUNTIL Eggs >= 1 AND Eggs <= 12\nOUTPUT \"Recipe updated\"",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-eggs-bug",
+          "prompt": "A user types 2.5 into the algorithm above. It outputs Eggs (1 to 12), then Invalid, then Recipe updated, without asking again. Identify the line with the error and its correction.",
+          "hint": "Test 2.5 against each line that checks `Eggs`, and find the one that lets it through.",
+          "options": [
+            {
+              "text": "line 9 should be UNTIL Eggs >= 1 AND Eggs <= 12 AND ROUND(Eggs, 0) = Eggs",
+              "correct": true
+            },
+            {
+              "text": "line 5 should be IF Eggs < 1 AND Eggs > 12 AND ROUND(Eggs, 0) <> Eggs",
+              "correct": false
+            },
+            {
+              "text": "line 1 should be DECLARE Eggs : INTEGER",
+              "correct": false
+            },
+            {
+              "text": "line 9 should be UNTIL Eggs < 1 OR Eggs > 12 OR ROUND(Eggs, 0) <> Eggs",
+              "correct": false
+            }
+          ],
+          "explain": "Line 5 spots 2.5, so Invalid appears, but line 9 ends the loop because 2.5 is from 1 to 12. Adding the whole-number test to UNTIL fixes it. With AND, line 5 could never be TRUE. An INTEGER can't hold 2.5 to test it, and the last option ends the loop only on invalid data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 9 should be UNTIL Eggs >= 1 AND Eggs <= 12 AND ROUND(Eggs, 0) = Eggs"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-eggs",
+          "pseudocode": "DECLARE Eggs : REAL\nREPEAT\n    OUTPUT \"Eggs (1 to 12)\"\n    INPUT Eggs\n    IF Eggs < 1 OR Eggs > 12 OR ROUND(Eggs, 0) <> Eggs\n      THEN\n        OUTPUT \"Invalid\"\n    ENDIF\nUNTIL Eggs >= 1 AND Eggs <= 12 AND ROUND(Eggs, 0) = Eggs\nOUTPUT \"Recipe updated\"",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-eggs-output",
+          "prompt": "The user types 12, then 4, into the corrected algorithm. Which shows everything it outputs?",
+          "hint": "Test the first value against every condition in UNTIL before you read the next one.",
+          "options": [
+            {
+              "text": "Eggs (1 to 12) Recipe updated",
+              "correct": true
+            },
+            {
+              "text": "Eggs (1 to 12) Invalid Eggs (1 to 12) Recipe updated",
+              "correct": false
+            },
+            {
+              "text": "Eggs (1 to 12) Recipe updated Eggs (1 to 12) Recipe updated",
+              "correct": false
+            }
+          ],
+          "explain": "`Eggs <= 12` is TRUE for 12, and 12 is a whole number, so the loop ends after the first input and 4 is never read. Treating the limit as \"less than 12\" rejects 12 first; reading every value typed treats the loop like a FOR loop.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-eggs",
+            "input": "12\n4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[length-check|Length check]]. `LENGTH(Message)` gives the number of characters, spaces and punctuation included. Compare it with the limits, as a range check compares a value."
+        },
+        {
+          "type": "text",
+          "text": "[[presence-check|Presence check]]. An entry left empty is the empty string, so `Message = \"\"` is TRUE when nothing was typed. `LENGTH(Message) = 0` tests the same thing."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-cake",
+          "question": "A bakery's website lets customers order a message piped on a cake. The message must be entered, and it can be at most 20 characters long. Write the pseudocode for an algorithm to: input the message with a prompt; use a presence check and a length check, outputting a different error message for each; ask again until the message passes both checks; then output the accepted message. [6]",
+          "steps": [
+            "Use REPEAT … UNTIL, so the message is input at least once and asked for again while it is invalid. (1 mark)",
+            "Output a prompt that states the rule, then input `Message`. (1 mark)",
+            "Presence check: `IF Message = \"\"` outputs an error message. (1 mark)",
+            "Length check: `IF LENGTH(Message) > 20` outputs a different error message. (1 mark)",
+            "Set `Valid ← TRUE` at the start of each pass and `Valid ← FALSE` when a check fails, and end the loop with `UNTIL Valid = TRUE`. (1 mark)",
+            "After the loop, output the accepted message once. (1 mark)"
+          ],
+          "answer": "A REPEAT loop outputs a prompt, inputs `Message` and sets `Valid` to TRUE. A presence check, `IF Message = \"\"`, and a length check, `IF LENGTH(Message) > 20`, each output their own error message and set `Valid` to FALSE. The loop ends `UNTIL Valid = TRUE`, and the accepted message is output after the loop. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "REPEAT loop; prompt and input; presence check and length check with their own error messages; UNTIL Valid = TRUE; output after the loop",
+            "requires": [
+              [
+                "REPEAT"
+              ],
+              [
+                "prompt"
+              ],
+              [
+                "presence check"
+              ],
+              [
+                "length check"
+              ],
+              [
+                "error message"
+              ],
+              [
+                "UNTIL Valid = TRUE"
+              ],
+              [
+                "after the loop"
+              ]
+            ],
+            "forbids": [
+              ">= 20",
+              "inside the loop it outputs the accepted"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-cake",
+          "pseudocode": "DECLARE Message : STRING\nDECLARE Valid : BOOLEAN\nREPEAT\n    OUTPUT \"Cake message (1 to 20 characters)\"\n    INPUT Message\n    Valid ← TRUE\n    IF Message = \"\"\n      THEN\n        OUTPUT \"Error: no message entered\"\n        Valid ← FALSE\n    ENDIF\n    IF LENGTH(Message) > 20\n      THEN\n        OUTPUT \"Error: too long\"\n        Valid ← FALSE\n    ENDIF\nUNTIL Valid = TRUE\nOUTPUT \"Accepted: \", Message",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-cake-output",
+          "prompt": "A customer types Happy birthday, Tomas then Happy birthday Tomas into the answer above. Which shows everything it outputs?",
+          "hint": "Count every character of each message, spaces and punctuation included.",
+          "options": [
+            {
+              "text": "Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters) Accepted: Happy birthday Tomas",
+              "correct": true
+            },
+            {
+              "text": "Cake message (1 to 20 characters) Accepted: Happy birthday, Tomas",
+              "correct": false
+            },
+            {
+              "text": "Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters)",
+              "correct": false
+            },
+            {
+              "text": "Cake message (1 to 20 characters) Error: no message entered Cake message (1 to 20 characters) Accepted: Happy birthday Tomas",
+              "correct": false
+            }
+          ],
+          "explain": "With the comma and spaces, the first message has 21 characters, and $21 > 20$, so it is too long. The second has 20, and $20 > 20$ is FALSE, so it is accepted. Not counting the comma or spaces accepts the first; reading the limit as fewer than 20 rejects both; the no-message error comes only from an empty entry.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-cake",
+            "input": "Happy birthday, Tomas\nHappy birthday Tomas"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[format-check|Format check]]. Take the entry one character at a time with `SUBSTRING(Code, Position, 1)` and test each against the characters allowed there. Characters compare by their codes, so `Letter >= 'A' AND Letter <= 'Z'` is TRUE only for a capital letter."
+        },
+        {
+          "type": "text",
+          "text": "A gym's locker codes are a capital letter then two digits, such as R05. This algorithm counts the codes typed in, up to END, that have the right format."
+        },
+        {
+          "type": "code",
+          "id": "code-locker",
+          "pseudocode": "DECLARE Code : STRING\nDECLARE Letter : CHAR\nDECLARE Second : CHAR\nDECLARE Third : CHAR\nDECLARE Accepted : INTEGER\nAccepted ← 0\nINPUT Code\nWHILE Code <> \"END\" DO\n    IF LENGTH(Code) = 3\n      THEN\n        Letter ← SUBSTRING(Code, 1, 1)\n        Second ← SUBSTRING(Code, 2, 1)\n        Third ← SUBSTRING(Code, 3, 1)\n        IF Letter >= 'A' AND Letter <= 'Z' AND Second >= '0' AND Second <= '9' AND Third >= '0' AND Third <= '9'\n          THEN\n            Accepted ← Accepted + 1\n        ENDIF\n    ENDIF\n    INPUT Code\nENDWHILE\nOUTPUT Accepted",
+          "caption": "A format check on each locker code."
+        },
+        {
+          "type": "check",
+          "id": "check-locker-count",
+          "prompt": "The desk types B07, k42, 7K2, T19, Q100, then END. What number does the algorithm output?",
+          "hint": "Test each code's length first, then each of its characters in order.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "B07 and T19 pass every test. Q100 has 4 characters, and 7K2 starts with a digit. A lower-case k comes after Z in the character codes, so k42 fails too; counting it gives 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-locker",
+            "input": "B07\nk42\n7K2\nT19\nQ100\nEND"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-locker-reverse",
+          "prompt": "Another day, the same algorithm outputs 1. Which list of codes could the desk have typed before END?",
+          "hint": "Run each list through the algorithm, testing the length first and then each character in order.",
+          "options": [
+            {
+              "text": "P3Q then D41 then M08X",
+              "correct": true
+            },
+            {
+              "text": "a12 then F3G then 55K",
+              "correct": false
+            },
+            {
+              "text": "J204 then N7 then 4BB",
+              "correct": false
+            },
+            {
+              "text": "K05 then Z90 then 3G7",
+              "correct": false
+            }
+          ],
+          "explain": "Only D41 passes in the first list: P3Q ends in a letter and M08X has 4 characters. Accepting lower-case a12 gives 1 for the second list, but it outputs 0. Skipping the length test counts J204. K05 and Z90 both pass, so that list outputs 2; rejecting Z means reading `<= 'Z'` as less than.",
+          "verify": {
+            "kind": "choice",
+            "truth": "P3Q then D41 then M08X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "heading": "Verification: visual checks and double entry checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school office copies a pupil's emergency phone number from a paper form. Two swapped digits still make 11 digits, so a length check accepts it. Validation can't catch this slip; it takes verification, which checks that the entry matches the form."
+        },
+        {
+          "type": "definition",
+          "term": "verification",
+          "statement": "A check that data has been input or copied accurately, so that it matches the original source. The syllabus's two methods are a visual check and a double entry check. Verification doesn't test whether the data is sensible, and if the source is wrong, the verified copy is wrong too.",
+          "plain": "Checking the entry is the same as the original."
+        },
+        {
+          "type": "text",
+          "text": "Validation or verification? [[validation|Validation]] asks whether data is sensible, and the computer tests it against rules. [[verification|Verification]] asks whether the entry matches its source. Neither proves the data is true."
+        },
+        {
+          "type": "definition",
+          "term": "visual check",
+          "statement": "Verification in which the person entering the data compares what is on the screen with the original document, or reads it back, and corrects any difference.",
+          "plain": "Look at the screen and the original side by side."
+        },
+        {
+          "type": "definition",
+          "term": "double entry check",
+          "statement": "Verification in which the same data is input a second time and the computer checks the two versions against each other. The data is accepted only when they match; if they differ, it must be entered again.",
+          "plain": "Type it twice; the computer checks the two agree."
+        },
+        {
+          "type": "text",
+          "text": "Each method has a gap. A [[visual-check|visual check]] relies on a person noticing a difference. A [[double-entry-check|double entry check]] is compared by the computer, but misses the same slip made in both entries."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-room",
+          "question": "A hotel receptionist types a guest's room number from a registration card. The card says 63, but the receptionist types 36. The room number field has a range check from 1 to 500. (a) Explain why the range check accepted 36. [2] (b) Describe how a double entry check could detect this error. [2]",
+          "steps": [
+            "(a) 36 lies within the limits 1 to 500, so it passes the range check. (1 mark)",
+            "(a) Validation only checks that data is reasonable, not that it matches the registration card. (1 mark)",
+            "(b) The receptionist types the room number a second time. (1 mark)",
+            "(b) The computer checks the second entry against the first; when they differ, the room number has to be typed in again. (1 mark)"
+          ],
+          "answer": "(a) 36 is between 1 and 500, so it meets the rule the range check tests. Validation only checks that data is reasonable, not that it matches the registration card. (b) The receptionist types the room number a second time, and the computer compares this with the first entry. If the second entry is 63, the two do not match, so the room number must be entered again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "36 is within 1 to 500 and validation checks only that data is reasonable; double entry: typed twice, computer compares, mismatch means re-entry",
+            "requires": [
+              [
+                "between 1 and 500"
+              ],
+              [
+                "reasonable",
+                "sensible"
+              ],
+              [
+                "second time",
+                "twice"
+              ],
+              [
+                "compares"
+              ],
+              [
+                "do not match"
+              ],
+              [
+                "entered again",
+                "re-entered"
+              ]
+            ],
+            "forbids": [
+              "36 is outside",
+              "checks the data is correct",
+              "visual check"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-double-miss",
+          "prompt": "An office worker types membership numbers from paper forms, using a double entry check. Which mistake would the check not detect?",
+          "hint": "For each mistake, write down what is typed each time, then compare the two.",
+          "options": [
+            {
+              "text": "a smudged 3 on the form is read as 8 and typed as 8 in the first and second entries",
+              "correct": true
+            },
+            {
+              "text": "the number 4719 is typed as 4791 in the first entry only",
+              "correct": false
+            },
+            {
+              "text": "one digit is left out of the first entry but not the second",
+              "correct": false
+            },
+            {
+              "text": "a neighbouring key is pressed by mistake in the second entry only",
+              "correct": false
+            }
+          ],
+          "explain": "A double entry check compares the two entries with each other, not with the form. Misreading the form gives the same wrong number twice, so the entries match and it is accepted. Each other slip is in one entry only, so the entries differ and the number must be entered again.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a smudged 3 on the form is read as 8 and typed as 8 in the first and second entries"
+          }
+        },
+        {
+          "type": "text",
+          "text": "As an algorithm, a double entry check inputs the data twice into two variables and repeats both inputs until they match."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-email",
+          "question": "A school asks parents for an email address for trip letters. Write the pseudocode for an algorithm that uses a double entry check to: input the email address twice, with a prompt each time; if the two entries are different, output a message and input both again; when they match, output a message to say the email address has been saved. [5]",
+          "steps": [
+            "Use REPEAT … UNTIL, so both entries are input at least once. (1 mark)",
+            "Output a prompt and input the first entry into `Email`. (1 mark)",
+            "Output a second prompt and input the second entry into a different variable, `EmailAgain`. (1 mark)",
+            "Compare them: `IF Email <> EmailAgain` outputs a message, and `UNTIL Email = EmailAgain` repeats both inputs until they match. (1 mark)",
+            "After the loop, output that the email address has been saved. (1 mark)"
+          ],
+          "answer": "A REPEAT loop inputs the address into `Email` and again into `EmailAgain`, each after a prompt. `IF Email <> EmailAgain` outputs a mismatch message. The loop ends `UNTIL Email = EmailAgain`, and a saved message is output after the loop. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "REPEAT loop; two prompted inputs into Email and EmailAgain; IF Email <> EmailAgain message; UNTIL Email = EmailAgain; saved message after the loop",
+            "requires": [
+              [
+                "REPEAT"
+              ],
+              [
+                "EmailAgain"
+              ],
+              [
+                "Email <> EmailAgain"
+              ],
+              [
+                "UNTIL Email = EmailAgain"
+              ],
+              [
+                "after the loop"
+              ]
+            ],
+            "forbids": [
+              "range check",
+              "LENGTH"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-email",
+          "pseudocode": "DECLARE Email : STRING\nDECLARE EmailAgain : STRING\nREPEAT\n    OUTPUT \"Email:\"\n    INPUT Email\n    OUTPUT \"Email again:\"\n    INPUT EmailAgain\n    IF Email <> EmailAgain\n      THEN\n        OUTPUT \"Entries do not match\"\n    ENDIF\nUNTIL Email = EmailAgain\nOUTPUT \"Email saved\"",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-email-output",
+          "prompt": "A parent types jo@kv.uk, then jo@vk.uk, then jo@kv.uk, then jo@kv.uk into the answer above. Which shows everything it outputs?",
+          "hint": "Pair the inputs up two at a time, and compare each pair character by character.",
+          "options": [
+            {
+              "text": "Email: Email again: Entries do not match Email: Email again: Email saved",
+              "correct": true
+            },
+            {
+              "text": "Email: Email again: Email saved",
+              "correct": false
+            },
+            {
+              "text": "Email: Email again: Entries do not match Email again: Email saved",
+              "correct": false
+            },
+            {
+              "text": "Email: Email again: Entries do not match Email saved",
+              "correct": false
+            }
+          ],
+          "explain": "The first pair differ (kv and vk are swapped), so the message is output and both prompts appear again. The second pair match, so the loop ends and Email saved is output. Missing the swap gives no message; asking only for the second entry again leaves out the first prompt.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-email",
+            "input": "jo@kv.uk\njo@vk.uk\njo@kv.uk\njo@kv.uk"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A visual check in code shows the entry back and asks the user to confirm it, as this quiz-night team registration does."
+        },
+        {
+          "type": "code",
+          "id": "code-visual",
+          "pseudocode": "DECLARE TeamName : STRING\nDECLARE Reply : CHAR\nREPEAT\n    OUTPUT \"Team name:\"\n    INPUT TeamName\n    OUTPUT \"You typed \", TeamName, \". Correct? (Y/N)\"\n    INPUT Reply\nUNTIL Reply = 'Y'\nOUTPUT \"Team registered\"",
+          "caption": "A visual check in pseudocode."
+        },
+        {
+          "type": "check",
+          "id": "check-visual-output",
+          "prompt": "A captain types Quiz Rascal, then N, then Quiz Rascals, then Y. Which shows everything the algorithm outputs?",
+          "hint": "Work through the loop one pass at a time, testing the UNTIL condition after each reply.",
+          "options": [
+            {
+              "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team name: You typed Quiz Rascals. Correct? (Y/N) Team registered",
+              "correct": true
+            },
+            {
+              "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team registered",
+              "correct": false
+            },
+            {
+              "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) You typed Quiz Rascals. Correct? (Y/N) Team registered",
+              "correct": false
+            },
+            {
+              "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team name: You typed Quiz Rascals. Correct? (Y/N) Team name:",
+              "correct": false
+            }
+          ],
+          "explain": "After N the condition `Reply = 'Y'` is FALSE, so the loop runs again with a new prompt. After Y it is TRUE, so the loop ends and Team registered is output. Reading UNTIL as \"while\" stops after N, or keeps asking after Y.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-visual",
+            "input": "Quiz Rascal\nN\nQuiz Rascals\nY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Validation is an automatic check, as data is input, that it is reasonable and meets set rules: range, length, type, presence and format checks, and check digits. It can't show the data is correct."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Verification checks that input data matches its source: a visual check (compare the screen with the original) or a double entry check (enter twice; the computer compares the entries). It can't show the source itself is correct."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Range check: a value between a lower and an upper limit. Length check: the number of characters. Type check: the data type, such as a whole number. Presence check: something was entered. Format check: a set pattern of characters."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To validate an input in pseudocode, put the prompt and INPUT inside REPEAT … UNTIL, output an error message when a check fails, and end with UNTIL followed by the condition for valid data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Claiming either check makes data correct. Validation shows only that data is reasonable, and verification only that it matches a source that may itself be wrong.",
+    "Using IF instead of a loop to ask again. The user gets one more try, so a second invalid value is accepted; use REPEAT … UNTIL.",
+    "Writing a condition no value can meet, such as `Size < 5 AND Size > 50`. Use OR to spot invalid data and AND to describe valid data.",
+    "Outputting an error message without inputting the value again, so the invalid value is still used.",
+    "Mixing up length and range checks, or validation and verification. A length check counts characters, a range check tests a value's size; verification checks an entry matches its source."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to identify a check, give its full name (range check, not range) and choose the one that matches the rule in the question.",
+    "When Paper 2 asks you to describe or explain a check, say what it tests and use the question's own data as the example."
+  ],
+  "readingMinutes": 32
+}
