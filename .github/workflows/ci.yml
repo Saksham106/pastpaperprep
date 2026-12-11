@@ -73,7 +73,7 @@ jobs:
           logs=("$LOGS"/*.log)
           test "${#logs[@]}" -gt 0 || { echo "No lesson logs written"; exit 1; }
           cat "${logs[@]}"
-          failed=$( { grep -l '^FAIL' "${logs[@]}"; grep -L '^exit 0$' "${logs[@]}"; } | sort -u | xargs -n 1 basename)
+          failed=$( { grep -l '^FAIL' "${logs[@]}"; grep -L '^exit 0$' "${logs[@]}"; } | sort -u | sed 's#.*/##')
           if [ -n "$failed" ]; then echo "Lessons with a failure:"; echo "$failed"; fail=1; fi
           for config in "${courses[@]}"; do
             course=$(basename "$(dirname "$config")")
