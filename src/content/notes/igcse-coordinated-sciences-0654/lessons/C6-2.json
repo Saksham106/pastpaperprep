@@ -168,13 +168,13 @@
         {
           "type": "example",
           "id": "ex-antacid-tablet",
-          "question": "Antacid tablets contain calcium carbonate, which reacts with the hydrochloric acid in your stomach. Describe the effect on the rate of this reaction of (a) chewing a tablet instead of swallowing it whole, (b) drinking a large glass of water, which dilutes the stomach acid.",
+          "question": "Antacid tablets contain calcium carbonate, which reacts with the hydrochloric acid in your stomach. (a) The packet says: chew the tablets, do not swallow them whole. Use rates of reaction to explain this advice. (b) A student thinks a large glass of water taken with a tablet makes it work faster, because there is more liquid for it to react with. The water dilutes the stomach acid. Explain why she is wrong.",
           "steps": [
             "(a) Chewing breaks the tablet into many small pieces. The mass is the same, but much more of it is exposed to the acid.",
-            "(b) The water spreads the same acid through a bigger volume, so the acid is less concentrated.",
-            "For each part, give the direction of the change first, then the reason."
+            "(b) The water spreads the same acid through a bigger volume, so the acid is less concentrated. More liquid is not more concentrated acid.",
+            "For each part, give the direction of the change in rate first, then the reason."
           ],
-          "answer": "(a) The chewed tablet reacts faster, because its small pieces have a larger surface area. (b) The diluted acid reacts more slowly, because its concentration is lower.",
+          "answer": "(a) The chewed tablet reacts faster, because its small pieces have a larger surface area, so it relieves the acid sooner. (b) The diluted acid reacts more slowly, not faster, because its concentration is lower.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -227,27 +227,27 @@
         },
         {
           "type": "check",
-          "id": "check-reused-catalyst",
-          "prompt": "A grey powder catalyses a slow reaction. Afterwards, a student filters it out, dries it and adds it to a fresh mixture of the same reactants. Compared with the first run, what does the powder do?",
-          "hint": "Use what is true of a catalyst once the reaction is over.",
+          "id": "check-catalyst-equation",
+          "prompt": "Ethene and steam react to make ethanol, $\\ce{C2H4 + H2O -> C2H5OH}$. The reaction is faster when a phosphoric acid catalyst is present. A student rewrites the equation to show the catalyst. Where should the phosphoric acid go?",
+          "hint": "Compare the catalyst at the end of the reaction with the catalyst at the start.",
           "options": [
             {
-              "text": "the same increase in rate, since none of it was used up",
+              "text": "above the arrow, as it is unchanged at the end",
               "correct": true
             },
             {
-              "text": "a smaller increase in rate, since some of it was used up",
+              "text": "on the left, as a reactant that gets used up",
               "correct": false
             },
             {
-              "text": "no increase in rate, since it was used up in the first run",
+              "text": "on both sides, with less of it on the right",
               "correct": false
             }
           ],
-          "explain": "A catalyst is unchanged when a reaction finishes, so the recovered powder works just as well. Thinking it gets used up, partly or fully, treats it as a reactant.",
+          "explain": "A catalyst is chemically the same, with the same mass, when the reaction has finished. It is neither used up nor made, so it belongs above the arrow, not among the reactants or products. Putting it on the left treats it as used up; less on the right treats it as partly used up.",
           "verify": {
             "kind": "choice",
-            "truth": "the same increase in rate, since none of it was used up"
+            "truth": "above the arrow, as it is unchanged at the end"
           }
         }
       ]
@@ -385,18 +385,17 @@
         {
           "type": "example",
           "id": "ex-mean-rate-40",
-          "question": "Using the graph, calculate the mean rate for the $40\\ °\\text{C}$ run over the time it takes to finish.",
+          "question": "Using the graph, calculate the mean rate of each run over the time it takes to finish. How many times faster, on average, is the $40\\ °\\text{C}$ run?",
           "steps": [
-            "Find where the $40\\ °\\text{C}$ curve goes flat: at $80\\ \\text{cm}^3$, reached at $50\\ \\text{s}$.",
-            "Use $50\\ \\text{s}$, when the reaction finished, not the $150\\ \\text{s}$ at the end of the time axis.",
-            "Divide the volume by the time: $\\frac{80}{50} = 1.6$."
+            "Find where each curve goes flat: both at $80\\ \\text{cm}^3$, the $40\\ °\\text{C}$ run at $50\\ \\text{s}$ and the $20\\ °\\text{C}$ run at $100\\ \\text{s}$.",
+            "Use the time each run finished, not the $150\\ \\text{s}$ at the end of the time axis: $\\frac{80}{50} = 1.6\\ \\text{cm}^3/\\text{s}$ and $\\frac{80}{100} = 0.80\\ \\text{cm}^3/\\text{s}$.",
+            "Divide the two mean rates: $\\frac{1.6}{0.80} = 2$."
           ],
-          "answer": "$\\text{mean rate} = 1.6\\ \\mathrm{cm^3/s}$",
+          "answer": "$\\text{times faster} = 2$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "80/50",
-            "unit": "cm^3/s"
+            "truth": "(80/50)/(80/100)"
           }
         },
         {
@@ -420,30 +419,26 @@
         {
           "type": "check",
           "id": "check-third-run",
-          "prompt": "A third run repeats the $20\\ °\\text{C}$ run with one change; the acid is still in excess. Its curve is less steep at the start but also levels off at $80\\ \\text{cm}^3$. Which change was made?",
-          "hint": "Steepness tells you faster or slower; the final volume tells you how much magnesium reacted.",
+          "prompt": "A third run repeats the $20\\ °\\text{C}$ run with one change: the same volume of more concentrated sulfuric acid, still in excess. How does its curve compare with the $20\\ °\\text{C}$ curve?",
+          "hint": "Decide what sets the steepness at the start, then what sets the final volume.",
           "options": [
             {
-              "text": "the acid was cooled to 10 °C",
+              "text": "steeper at the start, and levels off at 80 cm³",
               "correct": true
             },
             {
-              "text": "half the mass of magnesium was used",
+              "text": "steeper at the start, and levels off above 80 cm³",
               "correct": false
             },
             {
-              "text": "a catalyst was added to the acid",
-              "correct": false
-            },
-            {
-              "text": "more of the same acid was used",
+              "text": "just as steep at the start, and levels off above 80 cm³",
               "correct": false
             }
           ],
-          "explain": "Less steep means slower, and the same final volume means the same magnesium reacted: cooling does both. Half the magnesium would level off at $40\\ \\text{cm}^3$, a catalyst would make the curve steeper, and more of the same acid would match the $20\\ °\\text{C}$ run.",
+          "explain": "A more concentrated acid reacts faster, so the curve is steeper. The magnesium is still the reactant that runs out, and its mass is unchanged, so the hydrogen still stops at $80\\ \\text{cm}^3$. Levelling off higher treats the extra acid as extra gas, but the acid was already in excess.",
           "verify": {
             "kind": "choice",
-            "truth": "the acid was cooled to 10 °C"
+            "truth": "steeper at the start, and levels off at 80 cm³"
           }
         },
         {
@@ -547,10 +542,10 @@
         {
           "type": "example",
           "id": "ex-glow-stick",
-          "question": "A glow stick gives out light from a chemical reaction. In hot water it glows far more brightly than in iced water, because the reaction is faster. Explain, using collision theory, why the reaction is faster at the higher temperature.",
+          "question": "A glow stick gives out light from a chemical reaction. In hot water it glows far more brightly than in iced water, because the reaction is faster. A student explains: \"In hot water the particles have more energy, so they collide more.\" Improve the explanation, using collision theory.",
           "steps": [
             "Begin with the particles: heating gives them more kinetic energy, so they move faster.",
-            "Give both effects on collisions: they happen more frequently, and more of them reach $E_\\text{a}$.",
+            "Replace \"collide more\" with both effects on collisions: they happen more frequently, and more of them reach $E_\\text{a}$.",
             "Finish with the rate: more successful collisions per second."
           ],
           "answer": "Hot water raises the temperature, so the reacting particles gain kinetic energy and move faster. They collide more frequently. Also, a larger fraction of their collisions have at least the activation energy. Together these give more successful collisions each second, so the rate is higher.",
@@ -578,59 +573,59 @@
         {
           "type": "check",
           "id": "check-catalyst-how",
-          "prompt": "A little platinum speeds up a reaction at the same temperature and is unchanged at the end. Which explanation is correct?",
-          "hint": "Ask which feature of the reaction a catalyst changes and which it leaves alone.",
+          "prompt": "A little platinum speeds up a reaction between two gases and is unchanged at the end. A student says the platinum works by heating the gases, so the particles move faster. Which observation shows she is wrong?",
+          "hint": "Her claim predicts something you could measure. Find the observation that contradicts it.",
           "options": [
             {
-              "text": "it gives a route with a lower activation energy, so more collisions succeed",
+              "text": "a thermometer in the gases reads the same with and without platinum",
               "correct": true
             },
             {
-              "text": "it gives the particles more kinetic energy, so they collide more often",
+              "text": "the platinum has the same mass at the end of the reaction",
               "correct": false
             },
             {
-              "text": "it adds reacting particles to each unit volume, so they collide more often",
+              "text": "the same mass of product forms with and without platinum",
               "correct": false
             },
             {
-              "text": "it makes ΔH lower, so the reaction gives out more energy",
+              "text": "platinum powder speeds the reaction more than platinum foil",
               "correct": false
             }
           ],
-          "explain": "A catalyst lowers $E_\\text{a}$, so more collisions succeed at the same temperature. It does not heat the particles, it is not a reactant, and $\\Delta H$ is set by the reactants and products, which it leaves alone.",
+          "explain": "If the gases stay at the same temperature, their particles have the same kinetic energy, yet the reaction is faster. So the platinum must give a route with a lower $E_\\text{a}$, letting more collisions succeed. The other observations are true of a catalyst but say nothing about heating: an unchanged mass, an unchanged amount of product, and a powder working better because of its larger surface.",
           "verify": {
             "kind": "choice",
-            "truth": "it gives a route with a lower activation energy, so more collisions succeed"
+            "truth": "a thermometer in the gases reads the same with and without platinum"
           }
         },
         {
           "type": "check",
           "id": "check-frequency-only",
-          "prompt": "Which change raises the rate only by making collisions more frequent, leaving the proportion of collisions that reach $E_\\text{a}$ the same?",
+          "prompt": "Five changes each speed up a reaction. P: a more concentrated acid. Q: a higher pressure of the reacting gases. R: a higher temperature. S: adding a catalyst. T: grinding the solid into a powder. Which of them raise the rate only by making collisions more frequent, leaving the proportion of collisions that reach $E_\\text{a}$ the same?",
           "hint": "For each change, ask whether the collision frequency changes, and whether the share reaching $E_\\text{a}$ changes.",
           "options": [
             {
-              "text": "grinding the solid reactant into a powder",
+              "text": "P, Q and T",
               "correct": true
             },
             {
-              "text": "heating the reaction mixture",
+              "text": "P, Q, R and T",
               "correct": false
             },
             {
-              "text": "adding a catalyst to the mixture",
+              "text": "P, Q, S and T",
               "correct": false
             },
             {
-              "text": "adding more of the same acid solution",
+              "text": "P and Q",
               "correct": false
             }
           ],
-          "explain": "A powder exposes more particles, so collisions are more frequent, but their energies are unchanged. Heating changes both, and a catalyst lowers $E_\\text{a}$. More of the same acid leaves the concentration, and so the rate, unchanged.",
+          "explain": "A more concentrated acid and a higher gas pressure put more particles in each unit volume, and a powder exposes more particles at the surface: all three make collisions more frequent without changing their energies. Heating also raises the share reaching $E_\\text{a}$, and a catalyst lowers $E_\\text{a}$. Leaving out T misses that a larger surface area means more frequent collisions too.",
           "verify": {
             "kind": "choice",
-            "truth": "grinding the solid reactant into a powder"
+            "truth": "P, Q and T"
           }
         }
       ]
@@ -700,5 +695,5 @@
     "On Papers 5 and 6, record readings to the precision asked: a volume to the nearest $0.5\\ \\text{cm}^3$ as $42.0$, not $42$; a time to the nearest second as $37$, not $37.2$.",
     "Extended: to \"Explain\" with collision theory, chain three steps: what the change does to the particles, its effect on collision frequency (or the share reaching $E_\\text{a}$), then more or fewer successful collisions per second."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

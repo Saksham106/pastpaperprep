@@ -308,56 +308,60 @@
         },
         {
           "type": "check",
-          "id": "check-banknote-lamp",
-          "prompt": "A shop assistant holds a bank note under a special lamp. Marks on a genuine note glow brightly; on a forged note they stay dark. Which radiation from the lamp makes the marks glow?",
-          "hint": "Think about which region is used to check notes and how it shows the marks.",
+          "id": "check-past-violet-lamp",
+          "prompt": "A lamp gives out invisible radiation from just past the violet end of the visible spectrum. Which job is this lamp suited to?",
+          "hint": "Place the radiation on the spectrum first, then recall what that region is used for.",
           "options": [
             {
-              "text": "ultraviolet",
+              "text": "checking bank notes for forgeries",
               "correct": true
             },
             {
-              "text": "infrared",
+              "text": "sending signals from a TV remote",
               "correct": false
             },
             {
-              "text": "visible light",
+              "text": "imaging the bones in a broken arm",
               "correct": false
             },
             {
-              "text": "microwaves",
+              "text": "heating up food in a kitchen oven",
               "correct": false
             }
           ],
-          "explain": "Genuine notes carry ink that glows under ultraviolet. The glow you see is visible light, but the lamp's invisible ultraviolet causes it. Infrared is used by remote controls and thermal cameras, and microwaves carry phone and satellite signals.",
+          "explain": "Just past violet is ultraviolet, which makes the security marks on genuine bank notes glow. A TV remote uses infrared, which lies just past the other end, red. Bone imaging uses X-rays, further along beyond ultraviolet, and ovens use microwaves, beyond infrared.",
           "verify": {
             "kind": "choice",
-            "truth": "ultraviolet"
+            "truth": "checking bank notes for forgeries"
           }
         },
         {
           "type": "check",
-          "id": "check-tumour-detector",
-          "prompt": "A patient is given a substance that collects in a tumour. The substance gives out radiation that passes out through the body to a detector, showing where the tumour is. Which radiation is it?",
-          "hint": "The radiation starts inside the body and must get all the way out.",
+          "id": "check-two-scans",
+          "prompt": "A hospital scans two patients. In scan 1, a machine on one side of a patient sends radiation through her arm to a detector on the other side, showing the bones. In scan 2, a patient is given a substance that collects in a tumour, and radiation from it passes out of the body to a detector, showing where the tumour is. Which regions do the two scans use?",
+          "hint": "For each scan, ask where the radiation starts and what the scan is used to find.",
           "options": [
             {
-              "text": "gamma rays",
+              "text": "scan 1 X-rays; scan 2 gamma rays",
               "correct": true
             },
             {
-              "text": "X-rays",
+              "text": "scan 1 gamma rays; scan 2 X-rays",
               "correct": false
             },
             {
-              "text": "radio waves",
+              "text": "scan 1 X-rays; scan 2 X-rays",
+              "correct": false
+            },
+            {
+              "text": "scan 1 gamma rays; scan 2 gamma rays",
               "correct": false
             }
           ],
-          "explain": "Gamma rays are used to detect cancer: they come from the substance and pass easily out of the body to the detector. In X-ray scanning a machine outside sends X-rays through the body instead. Radio waves carry broadcasts and radar; a substance in the body doesn't give them out.",
+          "explain": "Scan 1 is medical scanning with X-rays: a machine outside the body sends them through, and bone stops more of them than soft tissue does. Scan 2 detects cancer with gamma rays, given out by the substance inside the body and passing out to the detector. Calling both X-rays treats every medical image as an X-ray; calling both gamma rays forgets that X-rays come from a machine outside; the swapped pair mixes up which region starts inside the body.",
           "verify": {
             "kind": "choice",
-            "truth": "gamma rays"
+            "truth": "scan 1 X-rays; scan 2 gamma rays"
           }
         },
         {
@@ -487,7 +491,7 @@
           "type": "check",
           "id": "check-snow-eyes",
           "prompt": "After a day skiing on bright snow without goggles, a skier's eyes become sore and inflamed. Which region of the spectrum most likely caused the damage?",
-          "hint": "Which region harms the surface cells of the eye?",
+          "hint": "Match the kind of injury, soreness on the surface of the eye, to how far each region gets into the body.",
           "options": [
             {
               "text": "ultraviolet",
@@ -621,5 +625,5 @@
     "\"Describe\" a harmful effect: say which cells are harmed and what that can lead to, for example \"harms surface cells of the skin, which can cause skin cancer\" for ultraviolet.",
     "Extended: when you calculate with any region, use $3.0 \\times 10^8\\ \\text{m/s}$, in a vacuum or in air, even if the question doesn't give it."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

@@ -171,31 +171,31 @@
         },
         {
           "type": "check",
-          "id": "check-which-is-variation",
-          "prompt": "Which observation is an example of variation?",
-          "hint": "For each pair, ask whether they are two individuals, and whether they belong to one species.",
+          "id": "check-fox-ears",
+          "prompt": "A student measures the ear length of 30 foxes in a wildlife park. The lengths range from 70 mm to 110 mm, and she calls the whole range variation. Her teacher says part of the range may not be variation at all. Which fact about the foxes would show that the teacher is right?",
+          "hint": "Test each fact against the definition of variation: what must be true of the individuals being compared?",
           "options": [
             {
-              "text": "a collie and a poodle differ in coat length",
+              "text": "some are red foxes and the rest are Arctic foxes",
               "correct": true
             },
             {
-              "text": "a horse and a donkey differ in body mass",
+              "text": "the foxes come from several different litters",
               "correct": false
             },
             {
-              "text": "a frog differs from the tadpole it grew from",
+              "text": "some of the foxes are male and some are female",
               "correct": false
             },
             {
-              "text": "a wolf and a red fox differ in ear length",
+              "text": "the foxes are fed different amounts of food",
               "correct": false
             }
           ],
-          "explain": "Collies and poodles are breeds of one species, the domestic dog, so their differences are variation. A horse and a donkey can mate, but their mules are infertile, so they are two species. A frog and its own tadpole are one individual at two stages. Wolves and red foxes are separate species.",
+          "explain": "Variation is the differences between individuals of one species. If the park keeps two species, part of the range is a difference between red foxes and Arctic foxes, so it is not variation. Foxes from different litters, of either sex or fed differently are still one species, so their differences all count as variation, whatever causes them.",
           "verify": {
             "kind": "choice",
-            "truth": "a collie and a poodle differ in coat length"
+            "truth": "some are red foxes and the rest are Arctic foxes"
           }
         }
       ]
@@ -265,17 +265,17 @@
         },
         {
           "type": "check",
-          "id": "check-mice-percentage",
-          "prompt": "Use the histogram. What percentage of the 60 mice had a body length of less than 80 mm? Give your answer to the nearest whole number.",
-          "hint": "Pick out every class below 80 mm, add their mice, then divide by the total and multiply by 100.",
+          "id": "check-mice-two-barns",
+          "prompt": "Use the histogram. A second barn gives 40 more adult house mice, and 7 of them are in the 80–84 mm class. What percentage of all 100 mice are in the 80–84 mm class? Give your answer to the nearest whole number.",
+          "hint": "Add the counts from both barns before you divide, rather than working out a percentage for each barn.",
           "answer": {
-            "value": 25,
+            "value": 28,
             "tolerance": 0
           },
-          "explain": "The 70–74 mm and 75–79 mm classes hold $4 + 11 = 15$ mice, and $\\frac{15}{60} \\times 100 = 25\\%$. Using only the 75–79 mm bar gives $18\\%$.",
+          "explain": "The first barn has 21 mice in the 80–84 mm class, so $21 + 7 = 28$ of the 100 mice are in it, and $\\frac{28}{100} \\times 100 = 28\\%$. The first barn alone gives $\\frac{21}{60} \\times 100 = 35\\%$ and the second alone $\\frac{7}{40} \\times 100 = 17.5\\%$. Averaging those two gives about $26\\%$, which is wrong because the barns' samples are different sizes.",
           "verify": {
             "kind": "numeric",
-            "truth": "(4+11)/60*100",
+            "truth": "(21+7)/(60+40)*100",
             "dp": 0
           }
         },
@@ -583,5 +583,5 @@
     "For a histogram or frequency curve, the two extremes are where the bars or the curve start and end along the horizontal axis, not the ends of the axis. Read them off and quote them with their unit when you describe continuous variation.",
     "Describe mutation as \"a genetic change\". If the question asks how new alleles arise, add that mutation is the way they are formed."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

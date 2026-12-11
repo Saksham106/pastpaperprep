@@ -196,31 +196,27 @@
         },
         {
           "type": "check",
-          "id": "check-gecko-order",
-          "prompt": "A cell in the regrowing tail of a gecko is about to divide by mitosis. Which list gives the events in the right order?",
-          "hint": "Ask what must exist before anything can be shared between two nuclei, and when the cell itself can split.",
+          "id": "check-gecko-no-copy",
+          "prompt": "A cell in the regrowing tail of a gecko is treated with a chemical that stops it copying its DNA. The cell then tries to divide by mitosis. What happens to its chromosomes?",
+          "hint": "Recall what mitosis shares out between the two new nuclei, and where those shares come from.",
           "options": [
             {
-              "text": "chromosomes replicated, copies separate, cytoplasm divides",
+              "text": "the new nuclei get incomplete sets, as there is one copy of each chromosome to share",
               "correct": true
             },
             {
-              "text": "copies separate, chromosomes replicated, cytoplasm divides",
+              "text": "the new nuclei get a full set each, as the copying happens during mitosis",
               "correct": false
             },
             {
-              "text": "chromosomes replicated, cytoplasm divides, copies separate",
-              "correct": false
-            },
-            {
-              "text": "cytoplasm divides, chromosomes replicated, copies separate",
+              "text": "the new nuclei get a full set each, with new mixes of the parent's alleles",
               "correct": false
             }
           ],
-          "explain": "There must be two copies of each chromosome before they can separate, so replication comes first. Splitting the cytoplasm before the copies move apart would trap both copies in one cell. Separating first is the slip of thinking the copying happens during mitosis.",
+          "explain": "Mitosis shares out copies: one copy of every chromosome goes to each new nucleus. With no replication first, each chromosome exists only once, so it can end up in one new nucleus but not both, and the new cells can't each have the full set. \"Copying happens during mitosis\" is the slip the order corrects: replication is finished before mitosis starts. New mixes of alleles come from meiosis, never from mitosis.",
           "verify": {
             "kind": "choice",
-            "truth": "chromosomes replicated, copies separate, cytoplasm divides"
+            "truth": "the new nuclei get incomplete sets, as there is one copy of each chromosome to share"
           }
         }
       ]
@@ -374,17 +370,17 @@
         },
         {
           "type": "check",
-          "id": "check-sunflower-root",
-          "prompt": "Each egg cell nucleus in a sunflower holds 17 chromosomes. What is the chromosome number of a cell in the tip of the same plant's root?",
-          "hint": "Decide which of the two cells is haploid and which is diploid, then work from one to the other.",
+          "id": "check-sunflower-pairs",
+          "prompt": "Each egg cell nucleus in a sunflower holds 17 chromosomes. How many pairs of chromosomes are in the nucleus of a cell in the tip of the same plant's root?",
+          "hint": "Decide which of the two cells is haploid and which is diploid, then think what one set means for the number of pairs.",
           "answer": {
-            "value": 34,
+            "value": 17,
             "tolerance": 0
           },
-          "explain": "The egg cell is a gamete made by meiosis, so it holds half the diploid number. A root tip cell is diploid, so it has $17 \\times 2 = 34$. Answering 17 treats the root cell as if it had a single set, like a gamete.",
+          "explain": "The egg cell is a gamete made by meiosis, so it is haploid, holding a single set of 17. A root tip cell is diploid, with two sets, $17 \\times 2 = 34$ chromosomes, which form $34 \\div 2 = 17$ pairs. Answering 34 counts chromosomes instead of pairs, and 8 or 9 halves the egg's number as if it were the diploid one.",
           "verify": {
             "kind": "numeric",
-            "truth": "17*2",
+            "truth": "17*2/2",
             "dp": 0
           }
         },
@@ -438,28 +434,32 @@
         },
         {
           "type": "example",
-          "id": "ex-rabbit-cells",
-          "question": "A rabbit's body cells each have 44 chromosomes. (a) In a young rabbit, a cell near the end of a leg bone divides as the bone lengthens. Name the type of division and state the chromosome number of each new cell. (b) A cell in a female rabbit's ovary divides to make egg cells. Name the type of division and state the chromosome number of each egg cell. [4]",
+          "id": "ex-rabbit-ovary",
+          "question": "A rabbit's body cells each have 44 chromosomes. A student writes: \"Cells in an ovary divide by meiosis, and cells in the rest of the body divide by mitosis.\" Two cells in a young female rabbit's ovary divide. Cell A, in the wall of the growing ovary, makes cells with 44 chromosomes each. Cell B makes egg cells with 22 chromosomes each. (a) Name the type of division in each cell. (b) Use cell A to explain why the student's rule is wrong. [4]",
           "steps": [
-            "(a) A lengthening bone is growth, which needs genetically identical cells with the full set, so the division keeps the number.",
-            "(b) Egg cells are gametes, so the division must halve the number: $44 \\div 2 = 22$.",
-            "Check: a sperm with 22 and an egg with 22 give a zygote with 44, the body-cell number."
+            "(a) Compare each new cell with the 44 of the cell that divided. Cell A's new cells keep 44, so the number is kept.",
+            "Cell B's egg cells have $44 \\div 2 = 22$, so the number is halved.",
+            "(b) Cell A sits in the ovary, yet its division kept the number. So where a cell is does not name the division; the chromosome numbers do."
           ],
-          "answer": "(a) The bone cell divides by mitosis. Each new bone cell has 44 chromosomes, the same as the cell that divided. (b) The egg cells are made by meiosis, a reduction division. Each egg cell has 22 chromosomes, so it is haploid.",
+          "answer": "(a) Cell A divides by mitosis: each new cell has 44 chromosomes, the same as the cell that divided, as the ovary grows. Cell B divides by meiosis, a reduction division: each egg cell has 22 chromosomes, so it is haploid. (b) Cell A is in the ovary but divides by mitosis, so not every ovary cell divides by meiosis. Meiosis is only the division that makes the gametes; the division is named by what happens to the chromosome number, not by where the cell is.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) mitosis, 44 in each new bone cell; (b) meiosis, 22 in each egg cell, haploid",
+            "truth": "(a) A mitosis, 44 in each new cell; B meiosis, 22 in each egg cell, haploid; (b) A is in the ovary but divides by mitosis; division named by chromosome number, not place",
             "requires": [
-              "bone cell divides by mitosis",
-              "new bone cell has 44",
-              "egg cells are made by meiosis",
-              "egg cell has 22"
+              "cell a divides by mitosis",
+              "44 chromosomes",
+              "cell b divides by meiosis",
+              "22 chromosomes",
+              [
+                "in the ovary but divides by mitosis",
+                "ovary but divides by mitosis"
+              ],
+              "chromosome number"
             ],
             "forbids": [
-              "bone cell divides by meiosis",
-              "bone cell has 22",
-              "egg cells are made by mitosis",
+              "cell a divides by meiosis",
+              "cell b divides by mitosis",
               "egg cell has 44"
             ]
           }
@@ -560,7 +560,7 @@
   "mistakes": [
     "Putting the replication of chromosomes inside mitosis. It is finished before mitosis starts; in mitosis the copies only separate.",
     "Saying mitosis halves the chromosome number or makes genetically different cells. Those describe meiosis; mitosis keeps the number and gives identical cells.",
-    "Linking the growth of a zygote into an embryo to meiosis. A zygote grows by mitosis; meiosis comes in only when gametes are made.",
+    "Linking the growth of a zygote into an embryo to meiosis. A zygote grows by mitosis; meiosis is the division involved in making gametes.",
     "Calling the products of meiosis diploid because meiosis starts with a diploid cell. The cell that divides is diploid; the cells it makes are haploid.",
     "Halving the pairs instead of the chromosomes. With 16 pairs a body cell holds 32 chromosomes, which makes 16 per gamete, not 8."
   ],
@@ -569,5 +569,5 @@
     "To \"Describe\" meiosis, give three points too: a reduction division, the number of chromosomes halved so diploid becomes haploid, and genetically different cells. Add that it makes gametes when asked what it is for.",
     "To \"State\" a role of mitosis, use the syllabus terms: growth, asexual reproduction, replacement of cells, or repair of damaged tissues. Gamete production is not one of them."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

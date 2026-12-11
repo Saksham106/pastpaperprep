@@ -450,31 +450,27 @@
         },
         {
           "type": "check",
-          "id": "check-grid-order",
-          "prompt": "Electricity leaves a generator at $11\\ \\text{kV}$ and reaches a house at $230\\ \\text{V}$. Which transformers does it pass through, in order?",
-          "hint": "Think about the voltage in the long cables, not just at the two ends.",
+          "id": "check-skip-step-up",
+          "prompt": "Electricity leaves a generator at $11\\ \\text{kV}$ and reaches homes at $230\\ \\text{V}$. A student says the step-up transformer could be left out, since the homes need a lower voltage than the generator gives anyway. If the same power were sent along the same long cables at $11\\ \\text{kV}$, what would change?",
+          "hint": "Use $P = IV$ for the cables with the power fixed, then think about the heating.",
           "options": [
             {
-              "text": "step-up, then step-down",
+              "text": "the cable current would be larger, and so would the heating of the cables",
               "correct": true
             },
             {
-              "text": "step-down, then step-up",
+              "text": "the cable current would be smaller, and so would the heating of the cables",
               "correct": false
             },
             {
-              "text": "step-down only",
-              "correct": false
-            },
-            {
-              "text": "step-up only",
+              "text": "nothing that matters, as the step-down transformers still give the homes 230 V",
               "correct": false
             }
           ],
-          "explain": "The voltage is raised for the long cables, so the current there is small, then lowered near the users. Step-down only would give the house the right voltage, but the cables would carry a large current and waste far more energy.",
+          "explain": "At $11\\ \\text{kV}$ instead of hundreds of kilovolts, $I = \\frac{P}{V}$ is many times larger, and the $I^2R$ heating grows with the square of the current. \"Smaller current\" makes the current follow the voltage, but with the power fixed it does the opposite. \"Nothing\" looks only at the two ends: the homes still get $230\\ \\text{V}$, but far more energy is lost on the way.",
           "verify": {
             "kind": "choice",
-            "truth": "step-up, then step-down"
+            "truth": "the cable current would be larger, and so would the heating of the cables"
           }
         },
         {
@@ -609,5 +605,5 @@
     "\"Calculate\": write the equation, rearrange it, substitute, and finish with the value and its unit. Then check that the coil with more turns has the larger voltage and the smaller current.",
     "\"Explain\" why high voltage is used: the power is the same, so the current is smaller, so the $I^2R$ heating of the cables is smaller. Write every link in that chain."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

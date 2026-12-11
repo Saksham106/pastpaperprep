@@ -412,26 +412,31 @@
         {
           "type": "check",
           "id": "check-van-parked",
-          "prompt": "Partway through its round, a delivery van is parked for $40$ s while the driver drops off a parcel. What do its two graphs show during those $40$ s?",
-          "hint": "For each graph, ask what the vertical axis measures while the van is parked.",
+          "prompt": "From $60$ s to $100$ s, a delivery van's distance–time graph is a horizontal line at $300$ m. What is the area under its speed–time graph from $60$ s to $100$ s?",
+          "hint": "Use the distance–time graph to find the speed in this interval, then think about the shape under the speed–time line.",
           "options": [
             {
-              "text": "distance–time: a horizontal line; speed–time: a line along the time axis",
+              "text": "$0$ m",
               "correct": true
             },
             {
-              "text": "distance–time: a horizontal line; speed–time: a horizontal line above the time axis",
+              "text": "$300$ m",
               "correct": false
             },
             {
-              "text": "distance–time: a line along the time axis; speed–time: a line along the time axis",
+              "text": "$12\\,000$ m",
+              "correct": false
+            },
+            {
+              "text": "$7.5$ m",
               "correct": false
             }
           ],
-          "explain": "Parked, the van keeps the distance it has already covered, so its distance–time line stays flat above the axis. Its speed is zero, so the speed–time line sits on the time axis. A flat speed–time line above the axis would mean it was still moving.",
+          "explain": "The distance stays at $300$ m, so the van is at rest: its speed–time line lies along the time axis and encloses no area. That matches the distance–time graph, where the distance moved in the interval is $300 - 300 = 0$ m. $300$ m is the total covered before the stop, $12\\,000$ m multiplies that height by $40$ s as if it were a speed, and $7.5$ m divides it by $40$ s.",
           "verify": {
-            "kind": "choice",
-            "truth": "distance–time: a horizontal line; speed–time: a line along the time axis"
+            "kind": "exact",
+            "truth": "300 - 300",
+            "unit": "m"
           }
         },
         {
@@ -707,26 +712,30 @@
         {
           "type": "check",
           "id": "check-cars-changing",
-          "prompt": "Three model cars have their speeds measured once a second. Car X: $2, 4, 6, 8\\ \\text{m/s}$. Car Y: $1, 2, 4, 8\\ \\text{m/s}$. Car Z: $9, 7, 5, 3\\ \\text{m/s}$. Which car has a changing acceleration?",
-          "hint": "Work out how much each speed changes from one second to the next.",
+          "prompt": "A trolley's speed is measured once a second: $9.0$, $7.0$, $5.0$ and $3.0\\ \\text{m/s}$. A student says its acceleration is changing, because its speed changes every second. Which reply is correct?",
+          "hint": "Find how much the speed changes in each second, then compare those changes.",
           "options": [
             {
-              "text": "car Y",
+              "text": "she is wrong: the speed drops by the same amount each second, so the acceleration is constant",
               "correct": true
             },
             {
-              "text": "car X",
+              "text": "she is right: a speed that changes every second means a changing acceleration",
               "correct": false
             },
             {
-              "text": "car Z",
+              "text": "she is wrong: the speed is falling, so the trolley has no acceleration at all",
+              "correct": false
+            },
+            {
+              "text": "she is right: the speed is falling, so its acceleration is getting smaller",
               "correct": false
             }
           ],
-          "explain": "Car Y gains $1$, then $2$, then $4\\ \\text{m/s}$ each second, so its acceleration grows. X gains $2\\ \\text{m/s}$ every second (constant acceleration) and Z loses $2\\ \\text{m/s}$ every second (constant deceleration). A changing speed is not the same as a changing acceleration.",
+          "explain": "The speed falls by $2.0\\ \\text{m/s}$ every second, so the acceleration is constant at $-2.0\\ \\text{m/s}^2$, a steady deceleration. A changing speed only shows there is an acceleration; the acceleration itself changes only when the change per second changes, as in $1, 2, 4, 8\\ \\text{m/s}$. Slowing down is a negative acceleration, not zero, and equal falls in speed do not make it smaller.",
           "verify": {
             "kind": "choice",
-            "truth": "car Y"
+            "truth": "she is wrong: the speed drops by the same amount each second, so the acceleration is constant"
           }
         }
       ]
@@ -838,5 +847,5 @@
     "\"Describe\" motion from a graph: name each stage (at rest, constant speed, accelerating, decelerating) and quote values read from the graph, such as the speed and the times the stage starts and ends.",
     "\"Determine\" how far an object went from a speed–time graph: show each shape you split the area into, with its area, then add them."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

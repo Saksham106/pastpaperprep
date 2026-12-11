@@ -252,16 +252,17 @@
         {
           "type": "example",
           "id": "ex-coleus-rate",
-          "question": "A student puts a coleus shoot in a potometer in a lab at $18\\ ^\\circ\\text{C}$. The bubble moves $27\\ \\text{mm}$ along the scale in $6$ minutes. Calculate the rate of water uptake.",
+          "question": "A student puts a coleus shoot in a potometer in a lab at $18\\ ^\\circ\\text{C}$. The bubble moves $18\\ \\text{mm}$ along the scale in $4$ minutes $30$ seconds. Calculate the rate of water uptake.",
           "steps": [
-            "Rate = distance moved by the bubble ÷ time: $27 \\div 6 = 4.5$",
+            "Convert the time to minutes: $30$ seconds is half a minute, so the time is $4.5$ minutes, not $4.3$.",
+            "Rate = distance moved by the bubble ÷ time: $18 \\div 4.5 = 4.0$",
             "The distance is in mm and the time in minutes, so the unit is mm/min."
           ],
-          "answer": "$\\text{rate} = 4.5\\ \\text{mm/min}$",
+          "answer": "$\\text{rate} = 4.0\\ \\text{mm/min}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "27/6",
+            "truth": "18/4.5",
             "unit": "mm/min"
           }
         },
@@ -284,17 +285,18 @@
         {
           "type": "example",
           "id": "ex-ivy-fan",
-          "question": "A student tests one ivy shoot in a potometer at $20\\ ^\\circ\\text{C}$, with a fan on four settings. Results: fan off, $2.4\\ \\text{mm/min}$; low, $3.8\\ \\text{mm/min}$; medium, $5.4\\ \\text{mm/min}$; high, $6.8\\ \\text{mm/min}$. Describe how the rate of water uptake changed as the fan setting went up.",
+          "question": "A student tests one ivy shoot in a potometer at $20\\ ^\\circ\\text{C}$, with a fan on four settings. Results: fan off, $2.4\\ \\text{mm/min}$; low, $3.8\\ \\text{mm/min}$; medium, $5.4\\ \\text{mm/min}$; high, $6.8\\ \\text{mm/min}$. She concludes: \"The rate doubled each time the fan setting went up.\" (a) Use the results to show that her conclusion is wrong. (b) Describe the results correctly.",
           "steps": [
-            "Give the overall trend first, then quote the end values with units.",
-            "Compare the rises: $3.8 - 2.4 = 1.4$, $5.4 - 3.8 = 1.6$, $6.8 - 5.4 = 1.4$."
+            "Test the claim on the first step: work out double $2.4\\ \\text{mm/min}$ and compare it with the low-setting result.",
+            "Give the overall trend, quote the end values with units, and compare the rises: $3.8 - 2.4 = 1.4$, $5.4 - 3.8 = 1.6$, $6.8 - 5.4 = 1.4$."
           ],
-          "answer": "The rate of water uptake went up with every rise in wind speed, from 2.4 mm/min with the fan off to 6.8 mm/min on high. Each step up in fan setting raised the rate by a similar amount, about 1.5 mm/min.",
+          "answer": "(a) Doubling 2.4 mm/min would give 4.8 mm/min on the low setting, but the rate was only 3.8 mm/min. (b) The rate of water uptake went up with every rise in wind speed, from 2.4 mm/min with the fan off to 6.8 mm/min on high. Each step up in fan setting raised the rate by a similar amount, about 1.5 mm/min, rather than doubling it.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "rate rises with wind speed, 2.4 mm/min (off) to 6.8 mm/min (high), by about 1.5 mm/min per setting",
+            "truth": "(a) double 2.4 is 4.8 mm/min but low gave 3.8 mm/min; (b) rate rises with wind speed, 2.4 mm/min (off) to 6.8 mm/min (high), by a similar amount, about 1.5 mm/min, per setting",
             "requires": [
+              "4.8",
               "went up with every rise in wind speed",
               "2.4",
               "6.8",
@@ -385,20 +387,20 @@
         },
         {
           "type": "example",
-          "id": "ex-bathroom-fern",
-          "question": "Two identical ferns are kept at the same temperature in still air. One is in a steamy bathroom; the other is in a dry living room. The bathroom fern loses water more slowly. Explain why.",
+          "id": "ex-bottle-fern",
+          "question": "A fern is planted in a glass bottle garden and the lid is sealed. At first the fern transpires quickly, but a day later it loses water vapour very slowly, though the temperature has not changed and the air inside is still. Explain why.",
           "steps": [
-            "Name the factor that differs, and how it changes the water vapour outside the leaves.",
-            "Link that to the gradient, then to diffusion through the stomata."
+            "Ask where the water vapour the fern loses goes once the bottle is sealed.",
+            "Link that change in the air inside to the gradient, then to diffusion through the stomata."
           ],
-          "answer": "The bathroom air is more humid: it already holds more water vapour. So the difference in water vapour concentration between the air spaces in the fronds and the air around them is smaller. With this less steep concentration gradient, water vapour diffuses out through the stomata more slowly. So the bathroom fern transpires at a lower rate.",
+          "answer": "The water vapour the fern loses cannot escape from the sealed bottle, so the air inside becomes more and more humid. So the difference in water vapour concentration between the air spaces in the fronds and the air around them gets smaller. With this less steep concentration gradient, water vapour diffuses out through the stomata more slowly. So the fern transpires at a lower rate.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "higher humidity; more water vapour outside; smaller difference so less steep gradient; slower diffusion through stomata; lower rate",
+            "truth": "vapour cannot escape the sealed bottle; air inside becomes more humid; smaller difference so less steep gradient; slower diffusion through stomata; lower rate",
             "requires": [
+              "cannot escape",
               "more humid",
-              "more water vapour",
               "less steep concentration gradient",
               "diffuses out through the stomata more slowly"
             ],
@@ -411,32 +413,54 @@
         },
         {
           "type": "check",
-          "id": "check-ivy-fan-why",
+          "id": "check-ivy-bag",
           "level": "Extended",
-          "prompt": "Look back at the ivy results: the rate rose from 2.4 to 6.8 mm/min as the fan setting went up, at a steady $20\\ ^\\circ\\text{C}$. Which explains the rise?",
-          "hint": "The temperature did not change, so ask what moving air does to the air just outside the stomata.",
+          "prompt": "The student repeats the high fan setting on the ivy shoot with a clear polythene bag tied loosely round its leaves. The temperature stays at $20\\ ^\\circ\\text{C}$, but the rate falls back to near its fan-off value. Which explains the fall?",
+          "hint": "Ask what the fan was doing for the leaves before the bag went on, and whether it still can.",
           "options": [
             {
-              "text": "moving air carries water vapour away from the leaves, keeping the gradient steep",
+              "text": "moist air stays trapped round the leaves, so the gradient stays shallow",
               "correct": true
             },
             {
-              "text": "moving air raises the molecules' kinetic energy, so evaporation speeds up",
+              "text": "trapped vapour diffuses back into the leaves through the stomata",
               "correct": false
             },
             {
-              "text": "moving air brings extra water vapour to the leaves, making the gradient steeper",
-              "correct": false
-            },
-            {
-              "text": "moving air pulls the stomata wider open, so more vapour escapes",
+              "text": "the bag dims the light, so the leaves stop needing water",
               "correct": false
             }
           ],
-          "explain": "Wind sweeps away the vapour that builds up outside the stomata, so the gradient stays steep and diffusion is faster. Kinetic energy depends on temperature, which stayed at 20 °C, so that option blames the wrong factor. Extra vapour outside would make the gradient shallower, not steeper.",
+          "explain": "The fan sped transpiration up by replacing the moist air outside the stomata with drier air. Inside the bag, the vapour the leaves lose builds up whatever the fan does, so the gradient stays shallow and diffusion slows. Vapour would move into the leaves only if the bag held more than the air spaces, so the loss slows rather than reverses. The bag is clear, and most of the water a shoot takes up is lost as vapour, not used in photosynthesis.",
           "verify": {
             "kind": "choice",
-            "truth": "moving air carries water vapour away from the leaves, keeping the gradient steep"
+            "truth": "moist air stays trapped round the leaves, so the gradient stays shallow"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hairdryer-heat",
+          "level": "Extended",
+          "prompt": "A student blows air from a hairdryer over a shoot in a potometer, first on its cool setting and then on its warm setting, at the same air speed. The rate is higher with warm air. Which explains the difference?",
+          "hint": "Find the one condition that differs between the two settings, then link it to the first step of water loss from a leaf.",
+          "options": [
+            {
+              "text": "the warm air gives water in the leaf more kinetic energy, so more evaporates",
+              "correct": true
+            },
+            {
+              "text": "the warm air moves faster, so it sweeps the vapour away more quickly",
+              "correct": false
+            },
+            {
+              "text": "the warm air holds more water vapour, so the gradient becomes steeper",
+              "correct": false
+            }
+          ],
+          "explain": "Warm air heats the leaf, so its water molecules have more kinetic energy: more evaporate from the mesophyll cell surfaces each second, and the vapour diffuses out faster. The air speed was the same on both settings, so sweeping vapour away can't explain the difference. More water vapour outside would make the gradient shallower, not steeper.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the warm air gives water in the leaf more kinetic energy, so more evaporates"
           }
         }
       ]
@@ -567,5 +591,5 @@
     "\"Describe\" experiment results by giving the trend, then quoting values with units such as mm/min.",
     "Extended: to \"Explain\" a factor, link it in a chain: factor → evaporation or the water vapour concentration gradient → speed of diffusion through the stomata → rate of transpiration."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 25
 }

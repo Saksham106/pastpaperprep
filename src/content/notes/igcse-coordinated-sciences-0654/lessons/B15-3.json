@@ -189,17 +189,17 @@
         {
           "type": "check",
           "id": "check-sweet-pea-style",
-          "prompt": "A drawing of a sweet pea flower has a magnification of $\\times 3.5$. The style on the drawing is 63 mm long. Calculate the actual length of the style, in mm, to the nearest mm.",
-          "hint": "Rearrange magnification = drawing length ÷ actual length so the actual length is the subject.",
+          "prompt": "A student draws the style of a sweet pea flower. The style on the drawing is 63 mm long, and she measures the real style as 1.8 cm. Calculate the magnification of her drawing.",
+          "hint": "Check the unit of each length before you divide, then use magnification = drawing length ÷ actual length.",
           "answer": {
-            "value": 18,
+            "value": 3.5,
             "tolerance": 0
           },
-          "explain": "Actual length = drawing length ÷ magnification: $63 \\div 3.5 = 18$ mm. Multiplying instead gives 220.5 mm, longer than the whole flower.",
+          "explain": "Convert first: $1.8\\ \\text{cm} = 18$ mm. Then magnification $= 63 \\div 18 = \\times 3.5$, with no unit. Dividing 63 by 1.8 without converting gives $\\times 35$, ten times too big.",
           "verify": {
             "kind": "numeric",
-            "truth": "63/3.5",
-            "dp": 0
+            "truth": "63/18",
+            "dp": 1
           }
         },
         {
@@ -408,7 +408,7 @@
           "hint": "Work out what carries the pollen here, then match a feature to that carrier.",
           "options": [
             {
-              "text": "feathery stigmas that hang outside the flower",
+              "text": "feathery stigmas that stick out of the flower",
               "correct": true
             },
             {
@@ -427,7 +427,7 @@
           "explain": "With no insects, moving air must carry the pollen, so the flowers are wind-pollinated: feathery stigmas outside the flower trap pollen from the air. Scent, nectar and sticky pollen inside the flower all suit insect visitors, which are missing here.",
           "verify": {
             "kind": "choice",
-            "truth": "feathery stigmas that hang outside the flower"
+            "truth": "feathery stigmas that stick out of the flower"
           }
         },
         {
@@ -548,23 +548,24 @@
         {
           "type": "example",
           "id": "ex-mung-temperature",
-          "question": "Describe how you could investigate whether mung bean seeds need a suitable temperature to germinate.",
+          "question": "A student plans to find out whether mung bean seeds need a suitable temperature to germinate. Dish A: 20 seeds on damp cotton wool, in a fridge at 5 °C. Dish B: 10 seeds on dry cotton wool, on a sunny windowsill at 25 °C. After 4 days she will count the seeds that have germinated. Explain two faults in her plan, and describe how she should change it.",
           "steps": [
-            "Change only the temperature: one cold container and one warm control.",
-            "Keep water, air, darkness, seed type, seed number and time the same.",
-            "Say what you count, what you expect and why."
+            "List every way the two dishes differ: only temperature should.",
+            "For each extra difference, say why it spoils the comparison.",
+            "Rewrite the plan so temperature is the only difference, then say what to count and what to expect."
           ],
-          "answer": "Put 20 mung bean seeds on damp cotton wool in each of two dishes, adding the same volume of water to each. Keep one dish in a fridge at 5 °C and the other, the control, in a dark incubator at 25 °C. Both dishes are dark and open to the air, so the only difference is temperature. After 4 days, count the seeds in each dish that have a root showing. Expect most seeds at 25 °C to germinate and few or none at 5 °C, because the seeds' enzymes work too slowly in the cold.",
+          "answer": "Fault 1: dish B has dry cotton wool, so its seeds lack water as well as being warm; if they fail to germinate, she can't tell whether temperature or water was the cause. Fault 2: the dishes have different numbers of seeds, and dish B is in the light while the fridge is dark, so they differ in more than temperature. Improved plan: put 20 mung bean seeds on damp cotton wool in each dish, with the same volume of water. Keep dish A in the fridge at 5 °C and dish B, the control, in a dark incubator at 25 °C, both open to the air. After 4 days, count the seeds in each dish that have a root showing. Expect most seeds at 25 °C to germinate and few or none at 5 °C, because the seeds' enzymes work too slowly in the cold.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "two dishes of damp seeds, fridge vs warm dark incubator (control); same water, seeds, darkness, air; count germinated after days; few germinate in the cold because enzymes are too slow",
+            "truth": "faults: dish B dry so water also differs; different seed numbers and light vs dark; fix: 20 seeds each on damp cotton wool with same volume of water, fridge vs dark incubator control, count germinated after 4 days, few in cold because enzymes too slow",
             "requires": [
-              "damp cotton wool",
+              "dry cotton wool",
+              "different numbers of seeds",
+              "damp cotton wool in each dish",
               "same volume of water",
-              "fridge",
               "the control",
-              "only difference is temperature",
+              "dark incubator",
               "count the seeds",
               "enzymes work too slowly"
             ],
@@ -685,5 +686,5 @@
     "A \"describe\" question on a germination experiment wants four things: the missing condition, a control with every condition present, the variables you hold constant, and the count of germinated seeds after a fixed number of days.",
     "To \"explain\" an adaptation, join each feature to what it does: \"the stigmas are feathery, so they trap pollen grains from the air\"."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

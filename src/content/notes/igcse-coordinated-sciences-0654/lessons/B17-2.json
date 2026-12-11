@@ -193,17 +193,17 @@
         },
         {
           "type": "check",
-          "id": "check-finch-percent",
-          "prompt": "Use the two mean beak depths in the finch example. Calculate the percentage increase in mean beak depth. Give your answer to 1 decimal place.",
-          "hint": "A percentage change compares the size of the change with the mean before the change.",
+          "id": "check-finch-deaths",
+          "prompt": "In the finch example, suppose 1250 finches lived on the island before the drought and 180 of them survived it. What percentage of the finches died in the drought? Give your answer to 1 decimal place.",
+          "hint": "Work out the number the question asks about first, then compare it with the total before the drought.",
           "answer": {
-            "value": 4.3,
+            "value": 85.6,
             "tolerance": 0
           },
-          "explain": "The rise is $9.8 - 9.4 = 0.4$ mm, and $\\frac{0.4}{9.4} \\times 100 = 4.255\\ldots$, which is $4.3\\%$ to 1 decimal place. Dividing by the new mean instead gives $\\frac{0.4}{9.8} \\times 100 = 4.1\\%$.",
+          "explain": "$1250 - 180 = 1070$ finches died, and $\\frac{1070}{1250} \\times 100 = 85.6\\%$. Dividing the survivors by the total, $\\frac{180}{1250} \\times 100 = 14.4\\%$, gives the percentage that survived, not the percentage that died.",
           "verify": {
             "kind": "numeric",
-            "truth": "(9.8-9.4)/9.4*100",
+            "truth": "(1250-180)/1250*100",
             "dp": 1
           }
         },
@@ -287,18 +287,19 @@
         {
           "type": "example",
           "id": "ex-goat-worms",
-          "question": "A farmer's goats often suffer from worms in their gut. Some goats carry far fewer worms than others, and this difference is partly inherited. Describe how the farmer could use selective breeding to produce a herd that resists worms better. [4]",
+          "question": "A farmer's goats often suffer from worms in their gut. Some goats carry far fewer worms than others, and this difference is partly inherited. The farmer plans: \"I'll give every goat worm medicine, then breed from whichever goats look healthiest. In two or three years the herd will resist worms.\" (a) Explain why giving every goat medicine first stops him choosing the right goats. (b) Describe how he should use selective breeding instead. [5]",
           "steps": [
-            "Name the desirable feature in this context: carrying few worms.",
-            "Give the three steps in order: choose parents, cross them, choose from the offspring.",
-            "Finish with how long the process takes."
+            "For (a), ask what the medicine does to every goat's worm count, and whether that effect is inherited.",
+            "For (b), name the feature to choose in this context: carrying few worms without medicine.",
+            "Give the three steps in order (choose parents, cross them, choose from the offspring), then say how long the process takes."
           ],
-          "answer": "Select the male and female goats that carry the fewest worms. Breed these goats together to produce kids. When the kids have grown, select those carrying the fewest worms and breed from only them. Repeat this over many generations, until most goats in the herd resist worms.",
+          "answer": "(a) The medicine lowers the worm count of every goat, so the goats with inherited resistance no longer stand out. Health caused by the medicine is not inherited, so choosing the healthiest-looking goats does not pick out the alleles for resistance. (b) Count each goat's worms before any medicine is given, for example from the worm eggs in its dung. Select the male and female goats that carry the fewest worms. Breed these goats together to produce kids. When the kids have grown, select those carrying the fewest worms and breed from only them. Repeat this over many generations, far more than two or three, until most goats in the herd resist worms.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "select goats with fewest worms; breed them together; select offspring with fewest worms and breed from them; repeat over many generations",
+            "truth": "(a) medicine lowers every goat's worm count, hiding inherited resistance, and its effect is not inherited; (b) count worms before treatment; select goats with fewest worms; breed them together; select offspring with fewest worms and breed from them; repeat over many generations",
             "requires": [
+              "not inherited",
               "select the male and female goats",
               "fewest worms",
               "breed these goats together",
@@ -370,27 +371,31 @@
         },
         {
           "type": "check",
-          "id": "check-rose-next-step",
-          "prompt": "A breeder crosses the two most strongly scented roses she has. Only some of their seedlings grow strongly scented flowers. What should she do next to produce a variety in which every plant is strongly scented?",
-          "hint": "Ask which step of selective breeding she has not yet carried out.",
+          "id": "check-rose-no-progress",
+          "prompt": "A breeder wants a rose variety in which every plant is strongly scented. Each year for ten years, she crosses the same two strongly scented parent roses and grows their seeds. Every year, only about half the seedlings are strongly scented. Why has she made no progress?",
+          "hint": "Count how many generations of selection she has actually carried out.",
           "options": [
             {
-              "text": "cross the seedlings with the strongest scent, and do the same in each generation",
+              "text": "she never breeds from the seedlings, so nothing is selected after the first cross",
               "correct": true
             },
             {
-              "text": "cross the two original parent roses again until every seedling is scented",
+              "text": "ten years is too few generations for selective breeding to work",
               "correct": false
             },
             {
-              "text": "grow all the seedlings in rich soil so that their scent grows stronger",
+              "text": "scent cannot be inherited, so selecting for it has no effect",
+              "correct": false
+            },
+            {
+              "text": "the unwanted alleles are recessive, so breeding can never remove them",
               "correct": false
             }
           ],
-          "explain": "She must now choose from the offspring and breed from them, generation after generation. Repeating the parents' cross gives the same mix of seedlings each time, and a stronger scent from rich soil is not inherited.",
+          "explain": "Every batch of seedlings comes from the same two parents, so she has repeated one generation ten times and gets the same mix each year. She must choose the most scented seedlings, breed from them, and do the same with their offspring. Ten years could have given several generations of real selection, so time is not the problem. Some seedlings share the parents' strong scent, so scent can be inherited. Hidden recessive alleles become rarer when she keeps choosing from the offspring, over many generations.",
           "verify": {
             "kind": "choice",
-            "truth": "cross the seedlings with the strongest scent, and do the same in each generation"
+            "truth": "she never breeds from the seedlings, so nothing is selected after the first cross"
           }
         }
       ]
@@ -427,18 +432,20 @@
         {
           "type": "example",
           "id": "ex-tb-strain",
-          "question": "A patient with tuberculosis (TB), a lung disease caused by a bacterium, was treated with antibiotic R for several months. Later, most of the TB bacteria in her lungs were resistant to R. Describe how this resistant strain developed. [5]",
+          "question": "A patient with tuberculosis (TB), a lung disease caused by a bacterium, was treated with antibiotic R for several months. Later, most of the TB bacteria in her lungs were resistant to R. She says: \"My body has got used to R, so it no longer works on me.\" (a) State what is wrong with her explanation. (b) Describe how the resistant strain developed. [6]",
           "steps": [
-            "Begin with where resistance comes from in the first place.",
-            "Then say what antibiotic R did, which bacteria survived, and what they passed on.",
-            "Finish with the whole population over many generations."
+            "For (a), decide which organism is resistant, and whether resistance is learned or inherited.",
+            "For (b), begin with where resistance comes from in the first place.",
+            "Then say what antibiotic R did, which bacteria survived and what they passed on, and finish with the whole population over many generations."
           ],
-          "answer": "In the large population of TB bacteria, a few carried an allele for resistance to R, which had arisen by random mutation. Antibiotic R killed the bacteria that were not resistant. The resistant bacteria survived, with less competition for nutrients. They reproduced and passed the resistance allele to their offspring. Over many generations of treatment, this natural selection made most of the bacteria resistant.",
+          "answer": "(a) The bacteria are resistant, not her body, and they did not learn to cope with R: resistance is inherited from one bacterium to its offspring. (b) In the large population of TB bacteria, a few carried an allele for resistance to R, which had arisen by random mutation. Antibiotic R killed the bacteria that were not resistant. The resistant bacteria survived, with less competition for nutrients. They reproduced and passed the resistance allele to their offspring. Over many generations of treatment, this natural selection made most of the bacteria resistant.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "random mutation gives a few bacteria a resistance allele; R kills non-resistant bacteria; resistant survive with less competition; reproduce and pass on the allele; over many generations most are resistant",
+            "truth": "(a) the bacteria, not the patient, are resistant, and resistance is inherited, not learned; (b) random mutation gives a few bacteria a resistance allele; R kills non-resistant bacteria; resistant survive with less competition; reproduce and pass on the allele; over many generations most are resistant",
             "requires": [
+              "bacteria are resistant, not her body",
+              "inherited",
               "random mutation",
               "killed the bacteria that were not resistant",
               "resistant bacteria survived",
@@ -522,7 +529,7 @@
     "Stopping at \"the best adapted survive\". Go two steps further: survivors breed, and their young inherit their alleles, which grow commoner each generation.",
     "Writing that the survivors pass on their \"offspring\" or \"features\". What they pass on to their offspring is their alleles.",
     "Describing selective breeding as one cross. Choose from the offspring, breed from those, and repeat for many generations.",
-    "Using the final value as the denominator in a percentage change. Compare the change with the value you started from, then times 100.",
+    "Giving the survivors' percentage when a question asks what percentage died. Find the number the question asks about first, then divide by the starting total and multiply by 100.",
     "Extended: claiming that bacteria \"learn\" or \"adapt\" so that an antibiotic stops working, or that the drug triggers the mutation. Mutation is chance; the drug just kills the cells without the resistance allele."
   ],
   "examTips": [
@@ -530,5 +537,5 @@
     "For an \"outline\" of selective breeding, name all three steps (choose parents with the feature, cross them, choose offspring with the feature) and say the cycle repeats over many generations.",
     "Extended: to \"describe\" how a resistant strain develops, start with a random mutation, and only then bring in the antibiotic killing the non-resistant bacteria."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 23
 }

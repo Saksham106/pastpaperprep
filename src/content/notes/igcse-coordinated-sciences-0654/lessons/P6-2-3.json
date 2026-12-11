@@ -368,31 +368,31 @@
         },
         {
           "type": "check",
-          "id": "check-galaxy-gaps",
-          "prompt": "If the Big Bang theory is right, what should astronomers find when they measure the distances between far-apart galaxies at different times?",
-          "hint": "Use the theory's claim about the Universe today.",
+          "id": "check-model-galaxy-gaps",
+          "prompt": "A computer model tracks the distance between two far-apart galaxies. Each set below gives three distances in millions of light-years, each a billion years after the one before, the last one for today. A: 340, 320, 300. B: 300, 340, 340. C: 300, 320, 340. D: 320, 320, 320. Which set fits the Big Bang theory?",
+          "hint": "Read each set as a story of what the gap did over time, then test it against what the theory says about the Universe today.",
           "options": [
             {
-              "text": "the distances are increasing",
+              "text": "set C",
               "correct": true
             },
             {
-              "text": "the distances are decreasing",
+              "text": "set A",
               "correct": false
             },
             {
-              "text": "the distances are not changing",
+              "text": "set B",
               "correct": false
             },
             {
-              "text": "the distances grew at first, then stopped",
+              "text": "set D",
               "correct": false
             }
           ],
-          "explain": "The theory says the Universe is still expanding, so the gaps between distant galaxies keep growing. \"Grew at first, then stopped\" accepts the expansion from a point but misses that it is still going on.",
+          "explain": "The theory says the Universe is still expanding, so the gap between distant galaxies is still growing today, as in set C. Set B grows and then stops, as if the expansion had ended long ago; set A shows the galaxies closing in, and set D a Universe that never changes size.",
           "verify": {
             "kind": "choice",
-            "truth": "the distances are increasing"
+            "truth": "set C"
           },
           "level": "Extended"
         }

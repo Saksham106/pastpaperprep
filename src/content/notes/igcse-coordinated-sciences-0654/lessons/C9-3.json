@@ -242,27 +242,31 @@
         },
         {
           "type": "check",
-          "id": "check-cafe-forks",
-          "prompt": "A café's new forks bend easily in use, and orange-brown patches appear on them after a few washes. Which material were they most likely made of?",
-          "hint": "Work out what each observation tells you about the metal, then test each option against both.",
+          "id": "check-rusting-claim",
+          "prompt": "A student says: \"Stainless steel is mostly iron, so stainless steel forks will rust just as pure iron forks do.\" Which reply is correct?",
+          "hint": "Ask whether a material must behave just like the metal it is mostly built from.",
           "options": [
             {
-              "text": "pure iron",
+              "text": "wrong: blending in other elements makes the alloy resist rusting",
               "correct": true
             },
             {
-              "text": "stainless steel",
+              "text": "right: anything that is mostly iron rusts like pure iron",
               "correct": false
             },
             {
-              "text": "brass",
+              "text": "wrong: stainless steel is a compound, so its iron cannot react",
+              "correct": false
+            },
+            {
+              "text": "wrong: stainless steel contains no iron, so it cannot rust",
               "correct": false
             }
           ],
-          "explain": "Bending easily shows a soft metal, and orange-brown patches are rust, so the forks are unprotected iron: pure iron. Stainless steel is the usual cutlery answer, but it is hard and resists rusting, the opposite of these results. Brass contains no iron, so it cannot rust.",
+          "explain": "An alloy's properties can differ from its main metal's: stainless steel is mostly iron, yet the chromium, nickel and carbon blended in make it resist rusting, the reason cutlery is made from it. Agreeing with the student assumes an alloy must behave like its main metal. In fact stainless steel does contain iron, and its elements are blended rather than chemically joined, so the last two replies both start from a false fact.",
           "verify": {
             "kind": "choice",
-            "truth": "pure iron"
+            "truth": "wrong: blending in other elements makes the alloy resist rusting"
           }
         }
       ]
@@ -324,31 +328,31 @@
         },
         {
           "type": "check",
-          "id": "check-four-boxes",
-          "prompt": "Which of the diagrams W, X, Y and Z shows the structure of an alloy?",
-          "hint": "First find the diagrams that show packed metal atoms, then look for a second element mixed in.",
+          "id": "check-four-boxes-name",
+          "prompt": "Which list names what diagrams W, X, Y and Z show, in that order?",
+          "hint": "For each box, ask how many kinds of atom it has, whether they are joined into separate groups, and whether the two kinds are mixed or apart.",
           "options": [
             {
-              "text": "diagram X",
+              "text": "pure metal; alloy; molecules of a compound; two metals touching",
               "correct": true
             },
             {
-              "text": "diagram W",
+              "text": "pure metal; compound; molecules of a compound; alloy",
               "correct": false
             },
             {
-              "text": "diagram Y",
+              "text": "pure metal; alloy; mixture of two elements; two metals touching",
               "correct": false
             },
             {
-              "text": "diagram Z",
+              "text": "pure metal; compound; mixture of two elements; alloy",
               "correct": false
             }
           ],
-          "explain": "X has the packed rows of one metal with larger atoms of a second element scattered through them: an alloy. Z is the tempting slip: it has two elements, but they sit in separate blocks that only touch, so they are not mixed. W has one kind of atom, a pure metal, and Y is made of separate molecules, each of two joined atoms.",
+          "explain": "W has one kind of atom in packed rows: a pure metal. X has the same rows with atoms of a second element scattered through them: an alloy. Calling X a compound is the slip, because the atoms are mixed, not joined in a fixed ratio. Y's two kinds of atom are joined in pairs, so each pair is a molecule of a compound; calling it a mixture of two elements misses the joins. Z has two elements in packed rows but in separate blocks that only touch, so it is not an alloy: an alloy's added atoms are mixed through the metal.",
           "verify": {
             "kind": "choice",
-            "truth": "diagram X"
+            "truth": "pure metal; alloy; molecules of a compound; two metals touching"
           }
         },
         {
@@ -419,31 +423,31 @@
         },
         {
           "type": "check",
-          "id": "check-steel-explanation",
-          "prompt": "Pewter is mostly tin, with some copper mixed in. A student explains why pewter is harder than pure tin: \"The copper atoms bond to the tin atoms and make a new compound.\" Which explanation should the student have given?",
-          "hint": "Picture a force pushing on rows of tin atoms that have copper atoms among them.",
+          "id": "check-pewter-reply",
+          "prompt": "Pewter is mostly tin, with some copper mixed in, and it is harder than pure tin. A student explains: \"The copper atoms bond to the tin atoms and make a new compound.\" Which reply to the student is correct?",
+          "hint": "Decide first what kind of substance pewter is, then picture a force pushing on rows of tin atoms with copper atoms among them.",
           "options": [
             {
-              "text": "the copper atoms differ in size from tin atoms, so the layers stop sliding easily",
+              "text": "wrong: pewter is a mixture; the copper atoms differ in size, so the layers stop sliding easily",
               "correct": true
             },
             {
-              "text": "the copper atoms fill the spaces, so the tin atoms stop vibrating",
+              "text": "right: a compound of copper and tin is harder than tin, so the layers stop sliding easily",
               "correct": false
             },
             {
-              "text": "the copper atoms push the layers apart, so they slide over each other more easily",
+              "text": "wrong: pewter is a mixture; the copper atoms fill the gaps, so the tin atoms stop vibrating",
               "correct": false
             },
             {
-              "text": "the copper atoms make the metallic bonds so strong that no atom can move",
+              "text": "wrong: pewter is a mixture; the copper atoms push the layers apart, so they slide more easily",
               "correct": false
             }
           ],
-          "explain": "The copper atoms differ in size from the tin atoms, so they make the layers uneven, and the layers can then no longer slide easily. The atoms in any solid still vibrate, so stopping vibration is not the reason. Layers that slid more easily would make the pewter softer, not harder, and if no atom could move, pewter could never be bent, yet it can.",
+          "explain": "Pewter is an alloy, so the copper is mixed in, not chemically combined: the student is wrong to call it a compound. Copper and tin atoms differ in size, which makes the layers uneven, so they can no longer slide easily. Atoms in any solid still vibrate, so stopping vibration is not the reason, and layers that slid more easily would make pewter softer, not harder.",
           "verify": {
             "kind": "choice",
-            "truth": "the copper atoms differ in size from tin atoms, so the layers stop sliding easily"
+            "truth": "wrong: pewter is a mixture; the copper atoms differ in size, so the layers stop sliding easily"
           },
           "level": "Extended"
         }
@@ -497,7 +501,7 @@
     "Describing an alloy as a compound. Its elements are not chemically combined, and the recipe can change, so it is a mixture.",
     "Listing tin or iron as part of brass. Brass is copper and zinc; tin added to copper makes bronze instead.",
     "Picking a diagram with two kinds of atom in separate blocks as an alloy. In an alloy, the other element's atoms are scattered through the metal's rows.",
-    "Justifying stainless steel cutlery with a true but irrelevant property, for example good thermal conductivity. The two that count are hardness and resistance to rusting.",
+    "Justifying stainless steel cutlery with a true but irrelevant property, for example that it conducts electricity. The two that count are hardness and resistance to rusting.",
     "Extended: writing that an alloy's layers slide more easily, or that it has stronger bonds. The odd-sized atoms make the layers uneven, so they cannot slide easily."
   ],
   "examTips": [
@@ -505,5 +509,5 @@
     "\"Identify\" an alloy diagram by looking for packed rows of one kind of atom with a few atoms of a different size mixed through them.",
     "Extended: an \"Explain in terms of structure\" answer links two points: the atoms differ in size, and that stops the layers sliding."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

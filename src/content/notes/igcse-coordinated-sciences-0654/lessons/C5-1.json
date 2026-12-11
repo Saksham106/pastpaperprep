@@ -100,7 +100,7 @@
       "type": "check",
       "id": "before-ice-in-juice",
       "prompt": "Ice cubes are dropped into a glass of orange juice at room temperature. As the ice melts, the juice gets colder. Which way does [[energy|energy]] move?",
-      "hint": "Melting needs energy. Ask where the ice gets it from.",
+      "hint": "Compare the temperatures, then ask what the ice needs in order to melt.",
       "options": [
         {
           "text": "from the juice into the ice",
@@ -119,7 +119,7 @@
           "correct": false
         }
       ],
-      "explain": "The ice particles need energy to break free of their fixed positions. They take it from the warmer juice, which cools. Melting ice stays at its melting point, but energy still flows into it. Revise it in {{lesson:C1.1}}.",
+      "explain": "Ice melts only when thermal energy reaches it, and here that energy comes from the warmer juice, which cools. Melting ice stays at 0 °C, but energy still flows into it. The room air is warmer than the cold juice, so energy flows from the air into the juice, not out of it. Revise it in {{lesson:C1.1}}.",
       "verify": {
         "kind": "choice",
         "truth": "from the juice into the ice"
@@ -161,7 +161,7 @@
         },
         {
           "type": "text",
-          "text": "Endothermic reactions are rarer. Citric acid and sodium hydrogencarbonate take in thermal energy as they fizz, which is why sherbet feels cool on your tongue. Dissolving ammonium nitrate cools water too, though dissolving is a physical change, not a reaction ({{lesson:C6.1}}). Breaking a compound down by heating it, such as limestone into calcium oxide and carbon dioxide ({{lesson:C9.6}}), is endothermic as well: it goes on only while the heating keeps supplying thermal energy."
+          "text": "Endothermic reactions are rarer. Citric acid and sodium hydrogencarbonate take in thermal energy as they fizz, which is why sherbet feels cool on your tongue. Dissolving ammonium nitrate cools water too, though dissolving is a physical change, not a reaction ({{lesson:C6.1}}). Breaking a compound down by heating it, such as limestone into calcium oxide and carbon dioxide, is usually endothermic as well: it goes on only while the heating keeps supplying thermal energy. Not every breakdown is: hydrogen peroxide decomposes exothermically."
         },
         {
           "type": "example",
@@ -348,26 +348,29 @@
         },
         {
           "type": "example",
-          "id": "ex-nitric-potassium",
-          "question": "Dilute nitric acid is poured into potassium hydroxide solution in an insulated flask, and the thermometer in the mixture rises from $19.5\\ °\\text{C}$ to $31.0\\ °\\text{C}$. (a) Deduce the sign of $\\Delta H$. (b) State where the products line sits on the reaction pathway diagram. Explain each answer.",
+          "id": "ex-nitric-potassium-claim",
+          "question": "Dilute nitric acid is poured into potassium hydroxide solution in an insulated flask, and the thermometer in the mixture rises from $19.5\\ °\\text{C}$ to $31.0\\ °\\text{C}$. A student writes: \"The temperature went up, so the chemicals gained energy. $\\Delta H$ is positive, and the products line sits above the reactants line.\" Explain what is wrong, and give the correct sign of $\\Delta H$ and position of the products line.",
           "steps": [
-            "(a) The water in the mixture is the surroundings, and it warmed up, so the reacting chemicals lost energy.",
-            "(b) Chemicals that lose energy finish at a lower energy than they started."
+            "Ask what the thermometer is measuring: the water in the mixture, which is the surroundings, not the reacting chemicals.",
+            "The surroundings warmed, so they gained the energy the chemicals lost.",
+            "Chemicals that lose energy have a negative $\\Delta H$ and finish lower than they started."
           ],
-          "answer": "(a) Thermal energy was transferred to the surroundings, so the reaction is exothermic and $\\Delta H$ is negative. (b) The chemicals lost energy, so the products line sits below the reactants line.",
+          "answer": "The student has mixed up the surroundings and the chemicals. The thermometer measures the water in the mixture, which is the surroundings. It warmed up because the reacting chemicals passed thermal energy to it, so the chemicals lost energy. The reaction is exothermic, $\\Delta H$ is negative, and the products line sits below the reactants line.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) mixture warmed, so exothermic and delta H negative; (b) products line below reactants line",
+            "truth": "thermometer reads the surroundings, which gained energy; chemicals lost it: exothermic, delta H negative, products below reactants",
             "requires": [
+              "surroundings",
+              "chemicals lost energy",
               "exothermic",
               "negative",
               "below the reactants"
             ],
             "forbids": [
               "endothermic",
-              "positive",
-              "above the reactants"
+              "above the reactants line because",
+              "chemicals gained energy from the surroundings"
             ]
           }
         },
@@ -468,10 +471,10 @@
         {
           "type": "example",
           "id": "ex-peroxide-draw",
-          "question": "Hydrogen peroxide solution slowly decomposes: $\\ce{2H2O2(aq) -> 2H2O(l) + O2(g)}$. $\\Delta H = -196\\ \\text{kJ/mol}$ and $E_\\text{a} = +75\\ \\text{kJ/mol}$. Draw a labelled reaction pathway diagram for the decomposition, then describe each feature of your drawing.",
+          "question": "Hydrogen peroxide solution slowly decomposes: $\\ce{2H2O2(aq) -> 2H2O(l) + O2(g)}$. The products store $196\\ \\text{kJ/mol}$ less energy than the reactants, and colliding molecules need at least $75\\ \\text{kJ/mol}$ to react. Draw a labelled reaction pathway diagram for the decomposition, giving $\\Delta H$ and $E_\\text{a}$ with their signs, then describe each feature of your drawing.",
           "steps": [
-            "$\\Delta H$ is negative, so the products go below the reactants.",
-            "$E_\\text{a}$ is small next to the size of $\\Delta H$, so the peak rises only a little before the long drop.",
+            "The products store less energy, so the chemicals lose energy: $\\Delta H = -196\\ \\text{kJ/mol}$, and the products go below the reactants.",
+            "The minimum energy colliding molecules need is the activation energy: $E_\\text{a} = +75\\ \\text{kJ/mol}$. It is small next to the size of $\\Delta H$, so the peak rises only a little before the long drop.",
             "Both arrows begin at the reactants' height: $E_\\text{a}$ points up and $\\Delta H$ points down."
           ],
           "answer": "Energy goes on the y-axis and progress of reaction on the x-axis. The reactants, $\\ce{2H2O2(aq)}$, are a line on the left. The products, $\\ce{2H2O(l) + O2(g)}$, are a line on the right, below the reactants, because $\\Delta H$ is negative. A curve joins them, rising to a peak higher than both lines. An upward arrow labelled $E_\\text{a} = +75\\ \\text{kJ/mol}$ runs from the reactants' height to the top of the peak. A downward arrow labelled $\\Delta H = -196\\ \\text{kJ/mol}$ starts at the reactants' height and ends on the products line.",
@@ -507,32 +510,31 @@
         },
         {
           "type": "check",
-          "id": "check-read-ea",
-          "prompt": "Use the diagram above. How large is $E_\\text{a}$ for the reaction shown?",
-          "hint": "Work out where the $E_\\text{a}$ arrow begins and ends on the energy axis.",
+          "id": "check-ea-claim",
+          "prompt": "Use the diagram above. A student reads it and writes: \"$E_\\text{a} = 180\\ \\text{kJ/mol}$ and $\\Delta H = +60\\ \\text{kJ/mol}$, so the reaction is endothermic.\" Which correction does she need?",
+          "hint": "Check each value by finding the two levels its arrow joins on the energy axis.",
           "options": [
             {
-              "text": "$140\\ \\text{kJ/mol}$",
+              "text": "her activation energy: it should be 140 kJ/mol",
               "correct": true
             },
             {
-              "text": "$180\\ \\text{kJ/mol}$",
+              "text": "her activation energy: it should be 80 kJ/mol",
               "correct": false
             },
             {
-              "text": "$80\\ \\text{kJ/mol}$",
+              "text": "her enthalpy change: it should be −60 kJ/mol",
               "correct": false
             },
             {
-              "text": "$60\\ \\text{kJ/mol}$",
+              "text": "none: all three of her answers are right",
               "correct": false
             }
           ],
-          "explain": "$E_\\text{a}$ climbs from the reactants (40) to the peak (180): $180 - 40 = 140\\ \\text{kJ/mol}$. $180$ is the peak read from zero; $80$ measures from the products ($180 - 100$); $60$ is $\\Delta H$ ($100 - 40$).",
+          "explain": "$E_\\text{a}$ climbs from the reactants (40) to the peak (180): $180 - 40 = 140\\ \\text{kJ/mol}$, so she read the peak from zero. $80$ measures from the products ($180 - 100$). Her $\\Delta H$ is right: the products (100) sit above the reactants (40), so $\\Delta H = +60\\ \\text{kJ/mol}$ and the reaction is endothermic.",
           "verify": {
-            "kind": "exact",
-            "truth": "180-40",
-            "unit": "kJ/mol"
+            "kind": "choice",
+            "truth": "her activation energy: it should be 140 kJ/mol"
           }
         }
       ]
@@ -675,5 +677,5 @@
     "\"Deduce\" from a table of temperatures: work out each change as final minus starting temperature, use its sign to sort the reactions, then compare the sizes.",
     "Extended: when you draw a pathway diagram, the marks go to the reactants and products lines at the right levels, an $E_\\text{a}$ arrow and a $\\Delta H$ arrow, each pointing the right way and labelled."
   ],
-  "readingMinutes": 24
+  "readingMinutes": 26
 }

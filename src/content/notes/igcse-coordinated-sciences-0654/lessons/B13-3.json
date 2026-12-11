@@ -133,6 +133,35 @@
           "text": "\"Constant\" means kept within narrow limits, not frozen at one exact number. Why it matters: enzymes work best in a narrow temperature range, and respiration in every cell depends on glucose arriving steadily."
         },
         {
+          "type": "check",
+          "id": "check-hockey-claim",
+          "prompt": "During a hockey match, a player sweats heavily and her breathing speeds up. A student says this shows her homeostasis has failed. Which reply is correct?",
+          "hint": "Decide what homeostasis keeps steady, then ask what the sweating and faster breathing do to it.",
+          "options": [
+            {
+              "text": "No: those changes help hold her internal conditions within narrow limits",
+              "correct": true
+            },
+            {
+              "text": "Yes: homeostasis holds every body measurement at one fixed value",
+              "correct": false
+            },
+            {
+              "text": "Yes: homeostasis only operates while the body is at rest",
+              "correct": false
+            },
+            {
+              "text": "No: homeostasis controls the conditions outside her body",
+              "correct": false
+            }
+          ],
+          "explain": "Homeostasis keeps the internal environment within narrow limits; it doesn't freeze every measurement. Sweating stops her internal temperature rising too far, and faster breathing removes the extra carbon dioxide her muscles make, so both help. It works during exercise as well as at rest, and it controls conditions inside the body, not the air around it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No: those changes help hold her internal conditions within narrow limits"
+          }
+        },
+        {
           "type": "text",
           "text": "The value the body aims for is called the set point. Control around a set point is [[negative-feedback|negative feedback]], and it runs as a loop:"
         },
@@ -317,17 +346,17 @@
         },
         {
           "type": "check",
-          "id": "check-p-to-q-percent",
-          "prompt": "From P to Q the concentration falls from 1380 mg/dm³ to 920 mg/dm³. Calculate the percentage decrease. Give your answer to 1 decimal place.",
-          "hint": "Find the size of the fall, then divide by the value it started from.",
+          "id": "check-p-to-q-rate",
+          "prompt": "From P at 08:30 to Q at 10:00 the concentration falls from 1380 mg/dm³ to 920 mg/dm³. Calculate the mean rate of fall, in mg/dm³ per minute. Give your answer to 1 decimal place.",
+          "hint": "Find the size of the fall and the time it took in minutes, then divide.",
           "answer": {
-            "value": 33.3,
+            "value": 5.1,
             "tolerance": 0
           },
-          "explain": "The fall is 1380 − 920 = 460 mg/dm³, and 460 ÷ 1380 × 100 = 33.3%. Dividing by 920, the final value, gives 50.0%. This fall is insulin at work, as the liver stores glucose as glycogen.",
+          "explain": "The fall is 1380 − 920 = 460 mg/dm³, over 90 minutes from 08:30 to 10:00, so 460 ÷ 90 = 5.1 mg/dm³ per minute. Dividing by 1.5 gives 306.7, a rate per hour, not per minute. This fall is insulin at work, as the liver stores glucose as glycogen.",
           "verify": {
             "kind": "numeric",
-            "truth": "(1380-920)/1380*100",
+            "truth": "(1380-920)/90",
             "dp": 1
           }
         },
@@ -408,31 +437,31 @@
         },
         {
           "type": "check",
-          "id": "check-letter-impulses",
-          "prompt": "In the lettered skin section, which structure carries impulses from a receptor towards the central nervous system?",
-          "hint": "Name each lettered structure first, then decide which one belongs to the nervous system.",
+          "id": "check-cut-g",
+          "prompt": "Use the lettered skin section. An injury cuts through structure G but leaves every other structure working. What can this patch of skin no longer do?",
+          "hint": "Name G first, then decide which job needs impulses to travel along it.",
           "options": [
             {
-              "text": "G",
+              "text": "let the person feel warmth on it",
               "correct": true
             },
             {
-              "text": "F",
+              "text": "release sweat onto it in hot weather",
               "correct": false
             },
             {
-              "text": "H",
+              "text": "send more blood to it in hot weather",
               "correct": false
             },
             {
-              "text": "J",
+              "text": "raise the hairs on it in cold weather",
               "correct": false
             }
           ],
-          "explain": "G is a sensory neurone, leading from the nerve endings of a receptor out of the skin. F also leaves the skin, but it is red and branches into capillaries: an arteriole. H is a sweat gland and J a hair.",
+          "explain": "G is a sensory neurone, carrying impulses from the receptor's nerve endings towards the central nervous system. Cut it, and a [[stimulus|stimulus]] there still reaches the receptor but its impulses never arrive, so the warmth is not felt. Sweat comes from H, the sweat gland; extra blood arrives through F, the arteriole; and the hairs are raised by the hair erector muscles. None of these jobs uses G.",
           "verify": {
             "kind": "choice",
-            "truth": "G"
+            "truth": "let the person feel warmth on it"
           }
         }
       ]
@@ -631,5 +660,5 @@
     "When you explain negative feedback, mention four things: the set point, the receptors that detect a change, the effectors' response, and how that response reverses the change.",
     "When you describe temperature control, give each structure's action and its effect on heat: write \"the arterioles narrow, so less heat is lost\", not just \"vasoconstriction\"."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 23
 }

@@ -148,12 +148,12 @@
         {
           "type": "example",
           "id": "ex-bromine-jars",
-          "question": "A gas jar of brown bromine vapour stands on a bench. A gas jar of air is placed upside down on top of it, mouth to mouth, with a glass cover between them. The cover is pulled out. Bromine vapour is denser than air. (a) Explain why bromine particles reach the upper jar. (b) Some hours later, both jars are the same shade of brown, and the colour no longer changes. State whether the bromine particles are still moving, and explain why the colour stays the same.",
+          "question": "A gas jar of brown bromine vapour stands on a bench. A gas jar of air is placed upside down on top of it, mouth to mouth, with a glass cover between them. The cover is pulled out. Bromine vapour is denser than air. (a) Explain why bromine particles reach the upper jar. (b) Some hours later, both jars are the same shade of brown, and the colour no longer changes. A student writes: \"Diffusion has finished, so the bromine particles have stopped.\" Explain what is wrong with this, and why the colour stays the same.",
           "steps": [
             "(a) Being denser doesn't decide where a single particle goes. Start from how each particle moves, then say which way more of them end up going.",
-            "(b) Ask whether particles ever stop. Then compare how many cross upwards with how many cross downwards once the concentration is the same everywhere."
+            "(b) Ask whether particles ever stop. Then compare how many cross upwards with how many cross downwards once the concentration is the same everywhere, and say which part of diffusion has really ended."
           ],
-          "answer": "(a) The bromine and air particles move randomly in all directions and collide with each other, so some bromine particles move upwards even though bromine is denser than air. More bromine particles leave the lower jar, where their concentration is higher, than come back from the upper jar, where it is lower, so there is a net movement upwards. This is diffusion. (b) Yes, the particles are still moving randomly. The bromine concentration is now the same in both jars, so each second as many bromine particles move up as move down. There is no net movement, so the colour stays the same.",
+          "answer": "(a) The bromine and air particles move randomly in all directions and collide with each other, so some bromine particles move upwards even though bromine is denser than air. More bromine particles leave the lower jar, where their concentration is higher, than come back from the upper jar, where it is lower, so there is a net movement upwards. This is diffusion. (b) The particles have not stopped: they are still moving randomly. Only the net movement has ended. The bromine concentration is now the same in both jars, so each second as many bromine particles move up as move down. There is no net movement, so the colour stays the same.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -341,19 +341,19 @@
         {
           "type": "example",
           "id": "ex-indicator-tube",
-          "question": "The litmus-tube experiment is done with ammonia, $\\ce{NH3}$, and then, at the same temperature, with methylamine, $\\ce{CH3NH2}$, another alkaline gas. (a) Work out $M_\\text{r}$ for both gases. (b) Predict, with a reason, the gas that turns the litmus blue first. (c) A third alkaline gas, X, takes longer than both. State what this shows about X. ($A_\\text{r}$: H = 1, C = 12, N = 14)",
+          "question": "The litmus-tube experiment is run at one temperature with two alkaline gases in turn: ammonia, $\\ce{NH3}$, and methylamine, $\\ce{CH3NH2}$. The student forgot to label her results: one gas took $52\\ \\text{s}$ to turn the litmus blue and the other took $73\\ \\text{s}$. (a) Work out $M_\\text{r}$ for both gases. (b) Identify the gas that took $52\\ \\text{s}$, and explain your choice. (c) A third alkaline gas, X, takes $96\\ \\text{s}$ in the same tube at the same temperature. State what this shows about X. ($A_\\text{r}$: H = 1, C = 12, N = 14)",
           "steps": [
             "(a) Add the relative atomic masses of every atom in each formula.",
             "Ammonia, $\\ce{NH3}$: $14 + 3 \\times 1 = 17$.",
             "Methylamine, $\\ce{CH3NH2}$: $12 + 3 \\times 1 + 14 + 2 \\times 1 = 31$.",
-            "(b) Compare the values, then link the lower $M_\\text{r}$ to faster molecules and faster diffusion.",
-            "(c) Work backwards: a longer time means slower diffusion, so heavier molecules."
+            "(b) A shorter time means faster diffusion. Link faster diffusion to faster molecules, and faster molecules to the lower $M_\\text{r}$.",
+            "(c) Work the same way: a longer time than both means slower diffusion, so heavier molecules."
           ],
-          "answer": "(a) $M_\\text{r}$ of ammonia $= 17$ and $M_\\text{r}$ of methylamine $= 31$. (b) Ammonia turns the paper blue first. Ammonia has the lower relative molecular mass, so its molecules travel faster when both gases are at one temperature. Ammonia diffuses faster along the tube and reaches the paper sooner. (c) X has a higher relative molecular mass than methylamine, so its $M_\\text{r}$ is greater than 31.",
+          "answer": "(a) $M_\\text{r}$ of ammonia $= 17$ and $M_\\text{r}$ of methylamine $= 31$. (b) Ammonia took $52\\ \\text{s}$. The shorter time means that gas diffused faster along the tube. Ammonia has the lower relative molecular mass, so its molecules travel faster when both gases are at one temperature, and ammonia diffuses faster. (c) X diffuses more slowly than methylamine, so X has a higher relative molecular mass than methylamine: its $M_\\text{r}$ is greater than 31.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "ammonia 17, methylamine 31; ammonia first, lower Mr, faster molecules, faster diffusion; X has Mr above 31",
+            "truth": "ammonia 17, methylamine 31; ammonia took 52 s, lower Mr, faster molecules, faster diffusion; X has Mr above 31",
             "requires": [
               [
                 "17"
@@ -362,7 +362,8 @@
                 "31"
               ],
               [
-                "Ammonia turns the paper blue first"
+                "Ammonia took $52\\ \\text{s}$",
+                "Ammonia took 52 s"
               ],
               [
                 "lower relative molecular mass"
@@ -378,7 +379,7 @@
               ]
             ],
             "forbids": [
-              "Methylamine turns the paper blue first",
+              "Methylamine took",
               "heavier molecules move faster",
               "lower relative molecular mass than ammonia"
             ]
@@ -386,27 +387,31 @@
         },
         {
           "type": "check",
-          "id": "check-storeroom-last",
-          "prompt": "Three gases leak at the same moment from cylinders at one end of a still storeroom, all at one temperature: chlorine, $\\ce{Cl2}$; sulfur dioxide, $\\ce{SO2}$; and carbon monoxide, $\\ce{CO}$. Which gas reaches the far end of the room last? ($A_\\text{r}$: C = 12, O = 16, S = 32, Cl = 35.5)",
+          "id": "check-so2-chlorine-claim",
+          "prompt": "A student claims: \"Sulfur dioxide, $\\ce{SO2}$, has three atoms in each molecule and chlorine, $\\ce{Cl2}$, has only two, so chlorine diffuses faster.\" At one temperature, which gas really diffuses faster? ($A_\\text{r}$: O = 16, S = 32, Cl = 35.5)",
           "hint": "Work out the $M_\\text{r}$ of each gas from its formula before you compare them.",
           "options": [
             {
-              "text": "chlorine",
+              "text": "sulfur dioxide, as its relative molecular mass, 64, is below chlorine's 71",
               "correct": true
             },
             {
-              "text": "sulfur dioxide",
+              "text": "chlorine, as each of its molecules has fewer atoms",
               "correct": false
             },
             {
-              "text": "carbon monoxide",
+              "text": "chlorine, as its relative molecular mass, 35.5, is below sulfur dioxide's 64",
+              "correct": false
+            },
+            {
+              "text": "sulfur dioxide, as its relative molecular mass, 64, is above chlorine's 35.5",
               "correct": false
             }
           ],
-          "explain": "$M_\\text{r}$: $\\ce{Cl2} = 2 \\times 35.5 = 71$, $\\ce{SO2} = 32 + 2 \\times 16 = 64$, $\\ce{CO} = 12 + 16 = 28$. Chlorine is heaviest, so slowest. Using 35.5 for chlorine forgets its two atoms and makes sulfur dioxide look heaviest; carbon monoxide is the pick if you think heavier means faster.",
+          "explain": "$M_\\text{r}$: $\\ce{SO2} = 32 + 2 \\times 16 = 64$ and $\\ce{Cl2} = 2 \\times 35.5 = 71$. Sulfur dioxide has the lighter molecules, so at one temperature they move faster and it diffuses faster: the student is wrong. Counting atoms ignores how heavy each atom is. Using 35.5 for chlorine forgets that its molecule has two atoms; doing that and also thinking heavier means faster lands on sulfur dioxide for the wrong reason.",
           "verify": {
             "kind": "choice",
-            "truth": "chlorine"
+            "truth": "sulfur dioxide, as its relative molecular mass, 64, is below chlorine's 71"
           },
           "level": "Extended"
         }
@@ -447,5 +452,5 @@
     "\"Explain\" a diffusion result with three linked ideas: the particles move randomly, there is a net movement, and its direction is from where that substance is more concentrated to where it is less.",
     "Extended: to \"Explain\" which gas diffuses faster, quote both $M_\\text{r}$ values, state that the lighter molecules travel faster when the temperature is the same, and finish with the faster-diffusing gas."
   ],
-  "readingMinutes": 15
+  "readingMinutes": 16
 }

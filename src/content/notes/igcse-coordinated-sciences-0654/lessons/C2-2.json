@@ -271,11 +271,11 @@
         {
           "type": "example",
           "id": "ex-titanium-particles",
-          "question": "A titanium atom has proton number 22 and mass number 48. How many protons, neutrons and electrons does it contain?",
+          "question": "A titanium atom has proton number 22 and mass number 48. A student says it contains 22 protons, 48 neutrons and 22 electrons. Find the correct numbers of protons, neutrons and electrons.",
           "steps": [
             "Let $p$, $n$ and $e$ stand for the protons, neutrons and electrons.",
             "The proton number counts the protons directly: $p = 22$.",
-            "The mass number counts protons and neutrons, so take the protons away: $n = 48 - 22 = 26$.",
+            "The mass number counts protons and neutrons, so take the protons away: $n = 48 - 22 = 26$. The student gave the whole mass number as the neutrons.",
             "An atom is neutral, so its electrons match its protons: $e = 22$."
           ],
           "answer": "$p = 22, \\; n = 26, \\; e = 22$",
@@ -359,13 +359,13 @@
         {
           "type": "example",
           "id": "ex-phosphorus-configuration",
-          "question": "A phosphorus atom has 15 protons. (a) Determine its electronic configuration. (b) State how many shells contain electrons.",
+          "question": "A student writes the electronic configuration of phosphorus, which has 15 protons, as 2,13: the second shell takes every electron left after the first. (a) Explain the mistake and give the correct configuration. (b) State how many shells contain electrons.",
           "steps": [
             "The atom has 15 protons, so it has 15 electrons.",
-            "Fill the first shell with 2, leaving 13. Fill the second with 8, leaving 5. The last 5 go into the third shell.",
+            "Apply the shell limits: the first shell takes 2, leaving 13. The second shell holds at most 8, so it can't take all 13; it takes 8, leaving 5. The last 5 go into the third shell.",
             "Check: $2 + 8 + 5 = 15$."
           ],
-          "answer": "(a) The electronic configuration is 2,8,5. (b) Three shells contain electrons.",
+          "answer": "(a) The second shell holds at most 8 electrons, so it can't take 13. Filling it with 8 leaves 5 for the third shell, so the electronic configuration is 2,8,5. (b) Three shells contain electrons.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -510,31 +510,31 @@
         },
         {
           "type": "check",
-          "id": "check-helium-place",
-          "prompt": "Helium has proton number 2. In which group and which period is helium placed?",
-          "hint": "Decide whether the outer-shell rule or the noble-gas rule applies, then count the shells.",
+          "id": "check-group-eight-pair",
+          "prompt": "Which two proton numbers belong to elements in Group VIII?",
+          "hint": "Write the configuration for each proton number, then apply the Group VIII rule.",
           "options": [
             {
-              "text": "Group VIII, Period 1",
+              "text": "2 and 18",
               "correct": true
             },
             {
-              "text": "Group II, Period 1",
+              "text": "8 and 18",
               "correct": false
             },
             {
-              "text": "Group II, Period 2",
+              "text": "10 and 20",
               "correct": false
             },
             {
-              "text": "Group VIII, Period 2",
+              "text": "2 and 4",
               "correct": false
             }
           ],
-          "explain": "Helium's 2 electrons fill its only shell, so it is a noble gas with a full outer shell: Group VIII. One occupied shell puts it in Period 1. The outer-shell count gives the group only in Groups I to VII, so \"Group II\" is the slip.",
+          "explain": "Proton number 2 gives 2 and 18 gives 2,8,8: both outer shells are full, so both are noble gases in Group VIII. 8 is 2,6: it has 8 electrons in all, but only 6 in its outer shell. 20 is 2,8,8,2, with 2 outer electrons, so Group II. 4 is 2,2: it has 2 outer electrons like helium, but its second shell could hold 8, so it is in Group II too.",
           "verify": {
             "kind": "choice",
-            "truth": "Group VIII, Period 1"
+            "truth": "2 and 18"
           }
         },
         {
@@ -619,5 +619,5 @@
     "\"State\" the relative charges with their signs, $+1$, 0 and $-1$. A bare 1 for the electron's charge loses the mark.",
     "After you \"determine\" a configuration, add the numbers up: for an atom, the total must equal the proton number."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 20
 }

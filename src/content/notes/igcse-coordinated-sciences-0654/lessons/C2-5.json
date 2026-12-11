@@ -356,30 +356,26 @@
         {
           "type": "check",
           "id": "check-dinitrogen-difluoride",
-          "prompt": "Dinitrogen difluoride is $\\ce{N2F2}$: a fluorine atom is attached to each nitrogen, and the nitrogens are joined to one another. Nitrogen is in Group V and fluorine in Group VII. Which describes the nitrogen atoms in its dot-and-cross diagram?",
-          "hint": "Find how many bonds a nitrogen atom needs, take away the one to fluorine, then place its leftover outer electrons.",
+          "prompt": "Nitrogen is in Group V. In each molecule below, the two nitrogen atoms are bonded to each other. In $\\ce{N2F2}$ each nitrogen is also bonded to one fluorine atom, and in $\\ce{N2H4}$ each nitrogen is also bonded to two hydrogen atoms. In which molecule are the two nitrogen atoms joined by a double bond?",
+          "hint": "For each molecule, take the bonds a nitrogen makes to other atoms away from the number of bonds it needs.",
           "options": [
             {
-              "text": "a double bond between them, and one non-bonding pair on each",
+              "text": "N₂F₂",
               "correct": true
             },
             {
-              "text": "a triple bond between them, and one non-bonding pair on each",
+              "text": "N₂H₄",
               "correct": false
             },
             {
-              "text": "a single bond between them, and two non-bonding pairs on each",
-              "correct": false
-            },
-            {
-              "text": "a double bond between them, and two non-bonding pairs on each",
+              "text": "N₂",
               "correct": false
             }
           ],
-          "explain": "A nitrogen atom needs 3 bonds and one goes to fluorine, so the nitrogens share 2 pairs. That puts 3 of each nitrogen's 5 outer electrons into bonds, so one pair is left. Copying the triple bond of $\\ce{N2}$ gives each nitrogen 4 bonds plus a pair, which is 10 outer electrons.",
+          "explain": "A nitrogen atom needs 3 bonds. In $\\ce{N2F2}$ one goes to fluorine, so the nitrogens share 2 pairs: a double bond. In $\\ce{N2H4}$ two go to hydrogen, which leaves a single N–N bond. In $\\ce{N2}$ nothing else is bonded, so the nitrogens share 3 pairs: a triple bond, not the double bond of $\\ce{O2}$.",
           "verify": {
             "kind": "choice",
-            "truth": "a double bond between them, and one non-bonding pair on each"
+            "truth": "N₂F₂"
           },
           "level": "Extended"
         }
@@ -464,26 +460,30 @@
         {
           "type": "check",
           "id": "check-solid-y-data",
-          "prompt": "A white solid, Y, melts at $80\\ °\\text{C}$. It does not conduct electricity as a solid, and it still does not conduct once it has melted. Which describes the particles in Y?",
-          "hint": "Use each result in turn: what the low melting point tells you, then what the result for the melted sample rules out.",
+          "prompt": "A white solid, Y, melts at $80\\ °\\text{C}$. It does not conduct electricity as a solid, and it still does not conduct once it has melted. A student concludes that Y is ionic, \"because ionic solids do not conduct either\". What is wrong with the student's reasoning?",
+          "hint": "Compare what an ionic compound and a simple molecular substance each predict as liquids, not only as solids.",
           "options": [
             {
-              "text": "small molecules, weakly attracted to each other",
+              "text": "melting frees an ionic compound's ions to carry a current, but melted Y still does not conduct",
               "correct": true
             },
             {
-              "text": "ions in a lattice, unable to move in the solid",
+              "text": "ionic solids do conduct, because their ions are charged and can carry a current",
               "correct": false
             },
             {
-              "text": "molecules whose weak covalent bonds break on melting",
+              "text": "nothing is wrong: an ionic compound can melt at 80 °C and still not conduct",
+              "correct": false
+            },
+            {
+              "text": "a simple molecular solid would conduct, because its shared electrons can move",
               "correct": false
             }
           ],
-          "explain": "A low melting point means only weak attractions are overcome. Ions fit the solid result alone: once melted, an ionic compound's ions move and it conducts, so the melted result rules ions out. Melting a molecular solid moves whole molecules apart; its covalent bonds are strong and stay intact.",
+          "explain": "The student used only the solid result, which ions in a lattice and simple molecules both give. Once an ionic compound melts, its ions move and it conducts, so the melted result rules ions out (the low melting point does too): Y is simple molecular. Ions in a solid are held in place, so ionic solids do not conduct; a melted ionic compound always conducts; and shared electrons stay in their bonds, so molecular substances do not conduct in either state.",
           "verify": {
             "kind": "choice",
-            "truth": "small molecules, weakly attracted to each other"
+            "truth": "melting frees an ionic compound's ions to carry a current, but melted Y still does not conduct"
           }
         },
         {
@@ -568,7 +568,7 @@
         },
         {
           "type": "fact",
-          "text": "Dot-and-cross diagram, outer shells only: one dot and one cross for each shared pair, in the overlap of two circles; leftover outer electrons as non-bonding pairs; 8 electrons round each atom, except 2 round hydrogen.",
+          "text": "Dot-and-cross diagram, outer shells only: each shared pair sits in the overlap of two circles, one electron from each atom, drawn with a different symbol for each atom (a dot and a cross); leftover outer electrons as non-bonding pairs; 8 electrons round each atom, except 2 round hydrogen.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -604,8 +604,8 @@
   ],
   "examTips": [
     "For \"State\" questions on covalent bonds, give both parts: a pair of electrons, and shared by two atoms. Then add that each atom gains a noble gas configuration.",
-    "Before you leave a dot-and-cross diagram, check the totals: 8 outer electrons round every atom except hydrogen (2), and one dot plus one cross in each shared pair.",
+    "Before you leave a dot-and-cross diagram, check the totals: 8 outer electrons round every atom except hydrogen (2), and one electron from each atom in each shared pair.",
     "Extended: to \"Explain\" a low boiling point, name what is overcome: the weak intermolecular forces between molecules. \"Weak bonds\" alone loses the mark, because the covalent bonds are strong."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

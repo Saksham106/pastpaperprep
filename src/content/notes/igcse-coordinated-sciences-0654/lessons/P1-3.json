@@ -171,27 +171,31 @@
         },
         {
           "type": "check",
-          "id": "check-ice-cube-melts",
-          "prompt": "An ice cube of mass $25\\ \\text{g}$ is sealed in a plastic bag and left in a warm room until all the ice has melted. How does the mass of the water in the bag compare with the mass of the ice?",
-          "hint": "Think about what melting changes, and whether anything can get into or out of a sealed bag.",
+          "id": "check-which-changes-mass",
+          "prompt": "In which of these cases does the mass change?",
+          "hint": "For each case, decide whether any matter gets in or out.",
           "options": [
             {
-              "text": "the same as the ice, because the bag still holds the original matter",
+              "text": "a dish of water left uncovered on a sunny windowsill for a day",
               "correct": true
             },
             {
-              "text": "less than the ice, because the water takes up less space than the ice did",
+              "text": "a sealed bag of ice left in a warm room until all the ice melts",
               "correct": false
             },
             {
-              "text": "more than the ice, because liquid water is heavier than solid ice",
+              "text": "a tin of beans carried up to the top floor of a tall building",
+              "correct": false
+            },
+            {
+              "text": "a sealed bottle of water put in a freezer until the water freezes",
               "correct": false
             }
           ],
-          "explain": "Melting changes the state, not the amount of matter, and the bag is sealed, so the mass stays at $25\\ \\text{g}$. The water does fill slightly less space, but that is a smaller volume, not a smaller mass.",
+          "explain": "Water evaporates from the uncovered dish and escapes into the air, so matter leaves and the mass falls. In the sealed bag and the sealed bottle the state and the volume change, but no matter gets in or out, so the mass stays the same. Carrying the tin upstairs moves it to a new place; its matter, and so its mass, is unchanged.",
           "verify": {
             "kind": "choice",
-            "truth": "the same as the ice, because the bag still holds the original matter"
+            "truth": "a dish of water left uncovered on a sunny windowsill for a day"
           }
         }
       ]
@@ -325,7 +329,7 @@
               "correct": false
             }
           ],
-          "explain": "$W = mg$ gives $0.350 \\times 9.8 = 3.43$, $0.500 \\times 9.8 = 4.90$ and $0.650 \\times 9.8 = 6.37\\ \\text{N}$. The $3.4$ and $6.4$ readings match to the nearest $0.1\\ \\text{N}$, but $4.0\\ \\text{N}$ is about $0.9\\ \\text{N}$ short. Picking $350$ or $650\\ \\text{g}$ comes from using $g = 10$ and expecting exactly $3.5$ and $6.5\\ \\text{N}$.",
+          "explain": "$W = mg$ gives $0.350 \\times 9.8 = 3.43$, $0.500 \\times 9.8 = 4.90$ and $0.650 \\times 9.8 = 6.37\\ \\text{N}$. The $3.4$ and $6.4$ readings match to the nearest $0.1\\ \\text{N}$, but $4.0\\ \\text{N}$ is about $0.9\\ \\text{N}$ short. Picking $350$ or $650\\ \\text{g}$ expects each reading to equal $mg$ exactly; those two differ from it only by rounding to the nearest $0.1\\ \\text{N}$.",
           "verify": {
             "kind": "choice",
             "truth": "the reading for the 500 g mass"
@@ -399,31 +403,32 @@
         },
         {
           "type": "check",
-          "id": "check-two-rocks-mars",
-          "prompt": "On Mars, rock A has a mass of $2.0\\ \\text{kg}$ and rock B a mass of $6.0\\ \\text{kg}$. Both are dropped from the same height, and the thin air has too little effect to matter. Which statement is correct?",
-          "hint": "Use $W = mg$ for the weights, and the link between $g$ and free fall for the motion.",
+          "id": "check-probe-ball-weight",
+          "prompt": "A probe on an airless moon drops a $3.0\\ \\text{kg}$ ball from rest. As it falls, its speed rises by $2.4\\ \\text{m/s}$ every second. What is the ball's weight on this moon?",
+          "hint": "Find the ball's acceleration first, then link it to the field strength.",
           "options": [
             {
-              "text": "B's weight is three times A's, and the two rocks fall with equal acceleration",
+              "text": "$7.2\\ \\text{N}$",
               "correct": true
             },
             {
-              "text": "B's weight is three times A's, so B falls with three times the acceleration",
+              "text": "$1.3\\ \\text{N}$",
               "correct": false
             },
             {
-              "text": "the two weights are equal, because Mars pulls equally on every rock",
+              "text": "$0.80\\ \\text{N}$",
               "correct": false
             },
             {
-              "text": "B falls faster, because a heavier rock feels a stronger field",
+              "text": "$29\\ \\text{N}$",
               "correct": false
             }
           ],
-          "explain": "Both rocks are in the same field, so $W = mg$ makes B's weight three times A's. Each kilogram still gets the same pull, $g$, so both accelerate at $g$ and land together. Three times the force on three times the mass gives the same acceleration, not three times as much.",
+          "explain": "The ball gains $2.4\\ \\text{m/s}$ each second, so the acceleration of free fall there is $2.4\\ \\text{m/s}^2$, and $g$ has the same value: $2.4\\ \\text{N/kg}$. So $W = mg = 3.0 \\times 2.4 = 7.2\\ \\text{N}$. $1.3\\ \\text{N}$ divides the mass by $g$, $0.80\\ \\text{N}$ divides $g$ by the mass, and $29\\ \\text{N}$ uses the Earth's $9.8\\ \\text{N/kg}$.",
           "verify": {
-            "kind": "choice",
-            "truth": "B's weight is three times A's, and the two rocks fall with equal acceleration"
+            "kind": "exact",
+            "truth": "3.0*2.4",
+            "unit": "N"
           }
         }
       ]
@@ -478,5 +483,5 @@
     "\"Define\" wants words: $g$ is the gravitational force per unit mass. If you write $g = \\frac{W}{m}$ instead, say what $g$, $W$ and $m$ stand for.",
     "\"Calculate\": show the equation, then the substituted values, then the result with a unit (N for a weight; kg or g for a mass)."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 17
 }

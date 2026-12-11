@@ -68,31 +68,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-mr-magnesium-hydroxide",
-      "prompt": "What is the relative formula mass of magnesium hydroxide, $\\ce{Mg(OH)2}$? ($A_\\text{r}$: Mg = 24, O = 16, H = 1)",
-      "hint": "Write out every atom the formula holds, then add their $A_\\text{r}$ values.",
+      "id": "before-compare-formula-masses",
+      "prompt": "Which has the larger relative formula mass, calcium oxide, $\\ce{CaO}$, or magnesium hydroxide, $\\ce{Mg(OH)2}$, and by how much? ($A_\\text{r}$: Ca = 40, Mg = 24, O = 16, H = 1)",
+      "hint": "Write out every atom each formula holds, then add their $A_\\text{r}$ values.",
       "options": [
         {
-          "text": "$58$",
+          "text": "magnesium hydroxide, by 2",
           "correct": true
         },
         {
-          "text": "$41$",
+          "text": "magnesium hydroxide, by 1",
           "correct": false
         },
         {
-          "text": "$57$",
+          "text": "calcium oxide, by 15",
           "correct": false
         },
         {
-          "text": "$42$",
+          "text": "calcium oxide, by 14",
           "correct": false
         }
       ],
-      "explain": "The 2 doubles both O and H: $24 + 2 \\times (16 + 1) = 58$. $41$ ignores the bracket, $57$ doubles only O and $42$ only H. Revise it in {{lesson:C3.2}}.",
+      "explain": "$\\ce{CaO}$ is $40 + 16 = 56$. The 2 doubles both O and H in $\\ce{Mg(OH)2}$: $24 + 2 \\times (16 + 1) = 58$, so it is larger by 2. Doubling only O gives 57 (larger by 1); ignoring the bracket gives 41 and doubling only H gives 42, which would make calcium oxide larger by 15 or 14. Revise it in {{lesson:C3.2}}.",
       "verify": {
-        "kind": "exact",
-        "truth": "24 + 2*(16 + 1)"
+        "kind": "choice",
+        "truth": "magnesium hydroxide, by 2"
       }
     },
     {
@@ -185,7 +185,7 @@
         {
           "type": "check",
           "id": "check-salt-solution-evaporates",
-          "prompt": "A beaker holds $200\\ \\text{cm}^3$ of salt solution with a concentration of $5.0\\ \\text{g/dm}^3$. It stands on a warm windowsill until only $50\\ \\text{cm}^3$ is left, and no solid appears. What is the concentration now? Give your answer in $\\text{g/dm}^3$.",
+          "prompt": "A beaker holds $200\\ \\text{cm}^3$ of salt solution with a concentration of $5.0\\ \\text{g/dm}^3$. It stands on a warm windowsill until only $50\\ \\text{cm}^3$ is left, and no solid appears. What is the concentration now? Give your answer in $\\text{g/dm}^3$ to 2 significant figures.",
           "hint": "Find the mass of salt in the beaker, then share it through the volume that is left.",
           "answer": {
             "value": 20,
@@ -200,8 +200,8 @@
         },
         {
           "type": "check",
-          "id": "check-glucose-mass-in-beaker",
-          "prompt": "A technician pours $250\\ \\text{cm}^3$ of glucose solution, labelled $60\\ \\text{g/dm}^3$, into a beaker. What mass of glucose is dissolved in the beaker?",
+          "id": "check-sports-drink-sugar",
+          "prompt": "A sports drink is labelled \"sugar: $60\\ \\text{g/dm}^3$\". A student drinks a $250\\ \\text{cm}^3$ glass of it. What mass of sugar does the glass hold?",
           "hint": "Change the volume into $\\text{dm}^3$ first, then use what $\\text{g/dm}^3$ means.",
           "options": [
             {
@@ -221,7 +221,7 @@
               "correct": false
             }
           ],
-          "explain": "$250\\ \\text{cm}^3$ is a quarter of a $\\text{dm}^3$, so it holds a quarter of $60\\ \\text{g}$: $15\\ \\text{g}$. $60\\ \\text{g}$ takes the label as the mass present, $240\\ \\text{g}$ divides by $0.250$ and $15000\\ \\text{g}$ multiplies by $250$ without converting to $\\text{dm}^3$.",
+          "explain": "$250\\ \\text{cm}^3$ is a quarter of a $\\text{dm}^3$, so it holds a quarter of $60\\ \\text{g}$: $15\\ \\text{g}$. $60\\ \\text{g}$ takes the label as the mass in the glass, $240\\ \\text{g}$ divides by $0.250$ and $15000\\ \\text{g}$ multiplies by $250$ without converting to $\\text{dm}^3$.",
           "verify": {
             "kind": "exact",
             "truth": "60*250/1000",
@@ -283,18 +283,19 @@
         },
         {
           "type": "example",
-          "id": "ex-group-one-carbonate-mr",
-          "question": "A white powder is the carbonate of a Group I metal. A sample containing $0.0500$ mol of it has a mass of $5.30\\ \\text{g}$. Calculate the relative formula mass of the carbonate.",
+          "id": "ex-group-one-carbonate-ar",
+          "question": "A white powder is the carbonate of a Group I metal, M, so its formula is $\\ce{M2CO3}$. A sample containing $0.0500$ mol of it has a mass of $5.30\\ \\text{g}$. Calculate the relative atomic mass of M. ($A_\\text{r}$: C = 12, O = 16)",
           "steps": [
-            "Rearrange $n = \\frac{m}{M}$ to $M = \\frac{m}{n}$: $M = \\frac{5.30}{0.0500} = 106\\ \\text{g/mol}$.",
-            "The relative formula mass is the same number with no unit: 106.",
-            "Sense check: sodium carbonate, $\\ce{Na2CO3}$, has $M_\\text{r} = 2 \\times 23 + 12 + 3 \\times 16 = 106$."
+            "Rearrange $n = \\frac{m}{M}$ to $M = \\frac{m}{n}$: $M = \\frac{5.30}{0.0500} = 106\\ \\text{g/mol}$, so $M_\\text{r}(\\ce{M2CO3}) = 106$.",
+            "Take away the atoms you know: $\\ce{CO3}$ is $12 + 3 \\times 16 = 60$, leaving $106 - 60 = 46$ for two M atoms.",
+            "Share it between them: $A_\\text{r}(\\text{M}) = \\frac{46}{2} = 23$, with no unit.",
+            "Sense check: 23 is sodium's $A_\\text{r}$, and sodium is in Group I."
           ],
-          "answer": "$M_\\text{r} = 106$",
+          "answer": "$A_\\text{r}(\\text{M}) = 23$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "5.30/0.0500"
+            "truth": "(5.30/0.0500 - 12 - 3*16)/2"
           }
         },
         {
@@ -368,18 +369,19 @@
         },
         {
           "type": "example",
-          "id": "ex-syringe-gas-mr",
-          "question": "A student pumps the air out of a sealed $60.0\\ \\text{cm}^3$ glass bulb and weighs it. She fills the bulb with an unknown gas at r.t.p. and weighs it again. The mass goes up by $0.0700\\ \\text{g}$. Calculate the relative molecular mass of the gas.",
+          "id": "ex-two-flasks-gas-mr",
+          "question": "Two identical flasks are emptied of air and weighed. One is filled with oxygen, $\\ce{O2}$, and the other with an unknown gas, both at r.t.p., and each is weighed again. The oxygen has a mass of $0.240\\ \\text{g}$ and the unknown gas $0.330\\ \\text{g}$. Calculate the relative molecular mass of the unknown gas. ($A_\\text{r}$: O = 16)",
           "steps": [
-            "The volume is in $\\text{cm}^3$, so divide by $24\\,000$: $n = \\frac{60.0}{24\\,000} = 0.00250\\ \\text{mol}$.",
-            "Molar mass: $M = \\frac{m}{n} = \\frac{0.0700}{0.00250} = 28.0\\ \\text{g/mol}$, so $M_\\text{r} = 28.0$ (no unit).",
-            "Sense check: nitrogen, $\\ce{N2}$, has $M_\\text{r} = 2 \\times 14 = 28$."
+            "Moles of oxygen: $M(\\ce{O2}) = 2 \\times 16 = 32\\ \\text{g/mol}$, so $n = \\frac{0.240}{32} = 0.00750\\ \\text{mol}$. (Each flask holds $0.00750 \\times 24\\,000 = 180\\ \\text{cm}^3$.)",
+            "Equal volumes of gas at the same temperature and pressure hold equal numbers of moles, so the flask also holds $0.00750$ mol of the unknown gas.",
+            "Molar mass: $M = \\frac{m}{n} = \\frac{0.330}{0.00750} = 44.0\\ \\text{g/mol}$, so $M_\\text{r} = 44.0$ (no unit).",
+            "Sense check: carbon dioxide, $\\ce{CO2}$, has $M_\\text{r} = 12 + 2 \\times 16 = 44$."
           ],
-          "answer": "$M_\\text{r} = 28.0$",
+          "answer": "$M_\\text{r} = 44.0$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "0.0700/(60.0/24000)"
+            "truth": "0.330/(0.240/(2*16))"
           }
         },
         {
@@ -411,7 +413,7 @@
         },
         {
           "type": "text",
-          "text": "The same ratio applies to gas volumes at r.t.p.: $40\\ \\text{cm}^3$ of carbon monoxide needs $20\\ \\text{cm}^3$ of oxygen."
+          "text": "For the gases in an equation, the same ratio applies to their volumes at r.t.p.: $40\\ \\text{cm}^3$ of carbon monoxide needs $20\\ \\text{cm}^3$ of oxygen."
         },
         {
           "type": "text",
@@ -514,7 +516,7 @@
         },
         {
           "type": "text",
-          "text": "To find it, change each reactant to moles. Work out how many moles of reactant A the equation needs to use up all of reactant B. If you have fewer than that, A is limiting; if more, B is."
+          "text": "To find it, change each reactant to moles. Work out how many moles of reactant A the equation needs to use up all of reactant B. If you have fewer than that, A is limiting; if more, B is; if exactly that, neither is left over."
         },
         {
           "type": "mistake",
@@ -629,5 +631,5 @@
     "Extended: use the $A_\\text{r}$ values a question gives, even if they differ from the Periodic Table, and round only your final answer.",
     "Extended: Paper 2 options can include the answer from the reactant in excess, or from dividing $\\text{cm}^3$ by 24. Find the limiting reactant and convert units before you choose."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

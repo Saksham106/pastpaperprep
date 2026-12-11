@@ -296,27 +296,31 @@
         },
         {
           "type": "check",
-          "id": "check-conveyors-compare",
-          "prompt": "Three conveyor belts in a warehouse raise parcels. Belt P does $30\\ \\text{kJ}$ of work in $40\\ \\text{s}$, belt Q does $54\\ \\text{kJ}$ in $1.5$ minutes and belt R does $84\\ \\text{kJ}$ in $140\\ \\text{s}$. Which belt has the greatest power?",
-          "hint": "Work out each belt's power in watts before you compare.",
+          "id": "check-conveyors-ratio",
+          "prompt": "In a warehouse, conveyor belt Q does twice as much work as belt P, but takes three times as long to do it. How does the power of Q compare with the power of P?",
+          "hint": "Write $P = \\frac{W}{t}$ for each belt, then see what each change does to the fraction.",
           "options": [
             {
-              "text": "belt P",
+              "text": "two-thirds of P's power",
               "correct": true
             },
             {
-              "text": "belt Q",
+              "text": "one and a half times P's power",
               "correct": false
             },
             {
-              "text": "belt R",
+              "text": "six times P's power",
+              "correct": false
+            },
+            {
+              "text": "twice P's power",
               "correct": false
             }
           ],
-          "explain": "P: $\\frac{30\\,000}{40} = 750\\ \\text{W}$. Q: $1.5$ minutes is $60 \\times 1.5$ seconds, so $\\frac{54\\,000}{60 \\times 1.5} = 600\\ \\text{W}$. R: $\\frac{84\\,000}{140} = 600\\ \\text{W}$. So P is the most powerful. Dividing Q's energy by $1.5$ without changing minutes to seconds gives $36\\,000\\ \\text{W}$ and picks Q; picking the biggest total work picks R.",
+          "explain": "Doubling the work doubles the top of $\\frac{W}{t}$, and tripling the time triples the bottom, so Q's power is $\\frac{2}{3}$ of P's. One and a half times divides the time ratio by the work ratio, six times multiplies the two ratios, and twice looks only at the work.",
           "verify": {
             "kind": "choice",
-            "truth": "belt P"
+            "truth": "two-thirds of P's power"
           }
         }
       ]
@@ -367,7 +371,7 @@
         },
         {
           "type": "mistake",
-          "text": "Multiplying the power by a time in hours or minutes. A watt is a joule per second, so change the time to seconds first."
+          "text": "Multiplying a power in watts by a time in hours or minutes and calling the answer joules. A watt is a joule per second, so change the time to seconds first."
         },
         {
           "type": "check",

@@ -232,31 +232,31 @@
         },
         {
           "type": "check",
-          "id": "check-bottle-garden",
-          "prompt": "A fern is sealed inside a glass bottle after one watering, and stays healthy on a bright windowsill for years. Which two substances in the bottle does it use as raw materials for photosynthesis?",
-          "hint": "Use the word equation: find the side that lists what is used up.",
+          "id": "check-bottle-gases",
+          "prompt": "A fern sealed in a glass bottle stands on a bright windowsill. Sensors in the bottle record the air while the fern photosynthesises one sunny morning. Which pair of readings do they show?",
+          "hint": "Place each gas in the word equation, then decide whether it is used up or made.",
           "options": [
             {
-              "text": "carbon dioxide and water",
+              "text": "carbon dioxide falls and oxygen rises",
               "correct": true
             },
             {
-              "text": "oxygen and water",
+              "text": "oxygen falls and carbon dioxide rises",
               "correct": false
             },
             {
-              "text": "glucose and oxygen",
+              "text": "carbon dioxide falls and oxygen stays level",
               "correct": false
             },
             {
-              "text": "light and chlorophyll",
+              "text": "carbon dioxide and oxygen both fall",
               "correct": false
             }
           ],
-          "explain": "Glucose and oxygen are products. Light and chlorophyll sit on the arrow: they are needed, but not used up as raw materials.",
+          "explain": "Carbon dioxide is a raw material, so it is used up; oxygen is a product, so it builds up. The reverse pair is photosynthesis backwards; \"stays level\" forgets that oxygen is made; \"both fall\" treats oxygen as a raw material.",
           "verify": {
             "kind": "choice",
-            "truth": "carbon dioxide and water"
+            "truth": "carbon dioxide falls and oxygen rises"
           }
         },
         {
@@ -311,6 +311,36 @@
             "truth": "8*6",
             "dp": 0
           }
+        },
+        {
+          "type": "check",
+          "id": "check-potato-energy-source",
+          "level": "Extended",
+          "prompt": "A runner respires starch from potatoes for energy. Where did the energy in that starch first come from, and what moved it into the glucose the plant made?",
+          "hint": "Trace the energy backwards from starch to glucose to the leaf.",
+          "options": [
+            {
+              "text": "light, absorbed by chlorophyll in the leaves",
+              "correct": true
+            },
+            {
+              "text": "light, absorbed by starch in the tubers",
+              "correct": false
+            },
+            {
+              "text": "the soil, taken up through the roots",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide, taken in by the leaves",
+              "correct": false
+            }
+          ],
+          "explain": "Chlorophyll in the leaves absorbs light and transfers its energy into energy in chemicals, held in glucose and then starch. Tubers get no light; the soil supplies water and ions; carbon dioxide is a raw material, not the energy source.",
+          "verify": {
+            "kind": "choice",
+            "truth": "light, absorbed by chlorophyll in the leaves"
+          }
         }
       ]
     },
@@ -356,23 +386,28 @@
         },
         {
           "type": "example",
-          "id": "ex-bell-jar-co2",
-          "question": "Using two potted geranium plants, two bell jars and sodium hydroxide solution, describe an experiment showing that carbon dioxide is required for starch production. State the results you expect.",
+          "id": "ex-fix-co2-plan",
+          "question": "A student will stand a potted geranium under an airtight bell jar with a dish of sodium hydroxide solution, which absorbs carbon dioxide, leave it in bright light for 8 hours, then test a leaf for starch. Give two faults in this plan for showing that carbon dioxide is needed, then describe the improved experiment and its expected results.",
           "steps": [
-            "Destarch both plants, so that any starch found is new.",
-            "Make the two jars differ only in carbon dioxide.",
-            "Give the light and time, the starch test and the colour each leaf should give."
+            "Could any starch she finds have been made before the 8 hours?",
+            "What will she compare her leaf with?",
+            "Improved method in order: destarch, two jars, light and time, leaf test, each leaf's colour."
           ],
-          "answer": "Destarch both geranium plants by keeping them in a dark cupboard for 48 hours. Stand each plant under an airtight bell jar: one jar holds a dish of sodium hydroxide solution, which absorbs carbon dioxide, and the control jar an identical dish of water. Leave both jars side by side in bright light for 8 hours. Then boil a leaf from each plant in water, warm it in ethanol in a hot water bath and add iodine solution. The leaf from the sodium hydroxide jar stays orange-brown, showing no starch was made. The leaf from the control jar turns blue-black, showing starch was made.",
+          "answer": "Faults: the plant is not destarched, so old starch could remain; there is no control, so nothing shows the missing carbon dioxide caused the result. Improved: destarch two geranium plants in a dark cupboard for 48 hours. Stand each under an airtight bell jar, one with the dish of sodium hydroxide solution and the control jar with an identical dish of water. Leave both side by side in bright light for 8 hours. Boil a leaf from each in water, warm it in ethanol in a hot water bath and add iodine solution. The leaf from the sodium hydroxide jar stays orange-brown: no starch was made. The leaf from the control jar turns blue-black: starch was made.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "destarch 48 h in dark; one jar with sodium hydroxide to absorb carbon dioxide, control jar with water; same bright light; boil, ethanol, iodine; sodium hydroxide leaf orange-brown, control blue-black",
+            "truth": "faults: not destarched, no control; destarch 48 h in dark; one jar with sodium hydroxide to absorb carbon dioxide, control jar with water; same bright light; boil, ethanol, iodine; sodium hydroxide leaf orange-brown, control blue-black",
             "requires": [
+              [
+                "not destarched",
+                "no destarching",
+                "did not destarch"
+              ],
+              "no control",
               "dark cupboard for 48 hours",
               "sodium hydroxide",
-              "absorbs carbon dioxide",
-              "control",
+              "control jar",
               "dish of water",
               "bright light",
               "boil",
@@ -525,27 +560,31 @@
         },
         {
           "type": "check",
-          "id": "check-radioactive-carbon",
-          "prompt": "A sunflower leaf is given carbon dioxide made with a radioactive form of carbon. An hour later, radioactive carbon is moving down the stem in the phloem. In which form is it travelling?",
-          "hint": "Match each carbohydrate to its job in the plant, then pick the one that fits the phloem.",
+          "id": "check-radioactive-nectar",
+          "prompt": "Radioactive carbon dioxide is given only to the leaves of a flowering bean plant. A day later its nectar is radioactive. In which form did the carbon travel to the flowers, and what is the nectar for?",
+          "hint": "Follow the carbon from leaf to flower, then ask what the flower gains from nectar.",
           "options": [
             {
-              "text": "sucrose dissolved in the phloem sap",
+              "text": "as sucrose in the phloem; to attract insects that pollinate",
               "correct": true
             },
             {
-              "text": "glucose dissolved in the phloem sap",
+              "text": "as starch in the phloem; to attract insects that pollinate",
               "correct": false
             },
             {
-              "text": "starch grains carried in the phloem sap",
+              "text": "as sucrose in the phloem; to store energy for the seeds",
+              "correct": false
+            },
+            {
+              "text": "as starch in the phloem; to store energy for the seeds",
               "correct": false
             }
           ],
-          "explain": "The carbon goes into glucose, then sucrose, the form the phloem carries. Glucose is converted before it leaves the leaf, and insoluble starch is not transported.",
+          "explain": "Glucose is turned into sucrose, which dissolves and travels in the phloem; insoluble starch is not carried. Nectar draws in insects, which carry pollen between flowers. A seed's energy store is starch.",
           "verify": {
             "kind": "choice",
-            "truth": "sucrose dissolved in the phloem sap"
+            "truth": "as sucrose in the phloem; to attract insects that pollinate"
           }
         },
         {
@@ -562,19 +601,24 @@
         },
         {
           "type": "example",
-          "id": "ex-lettuce-nitrate",
-          "question": "A grower raises lettuces with their roots in water that has mineral ions dissolved in it, instead of soil. Explain why the lettuces stop growing well when the nitrate ions in the water run out.",
+          "id": "ex-nitrate-claim",
+          "question": "A grower raises lettuces with their roots in water that has mineral ions dissolved in it, instead of soil. She adds nitrate ions and says: \"The nitrate gives the lettuces extra nitrogen to build into glucose, so they grow bigger.\" Explain what is wrong with her reason, and give the correct one.",
           "steps": [
-            "Say what nitrate ions supply.",
-            "Follow the chain: amino acids, then proteins.",
-            "Say what the proteins are for, and link less protein to less growth."
+            "Test the claim: which elements does glucose contain?",
+            "Say what the plant does build with the nitrogen from nitrate: amino acids, then proteins.",
+            "Say what the proteins are for, and link more protein to more growth."
           ],
-          "answer": "The lettuces use nitrate ions as their source of nitrogen. Every amino acid contains nitrogen, so with no nitrate the lettuces cannot make amino acids. With fewer amino acids, they make less protein. Protein is used to build new cells and enzymes, so growth slows and the lettuces stay small.",
+          "answer": "Glucose is a carbohydrate, so it contains only carbon, hydrogen and oxygen: no nitrogen goes into it. Nitrate ions supply nitrogen for amino acids instead, because every amino acid contains nitrogen. Amino acids are joined to make proteins, which are used to build new cells and enzymes. So with enough nitrate the lettuces make more protein and grow bigger; when nitrate runs short, growth slows and they stay small.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "nitrate supplies nitrogen; nitrogen needed for amino acids; amino acids make protein; protein for new cells and enzymes; growth slows",
+            "truth": "glucose contains only C, H and O, so no nitrogen in it; nitrate supplies nitrogen for amino acids; amino acids make protein; protein for new cells and enzymes; more growth",
             "requires": [
+              [
+                "only carbon, hydrogen and oxygen",
+                "no nitrogen",
+                "does not contain nitrogen"
+              ],
               "nitrogen",
               "amino acid",
               "protein",
@@ -583,8 +627,10 @@
                 "enzymes"
               ],
               [
+                "grow bigger",
+                "grow more",
+                "more growth",
                 "growth slows",
-                "grow less",
                 "stay small"
               ]
             ],
@@ -658,27 +704,23 @@
         },
         {
           "type": "check",
-          "id": "check-gas-rate",
-          "prompt": "An upturned measuring cylinder collects $3.6\\ \\text{cm}^3$ of gas from some pondweed over $8$ minutes. What is the rate of gas release in cm³/min? Give your answer to 2 decimal places.",
-          "hint": "A rate is the amount collected divided by the time taken.",
+          "id": "check-two-lamp-rates",
+          "prompt": "With the lamp $10\\ \\text{cm}$ away, some pondweed releases $4.2\\ \\text{cm}^3$ of gas in $6$ minutes. With the lamp $30\\ \\text{cm}$ away, it releases $1.8\\ \\text{cm}^3$ in $9$ minutes. How many times faster is the rate of gas release with the lamp at $10\\ \\text{cm}$? Give your answer to 1 decimal place.",
+          "hint": "Turn each reading into a rate in cm³/min before you compare them.",
           "answer": {
-            "value": 0.45,
+            "value": 3.5,
             "tolerance": 0
           },
-          "explain": "Rate $= 3.6 \\div 8 = 0.45\\ \\text{cm}^3\\text{/min}$. Dividing the other way, $8 \\div 3.6 \\approx 2.22$, gives minutes per cm³, not a rate.",
+          "explain": "$4.2 \\div 6 = 0.70\\ \\text{cm}^3\\text{/min}$ and $1.8 \\div 9 = 0.20\\ \\text{cm}^3\\text{/min}$, so $0.70 \\div 0.20 = 3.5$. Comparing volumes alone, $4.2 \\div 1.8 \\approx 2.3$, ignores the different times.",
           "verify": {
             "kind": "numeric",
-            "truth": "3.6/8",
-            "dp": 2
+            "truth": "(4.2/6)/(1.8/9)",
+            "dp": 1
           }
         },
         {
           "type": "text",
-          "text": "Light intensity: the rate rises with it, then levels off, because in bright light something else, such as the carbon dioxide level or the temperature, holds it back."
-        },
-        {
-          "type": "text",
-          "text": "Carbon dioxide concentration: the same shape. The rate rises, then levels off once another factor holds it back."
+          "text": "Light intensity and carbon dioxide concentration: raising either one speeds the rate up, then it levels off, because something else, such as the other factor or the temperature, now holds it back."
         },
         {
           "type": "text",
@@ -716,27 +758,31 @@
         },
         {
           "type": "check",
-          "id": "check-heated-pondweed",
-          "prompt": "Pondweed in bright light gives off 26 bubbles per minute at $25\\ ^{\\circ}\\text{C}$. Its photosynthesis enzymes work best at about $35\\ ^{\\circ}\\text{C}$. The water bath is heated to $55\\ ^{\\circ}\\text{C}$, with the light unchanged. Predict what happens to the rate.",
-          "hint": "Compare 55 °C with the optimum, then recall what happens to enzymes on each side of it.",
+          "id": "check-two-sides-optimum",
+          "prompt": "Pondweed's photosynthesis enzymes work best at about $35\\ ^{\\circ}\\text{C}$, where it gives 30 bubbles per minute. In the same light it gives about 18 bubbles per minute at both $25\\ ^{\\circ}\\text{C}$ and $45\\ ^{\\circ}\\text{C}$. Which explains the two lower rates?",
+          "hint": "Place each temperature on one side of the optimum.",
           "options": [
             {
-              "text": "it falls, because the enzymes change shape",
+              "text": "25 °C: enzymes slower; 45 °C: some denatured",
               "correct": true
             },
             {
-              "text": "it rises, because the enzymes gain more kinetic energy",
+              "text": "25 °C: some denatured; 45 °C: enzymes slower",
               "correct": false
             },
             {
-              "text": "it stays the same, because the light has not changed",
+              "text": "some enzymes denatured at both",
+              "correct": false
+            },
+            {
+              "text": "enzymes slower at both, none denatured",
               "correct": false
             }
           ],
-          "explain": "55 °C is above the optimum, so the enzymes are denatured and the rate falls. Extra kinetic energy speeds enzymes up only below the optimum.",
+          "explain": "Below the optimum, cooling only slows the enzymes; above it, some are denatured. Equal rates can have different causes: swapping them, or giving one cause for both, misses this.",
           "verify": {
             "kind": "choice",
-            "truth": "it falls, because the enzymes change shape"
+            "truth": "25 °C: enzymes slower; 45 °C: some denatured"
           }
         }
       ]
@@ -756,7 +802,7 @@
         },
         {
           "type": "text",
-          "text": "Put equal volumes of indicator in boiling tubes, with equal amounts of water plant in all but one, and close each with a bung. Keep some in bright light and some wrapped in foil, at one temperature. The plant-free tube is the control: an unchanged colour there means the plant caused the other changes."
+          "text": "Put equal volumes of indicator in bunged boiling tubes, with equal amounts of water plant in all but one. Keep some in bright light and some wrapped in foil, at one temperature. If the plant-free control keeps its colour, the plant caused the other changes."
         },
         {
           "type": "figure",
@@ -898,5 +944,5 @@
     "Extended: \"describe\" rate data with values and units: where it rises, and where it levels off or peaks. Then \"explain\" each part.",
     "Extended: \"explain\" an ion deficiency by linking three things: the ion, what the plant makes with it, and the effect on growth."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 32
 }

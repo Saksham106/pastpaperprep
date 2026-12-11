@@ -172,9 +172,9 @@
         },
         {
           "type": "check",
-          "id": "check-letter-hair",
-          "prompt": "Which letter in the root section above marks part of a root hair cell?",
-          "hint": "Recall what makes a root hair cell's shape different, then check each lettered part.",
+          "id": "check-older-root",
+          "prompt": "A second section is cut across the same young root, but higher up, on its older part. Which lettered part of the section above would you not expect to find there?",
+          "hint": "Recall where along a root each lettered part is found, then check each letter.",
           "options": [
             {
               "text": "V",
@@ -193,7 +193,7 @@
               "correct": false
             }
           ],
-          "explain": "V is the long hair growing out of one outer-layer cell, so it is part of a root hair cell. Z sits in the same outer layer but has no hair. W is a cortex cell, and X is xylem, which carries water up but does not take it from the soil.",
+          "explain": "Root hairs grow only in a short zone just behind the tip and die on older parts of the root, so the hair at V would be missing. The outer-layer cell (Z), the cortex (W) and the xylem (X) are still there higher up: water taken in lower down rises through this part in the xylem.",
           "verify": {
             "kind": "choice",
             "truth": "V"
@@ -201,31 +201,31 @@
         },
         {
           "type": "check",
-          "id": "check-spot-hair-cell",
-          "prompt": "A student describes four plant structures seen under a microscope. Which one is a root hair cell?",
-          "hint": "Check each option for both the shape and the contents that a cell living in the soil would have.",
+          "id": "check-drawing-label",
+          "prompt": "A student labels four parts on her drawing of a root hair cell. Which label shows a mistake in the drawing?",
+          "hint": "For each label, ask whether a cell living in the soil, with the hair as part of that cell, would have this part here.",
           "options": [
             {
-              "text": "a box-shaped cell with a long, thin extension and no chloroplasts",
+              "text": "chloroplasts in the cytoplasm",
               "correct": true
             },
             {
-              "text": "a box-shaped cell with a long, thin extension and many chloroplasts",
+              "text": "vacuole reaching into the hair",
               "correct": false
             },
             {
-              "text": "a tall, column-shaped cell packed with chloroplasts",
+              "text": "mitochondria inside the hair",
               "correct": false
             },
             {
-              "text": "a long, hollow tube with thickened walls and no cytoplasm",
+              "text": "cell wall running round the hair",
               "correct": false
             }
           ],
-          "explain": "A root hair cell has a long, thin hair growing out of it, and it has no chloroplasts because no light reaches it in the soil. The most tempting slip is the second option: it has the right shape, but chloroplasts would mean the cell is in the light, so it cannot be a root hair cell. The column-shaped cell is a palisade mesophyll cell in a leaf, and the hollow tube is a xylem vessel: it moves water towards the leaves, but it never takes water in from the soil.",
+          "explain": "A root hair cell has no chloroplasts: like the rest of the root, it grows in the dark soil and does not photosynthesise. The hair is part of the same cell, so the cell wall continues round it and the vacuole and cytoplasm reach into it; treating the hair as an empty tube or a separate cell is the slip behind those two options. Mitochondria sit in the cytoplasm, and that includes the hair.",
           "verify": {
             "kind": "choice",
-            "truth": "a box-shaped cell with a long, thin extension and no chloroplasts"
+            "truth": "chloroplasts in the cytoplasm"
           }
         }
       ]
@@ -245,20 +245,21 @@
         {
           "type": "example",
           "id": "ex-hairless-mutant",
-          "question": "Scientists grow normal plants and a mutant that forms no root hairs, in pots of the same moist soil at the same temperature. Over 24 hours, each normal plant takes up $3.6\\ \\text{cm}^3$ of water and each mutant takes up $1.5\\ \\text{cm}^3$. Explain the difference.",
+          "question": "Scientists grow normal plants and a mutant that forms no root hairs, in pots of the same moist soil at the same temperature. Over 24 hours, each normal plant takes up $3.6\\ \\text{cm}^3$ of water and each mutant takes up $1.5\\ \\text{cm}^3$. A student concludes: \"Without root hairs, water cannot enter the mutant's roots by osmosis.\" (a) Use the results to show that this conclusion is wrong. (b) Explain why the normal plants take up more water.",
           "steps": [
-            "Say what the normal plants have that the mutants lack.",
-            "Connect the hairs to surface area, then surface area to the amount of water taken in per hour."
+            "Test the claim against the mutant's own result: did any water get in?",
+            "Say what the normal plants have that the mutants lack, then link the hairs to surface area, and surface area to the volume taken in."
           ],
-          "answer": "The normal plants have root hairs, but the mutants have none. The hairs give the roots a far bigger surface area touching the soil water. Water passes into root hair cells by osmosis through that surface. With more surface, more water gets in each hour, so the normal plants take up more water than the mutants.",
+          "answer": "(a) The mutants still took up $1.5\\ \\text{cm}^3$ of water, so water does enter their roots. It passes by osmosis into the other cells of the root's outer layer, which also touch the soil water. (b) The normal plants have root hairs, which give their roots a far bigger surface area touching the soil water. Water passes into root hair cells by osmosis through that surface. With more surface, more water gets in each hour, so the normal plants take up more water than the mutants.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "root hairs give a larger surface area in contact with soil water; water enters by osmosis, so more enters at once",
+            "truth": "(a) mutant still took up 1.5 cm3, so water does enter by osmosis through the other outer-layer cells; (b) root hairs give a larger surface area in contact with soil water, so more water enters by osmosis at once",
             "requires": [
+              "still took up",
+              "osmosis",
               "root hairs",
               "bigger surface area",
-              "osmosis",
               "more water gets in"
             ],
             "forbids": [

@@ -193,26 +193,17 @@
         {
           "type": "check",
           "id": "check-reversals-per-turn",
-          "prompt": "In the generator in the figure, the coil turns steadily, and one brush rests on the slip ring joined to end P of the coil. How many times does the current in the lamp change direction during one complete turn of the coil?",
-          "hint": "Follow one long side of the coil round a full turn, then ask whether the brush connection adds or removes any reversals.",
-          "options": [
-            {
-              "text": "twice, once every half turn",
-              "correct": true
-            },
-            {
-              "text": "never, as that brush stays joined to end P",
-              "correct": false
-            },
-            {
-              "text": "four times, once every quarter turn",
-              "correct": false
-            }
-          ],
-          "explain": "Each long side crosses the field lines one way, then back, so the coil's e.m.f. reverses every half turn: twice per turn. The brush stays on end P's ring, so each reversal reaches the lamp. \"Never\" forgets that the coil's own e.m.f. reverses. Every quarter turn the e.m.f. reaches a zero or a peak, but it reverses only at the zeros.",
+          "prompt": "In a generator like the one in the figure, the coil turns at a steady rate, and the current in the lamp changes direction $120$ times every second. What is the coil's rate of turning, in turns per second?",
+          "hint": "Count how many reversals one full turn of the coil produces, then share the reversals out.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "Each long side crosses the field lines one way, then back, so the e.m.f. reverses every half turn: two reversals per turn. The brushes pass each reversal on to the lamp, so the coil makes $\\frac{120}{2} = 60$ turns a second. Answering $120$ counts each reversal as a whole turn; $240$ doubles instead of halving.",
           "verify": {
-            "kind": "choice",
-            "truth": "twice, once every half turn"
+            "kind": "numeric",
+            "truth": "120/2",
+            "dp": 0
           }
         },
         {
@@ -289,7 +280,7 @@
         },
         {
           "type": "text",
-          "text": "Each full turn produces exactly one cycle. That makes the [[period-oscillation|period]] equal to the time the coil takes for one turn, and the [[frequency|frequency]] equal to how many turns it completes per second: $f = \\frac{1}{T}$."
+          "text": "For a coil turning between one N pole and one S pole, each full turn produces exactly one cycle. That makes the [[period-oscillation|period]] equal to the time the coil takes for one turn, and the [[frequency|frequency]] equal to how many turns it completes per second: $f = \\frac{1}{T}$."
         },
         {
           "type": "figure",

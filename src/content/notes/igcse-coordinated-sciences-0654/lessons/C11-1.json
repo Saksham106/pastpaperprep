@@ -315,26 +315,30 @@
         {
           "type": "check",
           "id": "check-unsaturated-ad",
-          "prompt": "Which of molecules A to D are unsaturated?",
-          "hint": "For each molecule, look only at the bonds that join one carbon atom to another.",
+          "prompt": "A student sorts molecules A to D with one rule: \"any molecule with a double bond in its drawing is unsaturated\". For which molecule does this rule give the wrong answer?",
+          "hint": "For each molecule, compare the rule's answer with the definition's answer.",
           "options": [
             {
-              "text": "A and D",
+              "text": "B",
               "correct": true
             },
             {
-              "text": "A, B and D",
+              "text": "A",
               "correct": false
             },
             {
-              "text": "B and C",
+              "text": "D",
+              "correct": false
+            },
+            {
+              "text": "none: the rule is right for all four",
               "correct": false
             }
           ],
-          "explain": "A and D each have a $\\ce{C=C}$ bond. B's double bond joins carbon to oxygen, so B is saturated, like C. Picking A, B and D counts every double bond; picking B and C swaps the meanings of the two words.",
+          "explain": "B's only double bond joins carbon to oxygen, and its C–C bond is single, so B is saturated, but the rule calls it unsaturated. A and D each have a $\\ce{C=C}$ bond, so the rule is right to call them unsaturated, and C has no double bond at all. \"None\" accepts the rule, but the rule counts bonds from carbon to other atoms, which the definition ignores.",
           "verify": {
             "kind": "choice",
-            "truth": "A and D"
+            "truth": "B"
           }
         },
         {

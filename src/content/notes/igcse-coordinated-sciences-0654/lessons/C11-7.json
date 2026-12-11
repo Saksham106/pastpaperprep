@@ -98,8 +98,8 @@
     {
       "type": "check",
       "id": "before-ethene-formula",
-      "prompt": "Alkenes have the general formula $\\ce{C_{n}H_{2n}}$. What is the molecular formula of ethene, the alkene with two carbon atoms?",
-      "hint": "Put the number of carbon atoms in for $n$.",
+      "prompt": "Ethene is the alkene with two carbon atoms. Which is its molecular formula?",
+      "hint": "Draw the two carbons joined as an alkene, then give each carbon enough hydrogens for four bonds.",
       "options": [
         {
           "text": "$\\ce{C2H6}$",
@@ -110,11 +110,11 @@
           "correct": true
         },
         {
-          "text": "$\\ce{CH2}$",
+          "text": "$\\ce{CH4}$",
           "correct": false
         }
       ],
-      "explain": "With $n = 2$ there are $2 \\times 2 = 4$ hydrogen atoms: $\\ce{C2H4}$. $\\ce{C2H6}$ uses the alkane formula, $\\ce{C_{n}H_{2n+2}}$, and $\\ce{CH2}$ takes $n$ as 1. Revise it in {{lesson:C11.2}}.",
+      "explain": "Ethene's two carbons share a $\\ce{C=C}$ double bond, so each has room for only two hydrogen atoms: $\\ce{C2H4}$. $\\ce{C2H6}$ is ethane, the alkane with single bonds only, and $\\ce{CH4}$ is methane, with one carbon. Revise it in {{lesson:C11.2}}.",
       "verify": {
         "kind": "formula",
         "truth": "molecular_formula(empirical_formula({\"C\": 2*12, \"H\": 2*2*1}), 2*12 + 2*2*1)"
@@ -249,30 +249,26 @@
         {
           "type": "check",
           "id": "check-chain-section",
-          "prompt": "Which describes every carbon atom in the middle of a poly(ethene) chain?",
-          "hint": "Count the bonds each option gives a carbon atom, and check which bonds the polymerisation should have opened.",
+          "prompt": "A student draws part of a poly(ethene) chain as $\\ce{-CH2-CH=CH-CH2-CH=CH-{}}$ and says it must be right, because every carbon atom has four bonds. What is wrong with the drawing?",
+          "hint": "Ask what happens to each $\\ce{C=C}$ as ethene molecules join, and whether anything leaves.",
           "options": [
             {
-              "text": "one H atom, a double bond to one neighbouring carbon and a single bond to the other",
+              "text": "nothing is wrong, as every carbon atom has four bonds",
               "correct": false
             },
             {
-              "text": "two H atoms, a double bond to one neighbouring carbon and a single bond to the other",
-              "correct": false
-            },
-            {
-              "text": "two H atoms and a single bond to each of two neighbouring carbons",
+              "text": "its C=C bonds should be single, and every carbon should carry two H atoms",
               "correct": true
             },
             {
-              "text": "three H atoms and a single bond to each of two neighbouring carbons",
+              "text": "its C=C bonds should be single, and those carbons keep one H atom each",
               "correct": false
             }
           ],
-          "explain": "Each carbon keeps the two H atoms it had in ethene and bonds singly to a carbon on each side: four bonds. Keeping a double bond as well gives five bonds, and so do three H atoms with two carbon neighbours. One H with a double bond makes four bonds, but hydrogen is never lost, and the double bonds are the ones that opened.",
+          "explain": "The $\\ce{C=C}$ bonds open as the ethene molecules join, so the chain has single bonds only. No atoms leave, so every chain carbon keeps the two H atoms it had in ethene. Four bonds per carbon is needed but is not enough: the student's chain has lost hydrogen and kept double bonds. Making the bonds single but leaving one H on those carbons gives them only three bonds each.",
           "verify": {
             "kind": "choice",
-            "truth": "two H atoms and a single bond to each of two neighbouring carbons"
+            "truth": "its C=C bonds should be single, and every carbon should carry two H atoms"
           }
         },
         {
@@ -317,7 +313,7 @@
         },
         {
           "type": "text",
-          "text": "A real chain has thousands of units, so you draw one [[repeat-unit|repeat unit]] instead: the section that repeats along the whole chain. For an addition polymer, each monomer molecule supplies exactly one repeat unit: two carbons of backbone."
+          "text": "A real chain has thousands of units, so you draw one [[repeat-unit|repeat unit]] instead: the section that repeats along the whole chain. For an addition polymer whose monomer has one $\\ce{C=C}$, each monomer molecule supplies exactly one repeat unit: two carbons of backbone."
         },
         {
           "type": "text",
@@ -344,18 +340,20 @@
         {
           "type": "example",
           "id": "ex-dichloroethene-unit",
-          "question": "1,1-Dichloroethene, $\\ce{CH2=CCl2}$, forms an addition polymer used in food wrap. Deduce its repeat unit and name the polymer.",
+          "question": "1,1-Dichloroethene, $\\ce{CH2=CCl2}$, forms an addition polymer used in food wrap. A student draws its repeat unit as $-\\left[\\ce{CHCl-CHCl}\\right]_n-$, sharing the two Cl atoms out one per carbon. Explain why this is wrong, then give the correct repeat unit and name the polymer.",
           "steps": [
-            "The two carbons of the $\\ce{C=C}$ become the chain: one carries two H atoms, the other two Cl atoms.",
-            "Make the double bond single and keep every atom where it was.",
-            "Finish with a continuation bond from each carbon, a bracket across each one, and $n$."
+            "Find the two carbons of the $\\ce{C=C}$: one carries two H atoms, the other two Cl atoms.",
+            "Opening the double bond moves no atoms, so each carbon keeps the atoms it had in the monomer.",
+            "Make the double bond single, then finish with a continuation bond from each carbon, a bracket across each one, and $n$."
           ],
-          "answer": "The repeat unit has two chain carbons held together by a single bond. One carries two H atoms and the other two Cl atoms, and each has a continuation bond through the brackets: $-\\left[\\ce{CH2-CCl2}\\right]_n-$. The polymer is poly(1,1-dichloroethene).",
+          "answer": "Opening the double bond moves no atoms, so both Cl atoms stay on the same carbon. A unit with one Cl on each carbon would come from a different monomer, $\\ce{CHCl=CHCl}$. The correct repeat unit has two chain carbons held together by a single bond. One carries two H atoms and the other two Cl atoms, and each has a continuation bond through the brackets: $-\\left[\\ce{CH2-CCl2}\\right]_n-$. The polymer is poly(1,1-dichloroethene).",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "two chain carbons joined by a single bond, CH2 and CCl2, continuation bonds; poly(1,1-dichloroethene)",
+            "truth": "atoms keep their places when the C=C opens, so both Cl stay on one carbon; CHCl-CHCl would need CHCl=CHCl; repeat unit CH2-CCl2 with single bond and continuation bonds; poly(1,1-dichloroethene)",
             "requires": [
+              "moves no atoms",
+              "same carbon",
               "two chain carbons",
               "single bond",
               "two Cl atoms",
@@ -364,31 +362,35 @@
             ],
             "forbids": [
               "poly(1,1-dichloroethane)",
-              "double bond remains"
+              "double bond remains",
+              "the student is right"
             ]
           }
         },
         {
           "type": "example",
           "id": "ex-acrylic-monomer",
-          "question": "Acrylic fibres in some jumpers are an addition polymer. Part of the chain is $\\ce{-CH2-CH(CN)-CH2-CH(CN)-CH2-CH(CN)-{}}$, where CN is a group of atoms that stays attached. Deduce the repeat unit and the structural formula of the monomer.",
+          "question": "Acrylic fibres in some jumpers are an addition polymer. Part of the chain is $\\ce{-CH(CN)-CH2-CH(CN)-CH2-CH(CN)-CH2-{}}$, where CN is a group of atoms that stays attached. Asha takes $\\ce{-CH(CN)-CH2-{}}$ as the repeat unit; Ben takes $\\ce{-CH2-CH(CN)-{}}$. Say who is right, and deduce the structural formula of the monomer.",
           "steps": [
-            "The pattern $\\ce{CH2}$ then $\\ce{CH(CN)}$ repeats, so one repeat unit is two chain carbons, $\\ce{-CH2-CH(CN)-{}}$.",
-            "Drop the two continuation bonds, then turn the bond between this pair back into a $\\ce{C=C}$."
+            "Copy each pair end to end. Each holds one $\\ce{CH2}$ and one $\\ce{CH(CN)}$, so both rebuild the same chain: they just start it at a different point.",
+            "Take either pair, drop its two continuation bonds, then make the bond between its two carbons a $\\ce{C=C}$."
           ],
-          "answer": "One repeat unit is $\\ce{-CH2-CH(CN)-{}}$, a pair of chain carbons. Making their bond double again gives the monomer, $\\ce{CH2=CH-CN}$.",
+          "answer": "Both are right. Each pair holds one $\\ce{CH2}$ and one $\\ce{CH(CN)}$, and copying either end to end rebuilds the chain, so each is one repeat unit of two chain carbons. Making the bond between the pair double gives the monomer, $\\ce{CH2=CH-CN}$.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "repeat unit CH2-CH(CN); monomer CH2=CH-CN",
+            "truth": "both pairs are one repeat unit (one CH2 and one CH(CN), two chain carbons); monomer CH2=CH-CN",
             "requires": [
-              "CH2-CH(CN)",
-              "pair of chain carbons",
-              "double again",
+              "Both are right",
+              "repeat unit",
+              "two chain carbons",
+              "double",
               "CH2=CH-CN"
             ],
             "forbids": [
-              "CH2-CH(CN) is the monomer"
+              "CH2-CH(CN) is the monomer",
+              "only Ben",
+              "only Asha"
             ]
           }
         },
@@ -660,5 +662,5 @@
     "Extended: when you \"deduce\" a monomer from an addition polymer, check that it has exactly the atoms of one repeat unit, with the bond between the two chain carbons made double again.",
     "Extended: when asked how the two kinds of polymerisation differ, write each point as a pair, one half for each type: \"addition gives only the polymer; condensation also gives water\"."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

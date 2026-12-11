@@ -102,18 +102,27 @@
     },
     {
       "type": "check",
-      "id": "before-current-from-r",
-      "prompt": "A $3.0\\ \\text{V}$ battery is connected across a $60\\ \\Omega$ resistor. What is the current in the resistor, in A? Give your answer to 2 significant figures.",
-      "hint": "Rearrange $R = \\frac{V}{I}$ to make $I$ the subject.",
-      "answer": {
-        "value": 0.05,
-        "tolerance": 0
-      },
-      "explain": "$I = \\frac{V}{R} = \\frac{3.0}{60} = 0.050\\ \\text{A}$. Multiplying instead gives $180$, which is far too large for a small battery. Revise it in {{lesson:P4.2.4}}.",
+      "id": "before-larger-voltage",
+      "prompt": "Resistor X, of $10\\ \\Omega$, carries a current of $0.80\\ \\text{A}$. In a different circuit, resistor Y, of $40\\ \\Omega$, carries $0.10\\ \\text{A}$. Which resistor has the larger [[voltage|voltage]] across it?",
+      "hint": "Rearrange $R = \\frac{V}{I}$ to find each voltage.",
+      "options": [
+        {
+          "text": "resistor X",
+          "correct": true
+        },
+        {
+          "text": "resistor Y",
+          "correct": false
+        },
+        {
+          "text": "you need each supply's voltage to decide",
+          "correct": false
+        }
+      ],
+      "explain": "$V = IR$: X has $0.80 \\times 10 = 8.0\\ \\text{V}$ and Y has $0.10 \\times 40 = 4.0\\ \\text{V}$. A bigger resistance does not by itself mean a bigger voltage; the current matters too. The resistance and the current are enough to find each voltage, without the supplies. Revise it in {{lesson:P4.2.4}}.",
       "verify": {
-        "kind": "numeric",
-        "truth": "3.0/60",
-        "sf": 2
+        "kind": "choice",
+        "truth": "resistor X"
       }
     }
   ],
@@ -143,7 +152,7 @@
         },
         {
           "type": "text",
-          "text": "Chemistry meets the same rule in {{lesson:C4.1}}: an electrolysis cell in a series loop carries the same current as the wires joined to it, with ions carrying the charge through the electrolyte."
+          "text": "Chemistry meets the same rule in {{lesson:C4.1}}: an electrolysis cell joined into a series loop carries the same current as the wires on either side of it."
         },
         {
           "type": "text",
@@ -339,27 +348,27 @@
         },
         {
           "type": "check",
-          "id": "check-lantern-battery",
-          "prompt": "A camping lantern has two identical lamps connected in parallel across its battery. With both lamps on, the battery goes flat sooner than with one on. Which statement explains this?",
-          "hint": "Compare the current in the main wire with the current in one branch.",
+          "id": "check-lantern-claim",
+          "prompt": "A camping lantern has two lamps connected in parallel across its battery. A camper says: \"Switching on the second lamp can't drain the battery faster, because the battery's current just splits between the two lamps.\" Which reply is correct?",
+          "hint": "Compare the current on the main wire with the current in one branch.",
           "options": [
             {
-              "text": "the battery supplies more current than either lamp takes",
+              "text": "No: the battery now supplies both lamps' currents, more than either lamp takes",
               "correct": true
             },
             {
-              "text": "each lamp takes more current than when it is on alone",
+              "text": "Yes: the battery's current is shared by both lamps, so it stays as it was with one lamp",
               "correct": false
             },
             {
-              "text": "the current is used up twice, once in each lamp",
+              "text": "No: each lamp uses up some current, so the battery must supply more to make up for it",
               "correct": false
             }
           ],
-          "explain": "Both lamp currents come out of the battery's current, which is therefore bigger than either of them: more charge leaves the battery each second. Each lamp takes about the same current as it would alone, and no current is used up in a lamp.",
+          "explain": "Both lamp currents come out of the battery's current, so with the second lamp on, more charge leaves the battery each second and it goes flat sooner. The current does split, but the total being split grows when a branch is added. No current is used up in a lamp: what a lamp takes is energy.",
           "verify": {
             "kind": "choice",
-            "truth": "the battery supplies more current than either lamp takes"
+            "truth": "No: the battery now supplies both lamps' currents, more than either lamp takes"
           }
         },
         {
@@ -591,13 +600,13 @@
           "type": "check",
           "id": "check-pair-18-27",
           "level": "Extended",
-          "prompt": "Resistors of $18\\ \\Omega$ and $27\\ \\Omega$ are connected in parallel. Calculate their combined resistance, in $\\Omega$, to 3 significant figures.",
+          "prompt": "A student says that $18\\ \\Omega$ and $27\\ \\Omega$ resistors joined in parallel have a combined resistance of $22.5\\ \\Omega$, halfway between the two. Calculate the correct combined resistance, in $\\Omega$, to 3 significant figures.",
           "hint": "Add the two reciprocals, then take the reciprocal of the sum.",
           "answer": {
             "value": 10.8,
             "tolerance": 0
           },
-          "explain": "$\\frac{1}{R} = \\frac{1}{18} + \\frac{1}{27} = 0.09259…$, so $R = 10.8\\ \\Omega$. Product over sum agrees: $\\frac{18 \\times 27}{45} = 10.8\\ \\Omega$. Adding gives $45\\ \\Omega$, the series value.",
+          "explain": "$\\frac{1}{R} = \\frac{1}{18} + \\frac{1}{27} = 0.09259…$, so $R = 10.8\\ \\Omega$. Product over sum agrees: $\\frac{18 \\times 27}{45} = 10.8\\ \\Omega$. The student's $22.5\\ \\Omega$ is the average, but a parallel pair always comes out below its smaller resistor, here $18\\ \\Omega$. Adding gives $45\\ \\Omega$, the series value.",
           "verify": {
             "kind": "numeric",
             "truth": "1/(Rational(1, 18) + Rational(1, 27))",

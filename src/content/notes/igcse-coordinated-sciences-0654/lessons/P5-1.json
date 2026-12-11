@@ -141,7 +141,7 @@
         },
         {
           "type": "text",
-          "text": "In the nucleus, only the protons are charged. So every nucleus is positive, and its neutrons add mass without adding any charge."
+          "text": "In the nucleus, only the protons are charged, so every nucleus is positive."
         },
         {
           "type": "example",
@@ -249,34 +249,50 @@
         {
           "type": "example",
           "id": "ex-iodine-131",
-          "question": "Hospitals use the nuclide $^{131}_{53}\\text{I}$, a form of iodine. Determine the number of protons and the number of neutrons in one of its nuclei.",
+          "question": "Hospitals use the nuclide $^{131}_{53}\\text{I}$, a form of iodine. Determine the numbers of protons, neutrons and electrons in one neutral atom of it.",
           "steps": [
-            "Let $p$ and $n$ stand for the numbers of protons and neutrons.",
+            "Let $p$, $n$ and $e$ stand for the numbers of protons, neutrons and electrons.",
             "The bottom number is the proton number, so $p = 53$.",
             "The top number is the nucleon number, $A = 131$. Take away the protons: $n = 131 - 53 = 78$.",
+            "Nuclide notation says nothing about electrons. In a neutral atom their $-1$ charges must cancel the 53 protons' $+1$ charges, so $e = 53$.",
             "Check: $53 + 78 = 131$ nucleons, matching the top number."
           ],
-          "answer": "$p = 53, \\; n = 78$",
+          "answer": "$p = 53, \\; n = 78, \\; e = 53$",
           "video": null,
           "verify": {
             "kind": "assignments",
-            "truth": "{'p': 53, 'n': 131 - 53}"
+            "truth": "{'p': 53, 'n': 131 - 53, 'e': 53}"
           }
         },
         {
           "type": "example",
           "id": "ex-tin-notation",
-          "question": "A tin nucleus (symbol Sn) holds 50 protons and 70 neutrons. Work out $A$ and $Z$, then give its nuclide notation.",
+          "question": "A tin nucleus (symbol Sn) holds 50 protons and 70 neutrons. A student writes it as $^{70}_{50}\\text{Sn}$. Explain the student's error, then find the correct $A$ and $Z$ and write the correct nuclide notation.",
           "steps": [
-            "Count the protons: $Z = 50$.",
-            "The nucleon number adds protons and neutrons: $A = 50 + 70 = 120$.",
-            "Place $A$ above and $Z$ below, both to the left of Sn: $^{120}_{50}\\text{Sn}$, which is called tin-120."
+            "The bottom number, 50, is the proton count, so $Z = 50$ is right.",
+            "The top number must count every nucleon, but 70 counts only the neutrons. That is the error.",
+            "Add protons and neutrons: $A = 50 + 70 = 120$.",
+            "Place $A$ above and $Z$ below, both to the left of Sn."
           ],
-          "answer": "$A = 120, \\; Z = 50$",
+          "answer": "The student put the neutron count on top, but the top number is the nucleon number, which counts protons and neutrons together. So $A = 50 + 70 = 120$ and $Z = 50$, and the notation is $^{120}_{50}\\text{Sn}$ (tin-120).",
           "video": null,
           "verify": {
-            "kind": "assignments",
-            "truth": "{'A': 50 + 70, 'Z': 50}"
+            "kind": "explanation",
+            "truth": "top number is the nucleon number, not the neutron count; A = 120, Z = 50; 120 over 50 Sn",
+            "requires": [
+              [
+                "neutron count on top",
+                "only the neutrons"
+              ],
+              "nucleon number",
+              "A = 50 + 70 = 120",
+              "Z = 50",
+              "$^{120}_{50}\\text{Sn}$"
+            ],
+            "forbids": [
+              "$^{70}_{50}\\text{Sn}$ is correct",
+              "A = 70"
+            ]
           }
         },
         {
@@ -285,17 +301,17 @@
         },
         {
           "type": "check",
-          "id": "check-silver-neutrons",
-          "prompt": "Find the number of neutrons in a nucleus of $^{107}_{47}\\text{Ag}$.",
-          "hint": "Decide which number counts every nucleon and which counts only one kind.",
+          "id": "check-silver-excess",
+          "prompt": "A nucleus of $^{107}_{47}\\text{Ag}$ holds more neutrons than protons. How many more?",
+          "hint": "Find each count from the notation first, then compare them.",
           "answer": {
-            "value": 60,
+            "value": 13,
             "tolerance": 0
           },
-          "explain": "Neutrons $= A - Z = 107 - 47 = 60$. Answering 107 counts the protons as well, and adding the two numbers to get 154 counts the protons twice.",
+          "explain": "Protons $= Z = 47$ and neutrons $= A - Z = 107 - 47 = 60$, so there are $60 - 47 = 13$ more neutrons than protons. Answering 60 stops at the neutron count: the question compares it with the 47 protons, so take them away once more.",
           "verify": {
             "kind": "numeric",
-            "truth": "107 - 47",
+            "truth": "(107 - 47) - 47",
             "dp": 0
           }
         },

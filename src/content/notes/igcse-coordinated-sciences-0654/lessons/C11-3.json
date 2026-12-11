@@ -111,11 +111,11 @@
           "correct": false
         },
         {
-          "text": "half liquid, half gas",
+          "text": "liquid, boiling",
           "correct": false
         }
       ],
-      "explain": "$80\\ °\\text{C}$ is above the boiling point, so propanone is a gas. \"Liquid\" holds only between $-95\\ °\\text{C}$ and $56\\ °\\text{C}$, and boiling, where liquid turns to gas all through, happens at $56\\ °\\text{C}$ itself, not above it. Revise it in {{lesson:C1.1}}.",
+      "explain": "$80\\ °\\text{C}$ is above the boiling point, so propanone is a gas. \"Liquid\" holds only between $-95\\ °\\text{C}$ and $56\\ °\\text{C}$, and boiling, where liquid turns to gas all through, happens at $56\\ °\\text{C}$ itself, not above it. A solid would need a temperature below $-95\\ °\\text{C}$. Revise it in {{lesson:C1.1}}.",
       "verify": {
         "kind": "choice",
         "truth": "gas"
@@ -213,30 +213,26 @@
         {
           "type": "check",
           "id": "check-pick-hydrocarbon",
-          "prompt": "Which of these substances is a hydrocarbon?",
-          "hint": "List the elements in each formula, then compare them with the definition.",
+          "prompt": "Three pure substances are analysed. 1.00 g of P contains 0.84 g of carbon and 0.16 g of hydrogen. 1.00 g of Q contains 0.52 g of carbon and 0.13 g of hydrogen. 1.00 g of R contains 0.27 g of carbon and no hydrogen. Which of them are hydrocarbons?",
+          "hint": "Add up the masses of carbon and hydrogen in each 1.00 g sample, and compare the total with the mass of the sample.",
           "options": [
             {
-              "text": "butene, C₄H₈",
+              "text": "P",
               "correct": true
             },
             {
-              "text": "butanol, C₄H₉OH",
+              "text": "P and Q",
               "correct": false
             },
             {
-              "text": "carbon dioxide, CO₂",
-              "correct": false
-            },
-            {
-              "text": "potassium hydrogencarbonate, KHCO₃",
+              "text": "P, Q and R",
               "correct": false
             }
           ],
-          "explain": "Butene's formula has only C and H. Butanol has carbon and hydrogen, but its OH group adds oxygen, so it fails the \"only\" test. Carbon dioxide has no hydrogen, and potassium hydrogencarbonate only sounds right: it also holds potassium and oxygen.",
+          "explain": "In P, $0.84 + 0.16 = 1.00$ g, so carbon and hydrogen make up the whole sample: P is a hydrocarbon. In Q they add up to only $0.65$ g, so $0.35$ g is another element (Q is ethanol, which contains oxygen). Choosing P and Q drops the word \"only\" from the definition. R has no hydrogen at all; choosing all three treats every carbon compound as a hydrocarbon.",
           "verify": {
             "kind": "choice",
-            "truth": "butene, C₄H₈"
+            "truth": "P"
           }
         },
         {
@@ -277,8 +273,8 @@
         {
           "type": "definition",
           "term": "fractional distillation",
-          "statement": "[[fractional-distillation|Fractional distillation]] separates liquids that are mixed together by their different boiling points: the mixture is boiled, and each part condenses at a different temperature in a fractionating column.",
-          "plain": "Turn everything into vapour, then catch each part as it cools back into liquid."
+          "statement": "[[fractional-distillation|Fractional distillation]] separates liquids that are mixed together by their different boiling points: the mixture is heated so that its parts boil, and in a fractionating column the vapours condense at different temperatures, so parts with different boiling points are collected separately.",
+          "plain": "Turn the mixture into vapour, then catch each part as it cools back into liquid."
         },
         {
           "type": "text",
@@ -294,7 +290,7 @@
         },
         {
           "type": "text",
-          "text": "3. As the vapours rise, they cool. A hydrocarbon turns back into liquid at the level where the temperature has dropped below its boiling point. Trays at that level collect the liquid, and a pipe carries it away."
+          "text": "3. As the vapours rise, they cool. A hydrocarbon that reaches a cool enough level turns back into liquid there: at the level where the temperature has dropped below its boiling point. Trays at that level collect the liquid, and a pipe carries it away."
         },
         {
           "type": "text",
@@ -323,11 +319,11 @@
             "Say how the temperature changes with height, because that is what sorts the hydrocarbons.",
             "Finish by linking the height where a fraction is collected to its boiling point."
           ],
-          "answer": "The petroleum is heated until it becomes vapour. The vapour enters the bottom of a fractionating column, which is hot at the bottom and cooler at the top. As the vapour rises it cools. Each hydrocarbon condenses at the height where the column's temperature falls below its boiling point, so hydrocarbons with different boiling points condense at different heights. The liquid fractions are run off at different heights, and the gases leave from the top.",
+          "answer": "The petroleum is heated until it becomes vapour. The vapour enters the bottom of a fractionating column, which is hot at the bottom and cooler at the top. As the vapour rises it cools. A hydrocarbon condenses at the height where the column's temperature falls below its boiling point, so hydrocarbons with different boiling points condense at different heights. The liquid fractions are run off at different heights. Hydrocarbons that boil below the temperature at the top leave from the top as gases, and the part that does not boil (bitumen) is drawn off at the base.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "heat to vapour; column hot at the bottom, cooler at the top; each condenses once the column is colder than its boiling point, so at different heights",
+            "truth": "heat to vapour; column hot at the bottom, cooler at the top; a hydrocarbon condenses once the column is colder than its boiling point, so at different heights; gases leave the top, bitumen the base",
             "requires": [
               [
                 "heated",
@@ -522,7 +518,7 @@
           "verify": {
             "kind": "numeric",
             "truth": "(23+19)/100*1600",
-            "sf": 3
+            "dp": 0
           }
         }
       ]
@@ -538,7 +534,7 @@
         },
         {
           "type": "text",
-          "text": "Shorter chains go with lower boiling points. So, moving up the column, the boiling points of the fractions fall too: that is why each one condenses higher than the one below it."
+          "text": "Shorter chains go with lower boiling points. So, moving up the column, the boiling points of the fractions fall too: that is why each fraction is collected higher than the one below it."
         },
         {
           "type": "text",
@@ -649,7 +645,7 @@
         },
         {
           "type": "fact",
-          "text": "Fractional distillation of petroleum: petroleum is heated to vapour, which climbs a column with a hot bottom and a cool top; each hydrocarbon condenses at the height where the column's temperature falls below its boiling point.",
+          "text": "Fractional distillation of petroleum: petroleum is heated to vapour, which climbs a column with a hot bottom and a cool top. A hydrocarbon condenses at the height where the column's temperature falls below its boiling point; refinery gas, which boils below the temperature at the top, leaves as gas from the top, and bitumen, which does not boil, is drawn off at the base.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -672,13 +668,13 @@
   "mistakes": [
     "Calling a fraction a pure substance. A fraction is a smaller mixture of hydrocarbons with boiling points close together.",
     "Writing \"melting point\" when describing how petroleum separates. The hydrocarbons are sorted by their boiling points.",
-    "Extended: putting the longest chains at the top of the column. Short chains, with the lowest boiling points, rise highest; long chains condense near the bottom."
+    "Extended: putting the longest chains at the top of the column. Short chains, with the lowest boiling points, rise highest; long chains are collected near the bottom."
   ],
   "examTips": [
     "To Define a hydrocarbon, write \"a compound of hydrogen and carbon only\": the word \"only\" is the part students lose marks for leaving out.",
-    "To Describe fractional distillation, give the steps in order: heating to vapour, a column hot at the bottom and cooler at the top, and each fraction condensing at the height where the column's temperature drops below its boiling point.",
+    "To Describe fractional distillation, give the steps in order: heating to vapour, a column hot at the bottom and cooler at the top, and each fraction condensing at the height where the column's temperature drops below its boiling point. Add that the gases leave from the top and bitumen is drawn off at the base.",
     "State a use exactly, such as \"fuel for diesel engines\" or \"making roads\". \"A fuel\" on its own fits three of the five fractions.",
     "Extended: to Compare two fractions, give both chain length and boiling point, and say which way each one changes up the column."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

@@ -192,17 +192,17 @@
         {
           "type": "example",
           "id": "ex-spinach-frog-compare",
-          "question": "Compare the structure of a cell from inside a spinach leaf with a cell from the skin of a frog. Give two similarities and two differences.",
+          "question": "A student compares a cell from inside a spinach leaf with a cell from the skin of a frog. She writes: \"Similarities: both have a nucleus and a cell wall. Difference: the spinach cell has chloroplasts, but the frog skin cell has mitochondria.\" Explain her two errors, then give two correct similarities and two correct differences.",
           "steps": [
-            "Similarities come from the five structures both kinds of cell have.",
-            "Differences come from the three structures only plant cells have.",
+            "Check each claimed similarity against the five structures both kinds of cell have.",
+            "Check each claimed difference against the three structures only plant cells have.",
             "In each difference, say what both cells have, so the comparison is complete."
           ],
-          "answer": "Both cells have a nucleus. Both cells also have mitochondria. The spinach cell has a cell wall outside its membrane, but the frog skin cell has only a cell membrane. The spinach cell has chloroplasts, but the frog skin cell has none.",
+          "answer": "A cell wall is not a similarity: the frog skin cell has only a cell membrane. Mitochondria are not a difference: the spinach cell respires too, so it has them as well. Correct similarities: both cells have a nucleus, and both cells have mitochondria. Correct differences: the spinach cell has a cell wall outside its membrane, but the frog skin cell has only a cell membrane; the spinach cell has chloroplasts, but the frog skin cell has none.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "similar: nucleus, mitochondria; different: spinach has cell wall (frog only membrane), spinach has chloroplasts (frog none)",
+            "truth": "errors: frog cell has no wall, spinach cell also has mitochondria; similar: nucleus, mitochondria; different: spinach has cell wall (frog only membrane), spinach has chloroplasts (frog none)",
             "requires": [
               "nucleus",
               "mitochondria",
@@ -255,27 +255,31 @@
         },
         {
           "type": "check",
-          "id": "check-carrot-blood-water",
-          "prompt": "A thin slice of carrot and a drop of sheep's blood are each put into pure water. The carrot cells swell but stay whole. The red blood cells swell and burst. Which structure stops the carrot cells bursting?",
-          "hint": "Find a structure the carrot cells have that red blood cells lack, then check its job.",
+          "id": "check-burst-in-water",
+          "prompt": "Four kinds of cell are each put into pure water. Every one takes in water and swells. Which kind is most likely to burst?",
+          "hint": "For each cell, list the structures round its outside, then ask which of those resists swelling.",
           "options": [
             {
-              "text": "the cell wall",
+              "text": "a human cheek cell",
               "correct": true
             },
             {
-              "text": "the large permanent vacuole",
+              "text": "an onion epidermis cell",
               "correct": false
             },
             {
-              "text": "the cell membrane",
+              "text": "a soil bacterium",
+              "correct": false
+            },
+            {
+              "text": "a root hair cell",
               "correct": false
             }
           ],
-          "explain": "The strong cellulose wall resists the swelling, so the carrot cells can't burst. The vacuole fills with water but gives no strength of its own. Red blood cells have a membrane too, and theirs burst.",
+          "explain": "Only the cheek cell has no cell wall, just a membrane, so nothing stops it swelling until it bursts. The onion and root hair cells have a cellulose wall. Picking the [[bacterium|bacterium]] is the slip of forgetting that bacteria have a wall too; it just isn't cellulose.",
           "verify": {
             "kind": "choice",
-            "truth": "the cell wall"
+            "truth": "a human cheek cell"
           }
         }
       ]
@@ -451,6 +455,35 @@
           "lesson": "B16.2"
         },
         {
+          "type": "check",
+          "id": "check-yeast-new-cells",
+          "prompt": "A sealed flask of sterile sugar solution stays clear for weeks. A single yeast cell is added and the flask is sealed again. Two days later it is cloudy with millions of yeast cells. Where did they come from?",
+          "hint": "Apply the rule for how every new cell forms, then test each option against the sealed flask.",
+          "options": [
+            {
+              "text": "cells formed by existing yeast cells dividing",
+              "correct": true
+            },
+            {
+              "text": "cells formed from the sugar in the solution",
+              "correct": false
+            },
+            {
+              "text": "cells that drifted in from the air",
+              "correct": false
+            },
+            {
+              "text": "the first cell swelling into a cloudy mass",
+              "correct": false
+            }
+          ],
+          "explain": "Every new cell comes from an existing cell dividing, so the one yeast cell divided again and again. The sugar is food, not a source of cells: the flask stayed clear for weeks without yeast. Air can't get into a sealed flask, and one cell getting bigger is growth, not more cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cells formed by existing yeast cells dividing"
+          }
+        },
+        {
           "type": "text",
           "text": "In a many-celled organism, most cells then become [[specialised-cell|specialised]]. Each type has a structure that suits one particular function."
         },
@@ -568,26 +601,26 @@
         {
           "type": "check",
           "id": "check-mucus-upward",
-          "prompt": "In a healthy person, mucus in the bronchi moves slowly up towards the throat, carrying trapped dust with it. Which cells move the mucus?",
-          "hint": "Go through the six specialised cells and their functions, then match the job described.",
+          "prompt": "Mucus carrying trapped dust moves slowly up the bronchi towards the throat. It keeps moving even while a person holds their breath and sits still. What moves it?",
+          "hint": "Rule out anything that stops when breathing stops, then match the job to one of the six specialised cells.",
           "options": [
             {
-              "text": "muscle cells in the airway walls",
+              "text": "air breathed out pushes it along",
               "correct": false
             },
             {
-              "text": "white blood cells in the mucus",
+              "text": "muscle in the airway walls squeezes it along",
               "correct": false
             },
             {
-              "text": "ciliated cells lining the airways",
+              "text": "cilia on cells lining the airways sweep it along",
               "correct": true
             }
           ],
-          "explain": "Ciliated cells line the trachea and bronchi, and their cilia beat to sweep the mucus along. Muscle cells contract, but they don't sweep mucus over the airway surface. White blood cells destroy pathogens; they don't move mucus.",
+          "explain": "Ciliated cells line the trachea and bronchi, and their cilia keep beating whether or not air is moving. Breathed-out air is ruled out because the mucus moves during a held breath. Muscle cells contract, but they don't sweep mucus over the airway surface.",
           "verify": {
             "kind": "choice",
-            "truth": "ciliated cells lining the airways"
+            "truth": "cilia on cells lining the airways sweep it along"
           }
         }
       ]
@@ -627,7 +660,7 @@
         {
           "type": "definition",
           "term": "organism",
-          "statement": "A complete living thing, able to carry out all the characteristics of life.",
+          "statement": "A complete living thing that lives on its own, carrying out life processes such as nutrition and respiration for itself.",
           "plain": "It can be as small as one cell or as large as a whale."
         },
         {
@@ -694,7 +727,7 @@
           "type": "check",
           "id": "check-cell-and-organism",
           "prompt": "Which of these is both a cell and an organism?",
-          "hint": "For each option, ask whether it can carry out every characteristic of life on its own.",
+          "hint": "For each option, ask whether it could live on its own, carrying out the life processes for itself.",
           "options": [
             {
               "text": "one Salmonella cell",
@@ -782,5 +815,5 @@
     "\"Identify\" a structure: give its exact name, and on a diagram end your label line on the structure itself.",
     "\"State\" the function of a specialised cell in a precise phrase, such as \"conducts electrical impulses\" for a neurone. Reusing the question's own words, like \"nerve messages\" for a nerve cell, adds nothing."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

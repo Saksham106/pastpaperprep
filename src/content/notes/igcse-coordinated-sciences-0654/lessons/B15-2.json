@@ -130,7 +130,7 @@
         },
         {
           "type": "text",
-          "text": "It is the nuclei that matter, because the [[nucleus-cell|nucleus]] holds the genetic material. A sperm touching an egg cell, or pollen landing on a flower, has not fertilised anything until two nuclei have fused."
+          "text": "It is the nuclei that matter, because the [[nucleus-cell|nucleus]] holds the genetic material. Pollen landing on a flower has not fertilised anything until two nuclei have fused."
         },
         {
           "type": "text",
@@ -389,17 +389,17 @@
         },
         {
           "type": "check",
-          "id": "check-chimp-egg",
-          "prompt": "A chimpanzee's liver cells each have 48 chromosomes in the nucleus. State the chromosome number of one of her egg cell nuclei.",
-          "hint": "Decide whether each cell is haploid or diploid first.",
+          "id": "check-mule-cell",
+          "prompt": "A horse's body cells each have 64 chromosomes, and a donkey's have 62. A male donkey mates with a female horse, and a mule is born. State the number of chromosomes in a mule's body cell.",
+          "hint": "Work out what each parent's gamete carries first, then follow the zygote through cell division.",
           "answer": {
-            "value": 24,
+            "value": 63,
             "tolerance": 0
           },
-          "explain": "A liver cell is a body cell, so 48 is the diploid number. An egg cell is a haploid gamete with one set: $48 \\div 2 = 24$. Answering 48 forgets that gametes carry only one set of chromosomes.",
+          "explain": "Each gamete is haploid, with half its parent's body-cell number: the sperm carries $62 \\div 2 = 31$ and the egg cell $64 \\div 2 = 32$. The zygote gets both sets, $31 + 32 = 63$, and mitosis keeps 63 in every body cell. Adding the two body-cell numbers to get 126 forgets that each gamete carries only one set. Mules are almost always infertile, which is why horses and donkeys count as two species.",
           "verify": {
             "kind": "numeric",
-            "truth": "48/2",
+            "truth": "62/2+64/2",
             "dp": 0
           }
         },
@@ -583,7 +583,7 @@
   ],
   "mistakes": [
     "Writing that the gametes fuse, or that zygotes fuse. Name the nuclei: two gamete nuclei fuse, making a zygote.",
-    "Saying sexual reproduction gives identical young. Identical young come from asexual reproduction; sexually produced young are genetically different from each other.",
+    "Saying sexual reproduction gives identical young. Sexually produced young are genetically different from each other; the one exception is identical twins, which come from a single zygote that splits.",
     "Treating any young at all as proof of one species. The young must also be fertile, able to reproduce themselves.",
     "Extended: thinking a zygote must be haploid since it is only one cell. It holds a chromosome set from each gamete, so it is diploid.",
     "Extended: adding a parent's body-cell number when finding a zygote's number. Halve each body-cell number to get the gamete's, then add the two gametes' numbers."
@@ -593,5 +593,5 @@
     "To \"deduce\" whether two groups are one species from breeding results, test both parts: did they produce young, and were the young fertile?",
     "Extended: to \"discuss\" sexual reproduction in the wild, give both advantages and disadvantages, linking each one to the survival or growth of the population."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

@@ -77,27 +77,27 @@
     },
     {
       "type": "check",
-      "id": "before-calcium-hydrogencarbonate-oxygen",
-      "prompt": "How many oxygen atoms does the formula of calcium hydrogencarbonate, $\\ce{Ca(HCO3)2}$, show?",
-      "hint": "A small number after a bracket applies to everything inside that bracket, and to nothing outside it.",
+      "id": "before-same-oxygen-count",
+      "prompt": "Which formula shows the same number of oxygen atoms as calcium hydrogencarbonate, $\\ce{Ca(HCO3)2}$?",
+      "hint": "Count the oxygen atoms in each formula, applying any number after a bracket to everything inside it.",
       "options": [
         {
-          "text": "$6$",
+          "text": "magnesium nitrate, Mg(NO₃)₂",
           "correct": true
         },
         {
-          "text": "$3$",
+          "text": "aluminium hydroxide, Al(OH)₃",
           "correct": false
         },
         {
-          "text": "$5$",
+          "text": "phosphorus(V) oxide, P₂O₅",
           "correct": false
         }
       ],
-      "explain": "Each $\\ce{HCO3}$ group holds 3 oxygen atoms, and the 2 after the bracket means two such groups: $2 \\times 3 = 6$. Ignoring the 2 gives 3; treating it as an extra 2 atoms gives 5. Revise it in {{lesson:C3.1}}.",
+      "explain": "$\\ce{Ca(HCO3)2}$ has $2 \\times 3 = 6$ oxygen atoms, and so does $\\ce{Mg(NO3)2}$. Ignoring the 2 after the bracket gives 3, matching $\\ce{Al(OH)3}$; reading it as 2 extra atoms gives 5, matching $\\ce{P2O5}$. Revise it in {{lesson:C3.1}}.",
       "verify": {
-        "kind": "exact",
-        "truth": "2*3"
+        "kind": "choice",
+        "truth": "magnesium nitrate, Mg(NO₃)₂"
       }
     }
   ],
@@ -150,7 +150,7 @@
         {
           "type": "definition",
           "term": "relative atomic mass",
-          "statement": "The [[relative-atomic-mass|relative atomic mass]], $A_\\text{r}$, of an element is the average mass of its isotopes, measured against $\\frac{1}{12}$ of the mass of an atom of $\\ce{^{12}C}$.",
+          "statement": "The [[relative-atomic-mass|relative atomic mass]], $A_\\text{r}$, of an element is the average mass of its isotopes, weighted by how common each is, measured against $\\frac{1}{12}$ of the mass of an atom of $\\ce{^{12}C}$.",
           "plain": "The typical mass of the element's atoms, on a scale where carbon-12 counts as exactly 12."
         },
         {
@@ -169,29 +169,29 @@
         },
         {
           "type": "example",
-          "id": "ex-gallium-average",
-          "question": "Gallium's atoms are gallium-69 and gallium-71. A data book gives its relative atomic mass as 69.7. Explain why gallium's $A_\\text{r}$ is not a whole number, and deduce which isotope is more common.",
+          "id": "ex-neon-fluorine-ar",
+          "question": "A data book gives the relative atomic mass of fluorine as 19.0 and of neon as 20.2. Every natural fluorine atom is fluorine-19; neon's atoms are mostly neon-20, with some neon-21 and neon-22. Explain why fluorine's $A_\\text{r}$ is a whole number but neon's is not.",
           "steps": [
-            "Recall what $A_\\text{r}$ is: an average over all the element's atoms, set against $\\frac{1}{12}$ of a carbon-12 atom.",
-            "Each gallium atom has a relative mass of 69 or 71. An average of a mix of the two must lie between 69 and 71.",
-            "Halfway would be 70. The value 69.7 sits nearer 69, so the lighter atoms must outnumber the heavier ones."
+            "Recall what $A_\\text{r}$ means: a weighted average across the element's isotopes, compared with $\\frac{1}{12}$ of a carbon-12 atom.",
+            "Fluorine has only one isotope, so every atom has a relative mass of 19 and so does their average.",
+            "Neon is a mixture of isotopes with relative masses 20, 21 and 22. Their average lies between 20 and 22, so it need not be a whole number, and no single neon atom has a mass of 20.2."
           ],
-          "answer": "Relative atomic mass is the average mass of an element's atoms, taken over its isotopes, measured against one twelfth of the mass of a carbon-12 atom. Gallium is a mixture of two isotopes, so the average falls between 69 and 71 and need not be a whole number. No single gallium atom has a mass of 69.7. The value is nearer 69 than 71, so gallium-69 atoms are more common than gallium-71 atoms.",
+          "answer": "Relative atomic mass is the average mass of an element's atoms, taken over its isotopes, measured against one twelfth of the mass of a carbon-12 atom. Fluorine has only one isotope, so every atom has the same relative mass, 19, and the average is that whole number. Neon is a mixture of isotopes of mass 20, 21 and 22, so its average falls between them and need not be a whole number; no neon atom has a mass of 20.2.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "Ar averages the isotopes against 1/12 of C-12; a mix of Ga-69 and Ga-71 averages between them; 69.7 is nearer 69 so Ga-69 is more common",
+            "truth": "Ar averages over isotopes against 1/12 of C-12; fluorine has one isotope so its average is 19; neon is a mixture of isotopes so its average lies between and need not be whole",
             "requires": [
               "average",
               "isotopes",
               "carbon-12",
-              "between 69 and 71",
-              "gallium-69 atoms are more common"
+              "only one isotope",
+              "mixture of isotopes"
             ],
             "forbids": [
-              "hydrogen",
               "total mass",
-              "gallium-71 atoms are more common"
+              "neon has only one isotope",
+              "fluorine is a mixture"
             ]
           }
         },

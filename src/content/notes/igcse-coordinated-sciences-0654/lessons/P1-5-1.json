@@ -151,7 +151,7 @@
               "correct": false
             }
           ],
-          "explain": "The ball is flattened, so its shape changes, and it ends up moving the opposite way, so its direction changes. A change of direction is a change in motion even when the speed is the same, which is the slip behind \"shape only\".",
+          "explain": "The ball is flattened, so its shape changes, and it ends up moving the opposite way, so its direction changes. A change of direction is a change in motion even when the speed is the same, which is the slip behind \"shape only\". Its speed is the same afterwards, so \"its shape and its speed\" is wrong, and \"nothing\" ignores both the flattening and the reversal.",
           "verify": {
             "kind": "choice",
             "truth": "its shape and its direction of motion"
@@ -275,30 +275,30 @@
         {
           "type": "check",
           "id": "check-diver-drag",
-          "prompt": "A scuba diver swims along, well above the sea bed. Which force acts against her motion?",
-          "hint": "Think about what she is moving through and whether she touches any surface.",
+          "prompt": "A gannet, a seabird, dives from high above the sea, plunges in and carries on under the water after a fish. Which force acts against its motion while it falls through the air, and which once it is under the water?",
+          "hint": "For each stage, ask what the bird is moving through, and which way each force on it points.",
           "options": [
             {
-              "text": "drag from the water",
+              "text": "air resistance, then drag from the water",
               "correct": true
             },
             {
-              "text": "air resistance",
+              "text": "air resistance, then air resistance again",
               "correct": false
             },
             {
-              "text": "her weight",
+              "text": "its weight, then drag from the water",
               "correct": false
             },
             {
-              "text": "friction from the sea bed",
+              "text": "no force, then drag from the water",
               "correct": false
             }
           ],
-          "explain": "She is moving through a liquid, so the friction on her is drag from the water, acting against her motion. \"Air resistance\" is drag in a gas, and the sea bed cannot rub on her because she is not touching it.",
+          "explain": "In both stages the force against its motion is the drag from the fluid it moves through: in air that drag is called air resistance, and under water it is drag from the water. Calling it air resistance under water names the wrong fluid. Its weight pulls downwards, the same way it falls, so the weight does not act against the dive. The air does push back on a falling bird, so \"no force\" in the air is wrong.",
           "verify": {
             "kind": "choice",
-            "truth": "drag from the water"
+            "truth": "air resistance, then drag from the water"
           }
         }
       ]
@@ -490,26 +490,30 @@
         {
           "type": "check",
           "id": "check-skydiver-opens",
-          "prompt": "A skydiver is falling fast when she opens her parachute. Just after it opens, her weight is $720\\ \\text{N}$ and the air resistance on her is $1800\\ \\text{N}$. She is still moving downwards. Which way does she accelerate?",
-          "hint": "Find the resultant force first, with its direction.",
+          "prompt": "A skydiver is falling fast when she opens her parachute. Just after it opens, her weight is $720\\ \\text{N}$ and the air resistance on her is $1800\\ \\text{N}$. Which describes her motion at that moment?",
+          "hint": "Find the resultant force and its direction, then compare that direction with the way she is moving.",
           "options": [
             {
-              "text": "upwards",
+              "text": "moving downwards and slowing down",
               "correct": true
             },
             {
-              "text": "downwards",
+              "text": "moving downwards and speeding up",
               "correct": false
             },
             {
-              "text": "it does not accelerate",
+              "text": "moving downwards at a steady speed",
+              "correct": false
+            },
+            {
+              "text": "moving upwards",
               "correct": false
             }
           ],
-          "explain": "Resultant $= 1800 - 720 = 1080\\ \\text{N}$ upwards, and the acceleration has the direction of the resultant force, so it is upwards: she slows down while still falling. \"Downwards\" follows her motion, not the force; \"it does not accelerate\" would need the two forces to be equal.",
+          "explain": "Resultant $= 1800 - 720 = 1080\\ \\text{N}$ upwards, so her acceleration is upwards, against her motion: she keeps falling but slows down. \"Moving upwards\" mixes up the direction of the force with the direction of motion; an upward resultant first slows her fall, it does not reverse it. \"Speeding up\" ignores that the drag is now bigger than her weight, and a steady speed would need the two forces to be equal.",
           "verify": {
             "kind": "choice",
-            "truth": "upwards"
+            "truth": "moving downwards and slowing down"
           },
           "level": "Extended"
         }
@@ -790,5 +794,5 @@
     "Extended: \"Describe\" the spring experiment (Paper 5/6 style) in order: what you measure first (the unloaded length), what you change (the load), what you read each time (the new length, eye level with the pointer) and how you get the extension.",
     "Extended: \"Sketch\" a load–extension graph with both axes labelled with quantity and unit, a straight line from the origin, then a curve after the limit of proportionality."
   ],
-  "readingMinutes": 30
+  "readingMinutes": 31
 }

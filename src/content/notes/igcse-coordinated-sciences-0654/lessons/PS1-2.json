@@ -92,31 +92,27 @@
     },
     {
       "type": "check",
-      "id": "before-bleached-litmus",
-      "prompt": "Damp blue litmus paper held in a gas turns red and then white. Which gas is it?",
-      "hint": "Two things happen to the paper. Find the gas that does both.",
+      "id": "before-choose-balance",
+      "prompt": "A student will weigh potato cylinders of about 2.5 g, and expects each one's mass to change by about 0.1 g. Which balance should she use?",
+      "hint": "Check each balance's largest reading and its smallest step against the masses she will weigh.",
       "options": [
         {
-          "text": "chlorine",
+          "text": "one that reads up to 200 g, to the nearest 0.01 g",
           "correct": true
         },
         {
-          "text": "carbon dioxide",
+          "text": "one that reads up to 2000 g, to the nearest 1 g",
           "correct": false
         },
         {
-          "text": "ammonia",
-          "correct": false
-        },
-        {
-          "text": "oxygen",
+          "text": "one that reads up to 2 g, to the nearest 0.001 g",
           "correct": false
         }
       ],
-      "explain": "Chlorine is acidic and also bleaches damp litmus paper. Carbon dioxide can turn damp blue litmus red but never bleaches it, ammonia turns damp red litmus blue, and oxygen is found with a glowing splint. Revise it in {{lesson:PS1.1}}.",
+      "explain": "The first balance reaches 2.5 g, and its 0.01 g step is small next to a 0.1 g change. A 1 g step can't show a 0.1 g change at all, and a balance that stops at 2 g can't weigh a 2.5 g cylinder, however fine its step. Revise it in {{lesson:PS1.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "chlorine"
+        "truth": "one that reads up to 200 g, to the nearest 0.01 g"
       }
     }
   ],
@@ -127,12 +123,12 @@
       "blocks": [
         {
           "type": "text",
-          "text": "An investigation tests whether changing one quantity changes another. A plan begins by naming these quantities, the variables."
+          "text": "An investigation tests whether changing one factor changes something you measure. A plan begins by naming these, the variables."
         },
         {
           "type": "definition",
           "term": "independent variable",
-          "statement": "The quantity you decide to alter, choosing its values before the experiment begins.",
+          "statement": "The variable you decide to alter, choosing its values (or types, such as kinds of soil) before the experiment begins.",
           "plain": "The thing you alter on purpose."
         },
         {
@@ -147,7 +143,7 @@
         },
         {
           "type": "text",
-          "text": "Every other quantity able to change the result is a [[control-variable|control variable]], and must stay fixed. If two quantities varied at once, there would be no way to know which of them produced the difference."
+          "text": "Every other variable able to change the result is a [[control-variable|control variable]], and must stay fixed. If two quantities varied at once, there would be no way to know which of them produced the difference."
         },
         {
           "type": "text",
@@ -261,7 +257,7 @@
         },
         {
           "type": "text",
-          "text": "Where the results should rise and then fall, as an enzyme's activity does with temperature, include values beyond the turning point on both sides. Repeat each value, usually three times."
+          "text": "Where the results should rise and then fall, as an enzyme's activity does with temperature, include values beyond the turning point on both sides. If the results show the change happens between two of your values, add extra values in that gap. Repeat each value, usually three times."
         },
         {
           "type": "example",
@@ -360,7 +356,8 @@
               "much greater mean height"
             ],
             "forbids": [
-              "control variable"
+              "the control is a repeat",
+              "control is to keep the light"
             ]
           }
         },
@@ -371,15 +368,15 @@
           "hint": "A control matches the test in every way except the one factor being tested.",
           "options": [
             {
-              "text": "the same volume of hydrogen peroxide with 1 g of sand",
+              "text": "the same volume of hydrogen peroxide with the mass of sand in 1 g of the mixture",
               "correct": true
             },
             {
-              "text": "the same volume of hydrogen peroxide with nothing added",
+              "text": "the same volume of hydrogen peroxide, with nothing added to it",
               "correct": false
             },
             {
-              "text": "the same volume of water with 1 g of the mixture",
+              "text": "the same volume of water, with 1 g of the mixture added to it",
               "correct": false
             },
             {
@@ -387,10 +384,10 @@
               "correct": false
             }
           ],
-          "explain": "Sand alone matches the test in every way except catalyst X: if the mixture fizzes and the sand does not, X caused it. Nothing added leaves out the sand as well, so it can't separate the two; water in place of hydrogen peroxide removes the reactant; 2 g of the mixture still holds both.",
+          "explain": "The same volume of hydrogen peroxide with the same mass of sand as the test holds matches it in every way except catalyst X: if the mixture fizzes and the sand does not, X caused it. Nothing added leaves out the sand as well, so it can't separate the two; water in place of hydrogen peroxide removes the reactant; 2 g of the mixture still holds both.",
           "verify": {
             "kind": "choice",
-            "truth": "the same volume of hydrogen peroxide with 1 g of sand"
+            "truth": "the same volume of hydrogen peroxide with the mass of sand in 1 g of the mixture"
           }
         }
       ]
@@ -593,7 +590,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Independent variable: the quantity you change on purpose. Dependent variable: the quantity you measure. Control variables: everything else that could affect the result, each kept fixed so the test is fair."
+          "text": "Independent variable: the variable you change on purpose, a quantity or a type (such as kind of soil). Dependent variable: the quantity you measure. Control variables: every other variable that could affect the result, each kept fixed so the test is fair."
         },
         {
           "type": "fact",
@@ -605,13 +602,13 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "For an independent variable that is a number, choose at least five values, equally spaced across a wide range the apparatus can really reach, with values either side of any expected peak, and repeat each one."
+          "text": "For an independent variable that is a number, choose at least five values, equally spaced across a wide range the apparatus can really reach, with values either side of any expected peak, extra values in any gap where the results change, and repeats of each one."
         },
         {
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Control experiment: a matching set-up with the factor being tested removed or inactivated, such as boiled enzyme or no catalyst; it shows that factor caused the result. A repeat is not a control."
+          "text": "Control experiment: a matching set-up with the factor being tested removed or inactivated, such as boiled enzyme or no catalyst; it shows whether that factor caused the result. A repeat is not a control."
         },
         {
           "type": "fact",
@@ -623,7 +620,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Table: the independent variable's values in the left-hand column, then repeats and the mean, each headed quantity / unit. Call results proportional only if the graph is a straight line through the origin."
+          "text": "Table: the independent variable's values in the left-hand column, then repeats and the mean, each measured quantity headed quantity / unit. Call results proportional only if the graph is a straight line through the origin."
         },
         {
           "type": "fact",
@@ -636,16 +633,16 @@
   ],
   "mistakes": [
     "Naming a control variable with no method, such as \"same temperature\". Add how: \"all tubes in a water bath at 30 °C\".",
-    "Listing the independent variable as a control variable too. A quantity you change on purpose can't also be kept fixed.",
+    "Listing the independent variable as a control variable too. A variable you change on purpose can't also be kept fixed.",
     "Calling a repeat a control experiment. A control leaves out the factor being tested; a repeat runs the same test again.",
     "Writing \"m\" for minutes in a column heading. Use \"time / min\"; m means metres.",
     "Saying two quantities are proportional because both increase. That needs a straight line through the origin; otherwise write \"as X increases, Y increases\"."
   ],
   "examTips": [
-    "\"Identify\" a variable by naming the exact quantity, such as \"rise in temperature\", not \"the water\".",
+    "\"Identify\" a variable by naming the exact quantity or factor, such as \"rise in temperature\", not \"the water\".",
     "\"Describe\" how a variable is controlled: its value and the apparatus. If asked to explain why, say it affects the dependent variable too, so it must not vary.",
     "In a plan, answer each listed point in order, with real values and units. A list of apparatus on its own is not a method.",
     "\"Predict\" with a reason: the direction of the change, then the science behind it."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

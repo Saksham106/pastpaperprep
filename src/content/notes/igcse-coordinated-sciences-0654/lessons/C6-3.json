@@ -123,7 +123,7 @@
         },
         {
           "type": "text",
-          "text": "To decide which, look at one substance and what it turns into. If what it becomes holds more oxygen, it was oxidised. If it holds less, it was reduced."
+          "text": "To decide which, look at one substance and what it turns into. If it has taken on oxygen, it was oxidised. If it has given oxygen away, it was reduced. Count only oxygen that moves to or from another substance: a carbonate that gives off carbon dioxide ends with fewer oxygen atoms, but nothing has taken oxygen from it, so it is not reduced."
         },
         {
           "type": "example",
@@ -211,13 +211,13 @@
         {
           "type": "example",
           "id": "ex-thermite",
-          "question": "Gaps in railway lines can be welded with the thermite reaction. A mixture of aluminium powder and iron(III) oxide is lit, and molten iron runs into the gap: $\\ce{Fe2O3 + 2Al -> 2Fe + Al2O3}$. Explain why this is a redox reaction.",
+          "question": "Gaps in railway lines can be welded with the thermite reaction. A mixture of aluminium powder and iron(III) oxide is lit, and molten iron runs into the gap: $\\ce{Fe2O3 + 2Al -> 2Fe + Al2O3}$. A student writes: \"This is an oxidation, because aluminium gains oxygen.\" Explain why her answer is incomplete, and why the reaction is redox.",
           "steps": [
-            "Follow the aluminium: $\\ce{Al}$ ends up in $\\ce{Al2O3}$, so it has taken on oxygen.",
-            "Follow the iron(III) oxide: $\\ce{Fe2O3}$ ends up as $\\ce{Fe}$, so it has given its oxygen away.",
+            "Her half is right: $\\ce{Al}$ ends up in $\\ce{Al2O3}$, so it has taken on oxygen.",
+            "The missing half: $\\ce{Fe2O3}$ ends up as $\\ce{Fe}$, so it has given its oxygen away.",
             "Name both changes, then link them: they happen together."
           ],
-          "answer": "Aluminium takes oxygen from the iron(III) oxide and becomes aluminium oxide, so aluminium is oxidised. Iron(III) oxide loses its oxygen and becomes iron, so iron(III) oxide is reduced. Both changes occur together, which makes it a redox reaction.",
+          "answer": "She has described only the oxidation. Aluminium takes oxygen from the iron(III) oxide and becomes aluminium oxide, so aluminium is oxidised. Iron(III) oxide loses its oxygen and becomes iron, so iron(III) oxide is reduced. Both changes occur together, which makes it a redox reaction.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -248,31 +248,31 @@
         },
         {
           "type": "check",
-          "id": "check-two-oxides",
-          "prompt": "Nitrogen dioxide and sulfur dioxide react: $\\ce{NO2 + SO2 -> NO + SO3}$. Both reactants are oxides. Which substance is reduced?",
-          "hint": "Follow each reactant to the product it becomes, and compare their oxygen.",
+          "id": "check-so2-reduced",
+          "prompt": "In which reaction is sulfur dioxide reduced?",
+          "hint": "Follow the sulfur dioxide to what it becomes, and compare their oxygen.",
           "options": [
             {
-              "text": "nitrogen dioxide",
+              "text": "sulfur dioxide + hydrogen sulfide → sulfur + water",
               "correct": true
             },
             {
-              "text": "sulfur dioxide",
+              "text": "sulfur dioxide + nitrogen dioxide → sulfur trioxide + nitrogen monoxide",
               "correct": false
             },
             {
-              "text": "nitrogen monoxide",
+              "text": "sulfur dioxide + oxygen → sulfur trioxide",
               "correct": false
             },
             {
-              "text": "sulfur trioxide",
+              "text": "sulfur + oxygen → sulfur dioxide",
               "correct": false
             }
           ],
-          "explain": "Nitrogen dioxide has two oxygen atoms and becomes nitrogen monoxide, with one, so it is reduced. Sulfur dioxide takes that oxygen to become sulfur trioxide, so it is oxidised; choosing it swaps the two definitions. Nitrogen monoxide and sulfur trioxide are products, not the reactants that change.",
+          "explain": "With hydrogen sulfide, sulfur dioxide gives its oxygen to the hydrogen and is left as sulfur, so it is reduced. With nitrogen dioxide it takes oxygen and becomes sulfur trioxide: it is oxidised, while the nitrogen dioxide is reduced. With oxygen it is oxidised too. In the last reaction sulfur dioxide is a product, not a reactant: it is the sulfur that changes.",
           "verify": {
             "kind": "choice",
-            "truth": "nitrogen dioxide"
+            "truth": "sulfur dioxide + hydrogen sulfide → sulfur + water"
           }
         },
         {
@@ -429,7 +429,7 @@
         },
         {
           "type": "text",
-          "text": "You read oxidation numbers from names; the syllabus does not ask you to work them out. When iron(II) becomes iron(III), the number rises from $+2$ to $+3$. Each $\\ce{Fe^2+}$ ion has lost one electron, so it is oxidised."
+          "text": "You read oxidation numbers from names (an uncombined element, such as iron metal, is $0$); the syllabus does not ask you to work them out. When iron(II) becomes iron(III), the number rises from $+2$ to $+3$. Each $\\ce{Fe^2+}$ ion has lost one electron, so it is oxidised."
         },
         {
           "type": "text",
@@ -438,7 +438,7 @@
         {
           "type": "example",
           "id": "ex-iron-chlorine",
-          "question": "Hot iron wool is lowered into a gas jar of chlorine. It glows, and brown iron(III) chloride forms, made of $\\ce{Fe^3+}$ and $\\ce{Cl-}$ ions: $\\ce{2Fe(s) + 3Cl2(g) -> 2FeCl3(s)}$. No oxygen takes part. Use electrons to explain why the reaction is still redox.",
+          "question": "Hot iron wool is lowered into a gas jar of chlorine. It glows, and brown iron(III) chloride forms, made of $\\ce{Fe^3+}$ and $\\ce{Cl-}$ ions: $\\ce{2Fe(s) + 3Cl2(g) -> 2FeCl3(s)}$. No oxygen takes part, so a student says this cannot be a redox reaction. Use electrons to show that she is wrong.",
           "steps": [
             "Iron atoms become $\\ce{Fe^3+}$ ions, so each iron atom gives away three electrons. The name iron(III) shows this: the oxidation number rises from $0$ in the metal to $+3$.",
             "Each $\\ce{Cl2}$ molecule becomes two $\\ce{Cl-}$ ions, so each chlorine atom takes one electron.",
@@ -569,5 +569,5 @@
     "To \"Define\" a redox reaction, include the timing: oxidation and reduction happen simultaneously. \"A reaction with oxygen\" does not define it.",
     "Extended: for \"Explain in terms of electrons\", say which species loses electrons and which gains them, then name each change. An answer that only talks about oxygen does not answer the question."
   ],
-  "readingMinutes": 20
+  "readingMinutes": 21
 }

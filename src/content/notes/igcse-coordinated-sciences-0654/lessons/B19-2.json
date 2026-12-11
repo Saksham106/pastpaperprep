@@ -180,9 +180,9 @@
         },
         {
           "type": "check",
-          "id": "check-cold-lake-fish",
-          "prompt": "A fish lives only in one cold, deep lake inside a national park. Fishing is banned there, the shore is left wild and no waste enters the water. Over 30 years the lake warmed by $2\\ ^\\circ\\text{C}$, and the fish's numbers crashed. Which cause of endangerment is this?",
-          "hint": "Check each option against what the question says people did, and did not do, at the lake.",
+          "id": "check-seabird-chicks",
+          "prompt": "A seabird nests only on one small island, which is a protected reserve. Nobody hunts the birds, no fishing boats work the nearby sea and no waste reaches the island. Over 25 years the sea around it warmed, the small fish the birds feed to their chicks moved to cooler water further north, and fewer chicks now survive. Which cause of endangerment is this?",
+          "hint": "Check each option against what the question says people did, and did not do, to the island and the sea.",
           "options": [
             {
               "text": "climate change",
@@ -201,7 +201,7 @@
               "correct": false
             }
           ],
-          "explain": "Nothing is caught, the shore is untouched and no waste goes in: what changed is the temperature of the water, which is climate change. Pollution is tempting because the water changed, but nothing was added to it. Habitat destruction would need the lake or its shore to be damaged, and overharvesting would need fish to be caught.",
+          "explain": "The island is untouched, nothing is caught and no waste goes in: what changed is the temperature of the sea, which moved the chicks' food away. That is climate change. Overharvesting is tempting because the fish are gone, but nobody caught them. Pollution would need something added to the sea, and habitat destruction would need the island to be damaged.",
           "verify": {
             "kind": "choice",
             "truth": "climate change"
@@ -235,6 +235,35 @@
             "kind": "choice",
             "truth": "it falls by about 8"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-orchid-collectors",
+          "prompt": "A rare orchid grows in a meadow that is left untouched. Each year collectors dig up wild plants to sell, and they take more plants than grow from the orchid's seeds. Which cause of endangerment is this?",
+          "hint": "Decide whether organisms are killed, taken from the wild or harmed through their surroundings, and how fast they are replaced.",
+          "options": [
+            {
+              "text": "overharvesting",
+              "correct": true
+            },
+            {
+              "text": "hunting",
+              "correct": false
+            },
+            {
+              "text": "habitat destruction",
+              "correct": false
+            },
+            {
+              "text": "introduced species",
+              "correct": false
+            }
+          ],
+          "explain": "Plants are taken from the wild faster than the species replaces them, which is overharvesting. Hunting is killing wild animals, not collecting plants. The meadow is left as it was, so its habitat isn't destroyed, and the collectors are people, not a species brought in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "overharvesting"
+          }
         }
       ]
     },
@@ -244,7 +273,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Conservation means acting to keep a species alive and its numbers rising. You need four methods."
+          "text": "Conservation means acting to keep a species alive and its numbers rising. The syllabus lists four methods."
         },
         {
           "type": "text",
@@ -264,7 +293,7 @@
         },
         {
           "type": "text",
-          "text": "(d) Seed banks. A rare plant's seeds are collected, dried and kept cold, which keeps them alive for decades. If the wild plants are lost, the stored seeds can be sown to grow the species again. A seed bank only works for plants."
+          "text": "(d) Seed banks. A rare plant's seeds are collected, dried and kept cold, which keeps them alive for decades. If the wild plants are lost, the stored seeds can be sown to grow the species again."
         },
         {
           "type": "example",
@@ -326,31 +355,31 @@
         },
         {
           "type": "check",
-          "id": "check-beetle-methods",
-          "prompt": "A rare beetle lives only on one heath. Which conservation method could not be used for this beetle?",
-          "hint": "Think about what each method stores, breeds or protects, and whether that fits a beetle.",
+          "id": "check-dam-valley-plant",
+          "prompt": "A rare plant grows in only one valley. A dam will soon flood the whole valley. Which plan could keep the species alive?",
+          "hint": "For each plan, ask whether it still works once the valley is under water.",
           "options": [
             {
-              "text": "storing it in a seed bank",
+              "text": "collect its seeds now, dry them and store them cold",
               "correct": true
             },
             {
-              "text": "breeding it in captivity",
+              "text": "make the valley a nature reserve",
               "correct": false
             },
             {
-              "text": "making the heath a reserve",
+              "text": "set up a captive breeding programme in a zoo",
               "correct": false
             },
             {
-              "text": "counting it every summer",
+              "text": "count the plants in the valley every year",
               "correct": false
             }
           ],
-          "explain": "A seed bank stores plant seeds, so it can't keep a beetle. Insects can be bred in captivity and released, the heath can be protected as a reserve, and yearly counts monitor the beetle.",
+          "explain": "Stored seeds stay alive for decades, so the species can be sown again in a new site after the valley floods: a seed bank. A reserve protects land from clearing and pollution, but not from the water. Captive breeding programmes are for animals. Counting the plants records the loss without stopping it.",
           "verify": {
             "kind": "choice",
-            "truth": "storing it in a seed bank"
+            "truth": "collect its seeds now, dry them and store them cold"
           }
         },
         {
@@ -396,7 +425,7 @@
         },
         {
           "type": "fact",
-          "text": "Organisms become endangered or extinct through habitat destruction, climate change, hunting, pollution, overharvesting and introduced species. Each one kills individuals or cuts the number of young.",
+          "text": "Organisms become endangered or extinct through habitat destruction, climate change, hunting, pollution, overharvesting and introduced species. Each one kills or removes individuals, or cuts the number of young.",
           "tag": "learn",
           "cheatSheet": true
         },
@@ -417,9 +446,9 @@
     "Stopping at \"breed them in a zoo\". A captive breeding programme raises wild numbers only when the young are released into protected habitat."
   ],
   "examTips": [
-    "Explain why a species is endangered: take each cause the question describes and show how it adds deaths or cuts births.",
+    "Explain why a species is endangered: take each cause the question describes and show how it kills or removes individuals, or cuts births.",
     "Describe how to conserve a species: give a different method for each mark, each with its effect on numbers, as in \"free captive-bred young in a protected area\".",
     "In a Paper 1/2 grid of conservation methods, decide for each method on its own whether it suits the organism, plant or animal, before you pick a row."
   ],
-  "readingMinutes": 15
+  "readingMinutes": 16
 }

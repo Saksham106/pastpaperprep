@@ -305,17 +305,17 @@
         {
           "type": "example",
           "id": "ex-sweet-potato-percent",
-          "question": "A sweet potato cylinder weighs $2.65\\ \\text{g}$. It spends 40 minutes in a $300\\ \\text{g/dm}^3$ sucrose solution and then weighs $2.21\\ \\text{g}$. Calculate its percentage change in mass, to 1 decimal place.",
+          "question": "Three cylinders cut from one sweet potato spend 40 minutes in the same $300\\ \\text{g/dm}^3$ sucrose solution. $\\begin{array}{c|c|c} \\text{cylinder} & \\text{starting mass / g} & \\text{final mass / g} \\\\ \\hline 1 & 2.65 & 2.21 \\\\ 2 & 4.00 & 3.40 \\\\ 3 & 2.00 & 1.64 \\end{array}$ Calculate the mean percentage change in mass, to 1 decimal place.",
           "steps": [
-            "Find the change, final minus starting: $2.21 - 2.65 = -0.44\\ \\text{g}$. The minus sign shows a loss.",
-            "Divide the change by the starting mass, then $\\times 100$: $\\frac{-0.44}{2.65} \\times 100 = -16.603\\ldots$",
-            "Round to 1 decimal place and keep the sign. The cylinder lost water by osmosis, because the solution was more concentrated than its cells."
+            "Work out each cylinder's percentage change, dividing its change by its own starting mass: $\\frac{2.21 - 2.65}{2.65} \\times 100 = -16.60\\%$, $\\frac{3.40 - 4.00}{4.00} \\times 100 = -15.00\\%$ and $\\frac{1.64 - 2.00}{2.00} \\times 100 = -18.00\\%$. The minus signs show losses.",
+            "Add the three and divide by 3: $\\frac{(-16.60) + (-15.00) + (-18.00)}{3} = -16.53\\ldots$",
+            "Round to 1 decimal place and keep the sign. Averaging the masses first ($8.65\\ \\text{g}$ to $7.25\\ \\text{g}$, $-16.2\\%$) lets the heaviest cylinder count for more, so find each percentage first. All three lost water by osmosis, because the solution was more concentrated than their cells."
           ],
-          "answer": "$\\text{percentage change} \\approx -16.6\\%$",
+          "answer": "$\\text{mean percentage change} \\approx -16.5\\%$",
           "video": null,
           "verify": {
             "kind": "rounded",
-            "truth": "(2.21-2.65)/2.65*100",
+            "truth": "((2.21-2.65)/2.65+(3.40-4.00)/4.00+(1.64-2.00)/2.00)/3*100",
             "dp": 1,
             "unit": "%"
           }
@@ -373,17 +373,17 @@
         },
         {
           "type": "check",
-          "id": "check-radish-no-change",
-          "prompt": "Read from the graph the concentration of sucrose solution, in g/dm³, at which the radish cylinders would not change in mass.",
-          "hint": "Find where the plotted line cuts 0%, then read straight down to the x-axis.",
+          "id": "check-radish-unknown",
+          "prompt": "A fresh radish cylinder is left for 1 hour in a sucrose solution of unknown concentration and loses 5% of its mass. Estimate from the graph the sucrose concentration of that solution, in g/dm³.",
+          "hint": "Find the change on the vertical axis, go across to the line, then read straight down.",
           "answer": {
-            "value": 133,
+            "value": 180,
             "tolerance": 5
           },
-          "explain": "The line cuts 0% about two-thirds of the way from 100 to 150, at about $133$ g/dm³; readings from $128$ to $138$ (half a small square either side) are accepted. Here water enters and leaves the cells equally, because the solution is as concentrated as the cell contents.",
+          "explain": "−5% lies between the crosses at 150 g/dm³ (−2%) and 200 g/dm³ (−7%), three-fifths of the way along, so the line reaches it at about $180$ g/dm³; readings from $175$ to $185$ (half a small square either side) are accepted. Reading +5% instead gives about $92$ g/dm³, where the cylinders gained mass. The same method at 0% gives about $133$ g/dm³: the solution as concentrated as the cell contents, where water enters and leaves the cells equally.",
           "verify": {
             "kind": "numeric",
-            "truth": "100+50*4/6",
+            "truth": "150+50*3/5",
             "dp": 0,
             "reading": true,
             "maxTolerance": 5
@@ -437,7 +437,7 @@
               "correct": false
             }
           ],
-          "explain": "Water leaves the discs when the solution's water potential is below the cells', and D removed the most water, so D's is lowest. Choosing A treats water potential like solute concentration: A, the most dilute, has the highest. C removed less water than D, so its water potential lies between the cells' and D's.",
+          "explain": "Water leaves the discs when the solution's water potential is below the cells', and D removed the most water, so D's is lowest. Choosing A treats water potential like solute concentration: A, the most dilute, has the highest. B gave water to the discs, so its water potential was above the cells'. C removed less water than D, so its water potential lies between the cells' and D's.",
           "verify": {
             "kind": "choice",
             "truth": "solution D"
@@ -512,27 +512,31 @@
         },
         {
           "type": "check",
-          "id": "check-pondweed-slight-loss",
-          "prompt": "Pondweed leaf cells are mounted in a sucrose solution whose water potential is only slightly lower than that of their contents, so they lose just a little water. Which term describes the cells twenty minutes later?",
-          "hint": "Match how much water the cells have lost with what each term says about the vacuole, the membrane and the wall.",
+          "id": "check-pondweed-term",
+          "prompt": "Pondweed leaf cells are mounted in a sucrose solution and viewed twenty minutes later. Each vacuole is smaller than at the start, but every cell membrane still lies against its cell wall. A student labels the cells plasmolysed. Which is the correct term, and why?",
+          "hint": "Decide which way water moved, then which feature tells the two water-loss states apart.",
           "options": [
             {
-              "text": "flaccid",
+              "text": "flaccid, as the membrane stays against the wall",
               "correct": true
             },
             {
-              "text": "plasmolysed",
+              "text": "plasmolysed, as each vacuole has shrunk",
               "correct": false
             },
             {
-              "text": "turgid",
+              "text": "turgid, as the membrane still presses on the wall",
+              "correct": false
+            },
+            {
+              "text": "flaccid, as the cells have taken in some water",
               "correct": false
             }
           ],
-          "explain": "A small loss shrinks the vacuole and lowers turgor pressure, but the membrane still touches the wall: the cells are flaccid. Plasmolysis needs a larger loss, enough to pull the membrane and cytoplasm away from the wall. Turgid cells have taken water in, the opposite direction.",
+          "explain": "A smaller vacuole means the cells lost water, so they are not turgid and took no water in. A shrunken vacuole comes with both flaccid and plasmolysed cells, which is the student's slip; plasmolysis needs the membrane and cytoplasm pulled away from the wall. Here the membrane still touches the wall, so the cells are flaccid. Turgid cells press on the wall because their vacuoles are full.",
           "verify": {
             "kind": "choice",
-            "truth": "flaccid"
+            "truth": "flaccid, as the membrane stays against the wall"
           }
         }
       ]
@@ -585,7 +589,7 @@
         },
         {
           "type": "text",
-          "text": "Animal cells have no cell wall to resist swelling. So the body holds the water potential of the blood plasma, and of the liquid bathing its cells, near the cells' own value. The cells then neither swell and burst nor shrink."
+          "text": "Animal cells have no cell wall to resist swelling. So the body normally holds the water potential of the blood plasma, and of the liquid bathing its cells, near the cells' own value. The cells then neither swell and burst nor shrink."
         },
         {
           "type": "check",
@@ -656,7 +660,7 @@
         },
         {
           "type": "fact",
-          "text": "Root hair cells gain water by osmosis as long as the soil water's water potential stays above their cell sap's. Body fluids are held near the water potential of body cells, so animal cells neither swell and burst nor shrink.",
+          "text": "Root hair cells gain water by osmosis as long as the soil water's water potential stays above their cell sap's. Body fluids are normally held near the water potential of body cells, so animal cells neither swell and burst nor shrink.",
           "tag": "learn",
           "cheatSheet": true,
           "level": "Extended"
@@ -677,5 +681,5 @@
     "When you \"Describe\" a results graph, give the trend with values and units: where the tissue gained mass, where it lost mass, and the concentration where the line crosses zero.",
     "Extended: when a Paper 4 question asks for water potential, write \"from a higher to a lower water potential\", not \"from more water to less water\", and say whether the cell is turgid, flaccid or plasmolysed."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

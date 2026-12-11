@@ -350,17 +350,17 @@
         {
           "type": "example",
           "id": "ex-care-home-gums",
-          "question": "An elderly man living alone eats only white bread, biscuits, tinned meat and tea for several months. His gums begin to bleed, and a cut on his hand will not heal. Suggest which deficiency disease he has, state its cause, and suggest two foods he should add to his diet.",
+          "question": "An elderly man living alone eats only white bread, biscuits, tinned meat and tea for several months. His gums begin to bleed, and a cut on his hand will not heal. His daughter thinks his bones are weak and that he should drink more milk. Explain why milk is not the answer: name the deficiency disease he has and its cause, and suggest two foods he should add instead.",
           "steps": [
-            "Match the signs (bleeding gums, slow healing) to a deficiency disease.",
-            "State the nutrient whose lack causes it.",
+            "Match the signs (bleeding gums, slow healing) to a deficiency disease. Do they point to the bones?",
+            "State the nutrient whose lack causes it, and ask whether milk is a rich source of it.",
             "Check his diet for that nutrient, then name two rich sources."
           ],
-          "answer": "He has scurvy. It is caused by a lack of vitamin C in the diet. His diet contains no fruit or vegetables, which supply vitamin C. He should add citrus fruits, such as oranges, and fresh vegetables, such as broccoli.",
+          "answer": "Bleeding gums and slow healing are signs of scurvy, not of weak bones, so the calcium in milk will not help. Scurvy is caused by a lack of vitamin C in the diet. Milk contains very little vitamin C, and his diet has no fruit or vegetables, which supply it. He should add citrus fruits, such as oranges, and fresh vegetables, such as broccoli.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "scurvy; lack of vitamin C; no fruit or vegetables; add oranges and broccoli",
+            "truth": "scurvy, not weak bones, so milk won't help; lack of vitamin C; milk and his diet lack it; add oranges and broccoli",
             "requires": [
               "scurvy",
               "lack of vitamin c",
@@ -407,6 +407,35 @@
           "verify": {
             "kind": "choice",
             "truth": "group B, because their skin makes less vitamin D"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-altitude-iron",
+          "prompt": "At high altitude, each breath brings in less oxygen. Over a few weeks, mountaineers living there make extra red blood cells, so their blood can carry more oxygen. Which nutrient must their diet supply more of for this?",
+          "hint": "Work out which substance in red blood cells carries the oxygen, then match it to the nutrient it is made from.",
+          "options": [
+            {
+              "text": "iron",
+              "correct": true
+            },
+            {
+              "text": "calcium",
+              "correct": false
+            },
+            {
+              "text": "carbohydrate",
+              "correct": false
+            },
+            {
+              "text": "fat",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen is carried by haemoglobin, and iron is needed to make it, so more red blood cells need more iron. Calcium is the other mineral ion on the course, but it hardens bones and teeth. Carbohydrate gives energy for climbing and fat keeps body heat in, but neither is used to make haemoglobin.",
+          "verify": {
+            "kind": "choice",
+            "truth": "iron"
           }
         },
         {
@@ -510,5 +539,5 @@
     "\"Describe the importance\" of a nutrient by saying what the body does with it: iron makes haemoglobin, which carries oxygen.",
     "\"Describe\" a balanced diet with two parts: all the components, and each in the correct amount for the person's needs."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

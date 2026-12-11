@@ -6,7 +6,7 @@
   "title": "Pressure",
   "level": "Core",
   "topic": 32,
-  "summary": "[[pressure|Pressure]] tells you how hard a [[force|force]] presses on each square metre (or square centimetre) of a surface: $p = \\frac{F}{A}$. A bigger force raises the pressure; spreading the same force over a bigger area lowers it. That is why a rescuer lies flat on thin ice, and why an axe edge is ground thin.",
+  "summary": "[[pressure|Pressure]] tells you how hard a [[force|force]] presses on each square metre (or square centimetre) of a surface: $p = \\frac{F}{A}$. A bigger force raises the pressure; spreading the same force over a bigger area lowers it. That is why a stiletto heel can dent a floor that a heavier person's flat shoes leave unmarked, and why an axe edge is ground thin.",
   "goals": [
     {
       "text": "Define pressure as the force acting on each unit of area, measured in Pa (N/m²) or N/cm².",
@@ -89,7 +89,7 @@
           "correct": false
         },
         {
-          "text": "$1000$",
+          "text": "$200$",
           "correct": false
         },
         {
@@ -97,7 +97,7 @@
           "correct": false
         }
       ],
-      "explain": "$100 \\times 100 = 10\\,000$, so $1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2$. Using $100$ forgets that both sides change, and $1\\,000\\,000$ is the number of cm³ in a m³.",
+      "explain": "$100 \\times 100 = 10\\,000$, so $1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2$. Using $100$ forgets that both sides change, $200$ adds the two sides instead of multiplying them, and $1\\,000\\,000$ is the number of cm³ in a m³.",
       "verify": {
         "kind": "exact",
         "truth": "100*100"
@@ -263,40 +263,43 @@
         },
         {
           "type": "example",
-          "id": "ex-ice-rescue",
-          "question": "A dog has fallen through thin ice on a pond. A rescuer does not walk out to it. She lies flat on a long ladder laid across the ice and crawls along it. Explain why this makes the ice less likely to break under her.",
+          "id": "ex-stiletto-floor",
+          "question": "A woman of weight $550\\ \\text{N}$ walks across a wooden floor in stiletto heels and leaves small dents. A man of weight $850\\ \\text{N}$ walks across the same floor in flat trainers and leaves none. Explain why the lighter person dents the floor.",
           "steps": [
-            "Name the quantity that doesn't change: her weight, so the force pressing on the ice.",
-            "Name the quantity that does change: the area that force acts on.",
-            "Link them with $p = \\frac{F}{A}$, then give the effect on the ice."
+            "Compare the forces: who presses on the floor harder?",
+            "Compare the areas those forces act on.",
+            "Use $p = \\frac{F}{A}$ to decide which change wins, and what that does to the floor."
           ],
-          "answer": "Her weight is the same whether she walks or lies on the ladder, so the force on the ice is the same. Lying on the ladder spreads this force over a much larger area than her two feet. Pressure is force per unit area, so the pressure on the ice is much smaller. The ice is less likely to break.",
+          "answer": "The man is heavier, so he presses on the floor with the bigger force. But a stiletto heel touches the floor over a tiny area, while a flat trainer sole spreads the force over a much larger area. Pressure is force per unit area, so the tiny area under her heel gives a greater pressure than under his shoes, even though her force is smaller. The wood dents where the pressure is high enough.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "same weight so same force; ladder spreads it over a larger area; pressure is force per unit area so it is smaller; ice less likely to break",
+            "truth": "man has the bigger force; heel has a tiny area, trainer a much larger one; pressure is force per unit area, so the pressure under the heel is greater; high pressure dents the wood",
             "requires": [
               [
-                "weight is the same",
-                "same weight",
-                "force on the ice is the same"
+                "bigger force",
+                "greater force",
+                "larger force"
               ],
               [
-                "larger area",
-                "bigger area",
-                "greater area"
+                "tiny area",
+                "small area",
+                "smaller area"
               ],
               [
-                "pressure on the ice is much smaller",
-                "pressure is smaller",
-                "smaller pressure",
-                "lower pressure"
+                "force per unit area"
+              ],
+              [
+                "greater pressure",
+                "higher pressure",
+                "bigger pressure",
+                "larger pressure"
               ]
             ],
             "forbids": [
-              "makes her lighter",
-              "smaller force",
-              "less weight"
+              "she is heavier",
+              "her weight is greater",
+              "smaller pressure under her heel"
             ]
           }
         },
@@ -361,27 +364,18 @@
         },
         {
           "type": "check",
-          "id": "check-high-pressure-design",
-          "prompt": "A gardener pushes a fork into hard soil with the same force each time. Why do pointed prongs go in more easily than blunt, flat-ended ones?",
-          "hint": "Decide which of $F$ and $A$ the points change, then use $p = \\frac{F}{A}$.",
-          "options": [
-            {
-              "text": "the same force acts on a smaller area, so the pressure is greater",
-              "correct": true
-            },
-            {
-              "text": "the points make the force greater, so the pressure is greater",
-              "correct": false
-            },
-            {
-              "text": "the same force acts on a smaller area, so the pressure is smaller",
-              "correct": false
-            }
-          ],
-          "explain": "The push is the same, but the points put it onto a much smaller area of soil, so $p = \\frac{F}{A}$ is greater and the soil gives way. The points can't change the force: the gardener's push sets it. Dividing the same force by a smaller area gives a bigger pressure, not a smaller one.",
+          "id": "check-drawing-pin",
+          "prompt": "A thumb pushes a drawing pin into a cork board with a force of $20\\ \\text{N}$. The pin's flat head has an area of $1.0\\ \\text{cm}^2$, and its point an area of $0.010\\ \\text{cm}^2$. The pin passes the whole force on to the board. How many times greater is the pressure under the point than the pressure on the thumb?",
+          "hint": "Write $p = \\frac{F}{A}$ for each end of the pin, then divide one pressure by the other.",
+          "answer": {
+            "value": 100,
+            "tolerance": 0
+          },
+          "explain": "On the thumb: $p = \\frac{20}{1.0} = 20\\ \\text{N/cm}^2$. Under the point: $p = \\frac{20}{0.010} = 2000\\ \\text{N/cm}^2$. So the point's pressure is $\\frac{2000}{20} = 100$ times greater, which is why the point goes in and the thumb is unhurt. Answering $0.01$ puts the ratio the wrong way up.",
           "verify": {
-            "kind": "choice",
-            "truth": "the same force acts on a smaller area, so the pressure is greater"
+            "kind": "numeric",
+            "truth": "(20/0.010)/(20/1.0)",
+            "dp": 0
           }
         }
       ]

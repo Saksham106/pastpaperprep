@@ -173,31 +173,31 @@
         },
         {
           "type": "check",
-          "id": "check-keratin-gene",
-          "prompt": "Keratin is the protein that hair is made from. Which is the best description of the keratin gene?",
-          "hint": "Use the definition of a gene: what it is made of, then what it codes for.",
+          "id": "check-haemoglobin-chain",
+          "prompt": "Haemoglobin is the protein in red blood cells that carries oxygen. One form of the haemoglobin gene gives red blood cells that carry less oxygen than usual. Which chain runs from cause to effect in the right order?",
+          "hint": "Start from what a gene is made of, then follow what its code is for and what that product does.",
           "options": [
             {
-              "text": "a length of DNA that codes for keratin",
+              "text": "the gene's DNA, then haemoglobin, then how much oxygen the cells carry",
               "correct": true
             },
             {
-              "text": "a length of DNA that codes for hair",
+              "text": "haemoglobin, then the gene's DNA, then how much oxygen the cells carry",
               "correct": false
             },
             {
-              "text": "a chain of amino acids that forms keratin",
+              "text": "the gene's DNA, then how much oxygen the cells carry, then haemoglobin",
               "correct": false
             },
             {
-              "text": "a whole chromosome that codes for keratin",
+              "text": "how much oxygen the cells carry, then the gene's DNA, then haemoglobin",
               "correct": false
             }
           ],
-          "explain": "A gene is a length of DNA coding for one protein, here keratin. \"Codes for hair\" is the tempting slip: hair is the feature, and the gene only codes for the protein that builds it. A chain of amino acids is the keratin itself, and a chromosome carries many genes, not one.",
+          "explain": "The gene is a length of DNA, and its code is for a protein, haemoglobin; the haemoglobin then sets how much oxygen the cells carry, which is the feature. Putting the feature straight after the DNA is the slip of saying a gene codes for a feature. Haemoglobin can't come first, because proteins don't code for genes, and the amount of oxygen carried can't change the DNA that caused it.",
           "verify": {
             "kind": "choice",
-            "truth": "a length of DNA that codes for keratin"
+            "truth": "the gene's DNA, then haemoglobin, then how much oxygen the cells carry"
           }
         },
         {
@@ -336,8 +336,9 @@
         {
           "type": "example",
           "id": "ex-sex-percentage",
-          "question": "Draw a genetic diagram for the sex chromosomes of a mother and a father, and state the percentage of their children expected to be male. [3]",
+          "question": "A student draws this Punnett square for the sex chromosomes of a mother and a father: $\\begin{array}{c|cc} & \\text{X} & \\text{Y} \\\\ \\hline \\text{X} & \\text{XX} & \\text{XY} \\\\ \\text{Y} & \\text{XY} & \\text{YY} \\end{array}$ Explain the mistake, draw a correct genetic diagram, and state the percentage of the couple's children expected to be male. [4]",
           "steps": [
+            "Mistake: the student gave the mother a Y gamete. She is $\\text{XX}$, so she has no Y to pass on, and a $\\text{YY}$ child can't arise.",
             "Parents: mother $\\text{XX}$, father $\\text{XY}$.",
             "Gametes: the mother's eggs are all $\\text{X}$; the father's sperm are $\\text{X}$ or $\\text{Y}$, in equal numbers.",
             "Punnett square, eggs along the top and sperm down the side: $\\begin{array}{c|cc} & \\text{X} & \\text{X} \\\\ \\hline \\text{X} & \\text{XX} & \\text{XX} \\\\ \\text{Y} & \\text{XY} & \\text{XY} \\end{array}$",
@@ -628,5 +629,5 @@
     "To \"Describe\" how sex is inherited, give each parent's sex chromosomes, the gametes (every egg X; sperm X or Y, half each), and say an X sperm gives a girl (XX) and a Y sperm a boy (XY).",
     "Extended: to \"Describe\" a haploid or diploid nucleus, use the word \"set\": one set for haploid, two sets (a pair of each type) for diploid."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 24
 }

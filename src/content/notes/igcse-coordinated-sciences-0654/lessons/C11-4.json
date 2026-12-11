@@ -123,13 +123,14 @@
         {
           "type": "example",
           "id": "ex-butane-label",
-          "question": "A safety data sheet for camping-stove fuel describes butane, $\\ce{C4H10}$, as \"a saturated hydrocarbon\". Explain what each of the two words tells you about butane's molecules, and state the type of bonding in them.",
+          "question": "A safety data sheet for camping-stove fuel describes butane, $\\ce{C4H10}$, as \"a saturated hydrocarbon\". A student says the two words mean the same thing: that butane is made of carbon and hydrogen only. Explain why the student is wrong, and state the type of bonding in butane.",
           "steps": [
-            "Split the phrase: one word is about which elements are present, the other is about the bonds between the carbon atoms.",
-            "Hydrocarbon: the molecules contain carbon and hydrogen atoms and nothing else.",
-            "Saturated: butane is an alkane, so its carbon–carbon bonds are all single. Its C–H bonds are single too, so every bond is one shared pair of electrons."
+            "Test the student's meaning against each word in turn: it fits one word, so find what the other one adds.",
+            "Hydrocarbon is about which elements are present: carbon and hydrogen atoms and nothing else.",
+            "Saturated is about the bonds between the carbon atoms. Ethene, $\\ce{C2H4}$, is made of carbon and hydrogen only, yet it is not saturated, so the words can't mean the same.",
+            "Butane is an alkane, so its carbon–carbon bonds are all single. Its C–H bonds are single too, so every bond is one shared pair of electrons."
           ],
-          "answer": "\"Hydrocarbon\" tells you that butane's molecules contain carbon and hydrogen atoms only. \"Saturated\" tells you that every carbon–carbon bond in them is a single bond. The bonding is single covalent: every bond, C–C and C–H, is one shared pair of electrons.",
+          "answer": "The student has described only \"hydrocarbon\": butane's molecules contain carbon and hydrogen atoms only. \"Saturated\" says something else: every carbon–carbon bond in them is a single bond. Ethene is a hydrocarbon that is not saturated, so the two words are not the same. The bonding is single covalent: every bond, C–C and C–H, is one shared pair of electrons.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -152,31 +153,31 @@
         },
         {
           "type": "check",
-          "id": "check-dodecane-hydrogens",
-          "prompt": "Dodecane is one of the alkanes in diesel oil. Its molecule is an unbranched chain of 12 carbon atoms. What is the total number of hydrogen atoms in one dodecane molecule?",
-          "hint": "Treat the end carbons and the middle carbons separately, then add up.",
+          "id": "check-dodecane-carbons",
+          "prompt": "An unbranched alkane in diesel oil has 26 hydrogen atoms in each molecule. How many carbon atoms does each molecule have?",
+          "hint": "Take off the hydrogens on the two end carbons first, then share the rest between the middle carbons.",
           "options": [
             {
-              "text": "$26$",
+              "text": "$12$",
               "correct": true
+            },
+            {
+              "text": "$13$",
+              "correct": false
+            },
+            {
+              "text": "$10$",
+              "correct": false
             },
             {
               "text": "$24$",
               "correct": false
-            },
-            {
-              "text": "$48$",
-              "correct": false
-            },
-            {
-              "text": "$36$",
-              "correct": false
             }
           ],
-          "explain": "The 2 end carbons carry 3 hydrogens each and the 10 middle carbons carry 2 each: $2 \\times 3 + 10 \\times 2 = 26$. 24 gives every carbon two and misses the extra hydrogen at each end. 48 gives every carbon four, ignoring its bonds to other carbons, and 36 gives every carbon three.",
+          "explain": "The 2 end carbons carry 3 hydrogens each, which uses 6. The other $26 - 6 = 20$ sit on middle carbons, 2 each, so there are 10 middle carbons: $10 + 2 = 12$. 13 gives every carbon two hydrogens; 10 counts only the middle carbons; 24 takes away the 2 extra end hydrogens but forgets to halve.",
           "verify": {
             "kind": "exact",
-            "truth": "2*3+10*2"
+            "truth": "(26-2*3)/2+2"
           }
         }
       ]
@@ -343,7 +344,7 @@
         },
         {
           "type": "fact",
-          "text": "Alkanes react with very little: dilute acids, alkalis and aqueous bromine (which stays orange) leave them unchanged. The exception is burning, which is why alkanes are used as fuels.",
+          "text": "Alkanes react with very little: dilute acids, alkalis and aqueous bromine (which stays orange) leave them unchanged. The main exception is burning, which is why alkanes are used as fuels.",
           "tag": "learn",
           "cheatSheet": true
         },

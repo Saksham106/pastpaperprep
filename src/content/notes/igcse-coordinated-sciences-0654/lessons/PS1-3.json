@@ -351,51 +351,55 @@
         {
           "type": "check",
           "id": "check-melt-heading",
-          "prompt": "A student times how long ice cubes take to melt in water at four temperatures, reading a clock in minutes. Which heading should the time column of her table have?",
-          "hint": "Check each option against the heading rules above.",
+          "prompt": "A student records the starting and final temperatures of water in a cup, then works out how much the temperature went up in a third column. Which heading should that third column have?",
+          "hint": "Read each heading as a description of the numbers that will sit below it.",
           "options": [
             {
-              "text": "melting time / min",
+              "text": "rise in temperature / °C",
               "correct": true
             },
             {
-              "text": "melting time / m",
+              "text": "temperature / °C",
               "correct": false
             },
             {
-              "text": "melting time, with min after each value",
+              "text": "°C / rise in temperature",
+              "correct": false
+            },
+            {
+              "text": "rise in temperature, with °C after each value",
               "correct": false
             }
           ],
-          "explain": "The unit goes once, after the solidus, and min is the symbol for minutes. The symbol m means metres, a length, and writing min after every value puts units in the cells.",
+          "explain": "The numbers are rises, not temperatures, so the heading names that quantity, then the unit once after the solidus. \"Temperature\" alone would mean the readings themselves; the unit goes after the quantity, not before it; and °C after each value puts units in the cells.",
           "verify": {
             "kind": "choice",
-            "truth": "melting time / min"
+            "truth": "rise in temperature / °C"
           }
         },
         {
           "type": "check",
           "id": "check-limewater-record",
-          "prompt": "A student bubbles a gas through limewater, and the limewater does not change. What should she write in the observation column of her table?",
-          "hint": "Ask which option describes something she could see in the tube.",
+          "prompt": "A student drips aqueous sodium hydroxide into solution T. A white solid appears in the colourless solution; as she keeps adding more, it disappears again. Which record of what she saw earns full marks?",
+          "hint": "Check each record for both stages, and for words that describe only what she could see.",
           "options": [
             {
-              "text": "stays colourless",
+              "text": "white precipitate, which dissolves in excess to give a colourless solution",
               "correct": true
             },
             {
-              "text": "no carbon dioxide present",
+              "text": "white precipitate forms, so solution T contains a metal ion",
               "correct": false
             },
             {
-              "text": "turns milky",
+              "text": "goes cloudy white at first, then turns clear again in excess",
               "correct": false
             }
           ],
-          "explain": "Limewater starts colourless, so she saw it stay colourless. \"No carbon dioxide present\" is the conclusion, not what she saw, and turning milky is what she would expect with carbon dioxide, not what happened.",
+          "explain": "The record covers both stages in the words a test uses: a white precipitate, then a colourless solution in excess. The second stops at the first stage and adds a conclusion; the third says cloudy and clear, and clear is not a colour, since a blue solution can be clear too.",
           "verify": {
             "kind": "choice",
-            "truth": "stays colourless"
+            "truth": "white precipitate, which dissolves in excess to give a colourless solution"
           }
         }
       ]
@@ -436,22 +440,27 @@
         {
           "type": "example",
           "id": "ex-dandelion-leaf",
-          "question": "A photograph of a dandelion leaf is labelled ×0.40, because the leaf is too long to show at full size. Line PQ along the leaf is $68\\ \\text{mm}$ long in the photograph, and $120\\ \\text{mm}$ on a student's drawing. Calculate (a) the actual length along PQ, (b) the magnification of the drawing, to 2 significant figures.",
+          "question": "A photograph of a dandelion leaf is labelled ×0.40, because the leaf is too long to show at full size. Line PQ along the leaf is $68\\ \\text{mm}$ long in the photograph, and $120\\ \\text{mm}$ on a student's drawing. (a) Calculate the actual length along PQ. (b) Her partner says the drawing's magnification is ×1.8, because $120 \\div 68 = 1.8$. Explain why this is wrong, and give the correct magnification to 2 significant figures.",
           "steps": [
             "(a) Actual length $= 68 \\div 0.40 = 170\\ \\text{mm}$. A magnification below 1 means the leaf is longer than its photograph.",
-            "(b) Magnification of drawing $= 120 \\div 170 = 0.7058\\ldots \\approx 0.71$. Dividing 120 by 68 gives 1.8: drawing ÷ photograph, not drawing ÷ real leaf."
+            "(b) $120 \\div 68$ compares the drawing with the photograph. Magnification compares an image with the real leaf: $120 \\div 170 = 0.7058\\ldots \\approx 0.71$."
           ],
-          "answer": "(a) The actual length along PQ is 170 mm. (b) The magnification of the drawing is ×0.71.",
+          "answer": "(a) The actual length along PQ is 170 mm. (b) Dividing 120 by 68 compares the drawing with the photograph, not with the real leaf. The magnification of the drawing is $120 \\div 170$ = ×0.71.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) 68/0.40 = 170 mm; (b) 120/170 = 0.71",
+            "truth": "(a) 68/0.40 = 170 mm; (b) 120/68 compares drawing with photograph; 120/170 = 0.71",
             "requires": [
               "170",
+              [
+                "photograph"
+              ],
+              "real leaf",
               "0.71"
             ],
             "forbids": [
-              "1.8"
+              "correct magnification is 1.8",
+              "correct magnification is ×1.8"
             ]
           }
         },
@@ -546,7 +555,7 @@
     }
   ],
   "mistakes": [
-    "Drawing each stamen as one line, or shading petals or seeds. Draw every part as an outline.",
+    "Drawing a part that has width, such as a stamen's stalk, as a single line, or shading petals or seeds. Draw each such part as an outline.",
     "Putting the actual length on top when finding a magnification. Divide the image length by the actual length.",
     "Writing a heading with no unit, or a unit in every cell. Write it once, after a solidus: current / A.",
     "Writing 50 for a reading from a scale read to 0.5 cm³. Write 50.0, to match the other readings."

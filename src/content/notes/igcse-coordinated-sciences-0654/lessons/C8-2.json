@@ -189,10 +189,39 @@
               "correct": false
             }
           ],
-          "explain": "Only lithium ($0.534$) is less dense than the oil ($0.80$), so only lithium floats; sodium and potassium sink through it. 'All three' recalls that they float on water ($1.00\\ \\text{g/cm}^3$), but this oil is less dense than water. 'Potassium only' recalls potassium's density blip, but $0.862$ is still above $0.80$.",
+          "explain": "Only lithium ($0.534$) is less dense than the oil ($0.80$), so only lithium floats; sodium and potassium sink through it. 'All three' recalls that they float on water ($1.00\\ \\text{g/cm}^3$), but this oil is less dense than water. 'Potassium only' recalls potassium's density blip, but $0.862$ is still above $0.80$. 'Sodium and potassium' flips the rule: the denser object is the one that sinks.",
           "verify": {
             "kind": "choice",
             "truth": "lithium only"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-knife-pair",
+          "prompt": "Which pair of metals could both be cut easily with an ordinary knife?",
+          "hint": "Decide which group the soft metals belong to, then check both metals in each pair.",
+          "options": [
+            {
+              "text": "lithium and potassium",
+              "correct": true
+            },
+            {
+              "text": "sodium and zinc",
+              "correct": false
+            },
+            {
+              "text": "magnesium and potassium",
+              "correct": false
+            },
+            {
+              "text": "zinc and magnesium",
+              "correct": false
+            }
+          ],
+          "explain": "Lithium and potassium are both Group I alkali metals, which are soft enough to slice. Zinc and magnesium are harder metals outside Group I, so any pair with one of them fails, even when its partner is an alkali metal. Magnesium sits next to sodium in Period 3, but softness goes with Group I, not with the period.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lithium and potassium"
           }
         }
       ]
@@ -277,7 +306,7 @@
               "correct": false
             }
           ],
-          "explain": "The least dense of the three is lithium, at the top of the group. Reactivity rises from top to bottom, so lithium reacts the slowest, though it still fizzes steadily. 'Fastest' links low density with high reactivity, but down Group I density and reactivity generally rise together.",
+          "explain": "The least dense of the three is lithium, at the top of the group. Reactivity rises from top to bottom, so lithium reacts the slowest, though it still fizzes steadily. 'Fastest' links low density with high reactivity, but down Group I density and reactivity generally rise together. All three alkali metals react with cold water, so 'does not react' fits none of them.",
           "verify": {
             "kind": "choice",
             "truth": "it is the slowest of the three to react"
@@ -451,5 +480,5 @@
     "\"Compare\" two alkali metals: name both in one comparative sentence, such as \"potassium reacts more vigorously than sodium\".",
     "Extended: \"Predict\" from data: say where the element sits, then give a value or a limit with its unit that follows the trend."
   ],
-  "readingMinutes": 14
+  "readingMinutes": 15
 }

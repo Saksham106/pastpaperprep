@@ -268,31 +268,27 @@
         },
         {
           "type": "check",
-          "id": "check-insulin-letter",
-          "prompt": "In type 1 diabetes, the gland that should secrete insulin makes little or none. Use the lettered diagram. Which letter labels this gland?",
-          "hint": "Name the gland first, then find it from the organs around it.",
+          "id": "check-d-hormone",
+          "prompt": "Use the lettered diagram. Which hormone does the structure labelled D secrete into the blood?",
+          "hint": "Name D from the organs around it, then recall the hormone that gland secretes.",
           "options": [
             {
-              "text": "D",
+              "text": "insulin",
               "correct": true
             },
             {
-              "text": "E",
+              "text": "adrenaline",
               "correct": false
             },
             {
-              "text": "A",
-              "correct": false
-            },
-            {
-              "text": "C",
+              "text": "oestrogen",
               "correct": false
             }
           ],
-          "explain": "Insulin comes from the pancreas, the long thin gland under the stomach: D. E is the liver, a common wrong answer because it is a large organ close by, but it doesn't secrete insulin. A is the stomach, and C is an adrenal gland.",
+          "explain": "D is the long, thin gland lying under the stomach, A, so it is the pancreas, which secretes insulin. Adrenaline comes from C, the small cap on a kidney: choosing it mixes up two glands that sit close together on a diagram. Oestrogen comes from the ovaries, low in the abdomen, such as G. Don't mistake D for E, the large liver beside it.",
           "verify": {
             "kind": "choice",
-            "truth": "D"
+            "truth": "insulin"
           }
         },
         {
@@ -336,31 +332,31 @@
         },
         {
           "type": "check",
-          "id": "check-same-gland",
-          "prompt": "Which two hormones are secreted by the same gland?",
-          "hint": "Name the gland for each hormone, then look for a pair with matching glands.",
+          "id": "check-glucagon-source",
+          "prompt": "In a man with type 1 diabetes, the pancreas makes almost no insulin, yet his blood still contains glucagon. His friend says this proves that glucagon must come from a different gland. Which reply is correct?",
+          "hint": "Recall where each hormone is made, then judge whether the friend's reasoning holds.",
           "options": [
             {
-              "text": "insulin and glucagon",
+              "text": "He is wrong: the pancreas secretes glucagon as well as insulin.",
               "correct": true
             },
             {
-              "text": "adrenaline and glucagon",
+              "text": "He is right: glucagon is secreted by the liver, beside the pancreas.",
               "correct": false
             },
             {
-              "text": "insulin and adrenaline",
+              "text": "He is right: glucagon is secreted by the adrenal glands.",
               "correct": false
             },
             {
-              "text": "oestrogen and testosterone",
+              "text": "He is wrong: glucagon is a stored carbohydrate, not a hormone.",
               "correct": false
             }
           ],
-          "explain": "The pancreas secretes both insulin and glucagon. Pairing adrenaline with either pancreas hormone mixes up the adrenal glands with the pancreas, which lie close together on a diagram. Oestrogen comes from the ovaries and testosterone from the testes.",
+          "explain": "The pancreas secretes both hormones, so it can go on secreting glucagon while it makes almost no insulin. The liver lies beside the pancreas on a diagram, but it secretes neither hormone. The adrenal glands secrete adrenaline. The stored carbohydrate is glycogen, a name easily confused with glucagon.",
           "verify": {
             "kind": "choice",
-            "truth": "insulin and glucagon"
+            "truth": "He is wrong: the pancreas secretes glucagon as well as insulin."
           },
           "level": "Extended"
         }
@@ -417,17 +413,17 @@
         },
         {
           "type": "check",
-          "id": "check-breathing-percent",
-          "prompt": "Use the man's breathing rates from the example above. Calculate the percentage increase in his breathing rate, to 1 decimal place.",
-          "hint": "Work out the change, then divide it by the reading he started from.",
+          "id": "check-pupil-percent",
+          "prompt": "A second patient's pupil diameter is $4.0\\ \\text{mm}$ in the waiting room. In the dentist's chair it increases by $35\\ \\%$. Calculate his pupil diameter in the chair, in mm, to 1 decimal place.",
+          "hint": "Find 35 % of the starting diameter first, then decide what to do with it.",
           "answer": {
-            "value": 46.7,
+            "value": 5.4,
             "tolerance": 0
           },
-          "explain": "Change $= 22 - 15 = 7$ breaths per minute. Then $7 \\div 15 \\times 100 = 46.7\\ \\%$. Using 22 as the divisor gives $7 \\div 22 \\times 100 = 31.8\\ \\%$, the usual slip.",
+          "explain": "$35\\ \\%$ of $4.0\\ \\text{mm}$ is $0.35 \\times 4.0 = 1.4\\ \\text{mm}$, so the new diameter is $4.0 + 1.4 = 5.4\\ \\text{mm}$. Stopping at $1.4\\ \\text{mm}$ gives the increase, not the new diameter, and $1.4\\ \\text{mm}$ would mean his pupils had narrowed.",
           "verify": {
             "kind": "numeric",
-            "truth": "(22-15)/15*100",
+            "truth": "4.0*1.35",
             "dp": 1
           }
         },
@@ -523,15 +519,15 @@
     "Writing that the liver secretes insulin. The liver sits close to the pancreas on a diagram, but insulin comes from the pancreas, the thin gland under the stomach.",
     "Saying adrenaline slows the heart or narrows the pupils. It raises breathing rate and heart rate, and it widens the pupils.",
     "Calling a hormone a nerve impulse, or saying it travels along nerves. Impulses are electrical and pass along neurones. A hormone is a chemical carried by the blood.",
-    "Writing that hormones are carried in 'tissue', or act on 'specific organs'. Write 'carried by the blood' and use the words 'target organs'.",
-    "Picking the person with the highest heart rate as the one most affected by adrenaline. Compare each person's rise from their own starting value.",
+    "Writing that hormones are carried in 'tissue' or along 'tubes'. Write 'carried by the blood', and call the organs they act on 'target organs'.",
+    "Picking the person with the highest reading as the one most affected by adrenaline. Compare each person's rise from their own starting value.",
     "Extended: confusing glucagon with glycogen. Glucagon is a hormone secreted by the pancreas. Glycogen is a stored carbohydrate."
   ],
   "examTips": [
     "\"Describe\" a hormone: include all four ideas: a chemical substance, a gland, transport in the blood, and target organs whose activity it alters.",
     "\"Describe\" the effects of adrenaline: give each change with its direction, such as \"heart rate increases\", not just the name of the change.",
     "\"Identify\" glands on a diagram: find the kidneys and stomach first. The adrenal glands sit on the kidneys, and the pancreas lies under the stomach.",
-    "\"Calculate\" a percentage increase: divide the change by the starting value, then multiply by 100."
+    "\"Calculate\" with a percentage increase: work from the starting value. The increase is the change divided by the starting value, times 100; the new value is the starting value plus that percentage of it."
   ],
-  "readingMinutes": 17
+  "readingMinutes": 18
 }

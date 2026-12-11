@@ -274,17 +274,17 @@
         {
           "type": "example",
           "id": "ex-four-routes",
-          "question": "For each case, state whether the pathogen is passed on by direct contact or indirectly, and name the route. (a) A patient with hepatitis B bleeds into a cut on a nurse's hand. (b) A family eats undercooked chicken carrying Salmonella bacteria. (c) A mother with HIV passes the virus to her baby in her breast milk. (d) Children in a nursery catch a stomach virus from toys that an ill child has had in his mouth. [4]",
+          "question": "For each case, state whether the pathogen is passed on by direct contact or indirectly, and name the route. (a) A patient with hepatitis B bleeds into a cut on a nurse's hand. (b) A family eats undercooked chicken carrying Salmonella bacteria. (c) A mother with HIV passes the virus to her baby in her breast milk. (d) Children in a nursery catch a stomach virus from toys that an ill child has had in his mouth. (e) Flies walk on faeces in an uncovered latrine, then land on bread at a market stall, and people who eat the bread get diarrhoea. [5]",
           "steps": [
             "For each case, ask whether the two hosts' bodies or body fluids meet, or whether something carries the pathogen between them.",
             "(a) and (c): the patient's blood and the mother's milk go straight into the next person.",
-            "(b) and (d): the chicken and the toys carry the pathogen between hosts."
+            "(b), (d) and (e): the chicken, the toys and the flies carry the pathogen between hosts."
           ],
-          "answer": "(a) Direct contact: the virus passes in blood. (b) Indirect: the bacteria are passed on in food. (c) Direct contact: the virus passes in a body fluid, breast milk. (d) Indirect: the virus is passed on from a contaminated surface, the toys.",
+          "answer": "(a) Direct contact: the virus passes in blood. (b) Indirect: the bacteria are passed on in food. (c) Direct contact: the virus passes in a body fluid, breast milk. (d) Indirect: the virus is passed on from a contaminated surface, the toys. (e) Indirect: the pathogens are carried by an animal, the flies.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) direct, blood; (b) indirect, food; (c) direct, body fluid; (d) indirect, contaminated surface",
+            "truth": "(a) direct, blood; (b) indirect, food; (c) direct, body fluid; (d) indirect, contaminated surface; (e) indirect, animal",
             "requires": [
               "(a) direct contact",
               "in blood",
@@ -293,13 +293,16 @@
               "(c) direct contact",
               "body fluid",
               "(d) indirect",
-              "contaminated surface"
+              "contaminated surface",
+              "(e) indirect",
+              "animal"
             ],
             "forbids": [
               "(a) indirect",
               "(b) direct",
               "(c) indirect",
-              "(d) direct"
+              "(d) direct",
+              "(e) direct"
             ]
           }
         },
@@ -445,6 +448,35 @@
             "kind": "choice",
             "truth": "the hairs in the nose and the mucus"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-first-defence",
+          "prompt": "In case 1, a diner swallows bacteria in a raw oyster and gets food poisoning. In case 2, a rusty nail pierces a runner's foot and bacteria infect the wound. In each case, which defence was the first one the bacteria got past?",
+          "hint": "Follow each route in from outside the body, and stop at the first defence that lies on it.",
+          "options": [
+            {
+              "text": "1: stomach acid; 2: the skin",
+              "correct": true
+            },
+            {
+              "text": "1: white blood cells; 2: the skin",
+              "correct": false
+            },
+            {
+              "text": "1: stomach acid; 2: white blood cells",
+              "correct": false
+            },
+            {
+              "text": "1: mucus; 2: white blood cells",
+              "correct": false
+            }
+          ],
+          "explain": "Swallowed bacteria meet stomach acid first, and these survived it. The nail made a hole in the skin, the barrier that keeps most bacteria out. White blood cells act only once pathogens are inside, so they come later on both routes. The mucus in this lesson lines the nose and airways, which swallowed food doesn't pass through.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1: stomach acid; 2: the skin"
+          }
         }
       ]
     },
@@ -534,18 +566,47 @@
         },
         {
           "type": "check",
-          "id": "check-gel-percent-rise",
-          "prompt": "A care home recorded 64 cases of a stomach virus among its residents one winter. The next winter its hand-gel dispensers were often left empty, and it recorded 91 cases. Calculate the percentage increase, to 1 decimal place.",
-          "hint": "Find the rise, then compare it with the value before the change.",
+          "id": "check-downstream-town",
+          "prompt": "A city began treating its sewage before releasing it into a river. Afterwards, cases of a gut disease fell sharply in a town downstream that pipes untreated river water to its taps. Which best explains the fall?",
+          "hint": "Trace the pathogen from the city to a person in the town, and find the step the change removed.",
+          "options": [
+            {
+              "text": "fewer pathogens from faeces reached the town's drinking water",
+              "correct": true
+            },
+            {
+              "text": "the town's people had less direct contact with the city's people",
+              "correct": false
+            },
+            {
+              "text": "fewer flies carried pathogens from the city's rubbish to the town",
+              "correct": false
+            },
+            {
+              "text": "treated sewage killed the pathogens already in the town's pipes",
+              "correct": false
+            }
+          ],
+          "explain": "Sewage carries pathogens from faeces. Untreated, it flowed into the river the town drinks from; once treated, far fewer pathogens reach the town's taps. The change was to the sewage, not to contact between people or to rubbish and flies, and it acts before the water leaves the city, not on water already in the town's pipes. Treating the town's own drinking water would cut the same route.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fewer pathogens from faeces reached the town's drinking water"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-soap-work-back",
+          "prompt": "After a care home fitted soap dispensers beside every toilet, cases of a stomach virus among its residents fell by 25% in one winter, to 48 cases. How many cases were there the winter before?",
+          "hint": "Ask what percentage of the starting number is left after the fall.",
           "answer": {
-            "value": 42.2,
+            "value": 64,
             "tolerance": 0
           },
-          "explain": "The rise is $91 - 64 = 27$ cases, and $\\frac{27}{64} \\times 100 = 42.18\\ldots$, so $42.2\\%$. Dividing by 91, the later value, gives $29.7\\%$.",
+          "explain": "A 25% fall leaves 75% of the starting number, so $\\text{start} \\times 0.75 = 48$ and $\\text{start} = 48 \\div 0.75 = 64$ cases. Adding 25% of 48 gives 60, which takes the percentage of the later value instead of the starting one.",
           "verify": {
             "kind": "numeric",
-            "truth": "(91-64)/64*100",
-            "dp": 1
+            "truth": "48/(1-0.25)",
+            "dp": 0
           }
         },
         {
@@ -633,7 +694,7 @@
     "Thinking every disease can be caught. Only a disease with a pathogen is transmissible; one caused by diet, smoking or inherited genes is not.",
     "Calling a sneeze direct contact because the droplets are a body fluid. Once the droplets travel through the air to the next person, the route is indirect.",
     "Giving a vague control measure such as \"be clean\". Name the measure and the route it cuts, for example \"cook chicken right through so the heat kills the bacteria in it\".",
-    "Using the later value as the divisor in a percentage change. The rise or fall must be divided by the starting value before you multiply by 100.",
+    "Taking a percentage change of the later value. A rise or fall is always a percentage of the starting value: divide the change by the starting value, or, working back after a 25% fall, divide the later value by 0.75.",
     "Extended: drawing a virus with a nucleus or cytoplasm. A virus is not a cell, so draw genetic material inside a protein coat."
   ],
   "examTips": [
@@ -641,5 +702,5 @@
     "\"Explain\" a control measure by linking it to a route: \"keeping bins covered stops flies carrying pathogens from rubbish onto food\" earns more than \"bins keep things clean\".",
     "\"State\" a transmission route with its type and its carrier, such as \"indirect, in contaminated food\", not just \"food\"."
   ],
-  "readingMinutes": 23
+  "readingMinutes": 26
 }

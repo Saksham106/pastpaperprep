@@ -384,13 +384,14 @@
         {
           "type": "example",
           "id": "ex-cattle-black-red",
-          "question": "In cattle, the allele for a black coat, $B$, is dominant to the allele for a red coat, $b$. A heterozygous bull is mated with many heterozygous cows. Draw a genetic diagram and use it to work out the expected ratio of black calves to red calves.",
+          "question": "In cattle, the allele for a black coat, $B$, is dominant to the allele for a red coat, $b$. A farmer mates a heterozygous black bull with many heterozygous black cows. She expects half of the calves to be red, \"because each parent carries one red allele and one black one\". Draw a genetic diagram to find the expected ratio of black calves to red calves, and use it to correct her.",
           "steps": [
             "Parental phenotypes: black $\\times$ black. Parental genotypes: $Bb \\times Bb$.",
             "Gametes: from each parent, half carry $B$ and half carry $b$.",
             "Punnett square: $\\begin{array}{c|cc} & B & b \\\\ \\hline B & BB & Bb \\\\ b & Bb & bb \\end{array}$",
             "Offspring genotypes: $BB$, $Bb$, $Bb$ and $bb$, three different genotypes in the ratio $1 : 2 : 1$.",
-            "Offspring phenotypes: $BB$ and both $Bb$ boxes contain $B$, so three boxes are black. Only the $bb$ box is red."
+            "Offspring phenotypes: $BB$ and both $Bb$ boxes contain $B$, so three boxes are black. Only the $bb$ box is red.",
+            "Correct the farmer: half of each parent's gametes carry $b$, but a calf is red only when both gametes carry $b$, which happens in one box of the four, not two."
           ],
           "answer": "$\\text{black} : \\text{red} = 3 : 1$",
           "video": null,
@@ -409,17 +410,17 @@
         },
         {
           "type": "check",
-          "id": "check-sheep-white-lambs",
-          "prompt": "In sheep, the allele for white wool, $A$, is dominant to the allele for black wool, $a$. Two $Aa$ sheep produce 48 lambs over several seasons. Use a Punnett square to find how many of the white lambs are expected to be heterozygous.",
-          "hint": "Draw the square and sort its four boxes by genotype, then scale up to 48 lambs.",
+          "id": "check-sheep-never-black",
+          "prompt": "In sheep, the allele for white wool, $A$, is dominant to the allele for black wool, $a$. Two $Aa$ sheep produce 48 lambs over several seasons. The farmer wants to keep only lambs that could never have a black lamb, whichever sheep they are later bred with. Use a Punnett square to find how many of the 48 lambs are expected to meet this.",
+          "hint": "Decide which genotype can never pass on the allele for black wool, then find its share of the square and scale up to 48.",
           "answer": {
-            "value": 24,
+            "value": 12,
             "tolerance": 0
           },
-          "explain": "The square holds $AA$, $Aa$, $Aa$ and $aa$. Three boxes are white, and two of those are $Aa$, so $48 \\times \\frac{2}{4} = 24$. Answering 36 counts every white lamb, including the $AA$ ones; 18 takes half of the white lambs, as if white lambs were split evenly between $AA$ and $Aa$.",
+          "explain": "A black lamb is $aa$, so it needs an $a$ from each parent; only an $AA$ sheep can never pass on $a$. The square holds $AA$, $Aa$, $Aa$ and $aa$, so $48 \\times \\frac{1}{4} = 12$ lambs are $AA$. Answering 36 keeps every white lamb, but the $Aa$ ones carry a hidden $a$; 24 counts the heterozygous lambs instead; 9 takes a quarter of the 36 white lambs rather than of all 48.",
           "verify": {
             "kind": "numeric",
-            "truth": "48*2/4",
+            "truth": "48*1/4",
             "dp": 0
           }
         },
@@ -459,24 +460,25 @@
         {
           "type": "example",
           "id": "ex-horse-foals",
-          "question": "In horses, the allele for a black coat, $E$, is dominant to the allele for a chestnut coat, $e$. A black stallion is mated with several chestnut mares. Of their 18 foals, 10 are black and 8 are chestnut. Use a genetic diagram to explain these results, and state the genotype of the stallion. [4]",
+          "question": "In horses, the allele for a black coat, $E$, is dominant to the allele for a chestnut coat, $e$. A chestnut stallion is mated with several black mares, each of which had a chestnut mother. Explain how you know the genotype of the mares, then draw a genetic diagram and work out the expected ratio of black foals to chestnut foals. [4]",
           "steps": [
-            "Chestnut is recessive, so each chestnut mare is $ee$ and makes only $e$ gametes.",
-            "A chestnut foal is $ee$, so it received an $e$ from the stallion as well. He is black, so he is $Ee$.",
-            "Punnett square: $\\begin{array}{c|cc} & E & e \\\\ \\hline e & Ee & ee \\\\ e & Ee & ee \\end{array}$",
+            "Chestnut is recessive, so the stallion is $ee$ and makes only $e$ gametes.",
+            "Each mare's chestnut mother was $ee$ and passed on an $e$. The mare is black, so she also has an $E$: she is $Ee$.",
+            "Punnett square, the mares' gametes along the top: $\\begin{array}{c|cc} & E & e \\\\ \\hline e & Ee & ee \\\\ e & Ee & ee \\end{array}$",
             "Two boxes $Ee$ (black) and two boxes $ee$ (chestnut): an expected ratio of 1 : 1."
           ],
-          "answer": "The chestnut mares are homozygous recessive, $ee$, so they pass on only $e$. A chestnut foal is $ee$, so it received an $e$ from the stallion too. So the stallion is heterozygous, $Ee$, and passes on $E$ and $e$ equally often. The Punnett square gives $Ee$ and $ee$ foals in equal numbers, a 1 : 1 ratio of black to chestnut. 10 : 8 is close to 1 : 1, because a ratio is a probability, not an exact count.",
+          "answer": "The stallion is chestnut, so he is homozygous recessive, $ee$, and passes on only $e$. Each mare is black, so she has at least one $E$; her chestnut mother was $ee$ and passed on an $e$, so the mare is heterozygous, $Ee$. The Punnett square gives $Ee$ and $ee$ foals in equal numbers, a 1 : 1 ratio of black to chestnut. Among a few foals the real counts can differ from 1 : 1, because a ratio is a probability, not an exact count.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "mares ee pass on only e; chestnut foals got e from stallion, so he is heterozygous Ee; square gives Ee and ee equally, 1 : 1; 10 : 8 close as ratio is a probability",
+            "truth": "stallion ee passes on only e; mares black with a chestnut ee mother, so Ee heterozygous; square gives Ee and ee equally, 1 : 1; ratio is a probability",
             "requires": [
               "homozygous recessive",
               [
-                "pass on only e",
-                "only pass on e"
+                "passes on only e",
+                "pass on only e"
               ],
+              "chestnut mother",
               "heterozygous",
               [
                 "1 : 1",
@@ -485,8 +487,9 @@
               "probability"
             ],
             "forbids": [
-              "stallion is homozygous",
-              "3 : 1"
+              "mares are homozygous",
+              "3 : 1",
+              "stallion is heterozygous"
             ]
           }
         },
@@ -546,17 +549,22 @@
         {
           "type": "example",
           "id": "ex-earwax-recessive",
-          "question": "The diagram shows earwax type in a family; it is controlled by one gene that is not on the X or Y chromosome. (a) Use individuals in the diagram to explain why dry earwax must be the recessive phenotype. (b) Using $E$ and $e$, explain why individual 6 must be heterozygous. [5]",
+          "question": "The diagram shows earwax type in a family; it is controlled by one gene that is not on the X or Y chromosome. A student says: \"Individual 10 has dry earwax like her mother 7, so dry earwax must be dominant.\" (a) Explain why 10 cannot show which allele is dominant, and use other individuals to show that dry earwax is recessive. (b) Using $E$ and $e$, explain why individual 6 must be heterozygous. [6]",
           "steps": [
-            "(a) Find a couple who are alike with a child unlike them: 1 and 2, with daughter 4.",
+            "(a) 10's parents differ: 6 is wet and 7 is dry. Check whether she would match one of them whichever allele is dominant.",
+            "Then find a couple who are alike with a child unlike them: 1 and 2, with daughter 4.",
             "(b) Use what 6 looks like, then use his daughter 10, who has dry earwax."
           ],
-          "answer": "(a) Individuals 1 and 2 both have wet earwax, but their daughter 4 has dry earwax. She must have received an allele for dry earwax from each of them, yet neither parent shows it. So the dry allele is masked by the wet allele: it is recessive. (b) Individual 6 has wet earwax, so he has at least one $E$. His daughter 10 has dry earwax, so she is $ee$ and one $e$ came from him. So 6 is $Ee$, heterozygous.",
+          "answer": "(a) 10's parents have different phenotypes, so she would look like one of them whichever allele is dominant; her earwax settles nothing. Individuals 1 and 2 both have wet earwax, but their daughter 4 has dry earwax. She must have received an allele for dry earwax from each of them, yet neither parent shows it. So the dry allele is masked by the wet allele: it is recessive. (b) Individual 6 has wet earwax, so he has at least one $E$. His daughter 10 has dry earwax, so she is $ee$ and one $e$ came from him. So 6 is $Ee$, heterozygous.",
           "video": null,
           "verify": {
             "kind": "explanation",
             "truth": "1 and 2 wet with dry daughter 4; she got a dry allele from each; neither shows it so recessive; 6 is wet so has E; daughter 10 is ee with one e from 6; 6 is Ee heterozygous",
             "requires": [
+              [
+                "different phenotypes",
+                "parents differ"
+              ],
               "1 and 2",
               "wet earwax",
               [
@@ -615,18 +623,31 @@
         },
         {
           "type": "check",
-          "id": "check-earwax-next-child",
-          "prompt": "Individuals 6 and 7 plan another child. What is the percentage chance that this child has dry earwax?",
-          "hint": "Fix each parent's genotype from the diagram first, then draw the square.",
-          "answer": {
-            "value": 50,
-            "tolerance": 0
-          },
-          "explain": "$Ee \\times ee$ gives $Ee$, $Ee$, $ee$ and $ee$, so 2 boxes in 4, which is 50%. Answering 25% treats the couple as $Ee \\times Ee$, but 7 has dry earwax, so she is $ee$. Daughter 10 doesn't change the chance: every child is a separate fertilisation.",
+          "id": "check-earwax-3-4-child",
+          "prompt": "Individuals 3 and 4 plan another child. Which statement about the chance that this child has dry earwax is correct?",
+          "hint": "Fix 4's genotype from her phenotype, list every genotype 3 could have, and draw a square for each.",
+          "options": [
+            {
+              "text": "0% or 50%, depending on 3's genotype",
+              "correct": true
+            },
+            {
+              "text": "0% or 25%, depending on 3's genotype",
+              "correct": false
+            },
+            {
+              "text": "50%, because 3 must be heterozygous",
+              "correct": false
+            },
+            {
+              "text": "0%, because 8 and 9 both have wet earwax",
+              "correct": false
+            }
+          ],
+          "explain": "4 has dry earwax, so she is $ee$, and 3 could be $EE$ or $Ee$. $EE \\times ee$ gives only $Ee$, a 0% chance; $Ee \\times ee$ gives $Ee$ and $ee$ equally, a 50% chance. Two wet children don't settle it: an $Ee$ father gives a 1 in 2 chance of wet earwax with each child, so two wet children are quite likely. \"0% or 25%\" uses $Ee \\times Ee$, forgetting that 4 shows the recessive phenotype; \"3 must be heterozygous\" assumes what the diagram doesn't show.",
           "verify": {
-            "kind": "numeric",
-            "truth": "2/4*100",
-            "dp": 0
+            "kind": "choice",
+            "truth": "0% or 50%, depending on 3's genotype"
           }
         },
         {
@@ -652,7 +673,7 @@
               "correct": false
             }
           ],
-          "explain": "Normal legs appear in puppies but not in their parents, so normal legs are recessive and short legs dominant. A normal-legged puppy is $aa$, with an $a$ from each parent, so both short-legged parents are $Aa$. \"aa and aa\" takes short legs as recessive, but then every puppy would be short-legged. $AA \\times Aa$ could give no $aa$ puppy.",
+          "explain": "Normal legs appear in puppies but not in their parents, so normal legs are recessive and short legs dominant. A normal-legged puppy is $aa$, with an $a$ from each parent, so both short-legged parents are $Aa$. \"aa and aa\" takes short legs as recessive, but then every puppy would be short-legged. $AA \\times AA$ or $AA \\times Aa$ could give no $aa$ puppy, as an $AA$ parent never passes on $a$.",
           "verify": {
             "kind": "choice",
             "truth": "Aa and Aa"
@@ -715,5 +736,5 @@
     "\"Deduce\" a genotype from a pedigree by naming people by number and saying which allele each must have passed on, for example \"10 is $ee$, so one $e$ came from 6\".",
     "\"Describe\" homozygous or heterozygous using the word alleles: \"two different alleles of a gene\". Writing \"two different genes\" loses the mark."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

@@ -153,7 +153,7 @@
               "correct": false
             }
           ],
-          "explain": "Winding coils the spring inside more tightly, so the energy sits in its elastic (strain) store. Kinetic is wrong because the mouse is not moving yet. The chemical store was in the muscles of the hand that wound it, before the winding.",
+          "explain": "Winding coils the spring inside more tightly, so the energy sits in its elastic (strain) store. Kinetic is wrong because the mouse is not moving yet. The chemical store was in the muscles of the hand that wound it, before the winding. Gravitational potential would need the mouse to have been raised, and winding does not lift it.",
           "verify": {
             "kind": "choice",
             "truth": "elastic (strain)"
@@ -335,16 +335,16 @@
         {
           "type": "check",
           "id": "check-bungee-lowest",
-          "prompt": "A bungee jumper drops from a bridge. At the lowest point of her fall she is still for a moment. By then her gravitational potential store has lost $24.0\\ \\text{kJ}$, and the elastic store of the stretched cord has gained $21.5\\ \\text{kJ}$. All the rest has gone to internal (thermal) stores. How much is that, in kJ, to 1 decimal place?",
-          "hint": "List the stores that hold energy at the lowest point, then balance the energy out against the energy in.",
+          "prompt": "A bungee jumper drops from a bridge. By the lowest point of her fall, her gravitational potential store has lost $24.0\\ \\text{kJ}$, and $2.5\\ \\text{kJ}$ has gone to internal (thermal) stores. How much energy is in the elastic store of the stretched cord at that moment, in kJ, to 1 decimal place?",
+          "hint": "List every store that could hold the energy at the lowest point, decide which of them is empty, then balance energy out against energy in.",
           "answer": {
-            "value": 2.5,
+            "value": 21.5,
             "tolerance": 0
           },
-          "explain": "At the lowest point she is not moving, so her kinetic store is empty. Energy out of the gravitational store equals the energy into the cord plus the energy wasted: $24.0 - 21.5 = 2.5\\ \\text{kJ}$.",
+          "explain": "At the lowest point she is still for a moment, so her kinetic store is empty. Energy out of the gravitational store equals the energy into the cord plus the energy wasted: $24.0 - 2.5 = 21.5\\ \\text{kJ}$. Adding the two, $26.5\\ \\text{kJ}$, would put more into the cord than her fall released.",
           "verify": {
             "kind": "numeric",
-            "truth": "24.0 - 21.5",
+            "truth": "24.0 - 2.5",
             "dp": 1
           }
         },
@@ -401,18 +401,18 @@
         {
           "type": "example",
           "id": "ex-racehorse-kinetic",
-          "question": "A racehorse of mass $500\\ \\text{kg}$ gallops at $16\\ \\text{m/s}$. Calculate its kinetic energy in kJ.",
+          "question": "A racehorse of mass $500\\ \\text{kg}$ speeds up from $10\\ \\text{m/s}$ to $16\\ \\text{m/s}$. Calculate the increase in its kinetic energy, in kJ.",
           "steps": [
-            "Write the equation: $E_\\text{k} = \\tfrac{1}{2}mv^2$.",
-            "Square the speed first: $16^2 = 256$.",
-            "$E_\\text{k} = 0.5 \\times 500 \\times 256 = 64\\,000\\ \\text{J}$.",
-            "Divide by 1000 to get kJ."
+            "Find the kinetic energy at each speed, squaring each speed first.",
+            "At $16\\ \\text{m/s}$: $E_\\text{k} = 0.5 \\times 500 \\times 16^2 = 64\\,000\\ \\text{J}$.",
+            "At $10\\ \\text{m/s}$: $E_\\text{k} = 0.5 \\times 500 \\times 10^2 = 25\\,000\\ \\text{J}$.",
+            "Increase $= 64\\,000 - 25\\,000 = 39\\,000\\ \\text{J} = 39\\ \\text{kJ}$. Squaring the change in speed instead, $0.5 \\times 500 \\times 6^2$, gives only $9\\ \\text{kJ}$."
           ],
-          "answer": "$E_\\text{k} = 64\\ \\text{kJ}$",
+          "answer": "$\\Delta E_\\text{k} = 39\\ \\text{kJ}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "0.5*500*16**2/1000",
+            "truth": "0.5*500*(16**2 - 10**2)/1000",
             "unit": "kJ"
           }
         },

@@ -365,7 +365,7 @@
               "correct": false
             }
           ],
-          "explain": "Y is lost from this area, which lowers its biodiversity, but Y lives on elsewhere. X has nowhere else, so clearing its only forest can wipe it out. \"Both\" confuses losing a species from one place with extinction.",
+          "explain": "Y is lost from this area, which lowers its biodiversity, but Y lives on elsewhere. X has nowhere else, so clearing its only forest can wipe it out. \"Both\" confuses losing a species from one place with extinction. \"Neither\" forgets that X has no other forest to move to, and the last option swaps the two beetles.",
           "verify": {
             "kind": "choice",
             "truth": "X could become extinct, while Y survives in other forests"
@@ -433,27 +433,31 @@
         },
         {
           "type": "check",
-          "id": "check-river-floods",
-          "prompt": "After the forest around a river's source is cleared, the river floods sooner after heavy rain. Which explains this?",
-          "hint": "Follow a raindrop from the sky to the river, with trees and without them.",
+          "id": "check-replanted-slope",
+          "prompt": "A town's river floods often because the hills above it were cleared of forest. The hills are replanted with trees. Twenty years later, the trees are fully grown. Which change in the river after heavy rain would show the trees are reducing flooding?",
+          "hint": "Follow rain falling on the hills to the river, first on bare ground and then under grown trees.",
           "options": [
             {
-              "text": "no leaves catch the rain and no roots take it up, so more runs off into the river",
+              "text": "the river takes longer to rise, and peaks lower",
               "correct": true
             },
             {
-              "text": "the cut trees no longer respire, so more water is left in the soil for the river",
+              "text": "the river rises sooner, as the trees give off water vapour",
               "correct": false
             },
             {
-              "text": "fewer leaves give off water vapour, so more rain falls on the area",
+              "text": "the river carries more soil washed off the slopes",
+              "correct": false
+            },
+            {
+              "text": "the river peaks no lower, as trees affect only the air",
               "correct": false
             }
           ],
-          "explain": "Leaves catch rain and roots take water up for transpiration, so trees hold back much of it. Without them more runs off into the river at once. Blaming respiration mixes it up with transpiration, and less transpiration means less water vapour, not more rain falling here.",
+          "explain": "Leaves now catch some of the rain and roots take water up for transpiration, so less runs straight off the hills and the river takes longer to rise and peaks lower. Transpiration releases water vapour into the air, not into the river. With roots binding the soil, less soil is washed in, not more. Trees change what happens to rain on the ground, not only the air.",
           "verify": {
             "kind": "choice",
-            "truth": "no leaves catch the rain and no roots take it up, so more runs off into the river"
+            "truth": "the river takes longer to rise, and peaks lower"
           }
         },
         {

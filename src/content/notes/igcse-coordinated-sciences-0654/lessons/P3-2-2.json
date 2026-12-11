@@ -290,30 +290,30 @@
         {
           "type": "check",
           "id": "check-block-emerge",
-          "prompt": "A ray in air meets the top face of a rectangular glass block with an angle of incidence of $35^\\circ$. Inside the glass it makes $22^\\circ$ with the normal. It leaves through the bottom face into the air. What angle does the emergent ray make with the normal?",
-          "hint": "Compare the two faces: the light makes the reverse journey at the bottom.",
+          "prompt": "A ray in air meets the top face of a rectangular glass block with an angle of incidence of $35^\\circ$. Inside the glass it makes $22^\\circ$ with the normal. It leaves through the bottom face into the air. What angle does the emergent ray make with the bottom face of the block?",
+          "hint": "Find the emergent ray's angle to the normal first: the light makes the reverse journey at the bottom.",
           "options": [
             {
-              "text": "$35^{\\circ}$",
+              "text": "$55^{\\circ}$",
               "correct": true
+            },
+            {
+              "text": "$35^{\\circ}$",
+              "correct": false
+            },
+            {
+              "text": "$68^{\\circ}$",
+              "correct": false
             },
             {
               "text": "$22^{\\circ}$",
               "correct": false
-            },
-            {
-              "text": "$55^{\\circ}$",
-              "correct": false
-            },
-            {
-              "text": "$13^{\\circ}$",
-              "correct": false
             }
           ],
-          "explain": "Glass to air reverses air to glass, so the ray bends back out to $35^\\circ$ and leaves parallel to the incident ray. $22^\\circ$ ignores the second bend, $55^\\circ$ is measured from the surface, and $13^\\circ$ is just the difference between the two angles.",
+          "explain": "Glass to air reverses air to glass, so the ray bends back out to $35^\\circ$ from the normal, parallel to the incident ray. The face is at $90^\\circ$ to the normal, so the ray makes $90^\\circ - 35^\\circ = 55^\\circ$ with it. $35^\\circ$ is the angle to the normal, $68^\\circ$ is $90^\\circ - 22^\\circ$, the ray inside the glass, and $22^\\circ$ ignores the second bend and the face.",
           "verify": {
             "kind": "angle",
-            "truth": "asind((sind(35)/sind(22))*sind(22))"
+            "truth": "90 - asind((sind(35)/sind(22))*sind(22))"
           }
         },
         {
@@ -731,7 +731,7 @@
   ],
   "mistakes": [
     "Drawing a ray straight through a boundary it meets at a slant. It must bend: towards the normal on the way into glass or water, away from it on the way out.",
-    "Getting the direction backwards. Slowing down means bending towards the normal, so $r$ is smaller than $i$; speeding up means bending away.",
+    "Getting the direction backwards. For a ray that crosses the boundary at a slant, slowing down means bending towards the normal, so $r$ is smaller than $i$; speeding up means bending away.",
     "Using an angle measured to the surface. Change it to the angle from the normal by subtracting from $90^\\circ$.",
     "Extended: dividing the angles instead of their sines in $n = \\frac{\\sin i}{\\sin r}$, or putting the angle in the material on top.",
     "Extended: expecting total internal reflection for light going from air into glass. It only happens when light heads into a medium where it would be faster, at more than the critical angle."

@@ -220,6 +220,35 @@
         },
         {
           "type": "check",
+          "id": "check-carbonate-two-students",
+          "prompt": "Two students each make calcium nitrate crystals by adding calcium carbonate powder to warm dilute nitric acid. Student A stops adding powder as soon as the fizzing slows and all the powder has gone. Student B keeps adding powder until the fizzing stops and some stays at the bottom. Both then filter and crystallise. Which statement is correct?",
+          "hint": "Decide which reactant must be left over at the end, then what filtering can and can't remove.",
+          "options": [
+            {
+              "text": "A's solution still holds unreacted nitric acid, so A's crystals are less pure",
+              "correct": true
+            },
+            {
+              "text": "B's crystals are less pure, because the spare calcium carbonate ends up in them",
+              "correct": false
+            },
+            {
+              "text": "A's solution holds dissolved calcium carbonate, which crystallises with the salt",
+              "correct": false
+            },
+            {
+              "text": "both samples are equally pure, because both students filtered their mixtures",
+              "correct": false
+            }
+          ],
+          "explain": "Fizzing stops, with powder left over, only when no acid is left for the carbonate to react with. A stopped while acid remained, and a dissolved acid runs straight through filter paper into the salt. B's spare carbonate is insoluble, so the filter removes it. The powder that vanished in A's beaker had reacted, not dissolved, and filtering only removes undissolved solids.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A's solution still holds unreacted nitric acid, so A's crystals are less pure"
+          }
+        },
+        {
+          "type": "check",
           "id": "check-no-crystals",
           "prompt": "A student adds an excess of pale blue copper(II) hydroxide to dilute nitric acid and filters the mixture. She heats the blue filtrate for one minute, then leaves it to cool overnight, but no crystals form. What should she change to get crystals?",
           "hint": "Work out why the cold solution could still hold all of the salt.",
@@ -268,37 +297,37 @@
         {
           "type": "example",
           "id": "ex-ammonium-sulfate-titration",
-          "question": "Ammonium sulfate is a fertiliser. Describe how to make pure crystals of ammonium sulfate from aqueous ammonia and dilute sulfuric acid, and explain why the method differs from the excess-solid method.",
+          "question": "A student titrates $25.0\\ \\text{cm}^3$ of aqueous ammonia with dilute sulfuric acid, using methyl orange, and the end-point comes at $23.40\\ \\text{cm}^3$ of acid. Describe how she now makes pure crystals of ammonium sulfate, a fertiliser, and explain why she can't simply add an excess of aqueous ammonia to the acid and filter.",
           "steps": [
-            "Aqueous ammonia is alkaline and already dissolved, so an excess could not be filtered off. Use a titration.",
-            "Find the volume of acid needed with an indicator, then repeat with the same volumes and no indicator.",
-            "Crystallise the solution as usual."
+            "Aqueous ammonia is alkaline and already dissolved, so any excess would pass through a filter and stay with the salt. That is why she needed the titration.",
+            "The titration gave the volumes that react exactly. Mix them again, but leave out the methyl orange, which would otherwise end up in the crystals.",
+            "Crystallise the solution as in the excess-solid method."
           ],
-          "answer": "Aqueous ammonia is an alkaline solution, so an excess of it would remain in solution and could not be removed by filtering; a titration finds the exact amounts instead. Measure $25.0\\ \\text{cm}^3$ of aqueous ammonia into a conical flask with a volumetric pipette, then add two or three drops of methyl orange. Run in dilute sulfuric acid from a burette until the methyl orange just turns from yellow to orange, and record the volume of acid. Mix $25.0\\ \\text{cm}^3$ of aqueous ammonia with that volume of acid again, without the indicator. Heat the solution until it is saturated and set it aside to cool so that crystals grow. Filter them off, rinse with a small amount of cold distilled water and dry them.",
+          "answer": "An excess of aqueous ammonia would stay in solution and pass through the filter paper, so it could not be removed by filtering and would contaminate the salt. Instead, measure $25.0\\ \\text{cm}^3$ of aqueous ammonia into a clean conical flask with a volumetric pipette and run in exactly $23.40\\ \\text{cm}^3$ of the dilute sulfuric acid from a burette, without the indicator, so that no methyl orange ends up in the crystals. Boil off part of the water in an evaporating basin until the solution is saturated, then leave it to cool so that crystals of ammonium sulfate grow. Filter them off, rinse with a small amount of cold distilled water and dry them.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "aqueous ammonia is an alkaline solution so excess can't be filtered off; titrate with pipette, burette and methyl orange to the end-point; repeat without indicator; crystallise",
+            "truth": "excess aqueous ammonia stays dissolved and passes through a filter; mix 25.0 cm3 ammonia with 23.40 cm3 acid without indicator; heat to saturation, cool, filter, rinse and dry crystals",
             "requires": [
               [
-                "would remain in solution",
+                "would stay in solution",
                 "could not be removed by filtering"
               ],
               "pipette",
               "burette",
-              "methyl orange",
               [
-                "yellow to orange",
-                "end-point"
+                "without the indicator",
+                "no methyl orange"
               ],
-              "without the indicator",
               "saturated",
               "cool",
-              "dry"
+              "dry",
+              "exactly"
             ],
             "forbids": [
               "add excess aqueous ammonia",
-              "filter off the excess ammonia"
+              "filter off the excess ammonia",
+              "add methyl orange to the flask"
             ]
           }
         },
@@ -321,11 +350,11 @@
               "correct": false
             },
             {
-              "text": "hydrogen, which is made in the reaction",
+              "text": "water, which stays combined in the potassium sulfate crystals",
               "correct": false
             }
           ],
-          "explain": "The alkali was in excess, so all the acid reacted and some potassium hydroxide was left. It is dissolved, so it runs through the filter and ends up in the crystals. A dissolved substance can't be caught by filter paper, and an acid with an alkali gives a salt and water, not hydrogen.",
+          "explain": "The alkali was in excess, so all the acid reacted and some potassium hydroxide was left. It is dissolved, so it runs through the filter and ends up in the crystals. A dissolved substance can't be caught by filter paper. Water combined in crystals is part of a hydrated salt, not an impurity.",
           "verify": {
             "kind": "choice",
             "truth": "potassium hydroxide, which stayed dissolved and passed through the filter"
@@ -333,18 +362,31 @@
         },
         {
           "type": "check",
-          "id": "check-titre-reading",
-          "prompt": "In a titration to make a sodium salt, the burette reads $0.50\\ \\text{cm}^3$ at the start and $21.35\\ \\text{cm}^3$ at the end-point. What volume of acid was added? Give your answer in $\\text{cm}^3$ to 2 decimal places.",
-          "hint": "The volume added is the change in the burette reading.",
-          "answer": {
-            "value": 20.85,
-            "tolerance": 0
-          },
-          "explain": "Subtract the start reading from the end reading: $21.35 - 0.50 = 20.85\\ \\text{cm}^3$. Adding the two readings ($21.85$) or using the end reading alone ($21.35$) are the usual slips.",
+          "id": "check-orange-tinged-crystals",
+          "prompt": "A student titrates aqueous lithium hydroxide with dilute hydrochloric acid, using methyl orange, until the end-point. She then crystallises the solution from that same flask. Lithium chloride is white, but her crystals have an orange tinge. What should she do to get white crystals?",
+          "hint": "Trace every substance in the end-point flask to the crystals, and ask which of them is not lithium chloride.",
+          "options": [
+            {
+              "text": "mix the same volumes again without methyl orange, then crystallise that",
+              "correct": true
+            },
+            {
+              "text": "add more acid until the methyl orange turns red, then crystallise again",
+              "correct": false
+            },
+            {
+              "text": "filter the end-point solution to remove the methyl orange before crystallising",
+              "correct": false
+            },
+            {
+              "text": "heat the solution until it is dry, so that the orange colour is driven off",
+              "correct": false
+            }
+          ],
+          "explain": "The orange comes from the methyl orange, which stays dissolved and is left in the crystals. Repeating the mix with the volumes from the titration but no indicator gives a neutral solution with nothing else in it. A dissolved dye passes through filter paper, extra acid leaves acid in the salt as well as the dye, and boiling to dryness leaves the dye behind in the solid.",
           "verify": {
-            "kind": "numeric",
-            "truth": "21.35 - 0.50",
-            "dp": 2
+            "kind": "choice",
+            "truth": "mix the same volumes again without methyl orange, then crystallise that"
           }
         }
       ]
@@ -383,31 +425,27 @@
         },
         {
           "type": "check",
-          "id": "check-heat-cobalt-crystals",
-          "prompt": "Hydrated cobalt(II) chloride is pink, and anhydrous cobalt(II) chloride is blue. A student heats pink crystals of it gently in a test tube. What would the student see?",
+          "id": "check-heat-nickel-crystals",
+          "prompt": "Hydrated nickel(II) sulfate crystals are green, and anhydrous nickel(II) sulfate is yellow. A student heats some of the green crystals gently in a test tube. What would the student see?",
           "hint": "Decide what leaves the crystals on heating, and where it would end up in the tube.",
           "options": [
             {
-              "text": "they turn blue, and drops of water form near the top of the tube",
+              "text": "they turn yellow, and drops of water form near the top of the tube",
               "correct": true
             },
             {
-              "text": "they turn blue, and a gas that relights a glowing splint is given off",
+              "text": "they turn yellow, and the solid left in the tube is heavier than before",
               "correct": false
             },
             {
-              "text": "they stay pink, because heating only dries the surface",
-              "correct": false
-            },
-            {
-              "text": "they turn blue, and the solid gets heavier",
+              "text": "they stay green, because heating only dries the outside of the crystals",
               "correct": false
             }
           ],
-          "explain": "Heating drives out the combined water, leaving the blue anhydrous form; the steam condenses on the cooler glass higher up. \"Stay pink\" treats hydrated as wet. Losing water makes the solid lighter, and no oxygen forms.",
+          "explain": "Heating drives out the combined water, leaving the yellow anhydrous salt; the steam condenses on the cooler glass higher up. Losing water makes the solid lighter, not heavier. \"Stay green\" treats hydrated as wet on the surface, but the water is part of the crystal.",
           "verify": {
             "kind": "choice",
-            "truth": "they turn blue, and drops of water form near the top of the tube"
+            "truth": "they turn yellow, and drops of water form near the top of the tube"
           }
         },
         {
@@ -582,5 +620,5 @@
     "\"Explain\" a step by stating what it is for: excess solid uses up every bit of the acid, filtration takes out the leftover solid, and cooling a saturated solution grows crystals.",
     "Extended: \"Describe\" a precipitation by naming two soluble starting compounds, one for each ion of the salt, then filter, wash with distilled water and dry."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 24
 }

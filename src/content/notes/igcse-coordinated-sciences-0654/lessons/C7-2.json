@@ -196,31 +196,31 @@
         },
         {
           "type": "check",
-          "id": "check-cao-hcl-equation",
-          "prompt": "A spatula of calcium oxide powder is stirred into an excess of dilute hydrochloric acid. Which balanced equation shows the reaction?",
-          "hint": "Decide what a basic oxide and an acid form, then use the charge on a calcium ion to write the salt's formula.",
+          "id": "check-cao-equation-claim",
+          "prompt": "A student writes this equation for calcium oxide reacting with dilute hydrochloric acid: $\\ce{CaO + 2HCl -> CaCl2 + H2}$. Which comment on it is correct?",
+          "hint": "Work out which products this type of reaction gives before you count any atoms.",
           "options": [
             {
-              "text": "$\\ce{CaO + 2HCl -> CaCl2 + H2O}$",
+              "text": "the hydrogen should be water, since a basic oxide forms a salt and water with an acid",
               "correct": true
             },
             {
-              "text": "$\\ce{CaO + 2HCl -> CaCl2 + H2}$",
+              "text": "oxygen should be added to the products, so that the oxygen atoms balance",
               "correct": false
             },
             {
-              "text": "$\\ce{CaO + HCl -> CaCl + H2O}$",
+              "text": "the calcium chloride should hold one chlorine, as a calcium ion has a 1+ charge",
               "correct": false
             },
             {
-              "text": "$\\ce{CaO + H2O -> Ca(OH)2}$",
+              "text": "it is correct as written, because calcium oxide is a base that neutralises the acid",
               "correct": false
             }
           ],
-          "explain": "Calcium oxide is a basic oxide, so with an acid it gives a salt and water. Calcium ions are $\\ce{Ca^2+}$, so the salt is $\\ce{CaCl2}$, which needs $\\ce{2HCl}$. Hydrogen forms when an acid meets a metal, not an oxide, and calcium hydroxide is what calcium oxide makes with water.",
+          "explain": "Calcium oxide is a basic oxide, so with an acid it gives a salt and water, not hydrogen: $\\ce{CaO + 2HCl -> CaCl2 + H2O}$, which balances. Adding oxygen fixes the atom count but keeps a product that never forms. Calcium ions are $\\ce{Ca^2+}$, so $\\ce{CaCl2}$ and $\\ce{2HCl}$ are right. Being basic is exactly why the product is water.",
           "verify": {
-            "kind": "chem-equation",
-            "truth": "CaO + HCl -> CaCl2 + H2O"
+            "kind": "choice",
+            "truth": "the hydrogen should be water, since a basic oxide forms a salt and water with an acid"
           }
         },
         {
@@ -343,27 +343,31 @@
         },
         {
           "type": "check",
-          "id": "check-period3-litmus",
-          "prompt": "Element W is in Period 3. Its oxide dissolves in water, and the solution turns blue litmus paper red. Where in Period 3 is W most likely to be?",
-          "hint": "Decide what the litmus result says about the oxide before you think about the element.",
+          "id": "check-period3-two-oxides",
+          "prompt": "X and Z are elements in Period 3. The oxide of X dissolves in water to give a solution of pH 13. The oxide of Z dissolves to give a solution that turns blue litmus paper red. A student says Z must be to the left of X in the period. Which response is correct?",
+          "hint": "Classify each oxide from its result, then recall where metals and non-metals sit in a period.",
           "options": [
             {
-              "text": "on the right-hand side, as a non-metal",
+              "text": "wrong: Z's oxide is acidic, so Z is a non-metal to the right of X",
               "correct": true
             },
             {
-              "text": "on the left-hand side, as a metal",
+              "text": "right: Z's oxide is acidic, so Z is a metal to the left of X",
               "correct": false
             },
             {
-              "text": "in Group VIII, as a noble gas",
+              "text": "right: Z's solution has the lower pH, and pH falls towards the left",
+              "correct": false
+            },
+            {
+              "text": "neither can be placed, because litmus paper gives no pH value",
               "correct": false
             }
           ],
-          "explain": "Blue litmus turning red shows an acidic solution, so the oxide is acidic. Acidic oxides come from non-metals, which sit on the right of a period. A noble gas such as argon forms no oxide at all, so W must come before Group VIII.",
+          "explain": "pH 13 makes X's oxide basic, so X is a metal. Blue litmus turning red shows Z's solution is acidic, so Z's oxide is acidic and Z is a non-metal. Metals come first in a period, so Z is to the right of X. Linking an acidic oxide to a metal swaps the two types, and the oxides turn more acidic towards the right, not the left. Litmus gives no number, but knowing which side of 7 each solution is on is all this needs.",
           "verify": {
             "kind": "choice",
-            "truth": "on the right-hand side, as a non-metal"
+            "truth": "wrong: Z's oxide is acidic, so Z is a non-metal to the right of X"
           }
         },
         {
@@ -504,7 +508,7 @@
               "correct": false
             }
           ],
-          "explain": "Reacting with an acid and with an alkali makes the oxide amphoteric. Across a period the oxides change from basic to acidic, and the amphoteric ones, such as aluminium oxide in Period 3, sit where the metals give way to the non-metals. An element at the far left, such as sodium, forms a basic oxide that reacts only with acids. A non-metal on the right forms an acidic oxide that reacts only with alkalis.",
+          "explain": "Reacting with an acid and with an alkali makes the oxide amphoteric. Across a period the oxides change from basic to acidic, and the amphoteric ones, such as aluminium oxide in Period 3, sit where the metals give way to the non-metals. An element at the far left, such as sodium, forms a basic oxide that reacts only with acids. A non-metal on the right forms an acidic oxide that reacts with bases but not with acids.",
           "verify": {
             "kind": "choice",
             "truth": "in the middle, among the metals closest to the non-metals"
@@ -561,5 +565,5 @@
     "\"Explain\" a pH or indicator result as a chain: the element (metal or non-metal), then the type of oxide, then the pH of its solution.",
     "Extended: \"Describe\" an amphoteric oxide with both halves: it reacts with acids and with bases, and each reaction gives a salt and water."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

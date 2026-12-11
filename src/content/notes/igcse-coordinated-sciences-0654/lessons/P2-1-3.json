@@ -127,18 +127,23 @@
         {
           "type": "example",
           "id": "ex-tyre-after-drive",
-          "question": "After a long motorway drive, the air in a car tyre is warmer than when the car set off. The tyre's volume hardly changes and no air escapes. Explain, in terms of particles, why the air pressure in the tyre is now higher.",
+          "question": "After a long motorway drive, a driver's tyre gauge reads $250\\ \\text{kPa}$; it read $230\\ \\text{kPa}$ that morning, and the tyre is now warm. No air was added or lost, and the tyre's volume hardly changed. Her passenger says the warm air particles have swollen, so they press harder on the tyre. Explain why the passenger is wrong, then use the particle model to explain the higher pressure.",
           "steps": [
+            "Deal with the claim first: what does warming change about a particle, and what doesn't it change?",
             "Name what is fixed: the mass of air and, almost, the volume.",
-            "Link the higher temperature to the particles' average speed.",
-            "Give both effects on the collisions with the tyre walls, then the pressure."
+            "Link the higher temperature to the particles' average speed, then give both effects on the collisions with the tyre walls, then the pressure."
           ],
-          "answer": "The mass and volume of the air stay the same, but its temperature has risen. So the air particles move faster on average. They hit the inside walls of the tyre more often. Each collision is also harder, exerting a greater force. So the force on each unit area of the tyre wall is greater, and the pressure is higher.",
+          "answer": "Particles don't change size when they are heated, so swelling can't be the reason. The mass and volume of the air stay the same, but its temperature has risen. So the air particles move faster on average. They hit the inside walls of the tyre more often. Each collision is also harder, exerting a greater force. So the force on each unit area of the tyre wall is greater, and the pressure is higher.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "same mass and volume; higher temperature; faster on average; more frequent and harder collisions with the walls; more force per unit area; higher pressure",
+            "truth": "particles don't change size; same mass and volume; higher temperature; faster on average; more frequent and harder collisions with the walls; more force per unit area; higher pressure",
             "requires": [
+              [
+                "don't change size",
+                "do not change size",
+                "stay the same size"
+              ],
               "faster on average",
               [
                 "more often",
@@ -169,7 +174,7 @@
           "hint": "List what a rigid, sealed container fixes, then what warming changes.",
           "options": [
             {
-              "text": "the average spacing of its particles",
+              "text": "the density of the air",
               "correct": true
             },
             {
@@ -185,10 +190,10 @@
               "correct": false
             }
           ],
-          "explain": "The tin is rigid and sealed, so the same particles fill the same space and their average spacing can't change. Warming raises their average speed, so their hits on the walls become more frequent and harder. Picking \"how often\" misses that faster particles reach the walls sooner.",
+          "explain": "The tin is rigid and sealed, so neither the mass of the air nor its volume can change, and so its density (mass ÷ volume, {{lesson:P1.4}}) stays the same. Warming raises the particles' average speed, so their hits on the walls become more frequent and harder. Picking \"how often\" misses that faster particles reach the walls sooner.",
           "verify": {
             "kind": "choice",
-            "truth": "the average spacing of its particles"
+            "truth": "the density of the air"
           }
         },
         {
@@ -251,22 +256,26 @@
         {
           "type": "example",
           "id": "ex-chair-gas-spring",
-          "question": "An office chair stands on a gas spring: a sealed cylinder of nitrogen with a piston at the top. When someone sits down, the piston moves slowly into the cylinder and squeezes the nitrogen into a slightly smaller volume. The nitrogen stays at room temperature. Use the particle model to explain why the nitrogen's pressure rises.",
+          "question": "An office chair stands on a gas spring: a sealed cylinder of nitrogen with a piston at the top. When a light person sits down, the piston moves slowly a short way into the cylinder and stops. When a heavier person sits down, it moves further in before it stops. The nitrogen stays at room temperature throughout. Use the particle model to explain why the nitrogen's pressure is greater with the heavier person on the chair.",
           "steps": [
-            "Say what stays the same: the temperature, so the particles' average speed.",
-            "Say what changes: the volume of the nitrogen.",
+            "Say what is the same in both cases: the temperature, so the particles' average speed and how hard each hit is.",
+            "Say what differs: the volume of the nitrogen.",
             "Link the smaller volume to how often the particles hit the walls and the piston, then to the pressure."
           ],
-          "answer": "The temperature stays the same, so the average speed of the nitrogen particles does not change and each hit is no harder than before. The piston makes the volume of the nitrogen smaller, so the same particles are crowded into less space. They hit the walls of the cylinder and the piston more often. So the force on each unit area rises, and the pressure increases. The bigger pressure pushes up harder on the piston and holds the person up.",
+          "answer": "The temperature is the same in both cases, so the average speed of the nitrogen particles is the same and each hit is just as hard. With the heavier person, the piston is further in, so the volume of the nitrogen is smaller and the same particles are crowded into less space. They hit the walls of the cylinder and the piston more often. So the force on each unit area is larger, and the pressure is greater. That bigger pressure pushes up harder on the piston, enough to hold up the heavier person.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "same temperature so same average speed; smaller volume; walls and piston hit more often; more force per unit area; pressure increases",
+            "truth": "same temperature so same average speed and equally hard hits; smaller volume with heavier person; walls and piston hit more often; more force per unit area; pressure greater",
             "requires": [
               "average speed",
-              "does not change",
               [
-                "volume of the nitrogen smaller",
+                "is the same",
+                "does not change",
+                "unchanged"
+              ],
+              [
+                "volume of the nitrogen is smaller",
                 "smaller volume"
               ],
               [
@@ -274,7 +283,10 @@
                 "more frequently"
               ],
               "unit area",
-              "pressure increases"
+              [
+                "pressure is greater",
+                "pressure increases"
+              ]
             ],
             "forbids": [
               "move faster",
@@ -316,30 +328,30 @@
         {
           "type": "check",
           "id": "check-pouch-on-plane",
-          "prompt": "A sealed foil pouch of snacks is carried onto a plane. At cruising height the cabin air pressure is lower, and the pouch swells. The cabin stays at the same temperature. Compared with before take-off, how do the air particles inside hit the pouch walls?",
+          "prompt": "A sealed foil pouch of snacks is carried onto a plane. At cruising height the cabin air pressure is lower, and the pouch swells. The cabin stays at the same temperature. A passenger says the air particles inside must be hitting harder now, to push the pouch out. Compared with before take-off, which is true of the air inside the pouch?",
           "hint": "Fix the speed first from the temperature, then think about the extra room.",
           "options": [
             {
-              "text": "just as hard, but less often",
+              "text": "lower pressure; hits just as hard, less often",
               "correct": true
             },
             {
-              "text": "harder and more often",
+              "text": "higher pressure; hits harder and more often",
               "correct": false
             },
             {
-              "text": "less hard and less often",
+              "text": "lower pressure; hits gentler and less often",
               "correct": false
             },
             {
-              "text": "just as hard, but more often",
+              "text": "same pressure; hits just as hard and as often",
               "correct": false
             }
           ],
-          "explain": "The temperature is unchanged, so the particles' average speed and the force of each hit are unchanged. The pouch now holds a bigger volume, so each particle travels further between hits and the walls are hit less often. \"Less hard and less often\" is what cooling would do.",
+          "explain": "The temperature is unchanged, so the particles' average speed and the force of each hit are unchanged: the passenger is wrong. The pouch now holds a bigger volume, so each particle travels further between hits and the walls are hit less often, which lowers the pressure inside; the pouch stops swelling once this matches the lower cabin pressure. Gentler and less frequent hits are what cooling would give, and the pressure can't stay the same once the hits come less often.",
           "verify": {
             "kind": "choice",
-            "truth": "just as hard, but less often"
+            "truth": "lower pressure; hits just as hard, less often"
           }
         }
       ]
@@ -372,5 +384,5 @@
     "\"Explain\" a pressure change as a chain: what is kept constant, what happens to the particles' average speed, how often and how hard they hit the walls, then the pressure.",
     "Write \"collide with the walls\", not just \"collide\": collisions between particles don't push on the container."
   ],
-  "readingMinutes": 13
+  "readingMinutes": 14
 }

@@ -160,12 +160,16 @@
         {
           "type": "check",
           "id": "check-radon-jar",
-          "prompt": "Radon-222 has a half-life of 3.8 days. A sealed jar holds 8000 undecayed radon-222 nuclei. How many of them are still undecayed 11.4 days later?",
-          "hint": "Find how many half-lives fit into the time, then halve that many times.",
+          "prompt": "Radon-222 has a half-life of 3.8 days. A sealed jar holds 8000 undecayed radon-222 nuclei. How many of these nuclei decay between day 7.6 and day 11.4?",
+          "hint": "Find how many are left at the start of that stretch, then apply one half-life to them.",
           "options": [
             {
               "text": "$1000$",
               "correct": true
+            },
+            {
+              "text": "$4000$",
+              "correct": false
             },
             {
               "text": "$2000$",
@@ -174,16 +178,42 @@
             {
               "text": "$7000$",
               "correct": false
+            }
+          ],
+          "explain": "Day 7.6 is 2 half-lives in, so $8000 \\to 4000 \\to 2000$ nuclei are left then. The next half-life ends at day 11.4, and half of those 2000 decay: $1000$. The tempting $4000$ halves the 8000 you began with instead of what is left; $2000$ is the number left at day 7.6, not the number that decay; $7000$ is every nucleus decayed since day 0.",
+          "verify": {
+            "kind": "exact",
+            "truth": "8000/2**(7.6/3.8) - 8000/2**(11.4/3.8)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-samples",
+          "prompt": "Sample X holds 4.0 g of an isotope and sample Y holds 12 g of the same isotope. Some time later, X holds 1.0 g of the isotope. How much does Y hold at that moment?",
+          "hint": "Work out how many half-lives X has gone through, then ask whether Y's size changes that number.",
+          "options": [
+            {
+              "text": "$3.0\\ \\text{g}$",
+              "correct": true
             },
             {
-              "text": "$2667$",
+              "text": "$9.0\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$6.0\\ \\text{g}$",
+              "correct": false
+            },
+            {
+              "text": "$1.0\\ \\text{g}$",
               "correct": false
             }
           ],
-          "explain": "$\\frac{11.4}{3.8} = 3$ half-lives: $8000 \\to 4000 \\to 2000 \\to 1000$. The tempting $7000$ is the number that have decayed, not the number left. $2667$ divides by 3 instead of halving 3 times.",
+          "explain": "X has fallen to $\\frac{1.0}{4.0} = \\frac{1}{4}$: two half-lives. The half-life doesn't depend on sample size, so Y has also gone through two half-lives: $12 \\to 6.0 \\to 3.0$ g. The tempting $9.0$ g has Y lose the same 3.0 g as X rather than the same fraction; $6.0$ g treats the bigger sample as halving more slowly; $1.0$ g gives both the same mass left.",
           "verify": {
             "kind": "exact",
-            "truth": "8000/2**(11.4/3.8)"
+            "truth": "12*1.0/4.0",
+            "unit": "g"
           }
         }
       ]
@@ -270,16 +300,17 @@
         {
           "type": "example",
           "id": "ex-table-mass",
-          "question": "A hospital measures the mass of a radioactive isotope in a sample every few hours. Time / hours: 0, 4, 6, 10, 12, 18. Mass of isotope left / mg: 40.0, 25.2, 20.0, 12.6, 10.0, 5.0. Determine the half-life of the isotope.",
+          "question": "A laboratory measures the mass of a radioactive isotope left in a sample. Time / hours: 0, 3, 9, 12, 15. Mass of isotope left / mg: 40.0, 28.3, 14.1, 10.0, 7.1. Determine the half-life of the isotope.",
           "steps": [
-            "Half of 40.0 mg is 20.0 mg, which the table shows at 6 hours. So one half-life is $6 - 0 = 6$ hours.",
-            "Check with a pair that does not start at zero: 25.2 mg at 4 hours halves to 12.6 mg at 10 hours, and $10 - 4 = 6$ hours."
+            "No row shows 20.0 mg, half of 40.0 mg. But 10.0 mg is a quarter of 40.0 mg: two halvings.",
+            "Two half-lives take $12 - 0 = 12$ hours, so one half-life is $\\frac{12}{2} = 6$ hours.",
+            "Check with a pair that does not start at zero: 28.3 mg at 3 hours halves to 14.1 mg at 9 hours, and $9 - 3 = 6$ hours."
           ],
           "answer": "$\\text{half-life} = 6\\ \\text{hours}$",
           "video": null,
           "verify": {
             "kind": "exact",
-            "truth": "10 - 4",
+            "truth": "(12 - 0)/2",
             "unit": "hours"
           }
         },
@@ -439,5 +470,5 @@
     "\"Define\" half-life with every part: the time taken, half the nuclei, a particular isotope. \"The time for the substance to halve\" is too vague.",
     "In multiple-choice half-life questions, a wrong option is often the time taken to fall to a quarter or an eighth. Divide that total time by the number of halvings to get the half-life."
   ],
-  "readingMinutes": 15
+  "readingMinutes": 16
 }

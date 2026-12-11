@@ -236,6 +236,31 @@
             "kind": "choice",
             "truth": "glycogen"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-fat-units",
+          "prompt": "A molecule from a seed is broken down completely into its small units. The products are three molecules of one kind and one molecule of another kind. Which type of molecule was it?",
+          "hint": "Count the kinds of unit and how many there are of each, then match that pattern to each group's building blocks.",
+          "options": [
+            {
+              "text": "a fat",
+              "correct": true
+            },
+            {
+              "text": "a protein",
+              "correct": false
+            },
+            {
+              "text": "starch",
+              "correct": false
+            }
+          ],
+          "explain": "A fat molecule is three fatty acids attached to one glycerol, so it gives two kinds of unit in a 3 : 1 ratio. Starch gives only one kind of unit, glucose. A protein gives amino acids, and far more than four of them, because it is a long chain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a fat"
+          }
         }
       ]
     },
@@ -286,18 +311,23 @@
         {
           "type": "example",
           "id": "ex-peanut-emulsion",
-          "question": "Describe how you would use the ethanol emulsion test to find out whether crushed peanuts contain fat. Give the result you would see if fat is present and if it is absent.",
+          "question": "A student shakes crushed peanuts with water in a test-tube. The liquid turns cloudy, and she concludes that the peanuts contain fat. Explain why this result does not show fat. Then describe how she should carry out the ethanol emulsion test, giving the result if fat is present and if it is absent.",
           "steps": [
-            "Start with what you mix the peanuts with, and why.",
-            "Then say what the liquid is added to.",
+            "Ask what else could make water cloudy when a crushed solid is shaken in it.",
+            "Then give the method in order: what the peanuts are shaken with, and what that liquid is added to.",
             "Finish with both possible results."
           ],
-          "answer": "Put the crushed peanuts in a test-tube with ethanol and shake it, so that any fat dissolves. Pour the ethanol into a second test-tube containing water. If fat is present, a cloudy white emulsion forms. If there is no fat, the liquid stays clear.",
+          "answer": "Tiny pieces of crushed peanut floating in the water make it cloudy whether or not there is fat, so the cloudiness is not evidence. She should shake the crushed peanuts with ethanol, so that any fat dissolves, then pour the ethanol into a second test-tube containing water. If fat is present, a cloudy white emulsion forms. If there is no fat, the liquid stays clear.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "shake with ethanol; pour the ethanol into water; cloudy white emulsion if fat, stays clear if not",
+            "truth": "pieces of peanut make water cloudy anyway, so not evidence; shake with ethanol; pour the ethanol into water; cloudy white emulsion if fat, stays clear if not",
             "requires": [
+              [
+                "pieces",
+                "particles"
+              ],
+              "not evidence",
               "ethanol",
               [
                 "shake",
@@ -361,22 +391,24 @@
         {
           "type": "example",
           "id": "ex-energy-powder",
-          "question": "A student tests samples of a white powder from a jar labelled \"energy powder\". Iodine solution stays orange-brown. Benedict's solution turns orange after heating. Biuret solution stays blue. In the ethanol emulsion test the liquid stays clear. Deduce what the powder contains and does not contain, using the results as evidence.",
+          "question": "A student tests a white powder from a jar labelled \"energy powder\". Iodine solution stays orange-brown. Benedict's solution turns orange after heating. Biuret solution stays blue. In the ethanol emulsion test the liquid stays clear. She concludes: \"The powder is sugar and nothing else.\" Write a better conclusion, using each result as evidence, and explain why the four tests cannot show that the powder contains nothing else.",
           "steps": [
             "Go through the tests one at a time and match each to its nutrient.",
-            "A change (a new colour, or a cloudy emulsion) shows the nutrient is present; no change shows it is absent."
+            "A change (a new colour, or a cloudy emulsion) shows the nutrient is present; no change shows it is absent.",
+            "Then ask what the four tests cannot detect at all."
           ],
-          "answer": "The powder contains reducing sugar, because the Benedict's solution turned orange. It contains no starch, because the iodine stayed orange-brown. It contains no protein, because the biuret solution stayed blue. It contains no fat, because the liquid in the emulsion test stayed clear.",
+          "answer": "The powder contains reducing sugar, because the Benedict's solution turned orange. It contains no starch, because the iodine stayed orange-brown; no protein, because the biuret solution stayed blue; and no fat, because the liquid in the emulsion test stayed clear. The tests only detect these four nutrients, so they cannot rule out anything else. Sucrose, for example, would not show up, because it is not a reducing sugar.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "reducing sugar present (orange); no starch, no protein, no fat",
+            "truth": "reducing sugar present (orange); no starch, no protein, no fat; the tests only detect these four, so other substances such as sucrose cannot be ruled out",
             "requires": [
               "contains reducing sugar",
               "turned orange",
               "no starch",
               "no protein",
-              "no fat"
+              "no fat",
+              "only detect"
             ],
             "forbids": [
               "contains starch",
@@ -409,7 +441,7 @@
               "correct": false
             }
           ],
-          "explain": "Protein turns biuret purple, a small amount of reducing sugar gives green, and with no starch the iodine stays orange-brown. Brick-red would mean a lot of reducing sugar, and blue-black would mean starch is present.",
+          "explain": "Protein turns biuret purple, a small amount of reducing sugar gives green, and with no starch the iodine stays orange-brown. Brick-red would mean a lot of reducing sugar, and blue-black would mean starch is present. Biuret staying blue would mean no protein.",
           "verify": {
             "kind": "choice",
             "truth": "biuret purple, Benedict's green, iodine orange-brown"
@@ -475,7 +507,7 @@
               "correct": false
             }
           ],
-          "explain": "Tube F had twice the mass of fruit in the same volume of water, so its deeper colour could come from more fruit, not more sugar per gram. Both tubes were heated for 5 minutes, so the heating was fair. Brick-red is further along the scale than orange.",
+          "explain": "Tube F had twice the mass of fruit in the same volume of water, so its deeper colour could come from more fruit, not more sugar per gram. Both tubes were heated for 5 minutes, so the heating was fair. Brick-red is further along the scale than orange. Benedict's solution has to be heated to work, so heating both tubes was correct.",
           "verify": {
             "kind": "choice",
             "truth": "a greater mass of fig was used"
@@ -527,5 +559,5 @@
     "Deduce a food's contents from a table of results: take each test in turn, name every nutrient present and every one absent, and quote each result as your evidence.",
     "Paper 5 and 6 results tables: put the test names under one heading and the final colours under a separate heading, and fill in every box."
   ],
-  "readingMinutes": 19
+  "readingMinutes": 21
 }

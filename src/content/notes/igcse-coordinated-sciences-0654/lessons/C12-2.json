@@ -333,27 +333,31 @@
         },
         {
           "type": "check",
-          "id": "check-phenol-red-acid-flask",
-          "prompt": "Phenol red is yellow in acid and red in alkali. A flask holds dilute hydrochloric acid and a few drops of phenol red, and aqueous potassium hydroxide is run in from a burette. Which colour change shows the end-point?",
-          "hint": "Start from the indicator's colour in the solution that is in the flask.",
+          "id": "check-phenol-red-patch",
+          "prompt": "Phenol red is yellow in acid and red in alkali. Partway through a titration with phenol red, the flask is red, and each drop from the burette makes a yellow patch that disappears when the flask is swirled. Which solution is in the burette, and which colour change will show the end-point?",
+          "hint": "Use the patch to decide what each drop is, then use the flask's colour for the start of the change.",
           "options": [
             {
-              "text": "red to yellow",
-              "correct": false
-            },
-            {
-              "text": "yellow to red",
+              "text": "acid; the flask turns from red to yellow",
               "correct": true
             },
             {
-              "text": "yellow to green",
+              "text": "alkali; the flask turns from red to yellow",
+              "correct": false
+            },
+            {
+              "text": "acid; the flask turns from yellow to red",
+              "correct": false
+            },
+            {
+              "text": "alkali; the flask turns from yellow to red",
               "correct": false
             }
           ],
-          "explain": "The flask starts acidic, so phenol red is yellow; once the acid is used up, a drop of alkali turns it red. \"Red to yellow\" is the change with the alkali in the flask. \"Yellow to green\" borrows universal indicator's neutral colour, which phenol red does not have.",
+          "explain": "The patch shows the indicator's colour in the drops before they mix, and yellow means acid, so acid is in the burette. The red flask holds the alkali, so at the end-point it turns from red to yellow. \"Alkali\" takes the flask's red as the colour of the drops; \"yellow to red\" puts the burette's colour first instead of the flask's.",
           "verify": {
             "kind": "choice",
-            "truth": "yellow to red"
+            "truth": "acid; the flask turns from red to yellow"
           }
         },
         {

@@ -237,19 +237,33 @@
         {
           "type": "example",
           "id": "ex-iron-ore-density",
-          "question": "The diagram shows the water level before and after a lump of iron ore, mass $81.0\\ \\text{g}$, is lowered into the cylinder. Calculate the density of the ore.",
+          "question": "The diagram shows the water level before and after a lump of iron ore, mass $81.0\\ \\text{g}$, is lowered into the cylinder. The supplier says the lump is pure haematite, which has a density of $5.3\\ \\text{g/cm}^3$. Use the readings to test this claim.",
           "steps": [
             "Read each level at the bottom of the meniscus: $38\\ \\text{cm}^3$ before, $56\\ \\text{cm}^3$ after.",
             "The rise is the ore's volume: $V = 56 - 38 = 18\\ \\text{cm}^3$.",
             "Use $\\rho = \\frac{m}{V} = \\frac{81.0}{18}$.",
-            "$\\rho = 4.5$, in g/cm³, because the mass is in g and the volume in cm³."
+            "$\\rho = 4.5$, in g/cm³, because the mass is in g and the volume in cm³.",
+            "Compare: $4.5\\ \\text{g/cm}^3$ is well below the $5.3\\ \\text{g/cm}^3$ of haematite."
           ],
-          "answer": "$\\rho = 4.5\\ \\text{g/cm}^3$",
+          "answer": "$\\rho = 4.5\\ \\text{g/cm}^3$, less than haematite's $5.3\\ \\text{g/cm}^3$, so the lump is not pure haematite: it must also contain less dense rock.",
           "video": null,
           "verify": {
-            "kind": "exact",
-            "truth": "81.0/(56 - 38)",
-            "unit": "g/cm^3"
+            "kind": "explanation",
+            "truth": "V = 56 - 38 = 18 cm3; density = 81.0/18 = 4.5 g/cm3; below 5.3 g/cm3 so not pure haematite",
+            "requires": [
+              [
+                "less than haematite"
+              ],
+              [
+                "not pure haematite"
+              ],
+              [
+                "less dense rock"
+              ]
+            ],
+            "forbids": [
+              "is pure haematite"
+            ]
           }
         },
         {

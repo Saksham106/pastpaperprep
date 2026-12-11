@@ -146,56 +146,56 @@
         },
         {
           "type": "check",
-          "id": "check-order-least-first",
-          "prompt": "Which list puts silver, zinc, potassium and magnesium in order of reactivity, least reactive first?",
-          "hint": "Find each metal in the series, then check which end the question wants first.",
+          "id": "check-order-swap",
+          "prompt": "A student lists four metals, most reactive first: calcium, aluminium, magnesium, iron. Swapping one pair of neighbours would make the list correct. Which pair?",
+          "hint": "Write the four metals in series order yourself, then compare the two lists place by place.",
           "options": [
             {
-              "text": "silver, zinc, magnesium, potassium",
+              "text": "aluminium and magnesium",
               "correct": true
             },
             {
-              "text": "potassium, magnesium, zinc, silver",
+              "text": "calcium and aluminium",
               "correct": false
             },
             {
-              "text": "silver, magnesium, zinc, potassium",
+              "text": "magnesium and iron",
               "correct": false
             }
           ],
-          "explain": "Read the series from the bottom: silver, then zinc, then magnesium, then potassium. Starting with potassium gives the right order but the wrong way round, the most common slip. Putting magnesium before zinc ranks zinc too high.",
+          "explain": "In the series the order is calcium, magnesium, aluminium, iron, so only aluminium and magnesium are the wrong way round. Swapping calcium and aluminium would put aluminium at the top, above calcium. Swapping magnesium and iron would put iron above magnesium, ranking iron far too high.",
           "verify": {
             "kind": "choice",
-            "truth": "silver, zinc, magnesium, potassium"
+            "truth": "aluminium and magnesium"
           }
         },
         {
           "type": "check",
-          "id": "check-between-markers",
-          "prompt": "Which two metals sit between carbon and hydrogen in the reactivity series?",
-          "hint": "Place the two non-metal markers first, then read off what lies between them.",
+          "id": "check-marker-statements",
+          "prompt": "Which statement about the two markers in the reactivity series is correct?",
+          "hint": "Place both markers, then test each statement with a metal from every part of the series.",
           "options": [
             {
-              "text": "zinc and iron",
+              "text": "every metal above carbon is also above hydrogen",
               "correct": true
             },
             {
-              "text": "aluminium and zinc",
+              "text": "every metal above hydrogen is also above carbon",
               "correct": false
             },
             {
-              "text": "iron and copper",
+              "text": "every metal below carbon is also below hydrogen",
               "correct": false
             },
             {
-              "text": "magnesium and aluminium",
+              "text": "every metal below carbon is also above hydrogen",
               "correct": false
             }
           ],
-          "explain": "Carbon comes just after aluminium, and hydrogen just after iron, so zinc and iron lie between them. Aluminium is above carbon, and copper is the first metal below hydrogen.",
+          "explain": "Carbon sits higher than hydrogen, so anything above carbon is above hydrogen too. Zinc and iron lie between the two markers: above hydrogen but below carbon, which breaks the second and third statements. Copper, silver and gold are below carbon and below hydrogen, which breaks the last one.",
           "verify": {
             "kind": "choice",
-            "truth": "zinc and iron"
+            "truth": "every metal above carbon is also above hydrogen"
           }
         }
       ]
@@ -206,7 +206,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Only the three metals at the top react readily with cold water: potassium and sodium, which are [[alkali-metal|alkali metals]], and calcium. Each one makes a metal hydroxide, which dissolves to give an alkaline solution, and hydrogen gas."
+          "text": "Of the metals in the series, only the three at the top react readily with cold water: potassium and sodium, which are [[alkali-metal|alkali metals]], and calcium. Each one makes a metal hydroxide, which dissolves to give an alkaline solution, and hydrogen gas."
         },
         {
           "type": "formula",
@@ -286,18 +286,18 @@
         },
         {
           "type": "example",
-          "id": "ex-ring-and-ribbon",
-          "question": "A gold ring is left in dilute hydrochloric acid for a day and comes out unchanged. A strip of magnesium ribbon is then dropped into the same acid. Describe what you would see with the magnesium, and explain why the two metals behave differently.",
+          "id": "ex-ring-and-ribbon-prediction",
+          "question": "A student plans to put a gold ring and a strip of magnesium ribbon into two tubes, each holding dilute hydrochloric acid from one bottle, and predicts: \"Both metals will fizz, because every metal reacts with acid, and the gas given off will be chlorine.\" (a) Describe what you would really see in each tube. (b) Use the reactivity series to correct both parts of the prediction.",
           "steps": [
-            "\"Describe\" wants what you would see, so give observations, not just the names of the products.",
-            "Find both metals in the series and compare each one with hydrogen.",
-            "A metal above hydrogen reacts with the acid to make its chloride and hydrogen. A metal below hydrogen does not react."
+            "(a) \"Describe\" wants what you would see, so give observations, not just the names of the products.",
+            "(b) Find both metals in the series and compare each one with hydrogen.",
+            "Then follow the acid's two elements: which one leaves as a gas, and which one ends up in the salt."
           ],
-          "answer": "The magnesium fizzes quickly, giving bubbles of hydrogen. The ribbon gets smaller until it disappears, and the tube feels warm. Magnesium is above hydrogen in the reactivity series, so it reacts with the acid to form magnesium chloride and hydrogen. Gold is below hydrogen, at the bottom of the series, so the acid cannot react with it.",
+          "answer": "(a) The magnesium fizzes quickly, giving bubbles of gas. The ribbon gets smaller until it disappears, and the tube feels warm. The gold ring shows no change. (b) Not every metal reacts with the acid. Magnesium is above hydrogen in the reactivity series, so it reacts, but gold is below hydrogen, at the bottom of the series, so it does not react. The gas is hydrogen, not chlorine: the chlorine from the acid ends up in the salt, magnesium chloride.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "magnesium fizzes, gets smaller, warm; magnesium above hydrogen so forms magnesium chloride and hydrogen; gold below hydrogen so no reaction",
+            "truth": "(a) magnesium fizzes, gets smaller, warm; gold no change; (b) magnesium above hydrogen reacts, gold below hydrogen does not; gas is hydrogen, chlorine ends up in magnesium chloride",
             "requires": [
               [
                 "fizzes",
@@ -307,9 +307,11 @@
                 "gets smaller",
                 "disappears"
               ],
+              "no change",
               "magnesium is above hydrogen",
-              "magnesium chloride",
-              "gold is below hydrogen"
+              "gold is below hydrogen",
+              "gas is hydrogen",
+              "magnesium chloride"
             ],
             "forbids": [
               "chlorine gas",
@@ -496,18 +498,19 @@
         {
           "type": "example",
           "id": "ex-silver-crystals",
-          "question": "A coil of copper wire is hung in colourless aqueous silver nitrate. (a) Give two observations. (b) Use how readily copper and silver form positive ions to explain what happens. (c) A coil of silver wire is hung in blue aqueous copper(II) nitrate. Explain why there is no change.",
+          "question": "A student hangs a coil of copper wire in colourless aqueous silver nitrate, and a coil of silver wire in blue aqueous copper(II) nitrate. After an hour only one coil has changed. (a) Predict which coil changed, and what the student sees in that beaker. (b) Explain the result in both beakers in terms of how readily copper and silver form positive ions.",
           "steps": [
-            "(a) Silver forms as a grey solid, and copper(II) ions colour a solution blue.",
-            "(b) Compare the two positions, then say which particles lose electrons and which gain them.",
-            "(c) Now the solid metal is the less reactive one."
+            "(a) Compare the two positions: only the beaker where the solid metal is the higher one changes.",
+            "Silver forms as a grey solid, and copper(II) ions colour a solution blue.",
+            "(b) For the beaker that changed, say which particles lose electrons and which gain them; for the other, compare the solid metal with the dissolved one."
           ],
-          "answer": "(a) Grey crystals of silver grow on the wire, and the solution slowly turns blue. (b) Copper is above silver in the reactivity series, so copper has a greater tendency to form positive ions. Copper atoms lose electrons and go into solution as copper(II) ions. Silver ions gain electrons and become silver atoms, so copper displaces silver. (c) Silver is below copper, so silver atoms form positive ions less readily than copper atoms do. Silver therefore cannot displace copper from the solution.",
+          "answer": "(a) The copper coil changes. Grey crystals of silver grow on the wire, and the colourless solution slowly turns blue. (b) Copper is above silver in the reactivity series, so copper has a greater tendency to form positive ions. In the silver nitrate, copper atoms lose electrons and go into solution as copper(II) ions, and silver ions gain electrons and become silver atoms, so copper displaces silver. In the copper(II) nitrate, the solid is silver, whose atoms form positive ions less readily than copper atoms do. Silver therefore cannot displace copper, and nothing changes.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) grey silver crystals on wire, solution turns blue; (b) copper above silver, greater tendency to form positive ions, copper atoms lose electrons, silver ions gain electrons; (c) silver smaller tendency, cannot displace copper",
+            "truth": "(a) copper coil changes: grey silver crystals on wire, solution turns blue; (b) copper above silver, greater tendency to form positive ions, copper atoms lose electrons, silver ions gain electrons; silver smaller tendency, cannot displace copper",
             "requires": [
+              "copper coil changes",
               "grey crystals",
               "turns blue",
               "copper has a greater tendency to form positive ions",
@@ -636,5 +639,5 @@
     "\"Explain\" a result by naming a position and a comparison, for example \"zinc is above hydrogen in the reactivity series, so it reacts with the acid\".",
     "Extended: when asked to \"explain\" a displacement, compare how readily the two metals form positive ions. The added metal does so more readily, so its atoms lose electrons and the dissolved ions gain them."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

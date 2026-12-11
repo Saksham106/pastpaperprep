@@ -229,17 +229,17 @@
         {
           "type": "check",
           "id": "check-oar-force",
-          "prompt": "A rower pulls on the handle of her oar at right angles to the oar, $0.80\\ \\text{m}$ from the pivot on the side of the boat. Each stroke needs a moment of $260\\ \\text{N m}$ about the pivot. What force must she pull with, in N? Give 3 significant figures.",
-          "hint": "Rearrange the moment equation so the force is on its own.",
+          "prompt": "A rower pulls on her oar at right angles to it. Each stroke needs a moment of $260\\ \\text{N m}$ about the pivot on the side of the boat. She moves her hands in along the oar, from $0.80\\ \\text{m}$ to $0.65\\ \\text{m}$ from the pivot. How much more force must she now pull with, in N? Give 2 significant figures.",
+          "hint": "Find the force needed at each distance from the moment equation, then compare the two.",
           "answer": {
-            "value": 325,
+            "value": 75,
             "tolerance": 0
           },
-          "explain": "$F = \\frac{\\text{moment}}{d} = \\frac{260}{0.80} = 325\\ \\text{N}$. Multiplying instead, $260 \\times 0.80$, gives $208$, which is not a force: check by multiplying back, $325 \\times 0.80 = 260\\ \\text{N m}$.",
+          "explain": "$F = \\frac{\\text{moment}}{d}$. At $0.80\\ \\text{m}$: $\\frac{260}{0.80} = 325\\ \\text{N}$. At $0.65\\ \\text{m}$: $\\frac{260}{0.65} = 400\\ \\text{N}$. She needs $400 - 325 = 75\\ \\text{N}$ more. $400\\ \\text{N}$ is the new force, not the increase, and $\\frac{260}{0.15} \\approx 1700\\ \\text{N}$ wrongly divides by the change in distance.",
           "verify": {
             "kind": "numeric",
-            "truth": "260/0.80",
-            "sf": 3
+            "truth": "260/0.65 - 260/0.80",
+            "sf": 2
           }
         },
         {
@@ -377,7 +377,7 @@
               "correct": false
             }
           ],
-          "explain": "Up and down forces of equal size give no resultant force, so the wheel does not slide. But both forces turn it clockwise, so their moments add and there is a resultant moment: it starts to turn. Choosing \"stays still\" checks only the forces.",
+          "explain": "Up and down forces of equal size give no resultant force, so the wheel does not slide. But both forces turn it clockwise, so their moments add and there is a resultant moment: it starts to turn. Choosing \"stays still\" checks only the forces. \"Nothing happens\" is wrong too: equal distances make the two moments the same size, but both turn the wheel the same way, so they add instead of cancelling.",
           "verify": {
             "kind": "choice",
             "truth": "it starts to turn: both forces turn it the same way"
@@ -442,48 +442,57 @@
         {
           "type": "check",
           "id": "check-crane-load-distance",
-          "prompt": "The horizontal arm of a tower crane balances on top of the tower by itself. A $60\\,000\\ \\text{N}$ counterweight sits $8.0\\ \\text{m}$ from the tower on one side. How far from the tower, on the other side, must a $24\\,000\\ \\text{N}$ load hang for the arm to stay balanced, in m? Give 2 significant figures.",
-          "hint": "Find the moment on the counterweight side first, then use it on the load side.",
-          "answer": {
-            "value": 20,
-            "tolerance": 0
-          },
-          "explain": "Counterweight moment: $60\\,000 \\times 8.0 = 480\\,000\\ \\text{N m}$. Load side: $24\\,000 \\times d = 480\\,000$, so $d = 20\\ \\text{m}$. Swapping the forces gives $3.2\\ \\text{m}$, which puts the lighter load too close in.",
+          "prompt": "The horizontal arm of a tower crane balances on top of the tower by itself. A $60\\,000\\ \\text{N}$ counterweight sits $8.0\\ \\text{m}$ from the tower on one side. The driver hangs a $24\\,000\\ \\text{N}$ load $25\\ \\text{m}$ from the tower on the other side. If nothing else holds the arm, what does it do?",
+          "hint": "Work out the moment on each side of the tower and compare them.",
+          "explain": "Counterweight: $60\\,000 \\times 8.0 = 480\\,000\\ \\text{N m}$. Load: $24\\,000 \\times 25 = 600\\,000\\ \\text{N m}$. The load's moment is bigger, so a resultant moment turns the arm down on the load side. \"The counterweight side\" compares only the forces. The arm would stay level only if the moments matched, with the load $20\\ \\text{m}$ out.",
           "verify": {
-            "kind": "numeric",
-            "truth": "60000*8.0/24000",
-            "sf": 2
+            "kind": "choice",
+            "truth": "the load side tips down"
           },
-          "level": "Extended"
+          "level": "Extended",
+          "options": [
+            {
+              "text": "the load side tips down",
+              "correct": true
+            },
+            {
+              "text": "the counterweight side tips down",
+              "correct": false
+            },
+            {
+              "text": "it stays level",
+              "correct": false
+            }
+          ]
         },
         {
           "type": "check",
           "id": "check-mobile-moon",
-          "prompt": "A hanging decoration is a light rod hung from a thread tied part-way along it. A $0.30\\ \\text{N}$ star hangs $18\\ \\text{cm}$ to the left of the thread, and a moon hangs $12\\ \\text{cm}$ to the right. The rod hangs level. What is the weight of the moon?",
-          "hint": "The thread is the pivot. Write the moment on each side.",
+          "prompt": "A hanging decoration is a light rod $30\\ \\text{cm}$ long. A $0.30\\ \\text{N}$ star hangs from one end and a $0.45\\ \\text{N}$ moon from the other. How far from the star must the thread holding the rod be tied for the rod to hang level?",
+          "hint": "Call one distance $d$, write the other in terms of it, then use the principle of moments.",
           "options": [
             {
-              "text": "$0.45\\ \\text{N}$",
+              "text": "$18\\ \\text{cm}$",
               "correct": true
             },
             {
-              "text": "$0.20\\ \\text{N}$",
+              "text": "$12\\ \\text{cm}$",
               "correct": false
             },
             {
-              "text": "$0.30\\ \\text{N}$",
+              "text": "$15\\ \\text{cm}$",
               "correct": false
             },
             {
-              "text": "$5.4\\ \\text{N}$",
+              "text": "$45\\ \\text{cm}$",
               "correct": false
             }
           ],
-          "explain": "Star: $0.30 \\times 18 = 5.4\\ \\text{N cm}$. Moon: $W \\times 12 = 5.4$, so $W = 0.45\\ \\text{N}$. $0.20\\ \\text{N}$ swaps the two distances; $0.30\\ \\text{N}$ balances the forces instead of the moments; $5.4$ is the moment, not a weight.",
+          "explain": "With the thread $d$ from the star, the moon is $30 - d$ from it. Principle of moments: $0.30 \\times d = 0.45 \\times (30 - d)$, so $0.75d = 13.5$ and $d = 18\\ \\text{cm}$. Check: $0.30 \\times 18 = 5.4 = 0.45 \\times 12$. $12\\ \\text{cm}$ is the moon's distance, which puts the thread nearer the lighter star; $15\\ \\text{cm}$, the middle, balances only equal weights; $45\\ \\text{cm}$ treats the moon as $30\\ \\text{cm}$ out and is longer than the rod.",
           "verify": {
             "kind": "exact",
-            "truth": "0.30*18/12",
-            "unit": "N"
+            "truth": "0.45*30/(0.30+0.45)",
+            "unit": "cm"
           },
           "level": "Extended"
         },

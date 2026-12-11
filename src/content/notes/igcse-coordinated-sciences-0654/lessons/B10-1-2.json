@@ -368,25 +368,24 @@
         },
         {
           "type": "example",
-          "id": "ex-rotavirus-drops",
-          "question": "Rotavirus causes severe diarrhoea in young children. Babies are given drops by mouth that contain weakened rotaviruses. Outline how these drops protect a child who, months later, swallows rotaviruses from a dirty toy. [4]",
+          "id": "ex-rotavirus-answer",
+          "question": "Rotavirus causes severe diarrhoea in young children, and babies are given drops by mouth that contain weakened rotaviruses. A student writes: \"The drops contain rotavirus antibodies. These antibodies stay in the blood for life and kill any rotaviruses that enter later.\" Identify the two errors, then outline how the drops protect a child who swallows rotaviruses months later. [5]",
           "steps": [
-            "Say what the drops contain, and what is on the surface of those viruses.",
-            "Name the cells that respond, and the first thing they produce.",
-            "Name the cells that are left afterwards, and what they give.",
-            "Finish with what happens when the viruses from the toy enter."
+            "Check each claim against what goes into the body and what the body then makes.",
+            "Rebuild the answer as the three stages: what the drops contain, what the lymphocytes produce, and what is left behind.",
+            "Finish with what happens when rotaviruses enter months later."
           ],
-          "answer": "The drops put weakened rotaviruses into the child's body; they carry rotavirus antigens but don't cause the disease. The antigens stimulate lymphocytes to produce antibodies complementary to them. Memory cells are made as well, and these give long-term immunity. When rotaviruses from the toy enter, the memory cells quickly produce antibodies that destroy the viruses before the child becomes ill.",
+          "answer": "First error: the drops contain weakened rotaviruses, which carry rotavirus antigens, not antibodies. Second error: antibodies do not last for life; memory cells give the long-term protection. The antigens stimulate the child's lymphocytes to produce antibodies complementary to them, and memory cells are made as well. When rotaviruses enter months later, the memory cells quickly produce antibodies that destroy the viruses before the child becomes ill.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "weakened viruses carry antigens; antigens stimulate lymphocytes to make complementary antibodies; memory cells give long-term immunity; on later infection memory cells make antibodies quickly",
+            "truth": "drops hold weakened viruses carrying antigens, not antibodies; memory cells, not antibodies, last; antigens stimulate lymphocytes to make complementary antibodies; memory cells make antibodies quickly on later infection",
             "requires": [
               "weakened",
-              "antigens",
+              "antigens, not antibodies",
+              "memory cells",
               "lymphocytes to produce antibodies",
               "complementary",
-              "memory cells",
               "quickly"
             ],
             "forbids": [
@@ -398,31 +397,31 @@
         },
         {
           "type": "check",
-          "id": "check-vaccine-claim",
-          "prompt": "A student writes: \"A vaccine protects you because it contains antibodies against the pathogen.\" Which correction is right?",
-          "hint": "Work through what is injected, and which cells then respond to it.",
+          "id": "check-vaccine-candidate",
+          "prompt": "Scientists want a vaccine against bacterium X, which causes a lung disease. Which of these could they use?",
+          "hint": "Ask what the vaccine must carry for the body's response to fit X.",
           "options": [
             {
-              "text": "it contains antigens, and your own lymphocytes then make the antibodies",
+              "text": "X bacteria killed by a chemical that leaves their antigens unchanged",
               "correct": true
             },
             {
-              "text": "it contains antibiotics, which kill any bacteria that enter later",
+              "text": "antibodies taken from a person who has recovered from X",
               "correct": false
             },
             {
-              "text": "it contains memory cells, which make antibodies when the pathogen arrives",
+              "text": "weakened bacteria of another species, Y, that cause no disease",
               "correct": false
             },
             {
-              "text": "it contains phagocytes that engulf the pathogen in the blood",
+              "text": "an antibiotic that kills X once it is inside the body",
               "correct": false
             }
           ],
-          "explain": "A vaccine carries antigens, on weakened pathogens or alone. Lymphocytes respond by making antibodies and memory cells. The memory-cell option is the tempting one, but those cells are made inside you, not injected. Antibiotics are drugs, not vaccines.",
+          "explain": "A vaccine must carry X's own antigens, so that lymphocytes make antibodies and memory cells that fit X. Killed X still carries them and can't cause the disease. Ready-made antibodies form no memory cells, so their protection fades. Y's antigens have different shapes, so antibodies made against Y don't fit X. An antibiotic is a drug that triggers no immune response.",
           "verify": {
             "kind": "choice",
-            "truth": "it contains antigens, and your own lymphocytes then make the antibodies"
+            "truth": "X bacteria killed by a chemical that leaves their antigens unchanged"
           }
         },
         {

@@ -359,27 +359,30 @@
         {
           "type": "check",
           "id": "check-shower-trip",
-          "prompt": "An electric shower has a power of $9.5\\ \\text{kW}$ on a $230\\ \\text{V}$ supply. Its circuit needs a trip switch. Which setting is most suitable?",
-          "hint": "Find the shower's normal current first, then test each setting against it.",
+          "prompt": "An electrician fits a $40\\ \\text{A}$ trip switch to the circuit of a $9.5\\ \\text{kW}$ electric shower on a $230\\ \\text{V}$ supply, saying that $40\\ \\text{A}$ is the setting closest to the shower's current. What happens when the shower is switched on with no fault?",
+          "hint": "Find the shower's normal current, then compare it with the setting.",
           "options": [
             {
-              "text": "$45\\ \\text{A}$",
+              "text": "the shower keeps cutting out, as the switch trips whenever it runs",
               "correct": true
             },
             {
-              "text": "$40\\ \\text{A}$",
+              "text": "the shower runs, and the switch trips only if a fault happens",
               "correct": false
             },
             {
-              "text": "$80\\ \\text{A}$",
+              "text": "the shower runs, but its current is held down to the setting",
+              "correct": false
+            },
+            {
+              "text": "the shower runs, but its cable overheats as the setting is too high",
               "correct": false
             }
           ],
-          "explain": "$I = \\frac{9500}{230} = 41.3\\ \\text{A}$. $40\\ \\text{A}$ is the nearest value but lies below the normal current, so the switch would trip whenever the shower ran. $45\\ \\text{A}$ is the lowest setting above it; $80\\ \\text{A}$ might not trip before the cable overheats.",
+          "explain": "$I = \\frac{9500}{230} = 41.3\\ \\text{A}$, just above the $40\\ \\text{A}$ setting, so the switch trips in normal use. Closest is not enough: the setting must be above the normal current. A trip switch never holds a current at its setting; it only cuts it off. $40\\ \\text{A}$ is too low, not too high.",
           "verify": {
-            "kind": "exact",
-            "truth": "Piecewise((40, 9500/230 < 40), (45, 9500/230 < 45), (80, 9500/230 < 80))",
-            "unit": "A"
+            "kind": "choice",
+            "truth": "the shower keeps cutting out, as the switch trips whenever it runs"
           }
         },
         {

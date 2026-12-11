@@ -117,7 +117,7 @@
           "correct": false
         }
       ],
-      "explain": "Work done is the energy transferred, in joules. A force is only one part of the calculation, and energy is never created. Revise it in {{lesson:P1.6.2}}.",
+      "explain": "Work done is the energy transferred, in joules. A force is only one part of the calculation, energy is never created, and the running time is not an amount of energy at all. Revise it in {{lesson:P1.6.2}}.",
       "verify": {
         "kind": "choice",
         "truth": "it equals the energy the winch transfers"
@@ -131,7 +131,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "A copper wire is full of electrons that are free to move ({{lesson:P4.2.2}}). On their own they wander about at random, with no overall flow in any direction. Something has to push them one way round the loop."
+          "text": "A copper wire is full of electrons that can move ({{lesson:P4.2.2}}). Left to themselves, though, they don't flow one way round the loop. Something has to push them."
         },
         {
           "type": "text",
@@ -183,30 +183,30 @@
         {
           "type": "check",
           "id": "check-foam-cutter",
-          "prompt": "A hot-wire foam cutter has a metal wire connected to a power supply set to 3 V. The student turns the supply up to 6 V and changes nothing else. What happens to the current in the wire?",
-          "hint": "Ask what the source's voltage does to the charge in the loop.",
+          "prompt": "Two hot-wire foam cutters have identical wires and identical leads, each connected to its own power supply. The current in cutter P is $1.5\\ \\text{A}$, and the current in cutter Q is $3.0\\ \\text{A}$. What explains the difference?",
+          "hint": "Work out what is the same in the two cutters, then what must differ.",
           "options": [
             {
-              "text": "it rises: the bigger voltage pushes the charge round harder",
+              "text": "Q's power supply is set to a larger voltage",
               "correct": true
             },
             {
-              "text": "it stays the same: the wire alone fixes the size of the current",
+              "text": "Q's wire holds more free electrons than P's",
               "correct": false
             },
             {
-              "text": "it stays the same: current is equal at every point in one loop",
+              "text": "P's loop is not complete, so less charge flows",
               "correct": false
             },
             {
-              "text": "it falls: each charge now carries more energy, so fewer are needed",
+              "text": "more of P's current is used up in its wire",
               "correct": false
             }
           ],
-          "explain": "The supply's voltage drives the current, so a bigger voltage in the same loop gives a bigger current. The current is indeed equal all round one loop, but that says nothing about how big it is.",
+          "explain": "The wires and leads are identical, so the loops are the same; what differs is the push. A larger supply voltage drives a larger current round the same loop, so Q's supply is set higher. Identical wires hold the same electrons, and electrons alone don't flow without a push. P has a current, so its loop must be complete. Current is not used up: it is the same all round one loop.",
           "verify": {
             "kind": "choice",
-            "truth": "it rises: the bigger voltage pushes the charge round harder"
+            "truth": "Q's power supply is set to a larger voltage"
           }
         }
       ]
@@ -232,17 +232,17 @@
         {
           "type": "example",
           "id": "ex-identical-lamps",
-          "question": "Two identical lamps are connected in series to a $9.0\\ \\text{V}$ battery. A student says each lamp has $9.0\\ \\text{V}$ across it, because each lamp is joined to the $9.0\\ \\text{V}$ battery. Explain why the student is wrong, and state the voltage across each lamp.",
+          "question": "Two identical lamps are connected in series to a $9.0\\ \\text{V}$ battery. A student says each lamp has $9.0\\ \\text{V}$ across it, because each lamp is joined to the $9.0\\ \\text{V}$ battery. Explain why the student is wrong, and compare the voltages across the two lamps.",
           "steps": [
             "Spot the arrangement: one loop, so the lamps are in series.",
             "In series the battery's voltage is shared, so no single lamp gets all of it.",
-            "The lamps are identical, so their shares are equal: half each."
+            "The lamps are identical, so their shares are equal."
           ],
-          "answer": "The lamps are in series, so the battery's 9.0 V is shared between them rather than given in full to each. The lamps are identical, so they take equal shares. Each lamp has 4.5 V across it.",
+          "answer": "The lamps are in series, so the battery's 9.0 V is shared between them rather than given in full to each. Each lamp therefore has less than 9.0 V across it. The lamps are identical, so they take equal shares: the voltage across one lamp is the same as the voltage across the other.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "series: the 9.0 V is shared; identical lamps take equal shares, 4.5 V each",
+            "truth": "series: the 9.0 V is shared, so each lamp has less than 9.0 V; identical lamps take equal shares",
             "requires": [
               [
                 "series"
@@ -251,12 +251,12 @@
                 "shared"
               ],
               [
-                "identical",
-                "equal shares"
+                "less than 9.0 V",
+                "less than 9.0v"
               ],
               [
-                "4.5 V",
-                "4.5v"
+                "identical",
+                "equal shares"
               ]
             ],
             "forbids": [
@@ -297,21 +297,21 @@
         {
           "type": "text",
           "level": "Extended",
-          "text": "The shares add up exactly to the source's voltage: the readings of voltmeters across each component in series sum to the reading across the source. You use this in calculations in {{lesson:P4.3.2}}."
+          "text": "The shares add up exactly to the source's voltage: the readings of voltmeters across each component in series sum to the reading across the source. So the two identical lamps on a $9.0\\ \\text{V}$ battery have $4.5\\ \\text{V}$ each. You use this in calculations in {{lesson:P4.3.2}}."
         },
         {
           "type": "check",
           "id": "check-add-readings",
           "level": "Extended",
-          "prompt": "A heater and a lamp are in series with a power supply. A voltmeter across the heater reads $5.4\\ \\text{V}$ and one across the lamp reads $3.8\\ \\text{V}$. What does a third voltmeter across the power supply read?",
+          "prompt": "A heater and a lamp are in series with a power supply. A voltmeter across the power supply reads $9.2\\ \\text{V}$, and one across the heater reads $5.4\\ \\text{V}$. What does a third voltmeter across the lamp read?",
           "hint": "Ask how the shares in a series loop relate to the source's voltage.",
           "options": [
             {
-              "text": "$9.2\\ \\text{V}$",
+              "text": "$3.8\\ \\text{V}$",
               "correct": true
             },
             {
-              "text": "$1.6\\ \\text{V}$",
+              "text": "$14.6\\ \\text{V}$",
               "correct": false
             },
             {
@@ -319,14 +319,14 @@
               "correct": false
             },
             {
-              "text": "$5.4\\ \\text{V}$",
+              "text": "$9.2\\ \\text{V}$",
               "correct": false
             }
           ],
-          "explain": "The shares add up to the supply's voltage: $5.4 + 3.8 = 9.2\\ \\text{V}$. Subtracting gives $1.6\\ \\text{V}$, averaging gives $4.6\\ \\text{V}$, and $5.4\\ \\text{V}$ is only the heater's share.",
+          "explain": "The heater's and lamp's shares add up to the supply's voltage, so the lamp has $9.2 - 5.4 = 3.8\\ \\text{V}$. Adding the readings gives $14.6\\ \\text{V}$, more than the supply provides; $4.6\\ \\text{V}$ splits the supply equally, which only holds for identical components; and $9.2\\ \\text{V}$ gives the lamp the full voltage.",
           "verify": {
             "kind": "exact",
-            "truth": "5.4 + 3.8",
+            "truth": "9.2 - 5.4",
             "unit": "V"
           }
         }
@@ -705,5 +705,5 @@
     "\"Explain\" why a complete loop has no current: name the missing source and its voltage as what drives the charge. Free electrons in the wire are not enough on their own.",
     "Extended: \"Define\" e.m.f. with three ideas: work done by the source, per unit charge, round a complete circuit. For p.d., say work done per unit charge between two points."
   ],
-  "readingMinutes": 25
+  "readingMinutes": 26
 }

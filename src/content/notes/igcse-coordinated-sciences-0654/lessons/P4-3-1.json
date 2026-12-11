@@ -78,17 +78,17 @@
     },
     {
       "type": "check",
-      "id": "before-motor-resistance",
-      "prompt": "The voltage across a small motor is $4.5\\ \\text{V}$ and the current in it is $0.30\\ \\text{A}$. What is its resistance, in $\\Omega$?",
-      "hint": "Use the equation that links resistance, voltage and current.",
+      "id": "before-buzzer-kilohms",
+      "prompt": "A voltmeter across a buzzer reads $6.0\\ \\text{V}$, and an ammeter in series with it reads $2.5\\ \\text{mA}$. What is the buzzer's resistance, in $\\text{k}\\Omega$?",
+      "hint": "Use the equation that links resistance, voltage and current, with the current in amperes.",
       "answer": {
-        "value": 15,
+        "value": 2.4,
         "tolerance": 0
       },
-      "explain": "$R = \\frac{V}{I} = \\frac{4.5}{0.30} = 15\\ \\Omega$. Multiplying gives $1.35$, which is not a resistance. Revise it in {{lesson:P4.2.4}}.",
+      "explain": "$2.5\\ \\text{mA} = 0.0025\\ \\text{A}$, so $R = \\frac{6.0}{0.0025} = 2400\\ \\Omega = 2.4\\ \\text{k}\\Omega$. Using $2.5$ as amperes gives $2.4\\ \\Omega$, a thousand times too small. Revise it in {{lesson:P4.2.4}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "4.5/0.30",
+        "truth": "6.0/(2.5/1000)/1000",
         "sf": 2
       }
     }
@@ -172,31 +172,27 @@
         },
         {
           "type": "check",
-          "id": "check-slot-car-symbol",
-          "prompt": "A slot-car racing controller changes the resistance in the car's circuit as you squeeze it. Which symbol stands for the part inside it?",
-          "hint": "Name the component whose resistance you can change, then picture its symbol.",
+          "id": "check-hair-dryer-diagram",
+          "prompt": "A circuit diagram for a hair dryer shows, in one loop with the supply: a rectangle with the wire passing straight through it, a closed switch, a circle containing M, and a rectangle divided into sections. Which part warms the air?",
+          "hint": "Name each symbol first, then ask which component's job is heating.",
           "options": [
             {
-              "text": "a rectangle with an arrow drawn diagonally across",
+              "text": "the rectangle divided into sections",
               "correct": true
             },
             {
-              "text": "a rectangle divided into sections",
+              "text": "the rectangle with the wire straight through it",
               "correct": false
             },
             {
-              "text": "a rectangle the wire passes straight through",
-              "correct": false
-            },
-            {
-              "text": "a plain rectangle",
+              "text": "the circle containing M",
               "correct": false
             }
           ],
-          "explain": "An adjustable resistance is a variable resistor. The plain rectangle is a fixed resistor; the divided one is a heater; the other is a fuse.",
+          "explain": "A rectangle divided into sections is a heater. The rectangle with the wire straight through is the fuse: its wire warms only enough to melt if the current gets too large. The circle with M is the motor, which turns the fan that blows the air rather than heating it.",
           "verify": {
             "kind": "choice",
-            "truth": "a rectangle with an arrow drawn diagonally across"
+            "truth": "the rectangle divided into sections"
           }
         }
       ]
@@ -223,7 +219,7 @@
         },
         {
           "type": "text",
-          "text": "Meters barely disturb a circuit. An ammeter's resistance is tiny, so in series it hardly lowers the current. A voltmeter's is huge, so almost no current passes through it."
+          "text": "Connected the right way, meters barely disturb a circuit. An ammeter's resistance is tiny, so in series it hardly lowers the current. A voltmeter's is huge, so almost no current passes through it."
         },
         {
           "type": "text",
@@ -523,5 +519,5 @@
     "\"Identify\" a component by its whole name, for example \"variable resistor\" rather than \"resistor\".",
     "\"Explain\" a circuit change link by link: the component, then its resistance, then the current, then what the lamp, heater or motor does."
   ],
-  "readingMinutes": 15
+  "readingMinutes": 16
 }

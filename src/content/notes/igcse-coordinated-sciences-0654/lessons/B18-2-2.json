@@ -162,16 +162,17 @@
         {
           "type": "example",
           "id": "ex-fox-explain",
-          "question": "Foxes eat rabbits. Explain why the foxes' bodies hold just a tiny share of the energy that was in the rabbit population.",
+          "question": "Foxes eat rabbits. A student writes: \"Foxes hold only a tiny share of the rabbits' energy because the energy gets used up when foxes run about.\" Explain what is wrong with this claim, and give the ways the rabbits' energy fails to end up in the foxes' bodies.",
           "steps": [
-            "List what happens to rabbit energy that never reaches a fox's gut.",
-            "Then follow the food the fox does eat: what isn't absorbed, what leaves as waste, and what its cells release."
+            "Deal with \"used up\" first: say what respiration does with energy, and where that energy goes.",
+            "Then list what happens to rabbit energy that never reaches a fox's gut.",
+            "Finally follow the food a fox does eat: what isn't absorbed, and what leaves as waste."
           ],
-          "answer": "Foxes do not eat every rabbit: some die of disease or old age and are fed on by decomposers. Foxes also leave parts such as fur and bones. Some of the food a fox eats is not digested and is egested in its faeces. Some energy leaves in urea, which the fox excretes in its urine. Most absorbed energy is released by the fox's respiration, which powers running and keeps it warm; that energy passes to the air around it as heat. Only the small amount stored in new tissue as the fox grows becomes part of its body.",
+          "answer": "Energy is never used up. The fox's respiration releases energy from its food to power running and keep it warm, and that energy passes to the air around it as heat, where no fox can use it. That is the biggest loss, but there are others. Foxes do not eat every rabbit: some die of disease or old age and are fed on by decomposers. Foxes also leave parts such as fur and bones. Some of the food a fox eats is not digested and is egested in its faeces, and some energy leaves in urea, which the fox excretes in its urine. Only the small amount stored in new tissue as the fox grows becomes part of its body.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "not every rabbit eaten; fur and bones left; undigested food egested in faeces; urea excreted; respiration releases most absorbed energy, passing to the air as heat; new tissue keeps the rest",
+            "truth": "energy is not used up: respiration releases it and it passes to the air as heat; other losses: not every rabbit eaten; fur and bones left; undigested food egested in faeces; urea excreted; new tissue keeps the rest",
             "requires": [
               [
                 "do not eat every rabbit",
@@ -202,18 +203,18 @@
         },
         {
           "type": "check",
-          "id": "check-pig-tissue",
-          "prompt": "In one day a young pig eats food containing $36\\,000$ kJ of energy. It egests $5400$ kJ in its faeces, loses $1300$ kJ in its urine and releases $25\\,900$ kJ in respiration. Calculate the percentage of the food's energy stored in new body tissue. Give your answer to 1 decimal place.",
-          "hint": "Work out the energy left for new tissue first, then compare it with the energy eaten.",
+          "id": "check-pig-respiration",
+          "prompt": "In one day a young pig eats food containing $36\\,000$ kJ of energy and stores $9\\%$ of it in new body tissue. It egests $5400$ kJ in its faeces and loses $1300$ kJ in its urine. Calculate the energy, in kJ, that its respiration releases that day.",
+          "hint": "Turn the percentage into kJ first, then account for every route the eaten energy takes.",
           "answer": {
-            "value": 9.4,
+            "value": 26060,
             "tolerance": 0
           },
-          "explain": "New tissue gets $36\\,000 - 5400 - 1300 - 25\\,900 = 3400$ kJ, and $\\frac{3400}{36\\,000} \\times 100 = 9.44\\ldots$, so $9.4\\%$. Forgetting the urine leaves $4700$ kJ and gives $13.1\\%$.",
+          "explain": "New tissue holds $36\\,000 \\times \\frac{9}{100} = 3240$ kJ. Respiration releases the rest: $36\\,000 - 5400 - 1300 - 3240 = 26\\,060$ kJ. Forgetting the urine gives $27\\,360$ kJ, and leaving out the new tissue gives $29\\,300$ kJ.",
           "verify": {
             "kind": "numeric",
-            "truth": "(36000-5400-1300-25900)/36000*100",
-            "dp": 1
+            "truth": "36000-5400-1300-36000*9/100",
+            "dp": 0
           }
         }
       ]
@@ -252,18 +253,27 @@
         },
         {
           "type": "check",
-          "id": "check-pond-percentage",
-          "prompt": "A pond food chain is pondweed → water snails → roach → pike. The energy each level receives in a year, in kJ per m², is: pondweed $64\\,000$, water snails $5120$, roach $384$, pike $23$. Calculate the percentage of the snails' energy that passes to the roach. Give your answer to 1 decimal place.",
-          "hint": "Use the percentage-transferred formula: find the level the roach feed on, and divide by that level's energy.",
-          "answer": {
-            "value": 7.5,
-            "tolerance": 0
-          },
-          "explain": "The roach feed on the snails: $\\frac{384}{5120} \\times 100 = 7.5\\%$. Dividing by the pondweed's energy instead gives $\\frac{384}{64\\,000} \\times 100 = 0.6\\%$, which is the share of the producers' energy, not one transfer.",
+          "id": "check-pond-best-transfer",
+          "prompt": "A pond food chain is pondweed → water snails → roach → pike. The energy each level receives in a year, in kJ per m², is: pondweed $60\\,000$, water snails $4800$, roach $450$, pike $36$. Which transfer passes on the largest percentage of the energy in the level being eaten?",
+          "hint": "Use the percentage-transferred formula for each transfer, then compare the percentages.",
+          "options": [
+            {
+              "text": "water snails to roach",
+              "correct": true
+            },
+            {
+              "text": "pondweed to water snails",
+              "correct": false
+            },
+            {
+              "text": "roach to pike",
+              "correct": false
+            }
+          ],
+          "explain": "Snails to roach: $\\frac{450}{4800} \\times 100 \\approx 9.4\\%$. Pondweed to snails and roach to pike both pass on $8.0\\%$. Choosing pondweed to snails compares the kJ received, where $4800$ is the biggest, not the percentages. Choosing roach to pike picks the smallest loss in kJ, $414$, which is small only because the roach had little energy to start with.",
           "verify": {
-            "kind": "numeric",
-            "truth": "384/5120*100",
-            "dp": 1
+            "kind": "choice",
+            "truth": "water snails to roach"
           }
         },
         {
@@ -420,5 +430,5 @@
     "\"Explain\" why chains are short: say energy is lost at each transfer, each level gets less, and the top level has too little to feed a further population.",
     "\"Calculate\" across several levels: apply the percentage once per transfer and write each level's energy on its own line."
   ],
-  "readingMinutes": 18
+  "readingMinutes": 19
 }

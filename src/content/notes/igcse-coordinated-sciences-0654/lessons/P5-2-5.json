@@ -146,14 +146,14 @@
         },
         {
           "type": "text",
-          "text": "To treat a tumour, beams of gamma rays are aimed at it from several directions. The tumour receives every beam and its cells die, while each patch of healthy tissue lies in the path of only one beam."
+          "text": "To treat a tumour, beams of gamma rays are aimed at it from several directions. The tumour receives every beam and its cells die, while most of the healthy tissue around it lies in the path of only one beam."
         },
         {
           "type": "example",
           "id": "ex-steel-gamma",
-          "question": "A steel works rolls steel into sheets about 10 mm thick. A radioactive source below the sheet and a detector above it are used to control the thickness. Explain why the source must emit gamma rays rather than alpha or beta particles.",
+          "question": "A steel works rolls steel into sheets about 10 mm thick. An engineer suggests controlling the thickness with a beta source and detector, as a paper mill does. Explain why a beta source would not work here, and why the source must emit gamma rays instead (alpha is no better than beta).",
           "steps": [
-            "Ask what each emission would do in 10 mm of steel.",
+            "Ask what beta, alpha and gamma would each do in 10 mm of steel.",
             "Then link the count rate at the detector to the thickness."
           ],
           "answer": "Alpha and beta particles would be completely absorbed by 10 mm of steel, so the detector would receive none of them whatever the thickness. Gamma rays are only partly absorbed by the steel. A thicker sheet absorbs more gamma, so the count rate falls, and a thinner sheet lets more through. So only with gamma does the count rate change with thickness, which the control system needs.",
@@ -177,7 +177,7 @@
         },
         {
           "type": "mistake",
-          "text": "Choosing alpha for a job because it ionises most. First ask how far the radiation must travel: through packaging, a steel sheet or a body needs gamma."
+          "text": "Choosing alpha just because it ionises most. That suits a smoke alarm, where alpha only has to cross an air gap; a job where the radiation must pass through packaging, a steel sheet or a body needs gamma."
         },
         {
           "type": "check",
@@ -206,31 +206,31 @@
         },
         {
           "type": "check",
-          "id": "check-shared-gamma",
-          "prompt": "Food irradiation and the sterilising of sealed medical packs both use gamma rays. Which property of gamma makes it right for both jobs?",
-          "hint": "Think about where the bacteria are and what lies between them and the source.",
+          "id": "check-spice-jars",
+          "prompt": "A company wants to kill bacteria in spices already sealed in glass jars. An engineer suggests a beta source instead of gamma, because beta ionises more strongly. Why would the beta source do a poorer job?",
+          "hint": "Think about what lies between the source and the bacteria in the middle of a jar.",
           "options": [
             {
-              "text": "it passes through the packaging and the contents",
+              "text": "the glass and outer spice absorb it before it reaches bacteria deep inside",
               "correct": true
             },
             {
-              "text": "it is the most strongly ionising of the emissions",
+              "text": "it ionises too weakly to kill any bacteria, wherever they are in the jar",
               "correct": false
             },
             {
-              "text": "it heats the contents enough to kill bacteria",
+              "text": "it would leave the spices radioactive, so they could no longer be sold",
               "correct": false
             },
             {
-              "text": "it leaves the contents radioactive, so bacteria keep dying",
+              "text": "the glass would reflect it back, so very little of it enters the jar",
               "correct": false
             }
           ],
-          "explain": "The bacteria are inside sealed packs or food, so the radiation must get through to them, which only gamma does. \"Most strongly ionising\" describes alpha, which the packaging would stop. Gamma doesn't make the contents radioactive.",
+          "explain": "A few millimetres of aluminium stop beta, so the glass wall and the outer layer of spice absorb most of it and bacteria further in are untouched; gamma passes through the whole jar. Beta does ionise strongly enough to kill bacteria it reaches, so \"too weakly\" is wrong. Like gamma, it doesn't make the spices radioactive, and glass absorbs radiation rather than reflecting it.",
           "verify": {
             "kind": "choice",
-            "truth": "it passes through the packaging and the contents"
+            "truth": "the glass and outer spice absorb it before it reaches bacteria deep inside"
           }
         },
         {
@@ -348,57 +348,59 @@
         },
         {
           "type": "example",
-          "id": "ex-healthy-cells",
-          "question": "In radiotherapy, gamma rays kill the cells of a tumour, but some healthy cells along each beam are exposed too. Explain how the gamma rays can harm a healthy cell, and state the three effects this can have.",
+          "id": "ex-two-skin-cells",
+          "question": "A technician's hand is exposed to gamma rays from an unshielded source. In her skin, one cell is damaged so badly that it dies; a neighbouring cell survives with changed DNA. Explain how the gamma rays damaged the cells, and explain which of the two cells could lead to cancer years later.",
           "steps": [
             "Start with what ionising radiation does to the atoms in a cell, then follow the damage to its DNA.",
-            "Give the outcomes in order: damage too severe to survive, a cell that survives changed, and what that change can lead to."
+            "Name what happened to each cell, then ask which one can still divide."
           ],
-          "answer": "Gamma rays are ionising: they knock electrons out of atoms in the cell, which can break important molecules, including its DNA. If the damage is severe, the cell dies. If the cell survives with changed DNA, it has a mutation. Some mutations stop the cell controlling its division, so it divides again and again: this is cancer, which can appear years later. The larger the dose, the greater the risk of each effect.",
+          "answer": "Gamma rays are ionising: they knock electrons out of atoms in the cell, which can break important molecules, including its DNA. In the first cell the damage was too severe, so the cell dies. The second cell lives on with changed DNA: it has a mutation. A dead cell cannot divide, so only the mutated cell could lead to cancer: if its mutation stops it controlling its division, it divides again and again and forms a tumour, which can appear years later. The larger the dose, the greater the risk of each effect.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "ionising: knocks electrons out of atoms, damages DNA; cell death; mutation; cancer from uncontrolled division",
+            "truth": "ionising: knocks electrons out of atoms, damages DNA; first cell dies; second has a mutation; only the mutated cell can divide and lead to cancer",
             "requires": [
               "ionising",
               "DNA",
               "the cell dies",
               "mutation",
-              "cancer"
+              "only the mutated cell could lead to cancer",
+              "divides again and again"
             ],
             "forbids": [
               "the cell becomes radioactive",
+              "the dead cell could lead to cancer",
               "gamma rays are not ionising"
             ]
           }
         },
         {
           "type": "check",
-          "id": "check-three-cells",
-          "prompt": "Gamma rays pass through three cells in a worker's hand. Cell X stops working and dies. Cell Y survives with changed DNA and still divides normally. Cell Z also has changed DNA, and now divides again and again without control. Which correctly names the effects on Y and Z?",
-          "hint": "Decide what a change in DNA is called, then what uncontrolled division is called.",
+          "id": "check-radiotherapy-effects",
+          "prompt": "In radiotherapy, gamma-ray beams aimed at a tumour also pass through healthy tissue. Which effect of ionising radiation does the treatment rely on in the tumour, and which is the main long-term risk for the healthy tissue?",
+          "hint": "Decide what the treatment needs to happen to tumour cells, then which effect can show up years later.",
           "options": [
             {
-              "text": "Y: mutation; Z: cancer",
+              "text": "tumour: cell death; healthy tissue: mutations that may lead to cancer",
               "correct": true
             },
             {
-              "text": "Y: cancer; Z: mutation",
+              "text": "tumour: mutations; healthy tissue: cell death that may lead to cancer",
               "correct": false
             },
             {
-              "text": "Y: cell death; Z: cancer",
+              "text": "tumour: cell death; healthy tissue: becoming radioactive after treatment",
               "correct": false
             },
             {
-              "text": "Y: mutation; Z: cell death",
+              "text": "tumour: mutations that stop division; healthy tissue: no lasting effect",
               "correct": false
             }
           ],
-          "explain": "Y's changed DNA is a mutation. Z's mutation has led to uncontrolled division, which is cancer. Swapping them treats any change in DNA as cancer; Y is alive and dividing, so it is not cell death.",
+          "explain": "The treatment works by killing the tumour's cells. Healthy cells that survive with changed DNA carry mutations, and some mutations lead to cancer years later. A dead cell cannot divide, so cell death does not lead to cancer; gamma rays make no tissue radioactive; and mutations can make a cell divide without control, not stop it dividing, so mutation is not what the treatment relies on.",
           "verify": {
             "kind": "choice",
-            "truth": "Y: mutation; Z: cancer"
+            "truth": "tumour: cell death; healthy tissue: mutations that may lead to cancer"
           }
         }
       ]
@@ -413,7 +415,7 @@
         },
         {
           "type": "text",
-          "text": "Time. The dose you absorb grows in proportion to the time you spend exposed. Use a source only for as long as the task needs, then put it straight back."
+          "text": "Time. The dose you absorb grows with the time you spend exposed: near a source whose emission stays steady, twice the time means twice the dose. Use a source only for as long as the task needs, then put it straight back."
         },
         {
           "type": "text",
@@ -577,5 +579,5 @@
     "\"State\" the effects of radiation by naming cell death, mutation and cancer one by one; \"it is harmful\" is too vague.",
     "\"Explain\" the choice of radiation for a use by saying what would happen with the other two, as in the steel example."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

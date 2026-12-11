@@ -168,31 +168,31 @@
         },
         {
           "type": "check",
-          "id": "check-which-cream",
-          "prompt": "Four substances are used on or in the human body. Which of them fits the definition of a drug?",
-          "hint": "Run each substance through both parts of the definition.",
+          "id": "check-nicotine-patch-claim",
+          "prompt": "A smoker who is trying to quit wears a nicotine patch on his arm. Nicotine passes from the patch through his skin into the blood, and changes reactions in his brain. His friend says the nicotine isn't a drug, because he never swallows or injects it. Which reply is correct?",
+          "hint": "Run the nicotine through both parts of the definition, ignoring how it is packaged.",
           "options": [
             {
-              "text": "a skin cream whose medicine soaks into the blood and reduces swelling",
+              "text": "Wrong: it enters his body and changes reactions there",
               "correct": true
             },
             {
-              "text": "a skin cream that stays on the surface and reflects sunlight",
+              "text": "Right: a substance is only a drug if it is swallowed or injected",
               "correct": false
             },
             {
-              "text": "testosterone released into the blood by the testes",
+              "text": "Right: nicotine is not a medicine, so it can't be a drug",
               "correct": false
             },
             {
-              "text": "hydrochloric acid released into the stomach by its lining",
+              "text": "Wrong: anything put on the skin counts as a drug",
               "correct": false
             }
           ],
-          "explain": "The swelling cream's medicine gets into the body and changes reactions there, so it is a drug. The sun cream is tempting because it is a medical product, but it never gets inside. Testosterone and stomach acid do affect reactions, but the body makes them itself.",
+          "explain": "The route doesn't matter: nicotine enters his body through the skin and then changes reactions, so it passes both tests. Drugs need not be medicines either, so \"not a medicine\" misses the definition. A cream that stays on the surface never gets inside, so not everything put on the skin is a drug.",
           "verify": {
             "kind": "choice",
-            "truth": "a skin cream whose medicine soaks into the blood and reduces swelling"
+            "truth": "Wrong: it enters his body and changes reactions there"
           }
         }
       ]
@@ -318,18 +318,18 @@
         },
         {
           "type": "check",
-          "id": "check-cure-rate-fall",
-          "prompt": "Use the table in the example. Calculate the percentage decrease in the percentage of patients cured by T from 2010 to 2022, to 1 decimal place.",
-          "hint": "Subtract to find the fall, then express it as a percentage of the 2010 value.",
+          "id": "check-not-cured-2022",
+          "prompt": "Use the table in the example. In 2022, 450 patients with this chest infection were treated with antibiotic T. How many of them would you expect not to be cured?",
+          "hint": "Find the percentage not cured in 2022 first, then apply it to the number of patients.",
           "answer": {
-            "value": 33.3,
+            "value": 171,
             "tolerance": 0
           },
-          "explain": "The fall is $93 - 62 = 31$, and $31 \\div 93 \\times 100 = 33.3\\ \\%$. Giving the fall of 31 alone skips dividing by the starting value; dividing by the 2022 value instead gives $31 \\div 62 \\times 100 = 50.0\\ \\%$, measured from the wrong year.",
+          "explain": "In 2022, $62\\ \\%$ were cured, so $100 - 62 = 38\\ \\%$ were not. $38 \\div 100 \\times 450 = 171$ patients. Using $62\\ \\%$ gives 279, the number cured; using the resistant share, $37\\ \\%$, gives 166.5, but that column counts lab samples, not patients.",
           "verify": {
             "kind": "numeric",
-            "truth": "(93-62)/93*100",
-            "dp": 1
+            "truth": "(100-62)/100*450",
+            "dp": 0
           }
         },
         {
@@ -392,7 +392,7 @@
         },
         {
           "type": "text",
-          "text": "Courses that aren't needed include any for a viral infection, where the drug can't help; any for a mild bacterial infection the body will clear anyway; and any given to healthy people or animals in case they fall ill."
+          "text": "Courses that aren't needed include any for a viral infection, where the drug can't help; any for a mild bacterial infection the body will clear anyway; and routine courses given to healthy farm animals to prevent disease or to make them grow faster."
         },
         {
           "type": "text",
@@ -528,7 +528,7 @@
     "Writing that antibiotics cure colds or flu. These illnesses are caused by viruses, and antibiotics kill bacteria but have no effect on viruses.",
     "Saying the patient becomes resistant to the antibiotic. Resistance belongs to the bacteria: the drug fails because they survive it.",
     "Mixing up antibiotics and antibodies. An antibiotic is a drug taken into the body; antibodies are proteins made by the body's own white blood cells.",
-    "Defining a drug as \"a medicine\". Caffeine is a drug but not a medicine. Include both parts of the definition: the substance enters the body, then changes reactions there.",
+    "Defining a drug as \"a medicine\". The caffeine in coffee is a drug, though nobody drinks coffee as a medicine. Include both parts of the definition: the substance enters the body, then changes reactions there.",
     "Extended: writing that bacteria mutate or \"get used to\" an antibiotic because it is there. The resistant ones were already present by chance; the drug kills the rest, leaving them to multiply."
   ],
   "examTips": [

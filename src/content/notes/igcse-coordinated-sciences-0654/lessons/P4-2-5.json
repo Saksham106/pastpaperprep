@@ -59,18 +59,27 @@
   "before": [
     {
       "type": "check",
-      "id": "before-blender-power",
-      "prompt": "A blender transfers $27\\ \\text{kJ}$ of energy in $2.0$ minutes. What is its power, in W?",
-      "hint": "Power is energy transferred per second, so use joules and seconds.",
-      "answer": {
-        "value": 225,
-        "tolerance": 0
-      },
-      "explain": "$27\\ \\text{kJ} = 27\\,000\\ \\text{J}$ and $2.0\\ \\text{min} = 120\\ \\text{s}$, so $P = \\frac{27\\,000}{120} = 225\\ \\text{W}$. Revise it in {{lesson:P1.6.4}}.",
+      "id": "before-kettle-power",
+      "prompt": "Kettle X transfers $180\\ \\text{kJ}$ of energy in $1.5$ minutes. Kettle Y transfers $220\\ \\text{kJ}$ in $2.0$ minutes. Which kettle has the greater power?",
+      "hint": "Power is the energy transferred each second.",
+      "options": [
+        {
+          "text": "kettle X",
+          "correct": true
+        },
+        {
+          "text": "kettle Y",
+          "correct": false
+        },
+        {
+          "text": "you need each kettle's current to decide",
+          "correct": false
+        }
+      ],
+      "explain": "X: $\\frac{180\\,000}{90} = 2000\\ \\text{W}$. Y: $\\frac{220\\,000}{120} \\approx 1830\\ \\text{W}$. Y transfers more energy, but over a longer time. Power is energy divided by time, so the energy and the time are enough; no current is needed. Revise it in {{lesson:P1.6.4}}.",
       "verify": {
-        "kind": "numeric",
-        "truth": "27*1000/(2.0*60)",
-        "dp": 0
+        "kind": "choice",
+        "truth": "kettle X"
       }
     },
     {
@@ -277,18 +286,27 @@
         },
         {
           "type": "check",
-          "id": "check-usb-fan-current",
-          "prompt": "A desk fan rated at $2.5\\ \\text{W}$ runs from a $5.0\\ \\text{V}$ USB socket. What is the current in the fan, in A, to 2 significant figures?",
-          "hint": "Rearrange $P = IV$ for the current.",
-          "answer": {
-            "value": 0.5,
-            "tolerance": 0
-          },
-          "explain": "$I = \\frac{P}{V} = \\frac{2.5}{5.0} = 0.50\\ \\text{A}$. Dividing the other way, $\\frac{5.0}{2.5} = 2.0$, puts the voltage on top: that has units of V/W, not amperes.",
+          "id": "check-largest-current-device",
+          "prompt": "Three appliances are switched on: a $48\\ \\text{W}$ car fridge on a $12\\ \\text{V}$ battery, a $690\\ \\text{W}$ microwave on the $230\\ \\text{V}$ mains, and a $60\\ \\text{W}$ lamp on the $230\\ \\text{V}$ mains. Which one takes the largest current?",
+          "hint": "Rearrange $P = IV$ for the current, and work it out for each one.",
+          "options": [
+            {
+              "text": "the car fridge",
+              "correct": true
+            },
+            {
+              "text": "the microwave",
+              "correct": false
+            },
+            {
+              "text": "the lamp",
+              "correct": false
+            }
+          ],
+          "explain": "$I = \\frac{P}{V}$: fridge $\\frac{48}{12} = 4.0\\ \\text{A}$, microwave $\\frac{690}{230} = 3.0\\ \\text{A}$, lamp $\\frac{60}{230} \\approx 0.26\\ \\text{A}$. The microwave has by far the biggest power, but its voltage is much higher too. Dividing the other way, $\\frac{V}{P}$, puts the lamp on top ($3.8$ against $0.25$ and $0.33$).",
           "verify": {
-            "kind": "numeric",
-            "truth": "2.5/5.0",
-            "sf": 2
+            "kind": "choice",
+            "truth": "the car fridge"
           }
         }
       ]
@@ -353,17 +371,17 @@
         },
         {
           "type": "check",
-          "id": "check-straightener-energy",
-          "prompt": "A hair straightener takes $0.20\\ \\text{A}$ from the $230\\ \\text{V}$ mains for $4.0$ minutes. How much energy does it transfer, in kJ, to 2 significant figures?",
-          "hint": "Find the energy in joules with the time in seconds, then convert.",
+          "id": "check-straightener-current",
+          "prompt": "A hair straightener on the $230\\ \\text{V}$ mains transfers $11\\ \\text{kJ}$ of energy in $4.0$ minutes. Find the current it draws, in A, giving your answer to 2 significant figures.",
+          "hint": "Rearrange $E = IVt$ for the current, with the energy in joules and the time in seconds.",
           "answer": {
-            "value": 11,
+            "value": 0.2,
             "tolerance": 0
           },
-          "explain": "$t = 240\\ \\text{s}$, so $E = 0.20 \\times 230 \\times 240 = 11\\,040\\ \\text{J}$, which is $11\\ \\text{kJ}$. Leaving the time as $4.0$ gives only $184\\ \\text{J}$.",
+          "explain": "$t = 240\\ \\text{s}$, so $I = \\frac{E}{Vt} = \\frac{11\\,000}{230 \\times 240} \\approx 0.20\\ \\text{A}$. Leaving the time as $4.0$ gives about $12\\ \\text{A}$, and leaving the energy in kJ gives a current a thousand times too small.",
           "verify": {
             "kind": "numeric",
-            "truth": "0.20*230*4.0*60/1000",
+            "truth": "11*1000/(230*4.0*60)",
             "sf": 2
           }
         },

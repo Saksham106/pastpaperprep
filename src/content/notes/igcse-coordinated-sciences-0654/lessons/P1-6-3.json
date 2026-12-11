@@ -143,7 +143,7 @@
         },
         {
           "type": "text",
-          "text": "2. Biofuels come from things that were alive recently: wood, straw, ethanol made from crops, or gas given off by rotting waste. Like fossil fuels, their energy sits in a chemical store, and they are burned in a furnace."
+          "text": "2. Biofuels come from things that were alive recently: wood, straw, ethanol made from crops, or gas given off by rotting waste. Like fossil fuels, their energy sits in a chemical store, and a power station burns them in a furnace."
         },
         {
           "type": "text",
@@ -161,16 +161,17 @@
         {
           "type": "example",
           "id": "ex-straw-station",
-          "question": "A power station in a farming region burns bales of straw left over from the wheat harvest. Describe how the station produces electricity, mentioning the boiler, turbine and generator.",
+          "question": "A power station in a farming region burns bales of straw left over from the wheat harvest. A student writes: \"The hot gases from the burning straw spin the generator, and the generator turns the turbine.\" Correct the student's description, mentioning the boiler, turbine and generator.",
           "steps": [
             "Name the resource and the store its energy starts in.",
-            "Then trace the energy through the parts in the order it reaches them."
+            "Find the missing part: what do the hot gases actually heat?",
+            "Put the turbine and generator in the order the energy reaches them."
           ],
-          "answer": "Straw is a biofuel, so its energy starts in a chemical store. Burning the straw in a furnace releases thermal energy. This heats water in the boiler until it becomes high-pressure steam. The steam flows through the turbine and makes it spin. The turbine drives the generator, which produces the electrical output.",
+          "answer": "Straw is a biofuel, so its energy starts in a chemical store. The hot gases from burning it never reach the turbine: they heat water in the boiler until it becomes high-pressure steam. The steam flows through the turbine and makes it spin. The student has the last two parts the wrong way round: the turbine drives the generator, and the generator produces the electrical output.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "biofuel with chemical store; burning releases thermal energy; boiler makes steam; steam spins turbine; turbine turns generator",
+            "truth": "biofuel with chemical store; burning heats water in the boiler into steam; steam spins turbine; turbine turns generator (student had them reversed and missed the boiler)",
             "requires": [
               [
                 "biofuel"
@@ -179,55 +180,50 @@
                 "chemical"
               ],
               [
-                "burning"
-              ],
-              [
                 "boiler"
               ],
               [
                 "steam"
               ],
               [
-                "turbine"
-              ],
-              [
-                "generator"
+                "turbine drives the generator",
+                "turbine turns the generator"
               ]
             ],
             "forbids": [
               "generator turns the turbine",
-              "straw spins the turbine",
+              "gases spin the generator",
               "creates energy"
             ]
           }
         },
         {
           "type": "check",
-          "id": "check-no-fuel-used",
-          "prompt": "Four power stations all make steam to spin their turbines. In which one is no fuel burned and no fuel used up?",
-          "hint": "For each station, ask what heats its water, and whether that runs out.",
+          "id": "check-fuel-claim",
+          "prompt": "A student says: \"A geothermal station is just like a nuclear station. Neither burns anything, so neither uses up a fuel.\" What is wrong with the claim?",
+          "hint": "Ask two separate questions about each station: is anything burned, and does anything run out?",
           "options": [
             {
-              "text": "a geothermal power station",
+              "text": "the nuclear station uses up its uranium, even though it burns none",
               "correct": true
             },
             {
-              "text": "a nuclear power station",
+              "text": "the nuclear station does burn its uranium, in a furnace",
               "correct": false
             },
             {
-              "text": "a wood-chip power station",
+              "text": "both use up a fuel, since hot rocks can't be refilled any more than uranium can",
               "correct": false
             },
             {
-              "text": "a gas-fired power station",
+              "text": "nothing: neither station uses anything up",
               "correct": false
             }
           ],
-          "explain": "Hot rocks heat the water, and nothing is burned or used up. A nuclear station burns nothing either, but its uranium gets used up. Wood chips and gas are burned.",
+          "explain": "Burning and using up are different questions. Fission releases the uranium's energy without burning it, but the fuel is still used up and has to be replaced, so the claim is wrong about the nuclear station. A geothermal station uses up no fuel. Heat flowing up from inside the Earth refills the rocks, and no furnace is involved in either station.",
           "verify": {
             "kind": "choice",
-            "truth": "a geothermal power station"
+            "truth": "the nuclear station uses up its uranium, even though it burns none"
           }
         }
       ]
@@ -306,31 +302,31 @@
         },
         {
           "type": "check",
-          "id": "check-rooftop-device",
-          "prompt": "A solar thermal collector on a sunny roof is working as it should. Which energy store gains the useful energy?",
-          "hint": "Ask what the collector does to the water flowing through it.",
+          "id": "check-collector-pump",
+          "prompt": "On a sunny day, the pump that moves water between a solar thermal collector on a roof and the hot-water tank below breaks down. The water stops flowing. What happens next?",
+          "hint": "Follow the energy from the Sun: where does it go when the water can no longer carry it away?",
           "options": [
             {
-              "text": "the internal (thermal) store of the water",
+              "text": "the water in the collector gets hotter, and the tank stops warming",
               "correct": true
             },
             {
-              "text": "the gravitational potential store of the water",
+              "text": "the collector starts to make electricity with the energy instead",
               "correct": false
             },
             {
-              "text": "the kinetic store of a turbine",
+              "text": "the water in the collector stays cool, as it must flow to absorb energy",
               "correct": false
             },
             {
-              "text": "the chemical store of the panel",
+              "text": "the tank keeps warming, as the collector still absorbs the Sun's energy",
               "correct": false
             }
           ],
-          "explain": "The collector absorbs the Sun's radiation and warms the water, so the water's internal (thermal) store gains energy. It has no turbine or generator: those belong to power stations. The water's height on the roof doesn't change while it is heated, so its gravitational potential store doesn't gain.",
+          "explain": "The collector still absorbs the Sun's radiation, so the still water inside it keeps gaining internal (thermal) energy and gets hotter. With no flow, none of that hot water reaches the tank, so the tank stops warming. A collector has no solar cells, so it can't switch to making electricity. Absorbing energy doesn't need moving water; carrying it to the tank does.",
           "verify": {
             "kind": "choice",
-            "truth": "the internal (thermal) store of the water"
+            "truth": "the water in the collector gets hotter, and the tank stops warming"
           }
         },
         {
@@ -496,31 +492,31 @@
         },
         {
           "type": "check",
-          "id": "check-predictable-output",
-          "prompt": "An electricity company wants a renewable station whose output rises and falls at times it can work out years in advance, whatever the weather. Which resource should it choose?",
-          "hint": "For each resource, ask what decides when it gives power.",
+          "id": "check-output-pattern",
+          "prompt": "A renewable station's output rises and falls several times a day. Its peaks come about 50 minutes later each day than the day before, and the pattern is the same in calm weather and in storms. Which resource does it use?",
+          "hint": "For each resource, ask what decides when its output peaks.",
           "options": [
             {
-              "text": "a tidal barrage",
+              "text": "the tides",
               "correct": true
             },
             {
-              "text": "a field of solar cells",
+              "text": "light from the Sun, using solar cells",
               "correct": false
             },
             {
-              "text": "a group of wind turbines",
+              "text": "the wind",
               "correct": false
             },
             {
-              "text": "a line of wave machines",
+              "text": "water stored behind a hydroelectric dam",
               "correct": false
             }
           ],
-          "explain": "Tide times are known years ahead, so a barrage's output can be planned. Solar cells are the tempting slip: night is predictable, but cloud is not. Wind and waves depend on the weather.",
+          "explain": "Tides rise and fall about twice a day at times set by the Moon, not the weather, so a barrage's peaks follow a regular pattern that shifts from day to day. Solar cells peak around midday at the same time each day, and cloud cuts them. Wind changes with the weather. A hydroelectric station gives power whenever its operators let water out, so it follows demand rather than a fixed pattern.",
           "verify": {
             "kind": "choice",
-            "truth": "a tidal barrage"
+            "truth": "the tides"
           }
         },
         {
@@ -746,7 +742,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Fossil-fuel, biofuel and nuclear stations boil water in a boiler; geothermal stations get steam from water heated by hot rocks. The steam spins a turbine, which turns a generator."
+          "text": "Large fossil-fuel, biofuel and nuclear power stations boil water in a boiler; geothermal stations get steam from water heated by hot rocks. The steam spins a turbine, which turns a generator."
         },
         {
           "type": "fact",
@@ -802,5 +798,5 @@
     "\"Give\" an advantage or disadvantage with its effect, such as \"unreliable, because there is no output on calm days\", not \"better for the environment\". Cost scores nothing when the question rules it out.",
     "Extended: \"Calculate\" efficiency: write the equation, substitute useful output over total input, and give a percentage. Over 100% usually means the fraction is upside down."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 28
 }

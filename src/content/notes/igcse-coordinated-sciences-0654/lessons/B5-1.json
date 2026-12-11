@@ -156,30 +156,30 @@
         {
           "type": "check",
           "id": "check-yeast-extract",
-          "prompt": "Scientists extract a substance from yeast. It makes sugar break down much faster, and the same mass of it is present when the reaction ends. If an enzyme that digests proteins is added to it first, it no longer works. What is the substance?",
-          "hint": "Use each observation in turn: one tells you its role, the other what it is made of.",
+          "prompt": "Scientists extract substance X from yeast. X makes sugar break down much faster. Which pair of results, from tests on X itself, would show that X is an enzyme?",
+          "hint": "Split the definition of an enzyme into its two parts, and pick the result that fits each part.",
           "options": [
             {
-              "text": "a protein that acts as a catalyst",
+              "text": "biuret solution turns purple; the mass of X is the same after the reaction",
               "correct": true
             },
             {
-              "text": "a carbohydrate that acts as a catalyst",
+              "text": "biuret solution turns purple; the mass of X falls during the reaction",
               "correct": false
             },
             {
-              "text": "a protein that is used up as a reactant",
+              "text": "Benedict's solution turns orange; the mass of X is the same after the reaction",
               "correct": false
             },
             {
-              "text": "a carbohydrate that is used up as a reactant",
+              "text": "iodine solution turns blue-black; the mass of X is the same after the reaction",
               "correct": false
             }
           ],
-          "explain": "Speeding up the reaction with no loss of mass makes it a catalyst, not a reactant. A protein-digesting enzyme destroys it, so it is a protein. Choosing a carbohydrate ignores that clue.",
+          "explain": "An enzyme is a protein, so X turns biuret solution purple, and a catalyst is not used up, so the mass of X is unchanged at the end. A falling mass would make X a reactant. Benedict's and iodine solutions detect reducing sugar and starch, not protein ({{lesson:B4.1}}).",
           "verify": {
             "kind": "choice",
-            "truth": "a protein that acts as a catalyst"
+            "truth": "biuret solution turns purple; the mass of X is the same after the reaction"
           }
         }
       ]
@@ -286,30 +286,26 @@
         {
           "type": "check",
           "id": "check-catalase-discs",
-          "prompt": "Paper discs soaked in catalase sink in hydrogen peroxide solution, then float up as oxygen bubbles collect on them. Times to float: P at 10 °C, 48 s; Q at 25 °C, 21 s; R at 35 °C, 12 s; S at 50 °C, 30 s; T at 70 °C, no rise in 5 minutes. In which tube was catalase activity highest?",
+          "prompt": "Paper discs soaked in catalase sink in hydrogen peroxide solution, then float up as oxygen bubbles collect on them. Times to float: P at 10 °C, 48 s; Q at 25 °C, 21 s; R at 35 °C, 12 s; S at 50 °C, 30 s; T at 70 °C, no rise in 5 minutes. A student concludes that catalase worked best in tube P, because its disc took longest. Which correction is right?",
           "hint": "Decide first whether a long time to float means a fast or a slow reaction.",
           "options": [
             {
-              "text": "tube R",
+              "text": "the shortest time means the fastest reaction, so R worked best",
               "correct": true
             },
             {
-              "text": "tube P",
+              "text": "none: the longest time means the most oxygen, so P worked best",
               "correct": false
             },
             {
-              "text": "tube S",
-              "correct": false
-            },
-            {
-              "text": "tube T",
+              "text": "S's disc rose at the highest temperature, so S worked best",
               "correct": false
             }
           ],
-          "explain": "The disc floats soonest where oxygen forms fastest, so the shortest time, 12 s in tube R, means the highest activity. Tube P took longest of the discs that rose, so its activity was lowest of those.",
+          "explain": "Each disc rises once enough oxygen has collected on it, so the sooner it rises, the faster the catalase is working: 12 s in R is the highest activity, and P's 48 s is the lowest of the discs that rose. Every disc needs about the same oxygen to rise, so a longer time does not mean more oxygen. S took longer than Q and R, so the warmest tube with a rising disc was not the fastest.",
           "verify": {
             "kind": "choice",
-            "truth": "tube R"
+            "truth": "the shortest time means the fastest reaction, so R worked best"
           }
         },
         {
@@ -484,7 +480,7 @@
           "id": "check-galactose-shape",
           "level": "Extended",
           "prompt": "An enzyme in yeast acts on glucose. Galactose molecules contain exactly the same atoms as glucose, but arranged in a different shape. Predict what happens when galactose is added to this enzyme.",
-          "hint": "Use what the lesson says decides whether a molecule can enter an active site.",
+          "hint": "Decide what a molecule needs in order to form a complex with this enzyme, then test galactose against it.",
           "options": [
             {
               "text": "galactose is not changed, because it does not fit the active site",
@@ -545,21 +541,22 @@
         {
           "type": "example",
           "id": "ex-pineapple-jelly",
-          "question": "Fresh pineapple contains a protease that digests gelatine, a protein, so jelly made with it does not set. Jelly made with canned pineapple, heated to about 90 °C, sets normally. (a) Explain why the canned pineapple lets the jelly set. (b) The protease's optimum is well above 35 °C. Explain why it digests dissolved gelatine faster at 35 °C than at 20 °C.",
+          "question": "Fresh pineapple contains a protease that digests gelatine, a protein, so jelly made with it does not set. Jelly made with canned pineapple, heated to about 90 °C, sets normally. (a) Explain why the canned pineapple lets the jelly set. (b) The protease's optimum is well above 35 °C, and it digests dissolved gelatine faster at 35 °C than at 20 °C. A student says this is because warming changes the active site to fit gelatine better. Explain why she is wrong, and give the correct explanation.",
           "steps": [
             "(a) 90 °C is far above the optimum: link the heat to the shape of the active site, then to fit.",
             "(a) Name the result: denaturation, so no digestion and the jelly sets.",
-            "(b) Below the optimum: link higher temperature to kinetic energy, collisions and complexes."
+            "(b) Below the optimum the active site keeps its shape: say so, then link higher temperature to kinetic energy, collisions and complexes."
           ],
-          "answer": "(a) At 90 °C, far above its optimum, the protease molecules vibrate so much that their shape changes. The active site changes shape, so gelatine no longer fits it and no enzyme–substrate complexes form. The protease is denatured, so the gelatine is not digested and the jelly sets. (b) Raising the temperature from 20 °C to 35 °C gives the protease and gelatine molecules more kinetic energy, so they move about faster and collide more often. There are more effective collisions, so more enzyme–substrate complexes form each second and the gelatine is digested faster.",
+          "answer": "(a) At 90 °C, far above its optimum, the protease molecules vibrate so much that their shape changes. The active site changes shape, so gelatine no longer fits it and no enzyme–substrate complexes form. The protease is denatured, so the gelatine is not digested and the jelly sets. (b) Below the optimum the active site does not change shape; it already fits gelatine, and a change of shape would lower the rate, not raise it. Raising the temperature from 20 °C to 35 °C gives the protease and gelatine molecules more kinetic energy, so they move about faster and collide more often. There are more effective collisions, so more enzyme–substrate complexes form each second and the gelatine is digested faster.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "(a) heat changes shape of active site, gelatine no longer fits, no complexes, denatured; (b) more kinetic energy at 35 °C, more frequent collisions, more effective collisions, more complexes per second",
+            "truth": "(a) heat changes shape of active site, gelatine no longer fits, no complexes, denatured; (b) below the optimum the active site does not change shape; more kinetic energy at 35 °C, more frequent collisions, more effective collisions, more complexes per second",
             "requires": [
               "active site changes shape",
               "no longer fits",
               "denatured",
+              "does not change shape",
               "more kinetic energy",
               "collide more often",
               "effective collisions",
@@ -608,32 +605,32 @@
         },
         {
           "type": "check",
-          "id": "check-pea-ph4",
+          "id": "check-pea-two-tubes",
           "level": "Extended",
-          "prompt": "An enzyme from pea seeds has an optimum pH of 7. At pH 4 its rate is much lower, but not zero. Which statement explains the lower rate?",
-          "hint": "Ask which property of an enzyme pH affects, and test each option against the data.",
+          "prompt": "An enzyme from pea seeds works fastest at pH 7 and 35 °C. Tube A is kept at pH 7 and 15 °C; tube B at pH 4 and 35 °C. Both react at about half the maximum rate. Which explains the lower rate in each tube?",
+          "hint": "For each tube, find the condition that is away from its optimum, then ask what that condition changes.",
           "options": [
             {
-              "text": "its active site changes shape, so fewer substrate molecules fit",
+              "text": "A: fewer collisions; B: the active site has changed shape",
               "correct": true
             },
             {
-              "text": "the substrate's active site changes shape, so it fits less well",
+              "text": "A: the active site has changed shape; B: fewer collisions",
               "correct": false
             },
             {
-              "text": "every enzyme molecule is denatured, so no products can form",
+              "text": "A and B: fewer collisions, as the molecules move more slowly",
               "correct": false
             },
             {
-              "text": "its molecules have less kinetic energy, so they collide less often",
+              "text": "A and B: the active site has changed shape, so less substrate fits",
               "correct": false
             }
           ],
-          "explain": "pH alters the shape of the enzyme's active site, so the substrate fits fewer enzyme molecules and fewer complexes form. Only the enzyme has an active site; the substrate is what binds to it. If every molecule were denatured, the rate would be zero, but it is not. pH does not change kinetic energy; temperature does.",
+          "explain": "In A only the temperature is below the optimum: the molecules have less kinetic energy and collide less often, but the active sites keep their shape. In B the temperature is at the optimum, so kinetic energy is unchanged; pH 4 alters the active site's shape, so the substrate fits fewer enzyme molecules. Cold does not change the shape, and pH does not change how fast the molecules move.",
           "verify": {
             "kind": "choice",
-            "truth": "its active site changes shape, so fewer substrate molecules fit"
+            "truth": "A: fewer collisions; B: the active site has changed shape"
           }
         }
       ]
@@ -703,5 +700,5 @@
     "Extended: \"Explain\" a drop in activity past the optimum step by step: the heat alters the active site's shape, so the substrate cannot fit, so fewer enzyme–substrate complexes form; the enzyme is denatured. Writing \"denatured\" on its own is not a full explanation.",
     "Extended: on the rising side of the temperature curve the active site has not changed shape, so build the explanation from kinetic energy and the frequency of effective collisions."
   ],
-  "readingMinutes": 27
+  "readingMinutes": 29
 }

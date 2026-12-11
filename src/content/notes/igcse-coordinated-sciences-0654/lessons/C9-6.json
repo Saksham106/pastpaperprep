@@ -284,27 +284,31 @@
         },
         {
           "type": "check",
-          "id": "check-m2o3-ore",
-          "prompt": "Two ores each contain an oxide with the same formula pattern, $\\ce{M2O3}$, where M is the metal. Ore 1 is fed into a blast furnace. Ore 2 is purified and then electrolysed. Which ore is ore 1?",
-          "hint": "Use each method to decide which side of carbon the metal lies on, then match the metal to its ore.",
+          "id": "check-chromium-aluminium",
+          "prompt": "Pure chromium is made by heating chromium(III) oxide with aluminium powder: chromium(III) oxide + aluminium → aluminium oxide + chromium. What does this reaction show?",
+          "hint": "Ask which element ends up holding the oxygen, then link that to reactivity, as you did for carbon.",
           "options": [
             {
-              "text": "hematite",
+              "text": "aluminium is more reactive than chromium",
               "correct": true
             },
             {
-              "text": "bauxite",
+              "text": "chromium is more reactive than aluminium",
               "correct": false
             },
             {
-              "text": "either one, since the two oxides have the same formula pattern",
+              "text": "the chromium(III) oxide is oxidised by the aluminium",
+              "correct": false
+            },
+            {
+              "text": "chromium must lie above carbon in the series",
               "correct": false
             }
           ],
-          "explain": "A blast furnace uses carbon, which only works for a metal below carbon. That is iron, and its ore is hematite, $\\ce{Fe2O3}$. Bauxite holds $\\ce{Al2O3}$, and aluminium is above carbon, so bauxite is the ore that is electrolysed. The formula pattern says nothing about how reactive the metal is.",
+          "explain": "The aluminium takes the oxygen from the chromium(III) oxide, just as carbon takes the oxygen from iron(III) oxide. An element can only do this to the oxide of a less reactive metal, so aluminium is more reactive than chromium. Losing its oxygen means the chromium compound is reduced, not oxidised. The reaction compares aluminium with chromium only, so it tells you nothing about where chromium sits relative to carbon.",
           "verify": {
             "kind": "choice",
-            "truth": "hematite"
+            "truth": "aluminium is more reactive than chromium"
           }
         }
       ]

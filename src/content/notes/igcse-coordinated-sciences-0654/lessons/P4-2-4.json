@@ -58,34 +58,52 @@
   "before": [
     {
       "type": "check",
-      "id": "before-amps-to-milliamps",
-      "prompt": "A digital ammeter set to its amperes range shows $0.45$. What is this current in mA?",
-      "hint": "One ampere is a thousand milliamperes.",
-      "answer": {
-        "value": 450,
-        "tolerance": 0
-      },
-      "explain": "Multiply by 1000: $0.45 \\times 1000 = 450\\ \\text{mA}$. Dividing instead gives $0.00045$, which goes the wrong way. Revise it in {{lesson:P4.2.2}}.",
+      "id": "before-largest-current",
+      "prompt": "Three ammeters in different circuits read: P, $520\\ \\text{mA}$; Q, $0.50\\ \\text{A}$; R, $75\\ \\text{mA}$. Which shows the largest current?",
+      "hint": "Write every reading in the same unit before you compare them.",
+      "options": [
+        {
+          "text": "ammeter P",
+          "correct": true
+        },
+        {
+          "text": "ammeter Q",
+          "correct": false
+        },
+        {
+          "text": "ammeter R",
+          "correct": false
+        }
+      ],
+      "explain": "In amperes they are P $0.52\\ \\text{A}$, Q $0.50\\ \\text{A}$ and R $0.075\\ \\text{A}$, so P is the largest. Choosing Q comes from dividing $520$ by $10\\,000$ instead of $1000$, which gives $0.052\\ \\text{A}$. Taking $1\\ \\text{mA}$ as $0.01\\ \\text{A}$ makes R look like $0.75\\ \\text{A}$. Revise it in {{lesson:P4.2.2}}.",
       "verify": {
-        "kind": "numeric",
-        "truth": "0.45*1000",
-        "dp": 0
+        "kind": "choice",
+        "truth": "ammeter P"
       }
     },
     {
       "type": "check",
-      "id": "before-series-share",
-      "prompt": "A $9.0\\ \\text{V}$ battery drives a current through a lamp and a resistor in series. A voltmeter across the lamp reads $5.5\\ \\text{V}$. What is the voltage across the resistor, in V?",
-      "hint": "In a series loop, the battery's voltage is shared between the components.",
-      "answer": {
-        "value": 3.5,
-        "tolerance": 0
-      },
-      "explain": "The two shares add up to the battery's $9.0\\ \\text{V}$, so the resistor has $9.0 - 5.5 = 3.5\\ \\text{V}$. Revise it in {{lesson:P4.2.3}}.",
+      "id": "before-lamp-share",
+      "prompt": "A lamp and a heater are joined in series to a $12\\ \\text{V}$ supply, and both are working. How does the reading of a voltmeter across the lamp compare with the supply's voltage?",
+      "hint": "Think about what happens to a supply's voltage when more than one component is in the loop.",
+      "options": [
+        {
+          "text": "it is less than the supply's voltage",
+          "correct": true
+        },
+        {
+          "text": "it equals the supply's voltage",
+          "correct": false
+        },
+        {
+          "text": "it is more than the supply's voltage",
+          "correct": false
+        }
+      ],
+      "explain": "In series the supply's voltage is shared, so the lamp has only part of the $12\\ \\text{V}$ and the heater has the rest. \"Equals\" gives the lamp the whole voltage, as if the heater were not in the loop. \"More than\" comes from thinking each component adds its own voltage, but in this loop the supply is the only source. Revise it in {{lesson:P4.2.3}}.",
       "verify": {
-        "kind": "numeric",
-        "truth": "9.0-5.5",
-        "dp": 1
+        "kind": "choice",
+        "truth": "it is less than the supply's voltage"
       }
     }
   ],
@@ -452,16 +470,16 @@
           "type": "check",
           "id": "check-proportional-current",
           "level": "Extended",
-          "prompt": "A resistor of constant resistance carries $0.12\\ \\text{A}$ when the p.d. across it is $3.0\\ \\text{V}$. What is the current when the p.d. is $7.5\\ \\text{V}$, in A, to 2 significant figures?",
+          "prompt": "A resistor of constant resistance carries $0.15\\ \\text{A}$ when the p.d. across it is $6.0\\ \\text{V}$. What is the current when the p.d. is $10\\ \\text{V}$, in A, to 2 significant figures?",
           "hint": "The current is directly proportional to the p.d.",
           "answer": {
-            "value": 0.3,
+            "value": 0.25,
             "tolerance": 0
           },
-          "explain": "The p.d. is multiplied by $\\frac{7.5}{3.0} = 2.5$, so the current is too: $0.12 \\times 2.5 = 0.30\\ \\text{A}$. Or find $R = \\frac{3.0}{0.12} = 25\\ \\Omega$ first, then $I = \\frac{7.5}{25}$.",
+          "explain": "The p.d. is multiplied by $\\frac{10}{6.0}$, so the current is too: $0.15 \\times \\frac{10}{6.0} = 0.25\\ \\text{A}$. Or find $R = \\frac{6.0}{0.15} = 40\\ \\Omega$ first, then $I = \\frac{10}{40} = 0.25\\ \\text{A}$. Scaling by $\\frac{6.0}{10}$ instead, the ratio upside down, gives $0.090\\ \\text{A}$: a smaller current for a larger p.d.",
           "verify": {
             "kind": "numeric",
-            "truth": "0.12*7.5/3.0",
+            "truth": "0.15*10/6.0",
             "sf": 2
           }
         }
@@ -488,7 +506,7 @@
         },
         {
           "type": "text",
-          "text": "Some questions give a diameter $d$ instead of an area. A round wire's cross-section is a circle, so its area grows with $d^2$: three times the diameter means nine times the area, and so one-ninth of the resistance."
+          "text": "Some questions give a diameter $d$ instead of an area. A round wire's cross-section is a circle, so its area grows with $d^2$: three times the diameter means nine times the area, and so, for the same length, one-ninth of the resistance."
         },
         {
           "type": "example",
@@ -640,5 +658,5 @@
     "\"Describe\" the experiment: give the circuit (how each meter is connected), the quantity you vary, the two readings, and how $R$ is calculated.",
     "Extended: when a wire's length and area both change, apply one factor at a time and ask whether each one makes $R$ bigger or smaller."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 22
 }

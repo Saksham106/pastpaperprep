@@ -153,27 +153,31 @@
         },
         {
           "type": "check",
-          "id": "check-deep-lake-worms",
-          "prompt": "In a deep lake, no light reaches the mud at the bottom, so no plants or algae grow there. Yet worms live in the mud. Where does the worms' energy come from?",
-          "hint": "Trace the energy back: what could the worms feed on, and where did that get its energy?",
+          "id": "check-sun-entry",
+          "prompt": "Which of these organisms brings energy from sunlight into a food chain?",
+          "hint": "For each organism, ask whether it stores the Sun's energy in food it makes itself or gets its energy by feeding.",
           "options": [
             {
-              "text": "the remains of algae and animals that sink from the sunlit water above",
+              "text": "a single-celled alga in the sunlit sea",
               "correct": true
             },
             {
-              "text": "mineral ions that dissolve into the water from the surrounding mud",
+              "text": "a crocodile basking on a sunny riverbank",
               "correct": false
             },
             {
-              "text": "oxygen dissolved in the water, which the worms use in respiration",
+              "text": "a mushroom growing in a sunny lawn",
+              "correct": false
+            },
+            {
+              "text": "a caterpillar eating leaves in full sunshine",
               "correct": false
             }
           ],
-          "explain": "Algae in the sunlit water store light energy as chemical energy. When they, or animals that ate them, die, the remains sink and the worms feed on them. Mineral ions bring in no energy. Oxygen lets the worms release energy by respiration, but the energy itself comes from their food.",
+          "explain": "The alga photosynthesises, storing light energy as chemical energy, so it brings it into the food chain. Basking warms the crocodile, but it can't store heat as chemical energy; its energy comes from the animals it eats. The mushroom has no chlorophyll and feeds on dead material, however sunny the lawn. The caterpillar's energy comes from the leaves it eats, not from the light falling on it.",
           "verify": {
             "kind": "choice",
-            "truth": "the remains of algae and animals that sink from the sunlit water above"
+            "truth": "a single-celled alga in the sunlit sea"
           }
         }
       ]
@@ -225,24 +229,24 @@
         {
           "type": "example",
           "id": "ex-rose-aphid-flow",
-          "question": "In a garden, aphids feed on rose plants and ladybirds eat the aphids. Describe how energy flows through these organisms, starting with the Sun and ending with the energy's transfer to the environment. [4]",
+          "question": "In a garden, aphids feed on rose plants and ladybirds eat the aphids. A student writes: \"The roses make their own energy by photosynthesis. The aphids get heat energy from the roses, and the ladybirds get it from the aphids. When the ladybirds die, their energy goes back into the roses.\" Correct the student's account, describing the flow of energy from the Sun to the environment. [4]",
           "steps": [
-            "Begin with how the energy arrives, and which organism takes it in.",
-            "Name the process that stores it, and the form it is stored in.",
-            "Say how it moves from each organism to the next.",
-            "End with how it leaves, and in what form."
+            "Check the first sentence: does photosynthesis make energy, or change its form? Say where the energy comes from.",
+            "Check the form of energy that passes when one organism eats another.",
+            "Follow the energy in dead ladybirds, and the energy every organism releases, to where it finally goes."
           ],
-          "answer": "Light energy from the Sun is taken in by the rose plants. Photosynthesis stores it as chemical energy in glucose and other substances in the roses. When the aphids feed on the roses, chemical energy passes to the aphids, and when ladybirds eat the aphids, it passes to the ladybirds. Each organism releases energy by respiration, and in the end all of it passes to the environment as heat.",
+          "answer": "The roses don't make energy: they take in light energy from the Sun, and photosynthesis stores it as chemical energy in glucose and other substances. What the aphids get from the roses is chemical energy, not heat: it passes to the aphids when they feed, and on to the ladybirds when they eat the aphids. The energy never goes back to the roses. Decomposers take in the chemical energy in dead ladybirds, and respiration in every organism releases energy that ends up in the environment as heat, which the roses can't use.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "light energy from the Sun taken in by roses; photosynthesis stores it as chemical energy; chemical energy passes to aphids then ladybirds by feeding; respiration releases it and it ends up in the environment as heat",
+            "truth": "roses take in light energy from the Sun and photosynthesis stores it as chemical energy (not made); chemical energy, not heat, passes to aphids then ladybirds by feeding; energy doesn't return to roses: decomposers take in dead ladybirds' energy, respiration releases it and it ends up in the environment as heat",
             "requires": [
               "light energy",
               "photosynthesis",
               "chemical energy",
               "passes to the aphids",
-              "passes to the ladybirds",
+              "to the ladybirds",
+              "decomposers",
               "respiration",
               "environment as heat"
             ],
@@ -301,7 +305,7 @@
               "correct": false
             }
           ],
-          "explain": "The wheat takes in light and stores it as chemical energy; the mouse eats the grain, so it gains chemical energy too; respiration finally releases it to the surroundings as heat. \"Light, chemical, heat, heat\" assumes food carries heat to the mouse, but what passes in food is chemical energy.",
+          "explain": "The wheat takes in light and stores it as chemical energy; the mouse eats the grain, so it gains chemical energy too; respiration finally releases it to the surroundings as heat. \"Heat, chemical, chemical, heat\" treats sunlight as heat, but the wheat captures light energy. \"Light, chemical, heat, heat\" assumes food carries heat to the mouse, but what passes in food is chemical energy.",
           "verify": {
             "kind": "choice",
             "truth": "light, chemical, chemical, heat"

@@ -294,13 +294,13 @@
         {
           "type": "check",
           "id": "check-flume-amplitude",
-          "prompt": "Use the graph again. Read off the amplitude of the waves, in cm.",
-          "hint": "Recall where amplitude is measured from, then find that level on the graph.",
+          "prompt": "A cork floats on the water in the flume. Read from the graph the greatest height the cork rises above the still-water level as the waves pass, in cm.",
+          "hint": "Find the level the water returns to with no wave, then read the crests against it.",
           "answer": {
             "value": 4,
             "tolerance": 0.25
           },
-          "explain": "Still water is at $20.0\\ \\text{cm}$ and the crests reach $24.0\\ \\text{cm}$, so the amplitude is $24.0 - 20.0 = 4.0\\ \\text{cm}$; $3.75$ to $4.25\\ \\text{cm}$ (half a small square either way) is accepted. $24\\ \\text{cm}$ is the height above the flume floor, and $8.0\\ \\text{cm}$, crest to trough, is twice the amplitude.",
+          "explain": "The cork rises to the crest level, $24.0\\ \\text{cm}$, from the still-water level, $20.0\\ \\text{cm}$: $24.0 - 20.0 = 4.0\\ \\text{cm}$, which is the amplitude; $3.75$ to $4.25\\ \\text{cm}$ (half a small square either way) is accepted. $24\\ \\text{cm}$ is the crest's height above the flume floor, and $8.0\\ \\text{cm}$ is the cork's whole travel, crest to trough, twice the amplitude.",
           "verify": {
             "kind": "numeric",
             "truth": "24.0 - 20.0",
@@ -602,30 +602,31 @@
         {
           "type": "check",
           "id": "check-drawn-spacing",
-          "prompt": "A student draws ripples of wavelength $2.0\\ \\text{cm}$ passing through a gap $2.0\\ \\text{cm}$ wide. Beyond the gap she draws curved wavefronts centred on the gap, $1.0\\ \\text{cm}$ apart. What is wrong with these wavefronts?",
-          "hint": "Check each feature of the drawing against what diffraction does and does not change.",
+          "prompt": "In a ripple tank with water of the same depth everywhere, a bar vibrating at $5.0\\ \\text{Hz}$ sends ripples at $10\\ \\text{cm/s}$ towards a gap $2.0\\ \\text{cm}$ wide. Beyond the gap a student draws curved wavefronts centred on the gap, $1.0\\ \\text{cm}$ apart. How far apart should the wavefronts beyond the gap be?",
+          "hint": "Work out the wavelength of the arriving ripples, then decide whether diffraction changes it.",
           "options": [
             {
-              "text": "they should be as far apart as the arriving ones",
+              "text": "$2.0\\ \\text{cm}$",
               "correct": true
             },
             {
-              "text": "they should be straight, as the gap is too wide",
+              "text": "$4.0\\ \\text{cm}$",
               "correct": false
             },
             {
-              "text": "they should be closer still, as ripples slow in the gap",
+              "text": "$0.5\\ \\text{cm}$",
               "correct": false
             },
             {
-              "text": "they should be further apart, as diffraction stretches waves",
+              "text": "$50\\ \\text{cm}$",
               "correct": false
             }
           ],
-          "explain": "Diffraction leaves the wavelength unchanged, so the wavefronts should stay $2.0\\ \\text{cm}$ apart. Curving them is right: a gap equal to the wavelength spreads waves strongly. The depth is unchanged, so the ripples do not slow down.",
+          "explain": "The arriving ripples have $\\lambda = \\frac{v}{f} = \\frac{10}{5.0} = 2.0\\ \\text{cm}$, and diffraction leaves the wavelength unchanged, so the wavefronts beyond the gap should also be $2.0\\ \\text{cm}$ apart. Her curved shape is right: a gap about one wavelength wide spreads waves strongly. $4.0\\ \\text{cm}$ assumes the spreading stretches the waves; $0.5\\ \\text{cm}$ is $\\frac{f}{v}$, and $50\\ \\text{cm}$ is $f \\times v$.",
           "verify": {
-            "kind": "choice",
-            "truth": "they should be as far apart as the arriving ones"
+            "kind": "exact",
+            "truth": "10/5.0",
+            "unit": "cm"
           }
         }
       ]

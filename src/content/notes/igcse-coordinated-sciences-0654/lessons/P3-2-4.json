@@ -296,27 +296,27 @@
         },
         {
           "type": "check",
-          "id": "check-decreasing-wavelength",
-          "prompt": "Four colours of light are blue, indigo, red and yellow. Which list puts them in order of decreasing wavelength, longest first?",
-          "hint": "Find the colour with the longest wavelength, then work along ROY G. BIV.",
+          "id": "check-fix-wavelength-list",
+          "prompt": "A student ranks four colours by wavelength, longest first, and writes: indigo, blue, yellow, red. What is wrong with the list?",
+          "hint": "Decide which end of ROY G. BIV has the longest wavelength, then compare the student's list with it.",
           "options": [
             {
-              "text": "red, yellow, blue, indigo",
+              "text": "it runs backwards; it should go red, yellow, blue, indigo",
               "correct": true
             },
             {
-              "text": "indigo, blue, yellow, red",
+              "text": "only two colours are swapped; it should go blue, indigo, yellow, red",
               "correct": false
             },
             {
-              "text": "red, yellow, indigo, blue",
+              "text": "nothing; wavelength gets longer from red towards violet",
               "correct": false
             }
           ],
-          "explain": "Red has the longest wavelength and the wavelength falls towards violet, so the order is red, yellow, blue, indigo. The reversed list is the order of decreasing frequency. Blue comes before indigo: the B is before the I in ROY G. BIV.",
+          "explain": "Red has the longest wavelength and the wavelength gets shorter towards violet, so longest first is red, yellow, blue, indigo. The student's list is the order of decreasing frequency. Swapping only blue and indigo still leaves red, the longest, at the wrong end. Saying nothing is wrong runs wavelength the same way as frequency.",
           "verify": {
             "kind": "choice",
-            "truth": "red, yellow, blue, indigo"
+            "truth": "it runs backwards; it should go red, yellow, blue, indigo"
           }
         },
         {

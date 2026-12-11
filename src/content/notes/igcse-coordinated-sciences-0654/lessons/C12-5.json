@@ -162,31 +162,27 @@
         },
         {
           "type": "check",
-          "id": "check-pondweed-oxygen",
-          "prompt": "Bubbles from pondweed in bright light are collected in an upside-down test tube of water. Which test and result identify the main gas in the bubbles?",
-          "hint": "Name the gas a plant gives off in light, then pick that gas's test.",
+          "id": "check-pondweed-no-pop",
+          "prompt": "Bubbles from pondweed in bright light are collected in a test tube. A student holds a lighted splint at its mouth, hears no pop, and concludes that the plant gave off no gas. What should she do instead?",
+          "hint": "Name the gas a plant gives off in light, then ask whether her test suits that gas.",
           "options": [
             {
-              "text": "a glowing splint relights",
+              "text": "test it with a glowing splint, since the gas should be oxygen",
               "correct": true
             },
             {
-              "text": "a lighted splint gives a squeaky pop",
+              "text": "test it with limewater, since the gas should be carbon dioxide",
               "correct": false
             },
             {
-              "text": "limewater turns milky",
-              "correct": false
-            },
-            {
-              "text": "damp red litmus paper turns blue",
+              "text": "repeat the lighted splint, since the gas should be hydrogen",
               "correct": false
             }
           ],
-          "explain": "In light, pondweed photosynthesises and gives off oxygen ({{lesson:B6.1}}), which relights a glowing splint. A pop with a lighted splint is the hydrogen test; swapping the splints is the usual slip. Limewater detects carbon dioxide, which the plant takes in, and litmus turning blue shows ammonia.",
+          "explain": "In light, pondweed photosynthesises and gives off oxygen ({{lesson:B6.1}}), which relights a glowing splint. A lighted splint is the hydrogen test, so no pop was expected; photosynthesis makes no hydrogen. The plant takes carbon dioxide in, so limewater is the wrong test.",
           "verify": {
             "kind": "choice",
-            "truth": "a glowing splint relights"
+            "truth": "test it with a glowing splint, since the gas should be oxygen"
           }
         }
       ]
@@ -313,6 +309,35 @@
             "kind": "choice",
             "truth": "zinc, Zn²⁺"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-coloured-stays-both",
+          "prompt": "A student's notes on solution X read: \"coloured precipitate with aqueous sodium hydroxide and with aqueous ammonia; the precipitate stays in excess of both.\" She forgot to write the colour. Which ions could X contain?",
+          "hint": "Go through the cations that give a coloured precipitate, and test each against both excess results.",
+          "options": [
+            {
+              "text": "iron(II) or iron(III)",
+              "correct": true
+            },
+            {
+              "text": "iron(II) or copper(II)",
+              "correct": false
+            },
+            {
+              "text": "iron(III) or copper(II)",
+              "correct": false
+            },
+            {
+              "text": "iron(III) only",
+              "correct": false
+            }
+          ],
+          "explain": "Copper(II)'s light blue precipitate dissolves in excess ammonia to a dark blue solution, so each option with copper(II) forgets the excess-ammonia result. Iron(II)'s green and iron(III)'s red-brown precipitates both stay in excess of both alkalis, so \"iron(III) only\" wrongly drops iron(II); the colour would decide between them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "iron(II) or iron(III)"
+          }
         }
       ]
     },
@@ -359,7 +384,7 @@
               "correct": false
             }
           ],
-          "explain": "The colour comes from the metal ion. Both solids in the first pair hold $\\ce{Cu^2+}$, so both flames are blue-green. Picking lithium and sodium chloride matches the shared chloride, but lithium gives red and sodium yellow.",
+          "explain": "The colour comes from the metal ion. Both solids in the first pair hold $\\ce{Cu^2+}$, so both flames are blue-green. Each other pair shares only its anion and has two different metal ions, so it gives two colours: lithium red and sodium yellow, potassium lilac and copper(II) blue-green, sodium yellow and potassium lilac.",
           "verify": {
             "kind": "choice",
             "truth": "copper(II) chloride and copper(II) sulfate"
@@ -388,7 +413,7 @@
               "correct": false
             }
           ],
-          "explain": "Blue-green is copper(II)'s flame colour. Copper(II) forms a light blue solid with sodium hydroxide, and adding more does not dissolve it. The green option is iron(II), a slip from matching the flame colour to the solid's colour.",
+          "explain": "Blue-green is copper(II)'s flame colour. Copper(II) forms a light blue solid with sodium hydroxide, and adding more does not dissolve it. The green option is iron(II), a slip from matching the flame colour to the solid's colour. A white precipitate that dissolves is zinc, and \"no precipitate\" fits lithium, sodium and potassium, whose hydroxides are soluble, not copper(II).",
           "verify": {
             "kind": "choice",
             "truth": "a light blue precipitate that stays in excess"
@@ -472,7 +497,7 @@
               "correct": false
             }
           ],
-          "explain": "The acid turned all the carbonate into carbon dioxide, and there is no sulfate, so nothing is left to form a solid with barium ions. \"A white precipitate\" forgets that the acid removed the carbonate.",
+          "explain": "The acid turned all the carbonate into carbon dioxide, and there is no sulfate, so nothing is left to form a solid with barium ions. \"A white precipitate\" forgets that the acid removed the carbonate. Fizzing needs carbonate, and it all went before the barium nitrate was added.",
           "verify": {
             "kind": "choice",
             "truth": "the solution stays clear and colourless"
@@ -538,7 +563,7 @@
               "correct": false
             }
           ],
-          "explain": "Ammonia from sodium hydroxide alone means ammonium ions. The litmus was already blue before the foil went in, so it can't show whether nitrate made more ammonia.",
+          "explain": "Ammonia from sodium hydroxide alone means ammonium ions, so \"ammonium absent\" is ruled out. The litmus was already blue before the foil went in, so it can't show whether nitrate made more ammonia: nitrate may be present or absent.",
           "verify": {
             "kind": "choice",
             "truth": "ammonium present; nitrate unknown"
@@ -547,29 +572,30 @@
         {
           "type": "example",
           "id": "ex-salt-from-results",
-          "question": "Five tests are done on fresh samples of a solution of [[salt|salt]] W. $\\begin{array}{l|l} \\text{test} & \\text{observation} \\\\ \\hline \\text{1. aqueous sodium hydroxide, then in excess} & \\text{white ppt., dissolves to a colourless solution} \\\\ \\text{2. aqueous ammonia, then in excess} & \\text{white ppt., dissolves to a colourless solution} \\\\ \\text{3. dilute nitric acid} & \\text{no fizzing} \\\\ \\text{4. dilute nitric acid, then aqueous silver nitrate} & \\text{cream ppt.} \\\\ \\text{5. dilute nitric acid, then aqueous barium nitrate} & \\text{no change} \\end{array}$ Say what each test shows or rules out. Then identify salt W.",
+          "question": "Five tests are done on fresh samples of a solution of [[salt|salt]] W. $\\begin{array}{l|l} \\text{test} & \\text{observation} \\\\ \\hline \\text{1. aqueous sodium hydroxide, in excess, then warmed} & \\text{no ppt.; damp red litmus stays red} \\\\ \\text{2. flame test} & \\text{lilac flame} \\\\ \\text{3. dilute nitric acid} & \\text{no fizzing} \\\\ \\text{4. dilute nitric acid, then aqueous silver nitrate} & \\text{yellow ppt.} \\\\ \\text{5. dilute nitric acid, then aqueous barium nitrate} & \\text{no change} \\end{array}$ A student writes: \"Test 1 gave no precipitate, so W contains no metal ion.\" Say what each test shows or rules out, correct the student, and identify salt W.",
           "steps": [
-            "Cation: white precipitate dissolving in excess of both alkalis is zinc; calcium's would stay.",
-            "Anions: no fizzing means no carbonate; cream with silver nitrate is bromide; no barium precipitate means no sulfate."
+            "Cation: no precipitate rules out the cations whose hydroxides are insoluble; no ammonia on warming rules out ammonium. The flame names what is left.",
+            "Anions: no fizzing means no carbonate; yellow with silver nitrate is iodide; no barium precipitate means no sulfate."
           ],
-          "answer": "Test 1 shows zinc ions, not calcium ions. Test 2 confirms zinc ions. Test 3 shows there are no carbonate ions. Test 4 shows bromide ions. Test 5 shows there are no sulfate ions. Salt W is zinc bromide, $\\ce{ZnBr2}$.",
+          "answer": "Test 1 shows there are no calcium, copper(II), iron(II), iron(III) or zinc ions, as each would give a precipitate; the litmus staying red shows no ammonium ions. Test 2 shows potassium ions. Test 3 shows there are no carbonate ions. Test 4 shows iodide ions. Test 5 shows there are no sulfate ions. The student is wrong: potassium hydroxide is soluble, so potassium ions give no precipitate with sodium hydroxide, and the flame test is needed to find them. Salt W is potassium iodide, $\\ce{KI}$.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "Zn2+ (white ppt soluble in excess NaOH and NH3); no CO3^2- (no fizzing); Br- (cream ppt with AgNO3); no SO4^2- (no ppt with Ba(NO3)2): zinc bromide",
+            "truth": "no Ca2+/Cu2+/Fe2+/Fe3+/Zn2+ (no ppt with NaOH), no NH4+ (no ammonia on warming); K+ (lilac flame); no CO3^2- (no fizzing); I- (yellow ppt with AgNO3); no SO4^2- (no ppt with Ba(NO3)2); KOH is soluble so K+ gives no ppt; potassium iodide",
             "requires": [
-              "test 1 shows zinc",
-              "test 2 confirms zinc",
+              "no ammonium ions",
+              "shows potassium ions",
               "no carbonate ions",
-              "test 4 shows bromide",
+              "test 4 shows iodide",
               "no sulfate ions",
-              "zinc bromide"
+              "potassium hydroxide is soluble",
+              "potassium iodide"
             ],
             "forbids": [
-              "zinc bromine",
-              "calcium bromide",
+              "potassium iodine",
               "zinc iodide",
-              "zinc chloride"
+              "sodium iodide",
+              "potassium bromide"
             ]
           }
         }
@@ -629,5 +655,5 @@
     "\"Identify\" an ion: write iron(III) or $\\ce{Fe^3+}$, never just \"iron\". The Roman numeral or the charge is part of the answer.",
     "\"Explain\" why dilute nitric acid goes in before silver nitrate or barium nitrate: it removes carbonate ions, which would otherwise give a precipitate too."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 24
 }

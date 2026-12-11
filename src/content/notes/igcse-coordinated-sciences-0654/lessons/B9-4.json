@@ -89,27 +89,27 @@
     },
     {
       "type": "check",
-      "id": "before-loop-after-lungs",
-      "prompt": "In a mammal, blood leaves the heart and passes through the lungs. Where does it go straight after the lungs?",
-      "hint": "Recall why a mammal's circulation is called double.",
+      "id": "before-why-blood-carries",
+      "prompt": "An amoeba, a single cell, gets all its oxygen by diffusion from the water around it. Why can't a cell deep inside a human leg muscle rely on diffusion from the air in the same way?",
+      "hint": "Picture the path oxygen takes from the air or water to the cell in each organism.",
       "options": [
         {
-          "text": "back to the heart",
+          "text": "over that long distance, diffusion alone would be far too slow",
           "correct": true
         },
         {
-          "text": "on to the body organs",
+          "text": "oxygen cannot diffuse through the membranes of human cells",
           "correct": false
         },
         {
-          "text": "back to the lungs",
+          "text": "oxygen diffuses only through water, and human cells are surrounded by air",
           "correct": false
         }
       ],
-      "explain": "In a double circulation, blood returns to the heart after the lungs and is then pumped out again to the rest of the body. Going straight on to the organs describes a fish's single circulation. Revise it in {{lesson:B9.1}}.",
+      "explain": "Diffusion is quick over the tiny distance into a single cell but far too slow over the long way from your lungs to a leg muscle, so blood carries the oxygen. Oxygen does still diffuse through human cell membranes, over the last short step from a capillary, and the cells deep in your body are bathed in liquid, not air. Revise it in {{lesson:B9.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "back to the heart"
+        "truth": "over that long distance, diffusion alone would be far too slow"
       }
     }
   ],
@@ -292,18 +292,18 @@
         },
         {
           "type": "example",
-          "id": "ex-fewer-red-cells",
-          "question": "A blood test shows that a girl has far fewer red blood cells than normal. Explain why her leg muscles tire sooner than her friends' when they all run for a bus. [4]",
+          "id": "ex-low-haemoglobin",
+          "question": "A blood test shows that a girl has a normal number of red blood cells, but each one contains much less haemoglobin than normal. Explain why her leg muscles tire sooner than her friends' when they all run for a bus. [4]",
           "steps": [
-            "Fewer red blood cells means less haemoglobin in her blood.",
-            "Follow the oxygen: it joins haemoglobin in the lungs and is carried to the leg muscles.",
+            "Her red cell count is normal, so look at what each cell holds: less haemoglobin, so less in her blood overall.",
+            "Follow the oxygen: it combines with haemoglobin in the lungs and is carried to the leg muscles.",
             "Finish with what the muscles use oxygen for: aerobic respiration, which releases energy for contraction."
           ],
-          "answer": "With fewer red blood cells, her blood contains less haemoglobin. So less oxygen combines with haemoglobin in her lungs, and less is delivered to her leg muscles. Her muscle cells can carry out less aerobic respiration, so less energy is released for contraction and the muscles tire sooner.",
+          "answer": "Her blood has as many red blood cells as normal, but they carry less haemoglobin. Oxygen is carried by combining with haemoglobin, so less oxygen combines with it in her lungs and less is delivered to her leg muscles. Her muscle cells can carry out less aerobic respiration, so less energy is released for contraction and the muscles tire sooner.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "fewer red blood cells, less haemoglobin; less oxygen combines in lungs, less reaches muscles; less aerobic respiration, less energy released",
+            "truth": "normal red cell count but less haemoglobin; less oxygen combines in lungs, less reaches muscles; less aerobic respiration, less energy released",
             "requires": [
               "less haemoglobin",
               "less oxygen",
@@ -339,7 +339,7 @@
               "correct": false
             }
           ],
-          "explain": "Haemoglobin combines with oxygen in the lungs, where oxygen is plentiful, and releases it in the muscle, where respiring cells use it up. So blood leaving the muscle has given away much of its oxygen. Choosing the muscle sample swaps where loading and unloading happen.",
+          "explain": "Haemoglobin combines with oxygen in the lungs, where oxygen is plentiful, and releases it in the muscle, where respiring cells use it up. So blood leaving the muscle has given away much of its oxygen, and the two samples can't match. Choosing the muscle sample swaps where loading and unloading happen.",
           "verify": {
             "kind": "choice",
             "truth": "more of it is combined with oxygen in the lung sample"
@@ -397,6 +397,31 @@
           "verify": {
             "kind": "choice",
             "truth": "a white blood cell carrying out phagocytosis"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-low-platelets-surgery",
+          "prompt": "Before an operation, a patient's blood is tested. Her red and white blood cell counts are normal, but she has very few platelets. Which problem should the surgeon prepare for?",
+          "hint": "Recall the job of the one component that is low, then follow what happens at a cut.",
+          "options": [
+            {
+              "text": "heavy bleeding, as her blood will be slow to clot",
+              "correct": true
+            },
+            {
+              "text": "her tissues running short of oxygen, as her blood will carry less",
+              "correct": false
+            },
+            {
+              "text": "fewer antibodies being made against pathogens in the wound",
+              "correct": false
+            }
+          ],
+          "explain": "Platelets help blood to clot, so with very few of them the cut vessels will keep bleeding. Oxygen is carried by red blood cells and antibodies are made by white blood cells, and both of her counts are normal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heavy bleeding, as her blood will be slow to clot"
           }
         },
         {
@@ -488,32 +513,28 @@
         },
         {
           "type": "check",
-          "id": "check-type-from-description",
+          "id": "check-missing-round-nucleus",
           "level": "Extended",
-          "prompt": "A stained film of blood from a patient with a bacterial infection shows many cells about twice as wide as the red blood cells. Each has a nucleus in three joined lobes. Which row is correct for these cells?",
-          "hint": "Name the type from the nucleus first, then recall that type's job.",
+          "prompt": "A patient's stained blood film shows the normal number of white blood cells with a nucleus in lobes, but almost none whose single round nucleus fills most of the cell. Which defence is most weakened?",
+          "hint": "Name the missing type from its nucleus first, then recall that type's job.",
           "options": [
             {
-              "text": "phagocytes, which engulf bacteria",
+              "text": "making antibodies against pathogens",
               "correct": true
             },
             {
-              "text": "lymphocytes, which engulf bacteria",
+              "text": "engulfing pathogens by phagocytosis",
               "correct": false
             },
             {
-              "text": "phagocytes, which produce antibodies",
-              "correct": false
-            },
-            {
-              "text": "lymphocytes, which produce antibodies",
+              "text": "forming clots that keep pathogens out",
               "correct": false
             }
           ],
-          "explain": "A nucleus in lobes marks a phagocyte, and phagocytes engulf pathogens such as bacteria. The commonest slip is swapping the jobs: producing antibodies belongs to lymphocytes, which have one round nucleus filling most of the cell.",
+          "explain": "A single round nucleus filling most of the cell marks a lymphocyte, and lymphocytes produce antibodies. The cells with lobed nuclei are phagocytes, and they are present in normal numbers, so engulfing still works; picking it swaps the two types. Clotting depends on platelets, not white blood cells.",
           "verify": {
             "kind": "choice",
-            "truth": "phagocytes, which engulf bacteria"
+            "truth": "making antibodies against pathogens"
           }
         }
       ]
@@ -533,20 +554,23 @@
         },
         {
           "type": "example",
-          "id": "ex-platelet-transfusion",
-          "question": "A man's blood contains very few platelets. Before an operation, doctors give him platelets taken from donors. Suggest why. [3]",
+          "id": "ex-leaflet-clot",
+          "question": "A first-aid leaflet says: \"Once a cut has stopped bleeding, the clot has done its job, so it can be picked off.\" Explain why this advice is wrong. [3]",
           "steps": [
-            "Link platelets to clotting.",
-            "Then give each job a clot does at the cuts made in the operation."
+            "Give both roles of a clot, not just the one the leaflet mentions.",
+            "Then say what picking the clot off would undo for each role."
           ],
-          "answer": "The extra platelets help his blood to clot at the cuts made during the operation. The clots seal the cut vessels, so he loses less blood. They also close the wounds, so fewer pathogens can enter and cause an infection.",
+          "answer": "A clot has two roles: it prevents blood loss and it prevents the entry of pathogens. After the bleeding stops, the clot is still sealing the wound, so pathogens such as bacteria can't get in. Picking it off reopens the wound, so it may bleed again and lose more blood, and pathogens can enter and cause an infection.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "platelets help blood clot; clots seal vessels so less blood lost; close wounds so fewer pathogens enter, less infection",
+            "truth": "clot prevents blood loss and entry of pathogens; still sealing the wound after bleeding stops; removing it lets bleeding restart and pathogens enter, causing infection",
             "requires": [
               "clot",
-              "less blood",
+              [
+                "blood loss",
+                "lose more blood"
+              ],
               "pathogens",
               "infection"
             ],
@@ -652,5 +676,5 @@
     "\"State\" the function of a component: a short, precise phrase is enough, such as \"transports oxygen\" for red blood cells or \"helps blood to clot\" for platelets.",
     "Extended: to \"identify\" a phagocyte or a lymphocyte, use the nucleus. Several lobes means a phagocyte; a single large round nucleus taking up nearly all the cell means a lymphocyte."
   ],
-  "readingMinutes": 22
+  "readingMinutes": 23
 }

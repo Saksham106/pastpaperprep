@@ -61,16 +61,16 @@
     {
       "type": "check",
       "id": "before-balance-zero",
-      "prompt": "A top-pan balance shows 0.04 g with nothing on it. With a sample of salt on the pan it shows 5.62 g. What is the true mass of the salt, in g?",
-      "hint": "Decide what the balance should show with an empty pan.",
+      "prompt": "A top-pan balance shows 0.04 g with nothing on it. A student needs exactly 5.00 g of salt. What should the balance show once she has added the right amount, in g?",
+      "hint": "Decide what the balance adds to every reading.",
       "answer": {
-        "value": 5.58,
+        "value": 5.04,
         "tolerance": 0
       },
-      "explain": "The 0.04 g is a [[zero-error|zero error]], so take it away: $5.62 - 0.04 = 5.58$ g. Revise it in {{lesson:PS1.3}}.",
+      "explain": "The 0.04 g [[zero-error|zero error]] is added to every reading, so 5.00 g of salt shows as $5.00 + 0.04 = 5.04$ g. Stopping at 5.00 g would give only 4.96 g of salt. Revise it in {{lesson:PS1.3}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "5.62 - 0.04",
+        "truth": "5.00 + 0.04",
         "dp": 2
       }
     }
@@ -105,29 +105,32 @@
         {
           "type": "example",
           "id": "ex-bean-root-anomaly",
-          "question": "A student grows bean seedlings at four temperatures, with repeats, and measures how far each root grows in 5 days. $\\begin{array}{c|ccc} \\text{temperature} / {}^\\circ\\text{C} & \\text{seed A} / \\text{mm} & \\text{seed B} / \\text{mm} & \\text{seed C} / \\text{mm} \\\\ \\hline 15 & 7 & 8 & 7 \\\\ 21 & 16 & 18 & 17 \\\\ 27 & 25 & 10 & 24 \\\\ 33 & 30 & 32 & 31 \\end{array}$ Which result is anomalous? Suggest why, and say how the student should deal with it. Calculate the mean growth at 27 °C she should use.",
+          "question": "A student grows bean seedlings at four temperatures, with repeats, and measures how far each root grows in 5 days. $\\begin{array}{c|ccc} \\text{temperature} / {}^\\circ\\text{C} & \\text{seed A} / \\text{mm} & \\text{seed B} / \\text{mm} & \\text{seed C} / \\text{mm} \\\\ \\hline 15 & 7 & 8 & 7 \\\\ 21 & 16 & 18 & 6 \\\\ 27 & 25 & 23 & 24 \\\\ 33 & 30 & 32 & 31 \\end{array}$ She writes: \"The anomalous result is 32 mm, because it is the largest. The mean growth at 21 °C is 13.3 mm.\" Explain what is wrong with her statement. Suggest a cause of the real anomaly, say how she should deal with it, and give the correct mean at 21 °C.",
           "steps": [
-            "Compare repeats row by row: at 27 °C, 10 mm is far below 25 mm and 24 mm. It is even below every root at 21 °C, though growth rises with temperature.",
-            "Exclude it from the mean: $\\frac{25 + 24}{2} = 24.5$ mm."
+            "Test her claim: 32 mm sits close to its repeats, 30 mm and 31 mm, and continues the rise with temperature. Being the largest value doesn't make a result anomalous.",
+            "Compare repeats row by row: at 21 °C, 6 mm is far below 16 mm and 18 mm, and even below every root at 15 °C, though growth rises with temperature.",
+            "Her mean, 13.3 mm, includes 6 mm. Leave it out: $\\frac{16 + 18}{2} = 17$ mm."
           ],
-          "answer": "The anomalous result is 10 mm, for seed B at 27 °C, because it is far below its repeats, 25 mm and 24 mm. That seed may have been damaged, or it may have germinated late. That test should be done again with a fresh seed, and 10 mm should be excluded from the mean. The mean growth at 27 °C is then 24.5 mm.",
+          "answer": "She is wrong on both points. 32 mm is not anomalous: it is close to its repeats, 30 mm and 31 mm, and fits the rise in growth with temperature. The anomalous result is 6 mm, for seed C at 21 °C, because it is far below its repeats, 16 mm and 18 mm. That seed may have been damaged, or it may have germinated late. She should repeat that test with a fresh seed, keep 6 mm in the table and leave it out of the mean. The mean growth at 21 °C is then 17 mm, not 13.3 mm.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "10 mm at 27 °C is anomalous; damaged or late seed; repeat it and exclude it from the mean; mean 24.5 mm",
+            "truth": "32 mm fits its repeats and the trend, so not anomalous; 6 mm at 21 °C is anomalous; damaged or late seed; repeat it, keep it in the table, exclude it from the mean; mean 17 mm",
             "requires": [
-              "10 mm",
+              "32 mm is not anomalous",
+              "6 mm",
               "far below its repeats",
               [
                 "damaged",
                 "germinated late"
               ],
-              "done again",
-              "excluded from the mean",
-              "24.5"
+              "repeat that test",
+              "leave it out of the mean",
+              "17 mm"
             ],
             "forbids": [
-              "included in the mean",
+              "32 mm is anomalous",
+              "include it in the mean",
               "change it to"
             ]
           }
@@ -161,7 +164,7 @@
               "correct": false
             }
           ],
-          "explain": "The other points rise about 4.5 °C a minute, so 3 minutes should be near 33.5 °C, not 30.0 °C. The jump to 4 minutes only looks odd because that value is low, and 42.5 °C is just the largest.",
+          "explain": "The other points rise about 4.5 °C a minute, so 3 minutes should be near 33.5 °C, not 30.0 °C. Each reading being higher than the last doesn't rule out an anomaly: 30.0 °C is a rise, just far too small. The jump to 4 minutes only looks odd because the 3-minute value is low, and 42.5 °C is just the largest.",
           "verify": {
             "kind": "choice",
             "truth": "the reading at 3 minutes"
@@ -192,17 +195,18 @@
         {
           "type": "example",
           "id": "ex-density-two-methods",
-          "question": "A student finds the density of a metal block in two ways. Measuring its sides with a ruler gives $8.4\\ \\text{g/cm}^3$. Finding its volume by displacement of water gives $9.1\\ \\text{g/cm}^3$. Comment on whether the two values agree within the limits of experimental accuracy.",
+          "question": "A student finds the density of a metal block in two ways. Measuring its sides with a ruler gives $8.4\\ \\text{g/cm}^3$. Finding its volume by displacement of water gives $9.1\\ \\text{g/cm}^3$. She writes: \"The two values are different, so one of my methods must be wrong.\" Comment on her claim, using the limits of experimental accuracy.",
           "steps": [
             "No value is expected, so compare with the larger result.",
             "$\\frac{9.1 - 8.4}{9.1} \\times 100 = 7.69…\\% \\approx 7.7\\%$, which is less than 10%."
           ],
-          "answer": "Yes. The values 8.4 g/cm³ and 9.1 g/cm³ differ by 0.7 g/cm³, which is 7.7% of 9.1 g/cm³. This is less than 10%, so the two values count as equal within the limits of experimental accuracy.",
+          "answer": "Her claim is not justified. The values 8.4 g/cm³ and 9.1 g/cm³ differ by 0.7 g/cm³, which is 7.7% of 9.1 g/cm³. This is less than 10%, so the two values count as equal within the limits of experimental accuracy, and neither method is shown to be wrong.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "difference 0.7, 7.7% of 9.1, less than 10%, so equal within experimental accuracy",
+            "truth": "claim not justified: difference 0.7, 7.7% of 9.1, less than 10%, so equal within experimental accuracy",
             "requires": [
+              "not justified",
               "8.4",
               "9.1",
               "7.7%",
@@ -481,30 +485,30 @@
         {
           "type": "check",
           "id": "check-potometer-control",
-          "prompt": "A student uses a potometer to compare water uptake by a leafy shoot in still air and in air from a fan. She uses a shoot with 12 leaves in still air, and another with 6 leaves by the fan, for 10 minutes each. Which variable has she failed to control?",
-          "hint": "Sort each quantity into changed on purpose, measured, or meant to stay the same.",
+          "prompt": "A student uses a potometer to compare water uptake by leafy shoots in still air and in air from a fan, for 10 minutes each. Her shoot in still air has 12 leaves and takes up more water than her shoot by the fan, which has 6 leaves. She concludes that moving air slows water uptake. Why is her conclusion not valid?",
+          "hint": "Sort each difference between the two tests into changed on purpose, or meant to stay the same.",
           "options": [
             {
-              "text": "the number of leaves on the shoot",
+              "text": "the still-air shoot had twice as many leaves to lose water from",
               "correct": true
             },
             {
-              "text": "the speed of the air around the shoot",
+              "text": "she changed the speed of the air between the two tests",
               "correct": false
             },
             {
-              "text": "the rate of water uptake by the shoot",
+              "text": "she timed both shoots for the same 10 minutes",
               "correct": false
             },
             {
-              "text": "the time each measurement lasts",
+              "text": "a fan speeds up uptake, so her readings must be wrong",
               "correct": false
             }
           ],
-          "explain": "More leaves lose more water vapour, so the leaf number affects uptake and must stay the same. Air speed is the independent variable, meant to change; water uptake is what she measures; the 10 minutes was kept the same.",
+          "explain": "More leaves lose more water vapour, so the 12-leaf shoot could take up more water even in the same air; the leaf number changed along with the air speed, so she can't tell which caused the difference. The air speed is meant to change, the equal 10 minutes is a control done right, and results can't be dismissed just because they disagree with what is expected.",
           "verify": {
             "kind": "choice",
-            "truth": "the number of leaves on the shoot"
+            "truth": "the still-air shoot had twice as many leaves to lose water from"
           }
         },
         {
@@ -581,5 +585,5 @@
     "\"Evaluate\" a method by naming a variable that wasn't kept the same, or a hard reading, and why it matters.",
     "\"Suggest\" an improvement as a pair: the exact change (apparatus, quantity or value) and the error it removes."
   ],
-  "readingMinutes": 21
+  "readingMinutes": 23
 }

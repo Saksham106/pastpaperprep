@@ -76,32 +76,28 @@
   "before": [
     {
       "type": "check",
-      "id": "before-train-time",
-      "prompt": "A train moves at a steady $50\\ \\text{m/s}$. How long does it take to travel $12\\ \\text{km}$?",
-      "hint": "Rearrange $v = \\frac{s}{t}$ to find $t$, and check the units match.",
+      "id": "before-runner-distance",
+      "prompt": "A runner keeps up a steady $4.0\\ \\text{m/s}$ for 15 minutes. How far does she run?",
+      "hint": "Rearrange $v = \\frac{s}{t}$ to find $s$, and check the time is in seconds first.",
       "options": [
         {
-          "text": "$t = 240\\ \\text{s}$",
+          "text": "$3600\\ \\text{m}$",
           "correct": true
         },
         {
-          "text": "$t = 0.24\\ \\text{s}$",
+          "text": "$60\\ \\text{m}$",
           "correct": false
         },
         {
-          "text": "$t = 6.0 \\times 10^{5}\\ \\text{s}$",
-          "correct": false
-        },
-        {
-          "text": "$t = 4.2\\ \\text{s}$",
+          "text": "$225\\ \\text{m}$",
           "correct": false
         }
       ],
-      "explain": "Use $t = \\frac{s}{v}$ with $s$ in metres: $12\\,000 \\div 50 = 240\\ \\text{s}$. Leaving the distance as 12 gives $0.24\\ \\text{s}$; multiplying instead of dividing gives $6.0 \\times 10^{5}\\ \\text{s}$. Revise it in {{lesson:P1.2}}.",
+      "explain": "Use $s = vt$ with $t$ in seconds: $15 \\times 60 = 900\\ \\text{s}$, so $s = 4.0 \\times 900 = 3600\\ \\text{m}$. Leaving the time as 15 gives $60\\ \\text{m}$; dividing 900 by the [[speed|speed]] instead of multiplying gives $225\\ \\text{m}$. Revise it in {{lesson:P1.2}}.",
       "verify": {
         "kind": "exact",
-        "truth": "12000/50",
-        "unit": "s"
+        "truth": "4.0*15*60",
+        "unit": "m"
       }
     },
     {
@@ -193,31 +189,27 @@
         },
         {
           "type": "check",
-          "id": "check-gas-samples",
-          "prompt": "Four gas mixtures are analysed. Listing the most common element first, their two main elements by mass are: A, oxygen then hydrogen; B, nitrogen then oxygen; C, hydrogen then helium; D, oxygen then carbon. Which mixture matches the make-up of the Sun?",
-          "hint": "Test both named elements in each mixture against what the Sun is mostly made of.",
+          "id": "check-sun-atom-mass",
+          "prompt": "The air around us is mostly nitrogen and oxygen. How does the average mass of one atom in the Sun compare with the average mass of one atom in the air?",
+          "hint": "Decide which elements make up most of each, then compare where those elements sit in the Periodic Table.",
           "options": [
             {
-              "text": "mixture C",
+              "text": "the Sun's atoms are lighter, as it is mostly hydrogen and helium",
               "correct": true
             },
             {
-              "text": "mixture A",
+              "text": "the Sun's atoms are heavier, as the Sun has far more mass than the air",
               "correct": false
             },
             {
-              "text": "mixture B",
-              "correct": false
-            },
-            {
-              "text": "mixture D",
+              "text": "they are about the same, as both are mostly oxygen",
               "correct": false
             }
           ],
-          "explain": "The Sun is mostly hydrogen and helium, and only C has those two at the top. A contains hydrogen but is mostly oxygen: it is water. B matches the Earth's air, and D is carbon dioxide. Picking A comes from spotting hydrogen and not checking the second element.",
+          "explain": "The Sun is mostly hydrogen and helium, the two lightest elements, so its atoms are on average far lighter than the nitrogen and oxygen atoms of air. The Sun's huge total mass comes from its enormous number of atoms, not from heavy ones. Picking \"about the same\" assumes the Sun is mostly oxygen, as if it burned.",
           "verify": {
             "kind": "choice",
-            "truth": "mixture C"
+            "truth": "the Sun's atoms are lighter, as it is mostly hydrogen and helium"
           }
         },
         {
@@ -267,19 +259,19 @@
               "correct": true
             },
             {
-              "text": "hydrogen burns in oxygen; the energy crosses space as radiation",
-              "correct": false
-            },
-            {
-              "text": "helium nuclei split into hydrogen; the energy crosses space as radiation",
-              "correct": false
-            },
-            {
               "text": "hydrogen nuclei fuse into helium; the energy crosses space by conduction",
+              "correct": false
+            },
+            {
+              "text": "large nuclei split into smaller ones; the energy crosses space as radiation",
+              "correct": false
+            },
+            {
+              "text": "large nuclei split into smaller ones; the energy crosses space by convection",
               "correct": false
             }
           ],
-          "explain": "A stable star releases energy by fusing hydrogen nuclei into helium. Space is empty, with no particles to pass energy along, so it can't be conducted; it travels as electromagnetic radiation ({{lesson:P2.3.3}}). Burning is a chemical reaction, and splitting helium into hydrogen runs fusion backwards.",
+          "explain": "A stable star releases energy by fusing hydrogen nuclei into helium. Splitting large nuclei is fission, the reaction in a nuclear power station. Space is empty, with no particles to pass energy along or to flow, so the energy can't cross it by conduction or convection; it travels as electromagnetic radiation ({{lesson:P2.3.3}}).",
           "verify": {
             "kind": "choice",
             "truth": "hydrogen nuclei fuse into helium; the energy crosses space as radiation"
@@ -523,31 +515,31 @@
         },
         {
           "type": "check",
-          "id": "check-why-orbit-sun",
-          "prompt": "A distant star system contains star S, of mass $3.0 \\times 10^{30}\\ \\text{kg}$, and several planets. The largest planet has a mass of $6 \\times 10^{27}\\ \\text{kg}$. Which object do the other planets orbit, and why?",
-          "hint": "Compare the two masses, then think about which property sets how hard an object pulls by gravity.",
+          "id": "check-dark-central-object",
+          "prompt": "Astronomers find a planet orbiting an object that gives out no light they can detect. What can they conclude about the object?",
+          "hint": "Think about what keeps any orbit going, and which property of the central object controls it.",
           "options": [
             {
-              "text": "star S, because its far greater mass gives the strongest pull",
+              "text": "it must have a far greater mass than the planet",
               "correct": true
             },
             {
-              "text": "the largest planet, because it is the biggest planet in the system",
+              "text": "it must be wider than the planet",
               "correct": false
             },
             {
-              "text": "star S, because it is the hottest and brightest object in the system",
+              "text": "it must be hotter than the planet",
               "correct": false
             },
             {
-              "text": "star S, because its light pushes on the planets and steers them round",
+              "text": "nothing, as only a shining star can hold a planet",
               "correct": false
             }
           ],
-          "explain": "Star S has about 500 times the mass of the largest planet, and more mass means a stronger gravitational pull. So S's pull on each planet beats every other pull, and the planets orbit S. Being hot and bright doesn't hold a planet, and light pushes outwards, not round.",
+          "explain": "The planet is held by the object's gravitational attraction, and at a given distance more mass pulls harder, so the object must have far more mass than the planet. Width isn't the deciding property: a very dense, dark object can pack a huge mass into a small space. Heat and light hold nothing in orbit, so a dark object can still keep a planet circling it.",
           "verify": {
             "kind": "choice",
-            "truth": "star S, because its far greater mass gives the strongest pull"
+            "truth": "it must have a far greater mass than the planet"
           }
         },
         {
@@ -583,6 +575,32 @@
           "type": "text",
           "level": "Extended",
           "text": "The Sun's [[gravitational-field-strength|gravitational field]] gets weaker the further you are from the Sun. Planets further out are in a weaker field, and their [[orbital-speed|orbital speeds]] are lower. Mercury, the closest planet, moves fastest; Neptune, the furthest, moves slowest."
+        },
+        {
+          "type": "check",
+          "id": "check-probe-field",
+          "level": "Extended",
+          "prompt": "A $500\\ \\text{kg}$ probe coasts round the Sun. At the Earth's distance from the Sun, the Sun's gravitational field strength is $0.0059\\ \\text{N/kg}$. At the probe's position, the Sun pulls on it with a force of $1.3\\ \\text{N}$. Where is the probe?",
+          "hint": "Use $W = mg$ to find the field strength where the probe is, then compare it with the value at the Earth's distance.",
+          "options": [
+            {
+              "text": "further from the Sun than the Earth is",
+              "correct": true
+            },
+            {
+              "text": "closer to the Sun than the Earth is",
+              "correct": false
+            },
+            {
+              "text": "at the same distance from the Sun as the Earth",
+              "correct": false
+            }
+          ],
+          "explain": "At the probe, $g = \\frac{W}{m} = \\frac{1.3}{500} = 0.0026\\ \\text{N/kg}$, less than half the $0.0059\\ \\text{N/kg}$ at the Earth's distance. The Sun's field weakens with distance, so the probe is further out (about where Mars orbits). Picking \"closer\" assumes the field gets stronger further out; \"the same distance\" treats the Sun's field strength as one fixed value, like $g$ on the Earth's surface.",
+          "verify": {
+            "kind": "choice",
+            "truth": "further from the Sun than the Earth is"
+          }
         },
         {
           "type": "check",
@@ -638,19 +656,19 @@
         },
         {
           "type": "example",
-          "id": "ex-uranus-speed",
-          "question": "Uranus orbits the Sun once every 84 years. Treat its orbit as a circle of radius $2.87 \\times 10^{12}\\ \\text{m}$. Taking 1 year as 365 days, calculate the orbital speed of Uranus in m/s, to 2 significant figures.",
+          "id": "ex-callisto-speed",
+          "question": "Callisto, one of Jupiter's moons, orbits Jupiter once every 16.7 days. Treat its orbit as a circle of radius $1.88 \\times 10^{9}\\ \\text{m}$. Calculate the orbital speed of Callisto in m/s, to 2 significant figures.",
           "steps": [
-            "Convert the period to seconds: $T = 84 \\times 365 \\times 24 \\times 3600 = 2.649 \\times 10^{9}\\ \\text{s}$.",
-            "Distance round one orbit: $2\\pi r = 2\\pi \\times 2.87 \\times 10^{12} = 1.803 \\times 10^{13}\\ \\text{m}$.",
-            "Divide: $v = \\frac{1.803 \\times 10^{13}}{2.649 \\times 10^{9}} = 6807\\ \\text{m/s}$.",
-            "Round to 2 significant figures: about 6.8 km/s, much slower than the Earth's 30 km/s."
+            "Convert the period to seconds: $T = 16.7 \\times 24 \\times 3600 = 1.443 \\times 10^{6}\\ \\text{s}$.",
+            "Distance round one orbit: $2\\pi r = 2\\pi \\times 1.88 \\times 10^{9} = 1.181 \\times 10^{10}\\ \\text{m}$.",
+            "Divide: $v = \\frac{1.181 \\times 10^{10}}{1.443 \\times 10^{6}} = 8187\\ \\text{m/s}$.",
+            "Round to 2 significant figures: about 8.2 km/s. The same equation works for any near-circular orbit, a moon's round its planet as well as a planet's round the Sun."
           ],
-          "answer": "$v \\approx 6.8 \\times 10^{3}\\ \\text{m/s}$",
+          "answer": "$v \\approx 8.2 \\times 10^{3}\\ \\text{m/s}$",
           "video": null,
           "verify": {
             "kind": "standard-form",
-            "truth": "2*pi*2.87*10**12/(84*365*24*3600)",
+            "truth": "2*pi*1.88*10**9/(16.7*24*3600)",
             "sf": 2,
             "unit": "m/s"
           }
@@ -770,5 +788,5 @@
     "\"Describe\" the Sun as a star in separate points: our nearest star, medium-sized, mostly hydrogen and helium, and radiating mostly infrared, visible light and ultraviolet.",
     "Extended: in an orbital speed calculation, convert the period to seconds before you divide. A day is $24 \\times 3600 = 86\\,400\\ \\text{s}$."
   ],
-  "readingMinutes": 26
+  "readingMinutes": 27
 }

@@ -311,6 +311,36 @@
             "kind": "choice",
             "truth": "no blood flows past them to take up the oxygen"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-oxygenator-membrane",
+          "prompt": "During heart surgery, a machine can take over from the lungs: the patient's blood flows past one side of a membrane, with oxygen on the other side. Engineers want more oxygen to enter the blood each minute. Which pair of changes would both help?",
+          "hint": "Compare each change with the features that make the alveoli a fast gas exchange surface.",
+          "options": [
+            {
+              "text": "fold the membrane into many small pockets, and make it thinner",
+              "correct": true
+            },
+            {
+              "text": "fold the membrane into many small pockets, and make it thicker",
+              "correct": false
+            },
+            {
+              "text": "make the membrane thinner, and slow the blood flowing past it",
+              "correct": false
+            },
+            {
+              "text": "make the membrane thicker, and slow the blood flowing past it",
+              "correct": false
+            }
+          ],
+          "explain": "Folding gives a larger surface area in the same space, and a thinner membrane shortens the distance oxygen crosses, the same two features the alveoli have. A thicker membrane lengthens that distance. Slower blood stays longer and fills up with oxygen, so the gradient across the membrane becomes less steep, as with a poor blood supply.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fold the membrane into many small pockets, and make it thinner"
+          },
+          "level": "Extended"
         }
       ]
     },
@@ -379,31 +409,27 @@
         },
         {
           "type": "check",
-          "id": "check-unlabelled-tubes",
-          "prompt": "The labels have fallen off the two limewater tubes of a breathing apparatus. During a test, the limewater in tube J turns milky after 20 seconds, while the limewater in tube K is still clear after 3 minutes. Which tube did the expired air pass through, and why?",
-          "hint": "Recall which gas limewater responds to, then which kind of air has more of it.",
+          "id": "check-held-breath",
+          "prompt": "Jo breathes out twice into fresh $10\\ \\text{cm}^3$ portions of limewater, at the same rate each time. The first time she breathes out normally. The second time she first holds her breath for 40 seconds. The second breath turns the limewater milky sooner. What does this show?",
+          "hint": "Recall which gas limewater responds to, then ask where the extra came from.",
           "options": [
             {
-              "text": "J, as the breath it received was richer in carbon dioxide",
+              "text": "air kept longer in the lungs gains more carbon dioxide from the blood",
               "correct": true
             },
             {
-              "text": "K, as the breath it received was poorer in carbon dioxide",
+              "text": "air kept longer in the lungs gains more oxygen from the blood",
               "correct": false
             },
             {
-              "text": "J, as the breath it received was poorer in oxygen",
-              "correct": false
-            },
-            {
-              "text": "K, as the breath it received was richer in water vapour",
+              "text": "limewater turns milky sooner when a breath holds less oxygen",
               "correct": false
             }
           ],
-          "explain": "Limewater turns milky with carbon dioxide, and expired air has more of it, so the quick change in J marks the expired air. Expired air is also poorer in oxygen, but limewater does not respond to oxygen.",
+          "explain": "Limewater turns milky sooner when there is more carbon dioxide. While the air sat in her lungs, carbon dioxide kept passing into it from her blood, so the second breath held more. The air loses oxygen to the blood rather than gaining it, and limewater responds to carbon dioxide, not to oxygen.",
           "verify": {
             "kind": "choice",
-            "truth": "J, as the breath it received was richer in carbon dioxide"
+            "truth": "air kept longer in the lungs gains more carbon dioxide from the blood"
           }
         },
         {
@@ -448,33 +474,33 @@
         },
         {
           "type": "check",
-          "id": "check-blood-co2-drop",
-          "level": "Extended",
-          "prompt": "Blood arriving at the lungs has a higher carbon dioxide concentration than blood leaving them. Which explains this?",
-          "hint": "Decide where carbon dioxide is more concentrated: in the arriving blood or in the air of the alveoli.",
+          "id": "check-asthma-co2",
+          "prompt": "During a severe asthma attack, a patient's narrowed bronchioles let little air move in and out of her alveoli. The carbon dioxide concentration in her blood rises. Which explains this?",
+          "hint": "Start from what happens to the air inside the alveoli.",
           "options": [
             {
-              "text": "carbon dioxide leaves the blood and diffuses into the alveolus air",
+              "text": "carbon dioxide builds up in the alveolus air, so the gradient out of the blood is shallower",
               "correct": true
             },
             {
-              "text": "carbon dioxide leaves the alveolus air and diffuses into the blood",
+              "text": "carbon dioxide now diffuses from the alveolus air into her blood instead",
               "correct": false
             },
             {
-              "text": "lung cells use up carbon dioxide in respiration",
+              "text": "her lung cells make extra carbon dioxide while they are short of air",
               "correct": false
             },
             {
-              "text": "carbon dioxide is changed into oxygen in the alveoli",
+              "text": "her alveolus walls become thicker, so carbon dioxide can't cross them",
               "correct": false
             }
           ],
-          "explain": "Blood brings carbon dioxide from respiring cells, so it is more concentrated in the blood than in the alveoli and diffuses out. Diffusion the other way would raise the blood's level, and respiration makes carbon dioxide rather than using it.",
+          "explain": "With poor ventilation, carbon dioxide builds up in the alveolus air, so the gradient from the blood becomes less steep and carbon dioxide diffuses out more slowly, leaving more in the blood. Blood from respiring cells still holds more carbon dioxide than the alveolus air, so the gas doesn't diffuse the other way. The narrowing is in the bronchioles, not the alveolus walls, and lung cells don't respire faster because air moves less.",
           "verify": {
             "kind": "choice",
-            "truth": "carbon dioxide leaves the blood and diffuses into the alveolus air"
-          }
+            "truth": "carbon dioxide builds up in the alveolus air, so the gradient out of the blood is shallower"
+          },
+          "level": "Extended"
         }
       ]
     },
@@ -585,18 +611,18 @@
         },
         {
           "type": "check",
-          "id": "check-stepups-percent",
-          "prompt": "Mia counts her breaths for one minute at rest on three occasions: 13, 15 and 14. Straight after each of three 2-minute bouts of step-ups, with rests between, she counts 30, 32 and 31. Calculate the percentage increase in her mean breathing rate, to 1 decimal place.",
-          "hint": "Find each mean first, then divide the rise by the value she started from.",
+          "id": "check-stepups-anomaly",
+          "prompt": "Mia counts her breaths for one minute at rest on three occasions: 13, 15 and 14. Straight after each of three 2-minute bouts of step-ups, with rests between, she counts 30, 46 and 32. Ignoring any anomalous result, calculate how many more breaths per minute she takes after the step-ups than at rest.",
+          "hint": "Spot any result that doesn't fit its repeats, then compare the two means.",
           "answer": {
-            "value": 121.4,
+            "value": 17,
             "tolerance": 0
           },
-          "explain": "The means are $\\frac{13+15+14}{3} = 14$ at rest and $\\frac{30+32+31}{3} = 31$ after exercise. The rise is $31 - 14 = 17$, and $\\frac{17}{14} \\times 100 = 121.42\\ldots$, so $121.4\\%$. Dividing by 31 instead gives $54.8\\%$.",
+          "explain": "46 is far above the other two repeats, so it is anomalous and left out. The means are $\\frac{13+15+14}{3} = 14$ at rest and $\\frac{30+32}{2} = 31$ after the step-ups, so she takes $31 - 14 = 17$ more breaths per minute. Keeping 46 in gives a mean of 36 and an answer of 22.",
           "verify": {
             "kind": "numeric",
-            "truth": "((30+32+31)/3-(13+15+14)/3)/((13+15+14)/3)*100",
-            "dp": 1
+            "truth": "(30+32)/2-(13+15+14)/3",
+            "dp": 0
           }
         },
         {
@@ -615,23 +641,25 @@
         },
         {
           "type": "example",
-          "id": "ex-hill-climb-sensor",
+          "id": "ex-hill-climb-claim",
           "level": "Extended",
-          "question": "During a 10-minute hill climb, a sensor shows the carbon dioxide concentration in a cyclist's blood rising. Soon afterwards, her breathing becomes faster and deeper. Explain how the climb causes the rise in carbon dioxide, and how that rise leads to the change in breathing. [4]",
+          "question": "On a steep hill climb, a cyclist breathes faster and more deeply. She says: \"My lungs notice that my leg muscles are short of oxygen, so they make me breathe faster.\" Explain what is wrong with her statement, and give the correct chain of events from her leg muscles to her breathing. [4]",
           "steps": [
-            "Start in the leg muscles: harder work means faster respiration and more carbon dioxide.",
+            "Find the two faults: which organ detects the change, and which gas it responds to.",
+            "Start the chain in the leg muscles: harder work means faster respiration and more carbon dioxide.",
             "Follow the carbon dioxide into the blood, then name what detects it and the two changes in breathing."
           ],
-          "answer": "Climbing makes the muscle cells in her legs respire aerobically at a faster rate, releasing more energy for contraction. The extra respiration gives off more carbon dioxide, which passes into her blood, so its carbon dioxide concentration rises. Her brain detects this rise. It makes her breathing muscles contract more often and more strongly, so the rate of breathing increases and the depth of breathing increases.",
+          "answer": "She names the wrong organ and the wrong gas: the trigger is a rise in carbon dioxide in her blood, and her brain, not her lungs, detects it. Climbing makes the muscle cells in her legs respire aerobically at a faster rate, releasing more energy for contraction. The extra respiration gives off more carbon dioxide, which passes into her blood, so its carbon dioxide concentration rises. Her brain detects this rise and makes her breathing muscles contract more often and more strongly, so the rate of breathing increases and the depth of breathing increases.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "faster aerobic respiration in leg muscles; more carbon dioxide into the blood; brain detects the rise; rate and depth of breathing increase",
+            "truth": "wrong organ and gas: brain detects rise in blood carbon dioxide; faster aerobic respiration in leg muscles; more carbon dioxide into the blood; rate and depth of breathing increase",
             "requires": [
+              "brain",
               "respire",
               "more carbon dioxide",
               "blood",
-              "brain detects",
+              "detects",
               "rate of breathing increases",
               "depth of breathing increases"
             ],
@@ -724,7 +752,6 @@
     "Confusing breathing with respiration. Breathing ventilates the lungs; respiration is a set of reactions inside cells that releases energy. Write \"aerobic respiration\" in full, not just \"aerobic\".",
     "Saying expired air contains no oxygen. It has less oxygen than inspired air, but still a good deal.",
     "Ordering the airways wrongly. The trachea splits into the two bronchi first, and only inside each lung do bronchioles branch off.",
-    "Dividing by the later value in a percentage change. Divide the change by the value you started from.",
     "Extended: writing that the lungs detect the extra carbon dioxide. The rise is in the blood, and the brain detects it."
   ],
   "examTips": [
@@ -733,5 +760,5 @@
     "\"Identify\" a part on a diagram with a ruled label line that ends on the part itself, not in the gap beside it.",
     "Extended: \"Explain\" faster, deeper breathing as a chain: more respiration, more carbon dioxide in the blood, the brain detects it, then rate and depth increase."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 30
 }
