@@ -4,7 +4,7 @@ import type Link from "next/link";
 import { describe, expect, it, vi } from "vitest";
 
 // Expose the prefetch decision at the framework boundary (real Link: IntentPrefetchLink.native.test.tsx).
-vi.mock("next/link", () => ({ default: ({ prefetch, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) => <a {...props} data-prefetch={String(prefetch)} /> }));
+vi.mock("next/link", () => ({ useLinkStatus: () => ({ pending: false }), default: ({ prefetch, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) => <a {...props} data-prefetch={String(prefetch)} /> }));
 import { IntentPrefetchLink } from "./IntentPrefetchLink";
 
 describe("IntentPrefetchLink prefetch decision", () => {

@@ -13,7 +13,9 @@ describe('IntentPrefetchLink with native Next Link', () => {
     const container = document.createElement('div');
     container.innerHTML = html;
     const anchor = container.querySelector('a')!;
-    expect(anchor.outerHTML).toBe('<a title="Paper 42" class="paper" data-route="Extended" data-done="true" aria-current="page" href="/past-papers/example">42</a>');
+    // The empty, hidden pending marker carries no text, so crawlers and screen readers read the same link.
+    expect(anchor.outerHTML).toBe('<a title="Paper 42" class="paper" data-route="Extended" data-done="true" aria-current="page" href="/past-papers/example">42<span class="link-pending" aria-hidden="true"></span></a>');
+    expect(anchor.textContent).toBe('42');
     expect(anchor).not.toHaveAttribute('disabled');
     expect(anchor).not.toHaveAttribute('tabindex');
   });

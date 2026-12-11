@@ -1,6 +1,6 @@
 "use client";
 
-import Link from 'next/link';
+import Link, { useLinkStatus } from 'next/link';
 import { useRef, useState, type ComponentProps } from 'react';
 import { prefetchesNothing } from '@/lib/prefetch-policy';
 
@@ -24,7 +24,17 @@ function saveData(): boolean {
  * tap. A finger swiping across a card while scrolling is not intent (PR #572 review: a swipe over a
  * cold card fetched ~86 KB nobody opened), and data saver / 2G never speculates.
  */
-export function IntentPrefetchLink({ eager = false, onPointerEnter, onMouseEnter, onFocus, onTouchStart, onTouchMove, onTouchEnd, ...props }: IntentPrefetchLinkProps) {
+/**
+ * Click feedback while Next waits for a page that wasn't prefetched (e.g. /login, which is never prefetched to save
+ * cost). An empty, hidden marker: CSS pulses the link itself after 150 ms (globals.css, `.link-pending`), so fast
+ * navigations show nothing and nothing moves. No request, no loading.tsx (public pages keep content-first HTML, #395).
+ */
+function PendingMarker() {
+  const { pending } = useLinkStatus();
+  return <span className="link-pending" aria-hidden="true" data-pending={pending || undefined} />;
+}
+
+export function IntentPrefetchLink({ eager = false, children, onPointerEnter, onMouseEnter, onFocus, onTouchStart, onTouchMove, onTouchEnd, ...props }: IntentPrefetchLinkProps) {
   // Compare URL values, not UrlObject identity; equivalent server props can be recreated.
   const destination = JSON.stringify([props.href, props.as]);
   const [intent, setIntent] = useState({ destination, active: false });
@@ -47,5 +57,5 @@ export function IntentPrefetchLink({ eager = false, onPointerEnter, onMouseEnter
       if (touch.current && point && Math.hypot(point.clientX - touch.current.x, point.clientY - touch.current.y) > TAP_SLOP_PX) touch.current.moved = true;
     }}
     onTouchEnd={event => { onTouchEnd?.(event); if (touch.current && !touch.current.moved) activate(); touch.current = null; }}
-  />;
+  >{children}<PendingMarker /></Link>;
 }
