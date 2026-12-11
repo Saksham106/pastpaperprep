@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "5.3.1",
+  "slug": "population-growth-birth-death-migration",
+  "title": "Population growth: birth rates, death rates and migration",
+  "level": "0455",
+  "topic": 5,
+  "summary": "A country's population grows through [[natural-increase|natural increase]] (more births than deaths) and through [[net-migration|net migration]] (more people arriving than leaving). You'll define [[birth-rate|birth rate]], [[death-rate|death rate]], [[immigration|immigration]] and [[emigration|emigration]], work out a year's population change, and explain why poorer countries tend to have high birth rates, why a rich country can have a higher death rate, and why people move to where pay and jobs are better.",
+  "goals": [
+    {
+      "text": "Define the five population terms and calculate a population's change over a year.",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe the usual pattern of birth rates, death rates and net migration in low-income and high-income countries.",
+      "bullets": [
+        "5.3.1-2"
+      ]
+    },
+    {
+      "text": "Explain why birth and death rates differ between countries, including why a rich country can have the higher death rate.",
+      "bullets": [
+        "5.3.1-2",
+        "5.3.1-3"
+      ]
+    },
+    {
+      "text": "Explain the push and pull factors behind migration, and calculate and use a net migration rate.",
+      "bullets": [
+        "5.3.1-1",
+        "5.3.1-3"
+      ]
+    },
+    {
+      "text": "Discuss whether better healthcare makes a population grow faster.",
+      "bullets": [
+        "5.3.1-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1",
+    "2.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "population growth rate",
+    "birth rate and death rate",
+    "net migration definition",
+    "push and pull factors",
+    "natural increase in population",
+    "brain drain"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-life-expectancy",
+      "prompt": "In Darvo, [[life-expectancy|life expectancy]] at birth rose from 61 to 67 years. What does this tell you?",
+      "hint": "Recall who the measure describes and how it is worked out.",
+      "options": [
+        {
+          "text": "newborn babies in Darvo are expected to live 6 years longer, on average",
+          "correct": true
+        },
+        {
+          "text": "everyone in Darvo now lives to at least 67",
+          "correct": false
+        },
+        {
+          "text": "the population of Darvo is now larger than before",
+          "correct": false
+        },
+        {
+          "text": "people in Darvo now earn higher incomes than before",
+          "correct": false
+        }
+      ],
+      "explain": "Life expectancy is an average for a newborn baby, so some people die younger and some live far longer. It says nothing on its own about population size or income. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "newborn babies in Darvo are expected to live 6 years longer, on average"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-developing",
+      "prompt": "Compared with a developed economy, which pair of features is a [[developing-economy|developing economy]] most likely to have?",
+      "hint": "Think about income per head and the sector where most people work.",
+      "options": [
+        {
+          "text": "lower income per head and more workers in farming",
+          "correct": true
+        },
+        {
+          "text": "higher income per head and more workers in farming",
+          "correct": false
+        },
+        {
+          "text": "lower income per head and more workers in services",
+          "correct": false
+        },
+        {
+          "text": "higher income per head and more workers in services",
+          "correct": false
+        }
+      ],
+      "explain": "A developing economy has relatively low income per head, and a large share of its workers are often in the primary sector, such as farming. High income and a large services sector describe a developed economy. Revise it in {{lesson:5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "lower income per head and more workers in farming"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-percentage",
+      "prompt": "A town's population grows from 48,000 to 49,200 in a year. Calculate the percentage change, to 1 decimal place.",
+      "hint": "Divide the change by the starting value, then multiply by 100.",
+      "answer": {
+        "value": 2.5,
+        "tolerance": 0
+      },
+      "explain": "Change = 49,200 − 48,000 = 1,200. Percentage change = 1,200 ÷ 48,000 × 100 = 2.5%. Dividing by the new value, 49,200, gives 2.4%. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(49200-48000)/48000*100",
+        "dp": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rates",
+      "heading": "Birth rates, death rates and migration",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In one year in the town of Ravi, babies are born, some people die, some move in and some move away. Those four flows decide whether the population grows or shrinks."
+        },
+        {
+          "type": "definition",
+          "term": "birth rate",
+          "statement": "The number of live births in a year for every 1,000 people in the population.",
+          "plain": "How many babies are born each year for every 1,000 people."
+        },
+        {
+          "type": "definition",
+          "term": "death rate",
+          "statement": "The number of deaths in a year for every 1,000 people in the population.",
+          "plain": "How many people die each year for every 1,000 people."
+        },
+        {
+          "type": "text",
+          "text": "Why per thousand? A big country has more births than a small one just because it has more people. Dividing by the population, then multiplying by 1,000, lets you compare countries of any size."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Birth rate} = \\frac{\\text{live births in a year}}{\\text{population}} \\times 1{,}000 \\text{ (per thousand per year; death rate: use deaths)}",
+          "tag": "learn"
+        },
+        {
+          "type": "definition",
+          "term": "natural increase",
+          "statement": "The number of births minus the number of deaths in a year, ignoring migration; as a rate, the birth rate minus the death rate.",
+          "plain": "Births minus deaths. If deaths exceed births, it is a natural decrease."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Natural increase} = \\text{birth rate} - \\text{death rate} \\text{ (per thousand per year; negative means a natural decrease)}",
+          "tag": "learn"
+        },
+        {
+          "type": "definition",
+          "term": "immigration",
+          "statement": "People coming into a country from abroad to live there.",
+          "plain": "Moving into a country to live."
+        },
+        {
+          "type": "definition",
+          "term": "emigration",
+          "statement": "People leaving a country to live in another country.",
+          "plain": "Moving out of a country to live somewhere else."
+        },
+        {
+          "type": "definition",
+          "term": "net migration",
+          "statement": "The number of immigrants minus the number of emigrants over a period, usually a year.",
+          "plain": "Arrivals minus departures. It is positive (net immigration) when more people arrive than leave, and negative (net emigration) when more leave."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Population change in a year} = \\text{births} - \\text{deaths} + \\text{net migration} \\text{ (net migration} = \\text{immigrants} - \\text{emigrants)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-population-end",
+          "question": "On 1 January, Tavora has a population of 6.5 million. During the year its birth rate is 17 per thousand and its death rate is 9 per thousand. 41,000 people move into Tavora and 63,000 move out. Using the start-of-year population, calculate Tavora's population at the end of the year. [3]",
+          "steps": [
+            "Births $= 6{,}500{,}000 \\times 17 \\div 1{,}000 = 110{,}500$.",
+            "Deaths $= 6{,}500{,}000 \\times 9 \\div 1{,}000 = 58{,}500$. Natural increase $= 110{,}500 - 58{,}500 = 52{,}000$.",
+            "Net migration $= 41{,}000 - 63{,}000 = -22{,}000$: 22,000 more people left than arrived.",
+            "Population change $= 52{,}000 - 22{,}000 = 30{,}000$, so the population ends the year at $6{,}500{,}000 + 30{,}000 = 6{,}530{,}000$, which is 6.53 million.",
+            "Sense check: births exceed deaths by more than net emigration takes away, so the population should rise, and it does."
+          ],
+          "answer": "$\\text{Population at the end of the year} = 6.53 \\text{ million}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(6500000 + 6500000*(17-9)/1000 + (41000-63000))/1000000"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-death-rate-table",
+          "prompt": "Use the data for Kessa in one year. What was Kessa's death rate?\n\n$\\begin{array}{l|r} \\text{Population (start of year)} & 3{,}200{,}000 \\\\ \\text{Live births} & 44{,}800 \\\\ \\text{Deaths} & 26{,}240 \\\\ \\text{Immigrants} & 15{,}500 \\\\ \\text{Emigrants} & 9{,}300 \\end{array}$",
+          "hint": "Pick out the one row you need, then use the per-thousand formula.",
+          "options": [
+            {
+              "text": "$8.2 \\text{ per thousand}$",
+              "correct": true
+            },
+            {
+              "text": "$0.82 \\text{ per thousand}$",
+              "correct": false
+            },
+            {
+              "text": "$5.8 \\text{ per thousand}$",
+              "correct": false
+            },
+            {
+              "text": "$122 \\text{ per thousand}$",
+              "correct": false
+            }
+          ],
+          "explain": "Death rate = 26,240 ÷ 3,200,000 × 1,000 = 8.2 per thousand. Multiplying by 100 instead gives 0.82, a percentage. 5.8 is the natural increase (14.0 − 8.2), and 122 comes from dividing the population by the deaths.",
+          "verify": {
+            "kind": "exact",
+            "truth": "26240/3200000*1000"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-natural-increase-table",
+          "prompt": "Ormal has no migration. Use the data. Which statement is correct?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Birth rate (per thousand)} & 31 & 27 \\\\ \\text{Death rate (per thousand)} & 12 & 7 \\end{array}$",
+          "hint": "Work out births minus deaths for each year.",
+          "options": [
+            {
+              "text": "natural increase rose, as the death rate fell further",
+              "correct": true
+            },
+            {
+              "text": "natural increase fell, as the birth rate fell",
+              "correct": false
+            },
+            {
+              "text": "the population fell, as both rates fell",
+              "correct": false
+            },
+            {
+              "text": "natural increase fell, as the gap between the rates narrowed",
+              "correct": false
+            }
+          ],
+          "explain": "Natural increase was 31 − 12 = 19 per thousand in Year 1 and 27 − 7 = 20 in Year 2, so it rose. Looking only at the falling birth rate misses the bigger fall in deaths. The gap between the rates widened from 19 to 20; it did not narrow.",
+          "verify": {
+            "kind": "choice",
+            "truth": "natural increase rose, as the death rate fell further"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-net-migration-reverse",
+          "prompt": "Selm's population was 2,400,000 at the start of a year and 2,428,800 at the end. Its birth rate was 21 per thousand and its death rate 7 per thousand, based on the start-of-year population. Calculate Selm's net migration for the year, as a whole number. Use a minus sign if more people left than arrived.",
+          "hint": "Find the natural increase in people first, then compare it with the actual change.",
+          "answer": {
+            "value": -4800,
+            "tolerance": 0
+          },
+          "explain": "Natural increase = 2,400,000 × (21 − 7) ÷ 1,000 = 33,600 people. The population rose by only 28,800, so net migration = 28,800 − 33,600 = −4,800: net emigration. Writing +4,800 subtracts the wrong way round.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2428800-2400000) - 2400000*(21-7)/1000",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "birth-death",
+      "heading": "Why birth and death rates differ between countries",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a farming village in Amaru, a couple has five children. In a city in Varnholm, a couple who both work in offices has one. Both choices make sense where they live."
+        },
+        {
+          "type": "text",
+          "text": "The table shows a common pattern. Rates are per thousand of the population per year."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c} \\text{Country} & \\text{Income per head} & \\text{Birth rate} & \\text{Death rate} & \\text{Natural increase} \\\\ \\hline \\text{Amaru} & \\text{low} & 35 & 8 & 27 \\\\ \\text{Delen} & \\text{middle} & 18 & 6 & 12 \\\\ \\text{Varnholm} & \\text{high} & 9 & 11 & -2 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Low-income countries usually have high birth rates. Their death rates have fallen as healthcare spreads, so natural increase is high and the population grows fast. High-income countries have low birth rates. Some, like Varnholm, have more deaths than births, so their population falls unless immigration makes up the gap."
+        },
+        {
+          "type": "text",
+          "text": "Notice that Varnholm, the richest country, has the highest death rate. You'll see why below."
+        },
+        {
+          "type": "text",
+          "text": "Reasons birth rates are higher in many developing economies. Children can work on family farms from a young age, so each child adds to the family's income. Few people have a state pension, so parents rely on their children in old age."
+        },
+        {
+          "type": "text",
+          "text": "Where many babies die, parents have more children so that some survive to adulthood. Contraception and family-planning advice are harder to get. Girls often leave school early and marry young, so they have more years in which to have children."
+        },
+        {
+          "type": "text",
+          "text": "Reasons birth rates are lower in developed economies. Children stay in education for many years, so they cost more to raise and don't add to family income. More women stay in education and have careers, so having a child means giving up earnings, and many have children later and have fewer. Culture, religion and government policy (such as payments to families) also play a part."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-birth",
+          "question": "Explain two reasons why the birth rate may be higher in a developing economy than in a developed economy. [4]",
+          "steps": [
+            "Each reason earns 1 mark for identifying it and 1 for explaining how it leads to more births.",
+            "Pick two different ideas: here, children's work and old-age support."
+          ],
+          "answer": "One reason is that many families in a developing economy farm, and children can work on the land from a young age. Each extra child adds to the family's income, so parents choose to have more children. A second reason is that fewer people have a state pension. Parents rely on their children to support them in old age, so they have more children to make sure some can look after them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "children work on family farms, adding to income, so more children; few state pensions, parents rely on children in old age, so more children",
+            "requires": [
+              "farm",
+              "work",
+              "adds to the family's income",
+              "state pension",
+              "old age",
+              "more children"
+            ],
+            "forbids": [
+              "fewer children",
+              "death rate is higher"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-birth-rate-table",
+          "prompt": "Use the data on four countries. Which country would you expect to have the highest birth rate?\n\n$\\begin{array}{l|c|c|c} \\text{Country} & \\text{Infant deaths per 1,000 live births} & \\text{Girls finishing secondary school (\\%)} & \\text{State pension} \\\\ \\hline \\text{Pira} & 62 & 28 & \\text{no} \\\\ \\text{Quell} & 5 & 96 & \\text{yes} \\\\ \\text{Rusk} & 58 & 91 & \\text{yes} \\\\ \\text{Tamo} & 7 & 35 & \\text{yes} \\end{array}$",
+          "hint": "For each column, ask whether it makes parents want or need more children.",
+          "options": [
+            {
+              "text": "Pira",
+              "correct": true
+            },
+            {
+              "text": "Quell",
+              "correct": false
+            },
+            {
+              "text": "Rusk",
+              "correct": false
+            },
+            {
+              "text": "Tamo",
+              "correct": false
+            }
+          ],
+          "explain": "In Pira many babies die, few girls finish school and there is no state pension, so all three push the birth rate up. Rusk shares the high infant deaths but has educated women and pensions. Tamo has less schooling but few infant deaths and a pension. Quell has the lowest pressure of all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Pira"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Reasons death rates differ. Death rates are lower where people have good healthcare (doctors, hospitals, vaccinations), clean water and sanitation, enough nutritious food and decent housing. They are higher where there is war, famine, disease, natural disasters, heavy pollution or dangerous work."
+        },
+        {
+          "type": "text",
+          "text": "Age matters too. Older people are more likely to die in any year than young people, so a country with many old people can have a high death rate even with excellent healthcare. {{lesson:5.3.2}} looks at the age of a population and its effects."
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-death-rate",
+          "question": "Analyse why a high-income country may have a higher death rate than a low-income country. [6]",
+          "steps": [
+            "Start from what the death rate measures, then build one chain for each country.",
+            "Write one link per sentence: each link (cause, then effect) can earn a mark."
+          ],
+          "answer": "The death rate counts deaths per thousand of the whole population, so it depends on the age of the population as well as its health. In many high-income countries, birth rates have been low for decades and people live long lives. So a large share of the population is aged over 65. Older people are more likely to die in any one year, even with good healthcare, so deaths per thousand can be high. In a low-income country, a high birth rate means a large share of the population are children and young adults. Young people are much less likely to die in a year, even where healthcare is weaker, so deaths per thousand can be lower. A higher death rate therefore does not prove worse healthcare: life expectancy is still likely to be longer in the high-income country.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "death rate per thousand of whole population depends on age; high-income: low birth rates and long lives, many over 65, more likely to die; low-income: high birth rate, many young people, less likely to die; life expectancy still longer in the rich country",
+            "requires": [
+              "per thousand",
+              "aged over 65",
+              "more likely to die",
+              "high birth rate",
+              "young adults",
+              "less likely to die",
+              "life expectancy"
+            ],
+            "forbids": [
+              "worse healthcare in the high-income country",
+              "shorter lives in the high-income country"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-death-rate-ages",
+          "prompt": "Use the data for Pell. Calculate Pell's death rate for the whole population, in deaths per thousand, to 1 decimal place.\n\n$\\begin{array}{l|c|c} \\text{Age group} & \\text{Population} & \\text{Deaths per thousand in the group} \\\\ \\hline \\text{Under 65} & 8{,}600{,}000 & 3 \\\\ \\text{65 and over} & 1{,}400{,}000 & 45 \\end{array}$",
+          "hint": "Work out the deaths in each age group, then divide the total by the whole population.",
+          "answer": {
+            "value": 8.9,
+            "tolerance": 0
+          },
+          "explain": "Deaths = 8,600,000 × 3 ÷ 1,000 + 1,400,000 × 45 ÷ 1,000 = 25,800 + 63,000 = 88,800. Death rate = 88,800 ÷ 10,000,000 × 1,000 = 8.88, so 8.9 per thousand. Averaging the two rates gives 24.0, which ignores that most people are under 65.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(8600000*3/1000 + 1400000*45/1000)/(8600000+1400000)*1000",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "heading": "Why net migration differs between countries",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A nurse in Tarvo earns a fifth of what nurses earn in Belport, and Belport's hospitals have jobs to fill. Each year, hundreds of Tarvo's nurses move there."
+        },
+        {
+          "type": "text",
+          "text": "Countries with high wages, plenty of jobs and good public services usually have net immigration. Countries with low pay, high unemployment or conflict usually have net emigration. The pattern isn't fixed: a middle-income country can draw people from poorer neighbours while its own graduates leave for richer ones."
+        },
+        {
+          "type": "text",
+          "text": "Pull factors draw people to a country: higher wages and more jobs, better working conditions, better education and healthcare, safety, and family already living there."
+        },
+        {
+          "type": "text",
+          "text": "Push factors drive people out: unemployment and low pay, war or persecution, famine, natural disasters and a damaged environment."
+        },
+        {
+          "type": "text",
+          "text": "Barriers can stop people moving even when the gains are large: immigration laws and visa limits, the cost of moving, language, distance and family ties at home. Governments change these rules, for example to welcome skilled workers when jobs go unfilled."
+        },
+        {
+          "type": "definition",
+          "term": "brain drain",
+          "statement": "The emigration of skilled and highly educated workers, such as doctors and engineers, which lowers the skills of the labour force they leave behind.",
+          "plain": "A country losing its best-trained people to other countries."
+        },
+        {
+          "type": "text",
+          "text": "A net migration rate lets you compare countries of different sizes, just like a birth rate."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Net migration rate} = \\frac{\\text{immigrants} - \\text{emigrants}}{\\text{population}} \\times 1{,}000 \\text{ (per thousand per year)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-net-migration-rate",
+          "question": "Brenna has a population of 12.5 million. In one year 58,000 people move in and 95,500 move out. Calculate Brenna's net migration rate per thousand. [2]",
+          "steps": [
+            "Net migration $= 58{,}000 - 95{,}500 = -37{,}500$ people.",
+            "Rate $= -37{,}500 \\div 12{,}500{,}000 \\times 1{,}000$. The minus sign shows net emigration."
+          ],
+          "answer": "$\\text{Net migration rate} = -3 \\text{ per thousand}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(58000-95500)/12500000*1000"
+          }
+        },
+        {
+          "type": "text",
+          "text": "All three rates can be combined. Because they are per thousand, dividing their total by 10 turns it into a percentage."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Population growth rate (\\%)} = \\frac{\\text{birth rate} - \\text{death rate} + \\text{net migration rate}}{10} \\text{ (all three per thousand per year)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "If Brenna's birth rate is 11 and its death rate 10 per thousand, its growth rate is $(11 - 10 - 3) \\div 10 = -0.2\\%$. Births exceed deaths, yet emigration makes the population fall."
+        },
+        {
+          "type": "example",
+          "id": "ex-relationship-unemployment-migration",
+          "question": "The table shows data for five countries in one year. Analyse the relationship between their unemployment rates and net migration rates. [4]\n\n$\\begin{array}{l|c|c} \\text{Country} & \\text{Unemployment rate (\\%)} & \\text{Net migration rate (per thousand)} \\\\ \\hline \\text{Lusan} & 3.1 & +6.2 \\\\ \\text{Morvia} & 4.5 & +2.8 \\\\ \\text{Haldo} & 5.2 & -4.6 \\\\ \\text{Teskel} & 7.8 & -1.4 \\\\ \\text{Ondra} & 11.6 & -3.9 \\end{array}$",
+          "steps": [
+            "Section A marks this up to 4: the relationship, supporting figures, why it happens, and an exception with its figures and a reason.",
+            "Quoting figures alone is description: add the reason, using push and pull factors, then find the country that breaks the pattern."
+          ],
+          "answer": "There is an inverse relationship: the higher a country's unemployment rate, the lower its net migration rate. Lusan has the lowest unemployment rate, 3.1%, and the highest net immigration, +6.2 per thousand, while Ondra has the highest unemployment rate, 11.6%, and net emigration of 3.9 per thousand. This is expected, because where jobs are easy to find, workers are pulled in from abroad, and where many are out of work, people are pushed to look for jobs abroad. Haldo is an exception: its unemployment rate of 5.2% is lower than Teskel's 7.8%, yet it has the largest net emigration, −4.6 per thousand. Other influences matter too: if wages in Haldo are low, people may leave for higher pay abroad even when jobs are available at home.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inverse relationship; Lusan 3.1% unemployment and +6.2 net migration, Ondra 11.6% and -3.9; jobs pull people in, unemployment pushes them out; exception Haldo 5.2% but -4.6, e.g. low wages",
+            "requires": [
+              "inverse",
+              "3.1",
+              "6.2",
+              "11.6",
+              "3.9",
+              "jobs",
+              "exception",
+              "Haldo",
+              "5.2",
+              "4.6",
+              [
+                "wages",
+                "pay"
+              ]
+            ],
+            "forbids": [
+              "positive relationship",
+              "direct relationship"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-emigrants-reverse",
+          "prompt": "Use the data for Corva in one year. Calculate the number of people who emigrated from Corva, as a whole number.\n\n$\\begin{array}{l|r} \\text{Population} & 4{,}200{,}000 \\\\ \\text{Net migration rate} & +2.5 \\text{ per thousand} \\\\ \\text{Immigrants} & 31{,}000 \\end{array}$",
+          "hint": "Turn the rate into a number of people first, then use the net migration formula.",
+          "answer": {
+            "value": 20500,
+            "tolerance": 0
+          },
+          "explain": "Net migration = 4,200,000 × 2.5 ÷ 1,000 = +10,500 people. Immigrants − emigrants = 10,500, so emigrants = 31,000 − 10,500 = 20,500. Adding instead (41,500) treats net migration as emigrants minus immigrants.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "31000 - 4200000*2.5/1000",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-brain-drain",
+          "prompt": "Which situation is an example of a brain drain from Ranu?",
+          "hint": "Check who is going, where they go, and what training they take with them.",
+          "options": [
+            {
+              "text": "engineers trained in Ranu move abroad for higher pay",
+              "correct": true
+            },
+            {
+              "text": "farm workers move from Ranu's villages to its cities",
+              "correct": false
+            },
+            {
+              "text": "engineers from abroad move to Ranu for higher pay",
+              "correct": false
+            },
+            {
+              "text": "engineers in Ranu retire early on generous pensions",
+              "correct": false
+            }
+          ],
+          "explain": "A brain drain is skilled workers emigrating. Engineers arriving in Ranu is immigration, the opposite direction. Farm workers moving to cities stay inside Ranu, and they are not highly skilled. Retiring engineers leave the labour force but not the country.",
+          "verify": {
+            "kind": "choice",
+            "truth": "engineers trained in Ranu move abroad for higher pay"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask you to judge what drives a country's population growth."
+        },
+        {
+          "type": "text",
+          "text": "Arguments that a change speeds up growth usually trace one rate: fewer deaths, more births or more arrivals. Arguments against show another rate moving the other way, or the change being too small to matter."
+        },
+        {
+          "type": "text",
+          "text": "The answer usually depends on the time period (birth rates change slowly), the country's starting point (rich or poor, young or old), the size of the change, and what happens to migration at the same time."
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-healthcare",
+          "question": "Discuss whether or not better healthcare will increase a country's population growth rate. [8]",
+          "steps": [
+            "Plan. For: fewer deaths widen natural increase. Against: fewer infant deaths and family planning lower the birth rate later; little effect where death rates are already low. Judgement: time period and starting point.",
+            "Write each side as linked chains, then end with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Better healthcare, such as vaccinations, clinics and more doctors, cuts deaths from disease. Babies and young children gain most, so the death rate falls. If the birth rate stays the same, natural increase widens. For example, with a birth rate of 30 per thousand, a death rate falling from 14 to 9 widens natural increase from 16 to 21 per thousand, so the population grows faster. The effect is quickest in a developing economy, where many people die from diseases that are cheap to prevent.\n\nCase against (analysis). Once parents see that almost all babies survive, they no longer need many children to be sure some reach adulthood. Clinics also give advice on family planning and contraception. So over time the birth rate falls too. If it falls by more than the death rate, natural increase narrows and growth slows. In a developed economy the death rate is already low and many people are old, so better healthcare can lower it only a little.\n\nJudgement (evaluation). It depends on the time period and the country's starting point. In the first few years, better healthcare is likely to raise population growth, because the death rate falls faster than families change their size. Over a generation, growth may end up slower if the birth rate falls further. The rise is largest where many die from preventable disease, and it also depends on whether the healthcare includes family planning.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: fewer deaths, death rate falls, natural increase widens, fastest in developing economy; against: infant survival and family planning lower the birth rate, small effect where death rate already low; judgement: depends on time period and starting point",
+            "requires": [
+              "Case for (analysis)",
+              "death rate falls",
+              "natural increase widens",
+              "Case against (analysis)",
+              "family planning",
+              "birth rate falls",
+              "Judgement (evaluation)",
+              "depends on",
+              "time period"
+            ],
+            "forbids": [
+              "death rate rises",
+              "birth rate rises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-evidence",
+          "prompt": "Marvo began paying families a grant for each new baby. A student says the grant explains most of the rise in Marvo's population growth. Which line is the strongest evidence against the student?\n\n$\\begin{array}{l|c|c} \\text{Per thousand per year} & \\text{Year before the grant} & \\text{Five years later} \\\\ \\hline \\text{Birth rate} & 9.4 & 9.8 \\\\ \\text{Death rate} & 10.6 & 10.5 \\\\ \\text{Net migration rate} & 1.0 & 3.1 \\\\ \\text{Population growth} & -0.2 & 2.4 \\end{array}$",
+          "hint": "Work out how much each line changed, and compare it with the rise in population growth.",
+          "options": [
+            {
+              "text": "the net migration rate line",
+              "correct": true
+            },
+            {
+              "text": "the birth rate line",
+              "correct": false
+            },
+            {
+              "text": "the death rate line",
+              "correct": false
+            },
+            {
+              "text": "the population growth line",
+              "correct": false
+            }
+          ],
+          "explain": "Growth rose by 2.6 per thousand. Net migration added 2.1 of it, the birth rate only 0.4 and the death rate 0.1. The birth rate line is the student's evidence, and the growth line shows that growth rose, not why.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the net migration rate line"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-analysis",
+          "prompt": "Which sentence gives developed analysis for the view that rising incomes lower a country's birth rate, rather than a bare assertion?",
+          "hint": "Look for a sentence that shows how a cause leads to the effect, step by step.",
+          "options": [
+            {
+              "text": "As incomes rise, parents keep children in school longer, so each child costs more and the birth rate falls.",
+              "correct": true
+            },
+            {
+              "text": "Richer countries have lower birth rates than poorer ones, so higher incomes must lower birth rates.",
+              "correct": false
+            },
+            {
+              "text": "Higher incomes lower the birth rate because people with more money tend to want smaller families.",
+              "correct": false
+            },
+            {
+              "text": "Higher incomes lower the birth rate, and this is the pattern in most countries of the world today.",
+              "correct": false
+            }
+          ],
+          "explain": "The key links income to a mechanism (longer schooling), then to cost, then to the choice of family size. The others repeat the claim or point to a pattern without showing why it happens.",
+          "verify": {
+            "kind": "choice",
+            "truth": "As incomes rise, parents keep children in school longer, so each child costs more and the birth rate falls."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Birth rate} = \\frac{\\text{live births in a year}}{\\text{population}} \\times 1{,}000 \\text{ (per thousand per year; death rate: use deaths)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Population change in a year} = \\text{births} - \\text{deaths} + \\text{net migration} \\text{ (net migration} = \\text{immigrants} - \\text{emigrants)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Population growth rate (\\%)} = \\frac{\\text{birth rate} - \\text{death rate} + \\text{net migration rate}}{10} \\text{ (all three per thousand per year)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Low-income countries usually have high birth rates and falling death rates, so natural increase is high. High-income countries have low birth rates; an older population can give them a higher death rate than a poorer, younger country."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Birth rates are higher where children work or support parents in old age, infant deaths are common, contraception is scarce and girls leave school early. Death rates are lower with good healthcare, clean water, food and housing, and higher with war, disease or an old population."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Net migration = immigration − emigration. Pull factors (jobs, higher pay, safety, services) draw people in; push factors (unemployment, war, disasters) drive them out; laws, cost and language hold them back."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining birth rate as the number of babies born. Say live births in a year for every 1,000 people in the population: each part earns a mark.",
+    "Working out net migration as emigrants minus immigrants. It is immigrants minus emigrants, so it is negative when more people leave than arrive.",
+    "Assuming a falling birth rate means a falling population. While births exceed deaths plus net emigration, the population still grows, just more slowly.",
+    "Reading a high death rate as a sign of poor healthcare. A country with many old people can have a high death rate and a long life expectancy.",
+    "Mixing up per thousand and per cent. A natural increase of 12 per thousand adds 1.2% to the population, not 12%."
+  ],
+  "examTips": [
+    "Define birth rate (2 marks): the June 2021 mark scheme gave a mark for \"per thousand of the population\" and one for \"in a year\"; the number of births alone was not enough.",
+    "Identify reasons death rates vary: the June 2023 mark scheme accepted differences such as average age, healthcare, nutrition and war, but not population size, which changes the number of deaths rather than the rate.",
+    "Explain two (4 marks): 1 mark for each reason identified and 1 for explaining it. The November 2020 mark scheme for a fall in the birth rate gave no mark for simply linking it to low income: give the mechanism, such as the cost of children or state pensions.",
+    "Discuss (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on, such as the time period or the country's starting point, shows the uncertainties Level 3 rewards."
+  ],
+  "readingMinutes": 29
+}

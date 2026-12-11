@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "5.1",
+  "slug": "living-standards",
+  "title": "Living standards",
+  "level": "0455",
+  "topic": 5,
+  "summary": "[[living-standards|Living standards]] are how well people live: what they can buy, how long they live and how well educated they are. You'll measure them with [[real-gdp-per-head|real GDP per head]] and the Human Development Index, judge each measure, and explain why living standards and incomes differ between countries and inside one country.",
+  "goals": [
+    {
+      "text": "Calculate real GDP per head and name the three components of the HDI.",
+      "bullets": [
+        "5.1.1-1"
+      ]
+    },
+    {
+      "text": "Weigh up the strengths and weaknesses of real GDP per head and the HDI, and discuss which is the better guide.",
+      "bullets": [
+        "5.1.1-2"
+      ]
+    },
+    {
+      "text": "Explain why living standards and [[income-distribution|income distribution]] differ between countries and within one country.",
+      "bullets": [
+        "5.1.2-1"
+      ]
+    },
+    {
+      "text": "Turn income-share data into the average income of rich and poor groups.",
+      "bullets": [
+        "5.1.2-1",
+        "5.1.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.6.1",
+    "4.1",
+    "4.5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "standard of living",
+    "GDP per capita",
+    "human development index components",
+    "measuring living standards",
+    "income inequality",
+    "developed and developing countries"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-real-gdp",
+      "prompt": "Last year Kesh's [[nominal-gdp|nominal GDP]] rose by 6%, and the general price level also rose by 6%. What happened to Kesh's [[real-gdp|real GDP]]?",
+      "hint": "Ask how much of the rise in spending was extra output and how much was higher prices.",
+      "options": [
+        {
+          "text": "it stayed about the same",
+          "correct": true
+        },
+        {
+          "text": "it rose by about 6%",
+          "correct": false
+        },
+        {
+          "text": "it rose by about 12%",
+          "correct": false
+        },
+        {
+          "text": "it fell by about 6%",
+          "correct": false
+        }
+      ],
+      "explain": "Real GDP removes the effect of price changes. All of the 6% rise in nominal GDP came from higher prices, so output, and real GDP, stayed about the same. Revise it in {{lesson:4.5.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it stayed about the same"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-percentage-change",
+      "prompt": "The number of doctors in Mirra rose from 62 to 65. Calculate the [[percentage-change|percentage change]], to 1 decimal place.",
+      "hint": "Divide the change by the starting value, then multiply by 100.",
+      "answer": {
+        "value": 4.8,
+        "tolerance": 0
+      },
+      "explain": "Change = 65 − 62 = 3. Percentage change = 3 ÷ 62 × 100 = 4.838…, so 4.8%. A rise of 3 doctors is not a 3% rise. Revise it in {{lesson:2.6.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(65-62)/62*100",
+        "dp": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "indicators",
+      "heading": "Measuring living standards",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Arvel's economy is far smaller than its neighbour Brisk's. Does that mean people in Arvel live worse lives? To answer, economists need a measure of how well the typical person lives."
+        },
+        {
+          "type": "definition",
+          "term": "living standards",
+          "statement": "The level of economic welfare that people enjoy, shown by their income and the goods and services they can buy, and by their health and education.",
+          "plain": "How well off people are: what they can buy, and how healthy and educated they are."
+        },
+        {
+          "type": "text",
+          "text": "Economists use two main measures: real GDP per head and the [[human-development-index|Human Development Index (HDI)]]. Each turns a whole country's data into a figure for the typical person."
+        },
+        {
+          "type": "definition",
+          "term": "real GDP per head",
+          "statement": "Real GDP (GDP adjusted for inflation) divided by the population of the country.",
+          "plain": "The average amount of output, and so income, per person, at constant prices."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Real GDP per head} = \\frac{\\text{real GDP}}{\\text{population}} \\text{ (real GDP: GDP adjusted for inflation)}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Why both adjustments? GDP can rise just because prices rise, so we use real GDP, which removes inflation. A country can have a big GDP simply because it has many people, so we divide by the population. What is left is the output, and so income, of the average person."
+        },
+        {
+          "type": "example",
+          "id": "ex-gdp-per-head-compare",
+          "question": "Arvel's real GDP is 84.6 billion dollars and its population is 9.4 million. Brisk's real GDP is 391 billion dollars and its population is 46 million. Calculate how much higher real GDP per head is in Arvel than in Brisk. [3]",
+          "steps": [
+            "Arvel: real GDP per head $= 84{,}600{,}000{,}000 \\div 9{,}400{,}000 = 9{,}000$ dollars.",
+            "Brisk: real GDP per head $= 391{,}000{,}000{,}000 \\div 46{,}000{,}000 = 8{,}500$ dollars.",
+            "Difference $= 9{,}000 - 8{,}500$. Brisk's economy is over four times bigger, yet the typical person in Arvel has more output."
+          ],
+          "answer": "$\\text{Difference in real GDP per head} = 500 \\text{ dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "84600000000/9400000 - 391000000000/46000000"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gdp-needed",
+          "prompt": "Corlan's real GDP per head is 7,200 dollars and its population is 31 million. Next year the population will be 31.8 million. Calculate the real GDP Corlan needs next year to keep real GDP per head at 7,200 dollars, in billion dollars, to 1 decimal place.",
+          "hint": "Rearrange the formula: real GDP = real GDP per head × population.",
+          "answer": {
+            "value": 229,
+            "tolerance": 0
+          },
+          "explain": "Real GDP needed = 7,200 × 31,800,000 = 228,960,000,000 dollars, so 229.0 billion. Using this year's 31 million gives 223.2 billion, today's output: shared between more people, it means less per head.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7200*31800000/1000000000",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Real GDP per head only counts output. The Human Development Index adds health and education."
+        },
+        {
+          "type": "definition",
+          "term": "Human Development Index (HDI)",
+          "statement": "A measure of living standards, published by the United Nations, that combines three components: [[life-expectancy|life expectancy]] at birth, education (years of schooling) and gross national income (GNI) per head.",
+          "plain": "One score for a country that mixes how long people live, how long they spend in school and how much income they have."
+        },
+        {
+          "type": "text",
+          "text": "Health is measured by life expectancy at birth."
+        },
+        {
+          "type": "definition",
+          "term": "life expectancy",
+          "statement": "The average number of years a newborn baby can expect to live, if today's death rates stay the same.",
+          "plain": "How long people in a country live, on average."
+        },
+        {
+          "type": "text",
+          "text": "Education is measured in two ways: mean years of schooling (how long adults aged 25 and over spent in school) and expected years of schooling (how long a child starting school now can expect to stay)."
+        },
+        {
+          "type": "text",
+          "text": "Income is measured by GNI per head. GNI is GDP plus income earned from abroad, minus income paid abroad, so it is close to GDP. It is adjusted for price differences between countries, so it shows what income can buy. The HDI runs from 0 to 1: the closer to 1, the higher a country's human development."
+        },
+        {
+          "type": "check",
+          "id": "check-hdi-inputs",
+          "prompt": "Velsa doubles its hospital beds this year, but life expectancy, years of schooling and GNI per head don't change this year. What happens to Velsa's HDI this year?",
+          "hint": "List what the HDI is calculated from, then check each item against the data given.",
+          "options": [
+            {
+              "text": "it stays the same, as its components are unchanged",
+              "correct": true
+            },
+            {
+              "text": "it rises, as healthcare is one of its components",
+              "correct": false
+            },
+            {
+              "text": "it rises, as the beds will lengthen lives later",
+              "correct": false
+            },
+            {
+              "text": "it falls, as the money had an opportunity cost",
+              "correct": false
+            }
+          ],
+          "explain": "The HDI is calculated from results (how long people live, years in school, income), not from spending or beds. None of those changed this year, so neither does the HDI. If more beds raise life expectancy later, the HDI rises then, not now.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stays the same, as its components are unchanged"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hdi-table",
+          "prompt": "Use the data for Ostia and Pradel. Which component does most to explain why Ostia's HDI is lower than Pradel's?\n\n$\\begin{array}{l|c|c} & \\text{Ostia} & \\text{Pradel} \\\\ \\hline \\text{GNI per head (dollars)} & 21{,}400 & 16{,}900 \\\\ \\text{Life expectancy at birth (years)} & 64 & 75 \\\\ \\text{Mean years of schooling} & 9.1 & 9.3 \\\\ \\text{Expected years of schooling} & 13.2 & 13.4 \\\\ \\hline \\text{HDI} & 0.72 & 0.76 \\end{array}$",
+          "hint": "For each component, ask whether Ostia is behind, and by how much.",
+          "options": [
+            {
+              "text": "life expectancy at birth",
+              "correct": true
+            },
+            {
+              "text": "GNI per head",
+              "correct": false
+            },
+            {
+              "text": "mean years of schooling",
+              "correct": false
+            },
+            {
+              "text": "expected years of schooling",
+              "correct": false
+            }
+          ],
+          "explain": "Ostia's people live 11 years less, while its schooling is only 0.2 years behind on each measure. GNI per head can't explain it: Ostia's is higher, which pulls its HDI up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "life expectancy at birth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "judging",
+      "heading": "Strengths and weaknesses of each indicator",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A news report says real GDP per head in Ronda rose by 4% last year, so people are 4% better off. Is that the whole story?"
+        },
+        {
+          "type": "text",
+          "text": "Advantages of real GDP per head. It allows for inflation and population, so it is a better guide than total GDP to output per person over time and between countries. GDP data are collected in almost every country, in many every three months."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of real GDP per head. It is an average, so it says nothing about how evenly income is shared. It leaves out work that is not sold, such as caring for relatives, and work hidden from the tax authorities (the informal economy)."
+        },
+        {
+          "type": "text",
+          "text": "It ignores working hours, leisure, pollution and crime, and what is produced: extra weapons count the same as extra medicines. Converted into one currency, it ignores that the same income buys more where prices are lower."
+        },
+        {
+          "type": "text",
+          "text": "Advantages of the HDI. It adds health and education to income, so it shows whether a country turns its income into longer, better-educated lives."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages of the HDI. It is also an average, so it hides inequality. It leaves out the environment, leisure, crime and political freedom. Years of schooling count time in class, not what pupils learn. Data are hard to collect in some countries and come out about once a year."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-two-disadvantages",
+          "question": "Explain two disadvantages of using real GDP per head to compare living standards between two countries. [4]",
+          "steps": [
+            "For each disadvantage, identify it in one sentence (1 mark), then explain why it makes the comparison misleading (1 mark).",
+            "Choose two different ideas. Here: one about the average, one about prices between countries."
+          ],
+          "answer": "One disadvantage is that real GDP per head is an average, so it ignores income distribution. If a small group receives most of the income, most people may live far below the level the figure suggests. A second disadvantage is that prices differ between countries. The same income may buy much more food and housing in one country than in another, so a country with lower real GDP per head can still give its people more goods and services.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "an average that ignores income distribution, most people below it; prices differ between countries, same income buys more, so lower real GDP per head can mean more goods",
+            "requires": [
+              "average",
+              "income distribution",
+              "most people",
+              "prices differ",
+              "buy much more",
+              "more goods and services"
+            ],
+            "forbids": [
+              "ignores inflation",
+              "ignores population"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leisure",
+          "prompt": "Use Ronda's data. Why may living standards have risen by less than real GDP per head?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{Real GDP per head (dollars)} & 12{,}500 & 13{,}000 \\\\ \\text{Average hours worked per week} & 39 & 46 \\\\ \\text{Consumer Prices Index} & 100 & 103 \\end{array}$",
+          "hint": "Match each option to the data, and ask whether the measure already allows for it.",
+          "options": [
+            {
+              "text": "it leaves out leisure time",
+              "correct": true
+            },
+            {
+              "text": "it leaves out price rises",
+              "correct": false
+            },
+            {
+              "text": "it leaves out population growth",
+              "correct": false
+            },
+            {
+              "text": "it hides how unevenly income is shared",
+              "correct": false
+            }
+          ],
+          "explain": "People worked 7 more hours a week and lost leisure, which real GDP per head leaves out. \"Real\" removes price rises and \"per head\" divides out population. It does hide how income is shared, but nothing in these figures shows a change in that.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it leaves out leisure time"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hdi-not-gdp",
+          "prompt": "Which change would raise a country's HDI but leave its real GDP per head unchanged?",
+          "hint": "For each change, ask what happens to the HDI's components and to output per person.",
+          "options": [
+            {
+              "text": "children stay in school for longer, while output and the population stay the same",
+              "correct": true
+            },
+            {
+              "text": "output rises, while the population stays the same",
+              "correct": false
+            },
+            {
+              "text": "the population falls, while output stays the same",
+              "correct": false
+            },
+            {
+              "text": "prices rise, while output and the population stay the same",
+              "correct": false
+            }
+          ],
+          "explain": "Longer schooling raises the education component, so the HDI rises, while real GDP per head stays the same. More output or fewer people raise real GDP per head too. Higher prices change neither measure, because both remove inflation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "children stay in school for longer, while output and the population stay the same"
+          }
+        }
+      ]
+    },
+    {
+      "id": "differences",
+      "heading": "Why living standards and incomes differ",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A surgeon and a cleaner live in the same rich city, yet their lives look very different. Countries differ too: in some, most people live past 80; in others, many don't reach 60."
+        },
+        {
+          "type": "definition",
+          "term": "economic development",
+          "statement": "An improvement in the living standards and quality of life of a country's people, including their income, health and education.",
+          "plain": "A country's people living better lives, not just its output growing."
+        },
+        {
+          "type": "text",
+          "text": "[[economic-growth|Economic growth]] (a rise in real GDP) can help development, but is not enough on its own. If the extra income goes to a few people, or comes with worse pollution, most people may not live better."
+        },
+        {
+          "type": "definition",
+          "term": "developed economy",
+          "statement": "A country with high income per head and a high HDI, usually with most of its workers in the tertiary (services) sector.",
+          "plain": "A rich country with long lives and long schooling."
+        },
+        {
+          "type": "definition",
+          "term": "developing economy",
+          "statement": "A country with relatively low income per head and a relatively low HDI, often with a large share of its workers in the primary sector, such as farming.",
+          "plain": "A poorer country that is still raising incomes, health and schooling."
+        },
+        {
+          "type": "text",
+          "text": "Reasons living standards differ between countries. Productivity: workers with more capital, better technology and more skills each produce more, so real GDP per head is higher. Education and healthcare raise life expectancy and schooling directly, and make workers more productive."
+        },
+        {
+          "type": "text",
+          "text": "Natural resources, if well used, raise incomes. If the population grows faster than real GDP, real GDP per head falls. War, corruption and natural disasters destroy capital and scare away investment. {{lesson:5.4}} looks at these causes in depth."
+        },
+        {
+          "type": "check",
+          "id": "check-relationship-exception",
+          "prompt": "Which country is the exception to the relationship between real GDP per head and infant deaths?\n\n$\\begin{array}{l|c|c} \\text{Country} & \\text{Real GDP per head (dollars)} & \\text{Infant deaths per 1,000 live births} \\\\ \\hline \\text{Lenna} & 2{,}400 & 57 \\\\ \\text{Sabor} & 6{,}800 & 38 \\\\ \\text{Tavi} & 11{,}500 & 17 \\\\ \\text{Umber} & 19{,}200 & 46 \\\\ \\text{Wenlo} & 33{,}600 & 3 \\end{array}$",
+          "hint": "First describe how infant deaths change as real GDP per head rises, then find the country that breaks that pattern.",
+          "options": [
+            {
+              "text": "Umber",
+              "correct": true
+            },
+            {
+              "text": "Tavi",
+              "correct": false
+            },
+            {
+              "text": "Lenna",
+              "correct": false
+            },
+            {
+              "text": "Wenlo",
+              "correct": false
+            }
+          ],
+          "explain": "Infant deaths fall as real GDP per head rises (an inverse relationship): more income pays for healthcare, food and clean water. Umber breaks it: second-highest real GDP per head, yet 46 deaths, more than poorer Sabor and Tavi, perhaps because a few people get most of its income. Tavi fits; Lenna and Wenlo are only the extremes. In Paper 2, state the relationship, then quote the exception's figures.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Umber"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Income is rarely shared equally, so we also look at its distribution."
+        },
+        {
+          "type": "definition",
+          "term": "income distribution",
+          "statement": "How a country's total income is shared out between its people or households.",
+          "plain": "Who gets how much of the income. The more unevenly it is shared, the greater the inequality."
+        },
+        {
+          "type": "text",
+          "text": "Reasons incomes differ within a country. Skills and qualifications: scarce, highly skilled workers earn high wages, while unskilled workers are plentiful and earn low wages. Wealth: people who own property, shares or savings earn rent, dividends and interest on top of wages, and wealth is often inherited."
+        },
+        {
+          "type": "text",
+          "text": "Employment: unemployed, retired or sick people often rely on state benefits or pensions, usually lower than wages. Region: cities often have more jobs, higher pay and better services than rural areas. Discrimination can mean some groups are paid less for the same work."
+        },
+        {
+          "type": "text",
+          "text": "Reasons income distribution differs between countries. A more progressive income tax and more generous state benefits shift income from rich to poor: the aim of [[redistribution-of-income|redistribution of income]] ({{lesson:4.1}}). A national minimum wage and strong trade unions lift the lowest pay. Free education gives poor children skills for better-paid work."
+        },
+        {
+          "type": "example",
+          "id": "ex-income-share",
+          "question": "In Melka, average income per person is 15,000 dollars a year. The poorest 20% of the population receive 4% of total income. Calculate the average income per person of the poorest 20%. [2]",
+          "steps": [
+            "Picture 100 people. Total income $= 100 \\times 15{,}000 = 1{,}500{,}000$ dollars.",
+            "The poorest 20 people receive 4% of it: $0.04 \\times 1{,}500{,}000 = 60{,}000$ dollars.",
+            "Share this between those 20 people: $60{,}000 \\div 20 = 3{,}000$ dollars each.",
+            "Check with the shortcut: the group has 4% of the income but 20% of the people, so its average is $4 \\div 20 = 0.2$ times the overall average, and $0.2 \\times 15{,}000 = 3{,}000$."
+          ],
+          "answer": "$\\text{Average income of the poorest fifth} = 3{,}000 \\text{ dollars a year}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "15000*4/20",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "If Melka's richest 20% receive 47% of income, their average is $47 \\div 20 \\times 15{,}000 = 35{,}250$ dollars, almost 12 times the poorest fifth's. The average of 15,000 dollars describes neither group."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Average income of a group} = \\frac{\\text{group's share of total income (\\%)}}{\\text{group's share of the population (\\%)}} \\times \\text{average income per head}",
+          "tag": "learn"
+        },
+        {
+          "type": "check",
+          "id": "check-income-share",
+          "prompt": "The table shows the average income in each fifth of Doria's population. What percentage of total income do the poorest 20% receive, to 1 decimal place?\n\n$\\begin{array}{l|c} \\text{Fifth of the population} & \\text{Average income (dollars a year)} \\\\ \\hline \\text{Poorest} & 4{,}180 \\\\ \\text{Second} & 10{,}340 \\\\ \\text{Middle} & 16{,}500 \\\\ \\text{Fourth} & 25{,}960 \\\\ \\text{Richest} & 53{,}020 \\end{array}$",
+          "hint": "Each fifth has the same number of people, so compare with the sum of all five averages.",
+          "answer": {
+            "value": 3.8,
+            "tolerance": 0
+          },
+          "explain": "The five averages sum to 110,000 dollars, so the share = 4,180 ÷ 110,000 × 100 = 3.8%. Dividing by the overall average, 22,000, gives 19.0%: that compares the group with an average person, not with total income.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4180/(4180+10340+16500+25960+53020)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-distribution-vs-average",
+          "prompt": "Two countries have the same average income per head, but income is shared much more evenly in one of them. Which difference between them most likely explains this?",
+          "hint": "Ask whether each difference changes the total produced or who receives it.",
+          "options": [
+            {
+              "text": "one has heavier taxes on large inheritances",
+              "correct": true
+            },
+            {
+              "text": "one has more capital per worker",
+              "correct": false
+            },
+            {
+              "text": "one has larger reserves of oil and gas",
+              "correct": false
+            },
+            {
+              "text": "one has a faster growth in real GDP",
+              "correct": false
+            }
+          ],
+          "explain": "A heavy tax on large inheritances means less wealth passes from parents to children, so fewer households receive large rent, dividends and interest on top of wages: it changes who receives income, not how much is produced. More capital, resources or growth raise average income, but don't decide how it is shared.",
+          "verify": {
+            "kind": "choice",
+            "truth": "one has heavier taxes on large inheritances"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-analyse-within",
+          "question": "Analyse why income may be shared unevenly between households within a country. [6]",
+          "steps": [
+            "Plan three short chains: skills and wages, wealth, and people without work.",
+            "Write one link per sentence. Each link (cause, then effect, then result for income) can earn a mark."
+          ],
+          "answer": "Workers differ in skills and qualifications. Highly skilled workers, such as engineers, are scarce and in high demand, so firms pay them high wages. Unskilled workers are in plentiful supply, so their wages are low. Some households also own wealth, such as property, shares and savings. This wealth earns rent, dividends and interest on top of wages, and it is often inherited, so the gap passes from parents to children. Other people are unemployed, retired or too ill to work. They rely on state benefits or pensions, which are usually lower than wages, so their households are near the bottom of the income distribution.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "skills: scarce skilled workers in high demand get high wages, plentiful unskilled low wages; wealth earns rent, dividends, interest, inherited; unemployed, retired, ill rely on benefits or pensions lower than wages",
+            "requires": [
+              "skills",
+              "high wages",
+              "plentiful",
+              "wealth",
+              [
+                "rent",
+                "dividends",
+                "interest"
+              ],
+              "inherited",
+              [
+                "unemployed",
+                "retired"
+              ],
+              [
+                "benefits",
+                "pensions"
+              ]
+            ],
+            "forbids": [
+              "more evenly",
+              "equally shared"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 part (d) can ask you to judge an indicator of living standards. Level 3 needs both sides developed with clear analysis; ending with what the answer depends on shows the uncertainties Level 3 rewards."
+        },
+        {
+          "type": "text",
+          "text": "For the HDI over real GDP per head: it adds health and education. Against: it is still an average, leaves out much that matters, and comes out less often. It depends on what is compared (very different countries, or one country over months), how evenly income is shared, and how reliable the data are."
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-evidence",
+          "prompt": "A student says Ferro's living standards rose last year because its HDI rose. Which line is the strongest evidence against this?\n\n$\\begin{array}{l|c|c} & \\text{Year 1} & \\text{Year 2} \\\\ \\hline \\text{HDI} & 0.70 & 0.72 \\\\ \\text{Life expectancy at birth (years)} & 71 & 72 \\\\ \\text{Population (millions)} & 4.1 & 4.3 \\\\ \\text{Days of unsafe air in the capital} & 18 & 64 \\end{array}$",
+          "hint": "For each line, ask whether the HDI already allows for it, and which way it points.",
+          "options": [
+            {
+              "text": "the unsafe air line",
+              "correct": true
+            },
+            {
+              "text": "the population line",
+              "correct": false
+            },
+            {
+              "text": "the life expectancy line",
+              "correct": false
+            },
+            {
+              "text": "the HDI line",
+              "correct": false
+            }
+          ],
+          "explain": "Days of unsafe air rose from 18 to 64, and the HDI leaves out the environment, so it can rise while life gets worse in this way. Population is already divided out: income is measured per head. The HDI and life expectancy lines support the student.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the unsafe air line"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-hdi",
+          "question": "Discuss whether or not the HDI is a better indicator of living standards than real GDP per head. [8]",
+          "steps": [
+            "Plan. For: health and education included, income adjusted for prices. Against: still an average, leaves things out, published less often. Judgement: what is being compared.",
+            "Write each side as linked chains, then end with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Besides GNI per head, the HDI measures how long people live and how long they spend in school. So it shows whether a country turns its income into longer and better-educated lives. Two countries with the same real GDP per head can differ widely in health and schooling: real GDP per head ranks them equal, while the HDI shows which people live better. The HDI's income measure is also adjusted for price differences, so it compares what income can actually buy.\n\nCase against (analysis). The HDI is still an average, so, like real GDP per head, it ignores income distribution. A country where a few people are very rich can score well while many people are poor. It also leaves out the environment and political freedom, and years of schooling count time in class, not what pupils learn. GDP data are published more often, in many countries every three months, so real GDP per head shows a fall in living standards in a recession sooner.\n\nJudgement (evaluation). It depends on what is being compared. The HDI is the better guide for countries at very different stages of development, where health and education differ most. Real GDP per head is more useful for short-run changes in one country. Both are averages, so it also depends on how evenly income is shared: using both, with income distribution data, gives the clearest picture.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: HDI adds life expectancy and schooling, same GDP per head can differ in health, income adjusted for prices; against: still an average ignoring income distribution, leaves out environment and freedom, schooling years not learning, GDP published more often; judgement: depends on what is compared and on distribution",
+            "requires": [
+              "Case for (analysis)",
+              [
+                "life expectancy",
+                "how long people live"
+              ],
+              "years of schooling",
+              "Case against (analysis)",
+              "average",
+              "income distribution",
+              "environment",
+              "Judgement (evaluation)",
+              "depends on"
+            ],
+            "forbids": [
+              "ignores inflation",
+              "ignores population"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-discuss-analysis",
+          "prompt": "Which sentence adds developed analysis to the case against the HDI, rather than a bare assertion?",
+          "hint": "Look for a point against the HDI that runs from a cause, through the measure, to why it misleads.",
+          "options": [
+            {
+              "text": "The HDI rises if longer hours lift GNI per head, though people give up rest time.",
+              "correct": true
+            },
+            {
+              "text": "The HDI leaves out leisure time, which matters to people.",
+              "correct": false
+            },
+            {
+              "text": "The HDI includes life expectancy, so it shows how healthy people are.",
+              "correct": false
+            },
+            {
+              "text": "The HDI ignores inflation, so it overstates living standards when prices rise.",
+              "correct": false
+            }
+          ],
+          "explain": "The key runs from a cause (longer hours) through the measure (higher GNI per head, so a higher HDI) to why it misleads (people give up rest time). \"Leaves out leisure time\" is true but stops there: it never shows how the HDI goes wrong. The life expectancy line is developed, but it is a point for the HDI, not against. \"Ignores inflation\" is wrong: the HDI's GNI per head is measured at constant prices, so price rises are already taken out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The HDI rises if longer hours lift GNI per head, though people give up rest time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{Real GDP per head} = \\frac{\\text{real GDP}}{\\text{population}} \\text{ (real GDP: GDP adjusted for inflation)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Average income of a group} = \\frac{\\text{group's share of total income (\\%)}}{\\text{group's share of the population (\\%)}} \\times \\text{average income per head}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The HDI has three components: life expectancy at birth, education (mean and expected years of schooling) and GNI per head. It runs from 0 to 1; closer to 1 means higher human development."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Real GDP per head already allows for inflation and population. Its weaknesses: it is an average that ignores income distribution, it leaves out unpaid and hidden work, leisure and pollution, and in one currency it ignores price differences between countries."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The HDI adds health and education to income, but it is still an average that hides inequality, leaves out the environment and freedom, and counts years of schooling, not what is learned."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Living standards differ between countries with productivity, education, healthcare, natural resources, population growth and stability. Within a country, incomes differ with skills, wealth, employment and region; taxes and benefits change how evenly income is shared."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Comparing living standards with total GDP. A country with many people can have a huge GDP and a low real GDP per head: divide real GDP by the population.",
+    "Naming spending on health, the number of doctors or the unemployment rate as an HDI component. The three are life expectancy, years of schooling and GNI per head.",
+    "Saying real GDP per head ignores inflation or population. \"Real\" removes inflation and \"per head\" divides by population; its weaknesses are distribution, unpaid and hidden work, and quality of life.",
+    "Treating an average as everyone's income. A high real GDP per head or HDI can hide a very uneven income distribution.",
+    "Forgetting to divide by the group's share of the population when turning an income share into an average income."
+  ],
+  "examTips": [
+    "Identify the HDI's components: name all three. The November 2019 mark scheme accepted GNI, GDP or income per head for the income component, and adult literacy for education.",
+    "Explain two (4 marks): the June 2025 mark scheme for a living-standards question gave 1 mark for identifying each point and 1 for explaining it. Make the two points different ideas.",
+    "Discuss (8 marks): Level 3 needs both sides developed with clear analysis; ending with what the answer depends on, such as what is being compared or how evenly income is shared, shows the uncertainties Level 3 rewards."
+  ],
+  "readingMinutes": 29
+}

@@ -28,7 +28,11 @@ const currentTopicOf: Record<string, (label: string) => string | undefined> = ((
   const units: Record<number, string> = { 2: "Microeconomics", 3: "Macroeconomics", 4: "Global economy" };
   const economics = COURSES.find((entry) => entry.slug === "ib-economics")!;
   const econ = new Map(economics.items.items.flatMap((entry) => itemPracticeLabels(entry).map((label) => [label, units[entry.topic]] as const)));
-  return { "ib-computer-science": (label) => cs.get(label), "ib-physics": (label) => physics.get(label), "ib-economics": (label) => econ.get(label) };
+  // IGCSE Economics 0455: the bank's topic names for the lesson's syllabus topic (the bank writes "decision makers").
+  const igcseTopics: Record<number, string> = { 1: "The basic economic problem", 2: "The allocation of resources", 3: "Microeconomic decision makers", 4: "Government and the macroeconomy", 5: "Economic development", 6: "International trade and globalisation" };
+  const economics0455 = COURSES.find((entry) => entry.slug === "igcse-economics-0455")!;
+  const econ0455 = new Map(economics0455.items.items.flatMap((entry) => itemPracticeLabels(entry).map((label) => [label, igcseTopics[entry.topic]] as const)));
+  return { "ib-computer-science": (label) => cs.get(label), "ib-physics": (label) => physics.get(label), "ib-economics": (label) => econ.get(label), "igcse-economics-0455": (label) => econ0455.get(label) };
 })();
 
 describe("AA older-syllabus item tags", () => {
@@ -100,11 +104,12 @@ describe("IGCSE Physics 0625 older-syllabus section tags", () => {
   });
 });
 
-describe("IB Physics, Economics and Computer Science label tags", () => {
+describe("IB Physics, Economics, Computer Science and IGCSE Economics label tags", () => {
   const courseOf: Record<string, string> = {
     "ib-physics-sl": "ib-physics", "ib-physics-hl": "ib-physics",
     "ib-economics-sl": "ib-economics", "ib-economics-hl": "ib-economics",
     "ib-computer-science-sl": "ib-computer-science", "ib-computer-science-hl": "ib-computer-science",
+    "igcse-economics-0455": "igcse-economics-0455",
   };
 
   it("adds lesson practice labels (SL banks: SL lessons' labels only) with their current-guide topics", () => {
@@ -131,6 +136,13 @@ describe("IB Physics, Economics and Computer Science label tags", () => {
       const older = [{ year: 1900, subtopics: row.labels, skills: [] }];
       expect([...earlierOnlyLabels(row.bank, older, row.labels)], `${row.bank}:${row.id}`).toEqual([]);
     }
+  });
+
+  it("0455: picks the lesson's label for the skill assessed, not its first label (PR #670 review)", () => {
+    const of = (id: string) => (labels.rows as { bank: string; id: string; labels: string[] }[]).find((row) => row.bank === "igcse-economics-0455" && row.id === id)?.labels;
+    expect(of("0455-2019-m-12-q19")).toEqual(["policies to reduce unemployment"]);
+    expect(of("0455-2019-m-12-q24")).toEqual(["consequences of economic growth"]);
+    expect(of("0455-2019-w-12-q12")).toEqual(["classification of firms"]);
   });
 
   it("the loader serves the added labels", async () => {

@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-economics-0455-2027",
+  "item": "3.6.2",
+  "slug": "revenue-and-objectives-of-firms",
+  "title": "Revenue and the objectives of firms",
+  "level": "0455",
+  "topic": 3,
+  "summary": "Total revenue is the money a firm receives from its sales, and average revenue is that money per unit sold. You'll calculate both, see how a change in sales changes revenue, find the output that gives the most [[profit|profit]], and weigh up what firms aim for: [[profit-maximisation|profit maximisation]], growth, survival or social welfare.",
+  "goals": [
+    {
+      "text": "Define [[average-revenue|average revenue (AR)]] and [[total-revenue|total revenue (TR)]], and explain why AR equals the price when every unit sells at one price.",
+      "bullets": [
+        "3.6.3-1"
+      ]
+    },
+    {
+      "text": "Calculate TR and AR, including working back from revenue to the quantity sold.",
+      "bullets": [
+        "3.6.4-1"
+      ]
+    },
+    {
+      "text": "Explain how a change in sales affects revenue, both at a fixed price and after a price cut.",
+      "bullets": [
+        "3.6.4-1"
+      ]
+    },
+    {
+      "text": "Calculate profit from revenue and cost, and find the output that maximises it.",
+      "bullets": [
+        "3.6.5-1"
+      ]
+    },
+    {
+      "text": "Explain why firms aim for profit maximisation, growth, survival or social welfare, and discuss how these aims conflict.",
+      "bullets": [
+        "3.6.5-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "2.6.1",
+    "2.6.2",
+    "3.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "total revenue formula",
+    "how to calculate average revenue",
+    "revenue per unit",
+    "profit maximisation output",
+    "aims of a firm",
+    "business objectives survival growth"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-loss",
+      "prompt": "A market stall selling phone accessories takes 1,240 dollars from customers in a week. Its costs for the week are 1,385 dollars. What is the result for the week?",
+      "hint": "Take the costs away from the money taken.",
+      "options": [
+        {
+          "text": "a loss of 145 dollars",
+          "correct": true
+        },
+        {
+          "text": "a profit of 145 dollars",
+          "correct": false
+        },
+        {
+          "text": "a profit of 1,240 dollars",
+          "correct": false
+        },
+        {
+          "text": "a loss of 1,385 dollars",
+          "correct": false
+        }
+      ],
+      "explain": "Money taken minus costs is 1,240 − 1,385 = −145, a loss of 145 dollars. 1,240 dollars is the money taken before costs, not profit. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a loss of 145 dollars"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-total-cost",
+      "prompt": "A printing firm pays 2,000 dollars a month in rent, and paper and ink cost 0.30 dollars per leaflet. What is its total cost of printing 5,000 leaflets in a month?",
+      "hint": "Add the cost that stays the same to the cost that depends on the number of leaflets.",
+      "options": [
+        {
+          "text": "$3{,}500$ dollars",
+          "correct": true
+        },
+        {
+          "text": "$1{,}500$ dollars",
+          "correct": false
+        },
+        {
+          "text": "$2{,}000$ dollars",
+          "correct": false
+        }
+      ],
+      "explain": "Total cost = fixed cost + variable cost = 2,000 + 0.30 × 5,000 = 3,500 dollars. 1,500 dollars is the paper and ink alone, and 2,000 dollars the rent alone. Revise it in {{lesson:3.6.1}}.",
+      "verify": {
+        "kind": "money",
+        "truth": "2000 + 0.30*5000",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ped-cut",
+      "prompt": "Demand for a scarf maker's scarves has a PED of −1.4. She cuts her price by 5%, and nothing else changes. What happens to the money she receives from selling scarves?",
+      "hint": "Work out the percentage change in the number sold, then compare it with the price cut.",
+      "options": [
+        {
+          "text": "it rises",
+          "correct": true
+        },
+        {
+          "text": "it falls",
+          "correct": false
+        },
+        {
+          "text": "it stays the same",
+          "correct": false
+        },
+        {
+          "text": "it rises by 7%",
+          "correct": false
+        }
+      ],
+      "explain": "Sales rise by about 1.4 × 5% = 7%, more than the 5% price cut, so the money received rises, but by much less than 7%: 0.95 × 1.07 = 1.0165, about 1.7%. Revise it in {{lesson:2.6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it rises"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "revenue",
+      "heading": "Total revenue and average revenue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A noodle stall sells 640 bowls of noodles in a week at 4.50 dollars a bowl. How much money comes in, and how much is that per bowl?"
+        },
+        {
+          "type": "definition",
+          "term": "total revenue (TR)",
+          "statement": "The total amount of money a firm receives from selling its output in a period. When every unit sells at one price, it is price × quantity sold.",
+          "plain": "All the money that comes in from sales, before any costs are paid."
+        },
+        {
+          "type": "definition",
+          "term": "average revenue (AR)",
+          "statement": "Total revenue divided by the quantity sold: the revenue the firm receives per unit sold.",
+          "plain": "What the firm gets for each unit it sells, on average."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{TR} = \\text{P} \\times \\text{Q} \\quad (\\text{TR: total revenue; P: price per unit; Q: quantity sold})",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{AR} = \\text{TR} \\div \\text{Q} \\quad (\\text{AR: average revenue; TR: total revenue; Q: quantity sold})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For the stall, $\\text{TR} = 4.50 \\times 640 = 2{,}880$ dollars a week, and $\\text{AR} = 2{,}880 \\div 640 = 4.50$ dollars a bowl. AR came out as the price."
+        },
+        {
+          "type": "text",
+          "text": "That always happens when every unit sells at the same price, because $\\text{AR} = (\\text{P} \\times \\text{Q}) \\div \\text{Q} = \\text{P}$."
+        },
+        {
+          "type": "text",
+          "text": "When units sell at different prices (adult and child tickets, full price and sale price), AR is the average price per unit sold: TR ÷ the total quantity. Don't just average the prices, which ignores how many units sold at each."
+        },
+        {
+          "type": "example",
+          "id": "ex-zoo-ar",
+          "question": "On one Saturday a zoo sells 330 adult tickets at 12 dollars and 220 child tickets at 7 dollars. Calculate its average revenue per ticket. [2]",
+          "steps": [
+            "Revenue from each kind of ticket: adults $330 \\times 12 = 3{,}960$ dollars; children $220 \\times 7 = 1{,}540$ dollars.",
+            "Add them: $\\text{TR} = 3{,}960 + 1{,}540 = 5{,}500$ dollars, from $330 + 220 = 550$ tickets.",
+            "Divide by the quantity sold: $\\text{AR} = 5{,}500 \\div 550$.",
+            "Check: the answer lies between the two prices, nearer 12 dollars because more adult tickets were sold. Averaging the two prices gives 9.50 dollars, which ignores how many of each were sold."
+          ],
+          "answer": "$\\text{AR} = 10.00 \\text{ dollars per ticket}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "(330*12 + 220*7)/(330 + 220)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-farm-shop-ar",
+          "prompt": "A farm shop's sales last week are below. Which product earned the highest average revenue per unit?\n\n$\\begin{array}{l|c|c} \\text{Product} & \\text{Quantity sold} & \\text{TR (dollars)} \\\\ \\hline \\text{Honey (jars)} & 150 & 1{,}650 \\\\ \\text{Cheese (blocks)} & 80 & 960 \\\\ \\text{Eggs (boxes)} & 400 & 1{,}400 \\\\ \\text{Herbs (bunches)} & 360 & 900 \\end{array}$",
+          "hint": "Work out TR ÷ quantity sold for each product.",
+          "options": [
+            {
+              "text": "cheese",
+              "correct": true
+            },
+            {
+              "text": "honey",
+              "correct": false
+            },
+            {
+              "text": "eggs",
+              "correct": false
+            },
+            {
+              "text": "herbs",
+              "correct": false
+            }
+          ],
+          "explain": "AR is TR ÷ quantity: cheese 960 ÷ 80 = 12 dollars, honey 11, eggs 3.50 and herbs 2.50. Honey has the highest TR and eggs the most units sold, but neither earns the most per unit. Dividing quantity by TR instead picks herbs, which has the lowest AR.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cheese"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bike-hire-quantity",
+          "prompt": "A bowling alley charges 28 dollars for each lane booking. Its total revenue on Saturday was 2,436 dollars. How many lane bookings did it sell that day? Give a whole number.",
+          "hint": "Rearrange TR = P × Q to find Q.",
+          "answer": {
+            "value": 87,
+            "tolerance": 0
+          },
+          "explain": "Q = TR ÷ P = 2,436 ÷ 28 = 87 bookings. Multiplying instead gives 68,208, far more bookings than one alley could manage in a day.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2436/28",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "heading": "How sales affect revenue",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An online shop sells more phone cases in April than in March, at the same price, so its revenue rises. If it had cut its price to sell those extra cases, the result would be less certain."
+        },
+        {
+          "type": "text",
+          "text": "Sales volume is the number of units sold; sales revenue is the money from them, which is TR. Check which one a question means."
+        },
+        {
+          "type": "text",
+          "text": "At a fixed price. TR = P × Q, so when P stays the same, TR changes by the same percentage as the quantity sold. Sales rise at a fixed price when demand increases (the demand curve shifts right), for example after advertising. A decrease in demand cuts sales and revenue together."
+        },
+        {
+          "type": "example",
+          "id": "ex-phone-cases-percent",
+          "question": "An online shop sells phone cases at 6 dollars each. It sold 2,400 cases in March and 2,760 in April, at the same price. Calculate the percentage change in its total revenue. [2]",
+          "steps": [
+            "TR in March $= 6 \\times 2{,}400 = 14{,}400$ dollars. TR in April $= 6 \\times 2{,}760 = 16{,}560$ dollars.",
+            "Percentage change $= (16{,}560 - 14{,}400) \\div 14{,}400 \\times 100$.",
+            "Check with the quantities alone: $(2{,}760 - 2{,}400) \\div 2{,}400 \\times 100$ gives the same answer, because the price did not change."
+          ],
+          "answer": "$\\text{Percentage change in TR} = 15\\%$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(6*2760 - 6*2400)/(6*2400)*100"
+          }
+        },
+        {
+          "type": "text",
+          "text": "After a price cut. A firm that cuts its price to sell more gets less for every unit, including the ones it would have sold anyway. TR rises only if the extra sales outweigh the lower price. The [[price-elasticity-of-demand|price elasticity of demand]] decides which wins: see {{lesson:2.6.2}}."
+        },
+        {
+          "type": "text",
+          "text": "Compare P × Q before and after; never add the percentages. A 10% price cut that brings 10% more sales gives $0.9 \\times 1.1 = 0.99$ of the old revenue, so TR falls by 1%. And AR falls whenever the extra units sell at a lower price, even if TR rises."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-ar-fall",
+          "question": "Explain two reasons why a firm's average revenue may fall. [4]",
+          "steps": [
+            "Identify the first reason (1 mark), then develop it with a short chain (1 mark).",
+            "Do the same for a second reason that is a different idea, not the first one reworded."
+          ],
+          "answer": "One reason is that the firm cuts its price to win sales from a rival. Average revenue equals the price when every unit sells at one price, so each unit now brings in less money, even if more units are sold. A second reason is a decrease in demand for the product, for example because it goes out of fashion. To clear its stock, the firm sells many units at a discount, so the revenue it receives per unit sold falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "price cut to win sales from a rival: AR equals price, so each unit brings in less; decrease in demand: units sold at a discount, so revenue per unit sold falls",
+            "requires": [
+              "cuts its price",
+              "equals the price",
+              "brings in less",
+              "decrease in demand",
+              "discount",
+              "per unit sold falls"
+            ],
+            "forbids": [
+              "increase in demand",
+              "average cost"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sales-revenue-same",
+          "prompt": "From one year to the next, a firm's sales volume rises by 8% and its total revenue also rises by 8%. What can you conclude?",
+          "hint": "Think about what TR ÷ quantity sold measures.",
+          "options": [
+            {
+              "text": "its average revenue stayed the same",
+              "correct": true
+            },
+            {
+              "text": "its average revenue rose by 8%",
+              "correct": false
+            },
+            {
+              "text": "its profit rose by 8%",
+              "correct": false
+            },
+            {
+              "text": "demand for its product is price elastic",
+              "correct": false
+            }
+          ],
+          "explain": "AR = TR ÷ quantity, and both rose by the same percentage, so AR, the average price, is unchanged. Profit needs costs, which aren't given. PED needs a change in price, and the price didn't change.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its average revenue stayed the same"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-escape-room-ar-table",
+          "prompt": "An escape-room business must lower its price to sell more bookings. Its monthly figures are below. Calculate the change in its total revenue when bookings rise from 320 to 400 a month. Use a minus sign for a fall, and give a whole number of dollars.\n\n$\\begin{array}{c|c} \\text{Bookings per month} & \\text{AR (dollars per booking)} \\\\ \\hline 240 & 64 \\\\ 320 & 56 \\\\ 400 & 42 \\\\ 480 & 28 \\end{array}$",
+          "hint": "AR is the price here, so find TR = AR × bookings at each level first.",
+          "answer": {
+            "value": -1120,
+            "tolerance": 0
+          },
+          "explain": "TR at 320 bookings = 56 × 320 = 17,920 dollars; at 400 it is 42 × 400 = 16,800 dollars, a change of −1,120. Sales rose, but every booking now pays less. Charging the extra 80 bookings the old 56 dollars gives +4,480, and counting only their 42 dollars each gives +3,360: both forget the lower price on the first 320.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "42*400 - 56*320",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-haircut-reverse",
+          "prompt": "A barber cuts the price of a haircut from 20 dollars to 18 dollars. He used to sell 450 haircuts a month. How many more haircuts a month must he now sell to keep his total revenue the same? Give a whole number.",
+          "hint": "Find the old TR, then the quantity that gives the same TR at the new price.",
+          "answer": {
+            "value": 50,
+            "tolerance": 0
+          },
+          "explain": "Old TR = 20 × 450 = 9,000 dollars. At 18 dollars he needs 9,000 ÷ 18 = 500 haircuts, so 50 more. Matching the 10% price cut with 10% more haircuts (45 more) leaves him short: 18 × 495 = 8,910 dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20*450/18 - 450",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "profit",
+      "heading": "Profit and profit maximisation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A furniture workshop could make 60 tables a week and take in the most money. But each extra table needs more wood and overtime pay. The most revenue is not always the most profit."
+        },
+        {
+          "type": "definition",
+          "term": "profit maximisation",
+          "statement": "Producing the output at which total revenue minus total cost is as large as possible, so the firm earns the highest profit it can.",
+          "plain": "Choosing the output that leaves the most money after all costs are paid."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Profit} = \\text{TR} - \\text{TC} \\quad (\\text{TR: total revenue; TC: total cost; a negative result is a loss})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "TC includes fixed costs, such as rent, which are paid at every output, and variable costs, such as wood, which rise with output ({{lesson:3.6.1}}). The workshop sells every table at 140 dollars. Its weekly costs:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{Output (tables per week)} & \\text{TC (dollars)} \\\\ \\hline 10 & 1{,}650 \\\\ 20 & 2{,}400 \\\\ 30 & 3{,}245 \\\\ 40 & 4{,}380 \\\\ 50 & 5{,}900 \\\\ 60 & 7{,}950 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-workshop-profit",
+          "question": "Use the workshop's table. Each table sells for 140 dollars. Calculate the workshop's highest possible weekly profit. [3]",
+          "steps": [
+            "TR at each output is $140 \\times$ output: 1,400, 2,800, 4,200, 5,600, 7,000 and 8,400 dollars.",
+            "Profit = TR − TC at each output: −250, 400, 955, 1,220, 1,100 and 450 dollars.",
+            "The largest is at 40 tables a week: $5{,}600 - 4{,}380$.",
+            "Revenue is highest at 60 tables, but each extra 10 tables beyond 40 adds more to cost (1,520, then 2,050 dollars) than to revenue (1,400 dollars), so profit falls. Profit maximisation means stopping at 40."
+          ],
+          "answer": "$\\text{Highest weekly profit} = 1{,}220 \\text{ dollars}$",
+          "video": null,
+          "verify": {
+            "kind": "money",
+            "truth": "Max(140*10 - 1650, 140*20 - 2400, 140*30 - 3245, 140*40 - 4380, 140*50 - 5900, 140*60 - 7950)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "If every output gives a loss, the same rule picks the smallest loss. On a Paper 1 diagram of TR and TC curves against output, profit is greatest where TR is furthest above TC, not where the curves cross (there profit is zero)."
+        },
+        {
+          "type": "check",
+          "id": "check-workshop-price-cut",
+          "prompt": "A rival opens nearby, and the workshop must cut its price to 110 dollars a table. Its costs don't change. Using the workshop's table, calculate its highest possible weekly profit now, in dollars, as a whole number.",
+          "hint": "Work out TR at the new price for each output, then subtract TC.",
+          "answer": {
+            "value": 55,
+            "tolerance": 0
+          },
+          "explain": "TR is now 1,100, 2,200, 3,300, 4,400, 5,500 and 6,600 dollars, so profit is −550, −200, 55, 20, −400 and −1,350. The best output is now 30 tables, earning 55 dollars. Staying at 40 tables, the old best output, earns only 20 dollars.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Max(110*10 - 1650, 110*20 - 2400, 110*30 - 3245, 110*40 - 4380, 110*50 - 5900, 110*60 - 7950)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-print-shop-rent",
+          "prompt": "A print shop makes its highest profit when it prints 800 posters a week. Its landlord then raises the rent by 500 dollars a week. Nothing else changes. What happens to the output that maximises its profit this week?",
+          "hint": "Ask whether the rent depends on how many posters are printed.",
+          "options": [
+            {
+              "text": "it stays at 800 posters",
+              "correct": true
+            },
+            {
+              "text": "it falls below 800 posters",
+              "correct": false
+            },
+            {
+              "text": "it rises above 800 posters",
+              "correct": false
+            },
+            {
+              "text": "it drops to zero posters",
+              "correct": false
+            }
+          ],
+          "explain": "Rent is a fixed cost: it adds 500 dollars to TC at every output. Profit falls by 500 dollars at every output, so the output with the largest profit is still 800. Printing nothing wouldn't help this week, as the rent must still be paid.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it stays at 800 posters"
+          }
+        }
+      ]
+    },
+    {
+      "id": "objectives",
+      "heading": "What firms aim for",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three firms open on the same street: a family shoe shop fighting to stay open, a coffee chain opening a branch every month and a repair café set up to cut waste. Each has a different main aim."
+        },
+        {
+          "type": "text",
+          "text": "Profit maximisation. Profit is the reward the owners, the [[entrepreneur|entrepreneurs]], earn for taking the risk of running the firm. It also pays for new machines and branches without borrowing. Most private sector firms aim for high profit."
+        },
+        {
+          "type": "text",
+          "text": "Growth. A growing firm raises its output, sales, number of branches or share of its market. It may accept less profit now, by cutting prices or spending heavily on advertising, to gain lower average costs and more control over its market later."
+        },
+        {
+          "type": "text",
+          "text": "Survival. Staying in business often comes first for a new firm, for many firms in a recession and when a strong rival arrives. In the short run the firm may accept low profit or even a loss. In the long run its revenue, plus any grants or donations, must cover its costs."
+        },
+        {
+          "type": "text",
+          "text": "Social welfare. Some firms aim to improve the well-being of people or the environment: hiring people who struggle to find work, keeping essentials cheap for poor households, or cutting pollution. Many state-owned firms and charity-run businesses put social welfare first. Private firms may take on such aims too, partly to protect their reputation."
+        },
+        {
+          "type": "text",
+          "text": "Aims change and conflict. Many firms move from survival to profit and then to growth as they become established. Growth and social welfare usually cost some profit in the short run, though growth may raise profit in the long run."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-survival",
+          "question": "Explain two reasons why a newly opened firm may have survival as its main objective. [4]",
+          "steps": [
+            "Identify the first reason (1 mark), then develop it with a short chain (1 mark).",
+            "Do the same for a second reason that is a different idea."
+          ],
+          "answer": "One reason is that few customers know about the new firm yet. Its sales are low at first, so its total revenue may not cover its costs, and it must avoid running out of money. A second reason is that established rivals may cut their prices to drive it out of the market. To keep its customers, the new firm has to match those prices, even though this means earning little or no profit for a while.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "few customers know it, low sales, revenue may not cover costs, must not run out of money; rivals cut prices to drive it out, it must match them and earn little or no profit",
+            "requires": [
+              "few customers",
+              "may not cover its costs",
+              "running out of money",
+              "rivals",
+              "cut their prices",
+              "little or no profit"
+            ],
+            "forbids": [
+              "highest profit"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-taxi-plans",
+          "prompt": "A taxi firm's owners want to add as many taxis as possible next year, while keeping its profit at 50 thousand dollars or more. Which plan should it choose? (TR and TC in thousand dollars per year.)\n\n$\\begin{array}{l|c|c|c} \\text{Plan} & \\text{Extra taxis} & \\text{TR} & \\text{TC} \\\\ \\hline \\text{A} & 2 & 410 & 330 \\\\ \\text{B} & 5 & 470 & 405 \\\\ \\text{C} & 8 & 560 & 515 \\\\ \\text{D} & 10 & 548 & 520 \\end{array}$",
+          "hint": "Work out each plan's profit, then compare only the plans that meet the owners' condition.",
+          "options": [
+            {
+              "text": "plan A",
+              "correct": false
+            },
+            {
+              "text": "plan B",
+              "correct": true
+            },
+            {
+              "text": "plan C",
+              "correct": false
+            },
+            {
+              "text": "plan D",
+              "correct": false
+            }
+          ],
+          "explain": "Profits are A 80, B 65, C 45 and D 28 thousand dollars. Only A and B keep profit at 50 thousand or more, and B adds more taxis. D adds the most taxis and C has the highest revenue, but both fall below the profit floor. A gives the highest profit but the least growth.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plan B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rival-survival",
+          "prompt": "For which firm is survival most likely to become the main objective?",
+          "hint": "Ask which firm is most at risk of losing its customers.",
+          "options": [
+            {
+              "text": "a café whose new neighbour, a large chain, charges lower prices",
+              "correct": true
+            },
+            {
+              "text": "a café whose costs have been lower than its rivals' for years",
+              "correct": false
+            },
+            {
+              "text": "a café that has just signed a five-year deal to supply an office",
+              "correct": false
+            },
+            {
+              "text": "a café that has just bought its only nearby competitor",
+              "correct": false
+            }
+          ],
+          "explain": "A big rival charging less can take the café's customers, so staying open comes first. Lower costs than rivals, a guaranteed customer and fewer competitors all make closing less likely, so those cafés can aim for profit or growth.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a café whose new neighbour, a large chain, charges lower prices"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-growth-price-cut",
+          "prompt": "A clothing firm switches its aim from profit maximisation to growth. It cuts all its prices by 10%, and the number of items it sells rises by 6%. Calculate the percentage change in its total revenue, to 1 decimal place. Use a minus sign for a fall.",
+          "hint": "Multiply the new price and the new quantity as fractions of the old ones.",
+          "answer": {
+            "value": -4.6,
+            "tolerance": 0
+          },
+          "explain": "New TR = 0.9 × 1.06 = 0.954 of the old TR, a fall of 4.6%. Adding the percentages (6 − 10) gives −4%, which leaves out the price cut on the extra items (10% of 6% is 0.6%). Sales grew, but revenue fell.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((100 - 10)*(100 + 6) - 100*100)/100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "discuss",
+      "heading": "Discuss and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 2 can ask you to discuss a firm's objectives. The 6-mark Section A Discuss is point-marked, up to 4 marks for one side, so both sides are needed; in a Section B part (d), Level 3 needs both sides developed with clear analysis, and ending with what the answer depends on shows the uncertainties it rewards."
+        },
+        {
+          "type": "text",
+          "text": "A social welfare aim. For the firm surviving: customers who will pay more to support the aim, loyal workers, a good reputation, grants or donations. Against: higher costs, low prices for poor customers, little profit to reinvest, rivals that undercut it."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. Whether customers will pay for the aim, how much the aim adds to costs, how close the competition is, whether outside funding lasts, and the state of the economy."
+        },
+        {
+          "type": "check",
+          "id": "check-grant-price-rise",
+          "prompt": "A café run by a charity trains young people who have been out of work. Its yearly figures are below. Next year the grant stops. It will sell the same quantity, and its costs won't change. By what percentage must it raise its prices to cover its total cost? Give your answer to 1 decimal place.\n\n$\\begin{array}{l|c} \\text{Item} & \\text{Dollars per year} \\\\ \\hline \\text{TR from sales} & 380{,}000 \\\\ \\text{TC} & 412{,}000 \\\\ \\text{Grant} & 40{,}000 \\end{array}$",
+          "hint": "Find the gap between TC and TR from sales, then express it as a percentage of TR.",
+          "answer": {
+            "value": 8.4,
+            "tolerance": 0
+          },
+          "explain": "TR must rise from 380,000 to 412,000 dollars, by 32,000. With the same quantity sold, TR rises by the same percentage as price: 32,000 ÷ 380,000 × 100 = 8.4%. Using the whole grant (40,000 ÷ 380,000) gives 10.5%; dividing by TC (32,000 ÷ 412,000) gives 7.8%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(412000 - 380000)/380000*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-discuss-social-welfare",
+          "question": "Discuss whether or not a firm whose main objective is social welfare can survive in the long run. [6]",
+          "steps": [
+            "Plan. For: customers who pay more, loyal workers, grants. Against: higher costs, low prices, little profit, cheaper rivals. Judgement: the conditions.",
+            "Write each side as linked chains, then finish with a judgement that names what the answer depends on."
+          ],
+          "answer": "Case for (analysis). Some consumers will pay a higher price to support a firm that trains unemployed people or protects the environment, so demand is less price elastic and revenue holds up. Its reputation keeps workers loyal, so it spends less on recruiting and training. Grants or donations can fill any gap between revenue and costs.\n\nCase against (analysis). Social aims usually raise costs, such as paying above the market wage. If the firm also keeps prices low for poor customers, its total revenue is lower, so its profit is small or negative. It then cannot build reserves or invest, and banks may refuse to lend to it. If rivals sell similar products more cheaply, customers switch.\n\nJudgement (evaluation). It depends on whether customers will pay for the social aim, how much the aim adds to costs and how strong the competition is. A firm that relies on a grant is at risk if the grant stops, and survival is harder in a recession, when buyers look for the cheapest option.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "for: customers pay more, less price elastic demand, loyal workers, grants; against: higher costs, low prices cut revenue and profit, no reserves or loans, cheaper rivals; judgement: depends on willingness to pay, extra costs, competition, grants, recession",
+            "requires": [
+              "Case for (analysis)",
+              "higher price",
+              "less price elastic",
+              "grants",
+              "Case against (analysis)",
+              "raise costs",
+              "total revenue is lower",
+              "cannot build reserves",
+              "more cheaply",
+              "Judgement (evaluation)",
+              "depends on",
+              "recession"
+            ],
+            "forbids": [
+              "always survive",
+              "can never survive"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{TR} = \\text{P} \\times \\text{Q}, \\quad \\text{AR} = \\text{TR} \\div \\text{Q} \\quad (\\text{P: price; Q: quantity sold; AR} = \\text{P when every unit sells at one price})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{Profit} = \\text{TR} - \\text{TC} \\quad (\\text{TR: total revenue; TC: total cost; a negative result is a loss})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Profit maximisation: produce the output where TR − TC is largest (or the loss smallest). This is often not the output with the highest revenue or sales."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sales and revenue: at a fixed price, TR changes by the same percentage as the quantity sold. If a firm cuts its price to sell more, TR can rise or fall: compare P × Q before and after, never add the percentages."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Objectives: profit maximisation, growth, survival and social welfare. Growth and social welfare often cost profit in the short run; survival often comes first for a new firm, in a recession or against a strong rival."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling revenue profit. TR is the money from sales before any costs are paid; profit is TR − TC.",
+    "Dividing the wrong way round. AR is TR ÷ quantity sold; quantity ÷ TR, or price ÷ quantity, gives a meaningless number.",
+    "Averaging two prices to find AR when different numbers of units sold at each. Divide the total TR by the total quantity.",
+    "Picking the output with the highest revenue as the one that maximises profit. Subtract TC at every output and choose the largest gap.",
+    "Adding percentages: a 10% price cut with 10% more sales does not leave TR unchanged. Multiply instead: 0.9 × 1.1 = 0.99, a 1% fall."
+  ],
+  "examTips": [
+    "State or Define (2 marks): the November 2023 mark scheme for how average revenue is calculated gave one mark for total revenue and one for dividing by the quantity sold. Give both parts of the formula in words.",
+    "Identify two objectives (2 marks): the June 2023 mark scheme accepted profit (maximisation), growth or high sales, market share and survival, and allowed social welfare. Name two different ones.",
+    "Calculate: write the formula with the numbers in it (TR = 18 × 500), then the answer with its unit, such as dollars.",
+    "Discuss: a 6-mark Section A Discuss is point-marked (up to 4 marks for one side). In a Section B part (d), Level 3 needs both sides developed with clear analysis; ending with what the answer depends on, such as whether customers will pay more for the firm's aim, shows the uncertainties Level 3 rewards."
+  ],
+  "readingMinutes": 29
+}

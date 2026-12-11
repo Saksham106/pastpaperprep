@@ -139,6 +139,16 @@ describe("course notes wiring (spec section 11), gated by visibility", () => {
     expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseBiologyNotesHref).toBe("/revision-notes/igcse-biology-0610");
   });
 
+  it("/cambridge-igcse hub links the Economics 0455 notes only when that course is visible", () => {
+    const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
+    try {
+      expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseEconomicsNotesHref).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(find(CambridgeIgcsePage(), QualificationHub)[0].props.igcseEconomicsNotesHref).toBe("/revision-notes/igcse-economics-0455");
+  });
+
   it("/cambridge-igcse hub links the Computer Science 0478 notes only when that course is visible", () => {
     const restore = setCoursePublishedForTests(false, "igcse-computer-science-0478");
     try {

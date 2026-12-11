@@ -13,11 +13,12 @@ import igcseCoordinatedSciences0654Json from "@/content/notes/igcse-coordinated-
 import igcseBiology0610Json from "@/content/notes/igcse-biology-0610/course.json";
 import igcseAdditionalMaths0606Json from "@/content/notes/igcse-additional-maths-0606/course.json";
 import igcseComputerScience0478Json from "@/content/notes/igcse-computer-science-0478/course.json";
+import igcseEconomics0455Json from "@/content/notes/igcse-economics-0455/course.json";
 import igcseMaths0580Json from "@/content/notes/igcse-maths-0580/course.json";
 import igcsePhysics0625Json from "@/content/notes/igcse-physics-0625/course.json";
 
 /** Every course's slug and publish flag (the JSON objects themselves, so tests can flip `published`). */
-export const COURSE_FLAGS: readonly { slug: string; published: boolean }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json, ibBusinessManagementJson, igcseAdditionalMaths0606Json, igcseCoordinatedSciences0654Json, igcseComputerScience0478Json];
+export const COURSE_FLAGS: readonly { slug: string; published: boolean }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json, ibBusinessManagementJson, igcseAdditionalMaths0606Json, igcseCoordinatedSciences0654Json, igcseComputerScience0478Json, igcseEconomics0455Json];
 
 /** The IB Maths AA notes, linked from the footer and the IB hub. */
 export const NOTES_INDEX_HREF = `/revision-notes/${ibMathAaJson.slug}`;
@@ -59,6 +60,9 @@ export const IGCSE_ADDITIONAL_MATHS_NOTES_HREF = `/revision-notes/${igcseAdditio
 export const IGCSE_COORDINATED_SCIENCES_NOTES_HREF = `/revision-notes/${igcseCoordinatedSciences0654Json.slug}`;
 /** The IGCSE Computer Science 0478 notes, linked from the footer and the Cambridge IGCSE hub. */
 export const IGCSE_COMPUTER_SCIENCE_NOTES_HREF = `/revision-notes/${igcseComputerScience0478Json.slug}`;
+
+/** The IGCSE Economics 0455 notes, linked from the footer and the Cambridge IGCSE hub. */
+export const IGCSE_ECONOMICS_NOTES_HREF = `/revision-notes/${igcseEconomics0455Json.slug}`;
 
 /** The notes home: every subject, with notes that are out linked and the rest marked coming soon. */
 export const NOTES_HOME_HREF = "/revision-notes";
@@ -110,10 +114,13 @@ export const igcseCoordinatedSciencesNotesVisible = (): boolean => courseNotesVi
 /** True once the IGCSE Computer Science 0478 course is visible (the footer and Cambridge IGCSE hub link to it). */
 export const igcseComputerScienceNotesVisible = (): boolean => courseNotesVisible(igcseComputerScience0478Json.slug);
 
+/** True once the IGCSE Economics 0455 course is visible (the footer and Cambridge IGCSE hub link to it). */
+export const igcseEconomicsNotesVisible = (): boolean => courseNotesVisible(igcseEconomics0455Json.slug);
+
 /** The header's Notes link: shown once any course is visible. */
 export const notesNavVisible = (): boolean => COURSE_FLAGS.some((course) => isVisibleWhen(course.published));
 
-const COURSE_BANKS: readonly { slug: string; published: boolean; banks: Record<string, string> }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json, ibBusinessManagementJson, igcseAdditionalMaths0606Json, igcseCoordinatedSciences0654Json, igcseComputerScience0478Json];
+const COURSE_BANKS: readonly { slug: string; published: boolean; banks: Record<string, string> }[] = [ibMathAaJson, igcseMaths0580Json, ibChemistryJson, ibPhysicsJson, ibMathAiJson, igcsePhysics0625Json, ibBiologyJson, ibEconomicsJson, ibComputerScienceJson, igcseChemistry0620Json, igcseBiology0610Json, ibBusinessManagementJson, igcseAdditionalMaths0606Json, igcseCoordinatedSciences0654Json, igcseComputerScience0478Json, igcseEconomics0455Json];
 
 /** The visible notes course for a bank (`/revision-notes/<course>`), or null. Light: reads course.json only. */
 export const notesHrefForBank = (bankSlug: string): string | null => {
