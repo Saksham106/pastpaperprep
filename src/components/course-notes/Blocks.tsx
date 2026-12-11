@@ -117,7 +117,7 @@ export function Blocks({ blocks, glossary, lessonHref, figures = {}, extensionOn
         return <CalculatorSteps steps={Object.fromEntries(Object.entries(steps).map(([id, list]) => [id, list.map((s, i) => inline(s, i))]))} />;
       }
       case "code":
-        return <CodeBlock python={block.python} java={block.java} sql={block.sql} caption={block.caption ? inline(block.caption) : undefined} />;
+        return <CodeBlock pseudocode={block.pseudocode} python={block.python} java={block.java} sql={block.sql} numbered={block.numbered} caption={block.caption ? inline(block.caption) : undefined} />;
       case "hlNote":
         return (
           <aside className={`${styles.side} ${styles.sideHl}`} data-hl-note>

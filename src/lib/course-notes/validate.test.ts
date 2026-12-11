@@ -262,6 +262,23 @@ describe("verify blocks", () => {
     expect(withBlocks({ type: "code", id: "code-one", python: "x = 1" } as Block)).toEqual([expect.stringContaining("python and java together")]);
     expect(withBlocks({ type: "code", id: "code-two", python: "", java: "int x;" } as Block)).toEqual([expect.stringContaining("python is empty")]);
     expect(withBlocks({ type: "code", id: "code-three", python: "if x:\n\ty = 1", java: "int x;" } as Block)).toEqual([expect.stringContaining("tab characters")]);
+    // Cambridge pseudocode (0478): alone or with a Python version, never with Java; extras come in matching pairs.
+    const pseudo = { type: "code", id: "code-ps", pseudocode: "INPUT N\nOUTPUT N * 2" } as Block;
+    const both = { type: "code", id: "code-pp", pseudocode: "INPUT N\nOUTPUT N * 2", python: "n = int(input())\nprint(n * 2)" } as Block;
+    expect(withBlocks(pseudo, example({ kind: "output", truth: "code-ps", input: "6", setup: "DECLARE N : INTEGER", pseudocode: "OUTPUT 1" }))).toEqual([]);
+    expect(withBlocks(both, example({ kind: "output", truth: "code-pp", input: "6", pseudocode: "OUTPUT 1", python: "print(1)", setup: "X ← 1", pythonSetup: "x = 1" }))).toEqual([]);
+    expect(withBlocks(pseudo, example({ kind: "output", truth: "code-ps", java: "x" }))).toEqual([expect.stringContaining("not java")]);
+    expect(withBlocks(pseudo, example({ kind: "output", truth: "code-ps", python: "print(1)" }))).toEqual([expect.stringContaining("with a python version")]);
+    expect(withBlocks(both, example({ kind: "output", truth: "code-pp", pseudocode: "OUTPUT 1" }))).toEqual([expect.stringContaining("both versions (pseudocode and python)")]);
+    expect(withBlocks(both, example({ kind: "output", truth: "code-pp", setup: "X ← 1" }))).toEqual([expect.stringContaining("setup and pythonSetup")]);
+    expect(withBlocks(code, example({ kind: "output", truth: "code-sum", input: "3" }))).toEqual([expect.stringContaining("are for pseudocode blocks")]);
+    expect(withBlocks(pseudo, example({ kind: "output", truth: "code-ps", input: " " }))).toEqual([expect.stringContaining("input must be non-empty text")]);
+    expect(withBlocks(pseudo, both, example({ kind: "output", truth: "code-pp", uses: ["code-ps"] }))).toEqual([expect.stringContaining("same kind")]);
+    expect(withBlocks({ type: "code", id: "code-pj", pseudocode: "OUTPUT 1", java: "int x;" } as Block)).toEqual([expect.stringContaining("pseudocode alone or with python")]);
+    expect(withBlocks({ type: "code", id: "code-n1", pseudocode: "OUTPUT 1", numbered: true } as Block)).toEqual([]);
+    expect(withBlocks({ type: "code", id: "code-n2", pseudocode: "OUTPUT 1", numbered: "yes" } as unknown as Block)).toEqual([expect.stringContaining("numbered is true")]);
+    expect(withBlocks({ ...code, id: "code-n3", numbered: true } as Block)).toEqual([expect.stringContaining("numbered is true")]);
+    expect(withBlocks({ type: "code", id: "code-n4", pseudocode: "OUTPUT 1", numberd: true } as unknown as Block)).toEqual([expect.stringContaining("unknown field numberd")]);
     expect(withBlock(example({ kind: "base", truth: "11*16 + 6", base: 16 }))).toEqual([]);
     expect(withBlock(example({ kind: "base", truth: "6", base: 3 }))).toEqual([expect.stringContaining("must be 2, 8, 10 or 16")]);
     expect(withBlock(example({ kind: "base", truth: "6", base: 16, bits: 8 }))).toEqual([expect.stringContaining("base 2 only")]);

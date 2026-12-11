@@ -223,6 +223,71 @@ def test_java_runs_when_a_jdk_is_installed():
     assert cs_run.tokens(out("code-walk", uses=["code-node", "code-chain"])["java"]) == ["3", "2", "1"]
 
 
+# ------------------------------------------------------------------------------------------------ Cambridge pseudocode (0478)
+
+PSEUDO = {"sections": [{"blocks": [
+    {"type": "code", "id": "p-max", "pseudocode": "FUNCTION Bigger(A : INTEGER, B : INTEGER) RETURNS INTEGER\n    IF A > B\n      THEN\n        RETURN A\n    ENDIF\n    RETURN B\nENDFUNCTION",
+     "python": "def bigger(a, b):\n    if a > b:\n        return a\n    return b"},
+    {"type": "code", "id": "p-loop", "pseudocode": "DECLARE Total, Mark : INTEGER\nTotal <- 0\nINPUT Mark\nWHILE Mark <> -1 DO\n    Total <- Total + Mark\n    INPUT Mark\nENDWHILE\nOUTPUT \"Total: \", Total",
+     "python": "total = 0\nmark = int(input())\nwhile mark != -1:\n    total = total + mark\n    mark = int(input())\nprint(\"Total: \" + str(total))"},
+    {"type": "code", "id": "p-arr", "pseudocode": "Sum <- 0\nFOR I <- 1 TO 4\n    Sum <- Sum + Scores[I]\nNEXT I\nOUTPUT Sum"},
+    {"type": "code", "id": "p-flag", "pseudocode": "OUTPUT 3 > 2", "python": "print(3 > 2)"},
+    {"type": "code", "id": "p-differ", "pseudocode": "OUTPUT 7 / 2", "python": "print(7 // 2)"},
+    {"type": "code", "id": "p-negdiv", "pseudocode": "OUTPUT DIV(-7, 2), \" \", MOD(-7, 2)", "python": "print(-7 // 2, -7 % 2)"},
+]}]}
+
+
+def pout(truth, **extra):
+    return cs_run.output(PSEUDO, {"kind": "output", "truth": truth, **extra})
+
+
+def test_pseudocode_runs_with_input_and_python_agrees():
+    outputs = pout("p-loop", input="12\n30\n-1")
+    assert outputs["pseudocode"] == "Total: 42\n" and outputs["python"] == "Total: 42\n"
+    vk.check({"kind": "output", "truth": "p-loop"}, "It prints Total: 42", outputs=outputs, mode="example")
+
+
+def test_pseudocode_extra_lines_setup_and_uses():
+    assert pout("p-max", pseudocode="OUTPUT Bigger(3, 9)", python="print(bigger(3, 9))")["pseudocode"].strip() == "9"
+    setup = "DECLARE Scores : ARRAY[1:4] OF INTEGER\nScores[1] <- 5\nScores[2] <- 8\nScores[3] <- 1\nScores[4] <- 6"
+    assert pout("p-arr", setup=setup)["pseudocode"].strip() == "20"
+    fails(lambda: pout("p-arr"), ValueError)  # Scores never declared
+
+
+def test_pseudocode_and_python_must_agree():
+    vk.check({"kind": "output", "truth": "p-flag"}, "TRUE", outputs=pout("p-flag"), mode="choice")
+    fails(lambda: vk.check({"kind": "output", "truth": "p-differ"}, "3.5", outputs=pout("p-differ"), mode="choice"), ValueError)
+
+
+def test_negative_div_mod_truncate_and_python_floor_is_caught():
+    # Cambridge DIV discards the fractional part (towards zero); Python's // floors, so a tab using it on a negative fails.
+    assert pout("p-negdiv")["pseudocode"] == "-3 -1\n"
+    fails(lambda: vk.check({"kind": "output", "truth": "p-negdiv"}, "-3 -1", outputs=pout("p-negdiv"), mode="choice"), ValueError)
+
+
+def test_0478_rounding_tabs_agree_on_exact_halves():
+    # ROUND rounds a half up; Python's round() rounds it to even, so the lessons' Python tabs must not use round().
+    import json
+    lessons = Path(__file__).resolve().parents[2] / "src/content/notes/igcse-computer-science-0478/lessons"
+    if not lessons.is_dir():
+        raise Skip("0478 lessons not in this checkout")
+    unit = json.loads((lessons / "8-1-4.json").read_text())
+    for price, grams, want in [("1.25", 1000, "0.13"), ("2.39", 180, "1.33"), ("0.57", 200, None)]:
+        got = cs_run.output(unit, {"kind": "output", "truth": "code-unit-price",
+                                   "setup": f"DECLARE Price : REAL\nDECLARE Grams : INTEGER\nPrice <- {price}\nGrams <- {grams}",
+                                   "pythonSetup": f"price = {price}\ngrams = {grams}"})
+        assert got["pseudocode"] == got["python"], (price, got)
+        assert want is None or got["pseudocode"].strip() == want, (price, got)
+    serves = json.loads((lessons / "7-5.json").read_text())
+    got = cs_run.output(serves, {"kind": "output", "truth": "code-serves", "input": "50\n51\n52\n52\n-1"})  # mean 51.25
+    assert got["pseudocode"] == got["python"] and "51.3" in got["pseudocode"], got
+
+
+def test_pseudocode_selftest():
+    import pseudocode
+    assert pseudocode._selftest() == 0
+
+
 if __name__ == "__main__":
     failed = 0
     tests = [(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]

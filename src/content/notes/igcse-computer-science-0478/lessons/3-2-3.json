@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.2.3",
+  "slug": "sensors",
+  "title": "Sensors",
+  "level": "0478",
+  "topic": 3,
+  "summary": "A [[sensor|sensor]] is an [[input-device|input device]] that measures a physical property, such as temperature or light, and sends the readings to a [[microprocessor|microprocessor]]. Paper 1 asks you to say what data each of the 14 sensors in the syllabus captures, and to pick the most suitable sensor for a system.",
+  "goals": [
+    {
+      "text": "State what a sensor is, and why its readings often pass through an analogue-to-digital converter.",
+      "bullets": [
+        "3.2.3-1"
+      ]
+    },
+    {
+      "text": "Give the type of data each of the 14 sensors captures, from acoustic to temperature.",
+      "bullets": [
+        "3.2.3-1"
+      ]
+    },
+    {
+      "text": "Choose the most suitable sensor for a given situation, telling apart pairs such as humidity and moisture.",
+      "bullets": [
+        "3.2.3-1"
+      ]
+    },
+    {
+      "text": "Work back from a set of readings to the sensor that sent them.",
+      "bullets": [
+        "3.2.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.2",
+    "3.1.1",
+    "3.2.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "types of sensors",
+    "which sensor to use",
+    "humidity vs moisture sensor",
+    "infra-red sensor",
+    "proximity sensor",
+    "accelerometer"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-input-device",
+      "prompt": "A smart speaker has a microphone, a loudspeaker, a memory chip and a ring of coloured lights. Which of these is an input device?",
+      "hint": "Ask which way the data travels for each part: into the computer, out of it, or kept inside it.",
+      "options": [
+        {
+          "text": "the microphone",
+          "correct": true
+        },
+        {
+          "text": "the loudspeaker",
+          "correct": false
+        },
+        {
+          "text": "the memory chip",
+          "correct": false
+        },
+        {
+          "text": "the ring of lights",
+          "correct": false
+        }
+      ],
+      "explain": "The microphone captures sound and passes it in for processing, which makes it an input device. The loudspeaker and the lights are output devices, and the memory chip is storage. Revise it in {{lesson:3.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the microphone"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-analogue",
+      "prompt": "A room warms from 18.0 to 18.1 degrees, passing smoothly through every value in between. What kind of data is this temperature before a computer stores it?",
+      "hint": "Think about whether the value jumps between separate steps or changes with no gaps.",
+      "options": [
+        {
+          "text": "analogue data",
+          "correct": true
+        },
+        {
+          "text": "digital data",
+          "correct": false
+        },
+        {
+          "text": "binary data",
+          "correct": false
+        }
+      ],
+      "explain": "A value that changes smoothly, with no gaps, is analogue. [[digital-data|Digital data]] is made of separate values in binary, which is what the computer stores after conversion. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "analogue data"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-sensor-is",
+      "heading": "What a sensor is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hold a phone to your ear during a call and the screen goes dark, so your cheek can't press buttons. Nobody tapped anything: a [[sensor|sensor]] measured how close your face was."
+        },
+        {
+          "type": "definition",
+          "term": "sensor",
+          "statement": "An input device that measures a physical property, such as temperature, light, pressure or movement, and sends the readings to a microprocessor. It only collects data: it does not make decisions or control anything.",
+          "plain": "It measures and reports. It never decides."
+        },
+        {
+          "type": "text",
+          "text": "A sensor is an [[input-device|input device]], because its data flows into the computer. It takes readings again and again, so the system always has up-to-date data without a person measuring anything."
+        },
+        {
+          "type": "text",
+          "text": "Most physical properties change smoothly, so many sensors give [[analogue-data|analogue data]]. A computer can only process [[digital-data|digital data]], so an analogue-to-digital converter (ADC) turns each reading into binary first."
+        },
+        {
+          "type": "text",
+          "text": "The [[microprocessor|microprocessor]] does the deciding. It compares each reading with a stored value, then it may send a signal to an [[actuator|actuator]], such as a motor. How the three parts work together is taught in {{lesson:6.1}}."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-3-sensor-data-path",
+          "alt": "Flow diagram of four boxes in a row, joined by arrows that point right. Box 1, Sensor: measures a physical property. An arrow labelled analogue data points right to box 2, ADC: converts analogue to digital. An arrow labelled digital data points right to box 3, Microprocessor: compares with a stored value. An arrow labelled signal points right to box 4, Actuator or output device.",
+          "caption": "The path for a sensor that gives analogue readings. The sensor only does the first step; every decision is made by the microprocessor."
+        },
+        {
+          "type": "example",
+          "id": "ex-fridge-sensor-role",
+          "question": "A student writes: \"The temperature sensor in a fridge switches on the cooling when the fridge gets too warm.\" Explain why this is wrong, and describe what happens instead. [4]",
+          "steps": [
+            "The sensor only measures the temperature inside the fridge and sends the readings to the microprocessor.",
+            "An ADC converts each analogue reading to digital data.",
+            "The microprocessor compares every reading with the temperature stored in its memory.",
+            "If the reading is higher, the microprocessor sends a signal to an actuator, which switches the cooling on."
+          ],
+          "answer": "The sensor does not switch anything on: it only measures the temperature inside the fridge and sends the readings to the microprocessor. An ADC converts each analogue reading to digital data. The microprocessor compares every reading with the temperature stored in its memory. If the reading is higher, the microprocessor sends a signal to an actuator, which switches the cooling on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sensor only measures and sends readings; ADC converts to digital; microprocessor compares with stored temperature; signal to actuator switches cooling on",
+            "requires": [
+              "only measures",
+              "sends the readings to the microprocessor",
+              "ADC",
+              "compares every reading with the temperature stored",
+              "signal to an actuator"
+            ],
+            "forbids": [
+              "sensor switches",
+              "sensor decides",
+              "sensor compares"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-adc-step",
+          "prompt": "A bus garage fits a replacement carbon monoxide sensor that sends its readings already as binary numbers. Which part of the sensor → ADC → microprocessor → actuator path is no longer needed?",
+          "hint": "Decide what the ADC's job is, then whether that job is still needed.",
+          "options": [
+            {
+              "text": "the ADC",
+              "correct": true
+            },
+            {
+              "text": "the microprocessor",
+              "correct": false
+            },
+            {
+              "text": "the actuator",
+              "correct": false
+            }
+          ],
+          "explain": "An ADC only converts analogue readings to digital data. These readings are already digital, so there is nothing to convert. The microprocessor is still needed to compare each reading with a stored safe level, and the actuator is still needed to act on its signal, such as switching a fan on.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ADC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sensor-types",
+      "heading": "The 14 sensors and the data they capture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The syllabus lists 14 sensors. Each is named after the data it captures, so learn that first. The use after each one is one example, not the only use."
+        },
+        {
+          "type": "text",
+          "text": "Conditions around a system. These seven measure the air, a liquid or the ground."
+        },
+        {
+          "type": "text",
+          "text": "Temperature sensor. Captures how hot or cold something is. Used in an oven, to keep it at the temperature that was set."
+        },
+        {
+          "type": "text",
+          "text": "Light sensor. Captures how bright the light is (light intensity). Used in a phone, which brightens its screen in sunlight."
+        },
+        {
+          "type": "text",
+          "text": "Acoustic sensor. Captures sound, such as how loud a noise is. Used in a baby monitor, which alerts a parent when the baby cries."
+        },
+        {
+          "type": "text",
+          "text": "Humidity sensor. Captures the amount of water vapour in the air. Used in a bathroom fan, which runs until the air is dry again after a shower."
+        },
+        {
+          "type": "text",
+          "text": "Moisture sensor. Captures the amount of water held in a material such as soil. Used in a garden watering system, which waters only dry soil."
+        },
+        {
+          "type": "text",
+          "text": "Gas sensor. Captures the amount of one particular gas in the air, such as carbon monoxide or carbon dioxide. Used in a carbon monoxide alarm next to a boiler."
+        },
+        {
+          "type": "text",
+          "text": "pH sensor. Captures how acidic or alkaline a liquid or soil is, on the pH scale from 0 to 14. Used to check the water in a swimming pool."
+        },
+        {
+          "type": "text",
+          "text": "Liquids and forces. These three are easy to mix up, so learn exactly what each one measures."
+        },
+        {
+          "type": "text",
+          "text": "Level sensor. Captures how high a liquid, or a solid such as grain, stands inside a container. Used in a car's fuel gauge."
+        },
+        {
+          "type": "text",
+          "text": "Flow sensor. Captures how much liquid or gas moves through a pipe each second (the rate of flow). Used in a petrol pump, which shows how much fuel has gone into the car."
+        },
+        {
+          "type": "text",
+          "text": "Pressure sensor. Captures pressure: the push of a weight, a gas or a liquid on the sensor's surface. Used in a car tyre, so the dashboard can warn of a flat."
+        },
+        {
+          "type": "text",
+          "text": "Movement and position. These four tell a system how something moves or what is near it."
+        },
+        {
+          "type": "text",
+          "text": "Accelerometer. Captures acceleration: a change in the speed or direction of movement. It also senses tilt, which way up something is. Used in a games controller that steers when you tilt it."
+        },
+        {
+          "type": "text",
+          "text": "Infra-red sensor. Captures infra-red radiation, such as the heat given off by a warm body, or whether an infra-red beam is broken or reflected. Used in a television, which receives the button presses sent by an infra-red remote control."
+        },
+        {
+          "type": "text",
+          "text": "Proximity sensor. Captures how close a nearby object is, without touching it. Used in a car's parking system, which beeps faster as the car nears a wall."
+        },
+        {
+          "type": "text",
+          "text": "Magnetic field sensor. Captures the strength of a magnetic field, which changes when a magnet or a large metal object moves nearby. Used in a window alarm: a magnet on the window moves away from the sensor on the frame when the window opens."
+        },
+        {
+          "type": "example",
+          "id": "ex-vertical-farm",
+          "question": "An indoor farm grows lettuces on stacked trays. A pump moves water from a tank, through a pipe, up to the trays. Identify the most suitable sensor for each task. Each sensor must be different. (a) Checking the tank has not run low. (b) Checking the water is not too acidic for the lettuces. (c) Checking that water is moving through the pipe to the trays. [3]",
+          "steps": [
+            "(a) The property is how high the water stands in the tank, so use a level sensor.",
+            "(b) How acidic the water is shows on the pH scale, which a pH sensor captures.",
+            "(c) The property is how much water passes through the pipe each second, so use a flow sensor. A level sensor is already used, and it gives the tank, not the pipe."
+          ],
+          "answer": "(a) Tank running low: level sensor. (b) Acidity of the water: pH sensor. (c) Water moving to the trays: flow sensor.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) level sensor; (b) pH sensor; (c) flow sensor",
+            "requires": [
+              "low: level sensor",
+              "water: pH sensor",
+              "trays: flow sensor"
+            ],
+            "forbids": [
+              "low: flow sensor",
+              "trays: level sensor"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drip-reverse",
+          "prompt": "A hospital drip sends medicine from a bag into a patient through a thin tube. One sensor on the tube sends these readings, in millilitres per minute: 2.0, 2.0, 1.5, 0.0. Which sensor sent them?",
+          "hint": "Use the unit: decide what property the readings describe, then match the property to a sensor.",
+          "options": [
+            {
+              "text": "flow sensor",
+              "correct": true
+            },
+            {
+              "text": "level sensor",
+              "correct": false
+            },
+            {
+              "text": "pressure sensor",
+              "correct": false
+            },
+            {
+              "text": "moisture sensor",
+              "correct": false
+            }
+          ],
+          "explain": "Millilitres per minute is an amount passing each minute, a rate of flow, so a flow sensor sent them; 0.0 means the medicine has stopped moving. A level sensor gives how high the medicine stands in the bag, not an amount per minute. A pressure sensor gives the pressure of the medicine in the tube, and a moisture sensor the water held in a material.",
+          "verify": {
+            "kind": "choice",
+            "truth": "flow sensor"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lift-reading",
+          "prompt": "A sensor is fixed inside a lift. Its readings stay the same while the lift is parked and while it moves at a steady speed. They change only as the lift speeds up or slows down. Which sensor is it?",
+          "hint": "Ask what is different about the moments when the readings change, then which sensor captures that.",
+          "options": [
+            {
+              "text": "accelerometer",
+              "correct": true
+            },
+            {
+              "text": "proximity sensor",
+              "correct": false
+            },
+            {
+              "text": "magnetic field sensor",
+              "correct": false
+            }
+          ],
+          "explain": "The readings change only when the speed changes, and a change in speed is acceleration, so it is an accelerometer. A proximity sensor gives how close a nearby object is, and the lift's walls stay the same distance away. A magnetic field sensor's reading would change as the lift passed magnets or metal, even at a steady speed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "accelerometer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing the most suitable sensor",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A question describes a system and asks for the most suitable sensor. Work it out in two steps, so you don't grab the first sensor that sounds right."
+        },
+        {
+          "type": "text",
+          "text": "1. Name the property that changes in the situation: heat, water vapour, distance, sound and so on."
+        },
+        {
+          "type": "text",
+          "text": "2. Pick the sensor that measures that property directly, not one that measures something linked to it. If each sensor must be different, check that no two answers repeat."
+        },
+        {
+          "type": "text",
+          "text": "Some pairs are easy to confuse, so check what exactly changes."
+        },
+        {
+          "type": "text",
+          "text": "Humidity or moisture. Humidity is water vapour in the air. Moisture is water held in a material such as soil, cloth or wood."
+        },
+        {
+          "type": "text",
+          "text": "Level or flow. A level sensor gives how full a container is. A flow sensor gives how much liquid or gas passes along a pipe each second."
+        },
+        {
+          "type": "text",
+          "text": "Light or infra-red. A light sensor gives how bright visible light is. An infra-red sensor responds to infra-red radiation, such as heat from a warm body."
+        },
+        {
+          "type": "example",
+          "id": "ex-vaccine-box",
+          "question": "A company sends vaccines in insulated boxes. Each box records data during the journey. It must show whether the vaccines got too warm and whether the box was dropped. Identify two sensors the box needs, and give the data each one captures. [4]",
+          "steps": [
+            "Too warm: the property is how hot or cold it is inside the box, so identify a temperature sensor.",
+            "Its data: how hot or cold it is inside the box.",
+            "Dropped: a fall is a sudden change of speed and then a sharp stop, so identify an accelerometer.",
+            "Its data: changes in the speed and direction of movement."
+          ],
+          "answer": "A temperature sensor is needed. It captures how hot or cold it is inside the box, so the readings show whether the vaccines got too warm. An accelerometer is needed. It captures changes in the speed and direction of movement, so a sudden sharp change in its readings shows that the box was dropped.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temperature sensor: how hot or cold; accelerometer: changes in speed and direction of movement",
+            "requires": [
+              "temperature sensor",
+              "how hot or cold",
+              "accelerometer",
+              [
+                "changes in the speed",
+                "change in speed",
+                "acceleration"
+              ]
+            ],
+            "forbids": [
+              "sensor decides"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-archive-pair",
+          "prompt": "A museum archive needs two warnings: one when the air in its map room gets too damp, and one when water from a leak soaks into the plaster of a basement wall. Which pair of sensors is most suitable?",
+          "hint": "For each warning, name exactly where the water is, then match each to a sensor.",
+          "options": [
+            {
+              "text": "humidity sensor for the air, moisture sensor for the wall",
+              "correct": true
+            },
+            {
+              "text": "moisture sensor for the air, humidity sensor for the wall",
+              "correct": false
+            },
+            {
+              "text": "humidity sensor for the air, humidity sensor for the wall",
+              "correct": false
+            },
+            {
+              "text": "moisture sensor for the air, moisture sensor for the wall",
+              "correct": false
+            }
+          ],
+          "explain": "Damp air holds water vapour, which a humidity sensor captures. Water soaked into plaster is held in a material, which a moisture sensor captures. Swapping them is the classic slip: a humidity sensor on the wall would only measure the air next to it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "humidity sensor for the air, moisture sensor for the wall"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-town-water",
+          "prompt": "A water company must know how much water a town is using at each moment of the day. Engineers can fit one sensor in the reservoir or one in the main pipe that carries water to the town. Which choice is most suitable?",
+          "hint": "Name the property the company wants, then find the sensor that measures that property directly.",
+          "options": [
+            {
+              "text": "a flow sensor in the pipe",
+              "correct": true
+            },
+            {
+              "text": "a level sensor in the reservoir",
+              "correct": false
+            },
+            {
+              "text": "a pressure sensor in the pipe",
+              "correct": false
+            }
+          ],
+          "explain": "Water used at each moment is a rate, how much water passes to the town each second, so a flow sensor in the pipe measures it directly. The reservoir's level also changes with rain and evaporation, so it can't give the town's use on its own. A pressure sensor gives the water's pressure in the pipe, not an amount per second.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a flow sensor in the pipe"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Two sensors for one job. Some questions ask for two different sensors that could each do the same job. List every property that changes when the event happens, then give the sensor that measures each one."
+        },
+        {
+          "type": "example",
+          "id": "ex-car-seat-two-sensors",
+          "question": "A car warns the driver, as they lock it, if a child has been left in a back seat. Identify two different sensors that could each detect a child in the seat, and give the data each one captures. [4]",
+          "steps": [
+            "List what changes when a child sits there: a weight presses down on the seat cushion, and a warm body gives off heat.",
+            "Weight on the cushion: identify a pressure sensor in the seat. Its data: the pressure of the child's weight on the seat.",
+            "Heat from a warm body: identify an infra-red sensor in the roof above the seat. Its data: the infra-red radiation given off by the child's body.",
+            "An acoustic sensor is a weaker choice: a sleeping child makes no sound."
+          ],
+          "answer": "A pressure sensor in the seat cushion captures the pressure of the child's weight on the seat. An infra-red sensor above the seat captures the infra-red radiation (heat) given off by the child's warm body.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pressure sensor: pressure of the child's weight on the seat; infra-red sensor: infra-red radiation (heat) given off by the child's body",
+            "requires": [
+              "pressure sensor",
+              [
+                "presses",
+                "weight"
+              ],
+              "infra-red sensor",
+              [
+                "infra-red radiation",
+                "heat"
+              ]
+            ],
+            "forbids": [
+              "sensor decides",
+              "acoustic sensor captures"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A sensor is an input device that measures a physical property and sends the readings to a microprocessor. It never compares or decides: the microprocessor compares each reading with a stored value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To choose a sensor, name the property that changes in the situation, then pick the sensor that measures that property directly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Conditions: temperature (how hot or cold), light (brightness), acoustic (sound), humidity (water vapour in the air), moisture (water in a material such as soil), gas (amount of one gas in the air), pH (how acidic or alkaline)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Liquids and forces: level (how high a liquid or solid stands in a container), flow (how much liquid or gas moves through a pipe each second), pressure (the push of a weight, gas or liquid on the sensor's surface)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Movement and position: accelerometer (changes in speed or direction, and tilt), infra-red (infra-red radiation such as body heat, or a broken beam), proximity (how close a nearby object is), magnetic field (the strength of a magnetic field, which changes when a magnet or large metal object moves nearby)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A sensor that gives analogue readings needs an analogue-to-digital converter (ADC), because the microprocessor can only process digital data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the sensor decides, compares or switches something on. The sensor only measures and sends readings; the microprocessor compares them with stored values and sends a signal to an actuator.",
+    "Mixing up humidity and moisture. Humidity is water vapour in the air; moisture is water held in soil or another material.",
+    "Choosing a sensor that measures something linked to the property, not the property itself. Name the property that changes first, then the sensor that measures exactly that.",
+    "Giving the same sensor for two tasks when the question asks for a different one each time. Check your answers are all different before you move on.",
+    "Calling a sensor an output device because it is part of a control system. Its readings travel into the computer, which makes it an input device; the actuator is the output."
+  ],
+  "examTips": [
+    "\"Identify\" a sensor (Paper 1): give its name, such as \"humidity sensor\", using the names in the syllabus list. A description is not needed unless the question asks for one.",
+    "\"Identify\" a sensor and \"give\" its use or data (Paper 1): name the sensor, then say what it captures in this system, such as \"an acoustic sensor captures the sound of breaking glass\".",
+    "Read the whole situation before you choose. Words such as \"in the air\", \"through the pipe\" or \"how close\" point to the property, and the property points to the sensor."
+  ],
+  "readingMinutes": 23
+}

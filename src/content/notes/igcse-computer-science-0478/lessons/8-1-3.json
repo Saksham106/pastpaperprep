@@ -1,0 +1,703 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.3",
+  "slug": "iteration-for-while-repeat-loops",
+  "title": "Iteration: FOR, WHILE and REPEAT loops",
+  "level": "0478",
+  "topic": 8,
+  "summary": "[[iteration|Iteration]] means repeating statements in a loop. [[pseudocode|Pseudocode]] has three loops: FOR … NEXT repeats a set number of times, WHILE tests its condition before each pass, and REPEAT … UNTIL tests it after each pass. Paper 2 asks you to choose, write, trace and correct all three.",
+  "goals": [
+    {
+      "text": "Write and trace a [[count-controlled-loop|count-controlled loop]] (FOR … NEXT), including loops with STEP.",
+      "bullets": [
+        "8.1.3-1"
+      ]
+    },
+    {
+      "text": "Write and trace a [[pre-condition-loop|pre-condition loop]] (WHILE … DO … ENDWHILE), including one that runs zero times or stops at a [[rogue-value|rogue value]].",
+      "bullets": [
+        "8.1.3-1"
+      ]
+    },
+    {
+      "text": "Write, trace and correct a [[post-condition-loop|post-condition loop]] (REPEAT … UNTIL) that validates an input.",
+      "bullets": [
+        "8.1.3-1"
+      ]
+    },
+    {
+      "text": "Choose the right loop for a task, explain the choice, and rewrite a FOR loop as a WHILE or REPEAT loop.",
+      "bullets": [
+        "8.1.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.7",
+    "8.1.1",
+    "8.1.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "for loop pseudocode",
+    "while loop",
+    "repeat until loop",
+    "count controlled loop",
+    "pre-condition and post-condition loops",
+    "loops in python and pseudocode"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-condition",
+      "prompt": "`Tries` holds 3. Which of these conditions is TRUE?",
+      "hint": "Ask whether each operator includes the case where the two values are equal.",
+      "options": [
+        {
+          "text": "Tries <= 3",
+          "correct": true
+        },
+        {
+          "text": "Tries < 3",
+          "correct": false
+        },
+        {
+          "text": "Tries > 3",
+          "correct": false
+        },
+        {
+          "text": "Tries <> 3",
+          "correct": false
+        }
+      ],
+      "explain": "`<=` means less than or equal to, and 3 equals 3, so `Tries <= 3` is TRUE. `Tries < 3` is FALSE, because 3 isn't less than itself; `>` and `<>` (not equal) are FALSE too. Revise it in {{lesson:8.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Tries <= 3"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-counting",
+      "prompt": "A loop runs `Count ← Count + 1` and `Total ← Total + Mark` once for each mark. Both start at 0, and the marks are 6, 9 and 4. What does `Count` hold at the end?",
+      "hint": "Decide which one adds 1 each time and which one adds the mark.",
+      "answer": {
+        "value": 3,
+        "tolerance": 0
+      },
+      "explain": "`Count` goes up by 1 for each mark, so it ends at 3. `Total` adds the marks themselves, $6 + 9 + 4 = 19$. Revise it in {{lesson:7.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1 + 1 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "for-loops",
+      "heading": "Count-controlled loops: FOR … NEXT",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A PE teacher's app shows the distance after each of 5 laps. Five OUTPUT statements would work, but a loop writes the statement once and repeats it."
+        },
+        {
+          "type": "definition",
+          "term": "iteration",
+          "statement": "Repeating a set of statements in a loop. Each repeat is one pass. Pseudocode has three kinds of loop: count-controlled (FOR … NEXT), pre-condition (WHILE … DO … ENDWHILE) and post-condition (REPEAT … UNTIL).",
+          "plain": "Doing the same steps again and again with a loop."
+        },
+        {
+          "type": "text",
+          "text": "Programs are built from sequence, selection ({{lesson:8.1.2}}) and [[iteration|iteration]]. This lesson takes the three loops in turn, then shows how to choose one."
+        },
+        {
+          "type": "definition",
+          "term": "count-controlled loop",
+          "statement": "A loop that repeats its statements a set number of times, fixed before the loop starts. A loop [[variable|variable]] takes a new value on each pass. In pseudocode it is FOR … TO … NEXT.",
+          "plain": "A loop that runs a known number of times."
+        },
+        {
+          "type": "text",
+          "text": "In a [[count-controlled-loop|count-controlled loop]] such as `FOR Lap ← 1 TO 5`, the loop variable `Lap` takes the values 1, 2, 3, 4 and 5 in turn, and the body runs once for each, so the end value is included. `NEXT Lap` ends the body and names the loop variable, which must be an INTEGER."
+        },
+        {
+          "type": "text",
+          "text": "STEP. `FOR Seat ← 2 TO 10 STEP 2` goes up in twos: 2, 4, 6, 8, 10. A negative step counts down. The loop stops before the loop variable would pass the end value."
+        },
+        {
+          "type": "text",
+          "text": "If the first value is already past the end value in the direction the loop moves, the body runs zero times: `FOR Count ← 5 TO 1` steps up by 1, so it never runs its body. Python's `range` stops one before its second value, so the Python tabs go one past the end value: `range(3, 13, 4)` for `3 TO 12 STEP 4`."
+        },
+        {
+          "type": "code",
+          "id": "code-step-total",
+          "pseudocode": "DECLARE Day : INTEGER\nDECLARE Total : INTEGER\nTotal ← 0\nFOR Day ← 3 TO 12 STEP 4\n    Total ← Total + Day\n    OUTPUT Day\nNEXT Day\nOUTPUT \"Total \", Total",
+          "python": "total = 0\nfor day in range(3, 13, 4):\n    total = total + day\n    print(day)\nprint(f\"Total {total}\")",
+          "caption": "A FOR loop with STEP 4."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-step",
+          "question": "Complete a [[trace-table|trace table]] for the algorithm above, then state what it outputs. [4]",
+          "steps": [
+            "`Total` changes first (it is set to 0), then `Day`, so the columns are Total, Day, OUTPUT.",
+            "`Day` starts at 3 and goes up in fours: 3, 7, 11. The next value would be 15, which is past 12, so the loop stops after three passes.",
+            "Each pass adds `Day` to `Total`, then outputs `Day`. One row per pass, and unchanged cells stay blank: $\\begin{array}{c|c|c} \\text{Total} & \\text{Day} & \\text{OUTPUT} \\\\ \\hline 0 & & \\\\ 3 & 3 & 3 \\\\ 10 & 7 & 7 \\\\ 21 & 11 & 11 \\\\ & & \\text{\"Total 21\"} \\end{array}$",
+            "After `NEXT Day`, the last OUTPUT runs once. The space after \"Total\" is inside the quotes, so it prints Total 21."
+          ],
+          "answer": "It outputs 3, 7, 11, Total 21.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-step-total"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A lift's display runs this countdown as it travels down from floor 9."
+        },
+        {
+          "type": "code",
+          "id": "code-countdown",
+          "pseudocode": "DECLARE Floor : INTEGER\nFOR Floor ← 9 TO 0 STEP -3\n    OUTPUT Floor\nNEXT Floor",
+          "python": "for floor in range(9, -1, -3):\n    print(floor)",
+          "caption": "A FOR loop that counts down with a negative step."
+        },
+        {
+          "type": "check",
+          "id": "check-countdown",
+          "prompt": "What does the countdown algorithm above output?",
+          "hint": "Write the loop variable's values in turn, and test each one against the end value.",
+          "options": [
+            {
+              "text": "9 6 3 0",
+              "correct": true
+            },
+            {
+              "text": "9 6 3",
+              "correct": false
+            },
+            {
+              "text": "0 3 6 9",
+              "correct": false
+            },
+            {
+              "text": "Nothing is output",
+              "correct": false
+            }
+          ],
+          "explain": "STEP -3 gives 9, 6, 3, 0; the next value, −3, would pass 0, so the loop stops. Stopping at 3 treats TO like Python's range, which leaves out the end value. With a negative step the first value is meant to be larger than the end value, so the body does run.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-countdown"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-for-header",
+          "prompt": "A FOR loop outputs its loop variable once per pass. It outputs 4, 8, 12 and 16, then stops. Which could be its first line?",
+          "hint": "For each option, list the values the loop variable takes.",
+          "options": [
+            {
+              "text": "FOR Count ← 4 TO 16 STEP 4",
+              "correct": true
+            },
+            {
+              "text": "FOR Count ← 4 TO 16",
+              "correct": false
+            },
+            {
+              "text": "FOR Count ← 0 TO 16 STEP 4",
+              "correct": false
+            },
+            {
+              "text": "FOR Count ← 4 TO 12 STEP 4",
+              "correct": false
+            }
+          ],
+          "explain": "Starting at 4 and going up in fours to 16 gives 4, 8, 12, 16. Without STEP it goes up in ones. Starting at 0 adds a 0 first. Ending at 12 leaves out 16.",
+          "verify": {
+            "kind": "choice",
+            "truth": "FOR Count ← 4 TO 16 STEP 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "while-loops",
+      "heading": "Pre-condition loops: WHILE … DO … ENDWHILE",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A kettle heats its water while the temperature is below 100 °C. If the water is already boiling when you switch it on, it doesn't heat at all."
+        },
+        {
+          "type": "definition",
+          "term": "pre-condition loop",
+          "statement": "A loop that tests its condition before each pass and repeats while the condition is TRUE. If the condition is FALSE at the first test, the statements inside never run. In pseudocode it is WHILE … DO … ENDWHILE.",
+          "plain": "A loop that checks first, so it may not run at all."
+        },
+        {
+          "type": "text",
+          "text": "The [[pre-condition-loop|pre-condition loop]] `WHILE Cells < 500 DO` tests its [[boolean|Boolean]] condition first. If it is TRUE, the body runs and the condition is tested again. When it is FALSE, the program carries on after `ENDWHILE`. Use WHILE when the number of passes isn't known in advance and could be zero."
+        },
+        {
+          "type": "text",
+          "text": "Something in the body must be able to change the condition. Otherwise a condition that starts TRUE stays TRUE, and the loop never ends: an infinite loop."
+        },
+        {
+          "type": "code",
+          "id": "code-cells",
+          "pseudocode": "// Cells already holds the number of cells at the start\nDECLARE Hours : INTEGER\nHours ← 0\nWHILE Cells < 500 DO\n    Cells ← Cells * 2\n    Hours ← Hours + 1\nENDWHILE\nOUTPUT Hours",
+          "python": "# cells already holds the number of cells at the start\nhours = 0\nwhile cells < 500:\n    cells = cells * 2\n    hours = hours + 1\nprint(hours)",
+          "caption": "Counts the hours until a culture that doubles every hour reaches at least 500 cells."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-cells",
+          "question": "A culture of bacteria doubles every hour. `Cells` holds 40 when the algorithm above starts. Complete a trace table and state what the algorithm outputs. [3]",
+          "steps": [
+            "The test comes before each pass. $40 < 500$ is TRUE, so the body runs: `Cells` becomes 80 and `Hours` becomes 1.",
+            "Keep testing and doubling: $\\begin{array}{c|c|c} \\text{Cells} & \\text{Hours} & \\text{OUTPUT} \\\\ \\hline 40 & 0 & \\\\ 80 & 1 & \\\\ 160 & 2 & \\\\ 320 & 3 & \\\\ 640 & 4 & 4 \\end{array}$",
+            "After the fourth pass `Cells` is 640, and $640 < 500$ is FALSE, so the loop stops and `OUTPUT Hours` runs once."
+          ],
+          "answer": "It outputs 4.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-cells",
+            "setup": "DECLARE Cells : INTEGER\nCells ← 40",
+            "pythonSetup": "cells = 40"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cells-zero",
+          "prompt": "This time `Cells` holds 650 when the same algorithm starts. What number does it output?",
+          "hint": "Start at the top of the algorithm with `Cells` holding 650 and follow each line in order.",
+          "answer": {
+            "value": 0,
+            "tolerance": 0
+          },
+          "explain": "$650 < 500$ is FALSE at the first test, so the body never runs and `Hours` keeps its 0. Answering 1 runs the body once before testing, as a REPEAT loop would.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-cells",
+            "setup": "DECLARE Cells : INTEGER\nCells ← 650",
+            "pythonSetup": "cells = 650"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[rogue-value|Rogue value]]. When the user enters data until they have finished, a value that can't be real data, such as −1 for a distance, marks the end and is never processed. With WHILE: input the first value before the loop, test it in the condition, process it, then input the next value as the last statement of the body."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-walk",
+          "question": "A charity walk records how far each walker went, in whole kilometres. Write the pseudocode for an algorithm that uses a pre-condition loop to: input distances until the rogue value −1 is entered; count the walkers and total the distances; output the number of walkers and the total distance, with messages. [6]",
+          "steps": [
+            "Declare `Distance`, `Walkers` and `TotalDistance` as INTEGER and set `Walkers` and `TotalDistance` to 0 before the loop. (1 mark)",
+            "Output an instruction and input the first distance before the loop. (1 mark)",
+            "Loop with `WHILE Distance <> -1 DO`, so the rogue value ends the loop. (1 mark)",
+            "Inside the loop, add 1 to `Walkers` ([[counting|counting]]) and add `Distance` to `TotalDistance` ([[totalling|totalling]], {{lesson:7.5}}). (1 mark)",
+            "Input the next distance as the last statement of the body, so −1 is tested before it is used. (1 mark)",
+            "After `ENDWHILE`, output both results once, with messages. (1 mark)"
+          ],
+          "answer": "The algorithm sets `Walkers` and `TotalDistance` to 0, then inputs the first distance before the loop. It loops `WHILE Distance <> -1`, adds 1 to `Walkers` and `Distance` to `TotalDistance`, and inputs the next distance as its last statement. After the loop it outputs both results with messages. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise count and total to 0; input before the loop; WHILE Distance <> -1; count and total inside; input again as the last statement; output after the loop with messages",
+            "requires": [
+              [
+                "to 0"
+              ],
+              [
+                "before the loop"
+              ],
+              [
+                "Distance <> -1"
+              ],
+              [
+                "adds 1 to"
+              ],
+              [
+                "last statement"
+              ],
+              [
+                "after the loop"
+              ]
+            ],
+            "forbids": [
+              "REPEAT",
+              "inside the loop it outputs"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-walk",
+          "pseudocode": "DECLARE Distance : INTEGER\nDECLARE Walkers : INTEGER\nDECLARE TotalDistance : INTEGER\nWalkers ← 0\nTotalDistance ← 0\nOUTPUT \"Enter distances in km, -1 to end\"\nINPUT Distance\nWHILE Distance <> -1 DO\n    Walkers ← Walkers + 1\n    TotalDistance ← TotalDistance + Distance\n    INPUT Distance\nENDWHILE\nOUTPUT \"Walkers: \", Walkers\nOUTPUT \"Total distance: \", TotalDistance, \" km\"",
+          "python": "walkers = 0\ntotal_distance = 0\nprint(\"Enter distances in km, -1 to end\")\ndistance = int(input())\nwhile distance != -1:\n    walkers = walkers + 1\n    total_distance = total_distance + distance\n    distance = int(input())\nprint(f\"Walkers: {walkers}\")\nprint(f\"Total distance: {total_distance} km\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-walk-output",
+          "prompt": "The user types 25, then 18, then −1 into the answer above. Which shows everything it outputs?",
+          "hint": "Work through the loop one input at a time, testing each value against the condition before it is used.",
+          "options": [
+            {
+              "text": "Enter distances in km, -1 to end Walkers: 2 Total distance: 43 km",
+              "correct": true
+            },
+            {
+              "text": "Enter distances in km, -1 to end Walkers: 3 Total distance: 42 km",
+              "correct": false
+            },
+            {
+              "text": "Enter distances in km, -1 to end Walkers: 1 Total distance: 18 km",
+              "correct": false
+            }
+          ],
+          "explain": "25 and 18 each pass the test, so `Walkers` becomes 2 and `TotalDistance` $25 + 18 = 43$. The −1 is input as the last statement of the second pass and fails the test at the top, so it is never counted or added. Processing it as a walk gives 3 walkers and $43 - 1 = 42$ km. Treating the INPUT before the loop as a first read only, and processing just the values typed inside it, leaves out 25: 1 walker and 18 km.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-walk",
+            "input": "25\n18\n-1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeat-loops",
+      "heading": "Post-condition loops: REPEAT … UNTIL, then choosing and rewriting loops",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sign-up form asks for a username, and asks again until you pick one that isn't taken. It always asks at least once."
+        },
+        {
+          "type": "definition",
+          "term": "post-condition loop",
+          "statement": "A loop that tests its condition at the end of each pass and repeats until the condition is TRUE, so the statements inside always run at least once. In pseudocode it is REPEAT … UNTIL.",
+          "plain": "A loop that runs first and checks afterwards."
+        },
+        {
+          "type": "text",
+          "text": "The body runs first, then `UNTIL` tests the condition, and the loop stops when it is TRUE. WHILE is the other way round: it carries on while its condition is TRUE."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-3-loop-flowcharts",
+          "alt": "Two flowcharts side by side. Left, a pre-condition loop: a box Before the loop leads down to a decision diamond, WHILE condition TRUE? Its Yes exit goes down to a box Loop body. From Loop body an arrow runs out to the left and back up into the decision diamond, so the condition is tested again. The No exit goes right from the diamond to a box After the loop. Right, a post-condition loop: a box Before the loop leads down to a box Loop body, which leads down to a decision diamond, UNTIL condition TRUE? Its No exit runs out to the right and back up into Loop body, so the body runs again. Its Yes exit goes down to a box After the loop.",
+          "caption": "The two condition-controlled loops as [[flowchart|flowcharts]]. WHILE tests before the body; REPEAT tests after it."
+        },
+        {
+          "type": "text",
+          "text": "Because the body always runs once, a [[post-condition-loop|post-condition loop]] suits [[validation|validation]] ({{lesson:7.7}}): input a value, then repeat until it is acceptable."
+        },
+        {
+          "type": "text",
+          "text": "Python has no REPEAT … UNTIL. The Python tab below uses `while True:` and ends the body with `if …: break`, which tests after each pass, as UNTIL does."
+        },
+        {
+          "type": "code",
+          "id": "code-tickets-bug",
+          "pseudocode": "DECLARE Tickets : INTEGER\nREPEAT\n    OUTPUT \"How many tickets (1 to 6)?\"\n    INPUT Tickets\nUNTIL Tickets < 1 OR Tickets > 6\nOUTPUT \"Booking \", Tickets, \" tickets\"",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-tickets-bug",
+          "prompt": "A student wrote the algorithm above to accept a booking of 1 to 6 tickets. Identify the line with the error and its correction.",
+          "hint": "Run the loop in your head with a valid number, then with an invalid one.",
+          "options": [
+            {
+              "text": "line 5 should be UNTIL Tickets >= 1 AND Tickets <= 6",
+              "correct": true
+            },
+            {
+              "text": "line 5 should be UNTIL Tickets < 1 AND Tickets > 6",
+              "correct": false
+            },
+            {
+              "text": "line 4 should come before line 2",
+              "correct": false
+            },
+            {
+              "text": "line 6 should come before line 5",
+              "correct": false
+            }
+          ],
+          "explain": "Line 5 stops the loop when the number is invalid, so an invalid number is booked and a valid one is asked for again. UNTIL needs the condition for finishing. Changing OR to AND gives a condition no number meets, so the loop never ends.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be UNTIL Tickets >= 1 AND Tickets <= 6"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-tickets",
+          "pseudocode": "DECLARE Tickets : INTEGER\nREPEAT\n    OUTPUT \"How many tickets (1 to 6)?\"\n    INPUT Tickets\nUNTIL Tickets >= 1 AND Tickets <= 6\nOUTPUT \"Booking \", Tickets, \" tickets\"",
+          "python": "while True:\n    print(\"How many tickets (1 to 6)?\")\n    tickets = int(input())\n    if tickets >= 1 and tickets <= 6:\n        break\nprint(f\"Booking {tickets} tickets\")",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-tickets",
+          "question": "The user types 0, then 7, then 6 into the corrected algorithm. Complete a trace table and state what it outputs. [4]",
+          "steps": [
+            "The body runs before any test: the prompt is output and 0 is input.",
+            "`UNTIL` tests 0: it isn't from 1 to 6, so the condition is FALSE and the body runs again. 7 is too big, so it runs a third time.",
+            "6 is from 1 to 6, so the condition is TRUE and the loop stops. Prompts go in the OUTPUT column too: $\\begin{array}{c|l} \\text{Tickets} & \\text{OUTPUT} \\\\ \\hline 0 & \\text{\"How many tickets (1 to 6)?\"} \\\\ 7 & \\text{\"How many tickets (1 to 6)?\"} \\\\ 6 & \\text{\"How many tickets (1 to 6)?\"} \\\\ & \\text{\"Booking 6 tickets\"} \\end{array}$"
+          ],
+          "answer": "It outputs: How many tickets (1 to 6)? How many tickets (1 to 6)? How many tickets (1 to 6)? Booking 6 tickets.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-tickets",
+            "input": "0\n7\n6"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Choosing a loop. Number of passes known before the loop starts: FOR. Not known, and zero passes possible: WHILE. Not known, but the body must run at least once, such as an input to check: REPEAT."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-quiz",
+          "question": "After each round of a quiz game, the player is asked \"Play another round? (Y/N)\". The first round always runs. Explain why a post-condition loop suits this game better than a count-controlled loop. [3]",
+          "steps": [
+            "The number of rounds isn't known in advance. (1 mark)",
+            "A count-controlled loop runs a fixed number of times, so it can't stop when the player chooses. (1 mark)",
+            "A post-condition loop tests at the end of each pass, so it runs at least once and stops on N. (1 mark)"
+          ],
+          "answer": "The number of rounds is not known before the loop starts, because it depends on what the player answers. A count-controlled loop runs a fixed number of passes, decided before it begins, so it can't stop when the player chooses. A post-condition loop tests its condition at the end of each pass, so the first round always runs and the game repeats until the player answers N.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "number of rounds unknown in advance; FOR runs a fixed number of times; REPEAT tests at the end so runs at least once and stops when the player answers N",
+            "requires": [
+              [
+                "not known",
+                "unknown"
+              ],
+              [
+                "set number",
+                "fixed number"
+              ],
+              [
+                "end of each pass",
+                "after each pass"
+              ],
+              [
+                "always runs",
+                "at least once"
+              ]
+            ],
+            "forbids": [
+              "tests its condition before"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-loop",
+          "prompt": "A program keeps halving a number until it is 1 or less, and outputs how many halvings it made. The number entered may already be 1 or less. Which loop should it use?",
+          "hint": "Ask whether the number of passes is known in advance, and whether it could be none.",
+          "options": [
+            {
+              "text": "a pre-condition loop, because the test must come before any halving",
+              "correct": true
+            },
+            {
+              "text": "a post-condition loop, because the number must be halved at least once",
+              "correct": false
+            },
+            {
+              "text": "a count-controlled loop, because each pass does the same calculation",
+              "correct": false
+            },
+            {
+              "text": "a post-condition loop, because it stops when a condition is met",
+              "correct": false
+            }
+          ],
+          "explain": "For 1 or less no halving is needed, so the test must come first. A REPEAT loop would halve 1 once and report 1 halving. Doing the same calculation each pass doesn't fix the number of passes, so FOR doesn't fit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a pre-condition loop, because the test must come before any halving"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Rewriting a loop. Paper 2 may give you a FOR loop and ask for the same algorithm with a WHILE or REPEAT loop. A condition-controlled loop has no loop variable of its own, so you set it, step it and test it yourself."
+        },
+        {
+          "type": "example",
+          "id": "ex-rewrite-repeat",
+          "question": "Rewrite the STEP 4 algorithm from the start of this lesson using a post-condition loop instead of a count-controlled loop. It must output the same values. [4]",
+          "steps": [
+            "Set `Day ← 3` before the loop, as well as `Total ← 0`, because REPEAT doesn't give `Day` its first value. (1 mark)",
+            "Keep the body, `Total ← Total + Day` and `OUTPUT Day`, inside REPEAT … UNTIL. (1 mark)",
+            "Step the variable yourself as the last statement of the body: `Day ← Day + 4`. Without it `Day` stays 3 and the loop never ends. (1 mark)",
+            "UNTIL takes the condition for finishing. The FOR loop ends once `Day` passes 12, so write `UNTIL Day > 12`. After the pass for 11, `Day` is 15 and $15 > 12$ is TRUE, so there are three passes, as before. (1 mark)"
+          ],
+          "answer": "The algorithm sets `Total` to 0 and `Day` to 3 before the loop. Inside REPEAT it adds `Day` to `Total`, outputs `Day`, then adds 4 to `Day` as the last statement. It ends with `UNTIL Day > 12`, so it outputs 3, 7, 11 and Total 21, as before. It earns all 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Day set to 3 before the loop; body kept; Day increased by 4 as the last statement; UNTIL Day > 12",
+            "requires": [
+              [
+                "Day` to 3",
+                "Day to 3"
+              ],
+              [
+                "before the loop"
+              ],
+              [
+                "adds 4 to"
+              ],
+              [
+                "last statement"
+              ],
+              [
+                "UNTIL Day > 12"
+              ]
+            ],
+            "forbids": [
+              "UNTIL Day <= 12",
+              "UNTIL Day = 12",
+              "adds 1 to"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-step-repeat",
+          "pseudocode": "DECLARE Day : INTEGER\nDECLARE Total : INTEGER\nTotal ← 0\nDay ← 3\nREPEAT\n    Total ← Total + Day\n    OUTPUT Day\n    Day ← Day + 4\nUNTIL Day > 12\nOUTPUT \"Total \", Total",
+          "python": "total = 0\nday = 3\nwhile True:\n    total = total + day\n    print(day)\n    day = day + 4\n    if day > 12:\n        break\nprint(f\"Total {total}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-step-repeat-day",
+          "prompt": "A student adds `OUTPUT Day` as a new last line of the rewritten algorithm above, after the OUTPUT of the total. Which shows everything it outputs now?",
+          "hint": "Follow the last pass to its end, including the statement just before UNTIL, then test the condition.",
+          "explain": "The last pass adds 11 to `Total`, outputs 11, then sets `Day` to $11 + 4 = 15$. UNTIL tests $15 > 12$, which is TRUE, so the loop stops and the new line prints 15. Ending on 11 forgets the step at the end of the pass, and 12 assumes the loop variable stops on the end value. Running one more pass because REPEAT tests after the body outputs 15 and then 19, but the test after the pass for 11 already ends the loop.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-step-repeat",
+            "pseudocode": "OUTPUT Day",
+            "python": "print(day)"
+          },
+          "options": [
+            {
+              "text": "3 7 11 Total 21 15",
+              "correct": true
+            },
+            {
+              "text": "3 7 11 Total 21 11",
+              "correct": false
+            },
+            {
+              "text": "3 7 11 Total 21 12",
+              "correct": false
+            },
+            {
+              "text": "3 7 11 15 Total 36 19",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "This matches the FOR loop because the FOR loop runs at least once. A REPEAT loop always runs its body once, so it can't copy a FOR loop that runs zero times."
+        },
+        {
+          "type": "check",
+          "id": "check-rewrite-while",
+          "prompt": "The lift countdown `FOR Floor ← 9 TO 0 STEP -3` outputs 9, 6, 3 and 0. A student rewrites it with a pre-condition loop: `Floor ← 9` before the loop, then `OUTPUT Floor` and `Floor ← Floor - 3` inside it. Which first line of the loop gives the same output?",
+          "hint": "Test each option's condition with every value `Floor` takes, starting from 9.",
+          "options": [
+            {
+              "text": "WHILE Floor >= 0 DO",
+              "correct": true
+            },
+            {
+              "text": "WHILE Floor > 0 DO",
+              "correct": false
+            },
+            {
+              "text": "WHILE Floor < 0 DO",
+              "correct": false
+            },
+            {
+              "text": "WHILE Floor <= 0 DO",
+              "correct": false
+            }
+          ],
+          "explain": "`Floor >= 0` is TRUE for 9, 6, 3 and 0, and FALSE for −3, so the outputs match. `Floor > 0` is FALSE at 0, so it outputs only 9, 6, 3. `Floor < 0` is the finishing condition an UNTIL would use, and `Floor <= 0` copies the counting-up pattern; both are FALSE for 9, so nothing is output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "WHILE Floor >= 0 DO"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "FOR … TO … NEXT is a count-controlled loop: `FOR Count ← A TO B` runs once for each value from A to B inclusive (in steps of 1, or of STEP), and stops before `Count` would pass B. Use it when the number of passes is known before the loop starts."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "WHILE … DO … ENDWHILE is a pre-condition loop: it tests its condition before each pass and repeats while the condition is TRUE, so it may run zero times."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "REPEAT … UNTIL is a post-condition loop: it tests its condition after each pass and repeats until the condition is TRUE, so it always runs at least once."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The body of a WHILE or REPEAT loop must be able to change what the condition tests, for example by an assignment or an INPUT. If it can't, a WHILE loop whose condition is TRUE, or a REPEAT loop whose condition is FALSE, never ends."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling WHILE the post-condition loop. A WHILE loop checks first and can skip its body entirely; only REPEAT … UNTIL checks after the body.",
+    "Writing an UNTIL condition as if it were a WHILE condition. REPEAT stops when its condition is TRUE, so write the condition for finishing, not for carrying on.",
+    "Processing the rogue value. In a WHILE loop, input the next value as the last statement of the body, so a rogue value such as −1 is tested before it is counted or added.",
+    "Forgetting to set a counter or total to 0 before the loop, or setting it inside the loop, where it is reset on every pass.",
+    "Putting an OUTPUT inside the loop when the result should be shown once. It then prints on every pass, not once after the loop ends."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to describe a loop, name it (FOR … NEXT, WHILE … DO … ENDWHILE or REPEAT … UNTIL), say when it tests its condition or how many times it runs, and give a line of pseudocode.",
+    "In a Paper 2 trace table, start a new row for each pass, put every prompt in the OUTPUT column, and leave unchanged cells blank.",
+    "In the Paper 2 scenario question, use FOR to repeat a known number of times, such as once per student, and REPEAT … UNTIL to make the user re-enter invalid data."
+  ],
+  "readingMinutes": 29
+}

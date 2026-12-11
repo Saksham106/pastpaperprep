@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "5.1.1",
+  "slug": "internet-web-urls-and-http",
+  "title": "The internet, the web, URLs and HTTP",
+  "level": "0478",
+  "topic": 5,
+  "summary": "The [[internet|internet]] is the hardware that joins networks across the world; the [[world-wide-web|world wide web]] is the web pages you reach through it. Each page has a [[url|URL]], a text address, and is sent to your browser using [[http|HTTP]], or [[https|HTTPS]] when the data must be encrypted. Paper 1 asks you to tell these apart, name the parts of a URL and explain how HTTPS keeps data secure.",
+  "goals": [
+    {
+      "text": "Explain how the internet differs from the world wide web, and decide which one an event affects.",
+      "bullets": [
+        "5.1.1-1"
+      ]
+    },
+    {
+      "text": "State what a URL is, and identify its [[protocol|protocol]], [[domain-name|domain name]] and web page (file) name.",
+      "bullets": [
+        "5.1.1-2"
+      ]
+    },
+    {
+      "text": "Describe how a web browser and a web server use HTTP to request and send a web page.",
+      "bullets": [
+        "5.1.1-3"
+      ]
+    },
+    {
+      "text": "Explain how HTTPS uses SSL/TLS, a digital certificate and [[encryption|encryption]] to keep data secure.",
+      "bullets": [
+        "5.1.1-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.1",
+    "2.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "difference between internet and world wide web",
+    "what is a URL",
+    "parts of a URL",
+    "HTTP vs HTTPS",
+    "how does HTTPS work",
+    "hypertext transfer protocol"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-packets",
+      "prompt": "A video file is sent from one computer to another across a network that uses packet switching. What happens to its data?",
+      "hint": "Think about how a large file is sent across a network.",
+      "options": [
+        {
+          "text": "it is broken into packets, and each one is routed separately",
+          "correct": true
+        },
+        {
+          "text": "it is sent whole, as one block, along one fixed route",
+          "correct": false
+        },
+        {
+          "text": "it is broken into packets, and all of them follow one route",
+          "correct": false
+        }
+      ],
+      "explain": "The file is split into [[packet|packets]], and each packet can take its own route before they are put back in order. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is broken into packets, and each one is routed separately"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-intercepted",
+      "prompt": "An attacker intercepts a message that was encrypted before it was sent. The attacker doesn't have the key. What can they do with it?",
+      "hint": "Think about what encryption changes, and what it doesn't.",
+      "options": [
+        {
+          "text": "keep a copy, but not understand it",
+          "correct": true
+        },
+        {
+          "text": "nothing, because encrypted data can't be intercepted",
+          "correct": false
+        },
+        {
+          "text": "read it, because encryption only hides who sent it",
+          "correct": false
+        }
+      ],
+      "explain": "Encryption doesn't stop data being intercepted. It makes the data meaningless to anyone without the key. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "keep a copy, but not understand it"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "internet-web",
+      "heading": "The internet and the world wide web",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country's roads and the shops you drive to are different things. Close one shop and the roads still work; close a road and the shop is still there, though you may not reach it."
+        },
+        {
+          "type": "definition",
+          "term": "internet",
+          "statement": "The global infrastructure of interconnected computer networks: the computers, cables, routers and wireless links that carry data between devices anywhere in the world.",
+          "plain": "The hardware: a network of networks."
+        },
+        {
+          "type": "definition",
+          "term": "world wide web",
+          "statement": "The collection of websites and web pages, stored on web servers, that are accessed using the internet.",
+          "plain": "All the web pages you can visit."
+        },
+        {
+          "type": "text",
+          "text": "So the [[internet|internet]] is like the roads, and the [[world-wide-web|world wide web]] is like the shops. The web is content that travels over the internet's hardware."
+        },
+        {
+          "type": "text",
+          "text": "The web is only one service that uses the internet. A video-call app, an email app or an online game can use the internet without opening a single web page."
+        },
+        {
+          "type": "text",
+          "text": "Each web page is stored on a [[web-server|web server]], a computer connected to the internet. When you visit a page, a copy of it is sent from that server to your device. The cables and [[router|routers]] carry the data; they don't store the pages."
+        },
+        {
+          "type": "example",
+          "id": "ex-internet-or-web",
+          "question": "On the same afternoon, a storm breaks the cable that joins a village to the rest of the network, and a bakery deletes the page of its website that lists Saturday's bread. Explain which event affects the internet and which affects the world wide web, using the difference between them. [4]",
+          "steps": [
+            "The storm affects the internet: the broken cable is hardware that carries data.",
+            "Deleting the bread page affects the world wide web: the page was web content reached over the internet.",
+            "The internet is the infrastructure: the connected networks, cables and routers.",
+            "The world wide web is all the websites and web pages reached through the internet."
+          ],
+          "answer": "The storm affects the internet, because the broken cable is part of the hardware that carries data. Deleting the bread page affects the world wide web, because the page was one of the web pages reached over the internet. The internet is the infrastructure: the connected networks, cables and routers. The world wide web is all the websites and web pages that are reached through the internet.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "storm and cable affect the internet (hardware); deleted page affects the world wide web (web pages); internet is the infrastructure; web is all the websites and web pages reached through the internet",
+            "requires": [
+              "storm affects the internet",
+              "affects the world wide web",
+              "infrastructure",
+              "websites and web pages"
+            ],
+            "forbids": [
+              "storm affects the world wide web",
+              "deleting the bread page affects the internet",
+              "internet is the collection"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-game-internet",
+          "prompt": "A racing game on a games console lets players in different countries race each other. It never shows a web page. What is the game using?",
+          "hint": "Ask what carries the data, then ask whether any web pages are involved.",
+          "options": [
+            {
+              "text": "the internet, but not the world wide web",
+              "correct": true
+            },
+            {
+              "text": "the world wide web, but not the internet",
+              "correct": false
+            },
+            {
+              "text": "both the internet and the world wide web",
+              "correct": false
+            },
+            {
+              "text": "neither, as it connects to a games server instead",
+              "correct": false
+            }
+          ],
+          "explain": "The players' data travels over the internet's networks, so the game uses the internet. The web is the web pages, and none are opened. Both is the slip of treating the web and the internet as one thing. A games server is just another computer on the internet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the internet, but not the world wide web"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-server-off",
+          "prompt": "A sports club's website is stored on one web server and nowhere else. The server loses power, but every network, cable and router keeps working. A member tries to open the club's home page, then a news website. What happens?",
+          "hint": "Work out where each page is stored, and what the internet itself keeps.",
+          "options": [
+            {
+              "text": "the news site loads, but the club's page fails to load",
+              "correct": true
+            },
+            {
+              "text": "the news site and the club's page both fail until the server restarts",
+              "correct": false
+            },
+            {
+              "text": "the club's page still loads, from a copy kept by the internet",
+              "correct": false
+            },
+            {
+              "text": "the club's page still loads, from a copy kept by the member's internet service provider (ISP)",
+              "correct": false
+            }
+          ],
+          "explain": "Web pages are stored on web servers, not in the internet's cables and routers, so with its only server off the club's page can't be sent. The news site is on a different server, so it still loads. An ISP provides the connection to the internet; it doesn't store every website's pages.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the news site loads, but the club's page fails to load"
+          }
+        }
+      ]
+    },
+    {
+      "id": "url",
+      "heading": "Uniform resource locators (URLs)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A friend's home has an address made of words you can remember: a street, a town, a house number. A web page has an address made of words too."
+        },
+        {
+          "type": "definition",
+          "term": "uniform resource locator (URL)",
+          "statement": "An address for a web page, written in text. It may include the protocol, the domain name, and the file name of the page.",
+          "plain": "The web address you type into the address bar."
+        },
+        {
+          "type": "text",
+          "text": "You type a [[url|URL]] into the address bar of a [[web-browser|web browser]], or click a link that holds one. The figure splits a URL into its parts, from left to right."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-1-url-parts",
+          "alt": "Diagram of the URL https://www.harbourkites.co.uk/shop/tails.html split into four boxes side by side, from left to right: https:// , www.harbourkites.co.uk , /shop/ and tails.html. Under each box is a label with an arrow pointing up to it. Under https:// the label says protocol. Under www.harbourkites.co.uk it says domain name. Under /shop/ it says folder. Under tails.html it says web page (file) name.",
+          "caption": "The parts of one URL. Not every URL has a folder."
+        },
+        {
+          "type": "definition",
+          "term": "protocol",
+          "statement": "A set of rules for how data is transmitted between devices, so that both ends send and understand it in the same way.",
+          "plain": "Agreed rules for sending data."
+        },
+        {
+          "type": "text",
+          "text": "Protocol. The first part, such as `https`, names the [[protocol|protocol]] used to send the page. It is followed by `://`."
+        },
+        {
+          "type": "definition",
+          "term": "domain name",
+          "statement": "The part of a URL that identifies the website, and so the web server it is stored on, in text that people can read and remember.",
+          "plain": "The website's name in the address."
+        },
+        {
+          "type": "text",
+          "text": "[[domain-name|Domain name]]. The part such as `www.harbourkites.co.uk` identifies the website and its web server. It ends at the first single `/`."
+        },
+        {
+          "type": "text",
+          "text": "Web page (file) name. The last part, such as `tails.html`, names the file that holds the page. Folder names such as `/shop/` may come before it, showing where the file is stored on the server."
+        },
+        {
+          "type": "text",
+          "text": "A URL can leave parts out. With no file name, as in `https://www.harbourkites.co.uk`, the server sends its default page, usually the home page."
+        },
+        {
+          "type": "text",
+          "text": "Why text? Computers find a web server by its [[ip-address|IP address]], a string of numbers such as 203.0.113.25 ({{lesson:3.4}}). A domain name is far easier for people to remember and type. A [[dns|domain name server (DNS)]] looks up the IP address that matches it, as {{lesson:5.1.2}} shows."
+        },
+        {
+          "type": "example",
+          "id": "ex-url-parts",
+          "question": "A swimming pool's booking page has the URL https://bookings.millbrookpool.org/lanes/early-swim.html (a) Identify the protocol, the web page name and the domain name in this URL. [3] (b) Explain why customers are given this URL rather than the IP address of the pool's web server. [2]",
+          "steps": [
+            "(a) Protocol: https, the part before the `://`.",
+            "Domain name: bookings.millbrookpool.org, from after the `://` to the next single `/`.",
+            "Web page (file) name: early-swim.html, the file at the end; `lanes` is a folder, not the page name.",
+            "(b) Text is easier for customers to remember and type than an IP address, a string of numbers.",
+            "The DNS still translates the domain name into the server's IP address."
+          ],
+          "answer": "(a) The protocol is https. The domain name is bookings.millbrookpool.org. The web page (file) name is early-swim.html. (b) A URL is text, so it is easier for customers to remember and type than an IP address, which is a string of numbers. The browser can still find the server, because a DNS translates the domain name into the server's IP address.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "protocol https; domain name bookings.millbrookpool.org; web page name early-swim.html; text is easier to remember and type than a numeric IP address; DNS translates the domain name into the IP address",
+            "requires": [
+              "protocol is https",
+              "domain name is bookings.millbrookpool.org",
+              "early-swim.html",
+              "easier",
+              "remember",
+              "IP address",
+              "translates"
+            ],
+            "forbids": [
+              "domain name is https",
+              "protocol is bookings",
+              "page name is lanes",
+              "MAC address"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-domain-part",
+          "prompt": "A zoo's ticket page is at http://tickets.northgatezoo.org/events/night-safari.html . Which part of this URL is translated into an IP address, so that the zoo's web server can be found?",
+          "hint": "Work out which part of the URL identifies the server, rather than a page on it.",
+          "options": [
+            {
+              "text": "tickets.northgatezoo.org",
+              "correct": true
+            },
+            {
+              "text": "night-safari.html",
+              "correct": false
+            },
+            {
+              "text": "events/night-safari.html",
+              "correct": false
+            },
+            {
+              "text": "http",
+              "correct": false
+            }
+          ],
+          "explain": "The domain name, tickets.northgatezoo.org, identifies the web server, so it is what the DNS looks up. The folder and file name are only used once the server has been found, to pick the page. http is the protocol.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tickets.northgatezoo.org"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-url-answer",
+          "prompt": "Asked to identify three parts of the URL https://www.greenlanevets.com/pets/rabbits.html , four students write these answers. Which answer earns all three marks?",
+          "hint": "Check that each label is a real part of a URL and is matched to the right text.",
+          "options": [
+            {
+              "text": "protocol https; domain name www.greenlanevets.com; file name rabbits.html",
+              "correct": true
+            },
+            {
+              "text": "protocol https; IP address www.greenlanevets.com; file name rabbits.html",
+              "correct": false
+            },
+            {
+              "text": "protocol https; protocol http; domain name www.greenlanevets.com",
+              "correct": false
+            },
+            {
+              "text": "protocol https; domain name www.greenlanevets.com; web server pets",
+              "correct": false
+            }
+          ],
+          "explain": "Each part is labelled correctly in the first answer. The second calls the domain name an IP address, but an IP address is a string of numbers, and this URL holds a text domain name. The third names the protocol twice (and http isn't in this URL), so that pair earns one mark, not two. pets is a folder, not a web server.",
+          "verify": {
+            "kind": "choice",
+            "truth": "protocol https; domain name www.greenlanevets.com; file name rabbits.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "http-https",
+      "heading": "HTTP and HTTPS",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a café you order in an agreed way, and the kitchen sends out what you asked for. A browser and a web server follow agreed rules too, each time a page is requested."
+        },
+        {
+          "type": "definition",
+          "term": "hypertext transfer protocol (HTTP)",
+          "statement": "The protocol (set of rules) that a web browser and a web server follow to request web pages and transfer their data across the internet.",
+          "plain": "The rules for asking for a web page and sending it back."
+        },
+        {
+          "type": "text",
+          "text": "Purpose. [[http|HTTP]] lets any browser get pages from any web server, because both follow the same rules for asking for a page and sending it back."
+        },
+        {
+          "type": "text",
+          "text": "Operation. 1. The browser sends an HTTP request to the web server, asking for the page named in the URL."
+        },
+        {
+          "type": "text",
+          "text": "2. The web server finds the page's files in its storage."
+        },
+        {
+          "type": "text",
+          "text": "3. The server sends the page's [[html|HTML]] back in an HTTP response. The browser then requests files such as images, and each comes back in its own response. The data crosses the internet in [[packet|packets]], and the browser displays the page."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-1-http-exchange",
+          "alt": "Diagram of an HTTP exchange that fetches one web page. Two dashed frames side by side: Web browser on the left and Web server on the right. Box 1, in the browser frame at the top, says HTTP requests: tails.html, then its images. An arrow points down and right from it to box 2, in the server frame, which says Finds each file in its storage. An arrow points down and left from box 2 to box 3, in the browser frame at the bottom, which says HTTP responses arrive: the page's HTML and images.",
+          "caption": "HTTP: the browser asks, and the server answers with the page's files."
+        },
+        {
+          "type": "text",
+          "text": "HTTP adds no encryption. The request and the response travel as plain text, readable by anyone who intercepts the packets."
+        },
+        {
+          "type": "example",
+          "id": "ex-http-request",
+          "question": "A student clicks a link to a web page about volcanoes. Describe how HTTP is used to get the page from the web server to the student's browser. [3]",
+          "steps": [
+            "The web browser sends an HTTP request to the web server for the volcano page.",
+            "The web server finds the page and sends its data (HTML, images) back in HTTP responses.",
+            "The data crosses the internet in packets, and the browser displays the page."
+          ],
+          "answer": "The web browser sends an HTTP request to the web server, asking for the volcano page named in the URL. The web server finds the page and sends the page's data, such as its HTML and images, back in HTTP responses. The data travels across the internet in packets, and the browser displays the page.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "browser sends HTTP request to web server for the page; server finds it and sends HTTP response with the page's data (HTML, images); browser displays the page",
+            "requires": [
+              "sends an HTTP request",
+              "web server",
+              [
+                "HTTP response",
+                "HTTP responses"
+              ],
+              "HTML",
+              "displays the page"
+            ],
+            "forbids": [
+              "web server sends an HTTP request",
+              "browser sends an HTTP response",
+              "HTTP encrypts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-http-wifi",
+          "prompt": "A library's public Wi-Fi is watched by an attacker who captures every packet. Ana logs in to a website whose URL begins http:// . What can the attacker do with the packets that hold Ana's password?",
+          "hint": "Decide whether this protocol adds any encryption.",
+          "options": [
+            {
+              "text": "read her password, because HTTP sends data unencrypted",
+              "correct": true
+            },
+            {
+              "text": "nothing, because HTTP encrypts data before it is sent",
+              "correct": false
+            },
+            {
+              "text": "read only the domain name, because HTTP encrypts the rest",
+              "correct": false
+            },
+            {
+              "text": "nothing, because packets on Wi-Fi can't be intercepted",
+              "correct": false
+            }
+          ],
+          "explain": "The URL starts http, not https, so nothing is encrypted and the password can be read in the captured packets. HTTP has no encryption of its own; that is what the S in HTTPS adds. Packets on any network, wired or wireless, can be intercepted.",
+          "verify": {
+            "kind": "choice",
+            "truth": "read her password, because HTTP sends data unencrypted"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "hypertext transfer protocol secure (HTTPS)",
+          "statement": "HTTP used together with the SSL/TLS security protocol, so that the data sent between the web browser and the web server is encrypted.",
+          "plain": "HTTP with encryption added."
+        },
+        {
+          "type": "text",
+          "text": "Purpose. [[https|HTTPS]] keeps data secure while it is transmitted, such as login details, card numbers and personal details."
+        },
+        {
+          "type": "text",
+          "text": "SSL is the [[ssl|secure socket layer]] protocol; TLS, transport layer security, is its newer version."
+        },
+        {
+          "type": "text",
+          "text": "Operation. Before any page data is sent, the browser and the server set up a secure connection. The server sends its digital certificate, which holds its [[public-key|public key]], and the browser checks the certificate is authentic. {{lesson:5.3.2}} goes through these SSL steps one at a time, with a diagram."
+        },
+        {
+          "type": "text",
+          "text": "Once the certificate is accepted, the data is encrypted using [[asymmetric-encryption|asymmetric encryption]] ({{lesson:2.3}}). Whatever the browser encrypts with the server's public key can be decrypted only with the matching [[private-key|private key]], which never leaves the server. In practice, the keys are used to agree a shared secret key, which then encrypts the data in both directions."
+        },
+        {
+          "type": "text",
+          "text": "[[encryption|Encryption]] doesn't stop data being intercepted. It makes intercepted data meaningless to anyone without the key."
+        },
+        {
+          "type": "text",
+          "text": "Checking. A URL that begins `https://`, and a padlock symbol in the address bar of many browsers, show that a page uses HTTPS."
+        },
+        {
+          "type": "example",
+          "id": "ex-https-club",
+          "question": "A youth football club's registration form collects each player's date of birth and a parent's phone number. The form's page uses HTTPS. Explain how HTTPS keeps these details secure while they are sent to the club's web server. [4]",
+          "steps": [
+            "Say what HTTPS is: HTTP with SSL/TLS.",
+            "Before any data is sent, the browser checks the server's digital certificate is authentic.",
+            "The data is encrypted with the server's public key, and only the matching private key can decrypt it.",
+            "Give the effect: intercepted data can't be understood."
+          ],
+          "answer": "HTTPS is HTTP used with the SSL/TLS protocol. Before any details are sent, the web server gives the browser its digital certificate, and the browser checks that it is authentic. The details are then encrypted with the server's public key, so they can be decrypted only with the server's private key. If the packets are intercepted, the details cannot be understood without the key.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "HTTP with SSL/TLS; browser checks the server's digital certificate is authentic; data encrypted with server's public key, decrypted only with its private key; intercepted data cannot be understood",
+            "requires": [
+              "SSL/TLS",
+              "digital certificate",
+              "authentic",
+              "encrypted",
+              "public key",
+              "private key",
+              [
+                "cannot be understood",
+                "meaningless"
+              ]
+            ],
+            "forbids": [
+              "cannot be intercepted",
+              "stops the data being intercepted",
+              "prevents interception",
+              "encrypted using the server's private key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-padlock",
+          "prompt": "A text message links to a site selling concert tickets. Its URL starts https:// and the browser shows a padlock. What does this tell the buyer?",
+          "hint": "Think about what HTTPS actually changes about the data, and what it can't check.",
+          "options": [
+            {
+              "text": "the data sent to and from the site is encrypted",
+              "correct": true
+            },
+            {
+              "text": "the company running the site is genuine and honest",
+              "correct": false
+            },
+            {
+              "text": "the buyer's data cannot be intercepted on the way",
+              "correct": false
+            },
+            {
+              "text": "the site has been checked and holds no malware",
+              "correct": false
+            }
+          ],
+          "explain": "HTTPS only shows that the connection is encrypted. A fake ticket site can get a certificate for its own domain name and use HTTPS too, so the padlock doesn't prove the seller is honest. Encrypted data can still be intercepted; it just can't be understood.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the data sent to and from the site is encrypted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The internet is the infrastructure: the connected networks, cables and routers that carry data. The world wide web is all the websites and web pages that are reached through the internet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HTTPS is HTTP with SSL/TLS. The browser checks the web server's digital certificate is authentic, then the data is encrypted (what the browser encrypts with the server's public key, only the server's private key can decrypt). Intercepted data can't be understood without the key, but it can still be intercepted."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A URL is a web page's address, written in text. It may include the protocol (https), the domain name (www.example.com) and the web page or file name (index.html)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HTTP is the protocol a web browser and a web server use to request a web page and send its data back. HTTP does not encrypt the data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A protocol is a set of rules for how data is transmitted between devices."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using \"the internet\" and \"the world wide web\" as if they meant the same thing. The internet is the hardware infrastructure; the web is the web pages reached through it.",
+    "Writing that HTTPS stops data being intercepted. Encrypted data can still be intercepted; HTTPS makes it meaningless without the key.",
+    "Taking https and a padlock as proof that a site is genuine, or saying a site \"looks secure\". They show only that the connection is encrypted; a fake site can use HTTPS too.",
+    "Calling the domain name an IP address, or writing a MAC address as part of a URL. A URL such as https://www.example.com/index.html holds a domain name; the DNS finds the matching IP address later.",
+    "Giving two examples of the same part when asked for parts of a URL, such as http and https. Both are the protocol, so they count once.",
+    "Thinking the internet or the internet service provider (ISP) stores web pages. Pages are stored on web servers; the ISP provides the connection."
+  ],
+  "examTips": [
+    "Internet versus web (Paper 1): a \"Describe the difference\" question wants one sentence for each. The internet is the infrastructure; the web is all the websites and web pages that are reached through it.",
+    "\"Identify\" the parts of a URL (Paper 1): copy each part exactly from the URL given and label it protocol, domain name or web page (file) name. Each part counts once.",
+    "\"Explain\" how HTTPS secures data (Paper 1): name SSL/TLS, the check of the digital certificate, encryption with the public and private keys, and the effect, that intercepted data can't be understood. Use one point per sentence."
+  ],
+  "readingMinutes": 24
+}

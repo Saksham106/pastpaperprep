@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.2.2",
+  "slug": "two-dimensional-arrays",
+  "title": "Two-dimensional arrays",
+  "level": "0478",
+  "topic": 8,
+  "summary": "A [[two-dimensional-array|two-dimensional (2D) array]] stores values of one data type in rows and columns, like a table, under one identifier. You reach one element with two [[index|indexes]], row then column, and visit every element with one FOR loop inside another. Paper 2 uses 2D [[array|arrays]] in trace tables, find-the-error questions and the 15-mark scenario question.",
+  "goals": [
+    {
+      "text": "Declare a 2D array with both pairs of bounds and a data type, and read or write one element using two indexes, including variables as indexes.",
+      "bullets": [
+        "8.2.2-1"
+      ]
+    },
+    {
+      "text": "Use nested FOR loops to write a value into, or output, every element, row by row or column by column, and trace them with one column per element.",
+      "bullets": [
+        "8.2.2-1"
+      ]
+    },
+    {
+      "text": "Total each row or column, and find each row's lowest value, in a 2D array used alongside a 1D array of names.",
+      "bullets": [
+        "8.2.2-1"
+      ]
+    },
+    {
+      "text": "Write, trace and correct 2D-array algorithms in the style of the Paper 2 scenario question.",
+      "bullets": [
+        "8.2.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "7.5",
+    "8.1.3",
+    "8.1.6",
+    "8.2.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "2d array pseudocode",
+    "two dimensional array",
+    "nested loops with arrays",
+    "2d list python",
+    "array rows and columns",
+    "row and column totals"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-1d-assign",
+      "prompt": "The 1D array `Bins` holds 6, 11, 2 and 15 at indexes 1 to 4, and `Index` holds 4. Then `Bins[Index - 2] ← Bins[Index] - Bins[1]` runs. What does `Bins[2]` hold now?",
+      "hint": "Work out each index first, then look up the elements and carry out the assignment.",
+      "answer": {
+        "value": 9,
+        "tolerance": 0
+      },
+      "explain": "`Index - 2` is 2, so the result goes into `Bins[2]`. `Bins[Index]` is `Bins[4]`, which holds 15, so `Bins[2]` becomes $15 - 6 = 9$ and its old value, 11, is replaced. Answering 3 subtracts the indexes ($4 - 1$) instead of the elements they point to. Revise it in {{lesson:8.2.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "15 - 6",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nested-count",
+      "prompt": "`Count` starts at 0. The loop `FOR A ← 1 TO 5` contains the loop `FOR B ← 1 TO 2`, whose body is `Count ← Count + 1`. What does `Count` hold after both loops end?",
+      "hint": "Work out how many passes the inner loop makes for each pass of the outer loop.",
+      "answer": {
+        "value": 10,
+        "tolerance": 0
+      },
+      "explain": "The inner loop runs all 2 of its passes on each of the 5 outer passes, so the body runs $5 \\times 2 = 10$ times. Revise it in {{lesson:8.1.6}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "5 * 2",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "declare",
+      "heading": "Declaring a 2D array and using one element",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A vending machine has 3 shelves, and each shelf has 4 slots. To say which snack you want, you need two numbers: the shelf and the slot."
+        },
+        {
+          "type": "definition",
+          "term": "two-dimensional (2D) array",
+          "statement": "An array whose elements are arranged in rows and columns, like a table, under one identifier. Every element has the same data type and is found by two indexes: the first picks the row and the second picks the column.",
+          "plain": "A table of values of one type, found by row number and column number."
+        },
+        {
+          "type": "text",
+          "text": "A [[one-dimensional-array|1D array]] ({{lesson:8.2.1}}) is one row of values with one [[index|index]]. A [[two-dimensional-array|2D array]] adds a second index, so it can hold a whole table, such as the stock in every slot of the machine."
+        },
+        {
+          "type": "text",
+          "text": "Declaring. `DECLARE Stock : ARRAY[1:3, 1:4] OF INTEGER` gives the identifier, the bounds of the rows (1 to 3), the bounds of the columns (1 to 4) and the data type. It has $3 \\times 4 = 12$ elements. [[pseudocode|Pseudocode]] bounds usually start at 1, but a question may declare them from 0, such as `ARRAY[0:2, 0:3]`."
+        },
+        {
+          "type": "text",
+          "text": "Using one element. `Stock[2, 4]` is row 2, column 4: the row index always comes first. `Stock[2, 4] ← 6` writes a value into it and `OUTPUT Stock[2, 4]` reads it. Either index can be a variable or an expression, such as `Stock[Shelf, Slot + 1]`."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-2-stock-grid",
+          "alt": "The array Stock drawn as a grid of 12 cells in 3 rows of 4. The rows are labelled row 1, row 2 and row 3 down the left, and the column numbers 1 to 4 are printed above the top row. Row 1 holds 5, 2, 0, 7. Row 2 holds 3, 8, 4, 6. Row 3 holds 1, 0, 9, 2. The cell in row 2, column 4, holding 6, is highlighted.",
+          "caption": "The array `Stock` as a table. `Stock[2, 4]` is row 2, column 4, so it holds 6."
+        },
+        {
+          "type": "text",
+          "text": "In Python a 2D array is a list of lists, one inner list per row. Python counts from 0, so row 2, column 4 is `stock[1][3]`."
+        },
+        {
+          "type": "code",
+          "id": "code-stock",
+          "pseudocode": "DECLARE Stock : ARRAY[1:3, 1:4] OF INTEGER\nDECLARE Shelf : INTEGER\nDECLARE Slot : INTEGER\nStock[1, 3] ← 8\nStock[3, 1] ← 5\nShelf ← 3\nSlot ← 1\nStock[Shelf, Slot] ← Stock[Shelf, Slot] - 2\nStock[Slot, Shelf] ← Stock[Slot, Shelf] + Stock[Shelf, Slot]\nOUTPUT Stock[1, 3]\nOUTPUT Stock[3, 1]",
+          "python": "stock = [[0] * 4 for shelf in range(3)]\nstock[0][2] = 8\nstock[2][0] = 5\nshelf = 2\nslot = 0\nstock[shelf][slot] = stock[shelf][slot] - 2\nstock[slot][shelf] = stock[slot][shelf] + stock[shelf][slot]\nprint(stock[0][2])\nprint(stock[2][0])",
+          "caption": "Variables as indexes. In the Python tab, shelf 3 is index 2 and slot 1 is index 0."
+        },
+        {
+          "type": "example",
+          "id": "ex-stock-output",
+          "question": "State what the algorithm above outputs. [2]",
+          "steps": [
+            "The first two assignments store 8 in `Stock[1, 3]` (row 1, column 3) and 5 in `Stock[3, 1]` (row 3, column 1). These are different elements.",
+            "`Shelf` is 3 and `Slot` is 1, so `Stock[Shelf, Slot]` is `Stock[3, 1]`. It becomes $5 - 2 = 3$.",
+            "`Stock[Slot, Shelf]` swaps the indexes, so it is `Stock[1, 3]`. It becomes $8 + 3 = 11$, using the new value of `Stock[3, 1]`.",
+            "The two OUTPUT statements print `Stock[1, 3]`, then `Stock[3, 1]`, each on its own line."
+          ],
+          "answer": "It outputs 11, 3.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-stock"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bays",
+          "prompt": "A car park app declares `DECLARE Taken : ARRAY[1:4, 0:14] OF BOOLEAN`, with one row per level and one column per bay. How many elements does `Taken` have?",
+          "hint": "Count how many index values each pair of bounds covers, then combine the two counts.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "1 to 4 is 4 rows. 0 to 14 is 15 columns, because 0 is an index too. $4 \\times 15 = 60$. Answering 56 uses $4 \\times 14$ and leaves out column 0.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 * 15",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bounds",
+          "prompt": "`Stock` is declared as `ARRAY[1:3, 1:4] OF INTEGER`. Which statement would stop the program because an index is out of range?",
+          "hint": "Check the first index against the first pair of bounds and the second index against the second pair.",
+          "options": [
+            {
+              "text": "OUTPUT Stock[4, 2]",
+              "correct": true
+            },
+            {
+              "text": "OUTPUT Stock[2, 4]",
+              "correct": false
+            },
+            {
+              "text": "OUTPUT Stock[3, 4]",
+              "correct": false
+            }
+          ],
+          "explain": "The first index is the row, and there are only rows 1 to 3, so row 4 doesn't exist. `Stock[2, 4]` is row 2, column 4, which exists; thinking it is out of range reads the column first. `Stock[3, 4]` is the last element: pseudocode bounds include the upper value.",
+          "verify": {
+            "kind": "choice",
+            "truth": "OUTPUT Stock[4, 2]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nested-loops",
+      "heading": "Writing and reading every element with nested loops",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A small hotel has 2 floors with 3 doors each. Each room number is the floor times 100 plus the door, so floor 2, door 3 is room 203."
+        },
+        {
+          "type": "text",
+          "text": "To reach every element, put one [[count-controlled-loop|FOR loop]] inside another ([[nested-statement|nested statement]], {{lesson:8.1.6}}). The outer loop picks the row. For each row, the inner loop runs all the way through the columns. So the elements are visited row by row: [1, 1], [1, 2], [1, 3], then [2, 1], and so on."
+        },
+        {
+          "type": "code",
+          "id": "code-rooms",
+          "pseudocode": "DECLARE Room : ARRAY[1:2, 1:3] OF INTEGER\nDECLARE Floor : INTEGER\nDECLARE Door : INTEGER\nFOR Floor ← 1 TO 2\n    FOR Door ← 1 TO 3\n        Room[Floor, Door] ← Floor * 100 + Door\n    NEXT Door\nNEXT Floor\nFOR Door ← 1 TO 3\n    OUTPUT Room[2, Door]\nNEXT Door",
+          "python": "room = [[0] * 3 for floor in range(2)]\nfor floor in range(2):\n    for door in range(3):\n        room[floor][door] = (floor + 1) * 100 + (door + 1)\nfor door in range(3):\n    print(room[1][door])",
+          "caption": "Writes a room number into every element, then outputs floor 2. In Python, floor + 1 and door + 1 turn the indexes from 0 back into the real floor and door."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-rooms",
+          "question": "Complete a [[trace-table|trace table]] for the room-numbering algorithm and state what it outputs. [5]",
+          "steps": [
+            "The columns are `Floor`, `Door`, one column for each of the six elements of `Room`, then OUTPUT.",
+            "The outer loop sets `Floor` to 1. The inner loop then runs through `Door` = 1, 2, 3 and fills row 1 with 101, 102, 103.",
+            "The outer loop sets `Floor` to 2, and the inner loop starts again from `Door` = 1, filling row 2. The first inner pass shares the outer pass's row: $\\begin{array}{c|c|c|c|c|c|c|c|c} \\text{Floor} & \\text{Door} & \\text{Room[1, 1]} & \\text{Room[1, 2]} & \\text{Room[1, 3]} & \\text{Room[2, 1]} & \\text{Room[2, 2]} & \\text{Room[2, 3]} & \\text{OUTPUT} \\\\ \\hline 1 & 1 & 101 &  &  &  &  &  &  \\\\  & 2 &  & 102 &  &  &  &  &  \\\\  & 3 &  &  & 103 &  &  &  &  \\\\ 2 & 1 &  &  &  & 201 &  &  &  \\\\  & 2 &  &  &  &  & 202 &  &  \\\\  & 3 &  &  &  &  &  & 203 &  \\\\  & 1 &  &  &  &  &  &  & 201 \\\\  & 2 &  &  &  &  &  &  & 202 \\\\  & 3 &  &  &  &  &  &  & 203 \\end{array}$",
+            "The last loop keeps the row index fixed at 2 and steps `Door` from 1 to 3, so it outputs the three elements of row 2, one per line."
+          ],
+          "answer": "It outputs 201, 202, 203.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-rooms"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Writing and reading. The same pair of loops can write a value into every element (`Room[Floor, Door] ← 0` clears the array; `INPUT Room[Floor, Door]` reads one value per element) or read every element (`OUTPUT Room[Floor, Door]`)."
+        },
+        {
+          "type": "text",
+          "text": "Order. Swap the two loops (both the FOR lines and the NEXT lines) and the array is visited column by column instead. The element is still written `Room[Floor, Door]`: the loop order changes the visiting order, not the meaning of the indexes."
+        },
+        {
+          "type": "code",
+          "id": "code-rooms-cols",
+          "pseudocode": "// Room[] already holds the room numbers from the algorithm above\nDECLARE Floor : INTEGER\nDECLARE Door : INTEGER\nFOR Door ← 1 TO 3\n    FOR Floor ← 1 TO 2\n        OUTPUT Room[Floor, Door]\n    NEXT Floor\nNEXT Door",
+          "python": "# room already holds the room numbers from the algorithm above\nfor door in range(3):\n    for floor in range(2):\n        print(room[floor][door])",
+          "caption": "The same array, with the loops the other way round."
+        },
+        {
+          "type": "check",
+          "id": "check-rooms-cols",
+          "prompt": "Which shows everything this second algorithm outputs?",
+          "hint": "Write down the value of `Door` for the first outer pass, then run the inner loop all the way through before changing it.",
+          "options": [
+            {
+              "text": "101 201 102 202 103 203",
+              "correct": true
+            },
+            {
+              "text": "101 102 103 201 202 203",
+              "correct": false
+            },
+            {
+              "text": "101 202",
+              "correct": false
+            }
+          ],
+          "explain": "The outer loop holds `Door` at 1 while `Floor` goes 1, 2, giving 101 and 201; then `Door` is 2, and so on. Row-by-row order would need `Floor` as the outer loop. 101 202 treats the loops as stepping together, but the inner loop finishes all its passes for each outer pass.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-rooms-cols",
+            "setup": "DECLARE Room : ARRAY[1:2, 1:3] OF INTEGER\nDECLARE F : INTEGER\nDECLARE D : INTEGER\nFOR F ← 1 TO 2\n    FOR D ← 1 TO 3\n        Room[F, D] ← F * 100 + D\n    NEXT D\nNEXT F",
+            "pythonSetup": "room = [[101, 102, 103], [201, 202, 203]]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Inputting in another order. A sound engineer sets the volume level of 2 microphones for each of 3 songs. `Level[Microphone, Song]` has one row per microphone and one column per song, but the engineer types the levels song by song: microphone 1, then microphone 2."
+        },
+        {
+          "type": "code",
+          "id": "code-levels",
+          "pseudocode": "DECLARE Level : ARRAY[1:2, 1:3] OF INTEGER\nDECLARE Microphone : INTEGER\nDECLARE Song : INTEGER\nFOR Song ← 1 TO 3\n    FOR Microphone ← 1 TO 2\n        INPUT Level[Microphone, Song]\n    NEXT Microphone\nNEXT Song\nOUTPUT Level[1, 2] - Level[2, 1]",
+          "python": "level = [[0] * 3 for microphone in range(2)]\nfor song in range(3):\n    for microphone in range(2):\n        level[microphone][song] = int(input())\nprint(level[0][1] - level[1][0])",
+          "caption": "The column is the outer loop, so the values are stored column by column."
+        },
+        {
+          "type": "check",
+          "id": "check-levels-output",
+          "prompt": "The engineer types 14, 9, 21, 6, 17, 11 in that order. What number does the algorithm output?",
+          "hint": "List the elements in the order the two loops visit them, then pair each typed value with its element.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "`Song` is the outer loop, so 14 goes into `Level[1, 1]`, 9 into `Level[2, 1]` and 21 into `Level[1, 2]`: $21 - 9 = 12$. Answering 3 fills the array row by row, putting 9 in `Level[1, 2]` and 6 in `Level[2, 1]`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-levels",
+            "input": "14\n9\n21\n6\n17\n11"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-levels-reverse",
+          "prompt": "For the next concert, the engineer wants `Level[1, 3]` to hold 30, using the same algorithm. Which value typed must be 30? Give its position in the typing order (1 for the first value typed) as a whole number.",
+          "hint": "Count how many values each pass of the outer loop reads, then find the pass and the inner pass that store `Level[1, 3]`.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "Each song reads 2 values, so songs 1 and 2 use the first 4. In the song 3 pass, microphone 1 comes first, so `Level[1, 3]` is the 5th value. Answering 3 counts row by row, as if row 1 were typed first; answering 6 gives `Level[2, 3]`.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3 - 1) * 2 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "In Python, `[[0] * 3] * 2` makes two references to one inner list, so writing to one row changes both. Build each row separately: `[[0] * 3 for floor in range(2)]`."
+        },
+        {
+          "type": "check",
+          "id": "check-python-index",
+          "prompt": "A bigger hotel has 4 floors of 6 doors. Its Python program fills a list of lists with `room[floor][door] = (floor + 1) * 100 + (door + 1)` for every floor and door, with indexes from 0. What number does `room[3][0]` hold?",
+          "hint": "Turn each Python index into the real floor and door first.",
+          "answer": {
+            "value": 401,
+            "tolerance": 0
+          },
+          "explain": "Index 3 is the fourth floor and index 0 the first door, so the room is $4 \\times 100 + 1 = 401$. Answering 300 uses the Python indexes as the floor and door, forgetting that they count from 0.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3 + 1) * 100 + (0 + 1)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Row totals, column totals and lowest values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A charity runs 3 stalls on 4 Saturdays and records each stall's profit in whole pounds. A stall that spends more than it takes makes a negative profit (a loss)."
+        },
+        {
+          "type": "text",
+          "text": "A 2D array holds one data type, so the names go in a separate 1D array. `StallName[1:3]` holds the names and `Profit[1:3, 1:4]` the profits: row = stall, column = Saturday. The same index means the same stall in both arrays, so `StallName[2]` names the stall whose profits are in row 2: $\\begin{array}{c|l|c|c|c|c} \\text{Index} & \\text{StallName} & \\text{Sat 1} & \\text{Sat 2} & \\text{Sat 3} & \\text{Sat 4} \\\\ \\hline 1 & \\text{\"Cakes\"} & 42 & 35 & 16 & 50 \\\\ 2 & \\text{\"Books\"} & 18 & -4 & 22 & 9 \\\\ 3 & \\text{\"Plants\"} & 30 & 41 & 27 & -12 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Row totals. To total each row, set the total to 0 inside the outer loop, just before the inner loop, so each stall starts again from 0 ([[totalling|totalling]], {{lesson:7.5}}). Add each element in the inner loop. Store or output the total after the inner loop ends, once per row."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-stalls",
+          "question": "`StallName[1:3]` and `Profit[1:3, 1:4]` already hold the data above. Write the pseudocode to: total each stall's profit over the 4 Saturdays and store it in the 1D array `StallTotal[1:3]`; output each stall's name and total; then output the name of the stall with the highest total. [6]",
+          "steps": [
+            "Use nested loops: the outer loop `FOR Stall ← 1 TO 3`, the inner loop `FOR Day ← 1 TO 4`. (1 mark)",
+            "Set `Total ← 0` inside the outer loop, before the inner loop. (1 mark)",
+            "In the inner loop, add `Profit[Stall, Day]` to `Total`. (1 mark)",
+            "After the inner loop, store `Total` in `StallTotal[Stall]` and output the stall's name with its total. (1 mark)",
+            "Find the highest: set `Best ← 1`, then loop from stall 2 to 3 and set `Best` to any stall whose total is greater than `StallTotal[Best]`. (1 mark)",
+            "After that loop, output `StallName[Best]` with a message. (1 mark)"
+          ],
+          "answer": "The algorithm loops over each stall and sets `Total` to 0 for that stall. An inner loop over the 4 Saturdays adds `Profit[Stall, Day]` to `Total`. After the inner loop it stores `Total` in `StallTotal[Stall]` and outputs the name and total. It then sets `Best` to 1, loops from stall 2 to 3 and stores the index of any greater total in `Best`. After that loop it outputs `StallName[Best]`. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "nested loops stall then day; Total set to 0 for each stall; add Profit[Stall, Day]; store in StallTotal and output name and total after the inner loop; Best starts at 1 and takes the index of any greater total; output StallName[Best] after the loop",
+            "requires": [
+              [
+                "each stall"
+              ],
+              [
+                "to 0"
+              ],
+              [
+                "Profit[Stall, Day]"
+              ],
+              [
+                "After the inner loop"
+              ],
+              [
+                "Best` to 1",
+                "Best to 1"
+              ],
+              [
+                "StallName[Best]"
+              ]
+            ],
+            "forbids": [
+              "Profit[Day, Stall]",
+              "Total to 0 before the outer loop"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-stalls",
+          "pseudocode": "DECLARE StallTotal : ARRAY[1:3] OF INTEGER\nDECLARE Stall : INTEGER\nDECLARE Day : INTEGER\nDECLARE Total : INTEGER\nDECLARE Best : INTEGER\n// StallName[] and Profit[] already hold the data\nFOR Stall ← 1 TO 3\n    Total ← 0\n    FOR Day ← 1 TO 4\n        Total ← Total + Profit[Stall, Day]\n    NEXT Day\n    StallTotal[Stall] ← Total\n    OUTPUT StallName[Stall], \" made \", Total\nNEXT Stall\nBest ← 1\nFOR Stall ← 2 TO 3\n    IF StallTotal[Stall] > StallTotal[Best]\n      THEN\n        Best ← Stall\n    ENDIF\nNEXT Stall\nOUTPUT \"Most profit: \", StallName[Best]",
+          "python": "# stall_name and profit already hold the data\nstall_total = [0] * 3\nfor stall in range(3):\n    total = 0\n    for day in range(4):\n        total = total + profit[stall][day]\n    stall_total[stall] = total\n    print(f\"{stall_name[stall]} made {total}\")\nbest = 0\nfor stall in range(1, 3):\n    if stall_total[stall] > stall_total[best]:\n        best = stall\nprint(f\"Most profit: {stall_name[best]}\")",
+          "caption": "Answer to the example above. `Best` stores the index of the best stall, so its name and total can both be found."
+        },
+        {
+          "type": "check",
+          "id": "check-stalls-tie",
+          "prompt": "The Plants stall's Saturday 4 profit is corrected from −12 to 45, and nothing else changes. Which shows everything the answer above now outputs?",
+          "hint": "Recompute the Plants total, then follow the IF in the last loop for each stall in turn.",
+          "options": [
+            {
+              "text": "Cakes made 143 Books made 45 Plants made 143 Most profit: Cakes",
+              "correct": true
+            },
+            {
+              "text": "Cakes made 143 Books made 45 Plants made 143 Most profit: Plants",
+              "correct": false
+            },
+            {
+              "text": "Cakes made 143 Books made 45 Plants made 143 Most profit: Cakes Most profit: Plants",
+              "correct": false
+            }
+          ],
+          "explain": "Plants now totals $30 + 41 + 27 + 45 = 143$, the same as Cakes. The test is `>`, and 143 is not greater than 143, so `Best` stays 1. Choosing Plants treats the test as `>=`. Naming both would need a second loop that outputs every stall whose total equals the highest.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-stalls",
+            "setup": "DECLARE StallName : ARRAY[1:3] OF STRING\nDECLARE Profit : ARRAY[1:3, 1:4] OF INTEGER\nStallName[1] ← \"Cakes\"\nStallName[2] ← \"Books\"\nStallName[3] ← \"Plants\"\nProfit[1, 1] ← 42\nProfit[1, 2] ← 35\nProfit[1, 3] ← 16\nProfit[1, 4] ← 50\nProfit[2, 1] ← 18\nProfit[2, 2] ← -4\nProfit[2, 3] ← 22\nProfit[2, 4] ← 9\nProfit[3, 1] ← 30\nProfit[3, 2] ← 41\nProfit[3, 3] ← 27\nProfit[3, 4] ← 45",
+            "pythonSetup": "stall_name = [\"Cakes\", \"Books\", \"Plants\"]\nprofit = [[42, 35, 16, 50], [18, -4, 22, 9], [30, 41, 27, 45]]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Column totals. To total each Saturday across the stalls, make the column the outer loop. The index order inside the brackets stays `Profit[Stall, Day]`."
+        },
+        {
+          "type": "code",
+          "id": "code-day-totals",
+          "pseudocode": "DECLARE Stall : INTEGER\nDECLARE Day : INTEGER\nDECLARE DayTotal : INTEGER\nFOR Day ← 1 TO 4\n    DayTotal ← 0\n    FOR Stall ← 1 TO 3\n        DayTotal ← DayTotal + Profit[Stall, Day]\n    NEXT Stall\n    OUTPUT DayTotal\nNEXT Day",
+          "python": "for day in range(4):\n    day_total = 0\n    for stall in range(3):\n        day_total = day_total + profit[stall][day]\n    print(day_total)",
+          "caption": "One total for each Saturday."
+        },
+        {
+          "type": "check",
+          "id": "check-day-totals",
+          "prompt": "Using the data in the table, which shows everything this algorithm outputs?",
+          "hint": "Hold `Day` at 1 and add down that column of the table, then move to the next column.",
+          "options": [
+            {
+              "text": "90 72 65 47",
+              "correct": true
+            },
+            {
+              "text": "143 45 86",
+              "correct": false
+            },
+            {
+              "text": "90 162 227 274",
+              "correct": false
+            },
+            {
+              "text": "90 80 65 71",
+              "correct": false
+            }
+          ],
+          "explain": "Saturday 2 is $35 + (-4) + 41 = 72$ and Saturday 4 is $50 + 9 + (-12) = 47$. 143 45 86 are the row totals, which need `Stall` as the outer loop. 90 162 227 274 keeps adding without resetting `DayTotal`. 90 80 65 71 adds the losses as if they were profits.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-day-totals",
+            "setup": "DECLARE StallName : ARRAY[1:3] OF STRING\nDECLARE Profit : ARRAY[1:3, 1:4] OF INTEGER\nStallName[1] ← \"Cakes\"\nStallName[2] ← \"Books\"\nStallName[3] ← \"Plants\"\nProfit[1, 1] ← 42\nProfit[1, 2] ← 35\nProfit[1, 3] ← 16\nProfit[1, 4] ← 50\nProfit[2, 1] ← 18\nProfit[2, 2] ← -4\nProfit[2, 3] ← 22\nProfit[2, 4] ← 9\nProfit[3, 1] ← 30\nProfit[3, 2] ← 41\nProfit[3, 3] ← 27\nProfit[3, 4] ← -12",
+            "pythonSetup": "stall_name = [\"Cakes\", \"Books\", \"Plants\"]\nprofit = [[42, 35, 16, 50], [18, -4, 22, 9], [30, 41, 27, -12]]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Highest and lowest. To find each row's lowest value, start from an element of that row, such as `Profit[Stall, 1]`, then compare every element of the row with it. Starting from 0 gives a wrong lowest value whenever every value in the row is above 0."
+        },
+        {
+          "type": "code",
+          "id": "code-worst-bug",
+          "pseudocode": "DECLARE Stall : INTEGER\nDECLARE Day : INTEGER\nDECLARE Worst : INTEGER\nFOR Stall ← 1 TO 3\n    Worst ← 0\n    FOR Day ← 1 TO 4\n        IF Profit[Stall, Day] < Worst\n          THEN\n            Worst ← Profit[Stall, Day]\n        ENDIF\n    NEXT Day\n    OUTPUT StallName[Stall], \" worst: \", Worst\nNEXT Stall",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-worst-bug",
+          "prompt": "The algorithm above should output each stall's name and its lowest Saturday profit. Identify the line with the error and its correction.",
+          "hint": "Trace the loops for each stall in turn and compare the output with the table.",
+          "options": [
+            {
+              "text": "line 5 should be Worst ← Profit[Stall, 1]",
+              "correct": true
+            },
+            {
+              "text": "line 5 should come before line 4",
+              "correct": false
+            },
+            {
+              "text": "line 7 should be IF Profit[Stall, Day] > Worst",
+              "correct": false
+            },
+            {
+              "text": "line 6 should be FOR Day ← 2 TO 4",
+              "correct": false
+            }
+          ],
+          "explain": "Cakes made a profit every Saturday, so none of its values is below 0: `Worst` stays 0 and a loss that never happened is reported. Moving line 5 before line 4 still starts from 0, and carries one stall's lowest into the next. Using > finds the highest. Starting the inner loop at 2 is only safe once `Worst` starts at `Profit[Stall, 1]`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be Worst ← Profit[Stall, 1]"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-worst",
+          "pseudocode": "DECLARE Stall : INTEGER\nDECLARE Day : INTEGER\nDECLARE Worst : INTEGER\nFOR Stall ← 1 TO 3\n    Worst ← Profit[Stall, 1]\n    FOR Day ← 1 TO 4\n        IF Profit[Stall, Day] < Worst\n          THEN\n            Worst ← Profit[Stall, Day]\n        ENDIF\n    NEXT Day\n    OUTPUT StallName[Stall], \" worst: \", Worst\nNEXT Stall",
+          "python": "for stall in range(3):\n    worst = profit[stall][0]\n    for day in range(4):\n        if profit[stall][day] < worst:\n            worst = profit[stall][day]\n    print(f\"{stall_name[stall]} worst: {worst}\")",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-worst",
+          "prompt": "Using the data in the table, which shows everything the corrected algorithm outputs?",
+          "hint": "For each row, start from its Saturday 1 value and keep the smaller value at each step.",
+          "options": [
+            {
+              "text": "Cakes worst: 16 Books worst: -4 Plants worst: -12",
+              "correct": true
+            },
+            {
+              "text": "Cakes worst: 0 Books worst: -4 Plants worst: -12",
+              "correct": false
+            },
+            {
+              "text": "Cakes worst: 50 Books worst: 22 Plants worst: 41",
+              "correct": false
+            },
+            {
+              "text": "Cakes worst: 42 Books worst: 18 Plants worst: 30",
+              "correct": false
+            }
+          ],
+          "explain": "Each row starts from its own Saturday 1 value and keeps anything smaller, so Cakes ends on its smallest value even though it is above 0. A 0 for Cakes is the faulty version's output. 50, 22 and 41 are each row's highest, which the test `>` would find. 42, 18 and 30 are the starting values, kept only if the IF never changed `Worst`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-worst",
+            "setup": "DECLARE StallName : ARRAY[1:3] OF STRING\nDECLARE Profit : ARRAY[1:3, 1:4] OF INTEGER\nStallName[1] ← \"Cakes\"\nStallName[2] ← \"Books\"\nStallName[3] ← \"Plants\"\nProfit[1, 1] ← 42\nProfit[1, 2] ← 35\nProfit[1, 3] ← 16\nProfit[1, 4] ← 50\nProfit[2, 1] ← 18\nProfit[2, 2] ← -4\nProfit[2, 3] ← 22\nProfit[2, 4] ← 9\nProfit[3, 1] ← 30\nProfit[3, 2] ← 41\nProfit[3, 3] ← 27\nProfit[3, 4] ← -12",
+            "pythonSetup": "stall_name = [\"Cakes\", \"Books\", \"Plants\"]\nprofit = [[42, 35, 16, 50], [18, -4, 22, 9], [30, 41, 27, -12]]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`DECLARE Name : ARRAY[1:R, 1:C] OF INTEGER` declares a 2D array of R rows and C columns, $R \\times C$ elements of one data type. `Name[Row, Col]` is one element: the first index is the row, the second the column."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To visit every element, nest two FOR loops. With the row as the outer loop the array is visited row by row; with the column as the outer loop, column by column. The element is written `Name[Row, Col]` either way."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For one total per row, make the row the outer loop, set the total to 0 inside it, before the inner loop, and store or output the total after the inner loop. For one total per column, do the same with the column as the outer loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find the highest or lowest value in a row, start from an element of that row (such as the first), not from 0, so the result is right whether the values are positive, negative or both."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Swapping the indexes. If the first index is the stall and the second the day, write `Profit[Stall, Day]` even when the day loop is the outer one; `Profit[Day, Stall]` reads the wrong element or goes out of range.",
+    "Starting a highest or lowest value at 0. If every value is below 0 (for the highest) or above 0 (for the lowest), 0 is never replaced; start from an element of the array instead.",
+    "Naming only one winner. Storing a single best index misses a tie; after finding the highest value, loop again and output every element equal to it.",
+    "Setting a row total to 0 once, before the outer loop. Each row then adds on to the last row's total; reset it inside the outer loop.",
+    "Using the wrong bound in a loop, such as running the column loop to the number of rows. Match each loop to its own pair of bounds in the declaration."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to declare a 2D array, give the identifier, both pairs of bounds and the data type: `DECLARE Grid : ARRAY[1:5, 1:8] OF CHAR`.",
+    "In the Paper 2 scenario question, read which data the first index stores (for example, \"the first dimension stores the shop\") and keep that order in every element you write.",
+    "In a Paper 2 trace table, give each array element its own column, such as `Room[1, 2]`, and start a new row for each pass of the inner loop, except the first inner pass, which shares the row where the outer loop variable changes."
+  ],
+  "readingMinutes": 26
+}

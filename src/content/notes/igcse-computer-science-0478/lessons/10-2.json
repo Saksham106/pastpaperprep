@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "10.2",
+  "slug": "logic-circuits-expressions-and-truth-tables",
+  "title": "Logic circuits, expressions and truth tables",
+  "level": "0478",
+  "topic": 10,
+  "summary": "A [[logic-circuit|logic circuit]], a [[logic-expression|logic expression]] and a [[truth-table|truth table]] are three ways of describing the same logic. Paper 2 gives you one of them and asks for another: draw the circuit for an expression, complete the truth table, or write the expression for a circuit or a table.",
+  "goals": [
+    {
+      "text": "Draw a [[logic-circuit|logic circuit]] from a [[logic-expression|logic expression]], with no more than two inputs on any gate and without simplifying.",
+      "bullets": [
+        "10.2-1"
+      ]
+    },
+    {
+      "text": "Complete the 8-row truth table for a logic expression or a logic circuit, using working columns.",
+      "bullets": [
+        "10.2-2"
+      ]
+    },
+    {
+      "text": "Write the logic expression for a given logic circuit.",
+      "bullets": [
+        "10.2-3"
+      ]
+    },
+    {
+      "text": "Write a logic expression from a truth table, and draw the circuit for it.",
+      "bullets": [
+        "10.2-1",
+        "10.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "10.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "logic circuit from an expression",
+    "complete a truth table with three inputs",
+    "write a logic expression from a circuit",
+    "truth table to logic circuit",
+    "logic gate circuits",
+    "boolean expression truth table"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nor-column",
+      "prompt": "Which is the output column of A NOR B, for the rows 00, 01, 10, 11?",
+      "hint": "NOR is OR with its output inverted.",
+      "options": [
+        {
+          "text": "$1\\ 0\\ 0\\ 0$",
+          "correct": true
+        },
+        {
+          "text": "$0\\ 1\\ 1\\ 1$",
+          "correct": false
+        },
+        {
+          "text": "$1\\ 1\\ 1\\ 0$",
+          "correct": false
+        },
+        {
+          "text": "$0\\ 0\\ 0\\ 1$",
+          "correct": false
+        }
+      ],
+      "explain": "OR gives $0\\ 1\\ 1\\ 1$, and NOR inverts it to $1\\ 0\\ 0\\ 0$. $1\\ 1\\ 1\\ 0$ is NAND, and $0\\ 0\\ 0\\ 1$ is AND: a single 1, but in row 11 instead of row 00. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "boolean",
+        "truth": "A NOR B",
+        "column": true,
+        "vars": "A B"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gate-differ",
+      "prompt": "A gate with two inputs outputs 1 when exactly one of its inputs is 1, and 0 otherwise. Which gate is it?",
+      "hint": "Check what the gate does when both inputs are 1.",
+      "options": [
+        {
+          "text": "XOR gate",
+          "correct": true
+        },
+        {
+          "text": "OR gate",
+          "correct": false
+        },
+        {
+          "text": "NAND gate",
+          "correct": false
+        },
+        {
+          "text": "NOR gate",
+          "correct": false
+        }
+      ],
+      "explain": "XOR outputs 1 only when its inputs are different. OR also outputs 1 when both inputs are 1, so it doesn't match. NAND outputs 1 for 00 as well. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "XOR gate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "circuit-from-expression",
+      "heading": "From an expression to a circuit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A drinks machine releases a cup, X, using three inputs, A, B and C. Its designer writes the rule as a [[logic-expression|logic expression]], then builds a [[logic-circuit|logic circuit]] from it."
+        },
+        {
+          "type": "definition",
+          "term": "logic expression",
+          "statement": "A statement of what a logic circuit does, written with its inputs, the operators AND, OR, NOT, NAND, NOR and XOR, and brackets that show the order the gates work in. For example, X = (A AND B) OR NOT C.",
+          "plain": "A circuit written as one line of words."
+        },
+        {
+          "type": "definition",
+          "term": "logic circuit",
+          "statement": "A set of [[logic-gate|logic gates]] connected together so that binary inputs produce a binary output. Each gate's output feeds another gate or is the final output. It is drawn exactly as the expression or statement gives it, without simplifying.",
+          "plain": "Gates wired together, each one feeding the next."
+        },
+        {
+          "type": "text",
+          "text": "Each operator in the expression is one gate. A [[not-gate|NOT gate]] has one input; every other gate has exactly two. Paper 2 circuits have up to three inputs and one output, such as X."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the brackets. The two-input operator left outside them is the last gate, and its output is X. If a NOT stands in front of a bracket holding the whole expression, as in NOT ((A OR B) AND C), that NOT gate is last."
+        },
+        {
+          "type": "text",
+          "text": "2. Draw from the inputs outwards: innermost brackets first, then the gates they feed."
+        },
+        {
+          "type": "text",
+          "text": "3. NOT acts only on the input or bracket straight after it. In A NOR NOT C, only C is inverted. In NOT (B OR C), the whole OR output is inverted."
+        },
+        {
+          "type": "text",
+          "text": "4. An input used in two places has a wire that branches, with a dot where it splits."
+        },
+        {
+          "type": "text",
+          "text": "Some Paper 2 questions write the rule with \"= 1\" after each input, for example X is 1 if (P = 1 AND Q = NOT 1) OR R = 1. Rewrite it before you draw. \"P = 1\" is just P. \"Q = NOT 1\" means Q is 0, so it is NOT Q. A gate between two of these parts keeps its name, so \"(R = 1 NOR S = 1)\" is (R NOR S). This rule becomes X = (P AND NOT Q) OR R."
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-nor-xor",
+          "question": "Draw a logic circuit for X = (A NOR NOT C) OR (B XOR C). Each logic gate may have no more than two inputs. Do not simplify the expression. [4]",
+          "steps": [
+            "Find the brackets: (A NOR NOT C) and (B XOR C). The OR between them is the last gate, and its output is X.",
+            "Left bracket. NOT acts only on C, so C goes into a NOT gate. The NOT gate's output and A are the two inputs of a [[nor-gate|NOR gate]]: the OR shape plus a small circle at its tip.",
+            "Right bracket. B and C go into an [[xor-gate|XOR gate]]. C is now used twice, so its wire branches: one branch to the NOT gate, one to the XOR gate.",
+            "Join. The NOR output and the XOR output go into an [[or-gate|OR gate]], whose output is X.",
+            "Count: four gates, and none has more than two inputs. The finished circuit is in the figure below."
+          ],
+          "answer": "Four gates: NOT on C; NOR on A and NOT C; XOR on B and C; OR on the NOR and XOR outputs, giving X = (A NOR NOT C) OR (B XOR C)",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A NOR NOT C) OR (B XOR C)"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "10-2-nor-xor-circuit",
+          "alt": "Logic circuit with inputs A, C and B on the left, from top to bottom, and output X on the right. Each gate is labelled with its name. Input C branches at a junction dot: one branch goes into a NOT gate, the other into an XOR gate. The NOT gate's output and A feed a NOR gate. C and B go into the XOR gate. The outputs of the NOR gate and the XOR gate go into an OR gate, whose output is X.",
+          "caption": "Answer to the example above. The inputs are drawn in the order A, C, B so that no wires cross. In the exam the inputs are printed for you: draw your gates from them."
+        },
+        {
+          "type": "check",
+          "id": "check-draw-not-bracket",
+          "prompt": "Which describes the circuit for X = NOT (A OR C) AND B?",
+          "hint": "Build the circuit from the inputs outwards, one operator at a time.",
+          "options": [
+            {
+              "text": "A and C into an OR gate, its output into a NOT gate, then that and B into an AND gate",
+              "correct": true
+            },
+            {
+              "text": "A into a NOT gate, then NOT A and C into an OR gate, then that and B into an AND gate",
+              "correct": false
+            },
+            {
+              "text": "A and C into an OR gate, then that and B into an AND gate, then a NOT gate on its output",
+              "correct": false
+            }
+          ],
+          "explain": "The NOT is followed by a bracket, so it inverts the whole OR output, and only then does the AND take B. Inverting just A reads the NOT as acting on the input after it, which needs NOT A OR C. Putting the NOT last inverts the AND as well, which is NOT ((A OR C) AND B).",
+          "verify": {
+            "kind": "choice",
+            "truth": "A and C into an OR gate, its output into a NOT gate, then that and B into an AND gate"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "10-2-faulty-circuit",
+          "alt": "Logic circuit with inputs A, C and B on the left, from top to bottom, and output X on the right. The gates are not labelled. A and C go into a gate with a flat back and a round front. C branches at a junction dot, so C also goes into a gate with a curved back that comes to a point at the front and a second curved line behind its back. B goes into a triangle with a small circle at its tip, and the triangle's output is the second input of that gate. The outputs of the flat-backed gate and the gate with the second curved line go into a last gate with a curved back that comes to a point at the front, whose output is X.",
+          "caption": "A student's drawing, for the check below. The gates are not labelled."
+        },
+        {
+          "type": "check",
+          "id": "check-faulty-circuit",
+          "prompt": "A student draws the circuit in the figure for X = (A AND C) NOR (NOT B XOR C). Which correction does the drawing need?",
+          "hint": "Write the expression the drawing gives, gate by gate, and compare it with the one asked for, bracket by bracket.",
+          "options": [
+            {
+              "text": "The last gate needs a small circle on its output, making it a NOR gate",
+              "correct": true
+            },
+            {
+              "text": "The gate on A and C needs a small circle on its output, making it a NAND gate",
+              "correct": false
+            },
+            {
+              "text": "The gate on NOT B and C needs a NOT gate on its output before the last gate",
+              "correct": false
+            },
+            {
+              "text": "None: every gate matches its part of the expression",
+              "correct": false
+            }
+          ],
+          "explain": "Gate by gate, the drawing gives A AND C, then NOT B, then NOT B XOR C, then the OR shape with no circle: X = (A AND C) OR (NOT B XOR C). The expression joins the brackets with NOR, so the last gate needs the circle. Putting the circle on the gate on A and C makes it NAND instead. A NOT gate after the XOR inverts only one input of the last gate, which isn't NOR. Choosing none misses the absent circle.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The last gate needs a small circle on its output, making it a NOR gate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-equals-one",
+          "prompt": "A specification says the pump runs, X = 1, if (A = 1 OR B = NOT 1) NAND (B = 1 XOR C = 1). Which logic expression is this?",
+          "hint": "Rewrite each \"= 1\" or \"= NOT 1\" part as an input or its NOT first, then keep each gate's name.",
+          "options": [
+            {
+              "text": "X = (A OR NOT B) NAND (B XOR C)",
+              "correct": true
+            },
+            {
+              "text": "X = (A OR B) NAND (B XOR C)",
+              "correct": false
+            },
+            {
+              "text": "X = (A OR NOT B) AND (B XOR C)",
+              "correct": false
+            },
+            {
+              "text": "X = NOT (A OR B) NAND (B XOR C)",
+              "correct": false
+            }
+          ],
+          "explain": "\"A = 1\" is A and \"B = NOT 1\" means B is 0, which is NOT B, so the first bracket is A OR NOT B. \"B = 1 XOR C = 1\" is B XOR C, and NAND stays NAND. Dropping the NOT gives A OR B. Reading NAND as AND drops the final inversion. Putting NOT in front of the whole bracket inverts A as well, which the words never say.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR NOT B) NAND (B XOR C)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "truth-tables",
+      "heading": "Completing a truth table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before the drinks machine is built, its designer checks what X does for every possible set of inputs. A [[truth-table|truth table]] lists them all."
+        },
+        {
+          "type": "text",
+          "text": "Three inputs give $2^3 = 8$ rows. Write them counting up in binary, from 000 to 111. Then column A reads 0 0 0 0 1 1 1 1, column B reads 0 0 1 1 0 0 1 1, and column C reads 0 1 0 1 0 1 0 1."
+        },
+        {
+          "type": "text",
+          "text": "Working columns. Add one column for each gate, in the order you would build the circuit, then the X column. Each column only needs the columns to its left."
+        },
+        {
+          "type": "text",
+          "text": "A circuit is done the same way: name each gate's output, then fill in a column per gate. Truth tables from a problem statement (\"the vent opens when…\") are in {{lesson:10.3}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-table-nor-xor",
+          "question": "Complete the truth table for X = (A NOR NOT C) OR (B XOR C), the expression drawn in the example above. [4]",
+          "steps": [
+            "Write the 8 input rows, counting up in binary from 000 to 111.",
+            "NOT C is the opposite of C. Let P = A NOR NOT C. A NOR gate gives 1 in just one case, both its inputs at 0: here A = 0 and NOT C = 0, which means C = 1.",
+            "Let Q = B XOR C: it is 1 when B and C are different.",
+            "X = P OR Q, so X is 0 only where P and Q are both 0: $\\begin{array}{ccc|c|c|c|c} A & B & C & \\text{NOT } C & P & Q & X \\\\ \\hline 0 & 0 & 0 & 1 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 & 1 & 1 & 1 \\\\ 0 & 1 & 0 & 1 & 0 & 1 & 1 \\\\ 0 & 1 & 1 & 0 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 0 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 & 0 & 1 & 1 \\\\ 1 & 1 & 1 & 0 & 0 & 0 & 0 \\end{array}$",
+            "Check row 101 on the circuit: NOT C = 0, so the NOR gate gets 1 and 0 and gives 0; the XOR gate gets 0 and 1 and gives 1; the OR gate gives 1."
+          ],
+          "answer": "Output column X, rows 000 to 111: $0\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A NOR NOT C) OR (B XOR C)",
+            "column": true,
+            "vars": "A B C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-column-not-b",
+          "prompt": "Complete the truth table for X = NOT B AND (A XOR C). Which is the output column X, rows 000 to 111?",
+          "hint": "Add a working column for each gate before the X column.",
+          "options": [
+            {
+              "text": "$0\\ 1\\ 0\\ 0\\ 1\\ 0\\ 0\\ 0$",
+              "correct": true
+            },
+            {
+              "text": "$1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 1\\ 0\\ 0\\ 1\\ 1\\ 0\\ 0$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 1\\ 0$",
+              "correct": false
+            }
+          ],
+          "explain": "NOT B is 1 in rows 000, 001, 100 and 101. A XOR C is 1 in rows 001, 011, 100 and 110. Both are 1 only in 001 and 100. Reading the NOT as covering everything after it gives $1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0\\ 1$. Treating XOR as OR adds row 101. Leaving out the NOT gives $0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 1\\ 0$.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "NOT B AND (A XOR C)",
+            "column": true,
+            "vars": "A B C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-gate",
+          "prompt": "A circuit computes X = (A ? C) OR NOT B, where ? is one two-input gate. Its output column, rows 000 to 111, is $1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0\\ 0$. Which gate is ?",
+          "hint": "Find the rows where the NOT B input can't decide X on its own.",
+          "options": [
+            {
+              "text": "NOR gate",
+              "correct": true
+            },
+            {
+              "text": "NAND gate",
+              "correct": false
+            },
+            {
+              "text": "OR gate",
+              "correct": false
+            },
+            {
+              "text": "XOR gate",
+              "correct": false
+            }
+          ],
+          "explain": "When B = 0, NOT B is 1, so X = 1 whatever the gate does. The rows with B = 1 decide: X is 1 for A = 0, C = 0 and 0 for the other three. Only NOR gives that. NAND would give 1 in rows 011 and 110 too, and OR and XOR give 0 for A = 0, C = 0.",
+          "verify": {
+            "kind": "choice",
+            "truth": "NOR gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expression-from-circuit",
+      "heading": "From a circuit to an expression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A technician opens an old games controller and finds gates on its board but no notes. Before changing anything, they write down what it does as an expression."
+        },
+        {
+          "type": "text",
+          "text": "Start at the inputs and work towards X. Name each gate from its shape, and write its output as a bracket with its two inputs inside. Feed each bracket into the next gate until you reach X."
+        },
+        {
+          "type": "text",
+          "text": "Watch the small circles. On a triangle, the circle makes a NOT gate. On an AND or OR shape, it makes a [[nand-gate|NAND]] or [[nor-gate|NOR]] gate. A NOT gate after another gate inverts that gate's whole output, so write NOT in front of its bracket."
+        },
+        {
+          "type": "figure",
+          "id": "10-2-xor-and-circuit",
+          "alt": "Logic circuit with inputs A, C and B on the left, from top to bottom, and output X on the right. The gates are not labelled. A and C go into a gate with a curved back that comes to a point at the front. C branches at a junction dot, so C and B also go into a gate with a flat back and a round front. That gate's output goes into a triangle with a small circle at its tip. The outputs of the first gate and the triangle go into a second gate with a flat back and a round front, whose output is X.",
+          "caption": "A circuit with three inputs and four gates, for the example below. The gates are not labelled, as in the exam."
+        },
+        {
+          "type": "example",
+          "id": "ex-expression-xor-and",
+          "question": "Write the logic expression for the circuit in the figure. Do not simplify it. [3]",
+          "steps": [
+            "The top gate's curved back comes to a point at the front, and no second curved line sits behind it, so it is an [[or-gate|OR gate]]. Its inputs are A and C: (A OR C).",
+            "The lower gate on the left has a flat back and no circle, so it is an [[and-gate|AND gate]]. Its inputs are B and C (C branches at the dot): (B AND C).",
+            "Its output goes into a NOT gate. The NOT covers the whole AND output, so that wire carries NOT (B AND C), not NOT B AND C.",
+            "The last gate is an AND gate. Its inputs are the OR output and the NOT output, so join the two parts with AND.",
+            "Check row 100 on both: A OR C = 1 and B AND C = 0, so NOT (B AND C) = 1 and X = 1. The circuit gives 1 too."
+          ],
+          "answer": "X = (A OR C) AND NOT (B AND C)",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(A OR C) AND NOT (B AND C)"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "10-2-check-circuit",
+          "alt": "Logic circuit with inputs C, A and B on the left, from top to bottom, and output X on the right. The gates are not labelled. A branches at a junction dot. One branch of A goes into a triangle with a small circle at its tip. C and the triangle's output go into a gate with a curved back that comes to a point at the front. The other branch of A and B go into a gate with a flat back and a round front. The outputs of these two gates go into a last gate with a curved back that comes to a point at the front and a small circle at its tip; its output is X.",
+          "caption": "A circuit for the two checks below. The gates are not labelled."
+        },
+        {
+          "type": "check",
+          "id": "check-circuit-expression",
+          "prompt": "Which logic expression matches the circuit in the figure?",
+          "hint": "Name each gate from its shape, starting from the inputs, and look for every small circle.",
+          "options": [
+            {
+              "text": "X = (NOT A OR C) NOR (A AND B)",
+              "correct": true
+            },
+            {
+              "text": "X = (NOT A OR C) OR (A AND B)",
+              "correct": false
+            },
+            {
+              "text": "X = (NOT A OR C) NAND (A AND B)",
+              "correct": false
+            },
+            {
+              "text": "X = NOT (A OR C) NOR (A AND B)",
+              "correct": false
+            }
+          ],
+          "explain": "A goes through a NOT gate, then meets C at an OR gate: NOT A OR C. A also branches to an AND gate with B. The last gate is the OR shape with a circle, so it is NOR. Missing that circle gives OR. Reading the shape as AND gives NAND. Moving the NOT to cover A OR C ignores that the triangle is on A alone.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A OR C) NOR (A AND B)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-circuit-column",
+          "prompt": "Complete the truth table for the same circuit. Which is the output column X, rows 000 to 111?",
+          "hint": "Add a working column for each gate before the last one, then apply the last gate.",
+          "options": [
+            {
+              "text": "$0\\ 0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 0$",
+              "correct": true
+            },
+            {
+              "text": "$1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$1\\ 0\\ 1\\ 0\\ 0\\ 0\\ 0\\ 0$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 0$",
+              "correct": false
+            }
+          ],
+          "explain": "NOT A OR C is 0 only in rows 100 and 110. A AND B is 1 only in rows 110 and 111. NOR gives 1 only when both are 0, which is row 100. Reading the last gate as OR gives $1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$; leaving out the NOT gate on A, $1\\ 0\\ 1\\ 0\\ 0\\ 0\\ 0\\ 0$; with NOT over A OR C, $0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 0$.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A OR C) NOR (A AND B)",
+            "column": true,
+            "vars": "A B C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "from-truth-table",
+      "heading": "From a truth table to an expression and a circuit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sometimes all you have is the table. A client lists which switch settings should turn a fountain's lights on, and you have to build the circuit."
+        },
+        {
+          "type": "text",
+          "text": "1. Find every row where X = 1."
+        },
+        {
+          "type": "text",
+          "text": "2. For each of those rows, write one bracket that ANDs all three inputs, with NOT in front of each input that is 0 in that row. Row 010 gives (NOT A AND B AND NOT C)."
+        },
+        {
+          "type": "text",
+          "text": "3. Join the brackets with OR."
+        },
+        {
+          "type": "text",
+          "text": "Why it works. Each bracket is 1 in its own row and 0 in every other row. So OR-ing the brackets gives 1 in exactly the rows where X should be 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-expression-from-table",
+          "question": "A circuit has inputs A, B and C and output X, as shown in the truth table. Write a logic expression for X. $\\begin{array}{ccc|c} A & B & C & X \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 1 & 1 & 0 \\end{array}$ [3]",
+          "steps": [
+            "X = 1 in two rows: 011 and 101.",
+            "Row 011 has A = 0, B = 1 and C = 1. A is the 0, so it gets the NOT: (NOT A AND B AND C).",
+            "Row 101 has A = 1, B = 0 and C = 1. B is the 0: (A AND NOT B AND C).",
+            "X is 1 when either row's inputs occur, so join the two brackets with OR.",
+            "Check row 111: both brackets have a NOT input that is 0, so both give 0 and X = 0, as the table shows."
+          ],
+          "answer": "X = (NOT A AND B AND C) OR (A AND NOT B AND C)",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND B AND C) OR (A AND NOT B AND C)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To draw the circuit for a truth table, write the expression first, then draw it. Gates have at most two inputs, so a three-input bracket such as (NOT A AND B AND C) needs two AND gates: NOT A AND B first, then AND that with C."
+        },
+        {
+          "type": "figure",
+          "id": "10-2-table-circuit",
+          "alt": "Logic circuit with inputs A, C and B on the left, from top to bottom, and output X on the right. Each gate is labelled with its name. A branches at a junction dot: one branch goes into a NOT gate, the other into the upper AND gate of the first column. B branches at a junction dot: one branch goes into a second NOT gate, the other into the lower AND gate of the first column. The upper first-column AND gate's inputs are A and NOT B, from the NOT gate on B. The lower first-column AND gate's inputs are NOT A, from the NOT gate on A, and B. C branches at a junction dot into the two AND gates of the second column: the upper one also takes the output of the upper first-column AND gate, and the lower one the output of the lower first-column AND gate. The outputs of the two second-column AND gates go into an OR gate, whose output is X. Where two wires cross without a junction dot, they are not connected.",
+          "caption": "The circuit for the example above: two AND gates for each bracket, and one OR gate. Wires that cross without a dot are not joined."
+        },
+        {
+          "type": "text",
+          "text": "Another expression with the same truth table is also right. Here X = (A XOR B) AND C gives the same 8 outputs. The row method works for every table, even when you can't spot a shorter one."
+        },
+        {
+          "type": "check",
+          "id": "check-expression-from-table",
+          "prompt": "Which logic expression matches this truth table? $\\begin{array}{ccc|c} A & B & C & X \\\\ \\hline 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 0 \\end{array}$",
+          "hint": "Take each row with X = 1 and decide which inputs need a NOT.",
+          "options": [
+            {
+              "text": "X = (NOT A AND NOT B AND NOT C) OR (A AND B AND NOT C)",
+              "correct": true
+            },
+            {
+              "text": "X = (NOT A AND NOT B AND NOT C) AND (A AND B AND NOT C)",
+              "correct": false
+            },
+            {
+              "text": "X = (A AND B AND C) OR (NOT A AND NOT B AND C)",
+              "correct": false
+            },
+            {
+              "text": "X = (NOT A AND NOT B AND NOT C) OR (NOT A AND B AND C)",
+              "correct": false
+            }
+          ],
+          "explain": "X = 1 in rows 000 and 110. Row 000 needs NOT on all three inputs, and row 110 needs NOT on C only. Joining the brackets with AND asks for both rows at once, so X would always be 0. Putting the NOT on the 1s describes rows 111 and 001. Reading row 110 back to front gives row 011.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "(NOT A AND NOT B AND NOT C) OR (A AND B AND NOT C)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gate-count",
+          "prompt": "You draw the circuit for X = (A AND NOT B AND C) OR (NOT A AND B AND NOT C), using gates with at most two inputs. How many gates does the circuit have in total, counting NOT gates?",
+          "hint": "Count the NOT gates, then the AND gates each bracket needs, then the gate that joins the brackets.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "There are three NOT gates (on B, A and C). Each three-input bracket needs two AND gates, so four AND gates. One OR gate joins them: $3 + 4 + 1 = 8$. Drawing three-input AND gates would give 6, which the exam doesn't allow.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 4 + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Expression to circuit: draw one gate for each operator, working from the inputs and the innermost brackets out. NOT acts only on the input or bracket straight after it. NOT has one input and every other gate two; never simplify."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A truth table for three inputs has 8 rows, counting up in binary from 000 to 111. Add a working column for each gate before the output column."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Circuit to expression: start at the inputs, name each gate from its shape, and write each gate's output as a bracket. A NOT gate after another gate puts NOT in front of that gate's bracket."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Truth table to expression: write one bracket for each row where X = 1, ANDing the inputs with NOT on each input that is 0 in that row, and join the brackets with OR."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading NOT A OR B as NOT (A OR B). NOT acts only on what comes straight after it, so here it inverts A alone; brackets show when it covers a whole gate.",
+    "Drawing one three-input gate for A AND B AND C. Every gate except NOT takes two inputs, so chain two AND gates: (A AND B), then AND with C.",
+    "Simplifying the expression before drawing it. Draw one gate for every operator as written, even if a shorter circuit would give the same truth table.",
+    "Leaving the circle off a NAND or NOR gate, or adding one to an AND or OR gate. The circle is the only difference between them.",
+    "Leaving out the NOT gate on an input, such as the one on C in A NOR NOT C.",
+    "Writing the truth table rows in any order. Count up in binary from 000 to 111, so that column A reads 0 0 0 0 1 1 1 1."
+  ],
+  "examTips": [
+    "In a Paper 2 \"Draw a logic circuit\" question, check each gate against its bracket before moving on: the right shape, the right number of inputs, and inputs from the right wires.",
+    "When you \"Complete\" a truth table, use the working space for one column per gate. A wrong X value is then easy to trace back to the gate that caused it.",
+    "When you \"Write\" an expression for a circuit or table, test one row on both the circuit (or table) and your expression. If they disagree, recheck the circles and the brackets."
+  ],
+  "readingMinutes": 26
+}

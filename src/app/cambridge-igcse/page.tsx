@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { socialPreview } from "@/lib/seo";
 import { QualificationHub } from "@/components/SearchLanding";
-import { IGCSE_ADDITIONAL_MATHS_NOTES_HREF, IGCSE_BIOLOGY_NOTES_HREF, IGCSE_CHEMISTRY_NOTES_HREF, IGCSE_COORDINATED_SCIENCES_NOTES_HREF, IGCSE_MATHS_NOTES_HREF, IGCSE_PHYSICS_NOTES_HREF, igcseAdditionalMathsNotesVisible, igcseBiologyNotesVisible, igcseChemistryNotesVisible, igcseCoordinatedSciencesNotesVisible, igcseMathsNotesVisible, igcsePhysicsNotesVisible } from "@/lib/course-notes/visibility";
+import { IGCSE_ADDITIONAL_MATHS_NOTES_HREF, IGCSE_BIOLOGY_NOTES_HREF, IGCSE_CHEMISTRY_NOTES_HREF, IGCSE_COORDINATED_SCIENCES_NOTES_HREF, IGCSE_COMPUTER_SCIENCE_NOTES_HREF, IGCSE_MATHS_NOTES_HREF, IGCSE_PHYSICS_NOTES_HREF, igcseAdditionalMathsNotesVisible, igcseBiologyNotesVisible, igcseChemistryNotesVisible, igcseCoordinatedSciencesNotesVisible, igcseComputerScienceNotesVisible, igcseMathsNotesVisible, igcsePhysicsNotesVisible } from "@/lib/course-notes/visibility";
 export const metadata: Metadata = {
   title: "Cambridge IGCSE Past Papers by Topic",
   description:
@@ -20,6 +20,7 @@ export default function CambridgeIgcsePage() {
       igcseBiologyNotesHref={igcseBiologyNotesVisible() ? IGCSE_BIOLOGY_NOTES_HREF : undefined}
       igcseAdditionalMathsNotesHref={igcseAdditionalMathsNotesVisible() ? IGCSE_ADDITIONAL_MATHS_NOTES_HREF : undefined}
       igcseCoordinatedSciencesNotesHref={igcseCoordinatedSciencesNotesVisible() ? IGCSE_COORDINATED_SCIENCES_NOTES_HREF : undefined}
+      igcseComputerScienceNotesHref={igcseComputerScienceNotesVisible() ? IGCSE_COMPUTER_SCIENCE_NOTES_HREF : undefined}
       intro="Real Cambridge IGCSE past-paper questions sorted by topic, with mark schemes, for Maths, Additional Maths, the sciences, Economics and Computer Science."
     />
   );

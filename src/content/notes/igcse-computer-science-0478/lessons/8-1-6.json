@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.6",
+  "slug": "nested-statements",
+  "title": "Nested statements",
+  "level": "0478",
+  "topic": 8,
+  "summary": "A [[nested-statement|nested statement]] is an IF, CASE or loop placed inside another one, so the inner statement runs only when the outer one reaches it. Paper 2 asks you to trace nested IFs and nested loops, find statements placed at the wrong level, and write algorithms with up to three levels of nesting.",
+  "goals": [
+    {
+      "text": "Trace a nested IF, and work back from its output to an input that gives it.",
+      "bullets": [
+        "8.1.6-1"
+      ]
+    },
+    {
+      "text": "Trace nested loops, count how many times the inner body runs, and lay out the trace table.",
+      "bullets": [
+        "8.1.6-1"
+      ]
+    },
+    {
+      "text": "Find and correct a statement placed at the wrong level of nesting, such as a total reset in the wrong loop.",
+      "bullets": [
+        "8.1.6-1"
+      ]
+    },
+    {
+      "text": "Write [[pseudocode|pseudocode]] that combines loops and [[selection|selection]] with up to three levels of nesting.",
+      "bullets": [
+        "8.1.6-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "7.9",
+    "8.1.1",
+    "8.1.2",
+    "8.1.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "nested if statements",
+    "nested loops pseudocode",
+    "loop inside a loop",
+    "nested selection and iteration",
+    "nested for loop python"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-if",
+      "prompt": "`Points` holds 7 when `IF Points > 10 THEN OUTPUT \"Gold\" ELSE OUTPUT \"Keep going\" ENDIF` runs. What is output?",
+      "hint": "Work out whether the condition is TRUE or FALSE for 7.",
+      "options": [
+        {
+          "text": "Keep going",
+          "correct": true
+        },
+        {
+          "text": "Gold",
+          "correct": false
+        },
+        {
+          "text": "Gold Keep going",
+          "correct": false
+        }
+      ],
+      "explain": "$7 > 10$ is FALSE, so only the ELSE branch runs. An IF runs one branch, never both. Revise it in {{lesson:8.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Keep going"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-for",
+      "prompt": "How many times does the body of a loop that starts `FOR Lap ← 2 TO 6` run?",
+      "hint": "List the values `Lap` takes, remembering that the end value is included.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "`Lap` takes 2, 3, 4, 5 and 6, so the body runs 5 times. Answering 4 leaves out the end value. Revise it in {{lesson:8.1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "6 - 2 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "nested-selection",
+      "heading": "Nested selection: an IF inside an IF",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A smart thermostat first asks whether anyone is home. Only then does it compare the room temperature with a limit, and the limit depends on that first answer."
+        },
+        {
+          "type": "definition",
+          "term": "nested statement",
+          "statement": "A selection or [[iteration|iteration]] statement placed inside another selection or iteration statement, such as an IF inside an IF or a loop inside a loop. The inner statement runs only when the outer statement reaches it.",
+          "plain": "One IF, CASE or loop written inside another one."
+        },
+        {
+          "type": "text",
+          "text": "A [[nested-statement|nested statement]] sits inside a branch or a loop body of the outer statement. In nested [[selection|selection]], the outer IF decides which branch runs, and the inner IF is tested only if its branch is the one chosen."
+        },
+        {
+          "type": "text",
+          "text": "Indentation shows the levels: THEN and ELSE sit two spaces in from their IF, and everything inside a branch is two spaces further in again (four past the IF). Each IF has its own ENDIF, and an ENDIF closes the most recent IF that is still open, whatever the indentation."
+        },
+        {
+          "type": "code",
+          "id": "code-heating",
+          "pseudocode": "DECLARE Home : CHAR\nDECLARE RoomTemp : INTEGER\nINPUT Home\nINPUT RoomTemp\nIF Home = 'Y'\n  THEN\n    IF RoomTemp < 19\n      THEN\n        OUTPUT \"Heating on\"\n      ELSE\n        OUTPUT \"Heating off\"\n    ENDIF\n  ELSE\n    IF RoomTemp < 12\n      THEN\n        OUTPUT \"Frost guard on\"\n      ELSE\n        OUTPUT \"Heating off\"\n    ENDIF\nENDIF",
+          "python": "home = input()\nroom_temp = int(input())\nif home == \"Y\":\n    if room_temp < 19:\n        print(\"Heating on\")\n    else:\n        print(\"Heating off\")\nelse:\n    if room_temp < 12:\n        print(\"Frost guard on\")\n    else:\n        print(\"Heating off\")",
+          "caption": "The thermostat's algorithm. `Home` comes from the app ('Y' or 'N') and `RoomTemp` from the temperature sensor, so there are no prompts."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-heating",
+          "question": "Nobody is home and the room is at 15 °C, so the inputs are N, then 15. Complete a [[trace-table|trace table]] for the thermostat's algorithm and state what it outputs. [3]",
+          "steps": [
+            "Both inputs are read first: `Home` holds 'N' and `RoomTemp` holds 15.",
+            "The outer test `Home = 'Y'` is FALSE, so the program jumps to the outer ELSE. The whole inner IF under THEN is skipped: 15 is never compared with 19.",
+            "The inner IF under ELSE tests $15 < 12$, which is FALSE, so its own ELSE runs: $\\begin{array}{c|c|c} \\text{Home} & \\text{RoomTemp} & \\text{OUTPUT} \\\\ \\hline \\text{\"N\"} & 15 & \\text{\"Heating off\"} \\end{array}$"
+          ],
+          "answer": "It outputs Heating off.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-heating",
+            "input": "N\n15"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heating-home",
+          "prompt": "Someone is home and the room is at 15 °C, so the inputs are Y, then 15. What does the thermostat's algorithm output?",
+          "hint": "Decide which outer branch runs first, then test only the inner IF inside that branch.",
+          "options": [
+            {
+              "text": "Heating on",
+              "correct": true
+            },
+            {
+              "text": "Heating off",
+              "correct": false
+            },
+            {
+              "text": "Heating on Heating off",
+              "correct": false
+            }
+          ],
+          "explain": "`Home = 'Y'` is TRUE, so only the inner IF under THEN runs, and $15 < 19$ is TRUE. Heating off compares 15 with 12, the limit from the branch that is skipped. Each IF runs one branch, so two lines are never output.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-heating",
+            "input": "Y\n15"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heating-reverse",
+          "prompt": "Another run of the thermostat's algorithm outputs Frost guard on. Which inputs could it have been given?",
+          "hint": "Find the line that outputs this message, then list every condition that must hold to reach it.",
+          "options": [
+            {
+              "text": "N, then 9",
+              "correct": true
+            },
+            {
+              "text": "Y, then 9",
+              "correct": false
+            },
+            {
+              "text": "N, then 12",
+              "correct": false
+            },
+            {
+              "text": "N, then 17",
+              "correct": false
+            }
+          ],
+          "explain": "Frost guard on needs `Home = 'Y'` FALSE and then `RoomTemp < 12` TRUE. With Y the outer THEN runs, so 9 gives Heating on. $12 < 12$ is FALSE, so 12 gives Heating off. 17 is below the home limit of 19 but not below 12.",
+          "verify": {
+            "kind": "choice",
+            "truth": "N, then 9"
+          }
+        },
+        {
+          "type": "text",
+          "text": "When to nest. `IF Home = 'Y' AND RoomTemp < 19` turns the heating on in the same cases as the first inner branch. Nesting is the better choice when each outer branch needs its own inner test, as here."
+        },
+        {
+          "type": "text",
+          "text": "CASE nests too. A CASE can sit inside an IF branch, and an IF inside a CASE choice. Each CASE still has exactly one ENDCASE, after its last choice, and each inner statement is closed before the outer one."
+        }
+      ]
+    },
+    {
+      "id": "nested-loops",
+      "heading": "Nested iteration: a loop inside a loop",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A theatre prints a label for every seat: all the seats in row 1, then all the seats in row 2. For each row, you go along every seat."
+        },
+        {
+          "type": "text",
+          "text": "In nested [[iteration|iteration]], the inner loop is the body of the outer loop. On each pass of the outer loop, the inner loop starts again from its first value and runs all its passes. When a [[count-controlled-loop|count-controlled loop]] sits inside another and both have fixed ranges, the inner body runs (outer passes) × (inner passes) times."
+        },
+        {
+          "type": "text",
+          "text": "The inner loop is closed first: `NEXT Seat` comes before `NEXT Row`. In the Python tab the indentation alone shows the levels, and `range` stops one before its second value."
+        },
+        {
+          "type": "code",
+          "id": "code-seats",
+          "pseudocode": "DECLARE Row : INTEGER\nDECLARE Seat : INTEGER\nFOR Row ← 1 TO 2\n    FOR Seat ← 1 TO 3\n        OUTPUT Row, \"-\", Seat\n    NEXT Seat\nNEXT Row",
+          "python": "for row in range(1, 3):\n    for seat in range(1, 4):\n        print(f\"{row}-{seat}\")",
+          "caption": "Prints a label for every seat, row by row."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-seats",
+          "question": "Complete a trace table for the seat-label algorithm and state what it outputs. [4]",
+          "steps": [
+            "`Row` changes first, then `Seat`, so the columns are Row, Seat, OUTPUT.",
+            "`Row` becomes 1. The inner loop then runs all its passes: `Seat` takes 1, 2, 3, and each pass outputs the row, a dash and the seat.",
+            "After `NEXT Seat` finishes, `NEXT Row` gives `Row` its next value, 2, and the inner loop starts again from `Seat` = 1.",
+            "The first inner pass shares the row where `Row` changes. Every new value of `Seat` starts a new row, and the `Row` cell stays blank until `Row` changes: $\\begin{array}{c|c|c} \\text{Row} & \\text{Seat} & \\text{OUTPUT} \\\\ \\hline 1 & 1 & \\text{\"1-1\"} \\\\  & 2 & \\text{\"1-2\"} \\\\  & 3 & \\text{\"1-3\"} \\\\ 2 & 1 & \\text{\"2-1\"} \\\\  & 2 & \\text{\"2-2\"} \\\\  & 3 & \\text{\"2-3\"} \\end{array}$",
+            "The inner body ran $2 \\times 3 = 6$ times, once per label."
+          ],
+          "answer": "It outputs 1-1, 1-2, 1-3, 2-1, 2-2, 2-3.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-seats"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The inner loop's end value can use the outer loop [[variable|variable]]. A garden centre stacks a pyramid of plant pots: 1 pot in the first layer, 2 in the next, and so on."
+        },
+        {
+          "type": "code",
+          "id": "code-pots",
+          "pseudocode": "DECLARE Layer : INTEGER\nDECLARE Pot : INTEGER\nDECLARE Pots : INTEGER\nPots ← 0\nFOR Layer ← 1 TO 4\n    FOR Pot ← 1 TO Layer\n        Pots ← Pots + 1\n    NEXT Pot\nNEXT Layer\nOUTPUT Pots",
+          "python": "pots = 0\nfor layer in range(1, 5):\n    for pot in range(1, layer + 1):\n        pots = pots + 1\nprint(pots)",
+          "caption": "Counts the pots in a pyramid of 4 layers."
+        },
+        {
+          "type": "check",
+          "id": "check-pots",
+          "prompt": "What number does the pot-counting algorithm output?",
+          "hint": "For each value of `Layer`, work out how many passes the inner loop makes, then add them up.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "The inner loop runs to `Layer`, so it makes 1, 2, 3 and then 4 passes: $1 + 2 + 3 + 4 = 10$. Answering 16 runs the inner loop 4 times on every pass, as if its end value were 4.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-pots"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pots-row",
+          "prompt": "Part of the trace table for the pot-counting algorithm is shown. $\\begin{array}{c|c|c|c} \\text{Pots} & \\text{Layer} & \\text{Pot} & \\text{OUTPUT} \\\\ \\hline 0 &  &  &  \\\\ 1 & 1 & 1 &  \\\\ 2 & 2 & 1 &  \\\\ 3 &  & 2 &  \\end{array}$ Which is the next row?",
+          "hint": "Find the inner loop's end value on this pass of the outer loop, then work out which variables change next and in what order.",
+          "options": [
+            {
+              "text": "Pots 4, Layer 3, Pot 1",
+              "correct": true
+            },
+            {
+              "text": "Pots 4, Layer blank, Pot 3",
+              "correct": false
+            },
+            {
+              "text": "Pots 4, Layer blank, Pot 1",
+              "correct": false
+            },
+            {
+              "text": "Pots 1, Layer 3, Pot 1",
+              "correct": false
+            }
+          ],
+          "explain": "With `Layer` at 2 the inner loop ends after `Pot` = 2. `NEXT Layer` makes `Layer` 3, which opens the row, the inner loop restarts at `Pot` = 1 and `Pots` becomes 4. Pot 3 runs the inner loop past its end value, `Layer`. A blank Layer cell misses the change that opens the row. Pots 1 resets the count, but `Pots ← 0` sits before both loops.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Pots 4, Layer 3, Pot 1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Where a statement goes. Each statement runs as often as the loop it sits in. A total that should start again for every outer pass is set to 0 inside the outer loop, before the inner loop. A statement placed one level too high or too low is a common Paper 2 error to find."
+        },
+        {
+          "type": "code",
+          "id": "code-oven-bug",
+          "pseudocode": "DECLARE Oven : INTEGER\nDECLARE Tray : INTEGER\nDECLARE Loaves : INTEGER\nDECLARE OvenTotal : INTEGER\nOvenTotal ← 0\nFOR Oven ← 1 TO 3\n    FOR Tray ← 1 TO 2\n        INPUT Loaves\n        OvenTotal ← OvenTotal + Loaves\n    NEXT Tray\n    OUTPUT \"Oven \", Oven, \": \", OvenTotal, \" loaves\"\nNEXT Oven",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-oven-bug",
+          "prompt": "A bakery has 3 ovens with 2 trays each. The algorithm above should input the loaves on each tray and output each oven's own total. Identify the error and its correction.",
+          "hint": "Run it for two ovens and watch what `OvenTotal` holds when oven 2 starts.",
+          "options": [
+            {
+              "text": "line 5 should go between lines 6 and 7",
+              "correct": true
+            },
+            {
+              "text": "line 5 should go between lines 7 and 8",
+              "correct": false
+            },
+            {
+              "text": "line 11 should go between lines 9 and 10",
+              "correct": false
+            },
+            {
+              "text": "line 11 should go after line 12",
+              "correct": false
+            }
+          ],
+          "explain": "Line 5 runs once, so oven 2's loaves are added on top of oven 1's. Between lines 7 and 8 it would reset on every tray, so each total would be the last tray alone. Moving line 11 changes how often totals are output, not the totals.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should go between lines 6 and 7"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-oven",
+          "pseudocode": "DECLARE Oven : INTEGER\nDECLARE Tray : INTEGER\nDECLARE Loaves : INTEGER\nDECLARE OvenTotal : INTEGER\nFOR Oven ← 1 TO 3\n    OvenTotal ← 0\n    FOR Tray ← 1 TO 2\n        INPUT Loaves\n        OvenTotal ← OvenTotal + Loaves\n    NEXT Tray\n    OUTPUT \"Oven \", Oven, \": \", OvenTotal, \" loaves\"\nNEXT Oven",
+          "python": "for oven in range(1, 4):\n    oven_total = 0\n    for tray in range(1, 3):\n        loaves = int(input())\n        oven_total = oven_total + loaves\n    print(f\"Oven {oven}: {oven_total} loaves\")",
+          "caption": "The corrected algorithm: `OvenTotal ← 0` now runs once per oven."
+        },
+        {
+          "type": "check",
+          "id": "check-oven",
+          "prompt": "The inputs 14, 7, 10, 12, 8, 16 are typed into the corrected algorithm. Which shows everything it outputs?",
+          "hint": "Each oven reads two inputs. Work out `OvenTotal` one oven at a time.",
+          "options": [
+            {
+              "text": "Oven 1: 21 loaves Oven 2: 22 loaves Oven 3: 24 loaves",
+              "correct": true
+            },
+            {
+              "text": "Oven 1: 21 loaves Oven 2: 43 loaves Oven 3: 67 loaves",
+              "correct": false
+            },
+            {
+              "text": "Oven 1: 7 loaves Oven 2: 12 loaves Oven 3: 16 loaves",
+              "correct": false
+            },
+            {
+              "text": "Oven 1: 31 loaves Oven 2: 36 loaves",
+              "correct": false
+            }
+          ],
+          "explain": "Oven 1 reads 14 and 7, oven 2 reads 10 and 12, oven 3 reads 8 and 16. 43 and 67 are running totals: the faulty version, which never resets. 7, 12 and 16 reset on every tray. 31 and 36 swap the end values, giving 2 ovens of 3 trays.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-oven",
+            "input": "14\n7\n10\n12\n8\n16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-levels",
+      "heading": "Selection inside loops, up to three levels",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A board-game app finds how many ways two dice can add up to 8. It tries every red score with every blue score, and counts the pairs that work."
+        },
+        {
+          "type": "text",
+          "text": "Loops and selection can be nested in any mix: an IF inside a loop, a loop inside an IF branch, or a REPEAT inside a FOR. Count the levels from the outside in. Paper 2 won't ask you to write more than three levels."
+        },
+        {
+          "type": "code",
+          "id": "code-dice",
+          "pseudocode": "DECLARE Red : INTEGER\nDECLARE Blue : INTEGER\nDECLARE Ways : INTEGER\nWays ← 0\nFOR Red ← 1 TO 6\n    FOR Blue ← 1 TO 6\n        IF Red + Blue = 8\n          THEN\n            Ways ← Ways + 1\n        ENDIF\n    NEXT Blue\nNEXT Red\nOUTPUT Ways",
+          "python": "ways = 0\nfor red in range(1, 7):\n    for blue in range(1, 7):\n        if red + blue == 8:\n            ways = ways + 1\nprint(ways)",
+          "caption": "Counts the ways two dice, each scoring 1 to 6, can total 8."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-6-nesting-levels",
+          "alt": "Three dashed frames, one inside another. At the top, outside every frame, a box Ways ← 0. The outer frame is labelled Level 1: FOR Red ← 1 TO 6 … NEXT Red. Inside it, the middle frame is labelled Level 2: FOR Blue ← 1 TO 6 … NEXT Blue. Inside that, the inner frame is labelled Level 3: IF Red + Blue = 8 THEN … ENDIF, and it holds a box Ways ← Ways + 1. At the bottom, outside every frame, a box OUTPUT Ways.",
+          "caption": "The dice algorithm's three levels. `Ways ← Ways + 1` runs only when all three statements around it reach it."
+        },
+        {
+          "type": "check",
+          "id": "check-dice",
+          "prompt": "What number does the dice algorithm output?",
+          "hint": "For each value of `Red`, find which value of `Blue`, if any, makes the total 8.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explain": "The pairs are 2 and 6, 3 and 5, 4 and 4, 5 and 3, 6 and 2. Red 1 would need Blue 7, which the inner loop never reaches. Answering 3 treats 2 and 6 as the same pair as 6 and 2, but the loops try both orders. Answering 36 adds 1 on every inner pass, ignoring the IF.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-dice"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-write-skittles",
+          "question": "At a fair, each of 2 players rolls 3 balls at 9 skittles, which are stood up again after every ball. Each ball knocks down a whole number of skittles from 0 to 9. Write the pseudocode for an algorithm that, for each player: outputs a prompt and inputs the 3 scores; uses a [[post-condition-loop|post-condition loop]] to re-input any score outside 0 to 9; totals the scores; outputs the total, followed by the word prize if the total is 18 or more. [6]",
+          "steps": [
+            "Use an outer loop, `FOR Player ← 1 TO 2` … `NEXT Player`, once per player. (1 mark)",
+            "Set `Total ← 0` inside the outer loop, before the inner loop, so each player's [[totalling|total]] starts from 0. (1 mark)",
+            "Output a prompt naming the player, then use an inner loop, `FOR Ball ← 1 TO 3` … `NEXT Ball`, once per ball. (1 mark)",
+            "Inside the inner loop, `REPEAT` … `INPUT Score` … `UNTIL Score >= 0 AND Score <= 9` re-inputs an invalid score. This is the third level. (1 mark)",
+            "After `UNTIL`, still inside the inner loop, add the valid score: `Total ← Total + Score`. (1 mark)",
+            "After `NEXT Ball`, an IF tests `Total >= 18`: THEN outputs the total and prize, ELSE outputs the total alone. (1 mark)"
+          ],
+          "answer": "The algorithm uses FOR Player ← 1 TO 2 as the outer loop and sets Total to 0 inside it, before the inner loop. It outputs a prompt naming the player, then the inner loop FOR Ball ← 1 TO 3 runs once per ball. Inside it, REPEAT … UNTIL Score >= 0 AND Score <= 9 re-inputs any invalid score, and the valid score is added to Total. After NEXT Ball, an IF outputs the total with prize when it is 18 or more, and the total alone otherwise. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "outer FOR per player; Total set to 0 inside the outer loop before the inner loop; prompt and inner FOR per ball; REPEAT UNTIL Score >= 0 AND Score <= 9; score added to Total; IF Total >= 18 after the inner loop",
+            "requires": [
+              [
+                "outer loop"
+              ],
+              [
+                "Total to 0"
+              ],
+              [
+                "before the inner loop"
+              ],
+              [
+                "Score >= 0 AND Score <= 9"
+              ],
+              [
+                "added to Total"
+              ],
+              [
+                "18 or more"
+              ]
+            ],
+            "forbids": [
+              "before the outer loop",
+              "UNTIL Score < 0",
+              "Total > 18"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-skittles",
+          "pseudocode": "DECLARE Player : INTEGER\nDECLARE Ball : INTEGER\nDECLARE Score : INTEGER\nDECLARE Total : INTEGER\nFOR Player ← 1 TO 2\n    Total ← 0\n    OUTPUT \"Scores for player \", Player\n    FOR Ball ← 1 TO 3\n        REPEAT\n            INPUT Score\n        UNTIL Score >= 0 AND Score <= 9\n        Total ← Total + Score\n    NEXT Ball\n    IF Total >= 18\n      THEN\n        OUTPUT \"Total \", Total, \" prize\"\n      ELSE\n        OUTPUT \"Total \", Total\n    ENDIF\nNEXT Player",
+          "python": "for player in range(1, 3):\n    total = 0\n    print(f\"Scores for player {player}\")\n    for ball in range(1, 4):\n        while True:\n            score = int(input())\n            if score >= 0 and score <= 9:\n                break\n        total = total + score\n    if total >= 18:\n        print(f\"Total {total} prize\")\n    else:\n        print(f\"Total {total}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-skittles",
+          "prompt": "The inputs 7, 11, 9, 8, 6, 4, 5 are typed into the answer above. Which shows everything it outputs?",
+          "hint": "Work through one ball at a time, and test each score in the UNTIL before it is added.",
+          "options": [
+            {
+              "text": "Scores for player 1 Total 24 prize Scores for player 2 Total 15",
+              "correct": true
+            },
+            {
+              "text": "Scores for player 1 Total 27 prize Scores for player 2 Total 18 prize",
+              "correct": false
+            },
+            {
+              "text": "Scores for player 1 Total 24 prize Scores for player 2 Total 39 prize",
+              "correct": false
+            },
+            {
+              "text": "Scores for player 1 Total 16 Scores for player 2 Total 18 prize",
+              "correct": false
+            }
+          ],
+          "explain": "11 fails the UNTIL, so it is re-input and never added: player 1 scores $7 + 9 + 8 = 24$ and player 2 scores $6 + 4 + 5 = 15$. Adding 11 gives 27, then 18 from the shifted inputs. 39 comes from never resetting `Total`. 16 counts 11 as a wasted ball.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-skittles",
+            "input": "7\n11\n9\n8\n6\n4\n5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A nested statement is an IF, CASE or loop placed inside another one. The inner statement runs only when the outer statement reaches it: an inner IF only if its branch is chosen, an inner loop in full on every pass of the outer loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "On each pass of an outer loop, the inner loop starts again from its first value. When both are FOR loops with fixed ranges, the inner body runs (outer passes) × (inner passes) times."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Close the inner statement before the outer one: each IF has its own ENDIF, each CASE one ENDCASE, and the inner NEXT, ENDWHILE or UNTIL comes before the outer one's."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Set a total to 0 just before the loop it should cover: before the outer loop for one grand total, or inside the outer loop but before the inner loop for a new total on each outer pass."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing one ENDCASE after each choice, or leaving out an inner ENDIF. A CASE has a single ENDCASE after its last choice, and every IF, inner or outer, needs its own ENDIF.",
+    "Resetting a total at the wrong level. Set it to 0 inside the outer loop, before the inner loop, when each outer pass needs its own total; set it before the outer loop for one total of everything.",
+    "Thinking the inner loop runs only once in total. It runs all its passes on every pass of the outer loop, starting again from its first value each time.",
+    "Closing the loops in the wrong order. `NEXT` for the inner loop variable must come before `NEXT` for the outer one.",
+    "Testing an inner IF whose branch was never chosen. Decide the outer condition first; an inner IF in the other branch is skipped completely."
+  ],
+  "examTips": [
+    "In a Paper 2 trace table for nested loops, the first inner pass shares the row where the outer variable changes. Then start a new row for each inner pass, and leave the outer variable's cell blank until it changes.",
+    "In the Paper 2 scenario question, indent each level four spaces further in and close inner statements first. Two or three levels, such as FOR, then FOR, then a REPEAT for validation, are enough.",
+    "When Paper 2 asks you to complete or correct nested code, check where each total, count and OUTPUT sits: the loop around it decides how often it runs."
+  ],
+  "readingMinutes": 22
+}

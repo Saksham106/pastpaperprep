@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.2.1",
+  "slug": "ascii-and-unicode",
+  "title": "Representing text: ASCII and Unicode",
+  "level": "0478",
+  "topic": 1,
+  "summary": "A computer can only process [[binary|binary]], so every letter, digit and symbol you type is stored as a number. A [[character-set|character set]] gives each character its own code: [[ascii|ASCII]] covers English text in 7 or 8 [[bit|bits]], while [[unicode|Unicode]] uses more bits to cover other languages and emojis. Paper 1 asks you to explain this, work with codes, and compare the two sets.",
+  "goals": [
+    {
+      "text": "Explain how and why a computer represents text in binary using a character set.",
+      "bullets": [
+        "1.2.1-1"
+      ]
+    },
+    {
+      "text": "Work out a character's code from another one, write it in binary, and decode stored codes back into text.",
+      "bullets": [
+        "1.2.1-1"
+      ]
+    },
+    {
+      "text": "Describe ASCII and extended ASCII: the bits each uses per character and how many characters each can represent.",
+      "bullets": [
+        "1.2.1-1"
+      ]
+    },
+    {
+      "text": "Compare ASCII and Unicode: the characters each can represent, the bits per character and the effect on file size.",
+      "bullets": [
+        "1.2.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "ASCII code",
+    "ASCII vs Unicode",
+    "character set",
+    "how is text stored in binary",
+    "extended ASCII",
+    "Unicode emojis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-binary-to-denary",
+      "prompt": "Convert the 8-bit binary number $0101\\,0011$ to denary.",
+      "hint": "Write 128, 64, 32, … above the bits and add the place values under each 1.",
+      "answer": {
+        "value": 83,
+        "tolerance": 0
+      },
+      "explain": "$64 + 16 + 2 + 1 = 83$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "64 + 16 + 2 + 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-six-bit-patterns",
+      "prompt": "How many different bit patterns can 6 bits make?",
+      "hint": "Each extra bit doubles the number of patterns.",
+      "answer": {
+        "value": 64,
+        "tolerance": 0
+      },
+      "explain": "$2^6 = 64$ patterns, from $000000$ to $111111$. The largest value is 63, but 0 is a pattern too. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2**6",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "character-sets",
+      "heading": "Character sets: how text becomes binary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You type FLY into a search box. The processor can only work with [[bit|bits]] ({{lesson:1.1.1}} explains why), so each letter must become a [[binary|binary]] number first."
+        },
+        {
+          "type": "definition",
+          "term": "character set",
+          "statement": "A defined list of the characters a computer can represent, in which each character has its own unique binary code. The computer stores and processes the code, not the character itself.",
+          "plain": "A code book that turns every letter, digit and symbol into a number."
+        },
+        {
+          "type": "text",
+          "text": "When you press a key, the computer looks up that character in the [[character-set|character set]]. It stores the character's code in binary. A word is stored as the codes of its characters, one after another, in the order they were typed."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-1-key-to-code",
+          "alt": "Flow diagram of three boxes from left to right. The first box reads Keys pressed: F, L, Y. An arrow labelled look up each character points right to the second box, which reads Character set (ASCII): F is 70, L is 76, Y is 89. An arrow labelled store each code points right to the third box, which reads Stored in binary: 0100 0110, 0100 1100, 0101 1001.",
+          "caption": "Each key press is looked up in the character set, and its code is stored in binary."
+        },
+        {
+          "type": "text",
+          "text": "Why agree on one set? Text is sent from computer to computer. If both use the same character set, each code turns back into the same character on the other screen. With different sets, the same bits would show as the wrong characters."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-title",
+          "question": "A librarian types a book title into the library's database. Explain how the computer represents the title so that it can be processed. [3]",
+          "steps": [
+            "A character set is used, such as ASCII or Unicode.",
+            "Each character in the set has its own unique binary code.",
+            "Each character of the title is converted to its code, and the codes are stored in binary, in order."
+          ],
+          "answer": "The computer uses a character set (ASCII or Unicode, for example). In the character set, each character has its own unique binary code. Each character of the title is converted to its binary code, and the codes are stored in order so the processor can work on them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "uses a character set, ASCII or Unicode for example; each character has a unique binary code; the title's characters are stored as their binary codes",
+            "requires": [
+              "character set",
+              [
+                "ASCII",
+                "Unicode"
+              ],
+              "unique binary code",
+              "stored"
+            ],
+            "forbids": [
+              "hexadecimal",
+              "stored as denary"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Codes follow the alphabet. In [[ascii|ASCII]], 'A' is 65, 'B' is 66, and so on up to 'Z' at 90. Lower case letters have their own codes: 'a' is 97, which is 32 more than 'A'."
+        },
+        {
+          "type": "text",
+          "text": "Digits typed as text get codes too. '0' is 48, '1' is 49, and so on up to '9' at 57. So the character '7' in a phone number is stored as the code 55, not as the number 7."
+        },
+        {
+          "type": "example",
+          "id": "ex-code-for-k",
+          "question": "In ASCII, the character 'D' is represented by the denary code 68. Write the 8-bit binary code that is stored for the character 'K'. [2]",
+          "steps": [
+            "Codes go up by 1 for each letter. Count on from D: E, F, G, H, I, J, K, so K is 7 letters later.",
+            "So 'K' is $68 + 7 = 75$.",
+            "Convert 75 with the place values: $75 = 64 + 8 + 2 + 1$. $\\begin{array}{c|c|c|c|c|c|c|c} 128 & 64 & 32 & 16 & 8 & 4 & 2 & 1 \\\\ \\hline 0 & 1 & 0 & 0 & 1 & 0 & 1 & 1 \\end{array}$",
+            "Check: $64 + 8 + 2 + 1 = 75$, and counting back 7 letters from K lands on D."
+          ],
+          "answer": "'K' is stored as $0100\\,1011_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "68 + 7",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-code-for-j",
+          "prompt": "In ASCII, the character 'U' has the denary code 85. What is the denary code for the character 'J'?",
+          "hint": "List the letters from J to U, then decide how many steps apart they are.",
+          "answer": {
+            "value": 74,
+            "tolerance": 0
+          },
+          "explain": "J is 11 letters before U (J, K, L, M, N, O, P, Q, R, S, T come before U), so $85 - 11 = 74$. Counting the letters J to U inclusive gives 12 and the code 73, one too few.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "85 - 11",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-decode-locker",
+          "prompt": "A locker system stores a three-character code in ASCII. The [[byte|bytes]] are $0100\\,1000$, $0011\\,0101$ and $0101\\,0111$, in that order. In ASCII, 'A' is 65 and '0' is 48. Which code is stored?",
+          "hint": "Convert each byte to denary, then count on from the code you are given.",
+          "options": [
+            {
+              "text": "the code H5W",
+              "correct": true
+            },
+            {
+              "text": "the code G4V",
+              "correct": false
+            },
+            {
+              "text": "the code W5H",
+              "correct": false
+            },
+            {
+              "text": "the code H53W",
+              "correct": false
+            }
+          ],
+          "explain": "The bytes are 72, 53 and 87. 72 is 65 + 7, and 7 letters on from A is H; 53 is 48 + 5, so the digit '5'; 87 is 65 + 22, so W. Counting A itself as the first step lands one place early each time, giving G, 4 and V. Writing the digit byte as its denary value gives H53W.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the code H5W"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anagram-files",
+          "prompt": "Two text files are saved in ASCII. One holds only the word MILE and the other only the word LIME. What do the two files store?",
+          "hint": "Work out what is stored for each word, one character at a time.",
+          "options": [
+            {
+              "text": "the same four codes, in a different order",
+              "correct": true
+            },
+            {
+              "text": "exactly the same bytes, as the letters are the same",
+              "correct": false
+            },
+            {
+              "text": "one code for each whole word, so the codes share nothing",
+              "correct": false
+            },
+            {
+              "text": "different codes, as a letter's code depends on its place in the word",
+              "correct": false
+            }
+          ],
+          "explain": "A letter has the same code wherever it appears, so both files hold the codes for M, I, L and E (77, 73, 76, 69). MILE stores 77, 73, 76, 69 and LIME stores 76, 73, 77, 69. The bytes are not identical: the order of the codes is what makes the word. In an answer, say the codes are stored in sequence.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the same four codes, in a different order"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ascii-unicode",
+      "heading": "ASCII and Unicode",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A group chat has messages in English, Hindi and Arabic, with a thumbs-up emoji here and there. Every phone in the group needs a code for every one of those characters."
+        },
+        {
+          "type": "definition",
+          "term": "American standard code for information interchange (ASCII)",
+          "statement": "A character set that uses 7 bits per character, giving $2^7 = 128$ characters: English letters in upper and lower case, the digits, punctuation and control codes such as a new line. Extended ASCII uses 8 bits per character, giving $2^8 = 256$ characters, with the extra codes used for more symbols and some accented letters.",
+          "plain": "The small, original code book for English text."
+        },
+        {
+          "type": "text",
+          "text": "Each [[ascii|ASCII]] character is normally stored in one [[byte|byte]]. Standard ASCII leaves the extra bit as 0, so 'F' (70) is stored as $0100\\,0110$."
+        },
+        {
+          "type": "text",
+          "text": "ASCII has no codes for most other scripts, such as Arabic, Hindi or Chinese, and none for emojis. 128 or 256 codes are far too few for the world's writing systems."
+        },
+        {
+          "type": "definition",
+          "term": "Unicode",
+          "statement": "A character set that uses more bits per character than ASCII, up to 32, so it can represent far more characters: the scripts of many languages, extra symbols and emojis. Its first 128 codes are the same as ASCII's.",
+          "plain": "One huge code book for many languages, plus emojis."
+        },
+        {
+          "type": "text",
+          "text": "[[unicode|Unicode]] has room for far more codes because it uses more bits. Each extra bit doubles the number of patterns, so 16 bits give $2^{16} = 65\\,536$ and 32 bits give over four billion."
+        },
+        {
+          "type": "text",
+          "text": "The trade-off is storage. When each character takes more bits, the same text makes a larger file than in ASCII, and it takes longer to send."
+        },
+        {
+          "type": "text",
+          "text": "When every character uses the same number of bits, the size of a text file in bits = number of characters × bits per character. A 500-character note at 8 bits per character is 4000 bits, which is 500 bytes. At 32 bits per character it is 16 000 bits, which is 2000 bytes."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-reviews",
+          "question": "A travel website stores hotel reviews written in English, Greek and Japanese, many with emojis. Compare ASCII and Unicode as the character set for storing the reviews. [4]",
+          "steps": [
+            "ASCII uses 7 bits per character (8 extended), whereas Unicode uses more, up to 32.",
+            "ASCII represents 128 characters (256 extended), whereas Unicode represents far more.",
+            "ASCII covers mainly English, whereas Unicode also covers Greek, Japanese and emojis, which the reviews need.",
+            "ASCII text uses less storage, whereas Unicode gives larger files."
+          ],
+          "answer": "ASCII uses 7 bits per character, or 8 bits in extended ASCII, whereas Unicode uses more bits per character, up to 32. So ASCII can represent only 128 characters, or 256 extended, whereas Unicode can represent far more. ASCII covers mainly English letters, digits and symbols, whereas Unicode also has Greek and Japanese characters and emojis, so only Unicode can store every review. ASCII text uses less storage, whereas the reviews stored in Unicode give larger files.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ASCII 7/8 bits vs Unicode up to 32; 128/256 characters vs far more; ASCII mainly English vs Unicode with Greek, Japanese and emojis; ASCII smaller vs Unicode larger files",
+            "requires": [
+              "7 bits",
+              "up to 32",
+              "128",
+              [
+                "far more",
+                "many more"
+              ],
+              [
+                "emojis",
+                "emoji"
+              ],
+              [
+                "larger files",
+                "larger file"
+              ],
+              "whereas"
+            ],
+            "forbids": [
+              "Unicode uses fewer bits",
+              "ASCII can represent emojis"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-choose-weather",
+          "prompt": "A weather buoy sends short status messages made only of capital English letters, digits and spaces. Its memory is very small. Which character set suits it best, and why?",
+          "hint": "Decide which characters the messages need, then weigh the bits each set uses per character.",
+          "options": [
+            {
+              "text": "ASCII, because it covers these characters with fewer bits each",
+              "correct": true
+            },
+            {
+              "text": "Unicode, because it covers these characters with fewer bits each",
+              "correct": false
+            },
+            {
+              "text": "Unicode, because it can represent more characters and emojis",
+              "correct": false
+            },
+            {
+              "text": "ASCII, because it has a code for every language's characters",
+              "correct": false
+            }
+          ],
+          "explain": "Every character the buoy sends is in ASCII, and ASCII uses fewer bits per character, so the messages take less memory. Unicode does hold more characters and emojis, which is true but doesn't help here. Unicode uses more bits per character, not fewer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ASCII, because it covers these characters with fewer bits each"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bits-omega",
+          "prompt": "In Unicode, the Greek capital letter Ω has the denary code 937. What is the smallest number of bits that can hold 937 as a binary number?",
+          "hint": "Work out the largest value each number of bits can hold.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "9 bits hold at most $2^9 - 1 = 511$, which is too small. 10 bits hold up to $2^{10} - 1 = 1023$, so 10 bits are needed. So Unicode's code for Ω can't fit in extended ASCII's 8 bits, which stop at 255.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "ceiling(log(937 + 1, 2))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bits-per-char",
+          "prompt": "A text file holds a message of 450 characters and nothing else. The file is 900 bytes. How many bits does its character set use for each character? Give a whole number.",
+          "hint": "Change the file size to bits first, then share it between the characters.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "$900 \\times 8 = 7200$ bits, and $7200 \\div 450 = 16$ bits per character. That is more than extended ASCII's 8, so the file uses Unicode. Dividing the bytes by the characters without multiplying by 8 gives 2, which is bytes per character, not bits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "900*8/450",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A character set gives every character a unique binary code. Text is stored as the binary codes of its characters, in order."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ASCII uses 7 bits per character (128 characters); extended ASCII uses 8 bits (256 characters). It covers mainly English letters, digits and symbols."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Unicode uses more bits per character than ASCII (up to 32). It can represent far more characters, including other languages and emojis, but the same text gives a larger file."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Letter codes of the same case run in alphabetical order: the letter n places after a given letter has that letter's code + n ('A' is 65, so 'E' is 69). Capital and lower case letters have different codes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When every character uses the same number of bits, size of a text file in bits = number of characters × bits per character. Divide by 8 for bytes."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying text is converted to denary or hexadecimal. Codes are often written in denary, but the computer stores each one in binary.",
+    "Counting the start letter as a step. From 'A' at 65, the 5th letter 'E' is $65 + 4 = 69$, not 70.",
+    "Treating capitals and lower case as the same character. 'G' is 71 but 'g' is 103, so they are stored differently.",
+    "Storing a digit typed as text as its value. The character '4' is stored as its code, 52, not as the binary for 4.",
+    "Answering \"Unicode is better\" with no reason. Say it uses more bits per character, so it has codes for other languages and emojis."
+  ],
+  "examTips": [
+    "\"Explain\" or \"Describe\" how text is converted to binary (Paper 1): name a character set, give ASCII or Unicode as an example, and say that each character has its own unique binary code.",
+    "\"Give\" an advantage or a disadvantage of Unicode compared with ASCII (Paper 1): advantages are more characters, other languages and emojis; the disadvantage is more bits per character, so larger files.",
+    "When a Paper 1 question gives one character's code, count letters between the two characters carefully, then convert to 8-bit binary if it asks for binary."
+  ],
+  "readingMinutes": 17
+}

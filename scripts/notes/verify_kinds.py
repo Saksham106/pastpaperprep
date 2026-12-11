@@ -109,7 +109,7 @@ KINDS = {
     "formula": {"optional": ["match", "given"], "on": ["example", "choice"]},
     "explanation": {"required": ["requires"], "optional": ["forbids"], "on": ["example"]},
     # Computer science (see k_output, k_base, k_boolean).
-    "output": {"optional": ["python", "java", "setup", "dp", "uses"], "on": ["example", "choice", "numeric"]},
+    "output": {"optional": ["python", "java", "setup", "dp", "uses", "pseudocode", "pythonSetup", "input"], "on": ["example", "choice", "numeric"]},
     "base": {"required": ["base"], "optional": ["bits"], "on": ["example", "choice"]},
     "boolean": {"optional": ["minimal", "column", "vars"], "on": ["example", "choice"]},
 }
@@ -159,7 +159,7 @@ def check_spec(verify: dict):
             raise ValueError(f"{name} must be one of {', '.join(ENUMS[name])}")
         if name in BOOLEANS and not isinstance(value, bool):
             raise ValueError(f"{name} must be true or false")
-        if key in ("unit", "var", "per", "vars", "python", "java", "setup", "direction") and not (isinstance(value, str) and value.strip()):
+        if key in ("unit", "var", "per", "vars", "python", "java", "setup", "direction", "pseudocode", "pythonSetup", "input") and not (isinstance(value, str) and value.strip()):
             raise ValueError(f"{name} must be a non-empty string")
         if name in ARRAYS:
             _check_phrases(name, value)
@@ -1296,8 +1296,8 @@ def k_boolean(text, truth, opts):
 
 
 def k_output(published, outputs, opts, mode, tolerance=None):
-    """What a code block prints (cs_run.output: the block run with the verify's python / java lines, or its SQL after
-    `setup`). Python and Java must print the same. An example's answer must contain the output as one run of tokens
+    """What a code block prints (cs_run.output: the block run with the verify's python / java lines, its SQL after
+    `setup`, or its pseudocode with `setup` / `pseudocode` / `input`). Python and Java (pseudocode and Python) must print the same. An example's answer must contain the output as one run of tokens
     (white space, commas and sentence punctuation ignored) and no other numbers; a multiple-choice option must BE the output; a numeric
     check's value must equal the single number printed (to `dp` places when given, else exactly). The two languages are
     compared line by line with spaces kept (cs_run.lines); answers are compared as tokens, since an option or a sentence
@@ -1308,6 +1308,8 @@ def k_output(published, outputs, opts, mode, tolerance=None):
         raise ValueError("nothing ran")
     if "python" in outputs and outputs.get("java") is not None and cs_run.lines(outputs["python"]) != cs_run.lines(outputs["java"]):
         raise ValueError(f"the Python and Java versions print different output (line by line, spaces kept): {outputs['python']!r} vs {outputs['java']!r}")
+    if "pseudocode" in outputs and outputs.get("python") is not None and cs_run.lines(outputs["pseudocode"]) != cs_run.lines(outputs["python"]):
+        raise ValueError(f"the pseudocode and Python versions print different output (line by line, spaces kept): {outputs['pseudocode']!r} vs {outputs['python']!r}")
     want = cs_run.tokens(texts[0])
     if mode == "numeric":
         if len(want) != 1:

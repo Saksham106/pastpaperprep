@@ -1,0 +1,38 @@
+[
+  {
+    "id": "parity-check",
+    "term": "parity check",
+    "definition": "An error-detection method in which the sender and receiver agree on odd or even parity, a parity bit makes the number of 1s in each byte odd or even to match, and the receiver counts the 1s in each byte it receives, so a byte with the wrong parity has an error; it misses an error in which an even number of bits in one byte change, such as two bits swapping places.",
+    "lesson": "2.2.1"
+  },
+  {
+    "id": "parity-bit",
+    "term": "parity bit",
+    "definition": "An extra bit added to a byte, often as the most significant bit, set to 0 or 1 to make the count of 1s in the whole byte, parity bit included, odd for odd parity or even for even parity.",
+    "lesson": "2.2.1"
+  },
+  {
+    "id": "parity-byte",
+    "term": "parity byte",
+    "definition": "An extra byte sent after a block of bytes, in which each bit is the parity bit, using the agreed parity, for one column of the block: the bits in the same position in every byte.",
+    "lesson": "2.2.1"
+  },
+  {
+    "id": "parity-block-check",
+    "term": "parity block check",
+    "definition": "A parity check on every byte of a block, using each byte's parity bit, and on every column, using the parity byte; if one bit has changed, the byte and the column that both fail cross at that bit, so it can be located and corrected.",
+    "lesson": "2.2.1"
+  },
+  {
+    "id": "checksum",
+    "term": "checksum",
+    "definition": "A value calculated from a block of data with an agreed algorithm and sent with the data; the receiver recalculates it from the data received with the same algorithm and compares the two, and a mismatch means an error has occurred, so the data is sent again.",
+    "lesson": "2.2.1"
+  },
+  {
+    "id": "echo-check",
+    "term": "echo check",
+    "definition": "An error-detection method in which the receiver sends a copy of the data it received back to the sender, which compares it with the data it originally sent; any difference means an error has occurred, so the data is sent again, though the error may have happened on the way back.",
+    "lesson": "2.2.1"
+  }
+]

@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.9",
+  "slug": "trace-tables",
+  "title": "Trace tables",
+  "level": "0478",
+  "topic": 7,
+  "summary": "A [[trace-table|trace table]] records every value an [[algorithm|algorithm]]'s variables take, and everything it outputs, while you work through it by hand. Paper 2 gives you [[pseudocode|pseudocode]] or a [[flowchart|flowchart]] plus input data and asks you to complete one. Set it up the same way every time and the marks follow from careful, step-by-step tracing.",
+  "goals": [
+    {
+      "text": "Set up a [[trace-table|trace table]]: one column per variable, in the order they first get a value, then an OUTPUT column.",
+      "bullets": [
+        "7.9-1"
+      ]
+    },
+    {
+      "text": "Complete a [[dry-run|dry run]] in the order the algorithm runs: a new row for each pass of a loop, and a blank cell wherever a variable isn't given a value.",
+      "bullets": [
+        "7.9-1"
+      ]
+    },
+    {
+      "text": "Trace pseudocode and flowcharts that read input data, including user prompts and a value that ends the input.",
+      "bullets": [
+        "7.9-1"
+      ]
+    },
+    {
+      "text": "Work back from a trace or an output to the input that produced it.",
+      "bullets": [
+        "7.9-1"
+      ]
+    },
+    {
+      "text": "Use a dry run to find the line that holds a logic error.",
+      "bullets": [
+        "7.9-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.3",
+    "7.4",
+    "7.8"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "complete the trace table",
+    "dry run an algorithm",
+    "trace table pseudocode",
+    "trace table flowchart",
+    "igcse trace table",
+    "how to fill in a trace table"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-assignment",
+      "prompt": "`Points` holds 9. What does it hold after `Points ← Points * 2 - 5` runs?",
+      "hint": "Work out the right-hand side with the old value, then store the result.",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "explain": "The right-hand side is worked out first: 9 × 2 − 5 = 13. That value replaces the 9. Revise it in {{lesson:7.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "9*2 - 5",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-flowchart-symbol",
+      "prompt": "Which flowchart symbol holds `INPUT Weight`?",
+      "hint": "Inputs and outputs share one symbol.",
+      "options": [
+        {
+          "text": "a parallelogram (input/output)",
+          "correct": true
+        },
+        {
+          "text": "a diamond (decision)",
+          "correct": false
+        },
+        {
+          "text": "a rectangle (process)",
+          "correct": false
+        },
+        {
+          "text": "a rounded box (terminator)",
+          "correct": false
+        }
+      ],
+      "explain": "Every INPUT and OUTPUT goes in a parallelogram. A rectangle is for a process such as an assignment, and a diamond asks a Yes/No question. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a parallelogram (input/output)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-normal-data",
+      "prompt": "A program accepts whole numbers from 11 to 16. A tester enters 13. Which type of [[test-data|test data]] is it?",
+      "hint": "Is 13 inside the range, and is it at either end?",
+      "options": [
+        {
+          "text": "normal data",
+          "correct": true
+        },
+        {
+          "text": "extreme data",
+          "correct": false
+        },
+        {
+          "text": "abnormal data",
+          "correct": false
+        },
+        {
+          "text": "boundary data",
+          "correct": false
+        }
+      ],
+      "explain": "13 is inside the range and not at either end, so it is normal data and should be accepted. Extreme and boundary data sit at the ends (11, 16, and the values just outside them). Revise it in {{lesson:7.8}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "normal data"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "setting-up",
+      "heading": "Dry runs and trace tables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before a new ride opens, engineers send it round empty to check that every part does what it should. A [[dry-run|dry run]] does the same for an [[algorithm|algorithm]]: you work through it by hand before you trust it with real data."
+        },
+        {
+          "type": "definition",
+          "term": "dry run",
+          "statement": "Working through an algorithm by hand, one step at a time, with test data, and recording the value of each variable as it changes, to check that the algorithm works and to find any errors.",
+          "plain": "Be the computer: follow the steps yourself and write down what happens."
+        },
+        {
+          "type": "definition",
+          "term": "trace table",
+          "statement": "A table that documents a dry run. It has a column for each variable and a column for outputs, and records, at each step, the values given to the variables and everything output, including user prompts.",
+          "plain": "The written record of a dry run, one row at a time."
+        },
+        {
+          "type": "text",
+          "text": "Setting up. In a [[trace-table|trace table]], give each variable a column, in the order the algorithm first gives them values; an array gets one column per element. Add an OUTPUT column last, for everything the algorithm outputs, prompts included. In the exam the columns are usually printed for you: keep to them."
+        },
+        {
+          "type": "text",
+          "text": "Filling in. Write each new value as the algorithm produces it. Start a new row for each pass of a loop, and whenever a value goes into a column that is already filled in the current row. Leave a cell blank when that variable isn't given a value in that step."
+        },
+        {
+          "type": "text",
+          "text": "A game gives 3 stars for level 1 and 2 more stars for each level after that. This [[pseudocode|pseudocode]] adds up the stars for levels 1 to 4."
+        },
+        {
+          "type": "code",
+          "id": "code-stars",
+          "pseudocode": "DECLARE Total : INTEGER\nDECLARE Stars : INTEGER\nDECLARE Level : INTEGER\nTotal ← 0\nStars ← 3\nFOR Level ← 1 TO 4\n    Total ← Total + Stars\n    Stars ← Stars + 2\nNEXT Level\nOUTPUT \"Total stars: \", Total",
+          "caption": "Adds up the stars for four levels."
+        },
+        {
+          "type": "text",
+          "text": "The first row holds the values set before the loop. Each later row is one pass. On the Level 1 pass, `Total ← Total + Stars` makes Total 3, then Stars goes up to 5."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c} \\text{Total} & \\text{Stars} & \\text{Level} & \\text{OUTPUT} \\\\ \\hline 0 & 3 &  &  \\\\ 3 & 5 & 1 &  \\\\ 8 & 7 & 2 &  \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The loop carries on for Level 3 and Level 4. The OUTPUT comes after the loop, so it goes in the row of the last pass, where the OUTPUT cell is still empty."
+        },
+        {
+          "type": "check",
+          "id": "check-stars-output",
+          "prompt": "Finish the trace table for the stars program. What does it output?",
+          "hint": "Add one row per pass, following the lines inside the loop in order.",
+          "options": [
+            {
+              "text": "Total stars: 24",
+              "correct": true
+            },
+            {
+              "text": "Total stars: 15",
+              "correct": false
+            },
+            {
+              "text": "Total stars: 32",
+              "correct": false
+            },
+            {
+              "text": "Total stars: 35",
+              "correct": false
+            }
+          ],
+          "explain": "Level 3 makes Total 8 + 7 = 15 and Stars 9. Level 4 makes Total 15 + 9 = 24, and the loop ends. 15 stops a pass early; 32 adds each Stars value after increasing it (5 + 7 + 9 + 11); 35 runs a fifth pass.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-stars"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Exam algorithms usually read input data and make decisions. The same rules apply: each INPUT fills its variable's column in the row of that pass."
+        },
+        {
+          "type": "code",
+          "id": "code-streak",
+          "pseudocode": "DECLARE Streak : INTEGER\nDECLARE Best : INTEGER\nDECLARE Day : INTEGER\nDECLARE Minutes : INTEGER\nStreak ← 0\nBest ← 0\nFOR Day ← 1 TO 6\n    INPUT Minutes\n    IF Minutes >= 20\n      THEN\n        Streak ← Streak + 1\n      ELSE\n        Streak ← 0\n    ENDIF\n    IF Streak > Best\n      THEN\n        Best ← Streak\n    ENDIF\nNEXT Day\nOUTPUT \"Longest streak: \", Best",
+          "caption": "The revision streak algorithm."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-streak",
+          "question": "A student logs the minutes they revise each day. A day of 20 minutes or more extends their streak; a shorter day resets it to 0. Complete the trace table for the algorithm above with the input data 30, 25, 5, 20, 40, 35, and state the output. [5]",
+          "steps": [
+            "Row 1 holds the starting values: Streak 0 and Best 0.",
+            "Each pass sets Day, reads the next input into Minutes, then updates Streak. Best changes only when Streak is greater than it.",
+            "$\\begin{array}{c|c|c|c|c} \\text{Streak} & \\text{Best} & \\text{Day} & \\text{Minutes} & \\text{OUTPUT} \\\\ \\hline 0 & 0 &  &  &  \\\\ 1 & 1 & 1 & 30 &  \\\\ 2 & 2 & 2 & 25 &  \\\\ 0 &  & 3 & 5 &  \\\\ 1 &  & 4 & 20 &  \\\\ 2 &  & 5 & 40 &  \\\\ 3 & 3 & 6 & 35 & \\text{\"Longest streak: 3\"} \\end{array}$",
+            "Day 3: 5 is less than 20, so Streak resets to 0 and Best stays 2 (left blank).",
+            "Day 4: 20 counts, because the test is `Minutes >= 20`. Day 5: Streak 2 is not greater than Best 2, so Best is blank again.",
+            "Day 6: Streak 3 beats Best, so Best becomes 3. The loop ends and the output goes in that row."
+          ],
+          "answer": "It outputs Longest streak: 3",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-streak",
+            "input": "30\n25\n5\n20\n40\n35"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-streak-output",
+          "prompt": "The streak algorithm is run with the input data 26, 31, 20, 22, 9, 45. What does it output?",
+          "hint": "Draw the table with Streak and Best columns, one row per day.",
+          "options": [
+            {
+              "text": "Longest streak: 4",
+              "correct": true
+            },
+            {
+              "text": "Longest streak: 1",
+              "correct": false
+            },
+            {
+              "text": "Longest streak: 5",
+              "correct": false
+            },
+            {
+              "text": "Longest streak: 2",
+              "correct": false
+            }
+          ],
+          "explain": "Days 1 to 4 make Streak 1, 2, 3, 4, so Best reaches 4. Day 5 resets Streak, and the last streak only reaches 1, so Best stays 4. 1 is the final Streak, not Best; 5 counts every long day without resetting; 2 treats 20 as too short.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-streak",
+            "input": "26\n31\n20\n22\n9\n45"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Arrays. Exam algorithms often change the values in an [[array|array]] ({{lesson:8.2.1}}). Each element gets its own column, headed with its index, and an element's current value is the last one written in its column. A cycling app stores the kilometres ridden on four days in the array `Distance`."
+        },
+        {
+          "type": "code",
+          "id": "code-distance",
+          "pseudocode": "DECLARE Distance : ARRAY[1:4] OF INTEGER\nDECLARE Day : INTEGER\nDistance[1] ← 6\nDistance[2] ← 9\nDistance[3] ← 4\nDistance[4] ← 7\nFOR Day ← 2 TO 4\n    Distance[Day] ← Distance[Day] + Distance[Day - 1]\nNEXT Day\nOUTPUT Distance[1], \" \", Distance[2], \" \", Distance[3], \" \", Distance[4]",
+          "caption": "Changes the values stored in the array Distance."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c|c|c|c} \\text{Distance[1]} & \\text{Distance[2]} & \\text{Distance[3]} & \\text{Distance[4]} & \\text{Day} & \\text{OUTPUT} \\\\ \\hline 6 & 9 & 4 & 7 &  &  \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-distance-output",
+          "prompt": "The first row of the trace table above holds the starting values. Complete the table. What does the program output?",
+          "hint": "One row per pass: write each new value under its own element's column.",
+          "options": [
+            {
+              "text": "6 15 19 26",
+              "correct": true
+            },
+            {
+              "text": "6 15 13 11",
+              "correct": false
+            },
+            {
+              "text": "6 15 19 7",
+              "correct": false
+            }
+          ],
+          "explain": "Day 2 writes 9 + 6 = 15 under Distance[2]. Day 3 adds the latest Distance[2]: 4 + 15 = 19. Day 4: 7 + 19 = 26. 6 15 13 11 adds the starting values (4 + 9, 7 + 4) instead of the latest value in each column; 6 15 19 7 stops after Day 3.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-distance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inputs-flowcharts",
+      "heading": "Inputs, prompts and flowcharts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A lift in a building with floors 1 to 12 asks \"Which floor?\" and moves to each floor typed in. An engineer types -1 to stop it. A value like this, which can't be real data and only ends the input, is called a [[rogue-value|rogue value]]."
+        },
+        {
+          "type": "text",
+          "text": "Prompts. An OUTPUT just before an INPUT is a user prompt. It goes in the OUTPUT column, in the row of the input it asks for."
+        },
+        {
+          "type": "text",
+          "text": "Inputs. Each INPUT takes the next value of the [[test-data|test data]], in order. Cross each value off as you use it. Once the loop ends, any values left over are never read."
+        },
+        {
+          "type": "code",
+          "id": "code-lift",
+          "pseudocode": "DECLARE Floor : INTEGER\nDECLARE Moved : INTEGER\nDECLARE Request : INTEGER\nFloor ← 1\nMoved ← 0\nREPEAT\n    OUTPUT \"Which floor?\"\n    INPUT Request\n    IF Request <> -1\n      THEN\n        IF Request > Floor\n          THEN\n            Moved ← Moved + Request - Floor\n          ELSE\n            Moved ← Moved + Floor - Request\n        ENDIF\n        Floor ← Request\n    ENDIF\nUNTIL Request = -1\nOUTPUT \"Floors travelled: \", Moved",
+          "caption": "Adds up how many floors the lift travels until -1 is input."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-lift",
+          "question": "The lift algorithm is run with the input data 5, 2, 8, -1, 3. Complete the trace table and give every output, in order. [5]",
+          "steps": [
+            "Row 1: Floor 1 and Moved 0, set before the loop.",
+            "Pass 1 outputs the prompt and reads 5. 5 > 1, so Moved is 0 + 5 − 1 = 4, then Floor is 5.",
+            "Pass 2 reads 2. 2 is not greater than 5, so the ELSE adds 5 − 2: Moved is 7 and Floor is 2. Pass 3 reads 8: Moved is 7 + 6 = 13 and Floor is 8.",
+            "$\\begin{array}{c|c|c|c} \\text{Floor} & \\text{Moved} & \\text{Request} & \\text{OUTPUT} \\\\ \\hline 1 & 0 &  &  \\\\ 5 & 4 & 5 & \\text{\"Which floor?\"} \\\\ 2 & 7 & 2 & \\text{\"Which floor?\"} \\\\ 8 & 13 & 8 & \\text{\"Which floor?\"} \\\\  &  & -1 & \\text{\"Which floor?\"} \\\\  &  &  & \\text{\"Floors travelled: 13\"} \\end{array}$",
+            "Pass 4 outputs the prompt and reads -1, so nothing changes and the loop ends. The final output needs a new row, because this row's OUTPUT cell already holds the prompt. The 3 is never read."
+          ],
+          "answer": "The OUTPUT column reads, in order: Which floor? Which floor? Which floor? Which floor? Floors travelled: 13",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-lift",
+            "input": "5\n2\n8\n-1\n3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lift-reverse",
+          "prompt": "The lift algorithm is run with the inputs 7, then an unknown floor above 7, then 3, then -1. The last output is `Floors travelled: 14`. What was the unknown floor?",
+          "hint": "Write the change in Moved for each trip, using a letter for the unknown floor.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "Call the floor F. The trips add 7 − 1 = 6, then F − 7, then F − 3. So 6 + (F − 7) + (F − 3) = 14, which gives 2F = 18 and F = 9. 15 comes from forgetting the trip back down to 3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(14 - (7 - 1) + 7 + 3)/2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "A [[flowchart|flowchart]] is traced the same way. Follow the arrows from START, and write a new value each time you pass a box that changes a variable."
+        },
+        {
+          "type": "text",
+          "text": "A courier van loads parcels in the order they arrive, and stops before a parcel that would take the load over 50 kg."
+        },
+        {
+          "type": "figure",
+          "id": "7-9-van-flowchart",
+          "alt": "Flowchart. START leads down to a process box: Load ← 0 and Count ← 0. Next comes an input box: INPUT Weight. Then a decision diamond asks: Load + Weight > 50? The Yes exit goes right to an output box, OUTPUT Count, which leads down to STOP. The No exit goes down to a process box: Load ← Load + Weight and Count ← Count + 1. From that box an arrow runs out to the left and back up to the INPUT Weight box, so the loop repeats.",
+          "caption": "The van-loading algorithm as a flowchart."
+        },
+        {
+          "type": "check",
+          "id": "check-van-output",
+          "prompt": "Trace the flowchart with the parcel weights 12, 9, 15, 14, 3, 6. What is output?",
+          "hint": "Use columns Load, Count and Weight. At each decision, work out Load + Weight before you choose an exit.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "Load goes 12, 21, 36. Then 36 + 14 = 50, and 50 > 50 is false, so that parcel is loaded too: Load 50, Count 4. Next 50 + 3 = 53 > 50, so it outputs 4. Answering 3 treats exactly 50 as over the limit; the 6 kg parcel is never read.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-van",
+            "input": "12\n9\n15\n14\n3\n6"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-van",
+          "pseudocode": "DECLARE Load : INTEGER\nDECLARE Count : INTEGER\nDECLARE Weight : INTEGER\nLoad ← 0\nCount ← 0\nINPUT Weight\nWHILE Load + Weight <= 50 DO\n    Load ← Load + Weight\n    Count ← Count + 1\n    INPUT Weight\nENDWHILE\nOUTPUT Count",
+          "caption": "The same algorithm in pseudocode. The WHILE condition is the decision's No exit."
+        }
+      ]
+    },
+    {
+      "id": "finding-errors",
+      "heading": "Using a dry run to find an error",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A dry run is how you track down a [[logic-error|logic error]]. Trace the algorithm with test data whose correct output you already know, and look for the row where the table stops making sense. {{lesson:7.10}} covers finding and correcting errors in full."
+        },
+        {
+          "type": "text",
+          "text": "A café's loyalty card makes every third coffee free, and every other coffee costs 4 pounds. `MOD(Cup, 3)` is the remainder when Cup is divided by 3, so it is 0 for the 3rd, 6th, 9th coffee and so on. This program should output the total cost, but it contains one error."
+        },
+        {
+          "type": "code",
+          "id": "code-coffee-bug",
+          "pseudocode": "DECLARE Coffees : INTEGER\nDECLARE Cup : INTEGER\nDECLARE Cost : INTEGER\nINPUT Coffees\nFOR Cup ← 1 TO Coffees\n    Cost ← 0\n    IF MOD(Cup, 3) <> 0\n      THEN\n        Cost ← Cost + 4\n    ENDIF\nNEXT Cup\nOUTPUT \"Total: \", Cost, \" pounds\"",
+          "numbered": true,
+          "caption": "A loyalty-card program with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "example",
+          "id": "ex-coffee-error",
+          "question": "Five coffees should cost 16 pounds. Dry-run the program above with the input 5 and state what it outputs. Identify the line that contains the error and write the correction. [4]",
+          "steps": [
+            "The correct total: coffees 1, 2, 4 and 5 are paid for, at 4 pounds each, which makes 16 pounds.",
+            "Trace it. Cost is set to 0 and then to 4 in the same pass, so its second value needs a new row.",
+            "$\\begin{array}{c|c|c|c} \\text{Coffees} & \\text{Cup} & \\text{Cost} & \\text{OUTPUT} \\\\ \\hline 5 &  &  &  \\\\  & 1 & 0 &  \\\\  &  & 4 &  \\\\  & 2 & 0 &  \\\\  &  & 4 &  \\\\  & 3 & 0 &  \\\\  & 4 & 0 &  \\\\  &  & 4 &  \\\\  & 5 & 0 &  \\\\  &  & 4 & \\text{\"Total: 4 pounds\"} \\end{array}$",
+            "The Cost column drops back to 0 at the start of every pass. Line 6, `Cost ← 0`, is inside the loop, so it wipes out the charges added before it.",
+            "Cost should be set to 0 once, before the loop starts: move it to between line 4 and line 5."
+          ],
+          "answer": "The dry run outputs Total: 4 pounds, not 16 pounds. The error is on line 6: `Cost ← 0` is inside the loop, so Cost is reset on every pass. Correction: move `Cost ← 0` to before the loop, between line 4 and line 5.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "outputs Total: 4 pounds; error on line 6, Cost reset inside the loop; move Cost ← 0 before the loop",
+            "requires": [
+              "Total: 4 pounds",
+              "line 6",
+              "inside the loop",
+              [
+                "before the loop",
+                "between line 4 and line 5"
+              ]
+            ],
+            "forbids": [
+              "line 9",
+              "line 7"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-coffee",
+          "pseudocode": "DECLARE Coffees : INTEGER\nDECLARE Cup : INTEGER\nDECLARE Cost : INTEGER\nINPUT Coffees\nCost ← 0\nFOR Cup ← 1 TO Coffees\n    IF MOD(Cup, 3) <> 0\n      THEN\n        Cost ← Cost + 4\n    ENDIF\nNEXT Cup\nOUTPUT \"Total: \", Cost, \" pounds\"",
+          "caption": "The corrected program."
+        },
+        {
+          "type": "check",
+          "id": "check-coffee-seven",
+          "prompt": "The corrected program is run with the input 7. What does it output?",
+          "hint": "Trace it with Cup and Cost columns, checking `MOD(Cup, 3)` on every pass.",
+          "options": [
+            {
+              "text": "Total: 20 pounds",
+              "correct": true
+            },
+            {
+              "text": "Total: 28 pounds",
+              "correct": false
+            },
+            {
+              "text": "Total: 16 pounds",
+              "correct": false
+            },
+            {
+              "text": "Total: 4 pounds",
+              "correct": false
+            }
+          ],
+          "explain": "Coffees 3 and 6 are free, so 5 of the 7 are paid for: 5 × 4 = 20. 28 charges every coffee; 16 stops after the 6th; 4 is what the faulty version outputs.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-coffee",
+            "input": "7"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-coffee-hidden",
+          "prompt": "A tester runs the faulty program once. Which input gives the correct total, so the error goes unnoticed?",
+          "hint": "Trace the faulty program for each input and compare it with the correct total.",
+          "options": [
+            {
+              "text": "input 1",
+              "correct": true
+            },
+            {
+              "text": "input 2",
+              "correct": false
+            },
+            {
+              "text": "input 3",
+              "correct": false
+            },
+            {
+              "text": "input 6",
+              "correct": false
+            }
+          ],
+          "explain": "With 1 coffee, Cost is reset only once, before the only charge, so it outputs 4 pounds, which is right. Input 2 outputs 4 pounds instead of 8. Inputs 3 and 6 output 0 pounds: the last coffee is free, and the reset wiped the earlier charges.",
+          "verify": {
+            "kind": "choice",
+            "truth": "input 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Trace table columns: one per variable (one per element for an array), in the order the algorithm first gives them values, then an OUTPUT column for every output, including user prompts."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Trace table rows: start a new row for each pass of a loop, and whenever a value goes into a column already filled in the current row. Leave a cell blank when that variable isn't given a value in that step."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Each INPUT takes the next unused value of the test data, in order. Values still unused when the algorithm stops (for example, after the rogue value -1 that ends the input) are never read."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "At each decision, work out the condition with the current values and test it exactly as written: with `X > 50`, a value of exactly 50 makes the condition false (a flowchart's No exit)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find a logic error, dry-run the algorithm with test data whose correct output you know, and find the first row where the trace goes wrong."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading test data the algorithm never reaches. Each INPUT uses the next unused value; when the algorithm stops, for example after the -1 that ends the input, the values left over are not used. Cross off each value as it is input.",
+    "Leaving prompts out of the OUTPUT column. A message such as \"Enter a mark\" is an output, so it goes in the OUTPUT column on the row of the input it asks for.",
+    "Copying unchanged values into every row. Write a value only when a line gives the variable one (an assignment or an INPUT), and leave the other cells blank, as mark schemes do.",
+    "Taking an input as data when it controls the loop. If the first input sets how many values follow, it goes in its own column, and the data starts with the second value.",
+    "Reading a comparison loosely. `Score < 50` is false for exactly 50, and `Score >= 50` is true for it. Test equal values against the operator as written."
+  ],
+  "examTips": [
+    "\"Complete\" a trace table on Paper 2: use the columns printed and fill in every row the algorithm reaches. Some mark schemes give one mark per correct column, so finish every column, even if one value is in doubt.",
+    "Write each output exactly as the algorithm prints it, message text and all, in the row where it happens.",
+    "A trace question is often followed by \"State the purpose of the algorithm\" on Paper 2. Use your finished table: say what the outputs tell you about the inputs, such as \"it outputs the longest run of days with 20 or more minutes\"."
+  ],
+  "readingMinutes": 22
+}

@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "5.3.1",
+  "slug": "cyber-security-threats",
+  "title": "Cyber security threats",
+  "level": "0478",
+  "topic": 5,
+  "summary": "Cyber security threats are ways criminals break into systems, steal data or stop services working. Paper 1 asks you to describe how each threat is carried out, step by step, state its aim, and tell similar threats apart.",
+  "goals": [
+    {
+      "text": "Describe how [[hacking|hacking]] and a [[brute-force-attack|brute-force attack]] are carried out, and their aims.",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe [[data-interception|data interception]] and a DDoS attack step by step, and state their aims.",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe what each of the six types of [[malware|malware]] does, and how it spreads.",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe [[social-engineering|social engineering]] and [[phishing|phishing]].",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    },
+    {
+      "text": "Explain how [[pharming|pharming]] differs from phishing.",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    },
+    {
+      "text": "Identify the threat that fits a scenario.",
+      "bullets": [
+        "5.3.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.1",
+    "2.3",
+    "5.1.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "cyber security threats",
+    "types of malware",
+    "phishing vs pharming",
+    "DDoS attack botnet",
+    "brute force attack",
+    "virus worm trojan difference"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dns-returns",
+      "prompt": "You type a web address into a browser. The browser sends the address's [[domain-name|domain name]] to a [[dns|domain name server (DNS)]]. What does the DNS send back?",
+      "hint": "Think about what the browser still needs before it can contact the [[web-server|web server]].",
+      "options": [
+        {
+          "text": "the IP address of the web server",
+          "correct": true
+        },
+        {
+          "text": "the MAC address of the web server",
+          "correct": false
+        },
+        {
+          "text": "the web page itself, as HTML",
+          "correct": false
+        }
+      ],
+      "explain": "The DNS returns the matching IP address, and the browser then requests the page from that address. A MAC address identifies a device's network card, not where it is on a network. Revise it in {{lesson:5.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the IP address of the web server"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lost-key",
+      "prompt": "Dev encrypts a folder of photos on his laptop, then loses the only copy of the key. What can he do with the photos?",
+      "hint": "Think about what encrypted data is like to anyone, owner included, who doesn't have the key.",
+      "options": [
+        {
+          "text": "nothing useful: they stay unreadable without the key",
+          "correct": true
+        },
+        {
+          "text": "view them, because encryption only protects data while it is sent",
+          "correct": false
+        },
+        {
+          "text": "view them, because the files are stored on his own laptop",
+          "correct": false
+        },
+        {
+          "text": "nothing, because encrypting a file deletes the original data",
+          "correct": false
+        }
+      ],
+      "explain": "Encrypted data is meaningless [[ciphertext|ciphertext]] to anyone without the key, and that includes the owner. [[encryption|Encryption]] protects stored files as well as data being sent, and it scrambles the data rather than deleting it. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "nothing useful: they stay unreadable without the key"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "access",
+      "heading": "Hacking and brute-force attacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A burglar with a ring of a thousand keys doesn't need to be clever: they try each key until one turns. Some attacks on computers work the same way."
+        },
+        {
+          "type": "definition",
+          "term": "hacking",
+          "statement": "Gaining unauthorised access to a computer system, account or device. Once inside, the hacker may steal, change or delete data, or install malware.",
+          "plain": "Getting into a system you have no permission to use."
+        },
+        {
+          "type": "text",
+          "text": "[[hacking|Hacking]] names what the attacker achieves: getting in without permission. Its aims are to view or steal data, change or delete it, install malware, or lock the owner out. The rest of this lesson shows ways in, such as guessing a password or tricking the user."
+        },
+        {
+          "type": "definition",
+          "term": "brute-force attack",
+          "statement": "An attack in which the attacker repeatedly tries different combinations of characters as the password, by trial and error, until the correct one is found, so that they can gain unauthorised access.",
+          "plain": "Guessing password after password until one works."
+        },
+        {
+          "type": "text",
+          "text": "How a [[brute-force-attack|brute-force attack]] works. 1. The attacker picks an account, usually knowing its username. 2. Software enters a password automatically. 3. If it is rejected, the next combination is entered, again and again. 4. When one is accepted, the attacker logs in."
+        },
+        {
+          "type": "text",
+          "text": "The aims are those of hacking: once logged in, the attacker can steal, change or delete data, install malware or lock the owner out. Software often tries common passwords first. A short or simple password falls quickly, because each extra character multiplies the combinations to try. Defences are in {{lesson:5.3.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-library-pin",
+          "question": "A town library's app lets members log in with their card number and a 4-digit PIN. The app allows any number of wrong attempts. Describe how a criminal could use a brute-force attack to get into a member's account, and explain why this login is weak against it. [4]",
+          "steps": [
+            "Software enters PINs automatically.",
+            "Trial and error: after each rejection, the next combination.",
+            "Correct PIN found: unauthorised access.",
+            "Weak: only 10 000 combinations, and no limit on attempts."
+          ],
+          "answer": "The criminal uses software that enters PINs for the member's card number automatically. Each PIN is tried by trial and error, and when one is rejected the next combination is entered, over and over. When the correct PIN is found, the criminal has gained unauthorised access to the account. The login is weak because a 4-digit PIN has only 10 000 possible combinations, and there is no limit on wrong attempts, so nothing stops the software trying them all quickly.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "software enters PINs automatically; trial and error, next combination repeatedly; correct PIN gives unauthorised access; only 10 000 combinations and no limit on attempts",
+            "requires": [
+              [
+                "software",
+                "automatically"
+              ],
+              [
+                "trial and error",
+                "next combination"
+              ],
+              "unauthorised access",
+              [
+                "10 000",
+                "10000"
+              ],
+              "no limit"
+            ],
+            "forbids": [
+              "botnet",
+              "phishing",
+              "packet sniffer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-login-log",
+          "prompt": "A shop's log shows that overnight one staff account had over 50 000 failed logins from one computer, each with a different password, then a successful one. Which threat is this?",
+          "hint": "Look at what changed from one attempt to the next, and at how many computers took part.",
+          "options": [
+            {
+              "text": "brute-force attack",
+              "correct": true
+            },
+            {
+              "text": "DDoS attack",
+              "correct": false
+            },
+            {
+              "text": "spyware",
+              "correct": false
+            },
+            {
+              "text": "data interception",
+              "correct": false
+            }
+          ],
+          "explain": "Password after password until one works is trial and error: a brute-force attack. A DDoS attack also sends masses of requests, but from many computers, to overload a server, not to log in. With [[spyware|spyware]], the attacker would have had the real password and got in first time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "brute-force attack"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bike-code",
+          "prompt": "A bike-share app unlocks a bike with a 3-character code. Each character is one of the 16 hexadecimal digits, 0 to 9 and A to F. Brute-force software tries every possible code. What is the greatest number of codes it may have to try? Give a whole number.",
+          "hint": "Count the choices for one character, then work out how many codes three characters make together.",
+          "answer": {
+            "value": 4096,
+            "tolerance": 0
+          },
+          "explain": "Each character has 16 choices, so there are 16 × 16 × 16 = 4096 codes, and the right one could be tried last. 16 × 3 = 48 adds the characters instead of multiplying their choices.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "16**3",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "interception-ddos",
+      "heading": "Data interception and DDoS attacks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A postcard can be read by anyone who handles it on the way, and you would never know. Data crossing a network can be read the same way."
+        },
+        {
+          "type": "definition",
+          "term": "data interception",
+          "statement": "Stealing data by tapping into a transmission as it travels across a network. For example, a [[packet|packet]] sniffer copies and examines the data packets, and passes any useful data to a third party.",
+          "plain": "Secretly copying data on its way across a network."
+        },
+        {
+          "type": "text",
+          "text": "In [[data-interception|data interception]], a packet sniffer on the same network copies the packets passing by ({{lesson:2.1.1}}). The copies are examined for useful data, such as passwords, and that data goes to a third party."
+        },
+        {
+          "type": "text",
+          "text": "The real packets still arrive, so the sender notices nothing. The aim is to steal data. [[encryption|Encryption]] ({{lesson:2.3}}) doesn't stop the copying, but makes the copies meaningless without the key."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-1-interception",
+          "alt": "Diagram of data interception. On the left, a box labelled Sender's laptop. In the middle, a dotted oval labelled Shared Wi-Fi network. On the right, a box labelled Web server. An arrow labelled packets sent points right from the laptop to the network, and an arrow labelled packets arrive points right from the network to the web server. Below the network, a box labelled Packet sniffer. An arrow labelled copies of packets points down from the network to the packet sniffer. An arrow labelled useful data points right from the packet sniffer to a box labelled Third party.",
+          "caption": "The packet sniffer copies packets as they pass; the real packets still arrive, so the sender doesn't notice."
+        },
+        {
+          "type": "check",
+          "id": "check-office-sniffer",
+          "prompt": "A visitor plugs a small device into a spare network socket in an office. It copies the packets passing between the staff computers and the router, and sends any that hold login details to a remote computer. Nothing is installed on the staff computers. Which threat is this?",
+          "hint": "Ask where the data is taken from: a device, or the network between devices.",
+          "options": [
+            {
+              "text": "data interception",
+              "correct": true
+            },
+            {
+              "text": "spyware",
+              "correct": false
+            },
+            {
+              "text": "pharming",
+              "correct": false
+            }
+          ],
+          "explain": "The data is copied while it crosses the network: data interception. Spyware would have to be installed on each staff computer. Pharming redirects a user to a fake website, and nobody here is redirected.",
+          "verify": {
+            "kind": "choice",
+            "truth": "data interception"
+          }
+        },
+        {
+          "type": "text",
+          "text": "If thousands of fake customers crowd a shop's doorway at once, the real ones can't get in. A DDoS attack does this to a website."
+        },
+        {
+          "type": "definition",
+          "term": "distributed denial of service (DDoS) attack",
+          "statement": "An attack in which many computers, controlled by a third party, send so many requests to a web server at the same time that it is overloaded. The server slows down or crashes, so genuine users cannot access the website.",
+          "plain": "Many computers flood a website so real users can't reach it."
+        },
+        {
+          "type": "text",
+          "text": "How a [[ddos-attack|DDoS attack]] works. 1. The third party spreads malware to many computers, usually without their owners knowing. 2. Each infected computer becomes a bot; together they form a botnet. 3. The third party signals the attack. 4. Every bot sends requests to the target web server at the same time. 5. The server can't cope with so many requests: it slows down or crashes, and genuine users can't reach the website."
+        },
+        {
+          "type": "text",
+          "text": "A denial of service (DoS) attack sends the flood from one computer. \"Distributed\" means many computers, so the flood is bigger and harder to block. The aims are to disrupt a business, demand a ransom to stop the attack, or damage a reputation: not to steal data."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-1-ddos-botnet",
+          "alt": "Diagram of a distributed denial of service (DDoS) attack. On the left, a box labelled Third party (attacker). In the middle, a dashed frame labelled Botnet holds three boxes, one above the other, each labelled Bot: infected computer. On the right, a box labelled Web server: overloaded, slows or crashes, and below it a box labelled Genuine user. An arrow points from the third party to each of the three bots; the arrow to the middle bot is labelled 1. malware, 2. attack signal. An arrow points from each bot to the web server; the arrow from the middle bot is labelled 3. requests at once. A dashed arrow labelled 4. request, no reply points up from the genuine user to the web server.",
+          "caption": "Each arrow from the third party first carries malware, then later the signal to attack."
+        },
+        {
+          "type": "example",
+          "id": "ex-ddos-theatre",
+          "question": "A theatre sells tickets for a popular show on its website. Just as sales open, the website stops responding. The theatre thinks a distributed denial of service (DDoS) attack was carried out on its web server. Describe how the attack was carried out, and state two possible aims of the attack. [8]",
+          "steps": [
+            "Malware spread to many computers.",
+            "Each becomes a bot.",
+            "Bots form a botnet, controlled by the third party.",
+            "Third party signals the attack.",
+            "All bots send requests at the same time.",
+            "Server overloaded; genuine customers locked out.",
+            "Aim: a ransom.",
+            "Aim: damage to reputation."
+          ],
+          "answer": "A third party spreads malware to many computers, usually without their owners knowing. The malware turns each infected computer into a bot. Together, these bots make up a botnet that the third party controls. When sales open, the third party signals the botnet to start the attack. Every bot sends requests to the theatre's web server at the same time. The server is overloaded with requests, so it slows down or crashes, and genuine customers cannot access the website to buy tickets. One aim is to demand a ransom from the theatre to stop the attack. Another aim is to damage the theatre's reputation with its customers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "malware turns computers into bots; botnet controlled by third party; signal to start; all bots send requests at the same time; server overloaded so genuine users can't access; aims ransom and reputation",
+            "requires": [
+              "malware",
+              "bot",
+              "botnet",
+              "signals",
+              "at the same time",
+              "overloaded",
+              "genuine",
+              "ransom",
+              "reputation"
+            ],
+            "forbids": [
+              "steal the customers",
+              "steals data",
+              "packet sniffer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-botnet-role",
+          "prompt": "For weeks, several school computers ran slowly. Then a charity's website crashed when millions of requests arrived at once, some from those computers. What part did the school's computers play?",
+          "hint": "Follow the attack from its start to the website, and place the school's computers in it.",
+          "options": [
+            {
+              "text": "bots, infected by malware and used by the attacker",
+              "correct": true
+            },
+            {
+              "text": "the attacker who planned the flood of requests",
+              "correct": false
+            },
+            {
+              "text": "the target of the DDoS attack",
+              "correct": false
+            },
+            {
+              "text": "packet sniffers copying the charity's data",
+              "correct": false
+            }
+          ],
+          "explain": "Malware had made them bots, which is why they ran slowly, and the third party used the botnet to flood the charity's server. The school didn't plan the attack, so it isn't the attacker; the charity's server was the target.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bots, infected by malware and used by the attacker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malware",
+      "heading": "Malware",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A doctor names the germ, not just \"a germ\", because each spreads and harms in its own way. Malicious software is the same."
+        },
+        {
+          "type": "definition",
+          "term": "malware",
+          "statement": "Malicious software, written to damage a computer or its data, to steal data, or to disrupt the user. The syllabus names six types, defined below.",
+          "plain": "Any program written to do harm."
+        },
+        {
+          "type": "text",
+          "text": "[[malware|Malware]] usually arrives through an email link or attachment, a downloaded file or an infected USB drive. Paper 1 wants what each type does: \"it harms the computer\" fits every type, so it describes none."
+        },
+        {
+          "type": "definition",
+          "term": "virus",
+          "statement": "Malware that attaches itself to a file or program and replicates itself when that file or program is run. It often deletes or corrupts data, or fills up the storage or memory. It needs the user to run the infected file.",
+          "plain": "Malware that copies itself each time its host file is run."
+        },
+        {
+          "type": "definition",
+          "term": "worm",
+          "statement": "Malware that replicates itself and spreads across a network on its own, without a host file and without a user running it. It often uses up the network's [[bandwidth|bandwidth]].",
+          "plain": "Malware that spreads itself from computer to computer."
+        },
+        {
+          "type": "definition",
+          "term": "Trojan horse",
+          "statement": "Malware disguised as legitimate software. When the user installs it, it releases the malware hidden inside, for example opening a back door that gives a third party access.",
+          "plain": "Harmful software pretending to be useful."
+        },
+        {
+          "type": "text",
+          "text": "A [[virus|virus]] and a [[worm|worm]] both copy themselves. A [[trojan-horse|Trojan horse]] doesn't: it relies on the user choosing to install it."
+        },
+        {
+          "type": "example",
+          "id": "ex-virus-worm",
+          "question": "A school's technician finds a virus on one computer and a worm on its network. Compare a virus and a worm. [4]",
+          "steps": [
+            "Similarity: both replicate.",
+            "Host: a file for a virus; none for a worm.",
+            "Spreading: a user runs the file, or the worm spreads alone.",
+            "Effect: corrupted data, or used-up bandwidth."
+          ],
+          "answer": "A virus and a worm both replicate themselves. A virus attaches itself to a file or program, whereas a worm is a standalone program that needs no host file. A virus spreads only when a user runs the infected file, whereas a worm spreads across the network on its own, with no user action. A virus usually aims to delete or corrupt data, whereas a worm usually aims to use up the network's bandwidth.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both replicate; virus attaches to a file, worm standalone; virus needs user to run it, worm spreads on its own; virus corrupts data, worm uses up bandwidth",
+            "requires": [
+              [
+                "both replicate",
+                "both copy themselves"
+              ],
+              "attaches",
+              "whereas",
+              [
+                "runs the infected file",
+                "user runs"
+              ],
+              [
+                "on its own",
+                "no user action"
+              ],
+              [
+                "corrupt",
+                "delete"
+              ],
+              "bandwidth"
+            ],
+            "forbids": [
+              "virus spreads on its own",
+              "worm attaches"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overnight-spread",
+          "prompt": "Overnight, some malware copied itself to every computer on an office network, though nobody opened a file or ran a program. By morning the network was very slow. Which type of malware was it?",
+          "hint": "For each type, think about how it gets from one computer to the next.",
+          "options": [
+            {
+              "text": "worm",
+              "correct": true
+            },
+            {
+              "text": "virus",
+              "correct": false
+            },
+            {
+              "text": "Trojan horse",
+              "correct": false
+            },
+            {
+              "text": "ransomware",
+              "correct": false
+            }
+          ],
+          "explain": "It spread across the network with no user action and used up bandwidth: a worm. A virus replicates too, but only when someone runs the infected file. A Trojan horse needs the user to install it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "worm"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "spyware",
+          "statement": "Malware that secretly records the user's actions, such as key presses, then sends the recorded data to a third party. The third party analyses it to find details such as passwords.",
+          "plain": "Malware that watches what you do and reports it."
+        },
+        {
+          "type": "text",
+          "text": "[[spyware|Spyware]] that records every key press is a keylogger. It captures whatever is typed, so a strong password is no defence."
+        },
+        {
+          "type": "definition",
+          "term": "adware",
+          "statement": "Malware that displays unwanted adverts on the user's device, such as pop-ups. The adverts may redirect the user to harmful websites.",
+          "plain": "Malware that floods you with adverts."
+        },
+        {
+          "type": "definition",
+          "term": "ransomware",
+          "statement": "Malware that encrypts the data on the user's device so they can no longer access it, then demands a payment (a ransom) before the key to decrypt it is given.",
+          "plain": "Malware that locks your files and demands payment."
+        },
+        {
+          "type": "text",
+          "text": "[[adware|Adware]] is a nuisance that can lead to worse; [[ransomware|ransomware]] aims to make the victim pay."
+        },
+        {
+          "type": "example",
+          "id": "ex-spyware-homework",
+          "question": "Kofi logs in to an online homework site on a laptop his family shares. Describe how spyware on the laptop could let a criminal log in to his account. [4]",
+          "steps": [
+            "Installed without the family knowing.",
+            "Records key presses as he types.",
+            "Sends the data to a third party.",
+            "Third party analyses it, finds the password, logs in."
+          ],
+          "answer": "Spyware is installed on the laptop without the family knowing, for example hidden in a downloaded file. It records Kofi's key presses while he enters his username and password. The recorded data is sent to a third party. The third party analyses the data to find his login details, then uses them to access his account.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "installed without knowledge; records key presses; sends data to third party; third party analyses data to find password and log in",
+            "requires": [
+              "installed",
+              [
+                "key presses",
+                "keystrokes"
+              ],
+              "third party",
+              "analyses"
+            ],
+            "forbids": [
+              "replicates",
+              "fake website"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-free-app",
+          "prompt": "Mia downloads a free \"battery saver\" app. It seems to work, but once installed, hidden code in it lets a third party control her phone. Which type of malware is the app?",
+          "hint": "Think about how the malware got onto the phone in the first place.",
+          "options": [
+            {
+              "text": "Trojan horse",
+              "correct": true
+            },
+            {
+              "text": "virus",
+              "correct": false
+            },
+            {
+              "text": "spyware",
+              "correct": false
+            },
+            {
+              "text": "adware",
+              "correct": false
+            }
+          ],
+          "explain": "It is disguised as legitimate software and releases hidden malware when installed: a Trojan horse. Spyware records the user's actions, and nothing here is recorded. A virus copies itself into other files, and nothing here copies itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Trojan horse"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pay-to-stop",
+          "prompt": "A council's parking-permit website goes down every evening, swamped by requests arriving at once from thousands of home computers. Then the council gets an email: pay, and the attacks will stop. Every file on the council's own computers still opens normally. Which threat is the council facing?",
+          "hint": "Work out what has stopped working, and how, before you think about the payment.",
+          "options": [
+            {
+              "text": "DDoS attack",
+              "correct": true
+            },
+            {
+              "text": "ransomware",
+              "correct": false
+            },
+            {
+              "text": "worm",
+              "correct": false
+            },
+            {
+              "text": "brute-force attack",
+              "correct": false
+            }
+          ],
+          "explain": "Requests from many computers at once overload the website: a DDoS attack, and the payment demand is a ransom to stop it. Ransomware also demands payment, but it encrypts the victim's own files, and these still open. A worm spreads itself, and a brute-force attack guesses passwords; neither floods a website.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DDoS attack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tricking-people",
+      "heading": "Social engineering, phishing and pharming",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A stranger in a delivery uniform asks you to hold the door, and you do. No lock was broken: you were tricked. Some attacks target people, not technology."
+        },
+        {
+          "type": "definition",
+          "term": "social engineering",
+          "statement": "Manipulating or deceiving people into giving away confidential data, or into making a security mistake such as opening an infected file. It exploits people's trust, fear or curiosity rather than a weakness in the technology.",
+          "plain": "Tricking a person instead of breaking the technology."
+        },
+        {
+          "type": "text",
+          "text": "Examples of [[social-engineering|social engineering]]. A text that seems to come from a friend asks you to forward a login code \"sent to you by mistake\". A USB drive labelled \"Staff pay rises\" is left in a car park for someone to plug in."
+        },
+        {
+          "type": "definition",
+          "term": "phishing",
+          "statement": "Sending a legitimate-looking email that persuades the user to click a link to a fake website and enter personal details there, or to open an infected attachment. The aim is to obtain personal data, such as the user's passwords or bank details.",
+          "plain": "A fake email that lures you to a fake website."
+        },
+        {
+          "type": "text",
+          "text": "How [[phishing|phishing]] works. 1. An email that seems to come from a real organisation, often urgent, is sent. 2. The user clicks its link. 3. A fake website that looks real opens. 4. The user enters their details, which the criminal collects and uses. Phishing is one kind of social engineering."
+        },
+        {
+          "type": "definition",
+          "term": "pharming",
+          "statement": "Malicious code, installed on the user's computer or on a domain name server (DNS), redirects the user from the genuine website's URL to a fake website, which collects their personal details. The user does not need to click a link.",
+          "plain": "Being sent to a fake site even though you typed the right address."
+        },
+        {
+          "type": "text",
+          "text": "A DNS normally turns the [[url|URL]] you type into the genuine web server's [[ip-address|IP address]] ({{lesson:5.1.2}}). [[pharming|Pharming]] code changes this, so the correct address leads to the fake website. On a user's computer, the code usually arrives unnoticed in a download."
+        },
+        {
+          "type": "text",
+          "text": "Both threats aim to obtain personal data. Phishing needs the user to act on an email, usually by clicking its link; pharming needs no email and no click."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-1-phishing-pharming",
+          "alt": "Diagram comparing phishing and pharming. A dashed frame labelled Phishing, at the top, holds two boxes: Legitimate-looking email with a link, and to its right, User clicks the link; an arrow labelled user opens it points right from the email box to the click box. A dashed frame labelled Pharming, at the bottom, holds two boxes: User types the correct URL, and to its right, Malicious code on the computer or DNS server; an arrow labelled look-up points right from the URL box to the code box. On the right, outside both frames, is a box labelled Fake website: personal details collected. An arrow labelled link opens points from User clicks the link down and right to the fake website. An arrow labelled redirected points from the malicious code box up and right to the fake website.",
+          "caption": "Two routes to the same fake website: phishing relies on a click, pharming on code that redirects the correct URL."
+        },
+        {
+          "type": "example",
+          "id": "ex-pharming-no-links",
+          "question": "Amara never clicks links in emails. She always types her bank's web address into her browser herself. Explain how pharming could still lead to her bank details being collected by a criminal. [4]",
+          "steps": [
+            "Malicious code on her computer or a DNS server.",
+            "Correct URL redirected to a fake website.",
+            "Details entered there are collected.",
+            "No link needed, so typing the address doesn't help."
+          ],
+          "answer": "Malicious code is installed on Amara's computer, or on a DNS server, without her knowledge. When she types the bank's correct URL, the code redirects her browser to a fake website instead of the genuine one. The fake website looks like her bank's, so she enters her login and bank details, which are collected by the criminal. Typing the address herself does not protect her, because pharming needs no link to be clicked.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "malicious code on computer or DNS server; correct URL redirected to fake website; details entered there and collected; no link needs clicking",
+            "requires": [
+              "malicious code",
+              "correct URL",
+              "redirects",
+              "fake website",
+              "collected",
+              "no link"
+            ],
+            "forbids": [
+              "pharming email",
+              "clicks a link in an email"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gym-email",
+          "prompt": "Tomasz gets an email that looks like it is from his gym, saying his membership will lapse. He clicks its link and types his card details into a page exactly like the gym's. A scan of his laptop finds no malware. Which threat is this?",
+          "hint": "Work out how Tomasz reached the page where his details were taken.",
+          "options": [
+            {
+              "text": "pharming",
+              "correct": false
+            },
+            {
+              "text": "phishing",
+              "correct": true
+            },
+            {
+              "text": "spyware",
+              "correct": false
+            },
+            {
+              "text": "data interception",
+              "correct": false
+            }
+          ],
+          "explain": "He reached the fake page through the email's link: phishing. Pharming also ends at a fake site, but needs code that redirects a typed address, and the scan found no malware, so no spyware either. Interception copies data in transit; he typed his straight into the criminal's page.",
+          "verify": {
+            "kind": "choice",
+            "truth": "phishing"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phone-call",
+          "prompt": "A caller claiming to be from IT support tells a receptionist their account will be locked unless they read out their password now. Which threat is this?",
+          "hint": "Decide what the caller is attacking: a computer, or the person.",
+          "options": [
+            {
+              "text": "social engineering",
+              "correct": true
+            },
+            {
+              "text": "phishing",
+              "correct": false
+            },
+            {
+              "text": "pharming",
+              "correct": false
+            },
+            {
+              "text": "a brute-force attack",
+              "correct": false
+            }
+          ],
+          "explain": "The caller manipulates the receptionist with false trust and urgency: social engineering. Phishing uses an email linking to a fake website, and there is no email. No password is guessed, so it isn't brute force.",
+          "verify": {
+            "kind": "choice",
+            "truth": "social engineering"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DDoS attack: malware turns many computers into bots in a botnet; the third party signals the attack and every bot sends requests to a web server at the same time, so it is overloaded and genuine users can't access it. The aims are disruption, a ransom or a damaged reputation, not stealing data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Phishing: a legitimate-looking email persuades the user to click a link to a fake website and enter personal details. Pharming: malicious code on the user's computer or a DNS server redirects a correctly typed URL to a fake website. Both aim to obtain personal data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Virus: attaches to a file and replicates when that file is run, often corrupting or deleting data. Worm: replicates and spreads across a network on its own, using up bandwidth. Trojan horse: malware disguised as legitimate software."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Spyware records the user's actions, such as key presses, and sends them to a third party. Adware displays unwanted adverts. Ransomware encrypts the user's data and demands a payment for the key."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hacking is gaining unauthorised access to a system. A brute-force attack tries password after password, by trial and error, until one works. Data interception copies packets as they travel across a network, for example with a packet sniffer. Social engineering manipulates people rather than technology."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Describing hacking only as stealing or changing data. Hacking is gaining unauthorised access; stealing or changing data comes after.",
+    "Describing a virus only by its effects. Say that it replicates itself when a user runs the infected file.",
+    "Saying pharming arrives as an email. That is phishing; pharming uses malicious code that redirects a correctly typed URL.",
+    "Writing that a DDoS attack steals data. It floods a web server so genuine users can't reach it.",
+    "Giving the same impact for two threats, such as \"loses data\" for both. Give each threat its own process and effect."
+  ],
+  "examTips": [
+    "\"Describe\" a threat (Paper 1): write the process in order, one step per sentence, saying who acts at each step, then state the aim.",
+    "\"Draw and annotate\" a DDoS attack (Paper 1): show the third party, malware making bots, the botnet, the signal, requests flooding the web server at once, and genuine users locked out. Label every arrow.",
+    "Similarities and differences of phishing and pharming (Paper 1): the similarity is the aim, obtaining personal data. Each difference names both, such as an email link for phishing, whereas pharming uses code that redirects."
+  ],
+  "readingMinutes": 30
+}

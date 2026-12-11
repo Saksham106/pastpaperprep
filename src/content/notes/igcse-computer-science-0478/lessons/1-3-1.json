@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.3.1",
+  "slug": "data-storage-units-and-file-sizes",
+  "title": "Data storage units and file sizes",
+  "level": "0478",
+  "topic": 1,
+  "summary": "Data is measured in [[bit|bits]] and [[byte|bytes]], then in kibibytes (KiB), mebibytes (MiB) and bigger units, each 1024 times the one before. Paper 1 asks you to convert between these units and to calculate the size of an image or sound file from its details, always with 1024, never 1000.",
+  "goals": [
+    {
+      "text": "State the data storage units from bit to [[exbibyte|exbibyte (EiB)]] in order, and how many of the previous unit each one holds.",
+      "bullets": [
+        "1.3.1-1"
+      ]
+    },
+    {
+      "text": "Convert a size from one unit to another by multiplying or dividing at each step.",
+      "bullets": [
+        "1.3.1-1"
+      ]
+    },
+    {
+      "text": "Calculate the file size of an image from its resolution and [[colour-depth|colour depth]], in the unit the question asks for.",
+      "bullets": [
+        "1.3.1-2"
+      ]
+    },
+    {
+      "text": "Calculate the file size of a sound file from its [[sample-rate|sample rate]], [[sample-resolution|sample resolution]] and length.",
+      "bullets": [
+        "1.3.1-2"
+      ]
+    },
+    {
+      "text": "Work back from a file size to a missing colour depth, image dimension or sample rate.",
+      "bullets": [
+        "1.3.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "1.1.2",
+    "1.2.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "kibibyte",
+    "KiB MiB GiB",
+    "how many bytes in a KiB",
+    "image file size calculation",
+    "sound file size calculation",
+    "data storage units"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-colour-count",
+      "prompt": "An image has a colour depth of 6 bits. How many different colours can each [[pixel|pixel]] be?",
+      "hint": "Each extra bit doubles the number of patterns.",
+      "answer": {
+        "value": 64,
+        "tolerance": 0
+      },
+      "explain": "$2^6 = 64$ different bit patterns, so 64 colours. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2**6",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sample-rate",
+      "prompt": "A song's sample rate is 12 000 Hz. What does this tell you?",
+      "hint": "Think about what Hz counts.",
+      "options": [
+        {
+          "text": "12 000 samples are taken every second",
+          "correct": true
+        },
+        {
+          "text": "each sample is stored using 12 000 bits",
+          "correct": false
+        },
+        {
+          "text": "the sound wave can have 12 000 different heights",
+          "correct": false
+        }
+      ],
+      "explain": "Hz means \"per second\", so the sample rate counts how many samples are taken in every second. The bits per sample is the sample resolution, which also sets how many amplitude levels there are. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "12 000 samples are taken every second"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "units",
+      "heading": "Units of data storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A voice note takes up 600 KiB and a downloaded film 3 GiB. To compare them, you need to know how the units fit together."
+        },
+        {
+          "type": "text",
+          "text": "The smallest unit is the [[bit|bit]], a single 0 or 1 ({{lesson:1.1.1}}). Four bits make a [[nibble|nibble]], and eight bits make a [[byte|byte]], so one byte is two nibbles."
+        },
+        {
+          "type": "definition",
+          "term": "kibibyte (KiB)",
+          "statement": "A unit of data storage equal to 1024 bytes. Every larger unit is 1024 of the unit just below it.",
+          "plain": "About a thousand bytes, but exactly 1024."
+        },
+        {
+          "type": "text",
+          "text": "Above the KiB, each unit has its own name. A [[mebibyte|mebibyte]] (MiB) is 1024 KiB and a [[gibibyte|gibibyte]] (GiB) is 1024 MiB. Then come the [[tebibyte|tebibyte]] (TiB), the [[pebibyte|pebibyte]] (PiB) and the [[exbibyte|exbibyte]] (EiB), the largest unit in the 0478 syllabus."
+        },
+        {
+          "type": "text",
+          "text": "Here is the full ladder, smallest first. Learn it in order: Paper 1 asks for the smallest or largest unit, and for how many of one unit make the next."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{unit} & \\text{equal to} \\\\ \\hline 1\\text{ nibble} & 4\\text{ bits} \\\\ 1\\text{ byte} & 8\\text{ bits (2 nibbles)} \\\\ 1\\text{ KiB} & 1024\\text{ bytes} \\\\ 1\\text{ MiB} & 1024\\text{ KiB} \\\\ 1\\text{ GiB} & 1024\\text{ MiB} \\\\ 1\\text{ TiB} & 1024\\text{ GiB} \\\\ 1\\text{ PiB} & 1024\\text{ TiB} \\\\ 1\\text{ EiB} & 1024\\text{ PiB} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Why 1024? Computers count in [[binary|binary]], and $1024 = 2^{10}$ is the power of 2 closest to 1000. The \"bi\" in [[kibibyte|kibibyte]] stands for binary. In 0478 every step from bytes upwards is 1024, never 1000."
+        },
+        {
+          "type": "text",
+          "text": "Converting. To change to a bigger unit, divide. To change to a smaller unit, multiply. Each step is one ÷ or × by 1024, by 8 between bits and bytes, or by 2 between nibbles and bytes."
+        },
+        {
+          "type": "figure",
+          "id": "1-3-1-unit-ladder",
+          "alt": "Eight boxes joined by arrows in a U shape. Down the left side, from top to bottom: bits, bytes, kibibytes (KiB), mebibytes (MiB). The arrow from bits down to bytes is labelled divide by 8, and the arrows from bytes down to KiB and from KiB down to MiB are each labelled divide by 1024. An arrow labelled divide by 1024 points right from MiB to gibibytes (GiB) at the bottom of the right side. Up the right side, from bottom to top: GiB, tebibytes (TiB), pebibytes (PiB), exbibytes (EiB), with each upward arrow labelled divide by 1024.",
+          "caption": "Follow the arrows to a bigger unit and divide at each step. Going back the other way, multiply by the same number."
+        },
+        {
+          "type": "example",
+          "id": "ex-mib-to-bytes",
+          "question": "A smartwatch stores 5 MiB of heart-rate readings. How many bytes is this? Show your working. [2]",
+          "steps": [
+            "MiB to KiB is one step down, so multiply by 1024: $5 \\times 1024 = 5120$ KiB.",
+            "KiB to bytes is another step down, so multiply by 1024 again: $5120 \\times 1024 = 5\\,242\\,880$ bytes.",
+            "Check: one mebibyte is $1024 \\times 1024 = 1\\,048\\,576$ bytes, and $5 \\times 1\\,048\\,576 = 5\\,242\\,880$."
+          ],
+          "answer": "$5\\text{ MiB} = 5\\,242\\,880\\text{ bytes}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "5*1024*1024"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-4000",
+          "question": "A student says that a file of 4000 bytes is exactly 4 KiB. Explain why the student is wrong. [2]",
+          "steps": [
+            "One KiB is 1024 bytes, not 1000 bytes.",
+            "So 4 KiB is $4 \\times 1024 = 4096$ bytes, and 4000 bytes is less than that."
+          ],
+          "answer": "One KiB is 1024 bytes, not 1000 bytes. So 4 KiB is $4 \\times 1024 = 4096$ bytes, which means a file of 4000 bytes is less than 4 KiB.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1 KiB is 1024 bytes; 4 KiB = 4096 bytes; 4000 bytes is less than 4 KiB",
+            "requires": [
+              "1024",
+              "4096",
+              [
+                "less",
+                "smaller",
+                "fewer"
+              ]
+            ],
+            "forbids": [
+              "KiB is 1000"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nibbles-to-kib",
+          "prompt": "A weather buoy's log file is $12\\,288$ nibbles long. Give its size in KiB, as a whole number.",
+          "hint": "Change nibbles to bytes first, then move up the ladder.",
+          "answer": {
+            "value": 6,
+            "tolerance": 0
+          },
+          "explain": "Two nibbles make a byte, so $12\\,288 \\div 2 = 6144$ bytes, and $6144 \\div 1024 = 6$ KiB. Dividing by 4, the bits in a nibble, gives 3. Treating nibbles as bytes gives 12.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "12288/2/1024",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-largest-backup",
+          "prompt": "A cloud account lists three backups. Which backup is the largest?",
+          "hint": "Convert all three to the same unit before you compare.",
+          "options": [
+            {
+              "text": "the 2 PiB backup",
+              "correct": true
+            },
+            {
+              "text": "the 2040 TiB backup",
+              "correct": false
+            },
+            {
+              "text": "the 3000 GiB backup",
+              "correct": false
+            }
+          ],
+          "explain": "2 PiB is $2 \\times 1024 = 2048$ TiB, which beats 2040 TiB. 3000 GiB is under 3 TiB. Using 1000 makes 2 PiB only 2000 TiB, so the 2040 TiB backup wrongly looks bigger. Comparing the numbers alone picks 3000.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the 2 PiB backup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "image-size",
+      "heading": "Image file size",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A drawing app saves a sticker as a grid of [[pixel|pixels]]. It stores one colour code for every pixel, so the file size depends on how many pixels there are and how many bits each code uses."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{image file size in bits} = \\text{width} \\times \\text{height} \\times \\text{colour depth}"
+        },
+        {
+          "type": "text",
+          "text": "Width × height, both in pixels, is the [[image-resolution|image resolution]]: the number of pixels. The [[colour-depth|colour depth]] is the bits used for each pixel, so the product is in bits."
+        },
+        {
+          "type": "text",
+          "text": "Then divide by 8 for bytes, and by 1024 once for each step up to KiB, MiB or GiB. Stop at the unit the question asks for."
+        },
+        {
+          "type": "text",
+          "text": "Colour depth in bytes. If it is given as, say, 3 bytes, pixels × 3 is already in bytes, so skip the ÷ 8."
+        },
+        {
+          "type": "text",
+          "text": "No calculator. Look for powers of 2. $256 \\times 128 = 32\\,768 = 32 \\times 1024$, so a later ÷ 1024 just cancels."
+        },
+        {
+          "type": "text",
+          "text": "A saved image file also holds [[metadata|metadata]], such as its width and height, so it is a little larger. Exam calculations count only the pixel data."
+        },
+        {
+          "type": "example",
+          "id": "ex-image-kib",
+          "question": "A game's map icon is 256 pixels wide and 128 pixels high. Its colour depth is 24 bits. Calculate the file size of the icon in KiB. Show your working. [3]",
+          "steps": [
+            "Pixels: $256 \\times 128 = 32\\,768$.",
+            "Bits: $32\\,768 \\times 24 = 786\\,432$ bits.",
+            "Bytes: $786\\,432 \\div 8 = 98\\,304$ bytes. (Shortcut: 24 bits is 3 bytes, and $32\\,768 \\times 3 = 98\\,304$.)",
+            "KiB: $98\\,304 \\div 1024 = 96$ KiB. Without a calculator, $32\\,768 = 32 \\times 1024$, so the answer is $32 \\times 3 = 96$."
+          ],
+          "answer": "$\\text{file size} = 96\\text{ KiB}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "256*128*24/8/1024"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-image-mib",
+          "prompt": "A scanner saves a poster as an image 2048 pixels wide and 1536 pixels high, with a colour depth of 32 bits. Calculate the file size in MiB, as a whole number.",
+          "hint": "Find the size in bytes, then divide by 1024 once for each step up to MiB.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "32 bits is 4 bytes, so $2048 \\times 1536 \\times 4 = 12\\,582\\,912$ bytes. $\\div 1024 = 12\\,288$ KiB, and $\\div 1024$ again $= 12$ MiB. Stopping after one ÷ 1024 gives $12\\,288$, the size in KiB. Forgetting the ÷ 8 gives 96.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2048*1536*32/8/1024/1024",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The reverse question. Paper 1 can give the file size and ask for a missing value. Turn the size back into bits, then divide by the values you know."
+        },
+        {
+          "type": "example",
+          "id": "ex-colour-depth",
+          "question": "A photo is 640 pixels wide and 400 pixels high. Its file size is 250 KiB. Calculate the colour depth of the photo. Show your working. [3]",
+          "steps": [
+            "KiB to bytes: $250 \\times 1024 = 256\\,000$ bytes.",
+            "Bytes to bits: $256\\,000 \\times 8 = 2\\,048\\,000$ bits.",
+            "Pixels: $640 \\times 400 = 256\\,000$.",
+            "Colour depth = bits ÷ pixels: $2\\,048\\,000 \\div 256\\,000 = 8$ bits per pixel. Check: $256\\,000$ bytes for $256\\,000$ pixels is one byte per pixel."
+          ],
+          "answer": "$\\text{colour depth} = 8\\text{ bits}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "250*1024*8/(640*400)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-image-height",
+          "prompt": "A website banner has a colour depth of 16 bits and is 300 pixels wide. Its file size is exactly 75 KiB. How many pixels high is the banner?",
+          "hint": "Turn the file size back into bytes, then find how many pixels those bytes hold.",
+          "answer": {
+            "value": 128,
+            "tolerance": 0
+          },
+          "explain": "$75 \\times 1024 = 76\\,800$ bytes. 16 bits is 2 bytes per pixel, so there are $38\\,400$ pixels, and $38\\,400 \\div 300 = 128$. Using 1000 gives 125. Counting one byte per pixel gives 256.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "75*1024*8/16/300",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-photos-fit",
+          "prompt": "A school's ID-card printer keeps student photos in 3 MiB of memory. Each photo is 160 pixels wide and 192 pixels high, with a colour depth of 3 bytes. How many complete photos fit in the memory?",
+          "hint": "Find the size of one photo in KiB, then see how many of them the memory holds.",
+          "answer": {
+            "value": 34,
+            "tolerance": 0
+          },
+          "explain": "3 bytes per pixel is already in bytes, so one photo is $160 \\times 192 \\times 3 = 92\\,160$ bytes $= 90$ KiB. 3 MiB is $3072$ KiB, and $3072 \\div 90 = 34.1$, so 34 whole photos fit. Rounding up gives 35, which needs more memory than there is. Dividing by 8 as well makes a photo 11.25 KiB and gives 273. Using 1000 KiB per MiB gives 33.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3*1024*1024)//(160*192*3)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sound-size",
+      "heading": "Sound file size",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A voice-memo app measures the sound wave thousands of times a second and stores each measurement as a binary number. More measurements, or more bits for each one, means a bigger file."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\text{sound file size in bits} = \\text{sample rate} \\times \\text{sample resolution} \\times \\text{length in seconds}"
+        },
+        {
+          "type": "text",
+          "text": "The [[sample-rate|sample rate]] is samples per second (Hz). The [[sample-resolution|sample resolution]] is bits per sample. So rate × resolution is bits per second, and × the length gives bits for the whole track."
+        },
+        {
+          "type": "text",
+          "text": "Change minutes to seconds first: a 3-minute track is 180 seconds. Then ÷ 8 for bytes and ÷ 1024 per step, as for images."
+        },
+        {
+          "type": "example",
+          "id": "ex-sound-kib",
+          "question": "A video doorbell records a 30-second sound clip. The sample rate is $16\\,384$ Hz and the sample resolution is 16 bits. Calculate the file size of the clip in KiB. Show your working. [3]",
+          "steps": [
+            "Bits per second: $16\\,384 \\times 16 = 262\\,144$.",
+            "Bits for the clip: $262\\,144 \\times 30 = 7\\,864\\,320$ bits.",
+            "Bytes: $7\\,864\\,320 \\div 8 = 983\\,040$ bytes.",
+            "KiB: $983\\,040 \\div 1024 = 960$ KiB.",
+            "Without a calculator: 16 bits is 2 bytes, so each second is $16\\,384 \\times 2 = 32\\,768$ bytes, which is 32 KiB. Then $32 \\times 30 = 960$."
+          ],
+          "answer": "$\\text{file size} = 960\\text{ KiB}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "16384*16*30/8/1024"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sound-mib",
+          "prompt": "A podcast's theme tune lasts 2 minutes. Its sample rate is $32\\,768$ Hz and its sample resolution is 16 bits. Calculate the file size in MiB, to 1 decimal place.",
+          "hint": "Put every value in the units the formula needs before you multiply.",
+          "answer": {
+            "value": 7.5,
+            "tolerance": 0
+          },
+          "explain": "2 minutes is 120 seconds. Each second is $32\\,768 \\times 2 = 65\\,536$ bytes, which is 64 KiB, so $64 \\times 120 = 7680$ KiB, and $7680 \\div 1024 = 7.5$ MiB. Using 2 as the length gives 0.1 MiB. Stopping at KiB gives 7680.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "32768*16*120/8/1024/1024",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sample-rate",
+          "prompt": "A smoke alarm's warning sound lasts 5 seconds and has a sample resolution of 8 bits. Its file size is exactly 40 KiB. What is the sample rate, in Hz?",
+          "hint": "Work back from the file size to the number of samples, then share them over the seconds.",
+          "answer": {
+            "value": 8192,
+            "tolerance": 0
+          },
+          "explain": "$40 \\times 1024 = 40\\,960$ bytes. 8 bits is one byte per sample, so there are $40\\,960$ samples, and $40\\,960 \\div 5 = 8192$ Hz. Using 1000 gives 8000 Hz.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40*1024*8/(8*5)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Uncompressed image file size in bits = width × height (in pixels) × colour depth (in bits). Divide by 8 for bytes, then by 1024 for each step up to KiB, MiB or GiB."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Uncompressed sound file size in bits = sample rate (Hz) × sample resolution (bits) × length in seconds. Divide by 8 for bytes, then by 1024 for each step up."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "1 nibble = 4 bits and 1 byte = 8 bits (2 nibbles). 1 KiB = 1024 bytes, and each unit after it (MiB, GiB, TiB, PiB, EiB) is 1024 of the unit before."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To change to a bigger unit, divide; to change to a smaller unit, multiply. 0478 uses 1024 for every step from bytes upwards, never 1000."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dividing by 1000 instead of 1024. $4096$ bytes is exactly 4 KiB, but ÷ 1000 gives 4.096: in 0478 every step from bytes upwards is 1024.",
+    "Forgetting to divide by 8. Width × height × colour depth gives bits, so the answer is 8 times too big until you divide by 8 for bytes.",
+    "Dividing by 1024 only once when the question asks for MiB. Bytes to MiB is two steps: ÷ 1024 to KiB, then ÷ 1024 again.",
+    "Using a sound's length in minutes. The sample rate counts samples per second, so change minutes to seconds before you multiply.",
+    "Comparing sizes by their numbers alone. 3 GiB is more than 2000 MiB, because 3 GiB is $3 \\times 1024 = 3072$ MiB.",
+    "Dividing by 8 when the colour depth is in bytes. With a depth of 2 bytes, pixels × 2 is already in bytes; another ÷ 8 makes the answer 8 times too small."
+  ],
+  "examTips": [
+    "In a Paper 1 \"Calculate … Show your working\" file-size question, write the multiplication, then each division (÷ 8, then ÷ 1024 per step) on its own line, so every stage of your method is visible.",
+    "Give the answer in the unit the question asks for. A correct number of bytes does not answer \"give the file size in KiB\".",
+    "No calculator: look for powers of 2. $2048 = 2 \\times 1024$ and $32\\,768 = 32 \\times 1024$, so cancel the 1024s before you multiply."
+  ],
+  "readingMinutes": 18
+}

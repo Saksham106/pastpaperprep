@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.2.1",
+  "slug": "one-dimensional-arrays",
+  "title": "One-dimensional arrays",
+  "level": "0478",
+  "topic": 8,
+  "summary": "An [[array|array]] stores many values of one [[data-type|data type]] under a single [[identifier|identifier]], and an [[index|index]] picks out each value. With a [[variable|variable]] as the index, one loop can fill, total or search the whole array. Paper 2 uses 1D arrays in traces, error-finding questions and the 15-mark scenario question.",
+  "goals": [
+    {
+      "text": "Declare a [[one-dimensional-array|one-dimensional (1D) array]] with its bounds and data type, and assign or output single elements.",
+      "bullets": [
+        "8.2.1-1"
+      ]
+    },
+    {
+      "text": "Explain why arrays are used, and use a variable or an expression such as `Item + 1` as an index.",
+      "bullets": [
+        "8.2.1-2"
+      ]
+    },
+    {
+      "text": "Write values into an array and read them back with a FOR loop, whether the first index is 1 or 0.",
+      "bullets": [
+        "8.2.1-3",
+        "8.2.1-1"
+      ]
+    },
+    {
+      "text": "Trace, correct and write algorithms that total, count and find the highest value in arrays, including parallel arrays and nested loops.",
+      "bullets": [
+        "8.2.1-3",
+        "8.2.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "7.5",
+    "8.1.1",
+    "8.1.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "1d array pseudocode",
+    "arrays igcse computer science",
+    "array index",
+    "declare an array",
+    "loop through an array",
+    "parallel arrays"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-for-passes",
+      "prompt": "How many times does the body of the loop `FOR Count ← 3 TO 8` run?",
+      "hint": "List the values the loop variable takes.",
+      "answer": {
+        "value": 6,
+        "tolerance": 0
+      },
+      "explain": "`Count` takes 3, 4, 5, 6, 7 and 8, because the end value is included: six passes. Revise it in {{lesson:8.1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "8 - 3 + 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-char-type",
+      "prompt": "A quiz program stores the answer a pupil picks: one of the letters A, B, C or D, such as 'C'. Which data type should the variable have?",
+      "hint": "Ask what kind of value is stored and how many characters it has.",
+      "options": [
+        {
+          "text": "CHAR",
+          "correct": true
+        },
+        {
+          "text": "BOOLEAN",
+          "correct": false
+        },
+        {
+          "text": "INTEGER",
+          "correct": false
+        },
+        {
+          "text": "REAL",
+          "correct": false
+        }
+      ],
+      "explain": "The answer is a single character, so CHAR fits. BOOLEAN could record only whether the answer was right, not which letter was picked, and INTEGER and REAL hold numbers, not letters. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "CHAR"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "declaring",
+      "heading": "Declaring and using a 1D array",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fitness app keeps your step count for each of the last five days. Five variables called Day1 to Day5 would work, but an [[array|array]] keeps all five under one name."
+        },
+        {
+          "type": "definition",
+          "term": "array",
+          "statement": "A data structure that stores a fixed number of values, all of the same data type, under one identifier. Each value is an element, and its index gives its position in the array.",
+          "plain": "A numbered row of boxes that share one name."
+        },
+        {
+          "type": "definition",
+          "term": "one-dimensional (1D) array",
+          "statement": "An array in which each element is identified by a single index, so its elements form one list.",
+          "plain": "One row of boxes, with one number per box."
+        },
+        {
+          "type": "text",
+          "text": "You declare a [[one-dimensional-array|1D array]] with its bounds and data type: `DECLARE Steps : ARRAY[1:5] OF INTEGER`. The bounds 1:5 are the first and last index, so this array has 5 elements, each an INTEGER. Unless a question says otherwise, arrays in Cambridge [[pseudocode|pseudocode]] start at index 1."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-1-steps-indexes",
+          "alt": "Two rows of five cells, one above the other. The top row, labelled pseudocode Steps, has the indexes 1 to 5 above its cells and holds 6200, 8450, 3900, 10120 and 7300 from left to right. The bottom row, labelled Python steps, holds the same five values with the indexes 0 to 4. The third cell of each row, holding 3900, is highlighted, with an arrow pointing up to it from a label: Steps[3] under the top row and steps[2] under the bottom row.",
+          "caption": "The same five step counts numbered from 1 in pseudocode and from 0 in Python. The third element is `Steps[3]` in pseudocode and `steps[2]` in Python."
+        },
+        {
+          "type": "definition",
+          "term": "index",
+          "statement": "The number that gives the position of an element in an array, written in square brackets after the array's identifier. It can be a constant, a variable or an expression, and it must lie between the bounds in the declaration.",
+          "plain": "The number of the box you want."
+        },
+        {
+          "type": "text",
+          "text": "`Steps[3]` is the element at [[index|index]] 3. You use it like any variable: `Steps[3] ← 4100` stores a value, and `OUTPUT Steps[3]` reads it. An index outside the bounds, such as `Steps[6]`, refers to no element, so the program stops with an error."
+        },
+        {
+          "type": "text",
+          "text": "Python lists always start at index 0, so `Steps[3]` in pseudocode is `steps[2]` in the Python tabs, as the figure shows."
+        },
+        {
+          "type": "code",
+          "id": "code-steps",
+          "pseudocode": "DECLARE Steps : ARRAY[1:5] OF INTEGER\nSteps[1] ← 6200\nSteps[2] ← 8450\nSteps[3] ← 3900\nSteps[4] ← 10120\nSteps[5] ← 7300\nSteps[3] ← Steps[3] + 2500\nOUTPUT Steps[3]\nOUTPUT Steps[1] + Steps[5]",
+          "python": "steps = [6200, 8450, 3900, 10120, 7300]\nsteps[2] = steps[2] + 2500\nprint(steps[2])\nprint(steps[0] + steps[4])",
+          "caption": "Stores five step counts, changes one, then reads two of them."
+        },
+        {
+          "type": "example",
+          "id": "ex-steps-output",
+          "question": "State what the algorithm above outputs. [2]",
+          "steps": [
+            "Line 7 reads `Steps[3]`, which holds 3900, adds 2500 and stores the result, 6400, back in `Steps[3]`. No other element changes.",
+            "The first OUTPUT prints `Steps[3]`, which is now 6400.",
+            "The second OUTPUT adds the first and last elements: $6200 + 7300 = 13500$."
+          ],
+          "answer": "It outputs 6400, 13500.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-steps"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why use an array? One identifier replaces many variables, and the index can be a variable, so a single loop can reach every element. Paper 2 asks you to explain this."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-array",
+          "question": "A café records how many cakes it sells on each of the 7 days of a week. Explain why a 1D array is more suitable than seven separate variables for storing these numbers. [3]",
+          "steps": [
+            "All seven numbers are stored under one identifier, so only one declaration is needed. (1 mark)",
+            "Each number is found by its index, here the day number from 1 to 7. (1 mark)",
+            "A loop that uses a variable as the index can process every element, for example to total the week's sales, instead of seven separate statements. (1 mark)"
+          ],
+          "answer": "An array stores all seven numbers under one identifier, so only one declaration is needed. Each number is found by its index, which here is the day number from 1 to 7. A loop that uses a variable as the index can then process every element, such as [[totalling|totalling]] the week's sales, instead of needing seven separate statements.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "one identifier for all seven values; each value found by its index (day number); a loop with a variable index processes every element",
+            "requires": [
+              [
+                "one identifier",
+                "single identifier"
+              ],
+              [
+                "index"
+              ],
+              [
+                "loop"
+              ]
+            ],
+            "forbids": [
+              "different data types"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-declare",
+          "prompt": "A garden centre measures 12 seedlings, each to one decimal place of a centimetre, and stores the heights as elements 1 to 12. Which declaration fits?",
+          "hint": "Check the data type, then count the elements each pair of bounds gives.",
+          "options": [
+            {
+              "text": "DECLARE Height : ARRAY[1:12] OF REAL",
+              "correct": true
+            },
+            {
+              "text": "DECLARE Height : ARRAY[1:12] OF INTEGER",
+              "correct": false
+            },
+            {
+              "text": "DECLARE Height : ARRAY[0:12] OF REAL",
+              "correct": false
+            },
+            {
+              "text": "DECLARE Height : ARRAY[1:11] OF REAL",
+              "correct": false
+            }
+          ],
+          "explain": "Heights to one decimal place need REAL, and the bounds 1:12 give 12 elements numbered 1 to 12. INTEGER would lose the decimal part. The bounds 0:12 give 13 elements, and 1:11 only 11: the upper bound is the last index itself, not one less as in a Python list of 12.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DECLARE Height : ARRAY[1:12] OF REAL"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-shelf",
+          "pseudocode": "DECLARE Shelf : ARRAY[1:4] OF STRING\nShelf[1] ← \"jam\"\nShelf[2] ← \"tea\"\nShelf[3] ← \"rice\"\nShelf[4] ← \"oats\"\nShelf[2] ← Shelf[4]\nShelf[4] ← Shelf[2]\nOUTPUT Shelf[2], \" \", Shelf[4]",
+          "python": "shelf = [\"jam\", \"tea\", \"rice\", \"oats\"]\nshelf[1] = shelf[3]\nshelf[3] = shelf[1]\nprint(f\"{shelf[1]} {shelf[3]}\")",
+          "caption": "Meant to swap the labels at index 2 and index 4."
+        },
+        {
+          "type": "check",
+          "id": "check-shelf",
+          "prompt": "A shop stores four shelf labels in an array, as the algorithm above sets them up. What does the algorithm output?",
+          "hint": "Write the four elements down and update them one line at a time.",
+          "options": [
+            {
+              "text": "oats oats",
+              "correct": true
+            },
+            {
+              "text": "oats tea",
+              "correct": false
+            },
+            {
+              "text": "tea oats",
+              "correct": false
+            },
+            {
+              "text": "tea tea",
+              "correct": false
+            }
+          ],
+          "explain": "Line 6 copies \"oats\" into `Shelf[2]`, overwriting \"tea\". Line 7 then copies `Shelf[2]`, now \"oats\", back into `Shelf[4]`. \"oats tea\" is the swap the student wanted; it needs a third variable to hold \"tea\" before it is overwritten.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-shelf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "variable-index",
+      "heading": "Variables as indexes, and loops that fill an array",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A canteen till shows the price of whichever item is pressed. The program doesn't need a line for each item: it uses the item number as the index."
+        },
+        {
+          "type": "text",
+          "text": "The index can be a variable or an expression. If `Item` holds 3, `Price[Item]` is `Price[3]` and `Price[Item + 1]` is `Price[4]`. The variable's value when the line runs decides which element is used."
+        },
+        {
+          "type": "code",
+          "id": "code-price",
+          "pseudocode": "DECLARE Price : ARRAY[1:5] OF REAL\nDECLARE Item : INTEGER\nPrice[1] ← 0.8\nPrice[2] ← 1.25\nPrice[3] ← 0.6\nPrice[4] ← 1.5\nPrice[5] ← 2.0\nOUTPUT \"Item number (1 to 4)?\"\nINPUT Item\nOUTPUT \"Price: \", Price[Item]\nOUTPUT \"Next item: \", Price[Item + 1]",
+          "python": "price = [0.8, 1.25, 0.6, 1.5, 2.0]\nprint(\"Item number (1 to 4)?\")\nitem = int(input())\nprint(f\"Price: {price[item - 1]}\")\nprint(f\"Next item: {price[item]}\")",
+          "caption": "The item number typed in is used as the index. The Python tab subtracts 1 because its list starts at 0."
+        },
+        {
+          "type": "check",
+          "id": "check-price",
+          "prompt": "The user types 3 into the algorithm above. Which shows everything it outputs?",
+          "hint": "Replace `Item` with the value typed in, then work out each index before reading the array.",
+          "options": [
+            {
+              "text": "Item number (1 to 4)? Price: 0.6 Next item: 1.5",
+              "correct": true
+            },
+            {
+              "text": "Item number (1 to 4)? Price: 1.5 Next item: 2.0",
+              "correct": false
+            },
+            {
+              "text": "Item number (1 to 4)? Price: 0.6 Next item: 1.6",
+              "correct": false
+            }
+          ],
+          "explain": "`Price[3]` is 0.6 and `Price[Item + 1]` is `Price[4]`, 1.5. Starting from 0 reads `Price[4]` and `Price[5]` instead. 1.6 adds 1 to the price, not to the index. The prompt stops at 4 because an input of 5 would ask for `Price[6]`, outside the bounds.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-price",
+            "input": "3"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Loops. [[iteration|Iteration]] makes arrays useful: a [[count-controlled-loop|count-controlled loop]] whose variable is used as the index visits every element in turn. `FOR Index ← 1 TO 30` with `INPUT Marks[Index]` writes 30 values into the array, and the same loop with `OUTPUT Marks[Index]` reads them back. Giving every element a starting value, such as 0, before the array is used is called initialising it; a loop like this does it in one go."
+        },
+        {
+          "type": "text",
+          "text": "First index 0. The bounds may start at 0 when 0 is a real position. A survey of how many pets each pupil has (0 to 3) can count the answers in `PetCount[0:3]`, so each answer is itself the index to add 1 to. Python lists start at 0 too, so the Python tab uses the same indexes."
+        },
+        {
+          "type": "code",
+          "id": "code-pets",
+          "pseudocode": "DECLARE PetCount : ARRAY[0:3] OF INTEGER\nDECLARE Index : INTEGER\nDECLARE Pupil : INTEGER\nDECLARE Pets : INTEGER\nFOR Index ← 0 TO 3\n    PetCount[Index] ← 0\nNEXT Index\nFOR Pupil ← 1 TO 5\n    INPUT Pets\n    PetCount[Pets] ← PetCount[Pets] + 1\nNEXT Pupil\nOUTPUT PetCount[0], \" \", PetCount[1], \" \", PetCount[2], \" \", PetCount[3]",
+          "python": "pet_count = []\nfor index in range(0, 4):\n    pet_count.append(0)\nfor pupil in range(1, 6):\n    pets = int(input())\n    pet_count[pets] = pet_count[pets] + 1\nprint(f\"{pet_count[0]} {pet_count[1]} {pet_count[2]} {pet_count[3]}\")",
+          "caption": "Initialises an array indexed from 0, then counts five pupils' answers."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-pets",
+          "question": "Five pupils answer 2, 0, 2, 3 and 2. Complete a [[trace-table|trace table]] for the algorithm above and state what it outputs. [5]",
+          "steps": [
+            "The first loop sets `PetCount[0]` to `PetCount[3]` to 0, one element for each value of `Index`.",
+            "In the second loop each answer is the index: an input of 2 adds 1 to `PetCount[2]`. Each array element has its own column, and only the element that changes is filled in: $\\begin{array}{c|c|c|c|c|c|c|c} \\text{Index} & \\text{PetCount[0]} & \\text{PetCount[1]} & \\text{PetCount[2]} & \\text{PetCount[3]} & \\text{Pupil} & \\text{Pets} & \\text{OUTPUT} \\\\ \\hline 0 & 0 &  &  &  &  &  &  \\\\ 1 &  & 0 &  &  &  &  &  \\\\ 2 &  &  & 0 &  &  &  &  \\\\ 3 &  &  &  & 0 &  &  &  \\\\  &  &  & 1 &  & 1 & 2 &  \\\\  & 1 &  &  &  & 2 & 0 &  \\\\  &  &  & 2 &  & 3 & 2 &  \\\\  &  &  &  & 1 & 4 & 3 &  \\\\  &  &  & 3 &  & 5 & 2 & \\text{\"1 0 3 1\"} \\end{array}$",
+            "After the fifth pupil, the OUTPUT line prints the four counts in index order, with a space between each."
+          ],
+          "answer": "It outputs 1 0 3 1.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-pets",
+            "input": "2\n0\n2\n3\n2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pets-reverse",
+          "prompt": "Another five pupils use the same algorithm, and it outputs 0 2 1 2. Which answers, in order, could they have typed?",
+          "hint": "Each output number is the count stored at one index. Work out which index each one belongs to.",
+          "options": [
+            {
+              "text": "1, 3, 2, 3 then 1",
+              "correct": true
+            },
+            {
+              "text": "2, 3, 4, 2 then 4",
+              "correct": false
+            },
+            {
+              "text": "0, 2, 1, 2 then 0",
+              "correct": false
+            },
+            {
+              "text": "2, 1, 3, 1 then 2",
+              "correct": false
+            }
+          ],
+          "explain": "The output is `PetCount[0]` to `PetCount[3]`, so the answers hold no 0, two 1s, one 2 and two 3s. Reading the first count as the count for 1 pet gives 2, 3, 4, 2 then 4, but `PetCount[4]` is outside the bounds, so the run stops with an error. Typing the output as the answers gives 2 1 2 0, and 2, 1, 3, 1 then 2 has the right counts at the wrong indexes: 0 2 2 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1, 3, 2, 3 then 1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Expressions in a loop. `Queue[Place + 1]` is the element one place after `Queue[Place]`, so one assignment inside a loop can move every element along one place, as a queue does when the person at the front has been served."
+        },
+        {
+          "type": "code",
+          "id": "code-queue",
+          "pseudocode": "// Queue[1:5] holds five names; Queue[1] is the next to be served\nDECLARE Place : INTEGER\nFOR Place ← 4 TO 1 STEP -1\n    Queue[Place] ← Queue[Place + 1]\nNEXT Place\nQueue[5] ← \"Fay\"\nOUTPUT Queue[1], \" \", Queue[2], \" \", Queue[3], \" \", Queue[4], \" \", Queue[5]",
+          "python": "# queue already holds the five names; queue[0] is the next to be served\nfor place in range(3, -1, -1):\n    queue[place] = queue[place + 1]\nqueue[4] = \"Fay\"\nprint(f\"{queue[0]} {queue[1]} {queue[2]} {queue[3]} {queue[4]}\")",
+          "caption": "Meant to move everyone up one place once `Queue[1]` has been served, then put Fay at the back. The Python tab counts from 0, so `place` runs from 3 down to 0."
+        },
+        {
+          "type": "check",
+          "id": "check-queue",
+          "prompt": "The queue holds Ana, Ben, Cai, Dev and Eli, in index order. What does the algorithm above output?",
+          "hint": "Write the five elements down and update them one pass of the loop at a time.",
+          "options": [
+            {
+              "text": "Eli Eli Eli Eli Fay",
+              "correct": true
+            },
+            {
+              "text": "Ben Cai Dev Eli Fay",
+              "correct": false
+            },
+            {
+              "text": "Ana Eli Eli Eli Fay",
+              "correct": false
+            },
+            {
+              "text": "Ana Ana Ben Cai Fay",
+              "correct": false
+            }
+          ],
+          "explain": "The loop starts at the back. Place 4 copies Eli into `Queue[4]`; Place 3 then copies `Queue[4]`, now Eli, into `Queue[3]`, and so on, so Eli overwrites everyone. \"Ben Cai Dev Eli Fay\" is what was meant: it needs `FOR Place ← 1 TO 4`, which copies each name before it is overwritten. Stopping before Place 1 gives \"Ana Eli Eli Eli Fay\", and reading the arrow the wrong way gives \"Ana Ana Ben Cai Fay\".",
+          "verify": {
+            "kind": "output",
+            "truth": "code-queue",
+            "setup": "DECLARE Queue : ARRAY[1:5] OF STRING\nQueue[1] ← \"Ana\"\nQueue[2] ← \"Ben\"\nQueue[3] ← \"Cai\"\nQueue[4] ← \"Dev\"\nQueue[5] ← \"Eli\"",
+            "pythonSetup": "queue = [\"Ana\", \"Ben\", \"Cai\", \"Dev\", \"Eli\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "processing",
+      "heading": "Totals, highest values and parallel arrays",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A swimming coach stores six lap times and wants the total. The standard methods, such as [[totalling|totalling]], [[counting|counting]] and finding the highest value ({{lesson:7.5}}) and [[linear-search|linear search]] ({{lesson:7.6}}), work on arrays: put the method inside a FOR loop and use the loop variable as the index."
+        },
+        {
+          "type": "code",
+          "id": "code-laps-bug",
+          "pseudocode": "// Laps[1:6] already holds a swimmer's six lap times in seconds\nDECLARE Index : INTEGER\nDECLARE Total : INTEGER\nTotal ← 0\nFOR Index ← 1 TO 6\n    Total ← Total + Laps[6]\nNEXT Index\nOUTPUT \"Total time: \", Total",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-laps-bug",
+          "prompt": "The algorithm above should output the total of the six lap times in `Laps[1:6]`. Which line has the error, and what is the correction?",
+          "hint": "Trace two passes of the loop and note which element each pass adds.",
+          "options": [
+            {
+              "text": "line 6 should be Total ← Total + Laps[Index]",
+              "correct": true
+            },
+            {
+              "text": "line 6 should be Total ← Laps[Index]",
+              "correct": false
+            },
+            {
+              "text": "line 5 should be FOR Index ← 0 TO 5",
+              "correct": false
+            },
+            {
+              "text": "line 4 should come after line 5",
+              "correct": false
+            }
+          ],
+          "explain": "Line 6 adds `Laps[6]` on every pass, so the output is six times the last lap. With `Index` as the index each lap is added once. `Total ← Laps[Index]` replaces the total each pass, leaving only the last lap. Starting at 0 reads `Laps[0]`, outside the bounds, and moving line 4 into the loop resets the total every pass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 6 should be Total ← Total + Laps[Index]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Parallel arrays. Scenario questions often use two arrays where the same index means the same item: `Grower[3]` is the name of the person whose sunflower is `Height[3]` cm tall. To find the winner, store the index of the highest height, not the height itself, so you can read the name at the same index."
+        },
+        {
+          "type": "code",
+          "id": "code-tallest",
+          "pseudocode": "// Grower[1:5] holds names; Height[1:5] holds each sunflower's height in cm\nDECLARE Index : INTEGER\nDECLARE Tallest : INTEGER\nTallest ← 1\nFOR Index ← 2 TO 5\n    IF Height[Index] > Height[Tallest]\n      THEN\n        Tallest ← Index\n    ENDIF\nNEXT Index\nOUTPUT \"Winner: \", Grower[Tallest], \" with \", Height[Tallest], \" cm\"",
+          "python": "# grower and height already hold the five names and heights\ntallest = 0\nfor index in range(1, 5):\n    if height[index] > height[tallest]:\n        tallest = index\nprint(f\"Winner: {grower[tallest]} with {height[tallest]} cm\")",
+          "caption": "Finds the index of the tallest sunflower. `Tallest` starts at the first index, so the method works whatever the heights. Python counts from 0, so `tallest` starts at 0."
+        },
+        {
+          "type": "check",
+          "id": "check-tallest",
+          "prompt": "The heights 182, 205, 197, 205 and 164 cm belong to Mia, Omar, Lena, Raj and Zoe, in index order. What does the algorithm above output?",
+          "hint": "Write down the value of `Tallest` after each pass of the loop.",
+          "options": [
+            {
+              "text": "Winner: Omar with 205 cm",
+              "correct": true
+            },
+            {
+              "text": "Winner: Raj with 205 cm",
+              "correct": false
+            },
+            {
+              "text": "Winner: Zoe with 164 cm",
+              "correct": false
+            }
+          ],
+          "explain": "Omar's 205 at index 2 beats 182, and Raj's 205 at index 4 is not greater than 205, so `Tallest` stays 2. Raj comes from using >=, which moves to a later equal height. Zoe comes from comparing `Height[Index]` with the index `Tallest` itself instead of `Height[Tallest]`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-tallest",
+            "setup": "DECLARE Grower : ARRAY[1:5] OF STRING\nDECLARE Height : ARRAY[1:5] OF INTEGER\nGrower[1] ← \"Mia\"\nGrower[2] ← \"Omar\"\nGrower[3] ← \"Lena\"\nGrower[4] ← \"Raj\"\nGrower[5] ← \"Zoe\"\nHeight[1] ← 182\nHeight[2] ← 205\nHeight[3] ← 197\nHeight[4] ← 205\nHeight[5] ← 164",
+            "pythonSetup": "grower = [\"Mia\", \"Omar\", \"Lena\", \"Raj\", \"Zoe\"]\nheight = [182, 205, 197, 205, 164]"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-write-quiz",
+          "question": "A quiz has five players, and each scores a whole number from 0 to 20. Write the pseudocode for an algorithm that: stores the five scores in the 1D array `Scores[1:5]`; makes the user re-enter any score outside 0 to 20, with a message; calculates the mean score once all the scores are entered; counts the players who scored more than the mean; outputs the mean and the count with messages. [6]",
+          "steps": [
+            "Declare `Scores : ARRAY[1:5] OF INTEGER`, the INTEGER variables `Index`, `Total` and `Above`, and `Mean` as REAL. Set `Total` and `Above` to 0 before any loop. (1 mark)",
+            "Output a prompt, then loop with `FOR Index ← 1 TO 5` and `INPUT Scores[Index]`, so the loop variable is the index. (1 mark)",
+            "Validate inside the loop: `WHILE Scores[Index] < 0 OR Scores[Index] > 20 DO`, output an error message and input the score again. (1 mark)",
+            "Add each valid score to `Total`; after the loop, set `Mean ← Total / 5`. (1 mark)",
+            "Loop through the array a second time and add 1 to `Above` when `Scores[Index] > Mean`. The mean isn't known until every score is in, so this needs its own loop. (1 mark)",
+            "After the loops, output the mean and the count, each with a message. (1 mark)"
+          ],
+          "answer": "The algorithm declares `Scores[1:5]` and sets `Total` and `Above` to 0. A FOR loop inputs each score into `Scores[Index]`, and a WHILE loop inside it rejects any score outside 0 to 20 with a message. Each valid score is added to `Total`, and the mean, `Total / 5`, is worked out after the loop. A second loop through the array adds 1 to `Above` for each score greater than the mean. The mean and the count are then output with messages. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "declare and initialise; FOR loop inputs into Scores[Index]; WHILE validation 0 to 20 with message; total then mean after the loop; second loop counts scores above the mean; outputs with messages",
+            "requires": [
+              [
+                "FOR loop"
+              ],
+              [
+                "outside 0 to 20"
+              ],
+              [
+                "after the loop"
+              ],
+              [
+                "second loop"
+              ],
+              [
+                "greater than the mean"
+              ],
+              [
+                "with messages"
+              ]
+            ],
+            "forbids": [
+              "inside the first loop it counts"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-quiz",
+          "pseudocode": "DECLARE Scores : ARRAY[1:5] OF INTEGER\nDECLARE Index : INTEGER\nDECLARE Total : INTEGER\nDECLARE Above : INTEGER\nDECLARE Mean : REAL\nTotal ← 0\nAbove ← 0\nOUTPUT \"Enter five scores from 0 to 20\"\nFOR Index ← 1 TO 5\n    INPUT Scores[Index]\n    WHILE Scores[Index] < 0 OR Scores[Index] > 20 DO\n        OUTPUT \"Invalid, re-enter\"\n        INPUT Scores[Index]\n    ENDWHILE\n    Total ← Total + Scores[Index]\nNEXT Index\nMean ← Total / 5\nFOR Index ← 1 TO 5\n    IF Scores[Index] > Mean\n      THEN\n        Above ← Above + 1\n    ENDIF\nNEXT Index\nOUTPUT \"Mean score: \", Mean\nOUTPUT \"Players above the mean: \", Above",
+          "python": "scores = [0, 0, 0, 0, 0]\ntotal = 0\nabove = 0\nprint(\"Enter five scores from 0 to 20\")\nfor index in range(0, 5):\n    scores[index] = int(input())\n    while scores[index] < 0 or scores[index] > 20:\n        print(\"Invalid, re-enter\")\n        scores[index] = int(input())\n    total = total + scores[index]\nmean = total / 5\nfor index in range(0, 5):\n    if scores[index] > mean:\n        above = above + 1\nprint(f\"Mean score: {mean}\")\nprint(f\"Players above the mean: {above}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-quiz-run",
+          "prompt": "The user types 14, 25, 8, 17, −2, 20 and 11 into the answer above. Which shows everything it outputs?",
+          "hint": "Follow the WHILE loop for each input before moving to the next index, then work out the mean.",
+          "options": [
+            {
+              "text": "Enter five scores from 0 to 20 Invalid, re-enter Invalid, re-enter Mean score: 14.0 Players above the mean: 2",
+              "correct": true
+            },
+            {
+              "text": "Enter five scores from 0 to 20 Invalid, re-enter Invalid, re-enter Mean score: 14.0 Players above the mean: 3",
+              "correct": false
+            },
+            {
+              "text": "Enter five scores from 0 to 20 Mean score: 12.4 Players above the mean: 3",
+              "correct": false
+            }
+          ],
+          "explain": "25 and −2 are rejected, so the scores are 14, 8, 17, 20 and 11, and the mean is $70 \\div 5 = 14.0$. Only 17 and 20 are greater than 14.0, so the count is 2. Counting 14 as well means using >=. With no validation the first five inputs are stored and the mean is 12.4.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-quiz",
+            "input": "14\n25\n8\n17\n-2\n20\n11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nested",
+      "heading": "Nested iteration over a 1D array",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A class picks songs for a concert, and the teacher wants to know which pupils chose the same song. Every pupil must be compared with every other pupil, so one loop sits inside another."
+        },
+        {
+          "type": "text",
+          "text": "The outer loop picks one element, `Song[First]`. The inner loop compares it with each element after it, `Song[Second]`. Starting the inner loop at `First + 1` compares each pair once and never compares an element with itself. [[bubble-sort|Bubble sort]] ({{lesson:7.6}}) also nests loops over one array, and 2D arrays ({{lesson:8.2.2}}) nest them for rows and columns."
+        },
+        {
+          "type": "code",
+          "id": "code-pairs",
+          "pseudocode": "// Song[1:5] already holds the number of the song each pupil chose\nDECLARE First : INTEGER\nDECLARE Second : INTEGER\nFOR First ← 1 TO 4\n    FOR Second ← First + 1 TO 5\n        IF Song[First] = Song[Second]\n          THEN\n            OUTPUT First, \" and \", Second\n        ENDIF\n    NEXT Second\nNEXT First",
+          "python": "# song already holds the number of the song each pupil chose\nfor first in range(0, 4):\n    for second in range(first + 1, 5):\n        if song[first] == song[second]:\n            print(f\"{first + 1} and {second + 1}\")",
+          "caption": "Outputs each pair of pupils who chose the same song. The Python tab counts from 0, so it prints `first + 1` and `second + 1`."
+        },
+        {
+          "type": "check",
+          "id": "check-pairs",
+          "prompt": "The pupils' choices are 7, 3, 9, 3 and 7, in index order. What does the algorithm above output?",
+          "hint": "Take each value of `First` in turn and run the inner loop for it.",
+          "options": [
+            {
+              "text": "1 and 5 2 and 4",
+              "correct": true
+            },
+            {
+              "text": "1 and 5 2 and 4 4 and 2 5 and 1",
+              "correct": false
+            },
+            {
+              "text": "1 and 5",
+              "correct": false
+            },
+            {
+              "text": "Nothing is output",
+              "correct": false
+            }
+          ],
+          "explain": "Pupils 1 and 5 both chose 7, and pupils 2 and 4 both chose 3. Each pair appears once because `Second` starts after `First`; so pupil 4 is never compared back with pupil 2. Stopping at the first match, as a search does, gives only 1 and 5. Comparing only neighbours, as one bubble sort pass does, finds no match here.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-pairs",
+            "setup": "DECLARE Song : ARRAY[1:5] OF INTEGER\nSong[1] ← 7\nSong[2] ← 3\nSong[3] ← 9\nSong[4] ← 3\nSong[5] ← 7",
+            "pythonSetup": "song = [7, 3, 9, 3, 7]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pairs-count",
+          "prompt": "However the five pupils choose, how many times does the IF statement in the algorithm above run?",
+          "hint": "Count the inner loop's passes for each value of `First`, then add them.",
+          "answer": {
+            "value": 10,
+            "tolerance": 0
+          },
+          "explain": "When `First` is 1, `Second` runs from 2 to 5: 4 passes. Then come 3, 2 and 1 passes, so $4 + 3 + 2 + 1 = 10$. Answering 25 multiplies $5 \\times 5$, as if every pupil were compared with every pupil, themselves included.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 + 3 + 2 + 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`DECLARE Name : ARRAY[First:Last] OF Type` declares a 1D array whose elements all have one data type and are numbered First to Last: `ARRAY[1:30]` has 30 elements, `ARRAY[0:3]` has 4. Exam arrays start at 1 unless the question says otherwise."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An index can be a constant, a variable or an expression (`Marks[3]`, `Marks[Index]`, `Marks[Index + 1]`). It must lie within the declared bounds, or the program stops with an error."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To write a value into, or read a value from, every element, use a FOR loop from the first index to the last and use the loop variable as the index."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parallel arrays share an index: the elements at the same index in each array belong to the same item, so find the index once and use it in every array."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To compare every pair of elements of an array indexed 1 to N once, nest two loops: the outer from 1 to N − 1 and the inner from the outer index + 1 to N."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Declaring the wrong bounds. `ARRAY[0:30]` has 31 elements, and a loop from 0 over an array declared from 1 reads an element that doesn't exist.",
+    "Swapping two elements with only two assignments. The first assignment overwrites one value, so copy it into a temporary variable first.",
+    "Naming only one winner when values tie. If every tied item must be named, find the highest value first, then loop again and output every element equal to it.",
+    "Starting the highest value at 0. If every value is negative, such as winter temperatures, none is ever stored and 0 is reported as the highest; start with the first element instead.",
+    "Sorting one parallel array but not the other. Swap the matching elements of every array at the same time, or the names no longer match their values."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to describe an array, say that it stores several values of one data type under one identifier, each found by its index, and give a declaration such as `DECLARE Marks : ARRAY[1:30] OF INTEGER`.",
+    "In the Paper 2 scenario question, use the array names the question gives, with the same index for parallel arrays, and process them with FOR loops rather than separate variables.",
+    "In a Paper 2 trace table, give each array element its own column, such as `Count[1]` and `Count[2]`, and fill in only the element that changes at each step."
+  ],
+  "readingMinutes": 29
+}

@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Identify the stages of the program development life cycle' or 'Draw a line from each stage to its description' → the four 0478 stages, in order, are analysis, design, coding and testing. Match a description by what its stage produces: the requirements (analysis), a plan of the solution (design), program code (coding), or results checked against expected results (testing). Abstraction, decomposition, flowcharts and pseudocode are tasks inside a stage, never stages. Not every stage or description listed is used: evaluation, for example, is not a 0478 stage ({{lesson:7.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the analysis and design stages of the program development life cycle' (or 'Outline the coding and testing stages') → one task per sentence for each stage named, tied to the scenario when there is one. Analysis: identify the problem and its requirements, what the program must do; abstraction drops details that don't affect the solution; decomposition splits the problem into inputs, processes, outputs and storage. Design: decompose the solution into sub-systems and set it out as a structure diagram, a flowchart and pseudocode. Coding: write the design as program code, testing each part as it is written (iterative testing). Testing: run the finished program with planned test data and compare each actual result with its expected result ({{lesson:7.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe what is meant by abstraction' or 'Identify the component parts of the decomposed problem' → abstraction simplifies the problem: remove the details that don't change the solution and keep only the ones it needs, naming one of each from the scenario. The component parts are inputs (the data that comes in), processes (what is done to that data), outputs (the results given back) and storage (data kept for later); a detail the solution never uses goes under no heading ({{lesson:7.1}}, {{lesson:7.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw' or 'Complete the structure diagram' for a system and its sub-systems → write the whole system's name in one box at the top; below it, one box for each sub-system the question names (or Input, Process, Output and Storage when it decomposes by component part); split each box again into the jobs the description gives it, in the question's own words; join every box by a line to the one box it is part of. No arrows, decisions or loops: the diagram shows what the system is made of, not the order of the steps ({{lesson:7.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe three methods used to design and construct a solution' → name each method and say what it shows and how. Structure diagram: the system split into sub-systems as a hierarchy, level by level, with no order of steps. Flowchart: the steps and decisions of the algorithm in the order they run, as standard symbols joined by flow lines. Pseudocode: the same steps in order as structured statements with keywords such as INPUT, IF and WHILE, not tied to any one programming language ({{lesson:7.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw the flowchart symbol' or 'Link each pseudocode statement to its flowchart symbol' → INPUT and OUTPUT, prompts included: parallelogram (input/output). An assignment or calculation such as `Total ← Total + Price`: rectangle (process). A condition from IF, WHILE or UNTIL: diamond (decision), with two exits labelled Yes and No. A CALL: rectangle with a double line down each side (subroutine). START and STOP: rectangle with rounded ends (terminator). Arrows between them: flow lines. Draw the shape clearly and give its syllabus name ({{lesson:7.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw a flowchart' from a list of requirements → START; one process box setting each counter and total to 0, above the loop; OUTPUT the prompt and INPUT the value, each in a parallelogram; every calculation in a rectangle and every test in a diamond, written as a condition with the question's variable names (`Mark >= 50?`) and both exits labelled; for a loop, a flow line from a decision back up to the first box that must repeat, never to START or above the box that sets the counters; to repeat a set number of times, add 1 to a counter each pass and test it in a decision; every path ends at STOP ({{lesson:7.3}}, {{lesson:7.11}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the trace table' for pseudocode or a flowchart → keep to the printed columns. Values set before the loop share the first row; start a fresh row on every loop pass, and also when a variable whose cell in this row is already used is given another value. Write a value only when an assignment or INPUT gives one, and leave the other cells blank. Each INPUT takes the next unused input value, and values left over when the algorithm stops are never read. Work out each condition with the current values and its operator as written. Prompts and messages go in the OUTPUT column, word for word ({{lesson:7.9}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State the purpose of the algorithm' and 'Describe the processes involved' → dry-run it first on a few small values of your own, and note beside each single-letter variable what it holds. Purpose: one sentence on the result it gives from its inputs, such as 'it outputs the largest of the numbers input', never a line of the code. Processes: one point per stage in the order it runs, naming the variables: the starting values, the input, the loop and how many times it repeats, each decision or calculation, then the output ({{lesson:7.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write an algorithm to total and count the values, find the highest and lowest, and output the average' → before the loop: total and count to 0; highest and lowest to the first value input, or start the highest at or below the smallest valid value and the lowest at or above the largest valid value. Inside the loop: add each value to the total; add 1 to the count (inside an IF to count only values that meet a condition); replace the highest when `Value > Highest` and the lowest when `Value < Lowest`. After the loop: work out the average once as total ÷ count, testing `Count > 0` first if no values may have been entered, with `ROUND(Total / Count, 1)` for 1 decimal place; output each result with a message ({{lesson:7.5}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Input values until the rogue value is entered' → use the value the question gives (it lies outside the valid data, such as -1 when every real value is positive). With WHILE, input once before the loop and again as the last line of its body, so the test runs before any processing. With REPEAT, input at the start of the body and put the processing inside `IF Value <> -1`. The rogue value is never counted or totalled; if it can be the first input, the count can be 0, so test it before dividing for an average ({{lesson:7.5}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write an algorithm that uses a linear search' → input the value wanted, with a prompt; set a flag to FALSE (or a match count to 0) and the index to 1; compare each element with the value in turn, from the first. To stop at the first match, loop `WHILE Found = FALSE AND Index <= Size` (Size is the number of elements), setting the flag on a match and adding 1 to the index otherwise; to find every match, use a FOR loop over every element and count the matches. After the loop, one IF outputs the position or the not-found message, once. The array needn't be sorted ({{lesson:7.6}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write' or 'Complete the bubble sort' → set `Top` to the number of items; REPEAT, with `Swapped ← FALSE` at the start of each pass; inner loop `FOR Index ← 1 TO Top - 1`, comparing each adjacent pair; for ascending order swap when `List[Index] > List[Index + 1]` (descending: `<`), through a temporary variable, and set `Swapped ← TRUE`; after each pass take 1 from `Top`; end `UNTIL Swapped = FALSE OR Top = 1`. With parallel arrays, every array swaps the same pair of positions, inside the same IF ({{lesson:7.6}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give the contents of the array after each pass of the bubble sort' or 'State how many passes it makes' → make the comparisons one pair at a time, from the first pair, swapping each pair in the wrong order straight away, and write the whole list after each pass. In ascending order each pass carries the largest value still unsorted to the end of the unsorted part, so the next pass compares one pair fewer. A sort that stops after a pass with no swaps also makes that final, unchanged pass, unless it has already made n − 1 passes for n items ({{lesson:7.6}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the most suitable validation check' for each rule → between two limits: range check. An exact number of characters, or a minimum or maximum number: length check. The right data type, such as a whole number: type check. Must not be left blank: presence check. A set pattern of characters, such as one digit then one capital letter: format check. A last digit calculated from the others and recalculated on input: check digit. Give the full name, such as 'range check'; a double entry or visual check is verification, never validation ({{lesson:7.7}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why validation and verification are needed' or 'Describe one verification check' → validation is automatic: the computer checks each entry as it is input against set rules, and rejects unreasonable data so it is entered again. Verification checks that data has been input or copied accurately, so it matches its source: a visual check (the user compares the screen with the original document) or a double entry check (the same data is typed a second time, and the computer accepts it only when both entries match, otherwise asking again). Neither shows the data is true: a mistyped value that meets every rule passes validation ({{lesson:7.7}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write the pseudocode for a validation check' → REPEAT: output a prompt that states the rule, input the value, and IF it is invalid output an error message; close the loop with UNTIL and the test that valid data passes (or input once, then WHILE it is invalid, output the error and input again). Range, for 1 to 99: invalid is `Value < 1 OR Value > 99`, valid is `Value >= 1 AND Value <= 99`. Length: compare `LENGTH(Text)` with the limits. Presence: `Text = \"\"` is TRUE when nothing was typed. Whole number: input into a REAL and test `ROUND(Value, 0) = Value`. Double entry: input into two variables and end `UNTIL First = Second`. Use the accepted value after the loop ({{lesson:7.7}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Suggest normal, abnormal, extreme and boundary test data' for a rule, with the expected result → first work out the smallest and largest accepted values: for whole numbers, 'greater than 15' starts at 16 and 'less than 70' ends at 69, while '15 to 70 inclusive' accepts both limits; for a length check the value is the number of characters. Normal: well inside, accepted. Abnormal: outside the range or the wrong type, rejected. Extreme: the smallest or largest accepted value, accepted. Boundary: at one limit, that accepted value with the rejected value just beyond it. Give a different value for each type, each with 'accepted' or 'rejected' and why ({{lesson:7.8}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the errors and suggest a correction for each' or 'Explain why the algorithm outputs the wrong result' → read what it must do first: the inputs, how many passes, the limits and the output. Check every line for the usual faults: a wrong declared data type, INPUT and OUTPUT swapped, a starting value missing or reset inside the loop, a loop limit one out, > for >=, AND for OR, the wrong variable, the wrong closing keyword, an IF where a loop must ask again. When the wrong output is given, work out the right one; the difference points to the line. Give each line number with the whole corrected line, find as many errors as the question asks for, and leave correct lines alone ({{lesson:7.10}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Rewrite' or 'Extend the algorithm to also…' (or 'Describe how it could be changed') → trace the given algorithm once, then keep every working line and the question's names. Declare each new variable and give it its starting value before the loop; add the work done for each item inside the loop; add new final outputs after the loop, with messages. A lowest-so-far starts at the first value or at the largest valid value, never 0 when every value is above 0. 'Rewrite' means the whole algorithm with the changes in place; 'Describe' means each of these steps in words. The 15-mark scenario question that ends Paper 2 uses the same rules: answer in pseudocode, Python, Visual Basic or Java, use the array names exactly as given, put a comment above each requirement's code, and tick off every bullet ({{lesson:7.11}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

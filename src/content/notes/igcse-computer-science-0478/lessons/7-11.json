@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.11",
+  "slug": "writing-and-amending-algorithms",
+  "title": "Writing and amending algorithms",
+  "level": "0478",
+  "topic": 7,
+  "summary": "Paper 2 asks you to write an [[algorithm|algorithm]] from a description, and to change one it gives you, in [[pseudocode|pseudocode]], as a [[flowchart|flowchart]] or, in the final scenario question, in program code. The marks go to precise logic: conditions such as `Pages >= 30`, starting values set before a loop, and results output after it.",
+  "goals": [
+    {
+      "text": "Turn a written task into precise pseudocode, writing every condition with a variable, an operator and a value.",
+      "bullets": [
+        "7.11-1"
+      ]
+    },
+    {
+      "text": "Amend a given algorithm by adding [[validation|validation]], a lowest value or another count, without breaking what already works.",
+      "bullets": [
+        "7.11-1"
+      ]
+    },
+    {
+      "text": "Draw an algorithm as a [[flowchart|flowchart]] with the standard symbols, and test it by writing it as pseudocode.",
+      "bullets": [
+        "7.11-1"
+      ]
+    },
+    {
+      "text": "Plan and write a longer program for the Paper 2 scenario question, in pseudocode or Python.",
+      "bullets": [
+        "7.11-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.2.1",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.9",
+    "7.10"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "write an algorithm igcse",
+    "amend an algorithm pseudocode",
+    "paper 2 scenario question",
+    "15 mark programming question",
+    "write pseudocode from a description",
+    "draw a flowchart from a description"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-count",
+      "prompt": "`Count` holds 4 and `Score` holds 10. What does `Count` hold after `IF Score >= 10 THEN Count ← Count + 1` runs?",
+      "hint": "Test the condition with the values given, then decide whether the assignment runs.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "10 >= 10 is TRUE, because >= includes the value itself, so 1 is added to `Count`: 4 + 1 = 5. Revise [[counting|counting]] in {{lesson:7.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "4 + 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-validation",
+      "prompt": "A program must reject any shoe size outside 1 to 13 and ask for it again. Which validation check is this?",
+      "hint": "Ask what the check compares the input with.",
+      "options": [
+        {
+          "text": "range check",
+          "correct": true
+        },
+        {
+          "text": "length check",
+          "correct": false
+        },
+        {
+          "text": "presence check",
+          "correct": false
+        },
+        {
+          "text": "double entry check",
+          "correct": false
+        }
+      ],
+      "explain": "The size must be no smaller than 1 and no larger than 13. Testing a value against two limits like this is a [[range-check|range check]]. A [[length-check|length check]] counts characters, a presence check only tests that something was entered, and double entry is [[verification|verification]], not validation. Revise it in {{lesson:7.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "range check"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "writing",
+      "heading": "Writing an algorithm from a task",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sat-nav that said \"turn left soon\" would be no use. It says \"in 200 metres, turn left\". Paper 2 wants the same precision in every [[algorithm|algorithm]] you write, whether in [[pseudocode|pseudocode]], a flowchart or program code."
+        },
+        {
+          "type": "text",
+          "text": "Precision. Write each condition with a variable, an operator and a value. `Pages >= 30` is precise; \"pages is at least thirty\" is not, because it can't be traced or turned into code."
+        },
+        {
+          "type": "text",
+          "text": "Words to conditions. \"At least 30\" is `>= 30` and \"more than 30\" is `> 30`; \"at most 200\" is `<= 200` and \"under 30\" is `< 30`. Inside a range needs two tests joined by AND: `Pages >= 0 AND Pages <= 200`. Outside it needs OR: `Pages < 0 OR Pages > 200`, because no number is below 0 and above 200 at once."
+        },
+        {
+          "type": "check",
+          "id": "check-condition-words",
+          "prompt": "A cinema lets a child watch a film alone if the child is 12 or over, or if the film is rated \"U\". Which condition is precise and correct?",
+          "hint": "Turn each phrase into a test, then decide whether one test is enough or both are needed.",
+          "options": [
+            {
+              "text": "Age >= 12 OR Rating = \"U\"",
+              "correct": true
+            },
+            {
+              "text": "Age > 12 OR Rating = \"U\"",
+              "correct": false
+            },
+            {
+              "text": "Age >= 12 AND Rating = \"U\"",
+              "correct": false
+            },
+            {
+              "text": "Age is 12 or over OR Rating is U",
+              "correct": false
+            }
+          ],
+          "explain": "Either reason is enough, so the tests are joined with OR, and \"12 or over\" includes 12, so it is `>=`. `Age > 12` turns away a 12-year-old. AND needs both, so a 14-year-old could only see U films. The words version is not precise: it can't be traced or coded.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Age >= 12 OR Rating = \"U\""
+          }
+        },
+        {
+          "type": "text",
+          "text": "A method for any writing task:"
+        },
+        {
+          "type": "text",
+          "text": "1. List the requirements, and underline every number and limit in the question. Each one becomes a value in your code."
+        },
+        {
+          "type": "text",
+          "text": "2. Choose meaningful names. Set every total and counter to 0 before the loop ([[totalling|totalling]] and [[counting|counting]], {{lesson:7.5}})."
+        },
+        {
+          "type": "text",
+          "text": "3. Pick a construct for each requirement: FOR for a known number of items, WHILE or REPEAT to stop at a [[rogue-value|rogue value]] or to repeat an input until it passes [[validation|validation]] ({{lesson:7.7}}), and IF or CASE for decisions."
+        },
+        {
+          "type": "text",
+          "text": "4. Output a prompt before input and a message with each result. Output final results once, after the loop. Then dry-run your answer with a few values, including one that should be rejected ({{lesson:7.9}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-pages",
+          "question": "A reading app records how many pages a student reads on each of 7 days. Each entry must be a whole number from 0 to 200 inclusive. Write the pseudocode for an algorithm to: output one instruction, then input the pages for each day; reject an entry outside the range with an error message and input it again; count the days with at least 30 pages; output the count with a message, and also output \"Well done\" if the count is 5 or more. [6]",
+          "steps": [
+            "Declare `Day`, `Pages` and `TargetDays` as INTEGER, set `TargetDays ← 0` before the loop, and output the instruction once. (1 mark)",
+            "Loop with `FOR Day ← 1 TO 7`, because the number of days is known. (1 mark)",
+            "Inside it, input `Pages` in a REPEAT loop, and output an error message when `Pages < 0 OR Pages > 200`. (1 mark)",
+            "End the REPEAT with `UNTIL Pages >= 0 AND Pages <= 200`, the condition for a valid entry, so a rejected entry is input again. (1 mark)",
+            "Count with `IF Pages >= 30` then `TargetDays ← TargetDays + 1`. \"At least 30\" includes 30, so the operator is `>=`. (1 mark)",
+            "After `NEXT Day`, output `TargetDays` with a message, then output \"Well done\" if `TargetDays >= 5`. (1 mark)"
+          ],
+          "answer": "The algorithm sets `TargetDays` to 0, outputs an instruction and loops `FOR Day ← 1 TO 7`. Inside, a REPEAT loop inputs `Pages`, outputs an error message when `Pages < 0 OR Pages > 200`, and ends `UNTIL Pages >= 0 AND Pages <= 200`. Then `IF Pages >= 30` adds 1 to `TargetDays`. After the loop it outputs the count with a message, and \"Well done\" if `TargetDays >= 5`. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "count set to 0 before the loop; FOR Day 1 TO 7; REPEAT input with error message when outside 0 to 200; UNTIL valid; count when Pages >= 30; output count after the loop and Well done when the count is 5 or more",
+            "requires": [
+              [
+                "to 0"
+              ],
+              [
+                "FOR Day ← 1 TO 7"
+              ],
+              [
+                "Pages < 0 OR Pages > 200"
+              ],
+              [
+                "UNTIL Pages >= 0 AND Pages <= 200"
+              ],
+              [
+                "Pages >= 30"
+              ],
+              [
+                "After the loop"
+              ],
+              [
+                "TargetDays >= 5"
+              ]
+            ],
+            "forbids": [
+              "Pages > 30",
+              "Pages < 0 AND Pages > 200"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-pages",
+          "pseudocode": "DECLARE Day : INTEGER\nDECLARE Pages : INTEGER\nDECLARE TargetDays : INTEGER\nTargetDays ← 0\nOUTPUT \"Pages read each day (0 to 200):\"\nFOR Day ← 1 TO 7\n    REPEAT\n        INPUT Pages\n        IF Pages < 0 OR Pages > 200\n          THEN\n            OUTPUT \"Invalid, re-enter\"\n        ENDIF\n    UNTIL Pages >= 0 AND Pages <= 200\n    IF Pages >= 30\n      THEN\n        TargetDays ← TargetDays + 1\n    ENDIF\nNEXT Day\nOUTPUT \"Target met on \", TargetDays, \" days\"\nIF TargetDays >= 5\n  THEN\n    OUTPUT \"Well done\"\nENDIF",
+          "python": "target_days = 0\nprint(\"Pages read each day (0 to 200):\")\nfor day in range(1, 8):\n    while True:\n        pages = int(input())\n        if pages < 0 or pages > 200:\n            print(\"Invalid, re-enter\")\n        if pages >= 0 and pages <= 200:\n            break\n    if pages >= 30:\n        target_days = target_days + 1\nprint(f\"Target met on {target_days} days\")\nif target_days >= 5:\n    print(\"Well done\")",
+          "caption": "Answer to the example above. Python has no REPEAT, so the Python tab tests at the end of the body with `if …: break`."
+        },
+        {
+          "type": "check",
+          "id": "check-pages-output",
+          "prompt": "The student types 42, 30, 250, 29, 0, 64, 35, 18 into the answer above. Which shows everything it outputs?",
+          "hint": "Work through the FOR loop one day at a time, following each input through the REPEAT loop.",
+          "options": [
+            {
+              "text": "Pages read each day (0 to 200): Invalid, re-enter Target met on 4 days",
+              "correct": true
+            },
+            {
+              "text": "Pages read each day (0 to 200): Invalid, re-enter Target met on 3 days",
+              "correct": false
+            },
+            {
+              "text": "Pages read each day (0 to 200): Invalid, re-enter Target met on 5 days Well done",
+              "correct": false
+            },
+            {
+              "text": "Pages read each day (0 to 200): Target met on 4 days",
+              "correct": false
+            }
+          ],
+          "explain": "250 is rejected and input again, so the 7 days hold 42, 30, 29, 0, 64, 35 and 18. Four are at least 30: 42, 30, 64 and 35. 3 days treats 30 as too few, as `> 30` would; 5 days and Well done also counts the rejected 250; the last option forgets the error message.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-pages",
+            "input": "42\n30\n250\n29\n0\n64\n35\n18"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amending",
+      "heading": "Amending an algorithm",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe for four people can be changed to serve six without starting again: you change the amounts and keep the method. Paper 2 often gives you an algorithm and asks you to change it in the same way."
+        },
+        {
+          "type": "text",
+          "text": "Typical changes: add validation; count or total something extra; find the lowest as well as the highest; sort the other way, or output a message when a search finds nothing ({{lesson:7.6}}). Trace the given algorithm once first, so you know what each line does. Correcting a faulty algorithm is covered in {{lesson:7.10}}."
+        },
+        {
+          "type": "text",
+          "text": "Where new lines go. Starting values go before the loop, work done for every item goes inside it, and final results go after it. Keep every line that already works. When the question says \"rewrite\", write out the whole algorithm with your changes in place."
+        },
+        {
+          "type": "text",
+          "text": "A music app finds the longest of the 6 songs in a playlist."
+        },
+        {
+          "type": "code",
+          "id": "code-playlist",
+          "pseudocode": "DECLARE Song : INTEGER\nDECLARE Seconds : INTEGER\nDECLARE Longest : INTEGER\nLongest ← 0\nOUTPUT \"Song lengths in seconds:\"\nFOR Song ← 1 TO 6\n    INPUT Seconds\n    IF Seconds > Longest\n      THEN\n        Longest ← Seconds\n    ENDIF\nNEXT Song\nOUTPUT \"Longest: \", Longest",
+          "caption": "The algorithm to be amended."
+        },
+        {
+          "type": "check",
+          "id": "check-playlist-typo",
+          "prompt": "A user means to type 410 for the second song but types 4100. The inputs are 125, 4100, 98, 260, 377, 205. What does the algorithm output?",
+          "hint": "Trace `Longest` one input at a time.",
+          "options": [
+            {
+              "text": "Song lengths in seconds: Longest: 4100",
+              "correct": true
+            },
+            {
+              "text": "Song lengths in seconds: Longest: 377",
+              "correct": false
+            },
+            {
+              "text": "Song lengths in seconds: Longest: 205",
+              "correct": false
+            },
+            {
+              "text": "Song lengths in seconds: Longest: 98",
+              "correct": false
+            }
+          ],
+          "explain": "Nothing checks the range, so 4100 replaces 125 and no later value beats it. 377 assumes the typo is rejected, but this algorithm has no validation; 205 is the last value input, and 98 is the smallest.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-playlist",
+            "input": "125\n4100\n98\n260\n377\n205"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-amend-playlist",
+          "question": "Rewrite the playlist algorithm so that it also: rejects any length outside 30 to 600 seconds inclusive, outputting an error message and inputting the length again; finds the shortest song; outputs the shortest, with a message, after the longest. [5]",
+          "steps": [
+            "Declare a new variable, `Shortest`, as INTEGER. (1 mark)",
+            "Set `Shortest ← 600` before the loop. 600 is the largest valid length, so the first valid song replaces it or equals it. Starting at 0 would fail: no valid length is below 0, so `Shortest` would stay 0. (1 mark)",
+            "After `INPUT Seconds`, add `WHILE Seconds < 30 OR Seconds > 600 DO`, with an error message and `INPUT Seconds` inside, so only a valid length reaches the comparisons. (1 mark)",
+            "After the existing IF, add `IF Seconds < Shortest` then `Shortest ← Seconds`, inside the FOR loop. (1 mark)",
+            "After `NEXT Song`, keep the longest output and add `OUTPUT \"Shortest: \", Shortest`. `Longest ← 0` can stay, because every valid length is above 0. (1 mark)"
+          ],
+          "answer": "The rewritten algorithm declares `Shortest` and sets it to 600 before the loop. After each input, `WHILE Seconds < 30 OR Seconds > 600` outputs an error message and inputs the length again. A second IF sets `Shortest` to `Seconds` when `Seconds < Shortest`. After the loop it outputs the longest and then the shortest, with messages. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "declare Shortest; set it to 600 before the loop; WHILE Seconds < 30 OR Seconds > 600 re-inputs with a message; IF Seconds < Shortest replaces it; output the shortest after the loop",
+            "requires": [
+              [
+                "declares `Shortest`"
+              ],
+              [
+                "to 600"
+              ],
+              [
+                "Seconds < 30 OR Seconds > 600"
+              ],
+              [
+                "Seconds < Shortest"
+              ],
+              [
+                "After the loop"
+              ]
+            ],
+            "forbids": [
+              "Shortest` to 0",
+              "Seconds < 30 AND Seconds > 600"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-playlist-new",
+          "pseudocode": "DECLARE Song : INTEGER\nDECLARE Seconds : INTEGER\nDECLARE Longest : INTEGER\nDECLARE Shortest : INTEGER\nLongest ← 0\n// 600 is the largest valid length, so any valid song can replace it\nShortest ← 600\nOUTPUT \"Song lengths in seconds:\"\nFOR Song ← 1 TO 6\n    INPUT Seconds\n    WHILE Seconds < 30 OR Seconds > 600 DO\n        OUTPUT \"Must be 30 to 600\"\n        INPUT Seconds\n    ENDWHILE\n    IF Seconds > Longest\n      THEN\n        Longest ← Seconds\n    ENDIF\n    IF Seconds < Shortest\n      THEN\n        Shortest ← Seconds\n    ENDIF\nNEXT Song\nOUTPUT \"Longest: \", Longest\nOUTPUT \"Shortest: \", Shortest",
+          "python": "longest = 0\n# 600 is the largest valid length, so any valid song can replace it\nshortest = 600\nprint(\"Song lengths in seconds:\")\nfor song in range(1, 7):\n    seconds = int(input())\n    while seconds < 30 or seconds > 600:\n        print(\"Must be 30 to 600\")\n        seconds = int(input())\n    if seconds > longest:\n        longest = seconds\n    if seconds < shortest:\n        shortest = seconds\nprint(f\"Longest: {longest}\")\nprint(f\"Shortest: {shortest}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-playlist-new",
+          "prompt": "The user types 214, 12, 245, 4100, 405, 233, 168, 318 into the rewritten algorithm. Which shows everything it outputs?",
+          "hint": "Trace the WHILE loop for each input in turn, noting which values reach the comparisons.",
+          "options": [
+            {
+              "text": "Song lengths in seconds: Must be 30 to 600 Must be 30 to 600 Longest: 405 Shortest: 168",
+              "correct": true
+            },
+            {
+              "text": "Song lengths in seconds: Must be 30 to 600 Must be 30 to 600 Longest: 405 Shortest: 214",
+              "correct": false
+            },
+            {
+              "text": "Song lengths in seconds: Must be 30 to 600 Must be 30 to 600 Longest: 4100 Shortest: 12",
+              "correct": false
+            }
+          ],
+          "explain": "12 and 4100 each fail the WHILE test, so the message is output and the length is input again in the same pass. The six songs are 214, 245, 405, 233, 168 and 318. Shortest 214 lets each rejected value use up a pass, so 168 is never read; 4100 and 12 compare the rejected values.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-playlist-new",
+            "input": "214\n12\n245\n4100\n405\n233\n168\n318"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flowcharts",
+      "heading": "Writing an algorithm as a flowchart",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Flat-pack furniture instructions use pictures and arrows instead of paragraphs. A [[flowchart|flowchart]] does the same for an algorithm, with the symbols from {{lesson:7.3}}."
+        },
+        {
+          "type": "text",
+          "text": "The precision rule still applies. Each box holds one pseudocode-style step, such as `Count ← Count + 1` or `INPUT Mark`. Each decision holds a condition with a question mark, such as `Mark >= 40?`, and its two exits are labelled Yes and No."
+        },
+        {
+          "type": "text",
+          "text": "Loops. A flowchart has no FOR, WHILE or REPEAT keywords. A loop is an arrow back to an earlier box, and a decision chooses between going round again and leaving. To repeat a set number of times, set a counter, add 1 to it on each pass, and test it in a decision."
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-jumps",
+          "question": "A long-jump coach enters an athlete's jumps in whole centimetres, and 0 ends the input. Draw a flowchart that counts the jumps, counts how many are at least 450 cm, and outputs both counts with messages. Use the variables Jump, Jumps and Qualify. [6]",
+          "steps": [
+            "START, then a process box setting `Jumps ← 0` and `Qualify ← 0`. It sits above the loop, so the counts are set only once. (1 mark)",
+            "An input box, `INPUT Jump`, then a decision, `Jump = 0?`, so the rogue value is tested before it can be counted. (1 mark)",
+            "The Yes exit leads to two output boxes, `OUTPUT \"Jumps: \", Jumps` and `OUTPUT \"Qualifying: \", Qualify`, then STOP. (1 mark)",
+            "The No exit leads to a process box, `Jumps ← Jumps + 1`, then a decision, `Jump >= 450?`. \"At least\" includes 450. (1 mark)",
+            "Its Yes exit leads to `Qualify ← Qualify + 1`. Both that box and the No exit loop back to `INPUT Jump`. Looping back to START would reset the counts. (2 marks)"
+          ],
+          "answer": "The flowchart below: START; Jumps ← 0 and Qualify ← 0; INPUT Jump; a decision Jump = 0? whose Yes exit outputs both counts with messages and stops; on No, Jumps ← Jumps + 1, then a decision Jump >= 450? whose Yes exit runs Qualify ← Qualify + 1; both paths loop back to INPUT Jump.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise both counts; input Jump; test Jump = 0 and output both counts then stop; otherwise count the jump, test Jump >= 450 and count it; loop back to the input",
+            "requires": [
+              "Jumps ← 0",
+              "INPUT Jump",
+              "Jump = 0?",
+              "Jumps ← Jumps + 1",
+              "Jump >= 450?",
+              "Qualify ← Qualify + 1",
+              "loop back to INPUT Jump"
+            ],
+            "forbids": [
+              "loop back to START",
+              "Jump > 450?"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "7-11-jumps-flowchart",
+          "alt": "Flowchart. START leads down to a process box: Jumps ← 0 and Qualify ← 0. Next an input box: INPUT Jump. Then a decision diamond: Jump = 0? Its Yes exit goes right to an output box, OUTPUT \"Jumps: \", Jumps, then down to an output box, OUTPUT \"Qualifying: \", Qualify, then down to STOP. Its No exit goes down to a process box: Jumps ← Jumps + 1, then to a second decision diamond: Jump >= 450? Its Yes exit goes down to a process box: Qualify ← Qualify + 1, and from there an arrow runs out to the left and back up into the INPUT Jump box. The No exit of Jump >= 450? also runs out to the left and back up into the INPUT Jump box, so the next jump is input either way.",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "text",
+          "text": "To test a flowchart, write the same steps as pseudocode and dry-run them. Here the input box is inside the loop, so the pseudocode inputs once before a WHILE loop and again as the last line of its body."
+        },
+        {
+          "type": "code",
+          "id": "code-jumps",
+          "pseudocode": "DECLARE Jump : INTEGER\nDECLARE Jumps : INTEGER\nDECLARE Qualify : INTEGER\nJumps ← 0\nQualify ← 0\nINPUT Jump\nWHILE Jump <> 0 DO\n    Jumps ← Jumps + 1\n    IF Jump >= 450\n      THEN\n        Qualify ← Qualify + 1\n    ENDIF\n    INPUT Jump\nENDWHILE\nOUTPUT \"Jumps: \", Jumps\nOUTPUT \"Qualifying: \", Qualify",
+          "caption": "The flowchart as pseudocode. The WHILE condition is the No exit of `Jump = 0?`."
+        },
+        {
+          "type": "text",
+          "text": "A dry run of this pseudocode with the jumps 455, 380 and 0 gives this [[trace-table|trace table]]: $\\begin{array}{c|c|c|c} \\text{Jumps} & \\text{Qualify} & \\text{Jump} & \\text{OUTPUT} \\\\ \\hline 0 & 0 & 455 &  \\\\ 1 & 1 & 380 &  \\\\ 2 &  & 0 & \\text{\"Jumps: 2\"} \\\\  &  &  & \\text{\"Qualifying: 1\"} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-jumps-output",
+          "prompt": "The coach enters 430, 450, 505, 449, 0, 610. What does the flowchart output?",
+          "hint": "Follow the arrows box by box for each input in turn.",
+          "options": [
+            {
+              "text": "Jumps: 4 Qualifying: 2",
+              "correct": true
+            },
+            {
+              "text": "Jumps: 4 Qualifying: 1",
+              "correct": false
+            },
+            {
+              "text": "Jumps: 5 Qualifying: 2",
+              "correct": false
+            },
+            {
+              "text": "Jumps: 5 Qualifying: 3",
+              "correct": false
+            }
+          ],
+          "explain": "Four jumps come before the 0, and two of them, 450 and 505, are at least 450. Qualifying 1 tests `> 450`, missing the 450; Jumps 5 counts the 0 as a jump; Jumps 5 and Qualifying 3 carry on past the 0 and count 610.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-jumps",
+            "input": "430\n450\n505\n449\n0\n610"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-jumps-amend",
+          "prompt": "A student amends the pseudocode above to output the longest jump too, adding `Best ← 0`, an IF comparing `Jump` with `Best`, and an output of `Best`. For 430, 505, 449, 0 the last line output is Best: 449. Which mistake explains it?",
+          "hint": "Run each option on the four inputs and compare its last line of output.",
+          "options": [
+            {
+              "text": "Best ← 0 is inside the loop, just before the IF",
+              "correct": true
+            },
+            {
+              "text": "the IF tests Jump < Best instead of Jump > Best",
+              "correct": false
+            },
+            {
+              "text": "the IF tests Jump >= Best instead of Jump > Best",
+              "correct": false
+            },
+            {
+              "text": "OUTPUT Best is inside the loop, just after the IF",
+              "correct": false
+            }
+          ],
+          "explain": "Resetting `Best` every pass throws away the longest so far, so it ends as the last jump, 449. With `<`, no jump beats 0, giving Best: 0; `>=` only matters for a tie, giving 505; an output inside the loop ends with Qualifying: 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Best ← 0 is inside the loop, just before the IF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "heading": "The scenario question: a longer program",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school-trip letter lists what to bring, and you tick each item as you pack. Paper 2 ends with a 15-mark scenario question that works the same way: it describes a task, names the arrays to use, and lists the requirements as bullet points."
+        },
+        {
+          "type": "text",
+          "text": "You may answer it in pseudocode, or in a [[high-level-language|high-level language]]: Python, Visual Basic or Java. Every other algorithm you write on Paper 2 must be in pseudocode, or a flowchart when the question asks for one; program code earns no marks there. Mark schemes reward each requirement met with the right techniques, plus comments, meaningful names and a logical program that works. {{lesson:11.2}} covers planning it in the exam."
+        },
+        {
+          "type": "text",
+          "text": "Plan first. Label the requirements R1, R2, R3 and write a comment for each, then write the code under it. Use the array names exactly as given. Pseudocode arrays ({{lesson:8.2.1}}) start at index 1 unless the question says otherwise."
+        },
+        {
+          "type": "example",
+          "id": "ex-scenario-birds",
+          "question": "A wildlife club counts the birds at 6 garden feeders. The array `FeederName[1:6]` already holds the feeder names, and the array `BirdCount[1:6]` is to hold the counts. Write a program that: R1 inputs a count for each feeder into `BirdCount`, rejecting any count outside 0 to 200 and asking again; R2 totals the counts, then outputs the total and the average per feeder rounded to 1 decimal place; R3 outputs the largest count and the name of every feeder with that count, as two feeders may tie. Answer in pseudocode or Python. [8]",
+          "steps": [
+            "Comments label R1, R2 and R3, and the names say what they hold: `Total`, `Most`, `Average`.",
+            "R1: set `Total ← 0`, output an instruction, then loop `FOR Feeder ← 1 TO 6`, one pass per feeder.",
+            "R1: inside, a REPEAT loop inputs `BirdCount[Feeder]`, outputs an error message when the count is outside 0 to 200, and ends `UNTIL BirdCount[Feeder] >= 0 AND BirdCount[Feeder] <= 200`.",
+            "R2: still inside the FOR loop, add the valid count to `Total`. After the loop, `Average ← ROUND(Total / 6, 1)`, then output both with messages.",
+            "R3: set `Most ← BirdCount[1]`, then compare it with elements 2 to 6. Starting from a real count works whatever the counts are.",
+            "R3: a second loop outputs `FeederName[Feeder]` for every feeder whose count equals `Most`. Keeping only the position of the first largest count would miss a tie."
+          ],
+          "answer": "The program totals the counts as they are input, using a REPEAT loop that rejects counts outside 0 to 200. After the loop it outputs the total and `ROUND(Total / 6, 1)` with messages. It sets `Most` to `BirdCount[1]` and finds the largest count, then a second loop outputs the name of every feeder whose count equals `Most`. Comments label R1, R2 and R3.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "REPEAT validation 0 to 200 while totalling; ROUND(Total / 6, 1) output with the total; Most starts at BirdCount[1]; a second loop outputs every feeder equal to Most; comments for each requirement",
+            "requires": [
+              [
+                "REPEAT"
+              ],
+              [
+                "0 to 200"
+              ],
+              [
+                "ROUND(Total / 6, 1)"
+              ],
+              [
+                "BirdCount[1]"
+              ],
+              [
+                "second loop"
+              ],
+              [
+                "equals `Most`"
+              ],
+              [
+                "Comments"
+              ]
+            ],
+            "forbids": [
+              "Most` to 0",
+              "Total / 7"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-birds",
+          "pseudocode": "// FeederName[1:6] already holds the feeder names\nDECLARE BirdCount : ARRAY[1:6] OF INTEGER\nDECLARE Feeder : INTEGER\nDECLARE Total : INTEGER\nDECLARE Most : INTEGER\nDECLARE Average : REAL\n// R1: input and validate each count, and total the counts\nTotal ← 0\nOUTPUT \"Counts (0 to 200):\"\nFOR Feeder ← 1 TO 6\n    REPEAT\n        INPUT BirdCount[Feeder]\n        IF BirdCount[Feeder] < 0 OR BirdCount[Feeder] > 200\n          THEN\n            OUTPUT \"Re-enter\"\n        ENDIF\n    UNTIL BirdCount[Feeder] >= 0 AND BirdCount[Feeder] <= 200\n    Total ← Total + BirdCount[Feeder]\nNEXT Feeder\n// R2: output the total and the average to 1 decimal place\nAverage ← ROUND(Total / 6, 1)\nOUTPUT \"Total: \", Total\nOUTPUT \"Average: \", Average\n// R3: find the largest count, then output every feeder that has it\nMost ← BirdCount[1]\nFOR Feeder ← 2 TO 6\n    IF BirdCount[Feeder] > Most\n      THEN\n        Most ← BirdCount[Feeder]\n    ENDIF\nNEXT Feeder\nOUTPUT \"Most (\", Most, \"):\"\nFOR Feeder ← 1 TO 6\n    IF BirdCount[Feeder] = Most\n      THEN\n        OUTPUT FeederName[Feeder]\n    ENDIF\nNEXT Feeder",
+          "python": "# feeder_name already holds the 6 feeder names (indexes 0 to 5)\nbird_count = [0] * 6\n# R1: input and validate each count, and total the counts\ntotal = 0\nprint(\"Counts (0 to 200):\")\nfor feeder in range(6):\n    while True:\n        bird_count[feeder] = int(input())\n        if bird_count[feeder] < 0 or bird_count[feeder] > 200:\n            print(\"Re-enter\")\n        if bird_count[feeder] >= 0 and bird_count[feeder] <= 200:\n            break\n    total = total + bird_count[feeder]\n# R2: output the total and the average to 1 decimal place\naverage = round(total / 6, 1)\nprint(f\"Total: {total}\")\nprint(f\"Average: {average}\")\n# R3: find the largest count, then output every feeder that has it\nmost = bird_count[0]\nfor feeder in range(1, 6):\n    if bird_count[feeder] > most:\n        most = bird_count[feeder]\nprint(f\"Most ({most}):\")\nfor feeder in range(6):\n    if bird_count[feeder] == most:\n        print(feeder_name[feeder])",
+          "caption": "Answer to the example above. Python lists start at index 0, so `range(6)` visits indexes 0 to 5, one per feeder."
+        },
+        {
+          "type": "check",
+          "id": "check-birds-output",
+          "prompt": "The feeders are named Oak, Pond, Hedge, Gate, Shed and Bench, in that order. The counts typed in are 34, 58, 17, 58, 240, 41, 12. Which shows everything the answer outputs?",
+          "hint": "Work through the REPEAT loop for each feeder, then each requirement in turn.",
+          "options": [
+            {
+              "text": "Counts (0 to 200): Re-enter Total: 220 Average: 36.7 Most (58): Pond Gate",
+              "correct": true
+            },
+            {
+              "text": "Counts (0 to 200): Re-enter Total: 220 Average: 36.7 Most (58): Pond",
+              "correct": false
+            },
+            {
+              "text": "Counts (0 to 200): Re-enter Total: 220 Average: 36 Most (58): Pond Gate",
+              "correct": false
+            },
+            {
+              "text": "Counts (0 to 200): Re-enter Total: 208 Average: 34.7 Most (58): Pond Gate",
+              "correct": false
+            }
+          ],
+          "explain": "240 is rejected and replaced by 41, so the counts are 34, 58, 17, 58, 41 and 12. The total is 220, and 220 ÷ 6 = 36.67, which rounds to 36.7. Pond and Gate both have 58. Pond alone keeps only the first largest count; 36 drops the decimals, as DIV would; 208 lets the rejected count use up a pass.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-birds",
+            "input": "34\n58\n17\n58\n240\n41\n12",
+            "setup": "DECLARE FeederName : ARRAY[1:6] OF STRING\nFeederName[1] ← \"Oak\"\nFeederName[2] ← \"Pond\"\nFeederName[3] ← \"Hedge\"\nFeederName[4] ← \"Gate\"\nFeederName[5] ← \"Shed\"\nFeederName[6] ← \"Bench\"",
+            "pythonSetup": "feeder_name = [\"Oak\", \"Pond\", \"Hedge\", \"Gate\", \"Shed\", \"Bench\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Write every condition with a variable, an operator and a value: \"at least 30\" is `>= 30`, \"more than 30\" is `> 30`. Inside a range joins two tests with AND (`X >= 0 AND X <= 200`); outside a range joins them with OR (`X < 0 OR X > 200`)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Set totals, counters and starting values before a loop, process each item inside it, and output final results once, after it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Start a highest-so-far at the first value input or at a value no higher than the smallest valid value, and a lowest-so-far at the first value input or at a value no lower than the largest valid value. A lowest that starts at 0 stays 0 whenever every value is above 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To output every winner when there may be a tie, find the largest value first, then loop again and output every item equal to it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In a flowchart, each box holds one pseudocode-style step, each decision holds a condition with its exits labelled Yes and No, and a loop is an arrow back to an earlier box."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "You can write the Paper 2 scenario answer (15 marks) in pseudocode or in one of Python, Visual Basic and Java; every other algorithm you write on Paper 2 must be in pseudocode, or a flowchart when the question asks for one."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing an impossible range test such as `Mark < 0 AND Mark > 100`. No number is both, so nothing is ever rejected: use OR for outside a range and AND for inside it.",
+    "Starting a lowest-so-far at 0. When every value is above 0, nothing replaces it; start it at the largest valid value or at the first value input.",
+    "Putting `OUTPUT \"Not found\"` inside a search loop, so it prints for every item that doesn't match. Set a flag in the loop and output the message once, after it.",
+    "Keeping only the position of the first winner, so one of two tied winners is never output. Find the largest value, then loop again and output every item equal to it.",
+    "Sorting one array of a pair, so names no longer match their scores. Swap both arrays in the same IF, each through a temporary variable. To reverse an ascending [[bubble-sort|bubble sort]] that swaps when `Score[i] > Score[i + 1]`, swap when `Score[i] < Score[i + 1]` instead."
+  ],
+  "examTips": [
+    "In a Paper 2 \"Write\" question, output a prompt before input and a message with each result, and write each condition with operators (`Score >= 50`), never in words.",
+    "When Paper 2 asks you to rewrite an algorithm, write out the whole algorithm with your changes in place, and keep every line that already worked.",
+    "When you \"Draw\" a flowchart, label both exits of every decision Yes and No, and loop back to the box that should repeat, not to START.",
+    "In the Paper 2 scenario question, use the array names exactly as given, add a comment for each requirement, and tick off every bullet point before you finish."
+  ],
+  "readingMinutes": 30
+}

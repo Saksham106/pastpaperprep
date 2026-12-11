@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.4",
+  "slug": "network-hardware-nic-mac-ip-router",
+  "title": "Network hardware: NICs, MAC and IP addresses, routers",
+  "level": "0478",
+  "topic": 3,
+  "summary": "To join a network, a device needs a [[network-interface-card|network interface card (NIC)]] and two addresses: a [[mac-address|MAC address]] fixed when the NIC is made, and an [[ip-address|IP address]] given by the network. A [[router|router]] hands out IP addresses, links a local network to the internet and sends each [[packet|packet]] on by its destination IP address. Paper 1 asks you to describe and compare all of these.",
+  "goals": [
+    {
+      "text": "Explain why a device can't connect to a network without a [[network-interface-card|network interface card (NIC)]].",
+      "bullets": [
+        "3.4-1"
+      ]
+    },
+    {
+      "text": "Describe the purpose and the structure of a [[mac-address|MAC address]], and convert part of one to [[binary|binary]].",
+      "bullets": [
+        "3.4-2"
+      ]
+    },
+    {
+      "text": "Describe the purpose of an [[ip-address|IP address]], and the difference between a static and a [[dynamic-ip-address|dynamic IP address]].",
+      "bullets": [
+        "3.4-3"
+      ]
+    },
+    {
+      "text": "Compare the characteristics of [[ipv4|IPv4]] and [[ipv6|IPv6]] addresses.",
+      "bullets": [
+        "3.4-3"
+      ]
+    },
+    {
+      "text": "Describe what a [[router|router]] does in a home or school network.",
+      "bullets": [
+        "3.4-4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "1.1.2",
+    "2.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "MAC address structure",
+    "difference between MAC and IP address",
+    "static and dynamic IP address",
+    "IPv4 vs IPv6",
+    "what does a router do",
+    "network interface card NIC"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-hex-d",
+      "prompt": "Convert the [[hexadecimal|hexadecimal]] digit D to 4-bit binary.",
+      "hint": "Work out the denary value of D first, then fill the place values 8, 4, 2 and 1.",
+      "options": [
+        {
+          "text": "$1101_2$",
+          "correct": true
+        },
+        {
+          "text": "$1110_2$",
+          "correct": false
+        },
+        {
+          "text": "$1011_2$",
+          "correct": false
+        }
+      ],
+      "explain": "D is 13, and $13 = 8 + 4 + 1$, so it is 1101. 1110 is 14, which is E: counting A as 11 instead of 10 shifts every letter up by one. 1011 is the right bits written in reverse order. Revise it in {{lesson:1.1.2}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "8 + 4 + 1",
+        "base": 2,
+        "bits": 4
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-packet-header",
+      "prompt": "An email leaves a laptop as a stream of packets. In each packet, where is the address of the computer it must reach?",
+      "hint": "Recall the three parts of a packet and what each one carries.",
+      "options": [
+        {
+          "text": "the header",
+          "correct": true
+        },
+        {
+          "text": "the payload",
+          "correct": false
+        },
+        {
+          "text": "the trailer",
+          "correct": false
+        }
+      ],
+      "explain": "The header carries the destination address, along with the sender's address and the packet number. The payload is a piece of the email itself, and the trailer comes last, often with an error check. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the header"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "nic-mac",
+      "heading": "The NIC and the MAC address",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new phone can join any Wi-Fi network straight out of the box. It can do this because it has a part built for sending and receiving network data, and that part carries an ID number set at the factory."
+        },
+        {
+          "type": "definition",
+          "term": "network interface card (NIC)",
+          "statement": "A hardware component that a device needs to access a network. It gives the device its physical connection to the network, by cable or wirelessly, and sends and receives data over that connection.",
+          "plain": "The part that plugs a device into a network."
+        },
+        {
+          "type": "text",
+          "text": "Without a [[network-interface-card|NIC]], a computer has no way to put data onto a network or take data off it. In a desktop it may be a separate card. In laptops and phones it is usually built into the main circuit board, but it is still called a NIC."
+        },
+        {
+          "type": "definition",
+          "term": "media access control (MAC) address",
+          "statement": "A unique address given to a NIC by the manufacturer when the NIC is made. It identifies the device on a network. It is usually 48 bits long and written in hexadecimal, as a manufacturer code followed by a serial code.",
+          "plain": "The device's factory-set ID number."
+        },
+        {
+          "type": "text",
+          "text": "The [[mac-address|MAC address]] is stored in the NIC, so moving the device to another network doesn't change it. To protect privacy, many phones show each Wi-Fi network a different made-up address instead, but the MAC address set in the NIC still never changes. Because no two NICs should share one, a network can use it to tell devices apart and deliver data to the right one."
+        },
+        {
+          "type": "check",
+          "id": "check-fridge-nic-address",
+          "prompt": "A company fits a NIC to a fridge so that it can join a home's Wi-Fi. Before the fridge has ever been switched on, which address does it already have?",
+          "hint": "For each address, work out who gives it and when.",
+          "options": [
+            {
+              "text": "a MAC address, set by the NIC's manufacturer",
+              "correct": true
+            },
+            {
+              "text": "an IP address, set by the NIC's manufacturer",
+              "correct": false
+            },
+            {
+              "text": "a MAC address, set by the home's router",
+              "correct": false
+            },
+            {
+              "text": "an IP address, set by the home's router",
+              "correct": false
+            }
+          ],
+          "explain": "The MAC address is stored in the NIC when the NIC is made, so the fridge has it from the start. The network, often through the router, gives the fridge an IP address only when it connects. The router never sets a MAC address, and the manufacturer doesn't choose IP addresses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a MAC address, set by the NIC's manufacturer"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Structure. A MAC address is written as 12 [[hexadecimal|hexadecimal]] digits, in six pairs separated by colons or hyphens. Each pair is one byte (8 bits), so the whole address is $6 \\times 8 = 48$ bits."
+        },
+        {
+          "type": "text",
+          "text": "The first three pairs are the manufacturer code, which says which company made the NIC. The last three pairs are the serial code, a number the manufacturer gives that one NIC."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-mac-structure",
+          "alt": "A MAC address, 3C:A6:0F:72:E8:1B, drawn as a row of six boxes, one pair of hexadecimal digits in each: 3C, A6, 0F, 72, E8 and 1B. A dashed frame round the first three boxes is labelled Manufacturer code, 24 bits. A dashed frame round the last three boxes is labelled Serial code, 24 bits. Under each box is the label 8 bits.",
+          "caption": "Each pair of hexadecimal digits is one byte. The first half names the maker; the second half is that NIC's own serial code."
+        },
+        {
+          "type": "example",
+          "id": "ex-console-mac-structure",
+          "question": "A games console's network settings screen shows its MAC address: 0C-91-5D-C4-28-F7. Use this address to describe the structure of a MAC address. [4]",
+          "steps": [
+            "It is written in hexadecimal: every character is a hexadecimal digit, 0 to 9 or A to F.",
+            "It has six pairs of hexadecimal digits separated by hyphens. Each pair is 8 bits, so it is 48 bits long.",
+            "The first three pairs, 0C-91-5D, are the manufacturer code.",
+            "The last three pairs, C4-28-F7, are the serial code of this console's NIC."
+          ],
+          "answer": "The MAC address is written in hexadecimal. It has six pairs of hexadecimal digits, separated by hyphens, so it is 48 bits long. The first three pairs, 0C-91-5D, are the manufacturer code. The last three pairs, C4-28-F7, are the serial code of this console's NIC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hexadecimal; six pairs separated by hyphens, 48 bits; first three pairs manufacturer code; last three pairs serial code",
+            "requires": [
+              "hexadecimal",
+              "six pairs",
+              "48 bits",
+              "manufacturer code",
+              "serial code"
+            ],
+            "forbids": [
+              "IP address",
+              "denary"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-mac-maker-binary",
+          "question": "The MAC address in the figure above begins with the manufacturer code 3C-A6-0F. Write the manufacturer code as the 24 bits the NIC stores. [3]",
+          "steps": [
+            "Convert each hexadecimal digit to its own 4-bit [[nibble|nibble]]. 3 is 0011 and C (12) is 1100.",
+            "A (10) is 1010 and 6 is 0110.",
+            "0 is 0000 and F (15) is 1111. Keep every leading zero: each digit must give exactly four bits.",
+            "Join the six nibbles in order: $6 \\times 4 = 24$ bits."
+          ],
+          "answer": "$3CA60F_{16} = 0011\\,1100\\,1010\\,0110\\,0000\\,1111_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "3*16**5 + 12*16**4 + 10*16**3 + 6*16**2 + 0*16 + 15",
+            "base": 2,
+            "bits": 24
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-printer-macs",
+          "prompt": "An office's network log lists two printers with these MAC addresses: 58:C2:9E:04:B1:7A and 58:C2:9E:6F:13:D5. What do the two addresses tell you about the printers?",
+          "hint": "Split each address into its two halves, then compare the matching halves.",
+          "options": [
+            {
+              "text": "same manufacturer, different serial codes",
+              "correct": true
+            },
+            {
+              "text": "different manufacturers, same serial code",
+              "correct": false
+            },
+            {
+              "text": "same network, different routers",
+              "correct": false
+            },
+            {
+              "text": "same device, moved to a new network",
+              "correct": false
+            }
+          ],
+          "explain": "The first three pairs, 58:C2:9E, match, so one company made both NICs. The last three pairs differ, so each NIC has its own serial code. Reading the halves the wrong way round gives \"different manufacturers, same serial code\". A MAC address says who made the NIC, not which network it is on, and it doesn't change when a device moves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "same manufacturer, different serial codes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ip-addresses",
+      "heading": "IP addresses: static and dynamic",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your passport number stays the same all your life, but a hotel gives you a new room number each time you stay. A device on a network has one address of each kind."
+        },
+        {
+          "type": "definition",
+          "term": "internet protocol (IP) address",
+          "statement": "An address allocated to a device by the network it connects to. It identifies the device on that network or on the internet, so that data can be sent to it.",
+          "plain": "The device's address on the network it has joined."
+        },
+        {
+          "type": "text",
+          "text": "Every [[packet|packet]] carries a destination and a source IP address in its [[packet-header|packet header]] ({{lesson:2.1.1}}). Routers read the destination [[ip-address|IP address]] to send the packet to the right device. A device without an IP address can't communicate over the internet."
+        },
+        {
+          "type": "text",
+          "text": "The MAC address is like the passport: set once, at manufacture. The IP address is like the room number: given by the network the device joins. A device has both, and both identify it on a network."
+        },
+        {
+          "type": "definition",
+          "term": "static IP address",
+          "statement": "An IP address that is allocated to a device and does not change, so the device is found at the same address every time it connects.",
+          "plain": "A fixed address that stays the same."
+        },
+        {
+          "type": "definition",
+          "term": "dynamic IP address",
+          "statement": "An IP address that is allocated to a device, usually by a router, each time it connects to a network. It identifies the device on that network, and it can change from one connection to the next.",
+          "plain": "An address lent to a device while it is connected."
+        },
+        {
+          "type": "text",
+          "text": "Devices that others must always be able to find, such as a web server or a shared printer, use a [[static-ip-address|static IP address]]. Phones and laptops usually get a [[dynamic-ip-address|dynamic IP address]], and the address can be given to another device once they leave."
+        },
+        {
+          "type": "example",
+          "id": "ex-phone-school-home",
+          "question": "A student's laptop connects to the school's Wi-Fi in the morning and to the home Wi-Fi in the evening. Explain which of the laptop's two addresses stays the same and which one changes. [4]",
+          "steps": [
+            "The MAC address stays the same.",
+            "Reason: it was given to the laptop's NIC by the manufacturer, so moving network doesn't change it.",
+            "The IP address changes.",
+            "Reason: each network allocates the laptop a dynamic IP address when it connects, so the two networks give it different addresses."
+          ],
+          "answer": "The laptop's MAC address stays the same. It was given to the laptop's NIC by the manufacturer, so it does not change when the laptop moves to another network. The laptop's IP address changes. Each network allocates the laptop a dynamic IP address when it connects, so the school network and the home network give it different IP addresses.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "MAC address stays the same, set by the manufacturer; IP address changes, each network allocates a dynamic IP address on connection",
+            "requires": [
+              "MAC address stays the same",
+              "by the manufacturer",
+              "IP address changes",
+              [
+                "allocates",
+                "assigns"
+              ],
+              "dynamic"
+            ],
+            "forbids": [
+              "MAC address changes",
+              "IP address stays the same"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-homework-server-ip",
+          "prompt": "A school runs its homework website on a server in the school. Every day, students' laptops find the website at the server's IP address. Which kind of IP address should the server have?",
+          "hint": "Think about what happens to the laptops if the server's address is different tomorrow.",
+          "options": [
+            {
+              "text": "a static IP address, so it is the same every day",
+              "correct": true
+            },
+            {
+              "text": "a dynamic IP address, so it is the same every day",
+              "correct": false
+            },
+            {
+              "text": "a dynamic IP address, so it is new each time it connects",
+              "correct": false
+            },
+            {
+              "text": "a static IP address, so it is new each time it connects",
+              "correct": false
+            }
+          ],
+          "explain": "The laptops look for the server at one address, so that address must not change: a static IP address. A dynamic IP address can change on each connection, which is true of dynamic addresses but is why it doesn't suit a server. Mixing up the two names gives the other options.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a static IP address, so it is the same every day"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-new-nic-printer",
+          "prompt": "An office printer has a static IP address saved in its settings. Its NIC breaks, and a technician fits a new NIC. The printer's settings are kept. Which of the printer's addresses change?",
+          "hint": "Decide where each address comes from: the NIC's maker or the network.",
+          "options": [
+            {
+              "text": "the MAC address only",
+              "correct": true
+            },
+            {
+              "text": "the IP address only",
+              "correct": false
+            },
+            {
+              "text": "both the MAC and the IP address",
+              "correct": false
+            },
+            {
+              "text": "neither of the two addresses",
+              "correct": false
+            }
+          ],
+          "explain": "The MAC address belongs to the NIC and is set when the NIC is made, so a new NIC brings a new MAC address. The static IP address was allocated by the network and saved in the printer's settings, which are kept, so it doesn't change. \"Neither\" treats the MAC address as part of the printer rather than of its NIC.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the MAC address only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipv4-ipv6",
+      "heading": "IPv4 and IPv6",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a city runs out of phone numbers, it adds digits so that there are more numbers to give out. IP addresses have needed the same change."
+        },
+        {
+          "type": "definition",
+          "term": "IPv4",
+          "statement": "An IP address format that is 32 bits long, written as four groups of denary numbers from 0 to 255, separated by full stops, such as 81.27.203.6.",
+          "plain": "The older, shorter IP address."
+        },
+        {
+          "type": "definition",
+          "term": "IPv6",
+          "statement": "An IP address format that is 128 bits long, written as eight groups of four hexadecimal digits, separated by colons, such as 2A03:7F00:0B14:0000:9C21:04E6:A0F3:1D58.",
+          "plain": "The newer, much longer IP address."
+        },
+        {
+          "type": "text",
+          "text": "Each group of an [[ipv4|IPv4]] address is one byte, which is why it is a denary number from 0 to 255. Each group of an [[ipv6|IPv6]] address is 16 bits, shown as four hexadecimal digits of 4 bits each."
+        },
+        {
+          "type": "text",
+          "text": "32 bits give $2^{32}$ different addresses, about 4.3 billion. That is not enough for every phone, laptop and smart device that needs one. 128 bits give $2^{128}$ addresses, enough to give every device its own address many times over."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{IPv4} & \\text{IPv6} \\\\ \\hline \\text{Length} & \\text{32 bits} & \\text{128 bits} \\\\ \\text{Groups} & \\text{4 groups of 8 bits} & \\text{8 groups of 16 bits} \\\\ \\text{Written in} & \\text{denary, 0 to 255 per group} & \\text{hexadecimal, 4 digits per group} \\\\ \\text{Separator} & \\text{full stop} & \\text{colon} \\\\ \\text{Addresses} & 2^{32}\\text{, about 4.3 billion} & 2^{128}\\text{, far more} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "They are alike too. Both identify a device on a network, both are allocated by the network, and both can be static or dynamic."
+        },
+        {
+          "type": "example",
+          "id": "ex-smart-plugs-ipv6",
+          "question": "A company makes smart plugs, light bulbs and sensors. It wants every device it sells to have its own IP address. Explain why IPv6 is more suitable than IPv4 for this. [3]",
+          "steps": [
+            "IPv4 addresses are 32 bits, so there is a limited number of them, about 4.3 billion.",
+            "That is not enough for every device that now needs its own address.",
+            "IPv6 addresses are 128 bits, whereas IPv4 addresses are 32 bits, so IPv6 gives far more addresses."
+          ],
+          "answer": "IPv4 addresses are 32 bits, so there is a limited number of them, about 4.3 billion. That is not enough for every device that now needs its own address. IPv6 addresses are 128 bits, so IPv6 gives far more different addresses, enough for every plug, bulb and sensor.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "IPv4 is 32-bit so the number of addresses is limited; not enough for all devices; IPv6 is 128-bit so far more addresses",
+            "requires": [
+              "32 bits",
+              "limited number",
+              "not enough",
+              "128 bits",
+              "far more"
+            ],
+            "forbids": [
+              "IPv6 is faster",
+              "IPv6 is more secure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ipv4-third-byte",
+          "prompt": "A packet header stores a destination IPv4 address as four bytes. The third byte is $1000\\,1100$. When the address is written out, what denary number is its third group?",
+          "hint": "Write the place values 128 down to 1 above the bits, then add the ones under each 1.",
+          "answer": {
+            "value": 140,
+            "tolerance": 0
+          },
+          "explain": "$128 + 8 + 4 = 140$, so the third group is 140. Reading the bits from right to left gives $0011\\,0001$, which is 49. Each group is denary, so the hexadecimal 8C is not how it is written.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "128 + 8 + 4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ipv6-digit-count",
+          "prompt": "Written in full, with no digits left out, how many hexadecimal digits does an IPv6 address contain?",
+          "hint": "Work out how many bits one hexadecimal digit stands for, then use the length of the address.",
+          "answer": {
+            "value": 32,
+            "tolerance": 0
+          },
+          "explain": "One hexadecimal digit is 4 bits, and an IPv6 address is 128 bits, so it has $128 \\div 4 = 32$ digits. That is 8 groups of 4. 8 is only the number of groups, and 16 is the number of bits in one group.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "128 / 4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mac-ip-second-difference",
+          "prompt": "An exam question says: \"Give two ways in which a MAC address differs from an IPv4 address. [2]\" A student's first point is: \"A MAC address is set by the manufacturer, whereas an IPv4 address is allocated by the network.\" Which second point earns the second mark?",
+          "hint": "For each option, ask whether it is true, whether it names a feature of both addresses, and whether it is a new feature.",
+          "options": [
+            {
+              "text": "A MAC address is written in hexadecimal, whereas an IPv4 address is written in denary.",
+              "correct": true
+            },
+            {
+              "text": "An IPv4 address is unique to one device, whereas a MAC address is not unique.",
+              "correct": false
+            },
+            {
+              "text": "A router gives out an IPv4 address, whereas the maker gives the MAC address.",
+              "correct": false
+            },
+            {
+              "text": "A MAC address and an IPv4 address are written in different ways.",
+              "correct": false
+            }
+          ],
+          "explain": "Hexadecimal against denary is a new feature, and true of both addresses. The router option repeats the first point (who gives each address), so it earns nothing new. A MAC address is unique too, so that option is false. \"Written in different ways\" says only that they differ, not how each one is written.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A MAC address is written in hexadecimal, whereas an IPv4 address is written in denary."
+          }
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "heading": "The role of a router",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school office takes in every delivery, reads the name on each parcel and takes it to the right classroom. It also gives each new student a locker number. A router does both jobs for a network."
+        },
+        {
+          "type": "text",
+          "text": "You met the [[router|router]] in {{lesson:2.1.1}}, forwarding packets across the internet. In a home or school network, it has three roles."
+        },
+        {
+          "type": "text",
+          "text": "1. It sends data to a specific destination. The router reads the destination IP address in each packet header. It forwards the packet to that device on the local network, or on towards that address on the internet."
+        },
+        {
+          "type": "text",
+          "text": "2. It can assign IP addresses. When a device joins the network, the router can allocate it a dynamic IP address. It gives each device a different one, so no two devices on the network share an address."
+        },
+        {
+          "type": "text",
+          "text": "3. It connects a local network to the internet. Data between any home device and the internet passes through the router, which sends replies back to the device that asked for them."
+        },
+        {
+          "type": "figure",
+          "id": "3-4-router-roles",
+          "alt": "Block diagram of a home network joined to the internet by a router. On the left, a dashed frame labelled Home network holds three boxes: Laptop, dynamic IP 172.20.14.5; Phone, dynamic IP 172.20.14.6; and Printer, static IP 172.20.14.2. In the middle is a box labelled Router, with its three jobs: assigns IP addresses; forwards each packet by its destination IP address; links the home network to the internet. A two-headed arrow joins each of the three devices to the router. On the right is a cloud labelled Internet, and a two-headed arrow joins the router and the cloud.",
+          "caption": "Every device on the home network reaches the internet through the router."
+        },
+        {
+          "type": "example",
+          "id": "ex-cafe-router",
+          "question": "A café gives its customers free Wi-Fi. Describe the role of the router in the café's network. [4]",
+          "steps": [
+            "Assigning addresses: the router assigns each customer's device an IP address when it joins.",
+            "Internet link: the router connects the café's local network to the internet.",
+            "Reading: for each packet, the router reads the destination IP address in the packet header.",
+            "Forwarding: the router forwards the packet to that device, or on towards its destination on the internet."
+          ],
+          "answer": "When a customer's phone joins the Wi-Fi, the router assigns it an IP address. The router connects the café's local network to the internet. When a packet arrives, the router reads the destination IP address in the packet header. It then forwards the packet to the right customer's device, or on towards its destination on the internet.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "assigns IP addresses to devices; connects local network to the internet; reads destination IP address in packet header; forwards packet to destination",
+            "requires": [
+              [
+                "assigns it an IP address",
+                "assigns an IP address"
+              ],
+              "to the internet",
+              "destination IP address",
+              "packet header",
+              "forwards"
+            ],
+            "forbids": [
+              "assigns a MAC address",
+              "assigns it a MAC address",
+              "source IP address"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-router-internet-fault",
+          "prompt": "At home, a laptop can still print on the printer and share files with a phone, but no device can load any web page. Which of the router's roles has most likely stopped working?",
+          "hint": "For each role, ask whether the things that still work would be possible without it.",
+          "options": [
+            {
+              "text": "connecting the home network to the internet",
+              "correct": true
+            },
+            {
+              "text": "assigning IP addresses to the home devices",
+              "correct": false
+            },
+            {
+              "text": "forwarding packets between the home devices",
+              "correct": false
+            },
+            {
+              "text": "giving each device's NIC its MAC address",
+              "correct": false
+            }
+          ],
+          "explain": "Printing and file sharing need IP addresses and packets forwarded inside the home, so those roles still work. Only the link out of the home network has failed. A router never gives out MAC addresses: they are set when each NIC is made.",
+          "verify": {
+            "kind": "choice",
+            "truth": "connecting the home network to the internet"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-router-reads-address",
+          "prompt": "A laptop on a home network requests a page from a web server on the internet. When the request's packets reach the router, which address does the router use to decide where to send each one?",
+          "hint": "Work out which device each address in the header belongs to, and where the packet is going.",
+          "options": [
+            {
+              "text": "the destination IP address, which is the web server's",
+              "correct": true
+            },
+            {
+              "text": "the source IP address, which is the laptop's",
+              "correct": false
+            },
+            {
+              "text": "the MAC address of the laptop's NIC",
+              "correct": false
+            }
+          ],
+          "explain": "The packets are going to the web server, so the router forwards them by the destination IP address. The laptop's IP address is the source: it tells the server where to send the reply. A MAC address identifies the laptop's NIC, not where the packet is heading.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the destination IP address, which is the web server's"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "MAC address: given to a NIC by the manufacturer when it is made, and identifies the device on a network. Usually 48 bits, written as six pairs of hexadecimal digits separated by colons or hyphens: the first three pairs are the manufacturer code, the last three the serial code."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IP address: allocated by the network to identify a device, so data can be sent to it. A static IP address does not change; a dynamic IP address is allocated each time the device connects, so it can change. The MAC address set in the NIC stays the same when the device moves network."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IPv4: 32 bits, four groups of denary numbers from 0 to 255, separated by full stops. IPv6: 128 bits, eight groups of four hexadecimal digits, separated by colons, giving far more addresses than IPv4."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A router reads the destination IP address in each packet header and forwards the packet towards that device. It can assign IP addresses to devices, and it connects a local network to the internet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Every device that joins a network needs a network interface card (NIC): it gives the wired or wireless connection, and sends and receives the data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling the address set by the manufacturer an IP address. The manufacturer sets the MAC address; the network allocates the IP address.",
+    "Saying an IP address is unique but a MAC address is not. Both identify one device on a network, and a MAC address is unique too. Name a real difference, such as who allocates it or whether it can change.",
+    "Saying the NIC or the manufacturer gives a device its IP address. The NIC holds the MAC address; IP addresses come from the network, often from the router.",
+    "Giving the same feature twice, such as writing both \"IPv4 has four parts\" and \"IPv4 uses four groups\". Each mark needs a different feature: the number of bits, the number of groups, the number system or the separator.",
+    "Dropping leading zeros when writing hexadecimal in binary, such as 0F as 1111. Each hexadecimal digit becomes exactly four bits, so 0F is 0000 1111."
+  ],
+  "examTips": [
+    "\"Describe\" the characteristics of IPv4 or IPv6 (Paper 1): give one different feature per mark: the length in bits, the number of groups, denary or hexadecimal, and full stops or colons.",
+    "\"Give\" differences between MAC and IP addresses (Paper 1): name both in each point, joined by \"whereas\". For example, the manufacturer sets a MAC address, whereas the network allocates an IP address.",
+    "\"Describe the role of a router\" (Paper 1): say it reads the destination IP address in the packet header and forwards the packet. Add that it can assign IP addresses and connects a local network to the internet.",
+    "\"Identify\" a component or device (Paper 1): the name is enough, such as NIC, MAC address or router."
+  ],
+  "readingMinutes": 28
+}

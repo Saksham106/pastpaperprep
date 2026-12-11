@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "2.2.2",
+  "slug": "check-digits-and-automatic-repeat-queries",
+  "title": "Check digits and automatic repeat queries",
+  "level": "0478",
+  "topic": 2,
+  "summary": "A [[check-digit|check digit]] is an extra digit, worked out from the rest of a number, that lets a computer spot a number typed or scanned wrongly. An [[automatic-repeat-query|automatic repeat query (ARQ)]] makes sure data sent across a network arrives without error: the receiver replies with [[acknowledgement|acknowledgements]], and the sender resends after a negative one or, when positive acknowledgements are used, after a [[timeout|timeout]]. Paper 1 asks you to describe both, and a question may give you a method to calculate a check digit.",
+  "goals": [
+    {
+      "text": "Describe how a check digit is calculated, recalculated and compared to detect errors when data is entered.",
+      "bullets": [
+        "2.2.2-1"
+      ]
+    },
+    {
+      "text": "Identify where check digits are used, including ISBNs and product barcodes.",
+      "bullets": [
+        "2.2.2-1"
+      ]
+    },
+    {
+      "text": "Calculate a check digit with a given method, and decide whether a typed number is accepted.",
+      "bullets": [
+        "2.2.2-1"
+      ]
+    },
+    {
+      "text": "Describe how ARQ uses positive and negative acknowledgements and a timeout to make sure data is received without error.",
+      "bullets": [
+        "2.2.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.1",
+    "2.2.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "check digit ISBN",
+    "barcode check digit calculation",
+    "automatic repeat request",
+    "ARQ acknowledgement and timeout",
+    "positive and negative acknowledgement",
+    "modulo 10 check digit"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-resend-one-packet",
+      "prompt": "A video is sent across a network as 40 [[packet|packets]]. Packet 17 is damaged on the way. What has to be sent again?",
+      "hint": "Think about why data is split into packets before it is sent.",
+      "options": [
+        {
+          "text": "packet 17",
+          "correct": true
+        },
+        {
+          "text": "packets 17 to 40",
+          "correct": false
+        },
+        {
+          "text": "all 40 packets",
+          "correct": false
+        },
+        {
+          "text": "nothing, as the receiver repairs packet 17",
+          "correct": false
+        }
+      ],
+      "explain": "Each packet travels and is checked on its own, so only the damaged one is sent again. Packets 18 to 40 may already have arrived safely, and resending the whole video wastes the point of splitting it. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "packet 17"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-even-parity",
+      "prompt": "Even parity is used. A byte arrives as $1101\\,0110$. Does the [[parity-check|parity check]] detect an error?",
+      "hint": "Count the 1s, then compare with the agreed parity.",
+      "options": [
+        {
+          "text": "error detected, because it has five 1s",
+          "correct": true
+        },
+        {
+          "text": "no error detected, because it has four 1s",
+          "correct": false
+        },
+        {
+          "text": "no error detected, because it has five 1s",
+          "correct": false
+        },
+        {
+          "text": "error detected, because it has four 1s",
+          "correct": false
+        }
+      ],
+      "explain": "The byte has five 1s. Five is odd, so even parity is broken and an error is detected. Reading five 1s as acceptable mixes up odd and even parity. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "error detected, because it has five 1s"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "check-digits",
+      "heading": "How a check digit detects errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop scanner can't read a crumpled barcode, so the assistant types the 13 digits instead. One slip of a finger would put the wrong item on the bill. A [[check-digit|check digit]] lets the computer catch that slip."
+        },
+        {
+          "type": "definition",
+          "term": "check digit",
+          "statement": "An extra digit at the end of a number, such as an ISBN or a barcode, that is calculated from the other digits using an algorithm. When the number is entered, the check digit is worked out again (recalculated) from the other digits and compared with the check digit typed or scanned, to detect errors in data entry.",
+          "plain": "A built-in test digit that shows when a number has been typed or scanned wrongly."
+        },
+        {
+          "type": "text",
+          "text": "The check digit is worked out once, when the number is first created, and printed as part of it. After that it travels with the number."
+        },
+        {
+          "type": "text",
+          "text": "1. The whole number, check digit included, is entered by typing or scanning."
+        },
+        {
+          "type": "text",
+          "text": "2. The computer takes the other digits and recalculates the check digit, using the same algorithm."
+        },
+        {
+          "type": "text",
+          "text": "3. It compares the recalculated digit with the check digit that was entered."
+        },
+        {
+          "type": "text",
+          "text": "4. If they match, no error is detected and the number is accepted. If they don't match, there is an error, so the number is rejected and must be entered again."
+        },
+        {
+          "type": "text",
+          "text": "This catches the slips people make at a keyboard or a scanner: a wrong digit, or two digits swapped round (a transposition error). It is a validation check, so you will meet it again in {{lesson:7.7}}."
+        },
+        {
+          "type": "text",
+          "text": "Where they are used. Check digits are used in many long ID numbers that are typed or scanned. The syllabus names two: International Standard Book Numbers (ISBNs), the 13-digit numbers that identify each edition and format of a book, and the barcodes on products. A book's ISBN is also printed as its barcode."
+        },
+        {
+          "type": "text",
+          "text": "A check digit checks data as it is entered. It doesn't check data sent across a network: [[parity-check|parity checks]], [[checksum|checksums]] and echo checks do that ({{lesson:2.2.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-isbn-check",
+          "question": "A bookshop's website asks customers to type the 13-digit ISBN of the book they want. Explain how the check digit in the ISBN is used to detect an error in the number typed. [4]",
+          "steps": [
+            "The check digit was calculated from the other 12 digits, using an algorithm, when the ISBN was created.",
+            "The website recalculates the check digit from the first 12 digits typed, using the same algorithm.",
+            "It compares the recalculated digit with the 13th digit typed.",
+            "A match means no error is detected; a mismatch means an error, so the customer is asked to type the ISBN again."
+          ],
+          "answer": "The check digit was calculated from the other 12 digits using an algorithm when the ISBN was created. When the customer types the ISBN, the website recalculates the check digit from the first 12 digits, using the same algorithm. It compares the recalculated digit with the check digit that was typed. If they match, no error is detected and the ISBN is accepted; a mismatch shows an error, so the customer is asked to re-enter it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "calculated from the other digits by an algorithm; recalculated on entry with the same algorithm; compared; match accepted, mismatch an error",
+            "requires": [
+              [
+                "calculated from the other 12 digits",
+                "calculated from the other digits"
+              ],
+              "recalculates",
+              "same algorithm",
+              "compares",
+              [
+                "mismatch",
+                "do not match",
+                "does not match"
+              ]
+            ],
+            "forbids": [
+              "parity",
+              "after transmission"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-error",
+          "prompt": "Every student ID number at a school ends with a check digit. Which of these errors can the check digit detect?",
+          "hint": "Ask when each error happens: while the number is entered, or while it is sent.",
+          "options": [
+            {
+              "text": "a teacher types two neighbouring digits of an ID the wrong way round",
+              "correct": true
+            },
+            {
+              "text": "interference flips one bit as an ID is sent to the school's server",
+              "correct": false
+            },
+            {
+              "text": "a packet holding an ID never reaches the school's server",
+              "correct": false
+            },
+            {
+              "text": "a teacher correctly types the ID of a different student",
+              "correct": false
+            }
+          ],
+          "explain": "A swap made while typing is a data-entry error, so the recalculated digit won't match. A flipped bit in transit is found by a parity check or checksum, and a lost packet by ARQ, later in this lesson. Another student's ID is a valid number, so its check digit matches and the mistake passes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a teacher types two neighbouring digits of an ID the wrong way round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculating",
+      "heading": "Calculating a check digit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A till checks a barcode in a fraction of a second. Here is the sum it does."
+        },
+        {
+          "type": "text",
+          "text": "The syllabus doesn't set one algorithm to learn, so follow the method a question describes. This one is used for 13-digit ISBNs and 13-digit product barcodes."
+        },
+        {
+          "type": "text",
+          "text": "1. Multiply the first 12 digits by 1, 3, 1, 3, … in turn, starting with 1 on the left."
+        },
+        {
+          "type": "text",
+          "text": "2. Add the 12 products."
+        },
+        {
+          "type": "text",
+          "text": "3. Find the remainder when the total is divided by 10."
+        },
+        {
+          "type": "text",
+          "text": "4. Subtract the remainder from 10 to get the check digit. If the remainder is 0, the check digit is 0, not 10."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-2-isbn-weights",
+          "alt": "Three rows of 13 cells. The top row, labelled digit, holds the first 12 digits of the ISBN, 9, 7, 8, 1, 9, 0, 6, 4, 3, 2, 5, 7, followed by a highlighted cell holding a question mark for the check digit. The middle row, labelled weight, holds 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3 under those digits and a dash under the question mark. The bottom row, labelled product, holds each digit times its weight: 9, 21, 8, 3, 9, 0, 6, 12, 3, 6, 5, 21, and a dash under the question mark.",
+          "caption": "Weighting the first 12 digits of the ISBN in the example below."
+        },
+        {
+          "type": "example",
+          "id": "ex-calc-isbn",
+          "question": "An ISBN begins 978-1-906432-57. Use the method above to calculate its check digit. [2]",
+          "steps": [
+            "Multiply the digits by 1 and 3 in turn, as in the figure: 9, 21, 8, 3, 9, 0, 6, 12, 3, 6, 5, 21.",
+            "Add the products: $9 + 21 + 8 + 3 + 9 + 0 + 6 + 12 + 3 + 6 + 5 + 21 = 103$.",
+            "Divide by 10: $103 \\div 10 = 10$ remainder 3.",
+            "Subtract the remainder from 10: $10 - 3 = 7$.",
+            "Check: $103 + 7 = 110$, a multiple of 10, so the full ISBN is 978-1-906432-57-7."
+          ],
+          "answer": "Check digit = 7",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Mod(10 - Mod(9*1 + 7*3 + 8*1 + 1*3 + 9*1 + 0*3 + 6*1 + 4*3 + 3*1 + 2*3 + 5*1 + 7*3, 10), 10)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "No check digit catches every error. With this method, one wrong digit is always caught. Swapping two neighbouring digits is caught too, unless they differ by 5, such as 2 and 7: then the remainder stays the same and the check digit still matches."
+        },
+        {
+          "type": "check",
+          "id": "check-barcode-digit",
+          "prompt": "A product barcode's first 12 digits are 6 2 0 8 3 9 1 7 4 5 2 7. Use the same method to calculate its check digit. Give a single digit.",
+          "hint": "Weight the digits 1, 3, 1, 3, … from the left, add the products, then use the remainder.",
+          "answer": {
+            "value": 0,
+            "tolerance": 0
+          },
+          "explain": "The products 6, 6, 0, 24, 3, 27, 1, 21, 4, 15, 2 and 21 add up to 130. The remainder of $130 \\div 10$ is 0, so the check digit is 0. Writing $10 - 0 = 10$ is the slip: a check digit is one digit. Starting the weights with 3 gives 86 and a wrong digit of 4.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Mod(10 - Mod(6*1 + 2*3 + 0*1 + 8*3 + 3*1 + 9*3 + 1*1 + 7*3 + 4*1 + 5*3 + 2*1 + 7*3, 10), 10)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-typed-isbn",
+          "prompt": "A teacher orders a class set of a novel and types its ISBN into a supplier's order form as 978-0-3524-8169-8. The form checks it with the method above. What happens?",
+          "hint": "Recalculate the check digit from the first 12 digits typed, then compare it with the last digit.",
+          "options": [
+            {
+              "text": "it calculates 6, which does not match the typed 8, so the ISBN is rejected",
+              "correct": true
+            },
+            {
+              "text": "it calculates 8, which matches the typed 8, so the ISBN is accepted",
+              "correct": false
+            },
+            {
+              "text": "it calculates 4, which does not match the typed 8, so the ISBN is rejected",
+              "correct": false
+            },
+            {
+              "text": "it calculates 6, which does not match, so it corrects the last digit to 6",
+              "correct": false
+            }
+          ],
+          "explain": "The products add up to 114, remainder 4, and $10 - 4 = 6$. That isn't the typed 8, so the number is rejected. Taking the remainder 4 as the check digit is one slip; adding the digits without weights gives 62 and a false match of 8. A check digit can't show which digit is wrong, so it never corrects the number.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it calculates 6, which does not match the typed 8, so the ISBN is rejected"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-digit",
+          "prompt": "A warehouse scanner can't read one digit of a parcel's barcode, which uses the method above. The rest reads 4 0 6 1 5 ? 2 8 7 3 0 9 2, check digit last. What is the missing digit? Give a single digit.",
+          "hint": "Weight every digit you can read, add the check digit with weight 1, then find the digit that makes the full total a multiple of 10.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "The readable data digits' products add up to 87, and the check digit makes 89. The missing digit has weight 3, and $89 + 3 \\times 7 = 110$ is the only multiple of 10 it can reach. Giving it weight 1 is the slip: $89 + 1 = 90$ makes 1 look right.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "Mod(7*Mod(-(4*1 + 0*3 + 6*1 + 1*3 + 5*1 + 2*1 + 8*3 + 7*1 + 3*3 + 0*1 + 9*3 + 2*1), 10), 10)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "arq",
+      "heading": "Automatic repeat query (ARQ)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You send a friend a voice note and ask if it came through. If they say it was garbled, or don't reply at all, you send it again. [[automatic-repeat-query|ARQ]] does the same with packets of data."
+        },
+        {
+          "type": "definition",
+          "term": "automatic repeat query (ARQ)",
+          "statement": "A method that makes sure data is received without error, using acknowledgements and a timeout. The receiver checks each packet and sends acknowledgements (positive, negative, or both kinds); the sender resends the packet after a negative acknowledgement, or, when positive acknowledgements are used, if none arrives before the timeout.",
+          "plain": "Keep resending until the data arrives without error."
+        },
+        {
+          "type": "definition",
+          "term": "acknowledgement",
+          "statement": "A message the receiver sends back to the sender about a packet: positive if the packet arrived without error, negative if an error was found.",
+          "plain": "The receiver's reply: got it, or send it again."
+        },
+        {
+          "type": "definition",
+          "term": "timeout",
+          "statement": "The set length of time the sender waits for an acknowledgement after sending a packet. With positive acknowledgements, none arriving within it means the packet is resent automatically; with negative acknowledgements only, none arriving means the packet is assumed received.",
+          "plain": "How long the sender waits for a reply."
+        },
+        {
+          "type": "text",
+          "text": "Mark schemes also accept the name automatic repeat request. ARQ doesn't find errors by itself: the receiver uses an error detection method, such as a parity check or a checksum ({{lesson:2.2.1}}). ARQ makes sure the data is sent again until it arrives correctly."
+        },
+        {
+          "type": "text",
+          "text": "With both positive and negative acknowledgements, ARQ works like this:"
+        },
+        {
+          "type": "text",
+          "text": "1. The sender sends a packet and starts a timer."
+        },
+        {
+          "type": "text",
+          "text": "2. The receiver checks the packet for errors."
+        },
+        {
+          "type": "text",
+          "text": "3. If there is no error, the receiver sends a positive [[acknowledgement|acknowledgement]], and the sender moves on to the next packet."
+        },
+        {
+          "type": "text",
+          "text": "4. If there is an error, the receiver sends a negative acknowledgement, and the sender resends the same packet."
+        },
+        {
+          "type": "text",
+          "text": "5. If no acknowledgement has come back by the end of the [[timeout|timeout]], the sender resends the packet, because without a positive acknowledgement the sender has no sign that the packet arrived safely. This repeats until a positive acknowledgement arrives, or until a set number of attempts has been made."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-2-arq-sender",
+          "alt": "Flowchart of the sender in ARQ. START leads down to a process box: Send packet, start timer. Next comes a decision diamond: Acknowledgement before timeout? Its No exit runs out to the left and back up into the left side of the Send packet box. Its Yes exit goes down to a second decision diamond: Positive acknowledgement? Its No exit runs out to the right and back up into the right side of the Send packet box. Its Yes exit goes down to a terminator: Next packet.",
+          "caption": "What the sender does with each packet in ARQ that uses both kinds of acknowledgement. Both No exits resend the same packet."
+        },
+        {
+          "type": "text",
+          "text": "A question may name one method. With positive acknowledgements only, the receiver replies only when a packet has no error; if nothing arrives before the timeout, the sender resends the packet. With negative acknowledgements only, the receiver replies only when it finds an error, and the sender resends at once; if the timeout passes in silence, the sender takes it that the packet got through without error and sends the next one. Describe the method the question names."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-arq",
+          "question": "A weather station on a hilltop sends its readings to a server over a radio link that uses ARQ with positive and negative acknowledgements. Describe how ARQ makes sure the readings are received without error. [5]",
+          "steps": [
+            "The station sends a packet and starts a timer.",
+            "The server checks the packet for errors.",
+            "No error: the server sends a positive acknowledgement and the station sends the next packet.",
+            "Error found: the server sends a negative acknowledgement and the station resends the packet.",
+            "No acknowledgement before the timeout: the station resends the packet automatically.",
+            "This repeats until a positive acknowledgement is received."
+          ],
+          "answer": "The weather station sends a packet of readings and starts a timer. The server checks the packet for errors, for example with a checksum. If there is no error, the server sends a positive acknowledgement, and the station sends the next packet. If an error is found, the server sends a negative acknowledgement, and the station resends the same packet. If no acknowledgement has come back by the end of the timeout, the station resends the packet automatically. This repeats until a positive acknowledgement is received.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "send and start timer; receiver checks; positive acknowledgement, next packet; negative acknowledgement, resend; no acknowledgement before timeout, resend",
+            "requires": [
+              "starts a timer",
+              "checks the packet",
+              "positive acknowledgement",
+              "negative acknowledgement",
+              "resends",
+              "timeout"
+            ],
+            "forbids": [
+              "server resends",
+              "check digit"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-timeout",
+          "question": "A network uses ARQ with positive and negative acknowledgements. Explain why it needs a timeout as well as negative acknowledgements. [2]",
+          "steps": [
+            "A packet lost on the way never reaches the receiver, so no acknowledgement of any kind is sent.",
+            "The timeout stops the sender waiting for ever: when it runs out, the packet is resent automatically."
+          ],
+          "answer": "If a packet is lost on the way, the receiver never gets it, so it cannot send any acknowledgement, not even a negative one. Without a timeout the sender would wait for ever; when the timeout runs out, the sender resends the packet automatically.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a lost packet gets no acknowledgement; the timeout makes the sender resend instead of waiting for ever",
+            "requires": [
+              "lost",
+              [
+                "cannot send any acknowledgement",
+                "no acknowledgement"
+              ],
+              [
+                "wait for ever",
+                "wait forever"
+              ],
+              "resends"
+            ],
+            "forbids": [
+              "receiver resends"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lost-ack",
+          "prompt": "A games console sends a packet over Wi-Fi using ARQ with positive and negative acknowledgements. The packet arrives with no error, but the receiver's positive acknowledgement is lost on the way back. What does the console do next?",
+          "hint": "Think about what the sender can see, and what it is waiting for.",
+          "options": [
+            {
+              "text": "it resends the packet when the timeout runs out",
+              "correct": true
+            },
+            {
+              "text": "it sends the next packet, because the packet arrived safely",
+              "correct": false
+            },
+            {
+              "text": "it keeps waiting until a negative acknowledgement arrives",
+              "correct": false
+            },
+            {
+              "text": "it compares the packet with a copy the receiver sends back",
+              "correct": false
+            }
+          ],
+          "explain": "With positive acknowledgements, the sender only knows a packet arrived when an acknowledgement reaches it. None does, so the timeout runs out and the packet is resent. Choosing \"the next packet\" assumes the sender can see the safe arrival. Comparing a copy sent back is an echo check, not ARQ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it resends the packet when the timeout runs out"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nak-only",
+          "prompt": "A drone sends photos to a phone using ARQ with negative acknowledgements only. The phone finds an error in a packet, but its negative acknowledgement is lost on the way back. The drone's timeout runs out. What does the drone do next?",
+          "hint": "Think about what the drone receives, and what that means in this method.",
+          "options": [
+            {
+              "text": "it sends the next packet without resending the damaged one",
+              "correct": true
+            },
+            {
+              "text": "it resends the packet, because no acknowledgement arrived",
+              "correct": false
+            },
+            {
+              "text": "it keeps waiting until a positive acknowledgement arrives",
+              "correct": false
+            },
+            {
+              "text": "it sends a negative acknowledgement to the phone",
+              "correct": false
+            }
+          ],
+          "explain": "The drone receives nothing, and with negative acknowledgements only, silence until the timeout means the packet arrived, so the damaged packet is never resent. Resending on silence is the rule for positive acknowledgements. This method never sends positive ones, and only the receiver sends acknowledgements.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it sends the next packet without resending the damaged one"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-arq-count",
+          "prompt": "A smart meter sends 6 packets to an energy company using ARQ with positive and negative acknowledgements. Packet 2 arrives with an error, which the receiver detects; its resend arrives safely. Packet 4 is lost, and so is its first resend; its second resend arrives safely. Every other packet arrives without error first time. How many transmissions of packets does the meter make in total? Give a whole number.",
+          "hint": "Count the first send of every packet, then add each resend and what triggered it.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "There are 6 first sends. Packet 2 gets a negative acknowledgement and is resent once. Packet 4 gets no acknowledgement twice, so the timeout makes the meter resend it twice. $6 + 1 + 2 = 9$. Counting only one resend for packet 4 gives 8.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6 + 1 + 2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Check digit: calculated from the other digits of a number with an algorithm and added to it. When the number is typed or scanned, the check digit is recalculated with the same algorithm and compared: a mismatch means a data-entry error, such as a wrong digit or two digits swapped."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "ARQ: the sender sends a packet and starts a timer; the receiver checks it. A negative acknowledgement means the packet is resent. If no acknowledgement has come back by the end of the timeout, the sender resends when positive acknowledgements are used; with negative acknowledgements only, it assumes the packet arrived. Describe the method the question names."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "13-digit ISBN or barcode check digit: multiply the first 12 digits by 1, 3, 1, 3, … from the left and add; the check digit is 10 minus the remainder after dividing by 10, or 0 if the remainder is 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Check digits are used in ISBNs and product barcodes, and check data when it is entered. Parity checks, checksums and echo checks find errors after transmission; ARQ uses an error detection method, such as a parity check or checksum, and has the data resent."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a check digit a check on data sent across a network. It checks a number when it is typed or scanned; parity checks, checksums and echo checks look for errors after transmission.",
+    "Writing only that the check digit is \"checked\". Say that it is recalculated from the other digits with the same algorithm and compared with the digit entered.",
+    "Giving 10 as the check digit in the 13-digit ISBN or barcode method. Its check digit is a single digit: when the remainder is 0, the check digit is 0.",
+    "Describing only the parity check or checksum in an ARQ answer. The acknowledgements, the timer and the timeout are ARQ, and they earn most of the marks.",
+    "Saying the receiver resends the data. The receiver checks the packet and sends acknowledgements; only the sender resends.",
+    "Thinking a matching check digit proves the number is the right one. Another valid number, such as a different book's ISBN, passes too."
+  ],
+  "examTips": [
+    "\"Explain\" how a check digit detects errors (Paper 1): give the steps in order, one per sentence: calculated from the other digits with an algorithm, recalculated after entry with the same algorithm, compared, then what a match and a mismatch mean.",
+    "\"Describe\" ARQ (Paper 1): describe the method the question names (positive, negative, or both kinds of acknowledgement): the timer, the acknowledgements, what no acknowledgement before the timeout means in that method, and who resends. If the question names the error detection method, say the receiver uses it to check each packet.",
+    "\"Calculate\" or \"Demonstrate\" a check digit (Paper 1): use exactly the method the question gives. Write the products and the total, then the final digit, so the working can earn marks even after a slip."
+  ],
+  "readingMinutes": 25
+}

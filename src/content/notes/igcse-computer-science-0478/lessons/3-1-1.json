@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.1.1",
+  "slug": "cpu-and-fetch-decode-execute-cycle",
+  "title": "The CPU and the fetch–decode–execute cycle",
+  "level": "0478",
+  "topic": 3,
+  "summary": "The [[cpu|CPU]] processes instructions and data so that results can be output. It runs every program with the [[fetch-decode-execute-cycle|fetch–decode–execute (FDE) cycle]], using five [[register|registers]] to hold addresses, instructions and data, and three buses to talk to RAM. Paper 1 asks you to name these parts and describe each step.",
+  "goals": [
+    {
+      "text": "State the role of the CPU in a computer, and what a [[microprocessor|microprocessor]] is.",
+      "bullets": [
+        "3.1.1-1"
+      ]
+    },
+    {
+      "text": "Describe what the ALU and the CU do in a computer with a [[von-neumann-architecture|Von Neumann architecture]].",
+      "bullets": [
+        "3.1.1-2"
+      ]
+    },
+    {
+      "text": "State what each register holds: PC, MAR, MDR, CIR and ACC.",
+      "bullets": [
+        "3.1.1-2"
+      ]
+    },
+    {
+      "text": "Describe what the address, data and [[control-bus|control buses]] carry, and in which direction.",
+      "bullets": [
+        "3.1.1-2"
+      ]
+    },
+    {
+      "text": "Describe the fetch, decode and execute stages, naming the register, bus or unit used at each step.",
+      "bullets": [
+        "3.1.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "fetch decode execute cycle",
+    "FDE cycle",
+    "CPU registers PC MAR MDR CIR ACC",
+    "address bus data bus control bus",
+    "Von Neumann architecture",
+    "what does the ALU do"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-processing",
+      "prompt": "You type a sum into a calculator app, and the screen shows the answer. Which part of this is processing?",
+      "hint": "Sort each part into input, processing, output or storage.",
+      "options": [
+        {
+          "text": "working out the answer",
+          "correct": true
+        },
+        {
+          "text": "typing the sum on the keypad",
+          "correct": false
+        },
+        {
+          "text": "showing the answer on the screen",
+          "correct": false
+        },
+        {
+          "text": "keeping the app saved for next time",
+          "correct": false
+        }
+      ],
+      "explain": "Processing turns the input into a result. Typing is input, the screen is output, and keeping the app is storage.",
+      "verify": {
+        "kind": "choice",
+        "truth": "working out the answer"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-memory-address",
+      "prompt": "Every location in a computer's memory has its own number, so that the right one can be found. What is this number called?",
+      "hint": "Think of how a letter finds the right house.",
+      "options": [
+        {
+          "text": "its address",
+          "correct": true
+        },
+        {
+          "text": "its data",
+          "correct": false
+        },
+        {
+          "text": "its instruction",
+          "correct": false
+        }
+      ],
+      "explain": "Like a house number, an address says where something is stored. The data or instruction is what is stored there.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its address"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cpu-units",
+      "heading": "The CPU, the ALU and the CU",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school kitchen takes in ingredients and recipe cards, works through each card step by step, and sends out meals. A computer's [[cpu|CPU]] does the same job with data and instructions."
+        },
+        {
+          "type": "definition",
+          "term": "central processing unit (CPU)",
+          "statement": "The part of the computer that processes the instructions and data it is given, so that the results can be output. It does this by carrying out the fetch–decode–execute cycle again and again.",
+          "plain": "The part of the computer that actually runs programs."
+        },
+        {
+          "type": "text",
+          "text": "Input devices send data in, the CPU processes it, and output devices show the results. Programs and files are not kept in the CPU: they are held in RAM and secondary storage, outside it ({{lesson:3.3.1}}). The CPU's small cache keeps only copies of the parts used most ({{lesson:3.1.2}})."
+        },
+        {
+          "type": "definition",
+          "term": "microprocessor",
+          "statement": "An integrated circuit, made as one single chip, that can do the work of a CPU.",
+          "plain": "A whole processor on one chip."
+        },
+        {
+          "type": "text",
+          "text": "The CPU in a laptop or a phone is a [[microprocessor|microprocessor]]. Smaller microprocessors also control devices such as washing machines and traffic lights."
+        },
+        {
+          "type": "definition",
+          "term": "Von Neumann architecture",
+          "statement": "A computer design in which program instructions and data are stored together in the same main memory, and the CPU fetches and executes the instructions one at a time, in order.",
+          "plain": "One memory holds both the program and its data."
+        },
+        {
+          "type": "text",
+          "text": "For a CPU with a [[von-neumann-architecture|Von Neumann architecture]], the syllabus names two units, five registers and three buses. The two units are the [[alu|arithmetic logic unit (ALU)]] and the [[control-unit|control unit (CU)]]."
+        },
+        {
+          "type": "definition",
+          "term": "arithmetic logic unit (ALU)",
+          "statement": "The part of the CPU that carries out arithmetic calculations, such as adding and subtracting, and logic operations, such as comparing two values.",
+          "plain": "The CPU's calculator and comparer."
+        },
+        {
+          "type": "definition",
+          "term": "control unit (CU)",
+          "statement": "The part of the CPU that decodes each instruction and sends control signals to the other components, so that data and instructions move to the right place at the right time.",
+          "plain": "The CPU's manager. It does no calculating itself."
+        },
+        {
+          "type": "text",
+          "text": "The two units work as a team. The CU decodes an instruction such as \"add these two numbers\" and signals the ALU to carry it out. The ALU's result goes into a register called the accumulator."
+        },
+        {
+          "type": "example",
+          "id": "ex-cpu-not-storage",
+          "question": "A student writes: \"The CPU is where my computer keeps all my files and programs.\" Explain why this is wrong, and describe the role of the CPU. [3]",
+          "steps": [
+            "Correct the claim first: say where files and programs are really kept.",
+            "Then give the CPU's role, and how it carries out that role."
+          ],
+          "answer": "Files and programs are kept in secondary storage, and the programs in use are copied into RAM, which is outside the CPU. The CPU processes the instructions and data that are input, so that the results can be output. It does this by fetching, decoding and executing one instruction after another.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "files in secondary storage and programs in use in RAM, outside the CPU; CPU processes instructions and data so results can be output; by fetching, decoding and executing instructions",
+            "requires": [
+              "secondary storage",
+              "RAM",
+              "outside the CPU",
+              [
+                "processes the instructions",
+                "processes instructions"
+              ],
+              "fetching, decoding and executing"
+            ],
+            "forbids": [
+              "CPU stores the files",
+              "CPU stores files",
+              "CPU keeps the files"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-von-neumann-memory",
+          "prompt": "A computer with a Von Neumann architecture runs a game. The CPU needs the game's next instruction and the player's current score. Where are both of these held before the CPU fetches them?",
+          "hint": "Use the definition of a Von Neumann architecture, then think about where a program in use is kept.",
+          "options": [
+            {
+              "text": "the instruction in RAM, and the score in RAM",
+              "correct": true
+            },
+            {
+              "text": "the instruction in secondary storage, and the score in secondary storage",
+              "correct": false
+            },
+            {
+              "text": "the instruction in the CU, and the score in RAM",
+              "correct": false
+            },
+            {
+              "text": "the instruction in RAM, and the score in the ALU",
+              "correct": false
+            }
+          ],
+          "explain": "In a Von Neumann design, instructions and data share one main memory, so both are fetched from RAM. Secondary storage keeps the saved game, but the CPU never fetches from it directly: a program in use is first copied into RAM. The ALU and CU work on values they are given; they don't keep them between instructions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the instruction in RAM, and the score in RAM"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alu-or-cu",
+          "prompt": "A fitness app adds today's steps to a weekly total, then tests whether the total is above the weekly goal. Which component carries out the addition and the test?",
+          "hint": "Decide what kind of operation each one is, then which unit does that kind of work.",
+          "options": [
+            {
+              "text": "the arithmetic logic unit (ALU)",
+              "correct": true
+            },
+            {
+              "text": "the control unit (CU)",
+              "correct": false
+            },
+            {
+              "text": "the accumulator (ACC)",
+              "correct": false
+            },
+            {
+              "text": "the current instruction register (CIR)",
+              "correct": false
+            }
+          ],
+          "explain": "Adding is arithmetic and comparing is logic, so the ALU does both. The CU only tells it to: it makes no calculation itself. The ACC holds the result, and the CIR holds the instruction.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the arithmetic logic unit (ALU)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registers-buses",
+      "heading": "Registers and buses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A delivery driver keeps a few things to hand: the next stop, the address of this stop and the parcel for it. The CPU keeps working notes like these in tiny stores inside itself."
+        },
+        {
+          "type": "definition",
+          "term": "register",
+          "statement": "A very small, very fast storage location inside the CPU that holds one item it is using: an address, an instruction or a piece of data.",
+          "plain": "The CPU's scratch pad."
+        },
+        {
+          "type": "text",
+          "text": "You need to know five [[register|registers]]. Two of them, the PC and the MAR, hold addresses. The other three hold instructions or data."
+        },
+        {
+          "type": "text",
+          "text": "[[program-counter|Program counter (PC)]]. Tracks the CPU's place in the program by storing the next instruction's address. Every fetch increments it, so it then points to the instruction after."
+        },
+        {
+          "type": "text",
+          "text": "[[memory-address-register|Memory address register (MAR)]]. Before any memory read or write, the address of the location to use is placed here."
+        },
+        {
+          "type": "text",
+          "text": "[[memory-data-register|Memory data register (MDR)]]. Everything passing between the CPU and memory goes through here: an instruction or data just read from memory, or data waiting to be written to it."
+        },
+        {
+          "type": "text",
+          "text": "[[current-instruction-register|Current instruction register (CIR)]]. Once an instruction is copied in from the MDR, it stays here while the CU decodes and executes it."
+        },
+        {
+          "type": "text",
+          "text": "[[accumulator|Accumulator (ACC)]]. Holds the results of calculations carried out by the ALU, including results part-way through a longer calculation."
+        },
+        {
+          "type": "text",
+          "text": "Exam diagrams draw the CIR inside the CU and the ACC inside the ALU, because those are the units that use them. The figure below does the same."
+        },
+        {
+          "type": "text",
+          "text": "A bus is a set of parallel wires that carries one kind of signal between the CPU, memory and other devices. There are three."
+        },
+        {
+          "type": "text",
+          "text": "[[address-bus|Address bus]]. Carries memory addresses from the CPU, starting at the MAR, to memory. It is one-directional, because only the CPU chooses addresses."
+        },
+        {
+          "type": "text",
+          "text": "[[data-bus|Data bus]]. Carries data and instructions between the CPU's MDR and memory or input/output devices. It is bidirectional: into the CPU when reading, out of it when writing."
+        },
+        {
+          "type": "text",
+          "text": "[[control-bus|Control bus]]. Carries control signals, such as read, write and clock signals, between the CU and the other components. It is bidirectional."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-1-cpu-buses",
+          "alt": "Block diagram of a CPU connected to RAM. A dashed frame labelled CPU holds the program counter (PC) and the memory address register (MAR) along the top, the memory data register (MDR) below the MAR, and two smaller dashed frames. The frame labelled control unit (CU) holds the current instruction register (CIR) and, below it, a box labelled Decodes; sends control signals. The frame labelled arithmetic logic unit (ALU) holds a box labelled Calculations and comparisons and, to its right, the accumulator (ACC). Inside the CPU, an arrow points right from the PC to the MAR, an arrow points left from the MDR to the CIR, an arrow points down from the CIR to the Decodes box, an arrow points up and right from the Decodes box to the Calculations box, a two-headed arrow joins the Calculations box and the ACC, and a two-headed arrow joins the MDR and the ACC below it. Outside the CPU frame, on the right, is a box labelled RAM. Three buses join the CPU to RAM: the address bus, a one-way arrow from the MAR right and down into the top of RAM; the data bus, a two-headed arrow straight across between the MDR and RAM; and the control bus, a two-headed arrow from the Decodes box right and up into the bottom of RAM.",
+          "caption": "Learn this layout: the CIR inside the CU, the ACC inside the ALU, and the three buses as the only links between the CPU and RAM."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-address-data-bus",
+          "question": "Compare the address bus and the data bus. [4]",
+          "steps": [
+            "Make each point about both buses, joined by \"whereas\".",
+            "Cover what each carries, its direction, the register it connects to, and what it carries during a fetch."
+          ],
+          "answer": "The address bus carries memory addresses, whereas the data bus carries data and instructions. The address bus is one-directional, from the CPU to memory, whereas the data bus is bidirectional, into and out of the CPU. The address bus takes its address from the MAR, whereas the data bus delivers to and from the MDR. During a fetch, the address bus carries the location of the instruction, whereas the data bus carries the instruction itself.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "address bus: addresses, one-directional, from the MAR; data bus: data and instructions, bidirectional, to and from the MDR",
+            "requires": [
+              "carries memory addresses",
+              "data and instructions",
+              "one-directional",
+              "bidirectional",
+              "MAR",
+              "MDR",
+              "whereas"
+            ],
+            "forbids": [
+              "address bus is bidirectional",
+              "data bus is one-directional",
+              "address bus carries the instruction"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-register-holds-code",
+          "prompt": "During a fetch, a register holds $0110\\,1101$, the binary code of an instruction that has just arrived from RAM. It has not been copied anywhere else yet. Which register holds it?",
+          "hint": "Trace the route an instruction takes from RAM into the CPU.",
+          "options": [
+            {
+              "text": "the memory data register (MDR)",
+              "correct": true
+            },
+            {
+              "text": "the current instruction register (CIR)",
+              "correct": false
+            },
+            {
+              "text": "the memory address register (MAR)",
+              "correct": false
+            },
+            {
+              "text": "the program counter (PC)",
+              "correct": false
+            }
+          ],
+          "explain": "Everything read from RAM arrives in the MDR first. It is copied to the CIR only in the next step, so the CIR is one step too soon. The MAR and the PC hold addresses, not instructions.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the memory data register (MDR)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-write-signal",
+          "prompt": "The CPU puts a value on the data bus to be saved in RAM. How does RAM know that it must store this value, not send a value back?",
+          "hint": "Each bus carries one kind of thing: addresses, data or signals.",
+          "options": [
+            {
+              "text": "a write signal sent on the control bus",
+              "correct": true
+            },
+            {
+              "text": "a read signal sent on the control bus",
+              "correct": false
+            },
+            {
+              "text": "the address sent on the address bus",
+              "correct": false
+            }
+          ],
+          "explain": "Read and write are control signals, so the CU sends a write signal on the control bus. The address only says where; it doesn't say whether to read or to write.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a write signal sent on the control bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fde-cycle",
+      "heading": "The fetch–decode–execute cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Following a recipe is a loop: find the next step, read it, work out what it means, do it, then move on. The CPU runs every program with the same loop, over and over, very fast."
+        },
+        {
+          "type": "definition",
+          "term": "fetch–decode–execute (FDE) cycle",
+          "statement": "The process the CPU repeats to run a program: the next instruction is fetched from RAM, the CU decodes it, and the instruction is executed. Then the cycle starts again with the next instruction.",
+          "plain": "Get it, work out what it means, do it, repeat."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-1-fde-cycle",
+          "alt": "Cycle diagram with three rounded boxes joined by arrows in a loop. Box 1, Fetch: the PC's address goes to the MAR, and the instruction comes from RAM to the MDR, then the CIR. An arrow points right to box 2, Decode: the CU decodes the instruction in the CIR. An arrow points down and left to box 3, Execute: the CU signals the ALU and other parts to carry out the instruction. An arrow labelled PC holds the next address points up and left from Execute back to Fetch.",
+          "caption": "Each stage uses particular registers, buses and units."
+        },
+        {
+          "type": "text",
+          "text": "Fetch. 1. The address of the next instruction, kept in the PC, is copied into the MAR."
+        },
+        {
+          "type": "text",
+          "text": "2. The PC is incremented, so it now holds the address of the instruction after this one."
+        },
+        {
+          "type": "text",
+          "text": "3. The address is sent from the MAR along the address bus to RAM. The CU sends a read signal along the control bus."
+        },
+        {
+          "type": "text",
+          "text": "4. The instruction stored at that address is sent along the data bus to the MDR."
+        },
+        {
+          "type": "text",
+          "text": "5. The instruction is copied from the MDR into the CIR. Mark schemes have given credit for this step in fetch answers and in decode answers, so include it in either."
+        },
+        {
+          "type": "text",
+          "text": "Decode. The CU decodes the instruction in the CIR, using the [[instruction-set|instruction set]] ({{lesson:3.1.2}}). It splits the instruction into its [[opcode|opcode]], the operation to carry out, and its [[operand|operand]], the data or the address of the data to use."
+        },
+        {
+          "type": "text",
+          "text": "Execute. The CU sends control signals to the components that carry out the instruction. If data is needed from RAM, its address goes to the MAR and the data comes back along the data bus to the MDR. A calculation or comparison is done by the ALU, and a calculated result is held in the ACC."
+        },
+        {
+          "type": "text",
+          "text": "Then the [[fetch-decode-execute-cycle|FDE cycle]] starts again, fetching from the address now in the PC."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-fetch-64",
+          "question": "A music app's next instruction is stored at address 64 in RAM. Describe how this instruction is fetched into the CPU, naming each register and bus used. [5]",
+          "steps": [
+            "Start where the address is held, then follow the address out to RAM.",
+            "Follow the instruction back in, register by register.",
+            "Don't leave out what happens to the PC."
+          ],
+          "answer": "The address of the next instruction, 64, is in the PC and is copied into the MAR. The PC is incremented, so it now holds 65. The address is sent from the MAR along the address bus to RAM, and the CU sends a read signal along the control bus. The instruction stored at address 64 is sent along the data bus to the MDR. The instruction is then copied from the MDR into the CIR.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "PC address 64 copied to MAR; PC incremented to 65; address bus to RAM with read signal on control bus; instruction on data bus to MDR; copied to CIR",
+            "requires": [
+              "copied into the MAR",
+              "incremented",
+              "address bus",
+              "control bus",
+              "data bus to the MDR",
+              "into the CIR"
+            ],
+            "forbids": [
+              "PC holds the next instruction",
+              "address bus to the MDR",
+              "straight into the CIR"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Here is a made-up CPU inside a car park's barrier. Each instruction fills one memory address, so the PC goes up by 1 at each fetch. The instructions are shown in words, but in RAM each is binary [[machine-code|machine code]]: some bits are the opcode and the rest the operand."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l} \\text{Address} & \\text{Contents} \\\\ \\hline 120 & \\text{LOAD 150} \\\\ 121 & \\text{SUB 151} \\\\ 122 & \\text{STORE 150} \\\\ \\vdots & \\\\ 150 & 35 \\\\ 151 & 8 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "LOAD 150 copies the value at address 150 into the ACC. SUB 151 subtracts the value at address 151 from the ACC. STORE 150 copies the ACC back into address 150. Address 150 holds the number of free spaces, and 151 the number of cars that have just come in."
+        },
+        {
+          "type": "text",
+          "text": "The PC starts at 120. The table shows each register when it changes while LOAD 150 is fetched and executed. Steps 1 to 4 are the fetch. The decode changes no register: the CU finds opcode LOAD and operand 150. Steps 5 to 7 are the execute."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c|c|c} \\text{Step} & \\text{PC} & \\text{MAR} & \\text{MDR} & \\text{CIR} & \\text{ACC} \\\\ \\hline \\text{start} & 120 & & & & \\\\ 1 & & 120 & & & \\\\ 2 & 121 & & & & \\\\ 3 & & & \\text{LOAD 150} & & \\\\ 4 & & & & \\text{LOAD 150} & \\\\ 5 & & 150 & & & \\\\ 6 & & & 35 & & \\\\ 7 & & & & & 35 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-pc-after-sub-fetch",
+          "prompt": "Carry the trace on to the second instruction, SUB 151. When its fetch has finished, what address does the PC hold? Give the address in denary.",
+          "hint": "Look at what happens to the PC during every fetch.",
+          "answer": {
+            "value": 122,
+            "tolerance": 0
+          },
+          "explain": "SUB 151 is fetched from address 121, and the PC is incremented to 122, the address of STORE 150. An answer of 121 is the address of the instruction just fetched, not the next one.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "121 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-acc-after-sub",
+          "prompt": "Keep going. When SUB 151 has finished executing, what value does the ACC hold? Give it as a whole number in denary.",
+          "hint": "What did LOAD 150 leave in the ACC, and what is stored at the operand's address?",
+          "answer": {
+            "value": 27,
+            "tolerance": 0
+          },
+          "explain": "LOAD 150 left 35 in the ACC. SUB 151 brings 8 from address 151 into the MDR, and the ALU subtracts it: 35 − 8 = 27. Subtracting the operand itself (35 − 151 = −116) mixes up an address with the value stored there.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "35 - 8",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-store-write",
+          "prompt": "Finish the car park program. STORE 150 has been fetched and decoded, and the CPU is about to write to RAM. At that moment, what do the MAR and the MDR hold?",
+          "hint": "Decide what STORE 150 writes and where it writes it, then which register holds each.",
+          "options": [
+            {
+              "text": "the MAR holds 150 and the MDR holds 27",
+              "correct": true
+            },
+            {
+              "text": "the MAR holds 150 and the MDR holds 35",
+              "correct": false
+            },
+            {
+              "text": "the MAR holds 27 and the MDR holds 150",
+              "correct": false
+            },
+            {
+              "text": "the MAR holds 123 and the MDR holds 27",
+              "correct": false
+            }
+          ],
+          "explain": "STORE 150 copies the ACC, now 27, to address 150. The address goes in the MAR and the value to be written in the MDR; the CU sends a write signal, and the data bus carries 27 to RAM. 35 treats the MDR as holding what was read from address 150, but here it holds data about to be written. 123 is the PC, the next instruction's address.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the MAR holds 150 and the MDR holds 27"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-decode-execute-add",
+          "question": "A different program has the instruction ADD 47 in the CIR. Address 47 in RAM holds a number. Describe what happens in the decode and execute stages for this instruction. [6]",
+          "steps": [
+            "Decode: who decodes, using what, and into which two parts.",
+            "Execute: follow the operand's address out and the number back in, then say which unit adds and where the result goes."
+          ],
+          "answer": "The CU decodes the instruction in the CIR using the instruction set. It splits the instruction into the opcode, ADD, and the operand, 47, which is the address of the data. In the execute stage, 47 is copied into the MAR and sent along the address bus to RAM. The number stored at address 47 is sent along the data bus to the MDR. The CU sends control signals to the ALU, which adds the number in the MDR to the value in the ACC. The result is stored in the ACC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CU decodes using the instruction set into opcode ADD and operand 47; 47 to MAR and address bus; number on data bus to MDR; ALU adds to ACC; result in ACC",
+            "requires": [
+              "CU decodes",
+              "instruction set",
+              "opcode",
+              "operand",
+              "copied into the MAR",
+              "data bus to the MDR",
+              "ALU",
+              "stored in the ACC"
+            ],
+            "forbids": [
+              "ALU decodes",
+              "address bus to the MDR"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-stage-from-registers",
+          "prompt": "Part-way through the car park program, the PC holds 122, the MAR holds 151 and the MDR holds 8. Which instruction is the CPU working on, and in which stage?",
+          "hint": "For each option, work out what the PC, MAR and MDR would hold at that point in the trace, then match all three values.",
+          "options": [
+            {
+              "text": "SUB 151, in its execute stage",
+              "correct": true
+            },
+            {
+              "text": "STORE 150, in its execute stage",
+              "correct": false
+            },
+            {
+              "text": "SUB 151, in its fetch stage",
+              "correct": false
+            },
+            {
+              "text": "LOAD 150, in its execute stage",
+              "correct": false
+            }
+          ],
+          "explain": "The MDR holds 8, the data at address 151, so SUB 151 is being executed. STORE 150 comes from reading the PC as the current instruction's address: 122 is the next one. In SUB's fetch, the MDR would hold the instruction itself.",
+          "verify": {
+            "kind": "choice",
+            "truth": "SUB 151, in its execute stage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fetch: the PC's address is copied to the MAR and the PC is incremented. The address goes on the address bus to RAM, with a read signal on the control bus. The instruction comes back on the data bus to the MDR and is copied to the CIR."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Registers: PC, the address of the next instruction; MAR, the address of the location being read or written; MDR, an instruction or data just read from memory, or data waiting to be written to it; CIR, the instruction being decoded and executed; ACC, the results of ALU calculations."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Buses: the address bus carries addresses from the CPU to memory, in one direction only; the data bus carries data and instructions in both directions; the control bus carries control signals such as read, write and clock, in both directions."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Decode: the CU splits the instruction in the CIR into opcode and operand, and looks up the opcode in the instruction set. Execute: the CU sends control signals, and the ALU does any calculation or comparison; a calculated result is held in the ACC."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The CPU processes instructions and data so that results can be output. In a Von Neumann architecture, instructions and data share one main memory and instructions are executed one at a time. A microprocessor is a whole processor made as one integrated-circuit chip."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the PC holds the next instruction. What the PC stores is an address, the location of the next instruction; the instruction itself goes to the MDR and then the CIR.",
+    "Saying the address bus carries the instruction. The address bus carries only addresses; instructions and data travel on the data bus.",
+    "Sending the instruction from RAM straight into the CIR. It arrives in the MDR first, then is copied to the CIR.",
+    "Matching \"temporary storage between the CPU and memory\" to the PC or the MAR. That describes the MDR, which holds whatever is passing between them.",
+    "Naming RAM, ROM or the hard disk drive as parts of the CPU. They are separate components, joined to the CPU by buses."
+  ],
+  "examTips": [
+    "\"Describe\" the fetch stage (Paper 1): write one action per sentence, in order, and name the register or bus in each: PC, MAR, address bus, data bus, MDR, CIR. Say that the PC is incremented.",
+    "\"Complete\" a fetch paragraph (Paper 1): a June 2024 paragraph says the PC's address is sent to the MAR \"using the address bus\". The gap is still the MAR, and the instruction still comes back on the data bus to the MDR.",
+    "\"Identify\" or \"Give\" registers: read what the question already names. If it gives the MAR and the MDR, answer with others, such as the PC and the CIR.",
+    "\"State the role of the CPU\" (Paper 1): it processes instructions and data so that results can be output. A list of its parts, or of where files are stored, does not answer it.",
+    "\"Complete\" a CPU diagram: in a late-2025 Paper 1 question, marks went to drawing the CIR inside the CU and the ACC inside the ALU, each labelled with what it stores."
+  ],
+  "readingMinutes": 26
+}

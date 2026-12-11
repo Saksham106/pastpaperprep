@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Describe the difference between the internet and the world wide web' or 'define the world wide web' → one sentence for each: the internet is the infrastructure, the connected networks with their cables, routers and wireless links that carry data; the world wide web is the collection of websites and web pages, stored on web servers, that are reached using the internet. In a scenario, broken hardware affects the internet, and a page added or deleted affects the web. The web pages are kept on web servers, never in the internet's cables or at the ISP ({{lesson:5.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State what is meant by a URL' or 'identify (write down) the parts of the URL' → a URL is a web page's address, written in text. Copy each part exactly as it appears and label it: the protocol is before `://` (such as https); the domain name runs from after `://` to the first single `/`; the web page (file) name is at the end, such as index.html, and any folder before it is not the file name. Each part counts once, so http and https are one part. If asked why people use the URL rather than the IP address: text is easier to remember and type, and a DNS still finds the matching IP address ({{lesson:5.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how HTTP is used to get a web page' or 'explain what is meant by HTTPS' → HTTP: the web browser sends an HTTP request to the web server for the page named in the URL; the server finds the page and sends its HTML and files such as images back in HTTP responses; the data crosses the internet in packets and the browser displays the page; HTTP adds no encryption. HTTPS (hypertext transfer protocol secure): HTTP used with SSL/TLS; the browser checks the server's digital certificate is authentic; the data is then encrypted (what the browser encrypts with the server's public key, only the server's private key can decrypt), so intercepted data can't be understood, though it can still be intercepted ({{lesson:5.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain the purpose of a web browser' or 'give three (other) functions of a web browser' → purpose: to render HTML and display web pages, so the user sees the formatted page, not the tags. Functions, one per mark: an address bar, navigation tools (back, forward, refresh, home), multiple tabs, bookmarks and favourites (one function with two names), the user's history and storing cookies. Skip any function the question already gives. Storing the web pages (the web server's job) and finding the IP address (the DNS's job) are not browser functions. In a scenario: quick access to sites the user visits often → bookmarks; a page seen earlier but not saved → history ({{lesson:5.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the role of the DNS' or 'explain how a URL is converted to an IP address' → the DNS (domain name server) stores a database of domain names and their matching IP addresses; the browser sends it the domain name from the URL (mark schemes accept 'the URL is sent to the DNS'); the DNS searches its database, and if it doesn't hold that domain name it passes the request on to another DNS server; the matching IP address of the web server is returned to the browser. It returns an IP address, never a MAC address, and it never stores or sends the web page ({{lesson:5.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how the web page is located, retrieved and displayed' after a URL is entered [4–6], 'complete the paragraph' or 'draw and annotate a diagram' → one step per sentence, saying who sends what to whom: the user types the URL into the address bar; the browser sends the domain name to a DNS server; the DNS finds the matching IP address (passing the request on to another DNS server if needed) and returns it to the browser; the browser uses that IP address to send the web server a request for the page; the web server sends the page's HTML back; the browser renders the HTML and the page is displayed. For a diagram: a box each for the web browser, the DNS server and the web server, with every arrow labelled with what it carries ({{lesson:5.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain what is meant by a cookie and give examples of its use', or 'explain why a user may be concerned about cookies' → a cookie is a small text file that a web server sends to the web browser, which stores it on the user's device and sends it back to the same website with later requests. Uses, one per mark: saving personal details such as a name or address, tracking user preferences such as the language, holding the items in an online shopping cart, storing login details. Concern: privacy, because cookies can record browsing habits without the user seeing what is stored. A cookie is not a program, so it can't run or damage files ({{lesson:5.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain the difference between session cookies and persistent cookies', 'state one similarity' or 'which type should the website use for this job?' → similarity: both are small text files sent by the web server and stored by the browser. Differences, naming both with 'whereas': a session cookie is stored in memory (RAM), whereas a persistent cookie is saved in secondary storage; a session cookie is deleted when the browser is closed, whereas a persistent cookie stays until its expiry date or until the user deletes it. To choose, ask whether the data is needed after the browser has closed: no (seats or a basket during one visit) → session; yes (remembering a login or a favourite next month) → persistent ({{lesson:5.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State what is meant by a digital currency', 'give two (other) features' or 'identify the process that uses a digital ledger' → it is a currency that exists only electronically, with no physical form such as coins or notes. Features: it is kept in a digital wallet; it is sent over the internet to anyone, anywhere; many digital currencies are decentralised (no single bank or government keeps the records); payments are recorded so they can be tracked, often with a blockchain. 'Used online' alone earns nothing, since ordinary currencies are paid online too, and a card payment in pounds is not a digital currency. The time-stamped digital ledger is called blockchain ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a payment is recorded using blockchain' (or 'draw and annotate' it), or 'explain why records can't be altered' → steps: the payer's digital wallet secures the payment with encryption and sends it to the network; computers in the network check it is valid and give it a time-stamp; it is stored in a block with other transactions, and the block holds its own hash and the previous block's hash; once the block is complete, it is added to the end of every copy of the chain. Why it can't be altered: a block's hash is worked out from its contents, so a change gives a new hash that no longer matches the previous hash stored in the next block, and the many other copies still hold the original block, so the changed copy is rejected. Blockchain stops records being altered; it doesn't stop interception ({{lesson:5.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a brute-force attack is carried out' and 'state its aims' → the attacker, usually knowing the username, uses trial and error: software enters different combinations of characters as the password, again and again, until the correct one is found and the attacker gains unauthorised access. Aims, given for what happens once inside: to view or steal data, change or delete data, install malware, or lock the owner out. Hacking is the unauthorised access itself; stealing or changing data comes after it ({{lesson:5.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe' or 'draw and annotate' data interception → two devices with data packets travelling between them; a packet sniffer on the network copies and examines the packets as they pass; useful data, such as passwords, is passed to a third party; the real packets still arrive, so the sender doesn't notice. The aim is to steal data. If asked for a solution: encryption, because it doesn't stop the copying but makes intercepted data meaningless without the key ({{lesson:5.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a DDoS attack is carried out' or 'draw and annotate' it [4–8], with 'state two aims' → the third party spreads malware to many computers, usually without their owners knowing; each infected computer becomes a bot, and together they form a botnet that the third party controls; the third party signals the attack; every bot sends requests to the target web server at the same time; the server is overloaded, so it slows down or crashes and genuine users can't access the website. Aims: to disrupt a business, demand a ransom to stop the attack, or damage a reputation, never to steal data. Solutions: a proxy server in front of the web server, or a firewall ({{lesson:5.3.1}}, {{lesson:5.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the type of malware' from a scenario, or 'describe two types of malware' → give each type its own process and effect: virus, attaches to a file and replicates when that file is run, often deleting or corrupting data; worm, replicates and spreads across a network on its own, with no host file and no user action, using up bandwidth; Trojan horse, disguised as legitimate software and releases hidden malware when installed; spyware, secretly records the user's actions such as key presses and sends them to a third party; adware, displays unwanted adverts; ransomware, encrypts the user's data and demands a payment for the key. 'Harms the computer' fits every type, so it describes none. If asked how malware got in: an email link or attachment, a downloaded file, or an infected USB drive ({{lesson:5.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe phishing and pharming' or 'give one similarity and two differences' → similarity: both aim to obtain personal data, such as passwords or bank details. Phishing: a legitimate-looking email persuades the user to click a link to a fake website and enter their details there (or to open an infected attachment). Pharming: malicious code on the user's computer or on a DNS server redirects a correctly typed URL to a fake website, which collects the details. Each difference names both: phishing needs an email and the user's click, whereas pharming needs neither. Phishing is one kind of social engineering, which manipulates people rather than technology; a caller who talks someone into reading out a password is social engineering but not phishing, as there is no email ({{lesson:5.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give (identify) security solutions that help prevent' a named threat → match the solution to how the threat works: brute-force attack → a strong password (long, with letters, numbers and symbols), locking the account after a few wrong attempts, two-step verification; spyware or keylogging → anti-spyware, or biometrics, since nothing is typed; data interception → encryption, such as HTTPS; DDoS → a proxy server or a firewall; phishing → checking the spelling, tone, sender's address and the real URL behind a link; malware → anti-malware and automatic software updates. For 'explain how', write each solution's name, then how it works, then what it stops, one point per sentence ({{lesson:5.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how authentication or access levels help keep data safe' → two-step verification: after the password, a one-time code that expires is sent to the user's phone or email, so an attacker with a stolen password still can't log in. Biometrics: a unique physical characteristic (fingerprint, face, iris, voice) is compared with the stored one; it can't be guessed or forgotten, and a keylogger can't capture it. Access levels: each user or group gets only the permissions their role needs, named (no access, read-only, read and write), so a hacked account reaches only that user's data, and read-only users can't change or delete it ({{lesson:5.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how a firewall helps protect the network' (or 'draw and annotate' one) → the user or network manager sets the rules, such as a blacklist of IP addresses, websites to block or ports to close; the firewall monitors the traffic coming in and going out between the network and the internet; it compares each item of traffic with the rules; traffic that breaks a rule is blocked and the rest is allowed through; it can log what it blocked and warn the user. A firewall doesn't remove malware already on a computer and doesn't encrypt data ({{lesson:5.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why a proxy server is used' or 'identify tasks a proxy server performs that a firewall does not' → a proxy server is an intermediary between web browsers and a web server, so every request passes through it: it filters requests and blocks sites on its blocked list; it caches popular web pages and answers requests with a stored copy, so pages load faster; it hides the IP address of the computers (or the web server) behind it; in front of a web server it blocks or limits a flood of requests, so a DDoS attack doesn't overload the server. Tasks a firewall doesn't do: caching web pages, and hiding the IP address behind it ({{lesson:5.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how an SSL connection is set up', 'how a browser checks a website is secure', or 'give two ways a user can check a website uses SSL' → SSL steps: the browser contacts the web server and asks it to identify itself; the server sends its digital certificate, which includes its public key; the browser checks the certificate is authentic (issued by a trusted organisation, in date, for this domain name); only if it is does the browser tell the server, and an encrypted connection is set up; data is then encrypted before it is sent. User checks: the URL begins https, many browsers show a padlock in the address bar, and clicking the padlock shows the certificate. These show the connection is encrypted, not that the site is honest. SSL's newer version is TLS ({{lesson:5.3.2}}, {{lesson:5.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}
