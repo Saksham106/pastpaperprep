@@ -19,7 +19,7 @@ describe("ambassador page", () => {
     const html = renderToStaticMarkup(await AmbassadorPage());
     expect(html).toContain("PastPaperPrep ambassador");
     expect(html).toContain("Two spots per school");
-    expect(html).toContain("Free All Access");
+    expect(html).toContain("Free subjects, up to All Access");
     expect(html).toContain("A path to our internship program");
     expect(html).toContain('href="#apply"');
     expect(html).toContain('id="apply"');

@@ -15,7 +15,14 @@ export type ShellOffer = "upgrade" | "add_subject" | "add_to_pass" | "ask_subjec
 const OFFERS: readonly ShellOffer[] = ["upgrade", "add_subject", "add_to_pass", "ask_subject", "pepper_credits"];
 
 /** What the sidebar needs about the signed-in student (GET /api/shell, and seeded by Home). */
-export type ShellState = { subjects: ShellSubject[]; plan: "free" | "paid"; offer: ShellOffer | null; name: string | null };
+export type ShellState = {
+  subjects: ShellSubject[];
+  plan: "free" | "paid";
+  offer: ShellOffer | null;
+  name: string | null;
+  /** An accepted student ambassador: the sidebar shows the Ambassador hub. Absent for everyone else. */
+  ambassador?: true;
+};
 
 export const SHELL_SUBJECT_LIMIT = 6;
 /** Enough recent reveals to find the banks someone works in, without reading their whole history. */
@@ -50,7 +57,7 @@ export function pickSubjects({ recent, included, allAccess, available, limit = S
  * The whole shell state from reads the caller already has. `entitlements` are the plain rows (they decide "paid");
  * `pass` is a parent-pay practice pass, which adds banks to the subject list but never makes the account "paid".
  */
-export function shellStateFor({ recent, entitlements, pass, available, name, planEditable, pepper, now = new Date() }: {
+export function shellStateFor({ recent, entitlements, pass, available, name, planEditable, pepper, ambassador = false, now = new Date() }: {
   recent: readonly string[];
   entitlements: readonly AccessEntitlement[];
   pass?: AccessEntitlement | null;
@@ -60,6 +67,8 @@ export function shellStateFor({ recent, entitlements, pass, available, name, pla
   planEditable: boolean | "pass";
   /** Pepper is on, so its credit packs are for sale. */
   pepper: boolean;
+  /** An accepted ambassador (`my_ambassador_application_status`). */
+  ambassador?: boolean;
   now?: Date;
 }): ShellState {
   const viewing = pass ? [...entitlements, pass] : entitlements;
@@ -68,7 +77,7 @@ export function shellStateFor({ recent, entitlements, pass, available, name, pla
   const allAccess = available.length > 0 && included.length === available.length;
   const planAllAccess = available.length > 0 && available.every(({ slug }) => hasBankAccess(slug, entitlements, now));
   const offer: ShellOffer | null = !paid ? "upgrade" : planAllAccess ? (pepper ? "pepper_credits" : null) : planEditable === "pass" ? "add_to_pass" : planEditable ? "add_subject" : "ask_subject";
-  return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", offer, name };
+  return { subjects: pickSubjects({ recent, included, allAccess, available }), plan: paid ? "paid" : "free", offer, name, ...(ambassador ? { ambassador: true as const } : {}) };
 }
 
 type RecentReader = {
@@ -95,6 +104,17 @@ export async function recentBanks(supabase: unknown, userId: string): Promise<st
   }
 }
 
+/** True for an accepted ambassador. Any failed read is "no": the sidebar item is a shortcut, and the hub checks again. */
+export async function isAmbassador(supabase: unknown): Promise<boolean> {
+  try {
+    const { data, error } = await (supabase as { rpc(name: "my_ambassador_application_status"): PromiseLike<{ data: unknown; error: unknown }> })
+      .rpc("my_ambassador_application_status");
+    return !error && data === "accepted";
+  } catch {
+    return false;
+  }
+}
+
 /** A short display name from the account's metadata or email ("maya.k@school.org" → "maya.k"). */
 export function displayName(claims: { email?: unknown; user_metadata?: unknown } | null | undefined): string | null {
   const meta = claims?.user_metadata as { full_name?: unknown; name?: unknown } | undefined;
@@ -113,5 +133,6 @@ export function isShellState(value: unknown): value is ShellState {
     && (state.offer === null || OFFERS.includes(state.offer as ShellOffer))
     && Array.isArray(state.subjects)
     && state.subjects.every((subject) => subject && typeof subject.slug === "string" && typeof subject.name === "string" && typeof subject.tone === "string")
-    && (state.name === null || typeof state.name === "string");
+    && (state.name === null || typeof state.name === "string")
+    && (state.ambassador === undefined || state.ambassador === true);
 }

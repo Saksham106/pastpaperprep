@@ -9,6 +9,7 @@ import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { startCheckout } from "@/lib/stripe-checkout";
 import { ANNUAL_SALE } from "@/lib/annual-sale";
 import { AnnualSaleUnavailableError, annualSaleSessionExpiry, resolveAnnualSaleCoupon } from "@/lib/annual-sale-checkout";
+import { resolveAmbassadorFriendCoupon } from "@/lib/ambassador-friend-discount";
 import { LAPSED_SUBSCRIPTION_STATUSES, type CheckoutErrorCode } from "@/lib/checkout-errors";
 import { getBillingPlan, getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { readEditableCurrentPlan } from "@/lib/account-plan-target";
@@ -126,6 +127,8 @@ async function handlePOST(request: Request) {
     // Annual plans only, inside the sale window, with a coupon that matches the sale config.
     const saleNow = Date.now();
     const saleCouponId = await resolveAnnualSaleCoupon(stripe, plan.interval, plan.productId, "quantity" in plan ? plan.quantity : undefined, saleNow, process.env);
+    // A friend an ambassador referred: a fixed amount off their first payment. Never stacked with the sale.
+    const friendCouponId = saleCouponId ? null : await resolveAmbassadorFriendCoupon(stripe, admin, user.id, process.env);
     const claimCustomerId = async (customerId: string) => {
       const { data: canonicalCustomerId, error } = await admin.rpc("claim_stripe_customer", {
         p_user_id: user.id,
@@ -271,6 +274,7 @@ async function handlePOST(request: Request) {
           && metadata.referral_code === (referralCode ?? undefined)
           // A full-price session opened before the sale (or a sale session after it) is not reused.
           && metadata.annual_sale === (saleCouponId ? ANNUAL_SALE.id : undefined)
+          && metadata.ambassador_friend === (friendCouponId ? "1" : undefined)
           && metadata.acknowledge_separate_subscription === (paidBundle ? "true" : undefined)
           && metadata.selected_bank_ids === (input.selectedBankIds ? JSON.stringify(input.selectedBankIds) : undefined)
         ));
@@ -306,7 +310,7 @@ async function handlePOST(request: Request) {
           success_url: input.successUrl,
           cancel_url: input.cancelUrl,
           // Stripe rejects `discounts` together with promotion codes, so the sale replaces the code box.
-          ...(saleCouponId ? { discounts: [{ coupon: saleCouponId }] } : { allow_promotion_codes: true }),
+          ...(saleCouponId ?? friendCouponId ? { discounts: [{ coupon: (saleCouponId ?? friendCouponId) as string }] } : { allow_promotion_codes: true }),
           ...(saleCouponId && annualSaleSessionExpiry(saleNow) ? { expires_at: annualSaleSessionExpiry(saleNow) } : {}),
           subscription_data: {
             metadata: input.productId === "bundle_custom"
@@ -332,6 +336,7 @@ async function handlePOST(request: Request) {
             price_id: input.priceId,
             ...(referralCode ? { referral_code: referralCode } : {}),
             ...(saleCouponId ? { annual_sale: ANNUAL_SALE.id } : {}),
+            ...(friendCouponId ? { ambassador_friend: "1" } : {}),
           },
           integration_identifier: `${input.productId === "bundle_custom" ? "pastpaperprep-custom-bundle" : "pastpaperprep-fixed-plan"}-${customIntegrationIdentifier().split("-").at(-1)}`,
         } as Parameters<typeof stripe.checkout.sessions.create>[0], {

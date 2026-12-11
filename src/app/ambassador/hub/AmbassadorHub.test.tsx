@@ -1,0 +1,108 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { AmbassadorHub as Hub } from "@/lib/ambassador-hub";
+
+const { sendAmbassadorClaim, withdrawAmbassadorClaim, saveAmbassadorCode, refresh } = vi.hoisted(() => ({
+  sendAmbassadorClaim: vi.fn(), withdrawAmbassadorClaim: vi.fn(), saveAmbassadorCode: vi.fn(), refresh: vi.fn(),
+}));
+vi.mock("./actions", () => ({ sendAmbassadorClaim, withdrawAmbassadorClaim, saveAmbassadorCode }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+import { AmbassadorHub } from "./AmbassadorHub";
+
+const base: Hub = {
+  name: "Sam Example", country: "India", board: "a_level", linkCode: "c_0123456789abcdef01234567", vanityCode: null,
+  signedUp: 9, practising: 4, bought: 1, pointsTotal: 14, pointsMonth: 6,
+  recent: [{ kind: "friend_bought", points: 10, at: "2026-12-01T00:00:00Z" }],
+  items: [
+    { id: "t1", section: "reddit", kind: "thread", title: "How do you revise stats?", body: null, url: "https://www.reddit.com/r/example/1" },
+    { id: "t2", section: "reddit", kind: "thread", title: "Best free past papers?", body: null, url: "https://www.reddit.com/r/example/2" },
+  ],
+  claims: [{ id: 7, activity: "reddit_reply", itemId: "t2", note: null, status: "pending", createdAt: "2026-12-10T00:00:00Z" }],
+};
+
+describe("AmbassadorHub", () => {
+  beforeEach(() => { sendAmbassadorClaim.mockReset(); withdrawAmbassadorClaim.mockReset(); saveAmbassadorCode.mockReset(); refresh.mockReset(); });
+
+  it("shows the level, points, distance to the next level and the ladder", () => {
+    render(<AmbassadorHub hub={base} subjects={["Mathematics 9709"]} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sam, you’re Bronze");
+    expect(screen.getByText("11 more")).toBeInTheDocument();
+    const steps = screen.getAllByRole("listitem").filter((item) => item.getAttribute("data-level"));
+    expect(steps.map((step) => step.getAttribute("data-state"))).toEqual(["done", "now", "ahead", "ahead"]);
+    expect(within(steps[2]).getByText("11 to go")).toBeInTheDocument();
+    expect(within(steps[3]).getByText("46 to go")).toBeInTheDocument();
+    expect(steps[1]).toHaveAttribute("aria-current", "step");
+  });
+
+  it("shows referral counts only, the link and the friend discount", () => {
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    expect(screen.getByText("pastpaperprep.com/invite/c_0123456789abcdef01234567")).toBeInTheDocument();
+    const counts = screen.getByText("Signed up").closest("dl")!;
+    expect(counts).toHaveTextContent("Signed up9");
+    expect(counts).toHaveTextContent("Practising4");
+    expect(counts).toHaveTextContent("Bought1");
+    expect(screen.getByText("Friends get $3 off their first payment")).toBeInTheDocument();
+  });
+
+  it("missions are compact rows that expand; social media has Reddit and TikTok & Instagram", async () => {
+    const user = userEvent.setup();
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    const social = screen.getByText("Social media").closest("details")!;
+    expect(social).not.toHaveAttribute("open");
+    await user.click(screen.getByText("Social media"));
+    expect(social).toHaveAttribute("open");
+    expect(within(social).getByRole("tab", { name: "Reddit" })).toHaveAttribute("aria-selected", "true");
+    expect(within(social).getByText("How do you revise stats?")).toBeInTheDocument();
+    await user.click(within(social).getByRole("tab", { name: "TikTok & Instagram" }));
+    expect(within(social).getByText(/Slideshows are the easiest/)).toBeInTheDocument();
+    expect(screen.getByText("Partner with your school")).toBeInTheDocument();
+  });
+
+  it("Done sends a claim with an optional link; a sent one can be undone", async () => {
+    const user = userEvent.setup();
+    sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
+    withdrawAmbassadorClaim.mockResolvedValue({ ok: true, message: "Undone." });
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    await user.click(screen.getByText("Social media"));
+    const first = screen.getByText("How do you revise stats?").closest("li")!;
+    await user.click(within(first).getByRole("button", { name: "Done" }));
+    await user.type(within(first).getByPlaceholderText("Link to your post (optional)"), "https://reddit.com/x");
+    await user.click(within(first).getByRole("button", { name: "Send" }));
+    expect(sendAmbassadorClaim).toHaveBeenCalledWith({ activity: "reddit_reply", itemId: "t1", link: "https://reddit.com/x" });
+    expect(refresh).toHaveBeenCalled();
+
+    const second = screen.getByText("Best free past papers?").closest("li")!;
+    expect(within(second).getByText("Sent")).toBeInTheDocument();
+    await user.click(within(second).getByRole("button", { name: /Undo/ }));
+    expect(withdrawAmbassadorClaim).toHaveBeenCalledWith(7);
+  });
+
+  it("asks which subject to add once a level unlocks one", async () => {
+    const user = userEvent.setup();
+    sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
+    render(<AmbassadorHub hub={base} subjects={["Mathematics 9709", "Physics 9702"]} />);
+    const pick = screen.getByLabelText(/Which one/);
+    await user.selectOptions(pick, "Physics 9702");
+    await user.click(within(pick.closest("form")!).getByRole("button", { name: "Send" }));
+    expect(sendAmbassadorClaim).toHaveBeenCalledWith({ activity: "subject_pick", note: "Physics 9702" });
+  });
+
+  it("no subject prompt at Starter, and a pending pick reads as on its way", () => {
+    const { unmount } = render(<AmbassadorHub hub={{ ...base, pointsTotal: 3 }} subjects={["Mathematics 9709"]} />);
+    expect(screen.queryByLabelText(/Which one/)).toBeNull();
+    unmount();
+    render(<AmbassadorHub hub={{ ...base, claims: [{ id: 9, activity: "subject_pick", itemId: null, note: "Physics 9702", status: "pending", createdAt: "" }] }} subjects={[]} />);
+    expect(screen.getByText("We’re adding Physics 9702.")).toBeInTheDocument();
+  });
+
+  it("claims a short code", async () => {
+    const user = userEvent.setup();
+    saveAmbassadorCode.mockResolvedValue({ ok: true, message: "Saved.", code: "samx" });
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    await user.click(screen.getByRole("button", { name: "Pick a short code" }));
+    await user.type(screen.getByLabelText("Your code"), "samx");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(saveAmbassadorCode).toHaveBeenCalledWith("samx");
+  });
+});

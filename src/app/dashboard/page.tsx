@@ -19,7 +19,7 @@ import type { CourseTone } from "@/components/CourseIcon";
 import { bankEntryHref, freeQuestionYears, hasFreeTier } from "@/lib/access";
 import { notesHrefForBank } from "@/lib/course-notes/visibility";
 import { shellPlanEditable } from "@/lib/shell-plan";
-import { displayName, recentBanks, shellStateFor, type ShellState } from "@/lib/shell-subjects";
+import { displayName, isAmbassador, recentBanks, shellStateFor, type ShellState } from "@/lib/shell-subjects";
 import { yearRangeLabel } from "@/lib/upgrade-copy";
 
 export const metadata = { title: "Dashboard" };
@@ -37,11 +37,12 @@ export default async function DashboardPage() {
 
   if (typeof userId === "string") {
     // One row is enough to know whether the strip opens on "Continue": only then does it wait for the practice read.
-    const [result, practice, pass, recent] = await Promise.all([
+    const [result, practice, pass, recent, ambassador] = await Promise.all([
       fetchAccessEntitlements(supabase as never, userId),
       hasAnyPractice(supabase, userId),
       readPass(supabase, userId),
       recentBanks(supabase, userId),
+      isAmbassador(supabase),
     ]);
     hasPractice = practice;
     studied = recent;
@@ -59,7 +60,7 @@ export default async function DashboardPage() {
     // A parent-pay practice pass opens banks here too; offers and plan cards below read only real entitlements.
     const viewing = pass ? [...entitlements, pass] : entitlements;
     accessibleBanks = getAvailableBanks().filter(({ slug }) => hasBankAccess(slug, viewing)).map(({ slug }) => slug);
-    shell = shellStateFor({ recent, entitlements, pass, available: getAvailableBanks(), name: displayName(claimsData?.claims), planEditable: shellPlanEditable(result.rows as PricingEntitlementRow[]), pepper: helperConfigured() });
+    shell = shellStateFor({ recent, entitlements, pass, available: getAvailableBanks(), name: displayName(claimsData?.claims), planEditable: shellPlanEditable(result.rows as PricingEntitlementRow[]), pepper: helperConfigured(), ambassador });
   }
 
   const banks = getAvailableBanks();

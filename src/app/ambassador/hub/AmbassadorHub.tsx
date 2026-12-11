@@ -1,0 +1,499 @@
+"use client";
+
+import { useState, useTransition, type CSSProperties, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import {
+  ArrowCounterClockwise, ArrowSquareOut, CaretDown, ChatCircleDots, Check, Copy, CrownSimple, Gift, GraduationCap,
+  InstagramLogo, Medal, PencilSimple, RedditLogo, TiktokLogo, UsersThree,
+} from "@phosphor-icons/react/dist/ssr";
+import {
+  AMBASSADOR_FRIEND_DISCOUNT_CENTS, AMBASSADOR_LEVELS, AMBASSADOR_LIMITS, AMBASSADOR_MONTHLY_MINIMUM, AMBASSADOR_POINTS, EVENT_LABELS,
+  ambassadorProgress, inviteUrl, subjectPicksEarned,
+  type AmbassadorActivity, type AmbassadorHub as Hub, type AmbassadorLevelId, type HubClaim, type HubItem,
+} from "@/lib/ambassador-hub";
+import { saveAmbassadorCode, sendAmbassadorClaim, withdrawAmbassadorClaim, type HubActionResult } from "./actions";
+import s from "./hub.module.css";
+
+const SITE = "https://pastpaperprep.com";
+const DISCOUNT = `$${AMBASSADOR_FRIEND_DISCOUNT_CENTS / 100}`;
+const P = AMBASSADOR_POINTS;
+
+function useCopy() {
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = async (key: string, text: string) => {
+    try { await navigator.clipboard.writeText(text); setCopied(key); setTimeout(() => setCopied((value) => (value === key ? null : value)), 1800); }
+    catch { setCopied(null); }
+  };
+  return { copied, copy };
+}
+
+/** Runs a server action, then refreshes the page's data. */
+function useHubAction() {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [result, setResult] = useState<HubActionResult | null>(null);
+  const run = (action: () => Promise<HubActionResult>, after?: (result: HubActionResult) => void) => start(async () => {
+    const next = await action();
+    setResult(next);
+    after?.(next);
+    if (next.ok) router.refresh();
+  });
+  return { pending, result, run };
+}
+
+export function AmbassadorHub({ hub, subjects }: { hub: Hub; subjects: string[] }) {
+  const progress = ambassadorProgress(hub.pointsTotal);
+  const firstName = hub.name.trim().split(/\s+/)[0] || "Ambassador";
+  const live = new Map(hub.claims.filter((claim) => claim.itemId && claim.status !== "declined").map((claim) => [claim.itemId as string, claim]));
+  const items = (section: HubItem["section"], kind?: HubItem["kind"]) => hub.items.filter((item) => item.section === section && (!kind || item.kind === kind));
+
+  return (
+    <section className={s.page}>
+      <header className={s.head}>
+        <p className={s.eyebrow}>Ambassador{hub.country ? ` · ${hub.country}` : ""}</p>
+        <h1 className={s.title}>{firstName}, you’re {progress.level.id === "starter" ? "a " : ""}<span className={s.levelName} data-level={progress.level.id}>{progress.level.name}</span></h1>
+      </header>
+
+      <Ladder points={hub.pointsTotal} month={hub.pointsMonth} />
+      <SubjectPick level={progress.level.id} claims={hub.claims} subjects={subjects} />
+
+      <div className={s.grid}>
+        <div className={s.missions}>
+          <Mission id="friends" icon={<UsersThree weight="bold" />} tone="friends" title="Bring friends"
+            hint="Share your link in class chats and study groups" points={`+${P.friendPractised} · +${P.friendBought} if they buy`}>
+            <FriendsMission hub={hub} tips={items("friends")} />
+          </Mission>
+          <Mission id="social" icon={<RedditLogo weight="bold" />} tone="social" title="Social media"
+            hint="Reddit, TikTok and Instagram" points={`+${P.redditReply}–${P.socialPost} a post`}>
+            <SocialMission items={items} live={live} />
+          </Mission>
+          <Mission id="school" icon={<GraduationCap weight="bold" />} tone="school" title="Partner with your school"
+            hint="Every student at your school gets an account" points={`+${P.schoolPartnership}`}>
+            <SchoolMission tips={items("school")} claims={hub.claims} />
+          </Mission>
+          <Mission id="feedback" icon={<ChatCircleDots weight="bold" />} tone="feedback" title="Feedback"
+            hint="Tell us what to fix or build" points={`+${P.feedback} · +${P.ideaShipped}`}>
+            <FeedbackMission tips={items("feedback")} />
+          </Mission>
+        </div>
+
+        <aside className={s.side}>
+          <LinkCard hub={hub} />
+          <RecentPoints hub={hub} />
+          <PointsTable />
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- level ladder ---------------- */
+
+function Ladder({ points, month }: { points: number; month: number }) {
+  const progress = ambassadorProgress(points);
+  const reachedIndex = AMBASSADOR_LEVELS.findIndex((level) => level.id === progress.level.id);
+  const short = month < AMBASSADOR_MONTHLY_MINIMUM;
+  return (
+    <section className={s.ladder} aria-labelledby="hub-points">
+      <div className={s.score}>
+        <p id="hub-points" className={s.points}><strong>{points}</strong> {points === 1 ? "point" : "points"}</p>
+        <p className={s.toNext}>
+          {progress.next
+            ? <><b>{progress.toNext} more</b> for {progress.next.name} <span>· {progress.next.reward}</span></>
+            : <b>You’ve reached Gold.</b>}
+        </p>
+        <p className={s.month} data-short={short ? "" : undefined}>
+          This month <b>{month}</b> · {AMBASSADOR_MONTHLY_MINIMUM} a month keeps your subjects
+        </p>
+      </div>
+
+      <ol className={s.steps} style={{ "--along": progress.alongLadder } as CSSProperties}>
+        <li className={s.track} aria-hidden="true">
+          <span className={s.fill} />
+          {/* Between levels only: on a level, its dot already says "You’re here". */}
+          {progress.next && progress.withinLevel > 0 ? <span className={s.you}>{points}</span> : null}
+        </li>
+        {AMBASSADOR_LEVELS.map((level, index) => {
+          const state = index < reachedIndex ? "done" : index === reachedIndex ? "now" : "ahead";
+          return (
+            <li key={level.id} className={s.step} data-state={state} data-level={level.id}
+              aria-current={state === "now" ? "step" : undefined}>
+              <span className={s.dot} aria-hidden="true">
+                {state === "done" ? <Check weight="bold" /> : level.id === "gold" ? <CrownSimple weight="fill" /> : <Medal weight="fill" />}
+              </span>
+              <span className={s.stepText}>
+                <b>{level.name}</b>
+                <small>{level.reward}</small>
+                <span className={s.stepAt}>
+                  {state === "now" ? "You’re here" : state === "done" ? "Reached" : `${level.at - points} to go`}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+/** A level that comes with a subject: ask which one (a claim the team grants by hand). */
+function SubjectPick({ level, claims, subjects }: { level: AmbassadorLevelId; claims: HubClaim[]; subjects: string[] }) {
+  const picks = claims.filter((claim) => claim.activity === "subject_pick" && claim.status !== "declined");
+  const due = subjectPicksEarned(level) - picks.length;
+  const waiting = picks.find((claim) => claim.status === "pending");
+  const [choice, setChoice] = useState("");
+  const { pending, result, run } = useHubAction();
+  if (due <= 0 && !waiting) return null;
+  return (
+    <div className={s.reward} role="status">
+      <Gift weight="duotone" aria-hidden="true" />
+      {due > 0 ? (
+        <form className={s.rewardForm} onSubmit={(event) => { event.preventDefault(); if (choice) run(() => sendAmbassadorClaim({ activity: "subject_pick", note: choice })); }}>
+          <label htmlFor="hub-subject"><b>You’ve unlocked a subject.</b> Which one?</label>
+          <select id="hub-subject" value={choice} onChange={(event) => setChoice(event.target.value)} required>
+            <option value="">Choose a subject</option>
+            {subjects.map((subject) => <option key={subject} value={subject}>{subject}</option>)}
+          </select>
+          <button className="button primary" type="submit" disabled={pending || !choice}>Send</button>
+          {result && !result.ok ? <span className={s.error}>{result.message}</span> : null}
+        </form>
+      ) : (
+        <p><b>We’re adding {waiting?.note}.</b> It shows in your subjects within a day.</p>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- missions (accordion rows) ---------------- */
+
+function Mission({ id, icon, tone, title, hint, points, children }: { id: string; icon: ReactNode; tone: string; title: string; hint: string; points: string; children: ReactNode }) {
+  return (
+    <details className={s.mission} name="ambassador-missions" data-tone={tone} id={`mission-${id}`}>
+      <summary className={s.missionRow}>
+        <span className={s.missionIcon} aria-hidden="true">{icon}</span>
+        <span className={s.missionText}><b>{title}</b><small>{hint}</small></span>
+        <span className={s.pts}>{points}</span>
+        <CaretDown className={s.caret} weight="bold" aria-hidden="true" />
+      </summary>
+      <div className={s.missionBody}>{children}</div>
+    </details>
+  );
+}
+
+function Tips({ tips }: { tips: HubItem[] }) {
+  if (!tips.length) return null;
+  return (
+    <ul className={s.tips}>
+      {tips.map((tip) => (
+        <li key={tip.id}>
+          <b>{tip.url ? <a className="text-link" href={tip.url} target="_blank" rel="noopener noreferrer">{tip.title}</a> : tip.title}</b>
+          {tip.body ? <span>{tip.body}</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
+  const code = hub.vanityCode ?? hub.linkCode;
+  const url = code ? inviteUrl(SITE, code) : null;
+  const message = `I use PastPaperPrep for past-paper practice by topic, with answers for every question. Use my link for ${DISCOUNT} off your first payment: ${url ?? SITE}`;
+  const { copied, copy } = useCopy();
+  return (
+    <>
+      <p className={s.lead}>You get <b>{P.friendPractised} point</b> when a friend who joins with your link practises 10 questions, and <b>{P.friendBought}</b> when they buy a plan. They get {DISCOUNT} off their first payment.</p>
+      <div className={s.quote}>
+        <p>{message}</p>
+        <button type="button" className="button secondary" onClick={() => copy("message", message)} disabled={!url}>
+          {copied === "message" ? <Check weight="bold" /> : <Copy weight="bold" />}{copied === "message" ? "Copied" : "Copy message"}
+        </button>
+      </div>
+      <Tips tips={tips} />
+    </>
+  );
+}
+
+const SOCIAL_TABS = [
+  { id: "reddit", label: "Reddit", icon: <RedditLogo weight="bold" /> },
+  { id: "short", label: "TikTok & Instagram", icon: <TiktokLogo weight="bold" /> },
+] as const;
+
+function SocialMission({ items, live }: { items: (section: HubItem["section"], kind?: HubItem["kind"]) => HubItem[]; live: Map<string, HubClaim> }) {
+  const [tab, setTab] = useState<(typeof SOCIAL_TABS)[number]["id"]>("reddit");
+  const threads = items("reddit", "thread");
+  const redditIdeas = items("reddit", "post_idea");
+  const communities = items("reddit", "community");
+  const redditTips = items("reddit", "tip");
+  const socialIdeas = items("social", "post_idea");
+  const socialTips = items("social").filter((item) => item.kind !== "post_idea");
+  return (
+    <>
+      <div className={s.tabs} role="tablist" aria-label="Social media">
+        {SOCIAL_TABS.map((option) => (
+          <button key={option.id} type="button" role="tab" id={`social-tab-${option.id}`} aria-controls={`social-panel-${option.id}`}
+            aria-selected={tab === option.id} className={s.tab} onClick={() => setTab(option.id)}>
+            {option.icon}{option.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "reddit" ? (
+        <div role="tabpanel" id="social-panel-reddit" aria-labelledby="social-tab-reddit" className={s.panel}>
+          <p className={s.lead}>Reply where students ask about revising, with what actually helped you, or start your own post. Say you’re a PastPaperPrep ambassador. <b>+{P.redditReply}</b> a reply (up to {AMBASSADOR_LIMITS.redditRepliesPerMonth} a month), <b>+{P.redditPost}</b> a post (one a week).</p>
+          <h3 className={s.subhead}>Threads to reply in</h3>
+          {threads.length ? (
+            <ul className={s.items}>{threads.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="reddit_reply" askLink />)}</ul>
+          ) : <p className={s.empty}>New threads every week. Check back soon.</p>}
+          {redditIdeas.length ? (
+            <>
+              <h3 className={s.subhead}>Post ideas</h3>
+              <ul className={s.items}>{redditIdeas.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="reddit_post" askLink />)}</ul>
+            </>
+          ) : null}
+          {communities.length ? (
+            <>
+              <h3 className={s.subhead}>Where to post</h3>
+              <p className={s.chips}>{communities.map((item) => item.url
+                ? <a key={item.id} className={s.chip} href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
+                : <span key={item.id} className={s.chip}>{item.title}</span>)}</p>
+            </>
+          ) : null}
+          <Tips tips={redditTips} />
+          <LogOther activity="reddit_post" label="Posted something else on Reddit?" />
+        </div>
+      ) : (
+        <div role="tabpanel" id="social-panel-short" aria-labelledby="social-tab-short" className={s.panel}>
+          <p className={s.lead}>Post from any account: your own, a new one, or a page for your school or country (for example “PastPaperPrep Ghana”). Slideshows are the easiest: 4 to 6 slides on a topic, a tip or your revision routine. Put “PastPaperPrep ambassador” in the caption. <b>+{P.socialPost}</b> a post, up to {AMBASSADOR_LIMITS.socialPostsPerWeek} a week.</p>
+          <p className={s.platforms} aria-hidden="true"><TiktokLogo weight="bold" /><InstagramLogo weight="bold" /></p>
+          {socialIdeas.length ? (
+            <>
+              <h3 className={s.subhead}>Ideas</h3>
+              <ul className={s.items}>{socialIdeas.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="social_post" askLink />)}</ul>
+            </>
+          ) : null}
+          <Tips tips={socialTips} />
+          <LogOther activity="social_post" label="Posted on TikTok or Instagram?" />
+        </div>
+      )}
+    </>
+  );
+}
+
+/** One mission item: the thread or idea, and a quiet "Done" that sends it for points. */
+function ItemRow({ item, claim, activity, askLink }: { item: HubItem; claim?: HubClaim; activity: AmbassadorActivity; askLink?: boolean }) {
+  const [asking, setAsking] = useState(false);
+  const [link, setLink] = useState("");
+  const { pending, result, run } = useHubAction();
+  const { copied, copy } = useCopy();
+  const send = () => run(() => sendAmbassadorClaim({ activity, itemId: item.id, link }), (next) => { if (next.ok) setAsking(false); });
+  return (
+    <li className={s.item} data-claim={claim?.status}>
+      <div className={s.itemText}>
+        <b>{item.title}</b>
+        {item.body ? <span>{item.body}</span> : null}
+      </div>
+      <div className={s.itemActions}>
+        {item.url ? <a className={s.ghost} href={item.url} target="_blank" rel="noopener noreferrer">Open<ArrowSquareOut weight="bold" aria-hidden="true" /></a> : null}
+        {item.kind === "post_idea" && item.body ? (
+          <button type="button" className={s.ghost} onClick={() => copy(item.id, item.body ?? "")}>{copied === item.id ? "Copied" : "Copy"}</button>
+        ) : null}
+        <ClaimToggle claim={claim} pending={pending} onDone={() => (askLink ? setAsking(true) : send())} />
+      </div>
+      {asking && !claim ? (
+        <form className={s.inline} onSubmit={(event) => { event.preventDefault(); send(); }}>
+          <label className={s.srOnly} htmlFor={`link-${item.id}`}>Link to your post (optional)</label>
+          <input id={`link-${item.id}`} type="url" inputMode="url" placeholder="Link to your post (optional)" value={link} onChange={(event) => setLink(event.target.value)} />
+          <button type="submit" className="button primary" disabled={pending}>Send</button>
+          <button type="button" className={s.ghost} onClick={() => setAsking(false)}>Cancel</button>
+        </form>
+      ) : null}
+      {result && !result.ok ? <p className={s.error} role="alert">{result.message}</p> : null}
+    </li>
+  );
+}
+
+/** Not a checkbox list: a small "Done" that becomes "Sent · Undo", then "Counted". */
+function ClaimToggle({ claim, pending, onDone }: { claim?: HubClaim; pending: boolean; onDone: () => void }) {
+  const undo = useHubAction();
+  if (claim?.status === "approved") return <span className={s.counted}><Check weight="bold" aria-hidden="true" />Counted</span>;
+  if (claim?.status === "pending") {
+    return (
+      <span className={s.sent}>
+        Sent
+        <button type="button" className={s.undo} disabled={undo.pending} onClick={() => undo.run(() => withdrawAmbassadorClaim(claim.id))} aria-label="Undo: take this back">
+          <ArrowCounterClockwise weight="bold" aria-hidden="true" />Undo
+        </button>
+      </span>
+    );
+  }
+  return (
+    <button type="button" className={s.done} disabled={pending} onClick={onDone}>
+      <span className={s.doneRing} aria-hidden="true" />Done
+    </button>
+  );
+}
+
+/** "Posted something we didn't list?": a link sent for review. */
+function LogOther({ activity, label }: { activity: AmbassadorActivity; label: string }) {
+  const [link, setLink] = useState("");
+  const { pending, result, run } = useHubAction();
+  const id = `log-${activity}`;
+  return (
+    <form className={s.logOther} onSubmit={(event) => { event.preventDefault(); run(() => sendAmbassadorClaim({ activity, link }), (next) => { if (next.ok) setLink(""); }); }}>
+      <label htmlFor={id}>{label}</label>
+      <div className={s.inline}>
+        <input id={id} type="url" inputMode="url" required placeholder="Paste the link" value={link} onChange={(event) => setLink(event.target.value)} />
+        <button type="submit" className="button secondary" disabled={pending || !link.trim()}>Send</button>
+      </div>
+      {result ? <p className={result.ok ? s.okText : s.error} role="status">{result.message}</p> : null}
+    </form>
+  );
+}
+
+const INTRO_EMAIL = `Hi [teacher's name],
+
+I've been using PastPaperPrep to revise: real past-paper questions sorted by topic, with mark schemes and worked answers. I'm one of their student ambassadors, and they'd love to give every student at our school an account.
+
+Could I introduce you? Their team is at hello@pastpaperprep.com, or you can see what they offer schools at https://pastpaperprep.com/teachers.
+
+Thanks,
+[your name]`;
+
+function SchoolMission({ tips, claims }: { tips: HubItem[]; claims: HubClaim[] }) {
+  const { copied, copy } = useCopy();
+  const [note, setNote] = useState("");
+  const { pending, result, run } = useHubAction();
+  const intro = claims.find((claim) => claim.activity === "teacher_intro" && claim.status !== "declined");
+  return (
+    <>
+      <p className={s.lead}>A partnership gives every student at your school an account. It’s worth <b>+{P.schoolPartnership} points</b>, enough for Gold on its own. Find the right person and introduce us; we handle the rest.</p>
+      <ol className={s.howTo}>
+        <li><b>Find the right person.</b> Your exams or IB/Cambridge coordinator, a head of department, or the librarian.</li>
+        <li><b>Tell them in a sentence</b> why it helps you, and send our teachers page.</li>
+        <li><b>Introduce us by email</b> and copy in hello@pastpaperprep.com. A call with a teacher is worth <b>+{P.teacherCall}</b>.</li>
+      </ol>
+      <div className={s.quote}>
+        <p className={s.pre}>{INTRO_EMAIL}</p>
+        <button type="button" className="button secondary" onClick={() => copy("intro", INTRO_EMAIL)}>
+          {copied === "intro" ? <Check weight="bold" /> : <Copy weight="bold" />}{copied === "intro" ? "Copied" : "Copy email"}
+        </button>
+      </div>
+      <Tips tips={tips} />
+      {intro ? (
+        <p className={s.okText}>{intro.status === "approved" ? "Your teacher intro is counted. Thank you!" : "Intro sent. We’ll take it from here."}</p>
+      ) : (
+        <form className={s.logOther} onSubmit={(event) => { event.preventDefault(); run(() => sendAmbassadorClaim({ activity: "teacher_intro", note })); }}>
+          <label htmlFor="hub-teacher">Introduced a teacher? Tell us who (their role is enough).</label>
+          <div className={s.inline}>
+            <input id="hub-teacher" type="text" maxLength={300} required placeholder="e.g. IB coordinator, emailed on Monday" value={note} onChange={(event) => setNote(event.target.value)} />
+            <button type="submit" className="button secondary" disabled={pending || !note.trim()}>Send</button>
+          </div>
+          {result && !result.ok ? <p className={s.error} role="alert">{result.message}</p> : null}
+        </form>
+      )}
+    </>
+  );
+}
+
+function FeedbackMission({ tips }: { tips: HubItem[] }) {
+  const [note, setNote] = useState("");
+  const { pending, result, run } = useHubAction();
+  return (
+    <>
+      <p className={s.lead}>Something missing, confusing or broken? Tell us. <b>+{P.feedback}</b> when we act on it, <b>+{P.ideaShipped}</b> when we ship your idea.</p>
+      <Tips tips={tips} />
+      <form className={s.feedback} onSubmit={(event) => { event.preventDefault(); run(() => sendAmbassadorClaim({ activity: "feedback", note }), (next) => { if (next.ok) setNote(""); }); }}>
+        <label className={s.srOnly} htmlFor="hub-feedback">Your feedback</label>
+        <textarea id="hub-feedback" rows={3} maxLength={500} required placeholder="What should we fix or build?" value={note} onChange={(event) => setNote(event.target.value)} />
+        <div className={s.feedbackFoot}>
+          {result ? <span className={result.ok ? s.okText : s.error} role="status">{result.message}</span> : <span className={s.muted}>Or email hello@pastpaperprep.com</span>}
+          <button type="submit" className="button primary" disabled={pending || !note.trim()}>Send</button>
+        </div>
+      </form>
+    </>
+  );
+}
+
+/* ---------------- side column ---------------- */
+
+function LinkCard({ hub }: { hub: Hub }) {
+  const code = hub.vanityCode ?? hub.linkCode;
+  const url = code ? inviteUrl(SITE, code) : null;
+  const display = url?.replace(/^https:\/\//, "");
+  const { copied, copy } = useCopy();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(hub.vanityCode ?? "");
+  const { pending, result, run } = useHubAction();
+  return (
+    <section className={s.card} aria-labelledby="hub-link">
+      <h2 id="hub-link" className={s.cardTitle}>Your link</h2>
+      {url ? (
+        <div className={s.link}>
+          <span className={s.linkText} title={url}>{display}</span>
+          <button type="button" className="button primary" onClick={() => copy("link", url)}>
+            {copied === "link" ? <Check weight="bold" /> : <Copy weight="bold" />}{copied === "link" ? "Copied" : "Copy"}
+          </button>
+        </div>
+      ) : <p className={s.muted}>Your link isn’t ready yet. Refresh in a moment.</p>}
+      {editing ? (
+        <form className={s.codeForm} onSubmit={(event) => { event.preventDefault(); run(() => saveAmbassadorCode(draft), (next) => { if (next.ok) setEditing(false); }); }}>
+          <label htmlFor="hub-code">Your code</label>
+          <div className={s.inline}>
+            <span className={s.prefix}>/invite/</span>
+            <input id="hub-code" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={20} autoComplete="off" spellCheck={false} placeholder="yourname" />
+            <button type="submit" className="button primary" disabled={pending}>Save</button>
+          </div>
+          {hub.vanityCode ? <small className={s.muted}>Your old link stops working when you change it.</small> : null}
+          {result && !result.ok ? <p className={s.error} role="alert">{result.message}</p> : null}
+        </form>
+      ) : (
+        <button type="button" className={s.textButton} onClick={() => setEditing(true)}>
+          <PencilSimple weight="bold" aria-hidden="true" />{hub.vanityCode ? "Change code" : "Pick a short code"}
+        </button>
+      )}
+      <dl className={s.counts}>
+        <div><dt>Signed up</dt><dd>{hub.signedUp}</dd></div>
+        <div><dt>Practising</dt><dd>{hub.practising}</dd></div>
+        <div><dt>Bought</dt><dd>{hub.bought}</dd></div>
+      </dl>
+      <p className={s.gift}><Gift weight="bold" aria-hidden="true" />Friends get {DISCOUNT} off their first payment</p>
+    </section>
+  );
+}
+
+function RecentPoints({ hub }: { hub: Hub }) {
+  if (!hub.recent.length) return null;
+  return (
+    <section className={s.card} aria-labelledby="hub-recent">
+      <h2 id="hub-recent" className={s.cardTitle}>Recent points</h2>
+      <ul className={s.ledger}>
+        {hub.recent.map((event, index) => (
+          <li key={`${event.kind}-${event.at}-${index}`}><span>{EVENT_LABELS[event.kind] ?? "Points"}</span><b data-negative={event.points < 0 ? "" : undefined}>{event.points > 0 ? `+${event.points}` : event.points}</b></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const POINT_ROWS: [string, number][] = [
+  ["Friend practises 10 questions", P.friendPractised],
+  ["Friend buys a plan", P.friendBought],
+  ["Reddit reply", P.redditReply],
+  ["Reddit, TikTok or Instagram post", P.socialPost],
+  ["Feedback we act on", P.feedback],
+  ["Idea we ship", P.ideaShipped],
+  ["Teacher call", P.teacherCall],
+  ["School partnership", P.schoolPartnership],
+];
+
+function PointsTable() {
+  return (
+    <details className={s.card} name="ambassador-points">
+      <summary className={s.cardSummary}>How points work<CaretDown weight="bold" aria-hidden="true" /></summary>
+      <table className={s.table}>
+        <tbody>{POINT_ROWS.map(([label, points]) => <tr key={label}><td>{label}</td><td>{points}</td></tr>)}</tbody>
+      </table>
+      <p className={s.muted}>We check everything by hand, usually within a few days. A friend’s purchase counts after 14 days.</p>
+    </details>
+  );
+}

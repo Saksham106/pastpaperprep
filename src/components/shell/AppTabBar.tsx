@@ -21,7 +21,7 @@ export function AppTabBar({ pathname, links, state }: { pathname: string; links:
   const sheet = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const place = currentPlace(pathname);
-  const { places, yours } = shellItems(links);
+  const { places, yours } = shellItems(links, state?.ambassador === true);
   const tabs = places.filter((item) => item.place !== "notes");
   const inSheet = [...places.filter((item) => item.place === "notes"), ...yours];
   const meActive = place !== null && !tabs.some((item) => item.place === place);
