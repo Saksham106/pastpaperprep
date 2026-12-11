@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C6.3",
+  "slug": "redox",
+  "title": "Redox",
+  "level": "Core",
+  "topic": 25,
+  "summary": "Burning, rusting and getting metals out of their ores all move oxygen from place to place. The substance that takes oxygen is oxidised, the one that gives it up is reduced, and the two changes always come as a pair: a [[redox-reaction|redox reaction]]. Extended students also track [[electron|electrons]] and [[oxidation-number|oxidation numbers]].",
+  "goals": [
+    {
+      "text": "Define [[oxidation|oxidation]] and [[reduction|reduction]] as the gain and the loss of oxygen.",
+      "bullets": [
+        "C6.3-2"
+      ]
+    },
+    {
+      "text": "Define a redox reaction, and pick out redox reactions by looking for oxygen passing from one reactant to another.",
+      "bullets": [
+        "C6.3-1",
+        "C6.3-3"
+      ]
+    },
+    {
+      "text": "Identify which reactant is oxidised and which is reduced, and read names such as iron(II), iron(III) and copper(II) as the charge on a metal ion.",
+      "bullets": [
+        "C6.3-4"
+      ]
+    },
+    {
+      "text": "Define oxidation as a loss of electrons or a rise in oxidation number, and reduction as a gain of electrons or a fall in oxidation number.",
+      "bullets": [
+        "C6.3-5",
+        "C6.3-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use electron changes in an equation to decide which species is oxidised and which is reduced.",
+      "bullets": [
+        "C6.3-5",
+        "C6.3-6"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.1",
+    "C2.2",
+    "C2.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "oxidation and reduction",
+    "what is a redox reaction",
+    "OIL RIG",
+    "gain of oxygen is oxidation",
+    "what does iron(III) mean",
+    "oxidation is loss of electrons"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-potassium-ion",
+      "prompt": "A potassium ion, $\\ce{K+}$, has 18 electrons. How many electrons does a potassium atom have?",
+      "hint": "Think about how an atom turns into a positive ion.",
+      "answer": {
+        "value": 19,
+        "tolerance": 0
+      },
+      "explain": "A $1+$ ion forms when its atom loses one electron, so the atom had $18 + 1 = 19$. Revise it in {{lesson:C2.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "18+1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-which-compound",
+      "prompt": "Magnesium burns in oxygen: $\\ce{2Mg + O2 -> 2MgO}$. Which substance in this equation is a compound?",
+      "hint": "Count the different elements in each substance.",
+      "options": [
+        {
+          "text": "magnesium oxide",
+          "correct": true
+        },
+        {
+          "text": "oxygen",
+          "correct": false
+        },
+        {
+          "text": "magnesium",
+          "correct": false
+        }
+      ],
+      "explain": "Magnesium oxide holds two different elements, chemically joined. An oxygen molecule has two atoms, but both are oxygen, so it is an element. Revise it in {{lesson:C2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "magnesium oxide"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "oxygen",
+      "heading": "Gaining and losing oxygen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Light a pad of steel wool and it glows and crackles. Its iron is joining with oxygen from the air to make a dark iron oxide. In a furnace the opposite happens to an ore: the oxygen is stripped out of a metal oxide, and the metal is left."
+        },
+        {
+          "type": "definition",
+          "term": "oxidation and reduction (oxygen)",
+          "statement": "A substance undergoes [[oxidation|oxidation]] when it gains oxygen. It undergoes [[reduction|reduction]] when it loses oxygen.",
+          "plain": "Oxygen in: oxidised. Oxygen out: reduced."
+        },
+        {
+          "type": "text",
+          "text": "To decide which, look at one substance and what it turns into. If it has taken on oxygen, it was oxidised. If it has given oxygen away, it was reduced. Count only oxygen that moves to or from another substance: a carbonate that gives off carbon dioxide ends with fewer oxygen atoms, but nothing has taken oxygen from it, so it is not reduced."
+        },
+        {
+          "type": "example",
+          "id": "ex-sulfur-nickel",
+          "question": "Say whether each change is an oxidation or a reduction, and give a reason. (a) Yellow sulfur burns with a blue flame to form sulfur dioxide. (b) Green nickel(II) oxide is turned into nickel metal.",
+          "steps": [
+            "(a) Sulfur has no oxygen to start with. Sulfur dioxide, $\\ce{SO2}$, contains oxygen, so the sulfur has taken some on.",
+            "(b) Nickel(II) oxide, $\\ce{NiO}$, contains oxygen. Nickel metal contains none, so the oxide has given up its oxygen.",
+            "Match each change to a definition: taking on oxygen is oxidation, giving it up is reduction."
+          ],
+          "answer": "(a) Oxidation: sulfur gains oxygen as it becomes sulfur dioxide. (b) Reduction: nickel(II) oxide loses oxygen as it becomes nickel.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) oxidation, sulfur gains oxygen; (b) reduction, nickel(II) oxide loses oxygen",
+            "requires": [
+              "(a) oxidation",
+              "sulfur gains oxygen",
+              "(b) reduction",
+              "nickel(II) oxide loses oxygen"
+            ],
+            "forbids": [
+              "sulfur loses oxygen",
+              "nickel(II) oxide gains oxygen",
+              "(a) reduction",
+              "(b) oxidation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-carbon-change",
+          "prompt": "Which change is a reduction?",
+          "hint": "For each change, compare the oxygen in the starting substance with the oxygen in what it becomes.",
+          "options": [
+            {
+              "text": "carbon dioxide turning into carbon monoxide",
+              "correct": true
+            },
+            {
+              "text": "carbon monoxide turning into carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "carbon turning into carbon monoxide",
+              "correct": false
+            },
+            {
+              "text": "hydrogen turning into water",
+              "correct": false
+            }
+          ],
+          "explain": "A carbon dioxide molecule has two oxygen atoms and carbon monoxide has one, so the change loses oxygen: a reduction, even though the product is still an oxide. The reverse change, carbon monoxide to carbon dioxide, gains oxygen. Carbon and hydrogen gain oxygen too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carbon dioxide turning into carbon monoxide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redox",
+      "heading": "Redox: both changes at once",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Oxygen does not disappear. When oxygen leaves one reactant and joins another, the first is reduced and the second is oxidised in the same step. So in a reaction like this, a reduction never happens by itself: an oxidation happens alongside it."
+        },
+        {
+          "type": "definition",
+          "term": "redox reaction",
+          "statement": "A [[redox-reaction|redox reaction]] involves oxidation and reduction occurring together, at the same moment.",
+          "plain": "Redox joins the first letters of reduction and oxidation."
+        },
+        {
+          "type": "figure",
+          "id": "C6-3-tin-smelting",
+          "alt": "Equation for smelting tin: SnO2 plus 2C gives Sn plus 2CO. An arrow above the equation runs from 2C to 2CO, labelled carbon gains oxygen: oxidised. An arrow below runs from SnO2 to Sn, labelled tin(IV) oxide loses oxygen: reduced.",
+          "caption": "Tin ore is mostly tin(IV) oxide. Heated carbon takes its oxygen, and tin metal is left."
+        },
+        {
+          "type": "text",
+          "text": "To identify a redox reaction from an equation, check whether oxygen leaves one reactant and ends up in another. Then name them: the reactant that gains oxygen is oxidised, and the reactant that loses oxygen is reduced. When an acid neutralises an alkali, or two solutions give a precipitate, ions only join new partners: no reactant takes oxygen from another, so neither reaction is redox."
+        },
+        {
+          "type": "example",
+          "id": "ex-thermite",
+          "question": "Gaps in railway lines can be welded with the thermite reaction. A mixture of aluminium powder and iron(III) oxide is lit, and molten iron runs into the gap: $\\ce{Fe2O3 + 2Al -> 2Fe + Al2O3}$. A student writes: \"This is an oxidation, because aluminium gains oxygen.\" Explain why her answer is incomplete, and why the reaction is redox.",
+          "steps": [
+            "Her half is right: $\\ce{Al}$ ends up in $\\ce{Al2O3}$, so it has taken on oxygen.",
+            "The missing half: $\\ce{Fe2O3}$ ends up as $\\ce{Fe}$, so it has given its oxygen away.",
+            "Name both changes, then link them: they happen together."
+          ],
+          "answer": "She has described only the oxidation. Aluminium takes oxygen from the iron(III) oxide and becomes aluminium oxide, so aluminium is oxidised. Iron(III) oxide loses its oxygen and becomes iron, so iron(III) oxide is reduced. Both changes occur together, which makes it a redox reaction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Al gains oxygen (oxidised); Fe2O3 loses oxygen (reduced); simultaneous, so redox",
+            "requires": [
+              "aluminium is oxidised",
+              [
+                "takes oxygen",
+                "gains oxygen"
+              ],
+              "iron(III) oxide is reduced",
+              [
+                "loses its oxygen",
+                "loses oxygen"
+              ],
+              [
+                "occur together",
+                "at the same time",
+                "simultaneously"
+              ]
+            ],
+            "forbids": [
+              "aluminium is reduced",
+              "iron(III) oxide is oxidised",
+              "iron is oxidised"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-so2-reduced",
+          "prompt": "In which reaction is sulfur dioxide reduced?",
+          "hint": "Follow the sulfur dioxide to what it becomes, and compare their oxygen.",
+          "options": [
+            {
+              "text": "sulfur dioxide + hydrogen sulfide → sulfur + water",
+              "correct": true
+            },
+            {
+              "text": "sulfur dioxide + nitrogen dioxide → sulfur trioxide + nitrogen monoxide",
+              "correct": false
+            },
+            {
+              "text": "sulfur dioxide + oxygen → sulfur trioxide",
+              "correct": false
+            },
+            {
+              "text": "sulfur + oxygen → sulfur dioxide",
+              "correct": false
+            }
+          ],
+          "explain": "With hydrogen sulfide, sulfur dioxide gives its oxygen to the hydrogen and is left as sulfur, so it is reduced. With nitrogen dioxide it takes oxygen and becomes sulfur trioxide: it is oxidised, while the nitrogen dioxide is reduced. With oxygen it is oxidised too. In the last reaction sulfur dioxide is a product, not a reactant: it is the sulfur that changes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sulfur dioxide + hydrogen sulfide → sulfur + water"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tungsten-gas",
+          "prompt": "Tungsten metal for lamp filaments is made by heating tungsten oxide in a stream of gas. The gas takes the oxygen away, leaving the metal. Which gas could do this?",
+          "hint": "The oxide is reduced. Think about what must happen to the gas at the same time.",
+          "options": [
+            {
+              "text": "hydrogen",
+              "correct": true
+            },
+            {
+              "text": "carbon dioxide",
+              "correct": false
+            },
+            {
+              "text": "steam",
+              "correct": false
+            },
+            {
+              "text": "oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "The tungsten oxide is reduced, so the gas must be oxidised: it has to take on oxygen. Hydrogen does, becoming water: $\\ce{WO3 + 3H2 -> W + 3H2O}$. Carbon dioxide is the tempting slip, from thinking anything with carbon acts like carbon; but it and steam are what carbon and hydrogen become once they have taken oxygen, so they do not strip oxygen from the oxide. Oxygen would add oxygen, not remove it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrogen"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-redox-list",
+          "prompt": "Four reactions are listed. W: magnesium carbonate → magnesium oxide + carbon dioxide. X: magnesium + silicon dioxide → magnesium oxide + silicon. Y: iron(II) oxide + carbon → iron + carbon monoxide. Z: zinc oxide + carbon monoxide → zinc + carbon dioxide. Which are redox reactions?",
+          "hint": "For each reaction, ask whether oxygen leaves one reactant and ends up in a different reactant.",
+          "options": [
+            {
+              "text": "X, Y and Z",
+              "correct": true
+            },
+            {
+              "text": "W, X, Y and Z",
+              "correct": false
+            },
+            {
+              "text": "Y and Z",
+              "correct": false
+            },
+            {
+              "text": "X and Y",
+              "correct": false
+            }
+          ],
+          "explain": "W splits one compound into two oxides; no second reactant takes oxygen, so it is not redox. Choosing Y and Z comes from thinking only metal oxides are reduced: in X, silicon dioxide loses oxygen to magnesium. Choosing X and Y misses that carbon monoxide in Z can still gain oxygen, though it is already an oxide.",
+          "verify": {
+            "kind": "choice",
+            "truth": "X, Y and Z"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Explain why this is a redox reaction\" needs three things: the reactant that gains oxygen, the reactant that loses oxygen, and the fact that both happen together. Describing only one change leaves the answer incomplete."
+        }
+      ]
+    },
+    {
+      "id": "ion-names",
+      "heading": "Roman numerals in names",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Iron can form two different ions, $\\ce{Fe^2+}$ and $\\ce{Fe^3+}$. A name like \"iron sulfate\" would not tell you which one a compound contains, so the name carries a Roman numeral in brackets."
+        },
+        {
+          "type": "text",
+          "text": "The numeral is the metal's [[oxidation-number|oxidation number]]. For the metal ions you meet here, it equals the charge on the ion: iron(II) means $\\ce{Fe^2+}$, iron(III) means $\\ce{Fe^3+}$ and copper(II) means $\\ce{Cu^2+}$."
+        },
+        {
+          "type": "text",
+          "text": "The numeral is not a count of atoms. Copper(II) chloride, $\\ce{CuCl2}$, has only one copper ion in its formula; the (II) is that ion's charge."
+        },
+        {
+          "type": "example",
+          "id": "ex-ion-names",
+          "question": "Name the compound made from each pair of ions. (a) $\\ce{Cu^2+}$ and $\\ce{NO3-}$ (b) $\\ce{Fe^3+}$ and $\\ce{OH-}$ (c) $\\ce{Fe^2+}$ and $\\ce{SO4^2-}$",
+          "steps": [
+            "Write the metal first, with its ion's charge as a Roman numeral in brackets: copper(II), iron(III), iron(II).",
+            "Then add the name of the negative ion: nitrate, hydroxide, sulfate.",
+            "The numeral depends only on the metal ion's charge. How many negative ions are needed to balance it does not change the name."
+          ],
+          "answer": "(a) copper(II) nitrate (b) iron(III) hydroxide (c) iron(II) sulfate",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "copper(II) nitrate; iron(III) hydroxide; iron(II) sulfate",
+            "requires": [
+              "copper(II) nitrate",
+              "iron(III) hydroxide",
+              "iron(II) sulfate"
+            ],
+            "forbids": [
+              "iron(II) hydroxide",
+              "iron(III) sulfate",
+              "copper(I) nitrate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iron-air",
+          "prompt": "Pale green iron(II) sulfate solution, left open to the air, slowly turns yellow-brown as iron(III) sulfate forms. What has happened to the iron?",
+          "hint": "Turn each name into the ion it describes.",
+          "options": [
+            {
+              "text": "the charge on each iron ion has risen from 2+ to 3+",
+              "correct": true
+            },
+            {
+              "text": "the charge on each iron ion has fallen from 3+ to 2+",
+              "correct": false
+            },
+            {
+              "text": "the number of iron atoms in the formula has risen from 2 to 3",
+              "correct": false
+            }
+          ],
+          "explain": "Iron(II) means $\\ce{Fe^2+}$ and iron(III) means $\\ce{Fe^3+}$, so the charge rises by one. Reading the numerals as atom counts is the slip: iron(II) sulfate, $\\ce{FeSO4}$, has one iron per formula and iron(III) sulfate, $\\ce{Fe2(SO4)3}$, has two.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the charge on each iron ion has risen from 2+ to 3+"
+          }
+        }
+      ]
+    },
+    {
+      "id": "electrons",
+      "heading": "Electrons and oxidation numbers",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many reactions move electrons rather than oxygen. A metal atom that becomes a positive ion has lost [[electron|electrons]]; a non-metal atom that becomes a negative ion has gained them ({{lesson:C2.4}})."
+        },
+        {
+          "type": "definition",
+          "term": "oxidation and reduction (electrons)",
+          "statement": "[[oxidation|Oxidation]] is a loss of electrons, or a rise in [[oxidation-number|oxidation number]]. [[reduction|Reduction]] is a gain of electrons, or a fall in oxidation number.",
+          "plain": "Remember OIL RIG: loss is oxidation, gain is reduction (of electrons)."
+        },
+        {
+          "type": "text",
+          "text": "Electrons cannot vanish either. Every electron one substance gives up is taken by a different one, so a reaction that passes electrons along is a redox reaction. The two definitions agree, too: magnesium that gains oxygen to form $\\ce{MgO}$ also loses two electrons to become $\\ce{Mg^2+}$."
+        },
+        {
+          "type": "text",
+          "text": "You read oxidation numbers from names (an uncombined element, such as iron metal, is $0$); the syllabus does not ask you to work them out. When iron(II) becomes iron(III), the number rises from $+2$ to $+3$. Each $\\ce{Fe^2+}$ ion has lost one electron, so it is oxidised."
+        },
+        {
+          "type": "text",
+          "text": "Electrolysis uses the same words. At the cathode, ions gain electrons (reduction); at the anode, electrons are lost (oxidation), as {{lesson:C4.1}} shows."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-chlorine",
+          "question": "Hot iron wool is lowered into a gas jar of chlorine. It glows, and brown iron(III) chloride forms, made of $\\ce{Fe^3+}$ and $\\ce{Cl-}$ ions: $\\ce{2Fe(s) + 3Cl2(g) -> 2FeCl3(s)}$. No oxygen takes part, so a student says this cannot be a redox reaction. Use electrons to show that she is wrong.",
+          "steps": [
+            "Iron atoms become $\\ce{Fe^3+}$ ions, so each iron atom gives away three electrons. The name iron(III) shows this: the oxidation number rises from $0$ in the metal to $+3$.",
+            "Each $\\ce{Cl2}$ molecule becomes two $\\ce{Cl-}$ ions, so each chlorine atom takes one electron.",
+            "Link each change to its name, and say that the electrons the iron loses are the ones the chlorine gains."
+          ],
+          "answer": "Each iron atom loses three electrons to form an iron(III) ion, $\\ce{Fe^3+}$, so iron is oxidised. Each chlorine atom gains one electron to form a chloride ion, $\\ce{Cl-}$, so chlorine is reduced. The electrons lost by iron are gained by chlorine at the same time, so the reaction is redox.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Fe loses three electrons each (oxidised); Cl gains one electron each (reduced); at the same time",
+            "requires": [
+              "iron atom loses three electrons",
+              "iron is oxidised",
+              "chlorine atom gains one electron",
+              "chlorine is reduced",
+              "at the same time"
+            ],
+            "forbids": [
+              "iron is reduced",
+              "chlorine is oxidised",
+              "iron atom gains",
+              "chlorine atom loses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-benedict-copper",
+          "prompt": "Benedict's test for reducing sugars ({{lesson:B4.1}}) starts with a blue solution containing copper(II) ions. A reducing sugar turns them into a brick-red precipitate of copper(I) oxide. What happens to the copper?",
+          "hint": "Use the Roman numerals to see how the copper's oxidation number changes.",
+          "options": [
+            {
+              "text": "it is reduced, because each copper ion gains an electron",
+              "correct": true
+            },
+            {
+              "text": "it is oxidised, because the copper gains oxygen",
+              "correct": false
+            },
+            {
+              "text": "it is oxidised, because each copper ion loses an electron",
+              "correct": false
+            },
+            {
+              "text": "it is neither, because the copper stays a positive ion",
+              "correct": false
+            }
+          ],
+          "explain": "The oxidation number falls from $+2$ to $+1$, so each copper(II) ion has gained one electron: it is reduced, which is why the sugars are called reducing sugars. \"Gains oxygen\" is the tempting slip: the product is an oxide, but the copper(II) sulfate in the reagent already contains oxygen, so the oxygen rule cannot decide it. The falling oxidation number does.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is reduced, because each copper ion gains an electron"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iron-iodide",
+          "prompt": "Aqueous iron(III) chloride is added to aqueous potassium iodide, and brown iodine forms: $\\ce{2Fe^3+(aq) + 2I-(aq) -> 2Fe^2+(aq) + I2(aq)}$. Which species is reduced?",
+          "hint": "For each reactant, decide whether it gains or loses electrons as it becomes a product.",
+          "options": [
+            {
+              "text": "iron(III) ions",
+              "correct": true
+            },
+            {
+              "text": "iodide ions",
+              "correct": false
+            },
+            {
+              "text": "iron(II) ions",
+              "correct": false
+            },
+            {
+              "text": "iodine molecules",
+              "correct": false
+            }
+          ],
+          "explain": "Each $\\ce{Fe^3+}$ ion gains one electron to become $\\ce{Fe^2+}$, so the iron(III) ions are reduced: the oxidation number falls from $+3$ to $+2$. Choosing iodide ions comes from reading the falling positive charge as oxidation; the iodide ions in fact lose electrons. Iron(II) ions and iodine are products.",
+          "verify": {
+            "kind": "choice",
+            "truth": "iron(III) ions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A substance that gains oxygen is oxidised; a substance that loses oxygen is reduced.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A redox reaction involves oxidation and reduction happening together. When the reaction moves oxygen, the reactant that gains it is oxidised and the reactant that loses it is reduced.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In a name such as iron(III) oxide, the Roman numeral after the metal is its oxidation number, which for these ions is the charge: iron(II) is $\\ce{Fe^2+}$, iron(III) is $\\ce{Fe^3+}$, copper(II) is $\\ce{Cu^2+}$. It does not count atoms.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Electrons lost, or oxidation number up: oxidation. Electrons gained, or oxidation number down: reduction (OIL RIG).",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming a product, such as carbon dioxide or iron, as the substance oxidised or reduced. The question wants a reactant: name the one that gains or loses the oxygen.",
+    "Calling a metal oxide \"oxidised\" because its name contains \"oxide\". When it gives its oxygen to carbon, the metal oxide is reduced and the carbon is oxidised.",
+    "Treating every reaction that involves oxygen compounds as redox. Heating a carbonate releases carbon dioxide, but no second substance gains oxygen, so it is not redox.",
+    "Taking the Roman numeral to mean how many metal atoms there are. Copper(II) chloride is $\\ce{CuCl2}$: the (II) is the charge on its single copper ion.",
+    "Extended: calling a fall in positive charge, such as $\\ce{Fe^3+}$ becoming $\\ce{Fe^2+}$, an oxidation. The ion has gained an electron, so it is reduced.",
+    "Extended: writing \"copper is reduced\" when copper(II) ions in solution turn into copper metal. Name the copper(II) ions, $\\ce{Cu^2+}$, as the species that gains electrons."
+  ],
+  "examTips": [
+    "For \"Identify the substance reduced\", give the name of a reactant, not a product. Adding the reason, such as \"it loses oxygen\", guards against swapping the two.",
+    "To \"Define\" a redox reaction, include the timing: oxidation and reduction happen simultaneously. \"A reaction with oxygen\" does not define it.",
+    "Extended: for \"Explain in terms of electrons\", say which species loses electrons and which gains them, then name each change. An answer that only talks about oxygen does not answer the question."
+  ],
+  "readingMinutes": 21
+}

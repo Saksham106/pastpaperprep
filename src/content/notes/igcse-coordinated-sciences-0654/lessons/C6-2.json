@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C6.2",
+  "slug": "rate-of-reaction",
+  "title": "Rate of reaction",
+  "level": "Core",
+  "topic": 25,
+  "summary": "The [[rate-of-reaction|rate of reaction]] is how fast reactants turn into [[product|products]]. A more concentrated solution, a higher gas pressure, a larger [[surface-area|surface area]], a higher temperature or a [[catalyst|catalyst]] each make a reaction faster. In the lab you follow a gas or a falling mass over time. Extended students explain every change with [[collision-theory|collision theory]].",
+  "goals": [
+    {
+      "text": "Say which way the rate moves when you change the [[concentration|concentration]] of a solution, the [[pressure|pressure]] of a gas, the surface area of a solid or the temperature, or add a catalyst. State what makes a substance a catalyst.",
+      "bullets": [
+        "C6.2-1",
+        "C6.2-2"
+      ]
+    },
+    {
+      "text": "Describe how to follow a reaction by collecting its gas or measuring a change in mass.",
+      "bullets": [
+        "C6.2-3"
+      ]
+    },
+    {
+      "text": "Interpret rate graphs and results tables, and work out a mean rate.",
+      "bullets": [
+        "C6.2-4"
+      ]
+    },
+    {
+      "text": "Describe collision theory: how many [[particle|particles]] share each unit volume, how often they collide, their [[kinetic-energy|kinetic energy]] and the [[activation-energy|activation energy]].",
+      "bullets": [
+        "C6.2-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use collision theory to explain each change in rate, and state that a catalyst works by lowering the activation energy.",
+      "bullets": [
+        "C6.2-5",
+        "C6.2-6"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "B6.2",
+    "C1.1",
+    "C3.1",
+    "C3.3",
+    "C5.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "speed of reaction",
+    "factors affecting rate",
+    "collision theory",
+    "gas syringe experiment",
+    "mass loss rate experiment",
+    "how a catalyst works"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-labelled-bottle",
+      "prompt": "A bottle of copper(II) sulfate solution is labelled $80\\ \\text{g/dm}^3$. A student pours $25\\ \\text{cm}^3$ of it into a beaker. How does the concentration in the beaker compare with the bottle's?",
+      "hint": "Concentration is mass per dm³ of solution. Does pouring change that ratio?",
+      "options": [
+        {
+          "text": "the same as in the bottle",
+          "correct": true
+        },
+        {
+          "text": "lower than in the bottle",
+          "correct": false
+        },
+        {
+          "text": "higher than in the bottle",
+          "correct": false
+        }
+      ],
+      "explain": "The beaker holds less copper(II) sulfate, but in less water too, so each dm³ still holds $80\\ \\text{g}$. A smaller portion is not a more dilute one. Revise it in {{lesson:C3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same as in the bottle"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-diluted-sugar",
+      "prompt": "Water is stirred into $50\\ \\text{cm}^3$ of a sugar solution until the total volume is $100\\ \\text{cm}^3$. How have the dissolved sugar particles changed?",
+      "hint": "Ask whether any sugar was added or removed, then how much space it now shares.",
+      "options": [
+        {
+          "text": "the same number, spread further apart",
+          "correct": true
+        },
+        {
+          "text": "the same number, just as close together",
+          "correct": false
+        },
+        {
+          "text": "fewer of them, the same distance apart",
+          "correct": false
+        }
+      ],
+      "explain": "No sugar was added or removed, so the number of particles is the same, but they now share twice the volume: further apart, with fewer in each cm³. Staying just as close ignores the extra water; losing particles mixes up a lower concentration with less sugar. Revise it in {{lesson:C3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the same number, spread further apart"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "factors",
+      "heading": "What speeds a reaction up",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A firework is over in a second. A bronze statue takes years to turn green. The [[rate-of-reaction|rate of reaction]] measures how fast a reaction goes: how quickly the reactants are used up, or how quickly the [[product|products]] are made."
+        },
+        {
+          "type": "text",
+          "text": "Five changes alter the rate of the same reaction. Each one works in reverse too: undo the change and the reaction slows down."
+        },
+        {
+          "type": "text",
+          "text": "1. Concentration. A reactant in a more concentrated solution reacts faster, and a more dilute one reacts more slowly. Pouring in a bigger volume of the same solution does not speed things up, because its [[concentration|concentration]] is unchanged."
+        },
+        {
+          "type": "text",
+          "text": "2. Gas pressure. For reactions between gases, raising the [[pressure|pressure]] speeds them up. Squeezing the gases into less space raises the pressure. Pressure only matters for reactants that are gases."
+        },
+        {
+          "type": "text",
+          "text": "3. [[surface-area|Surface area]]. A solid reacts only where the other reactant touches it, at its surface. Cut the same mass into small pieces, or grind it to a powder, and far more surface is exposed, so it reacts faster."
+        },
+        {
+          "type": "text",
+          "text": "4. Temperature. Warming the mixture makes it react faster, and cooling slows it down. Food keeps longer in a fridge because the reactions that spoil it are slower in the cold."
+        },
+        {
+          "type": "text",
+          "text": "5. A catalyst. Adding one makes the reaction faster. Take it out again, and the reaction drops back to its slower rate."
+        },
+        {
+          "type": "definition",
+          "term": "catalyst",
+          "statement": "A substance that speeds up a reaction and is still present, chemically the same and with the same mass, when the reaction has finished.",
+          "plain": "It is not used up, so the same catalyst can be used again and again."
+        },
+        {
+          "type": "text",
+          "text": "Many [[transition-element|transition elements]] and their compounds act as catalysts ({{lesson:C8.4}}). In living things the catalysts are [[enzyme|enzymes]], proteins that speed up the reactions in cells ({{lesson:B5.1}}). Too much heat damages an enzyme, so warming an enzyme reaction only helps up to a point."
+        },
+        {
+          "type": "example",
+          "id": "ex-antacid-tablet",
+          "question": "Antacid tablets contain calcium carbonate, which reacts with the hydrochloric acid in your stomach. (a) The packet says: chew the tablets, do not swallow them whole. Use rates of reaction to explain this advice. (b) A student thinks a large glass of water taken with a tablet makes it work faster, because there is more liquid for it to react with. The water dilutes the stomach acid. Explain why she is wrong.",
+          "steps": [
+            "(a) Chewing breaks the tablet into many small pieces. The mass is the same, but much more of it is exposed to the acid.",
+            "(b) The water spreads the same acid through a bigger volume, so the acid is less concentrated. More liquid is not more concentrated acid.",
+            "For each part, give the direction of the change in rate first, then the reason."
+          ],
+          "answer": "(a) The chewed tablet reacts faster, because its small pieces have a larger surface area, so it relieves the acid sooner. (b) The diluted acid reacts more slowly, not faster, because its concentration is lower.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) chewed: faster, larger surface area; (b) diluted: slower, lower concentration",
+            "requires": [
+              "chewed tablet reacts faster",
+              "larger surface area",
+              "diluted acid reacts more slowly",
+              [
+                "concentration is lower",
+                "lower concentration"
+              ]
+            ],
+            "forbids": [
+              "chewed tablet reacts more slowly",
+              "diluted acid reacts faster",
+              "smaller surface area",
+              "higher concentration"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gas-tank",
+          "prompt": "Nitrogen and hydrogen are gases. They react slowly inside a sealed steel tank. Which change would make the reaction slower?",
+          "hint": "Ask what each change does to the temperature or pressure, or whether it adds a catalyst.",
+          "options": [
+            {
+              "text": "moving the same gases into a tank twice as big",
+              "correct": true
+            },
+            {
+              "text": "pumping more of the same gases into the tank",
+              "correct": false
+            },
+            {
+              "text": "warming the tank and the gases inside it",
+              "correct": false
+            },
+            {
+              "text": "putting a suitable catalyst inside the tank",
+              "correct": false
+            }
+          ],
+          "explain": "The same gases in twice the space are at a lower pressure, so they react more slowly. More gas in the tank raises the pressure; warming and a catalyst also speed the reaction up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "moving the same gases into a tank twice as big"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-catalyst-equation",
+          "prompt": "Ethene and steam react to make ethanol, $\\ce{C2H4 + H2O -> C2H5OH}$. The reaction is faster when a phosphoric acid catalyst is present. A student rewrites the equation to show the catalyst. Where should the phosphoric acid go?",
+          "hint": "Compare the catalyst at the end of the reaction with the catalyst at the start.",
+          "options": [
+            {
+              "text": "above the arrow, as it is unchanged at the end",
+              "correct": true
+            },
+            {
+              "text": "on the left, as a reactant that gets used up",
+              "correct": false
+            },
+            {
+              "text": "on both sides, with less of it on the right",
+              "correct": false
+            }
+          ],
+          "explain": "A catalyst is chemically the same, with the same mass, when the reaction has finished. It is neither used up nor made, so it belongs above the arrow, not among the reactants or products. Putting it on the left treats it as used up; less on the right treats it as partly used up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "above the arrow, as it is unchanged at the end"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measuring",
+      "heading": "Following a reaction in the lab",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To measure a rate, track one quantity as the reaction goes: how much product has formed, or how much reactant is left. When a reaction gives off a gas, the gas is the easiest thing to follow."
+        },
+        {
+          "type": "figure",
+          "id": "C6-2-apparatus",
+          "alt": "Three set-ups. a: a stoppered conical flask of reaction mixture with pieces of solid; a delivery tube leads to a gas syringe, plunger partly out. b: the same flask, its delivery tube running through a trough of water into an inverted measuring cylinder with gas collected at the top. c: a flask with a cotton wool plug standing on a balance that reads mass in grams."
+        },
+        {
+          "type": "text",
+          "text": "1. Collect the gas. A bung and delivery tube carry it into a gas syringe, or into an upside-down measuring cylinder filled with water. Start timing the moment the reactants meet, then read the volume at fixed intervals, such as every 15 seconds."
+        },
+        {
+          "type": "text",
+          "text": "2. Measure the change in mass. Stand an open flask on a balance with a loose plug of cotton wool in its neck. As gas escapes, the reading falls. Gas can pass through the cotton wool, but any spray of liquid is caught, so the mass does not fall too far. This suits a dense gas such as carbon dioxide; hydrogen is so light that the reading barely moves."
+        },
+        {
+          "type": "text",
+          "text": "Change one factor only. Keep everything else fixed (the mass and size of any solid, the volume and concentration of the solution, the temperature), so any difference in rate comes from that one factor."
+        },
+        {
+          "type": "examTip",
+          "text": "On Papers 5 and 6, a gas volume is measured with a gas syringe or a measuring cylinder. A beaker or a conical flask has no accurate scale, so naming one earns no mark."
+        },
+        {
+          "type": "example",
+          "id": "ex-eggshell-vinegar",
+          "question": "Eggshell is mainly calcium carbonate. It fizzes in vinegar, giving off carbon dioxide. Describe how you could use a balance to find out how the concentration of the vinegar affects the rate of this reaction.",
+          "steps": [
+            "Measure: carbon dioxide leaves the flask, so the mass on the balance falls.",
+            "Change: dilute the vinegar with water, keeping the total volume the same.",
+            "Control: everything else stays the same, so only the concentration differs."
+          ],
+          "answer": "Put $40\\ \\text{cm}^3$ of vinegar in a conical flask on a balance and add $1.0\\ \\text{g}$ of crushed eggshell. Plug the neck with cotton wool and start a stopwatch. Record the mass straight away, then every 30 seconds until it stops changing. Repeat with vinegar diluted with water, such as $30\\ \\text{cm}^3$ of vinegar mixed with $10\\ \\text{cm}^3$ of water. Keep the same total volume, the same mass of eggshell crushed to the same size, and the same temperature. The faster the mass falls at the start, the higher the rate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flask on balance with cotton wool; stopwatch; mass at regular times; dilute vinegar with water; same total volume, mass and size of eggshell, temperature; faster fall = faster rate",
+            "requires": [
+              "balance",
+              "cotton wool",
+              "stopwatch",
+              "record the mass",
+              [
+                "diluted with water",
+                "mixed with"
+              ],
+              "same total volume",
+              "same mass of eggshell",
+              "same temperature",
+              "faster the mass falls"
+            ],
+            "forbids": [
+              "mass increases",
+              "different mass of eggshell",
+              "different temperature"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-limestone-variables",
+          "prompt": "A student compares limestone lumps with crushed limestone in dilute hydrochloric acid, collecting the carbon dioxide in a gas syringe. Which of these must she keep the same in both runs?",
+          "hint": "Sort the options into what she changes, what she measures and what she controls.",
+          "options": [
+            {
+              "text": "the total mass of limestone",
+              "correct": true
+            },
+            {
+              "text": "the size of the limestone pieces",
+              "correct": false
+            },
+            {
+              "text": "the volume of gas after one minute",
+              "correct": false
+            },
+            {
+              "text": "the time taken for fizzing to stop",
+              "correct": false
+            }
+          ],
+          "explain": "Piece size is what she changes. The gas volume and the fizzing time are results, so they should differ. The limestone mass must be fixed, or it would change the results too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the total mass of limestone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "heading": "Reading rate graphs and tables",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plot the volume of gas (or the mass lost) against time. How steep the line is tells you the rate: a steeper climb means a faster reaction. It is the same idea as the [[gradient|gradient]] of a distance–time graph giving a speed ({{lesson:P1.2}})."
+        },
+        {
+          "type": "figure",
+          "id": "C6-2-hydrogen-graph",
+          "alt": "Volume of hydrogen, 0 to 90 cubic centimetres, against time, 0 to 150 seconds; each small square is 5 cubic centimetres by 10 seconds. Same mass of magnesium ribbon in excess dilute sulfuric acid both times. The dashed 40 degrees Celsius curve climbs steeply from the origin and turns flat at 80 cubic centimetres at 50 seconds. The solid 20 degrees Celsius curve climbs less steeply and turns flat at 80 cubic centimetres at 100 seconds.",
+          "caption": "The same mass of magnesium ribbon in excess dilute sulfuric acid, at two temperatures."
+        },
+        {
+          "type": "text",
+          "text": "Each curve is steepest at time zero, because the reactants are most plentiful then. As they are used up, the curve gets less steep. Once one reactant has run out, the line is flat: the reaction has stopped."
+        },
+        {
+          "type": "text",
+          "text": "The $40\\ °\\text{C}$ curve climbs more steeply, so that reaction is faster. Both flatten at $80\\ \\text{cm}^3$, because both runs used the same mass of magnesium, the reactant that ran out. Temperature changed how quickly the hydrogen came, not how much."
+        },
+        {
+          "type": "mistake",
+          "text": "Drawing the curve of a faster reaction so that it ends higher. A faster rate alone never changes the final amount of gas; only a change in the amount of the reactant that runs out does."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{mean rate in cm}^3\\text{/s} = \\dfrac{\\text{volume of gas collected in cm}^3}{\\text{time taken in s}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "For a mass method, divide the mass lost by the time, giving g/s. Other experiments record only the time to reach an end point, such as the fizzing stopping or a mark under the flask vanishing behind a precipitate: a shorter time means a faster reaction."
+        },
+        {
+          "type": "example",
+          "id": "ex-mean-rate-40",
+          "question": "Using the graph, calculate the mean rate of each run over the time it takes to finish. How many times faster, on average, is the $40\\ °\\text{C}$ run?",
+          "steps": [
+            "Find where each curve goes flat: both at $80\\ \\text{cm}^3$, the $40\\ °\\text{C}$ run at $50\\ \\text{s}$ and the $20\\ °\\text{C}$ run at $100\\ \\text{s}$.",
+            "Use the time each run finished, not the $150\\ \\text{s}$ at the end of the time axis: $\\frac{80}{50} = 1.6\\ \\text{cm}^3/\\text{s}$ and $\\frac{80}{100} = 0.80\\ \\text{cm}^3/\\text{s}$.",
+            "Divide the two mean rates: $\\frac{1.6}{0.80} = 2$."
+          ],
+          "answer": "$\\text{times faster} = 2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(80/50)/(80/100)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-20c-30s",
+          "prompt": "Read from the graph the volume of hydrogen the $20\\ °\\text{C}$ run had made after $30\\ \\text{s}$. Give your answer to the nearest cm³.",
+          "hint": "Go up from 30 s to the $20\\ °\\text{C}$ curve, then across to the volume scale.",
+          "answer": {
+            "value": 41,
+            "tolerance": 2.5
+          },
+          "explain": "The $20\\ °\\text{C}$ curve crosses the 30 s line at about $41\\ \\text{cm}^3$. Half a small square either side is allowed, so $38.5$ to $43.5\\ \\text{cm}^3$ is marked right. Reading the $40\\ °\\text{C}$ curve instead gives about $67\\ \\text{cm}^3$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "80*(1 - (1 - 30/100)**2)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 2.5
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-third-run",
+          "prompt": "A third run repeats the $20\\ °\\text{C}$ run with one change: half the volume of the same sulfuric acid, which is now used up before the magnesium. How does its curve compare with the $20\\ °\\text{C}$ curve?",
+          "hint": "Decide what sets the steepness at the start, then which reactant now sets the final volume.",
+          "options": [
+            {
+              "text": "just as steep at the start, and levels off below 80 cm³",
+              "correct": true
+            },
+            {
+              "text": "less steep at the start, and levels off below 80 cm³",
+              "correct": false
+            },
+            {
+              "text": "just as steep at the start, and levels off at 80 cm³",
+              "correct": false
+            },
+            {
+              "text": "less steep at the start, and levels off at 80 cm³",
+              "correct": false
+            }
+          ],
+          "explain": "The acid has the same concentration, and the magnesium and temperature are unchanged, so the curve starts just as steep: less of the same solution is not a slower one. But the acid now runs out first, so some magnesium is left unreacted and the hydrogen stops below $80\\ \\text{cm}^3$. Levelling off at $80\\ \\text{cm}^3$ assumes the magnesium still runs out first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "just as steep at the start, and levels off below 80 cm³"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-fizz-times",
+          "question": "A student adds $0.50\\ \\text{g}$ of sodium hydrogencarbonate to $50\\ \\text{cm}^3$ of citric acid solution, in excess, at a fixed temperature, and times how long the fizzing lasts. Concentration of citric acid in g/dm³: 10, 20, 30, 40. Time for the fizzing to stop in s: 148, 75, 51, 38. (a) Describe what the results show about the effect of concentration on the rate. (b) Predict the time for citric acid of concentration $50\\ \\text{g/dm}^3$, with a reason.",
+          "steps": [
+            "(a) As the concentration goes up, the time goes down. The same mass of solid reacts each time, so a shorter time means a faster reaction.",
+            "(b) Doubling the concentration roughly halves the time: 148 s at 10 g/dm³ to 75 s at 20 g/dm³, and 75 s to 38 s from 20 to 40 g/dm³. So concentration × time stays near 1500, and $1500 \\div 50 = 30\\ \\text{s}$."
+          ],
+          "answer": "(a) As the concentration of citric acid increases, the fizzing stops sooner, so the rate of reaction increases. (b) About 30 s, because doubling the concentration roughly halves the time, so concentration × time stays near 1500, and 1500 ÷ 50 = 30.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) higher concentration, shorter time, faster rate; (b) about 30 s, as doubling concentration roughly halves the time (concentration x time about 1500)",
+            "requires": [
+              "fizzing stops sooner",
+              "rate of reaction increases",
+              "about 30 s",
+              "halves the time"
+            ],
+            "forbids": [
+              "rate of reaction decreases",
+              "more than 38s",
+              "longer than 38s"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-interval-rate",
+          "prompt": "In another experiment, a gas syringe reads $38.0\\ \\text{cm}^3$ at $60\\ \\text{s}$ and $56.0\\ \\text{cm}^3$ at $120\\ \\text{s}$. Calculate the mean rate of reaction between $60\\ \\text{s}$ and $120\\ \\text{s}$, in cm³/s, to 2 significant figures.",
+          "hint": "Use the change in volume and the change in time across the stated interval.",
+          "answer": {
+            "value": 0.3,
+            "tolerance": 0
+          },
+          "explain": "In the interval, $56.0 - 38.0 = 18.0\\ \\text{cm}^3$ is made in $120 - 60 = 60\\ \\text{s}$, so the rate is $\\frac{18.0}{60} = 0.30\\ \\text{cm}^3/\\text{s}$. Dividing $56.0$ by $120$ gives about $0.47$: the mean from the start, not this interval.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(56.0 - 38.0)/(120 - 60)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-balance-readings",
+          "prompt": "A flask of potassium carbonate powder and dilute sulfuric acid stands on a balance. Time in s: 0, 30, 60, 90, 120, 150. Mass of flask and contents in g: 86.50, 86.21, 86.02, 85.91, 85.86, 85.86. Calculate the mean rate of mass loss over the first 60 s, in g/s, to 2 significant figures.",
+          "hint": "Work out the mass lost in that time from two readings, then divide by the time.",
+          "answer": {
+            "value": 0.008,
+            "tolerance": 0
+          },
+          "explain": "Mass lost $= 86.50 - 86.02 = 0.48\\ \\text{g}$ in $60\\ \\text{s}$, so the rate is $\\frac{0.48}{60} = 0.0080\\ \\text{g/s}$. Dividing the reading itself, $\\frac{86.02}{60} \\approx 1.4$, uses the mass left, not the mass lost. The equal readings at 120 s and 150 s show the reaction had stopped.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(86.50 - 86.02)/60",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "collisions",
+      "heading": "Collision theory",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reacting [[particle|particles]] must hit each other, but most hits do nothing: the particles just bounce apart. Only collisions in which the particles bring at least the [[activation-energy|activation energy]], $E_\\text{a}$, end in a reaction ({{lesson:C5.1}})."
+        },
+        {
+          "type": "text",
+          "text": "[[collision-theory|Collision theory]] says the rate depends on how many successful collisions happen each second. Four things decide that: (a) how many particles are in each unit volume, (b) how frequently they collide, (c) how much kinetic energy they have, and (d) how big $E_\\text{a}$ is."
+        },
+        {
+          "type": "text",
+          "text": "Concentration and gas pressure. Raising either one packs more reacting particles into each unit volume. Collisions happen more often, which means more successful ones each second."
+        },
+        {
+          "type": "text",
+          "text": "Surface area. Particles inside a lump are hidden from the other reactant. Smaller pieces bring more particles to the surface, where they can be hit, so collisions are more frequent."
+        },
+        {
+          "type": "text",
+          "text": "Temperature. Heated particles gain [[kinetic-energy|kinetic energy]] and move faster ({{lesson:P2.1.2}}). They collide more frequently, and a greater proportion of their collisions reach $E_\\text{a}$. Both effects add up to more successful collisions per second."
+        },
+        {
+          "type": "text",
+          "text": "A catalyst. It gives the reaction a different route with a lower $E_\\text{a}$, as the [[reaction-pathway-diagram|reaction pathway diagram]] below shows. At the same temperature, more of the collisions now carry enough energy to succeed. Enzymes speed up reactions in cells in the same way ({{lesson:B5.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "C6-2-catalyst-pathway",
+          "alt": "Energy plotted against progress of reaction. The reactants line sits on the left and the products line lower on the right, so the reaction is exothermic; a downward arrow labelled delta H joins the two levels. A solid curve, no catalyst, rises to a high peak; a dashed curve, with catalyst, links the same lines over a lower peak. Upward arrows from the reactants level to each peak are labelled Ea, no catalyst (longer) and Ea, with catalyst (shorter)."
+        },
+        {
+          "type": "text",
+          "text": "The catalyst lowers only the peak. The reactants and products keep the same energies, so $\\Delta H$ is unchanged, and the catalyst does not change how much product forms."
+        },
+        {
+          "type": "example",
+          "id": "ex-glow-stick",
+          "question": "A glow stick gives out light from a chemical reaction. In hot water it glows far more brightly than in iced water, because the reaction is faster. A student explains: \"In hot water the particles have more energy, so they collide more.\" Improve the explanation, using collision theory.",
+          "steps": [
+            "Begin with the particles: heating gives them more kinetic energy, so they move faster.",
+            "Replace \"collide more\" with both effects on collisions: they happen more frequently, and more of them reach $E_\\text{a}$.",
+            "Finish with the rate: more successful collisions per second."
+          ],
+          "answer": "Hot water raises the temperature, so the reacting particles gain kinetic energy and move faster. They collide more frequently. Also, a larger fraction of their collisions have at least the activation energy. Together these give more successful collisions each second, so the rate is higher.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more kinetic energy; more frequent collisions; larger fraction with at least Ea; more successful collisions per second",
+            "requires": [
+              "gain kinetic energy",
+              "collide more frequently",
+              "at least the activation energy",
+              [
+                "larger fraction",
+                "greater proportion"
+              ],
+              "successful collisions each second"
+            ],
+            "forbids": [
+              "lowers the activation energy",
+              "activation energy is lower",
+              "more particles per unit volume"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-catalyst-how",
+          "prompt": "A little platinum speeds up a reaction between two gases and is unchanged at the end. A student says the platinum works by heating the gases, so the particles move faster. Which observation shows she is wrong?",
+          "hint": "Her claim predicts something you could measure. Find the observation that contradicts it.",
+          "options": [
+            {
+              "text": "a thermometer in the gases reads the same with and without platinum",
+              "correct": true
+            },
+            {
+              "text": "the platinum has the same mass at the end of the reaction",
+              "correct": false
+            },
+            {
+              "text": "the same mass of product forms with and without platinum",
+              "correct": false
+            },
+            {
+              "text": "platinum powder speeds the reaction more than platinum foil",
+              "correct": false
+            }
+          ],
+          "explain": "If the gases stay at the same temperature, their particles have the same kinetic energy, yet the reaction is faster. So the platinum must give a route with a lower $E_\\text{a}$, letting more collisions succeed. The other observations are true of a catalyst but say nothing about heating: an unchanged mass, an unchanged amount of product, and a powder working better because of its larger surface.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a thermometer in the gases reads the same with and without platinum"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-frequency-only",
+          "prompt": "Five changes each speed up a reaction. P: a more concentrated acid. Q: a higher pressure of the reacting gases. R: a higher temperature. S: adding a catalyst. T: grinding the solid into a powder. Which of them raise the rate only by making collisions more frequent, leaving the proportion of collisions that reach $E_\\text{a}$ the same?",
+          "hint": "For each change, ask whether the collision frequency changes, and whether the share reaching $E_\\text{a}$ changes.",
+          "options": [
+            {
+              "text": "P, Q and T",
+              "correct": true
+            },
+            {
+              "text": "P, Q, R and T",
+              "correct": false
+            },
+            {
+              "text": "P, Q, S and T",
+              "correct": false
+            },
+            {
+              "text": "P and Q",
+              "correct": false
+            }
+          ],
+          "explain": "A more concentrated acid and a higher gas pressure put more particles in each unit volume, and a powder exposes more particles at the surface: all three make collisions more frequent without changing their energies. Heating also raises the share reaching $E_\\text{a}$, and a catalyst lowers $E_\\text{a}$. Leaving out T misses that a larger surface area means more frequent collisions too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "P, Q and T"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "A reaction goes faster with a more concentrated solution of a reactant, a higher pressure of reacting gases, smaller pieces of a solid (larger surface area), a higher temperature (unless the heat damages an enzyme catalysing it) or a catalyst. Undoing any of these changes slows it down.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Catalyst: makes a reaction faster and is left unchanged once the reaction is over. Living things make enzymes, which are biological catalysts.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rate methods for a reaction that releases a gas: at regular times, read the volume collected (gas syringe, or a water-filled measuring cylinder turned upside down) or the mass lost from an open flask on a balance (suits a dense gas such as carbon dioxide, not hydrogen).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{mean rate in cm}^3\\text{/s} = \\dfrac{\\text{volume of gas collected in cm}^3}{\\text{time taken in s}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Graph of gas volume (or mass lost) against time: a steeper curve shows a faster reaction. It flattens when a reactant runs out, and its final height is set by the amount of that reactant, not by the rate.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Collision theory: a collision ends in reaction only if it has at least the activation energy, $E_\\text{a}$. More particles per unit volume (higher concentration or gas pressure) or a larger surface area makes collisions more frequent. Heating gives the particles more kinetic energy, so they collide more frequently and a larger fraction of collisions reach $E_\\text{a}$.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "A catalyst provides a route with a lower activation energy, $E_\\text{a}$, so a larger fraction of collisions succeed. $\\Delta H$ and the amount of product stay the same.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a bigger volume of the same solution speeds a reaction up. Its concentration is unchanged, so the rate is too.",
+    "Mixing minutes and seconds. Turn every time into seconds first: 1 min 40 s is 100 s, not 1.40 s.",
+    "Working out a rate as time divided by volume. Divide the volume of gas (or mass lost) by the time, and give the unit, cm³/s or g/s.",
+    "Saying only that a catalyst speeds a reaction up. Add that it is unchanged when the reaction has finished.",
+    "Extended: writing that particles \"collide more\". Say the collisions are more frequent; for a temperature rise, add that a larger fraction reach $E_\\text{a}$.",
+    "Extended: saying a catalyst gives the particles extra energy. It lowers $E_\\text{a}$ instead."
+  ],
+  "examTips": [
+    "\"Describe\" the effect of a change by stating its direction, such as \"the rate decreases\". Writing \"it affects the rate\" earns nothing.",
+    "\"Calculate\" a mean rate by writing the volume (or mass) divided by the time with the numbers in, then the answer with its unit.",
+    "On Papers 5 and 6, record readings to the precision asked: a volume to the nearest $0.5\\ \\text{cm}^3$ as $42.0$, not $42$; a time to the nearest second as $37$, not $37.2$.",
+    "Extended: to \"Explain\" with collision theory, chain three steps: what the change does to the particles, its effect on collision frequency (or the share reaching $E_\\text{a}$), then more or fewer successful collisions per second."
+  ],
+  "readingMinutes": 29
+}

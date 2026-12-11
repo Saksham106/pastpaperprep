@@ -13,7 +13,8 @@ import * as ibPhysics from "@/content/notes/ib-physics";
 import * as igcseAdditionalMaths0606 from "@/content/notes/igcse-additional-maths-0606";
 import * as igcseBiology0610 from "@/content/notes/igcse-biology-0610";
 import * as igcseChemistry0620 from "@/content/notes/igcse-chemistry-0620";
+import * as igcseCoordinatedSciences0654 from "@/content/notes/igcse-coordinated-sciences-0654";
 import * as igcseMaths0580 from "@/content/notes/igcse-maths-0580";
 import * as igcsePhysics0625 from "@/content/notes/igcse-physics-0625";
 
-export const COURSE_CONTENT = [ibMathAa, igcseMaths0580, ibChemistry, ibPhysics, ibMathAi, igcsePhysics0625, ibBiology, ibEconomics, ibComputerScience, igcseChemistry0620, igcseBiology0610, ibBusinessManagement, igcseAdditionalMaths0606] as const;
+export const COURSE_CONTENT = [ibMathAa, igcseMaths0580, ibChemistry, ibPhysics, ibMathAi, igcsePhysics0625, ibBiology, ibEconomics, ibComputerScience, igcseChemistry0620, igcseBiology0610, ibBusinessManagement, igcseAdditionalMaths0606, igcseCoordinatedSciences0654] as const;

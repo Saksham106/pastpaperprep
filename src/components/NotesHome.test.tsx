@@ -69,6 +69,17 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/igcse-biology-0610", label: "70 lessons" });
   });
 
+  it("keeps IGCSE Co-ordinated Sciences 0654 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-coordinated-sciences-0654"))[0];
+    const restore = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(row().notes).toEqual({ href: "/revision-notes/igcse-coordinated-sciences-0654", label: "149 lessons" });
+  });
+
   it("keeps IGCSE Additional Maths 0606 'Coming soon' while its course is unpublished, and links it once visible", () => {
     const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-additional"))[0];
     const restore = setCoursePublishedForTests(false, "igcse-additional-maths-0606");

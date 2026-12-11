@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P2.3.1",
+  "slug": "conduction",
+  "title": "Conduction",
+  "level": "Core",
+  "topic": 33,
+  "summary": "[[thermal-conduction|Thermal conduction]] carries [[thermal-energy|thermal energy]] through a material that stays put. Metals do it well; plastics, wood, glass, water and air do it badly and are called thermal insulators. Extended students explain the difference with particles.",
+  "goals": [
+    {
+      "text": "Say what thermal conduction is, and name typical good thermal conductors and thermal insulators.",
+      "bullets": [
+        "P2.3.1-1"
+      ]
+    },
+    {
+      "text": "Pick out the better conductor from everyday choices and from simple temperature measurements.",
+      "bullets": [
+        "P2.3.1-1"
+      ]
+    },
+    {
+      "text": "Describe how vibrating particles pass energy through any solid, and how [[delocalised-electron|delocalised electrons]] speed this up in a metal.",
+      "bullets": [
+        "P2.3.1-2"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C5.1",
+    "C9.1",
+    "P2.1.2",
+    "C2.2",
+    "P1.6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "thermal conduction",
+    "good and bad conductors of heat",
+    "examples of thermal insulators",
+    "why metals conduct heat well",
+    "lattice vibrations and delocalised electrons",
+    "is water a good conductor of heat"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lolly-energy",
+      "prompt": "You hold an ice lolly at $-5\\ °\\text{C}$ in a hand at about $34\\ °\\text{C}$. Which way is thermal energy transferred?",
+      "hint": "Compare the two temperatures.",
+      "options": [
+        {
+          "text": "from your hand into the lolly",
+          "correct": true
+        },
+        {
+          "text": "from the lolly into your hand",
+          "correct": false
+        },
+        {
+          "text": "in neither direction until the lolly starts to melt",
+          "correct": false
+        }
+      ],
+      "explain": "Thermal energy flows from hotter to colder, so from your hand into the lolly. It feels cold because your hand loses energy, not because cold flows in. Energy flows whenever there is a temperature difference, so it does not wait for melting. Revise it in {{lesson:P1.6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from your hand into the lolly"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-element-x",
+      "prompt": "Element X is shiny, bends without snapping and conducts electricity. Which other property would you expect X to have?",
+      "hint": "Decide first whether X is a metal or a non-metal.",
+      "options": [
+        {
+          "text": "it is a good conductor of heat",
+          "correct": true
+        },
+        {
+          "text": "it is a poor conductor of heat",
+          "correct": false
+        },
+        {
+          "text": "it has a low melting point",
+          "correct": false
+        }
+      ],
+      "explain": "Those three properties mark X as a metal, and metals conduct heat well. The other options are typical of non-metals. Revise it in {{lesson:C9.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is a good conductor of heat"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "good-and-bad",
+      "heading": "Good conductors and insulators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lift a hot pan with a thick oven glove. The steel base passes energy from the flame to the food in seconds, but the glove lets so little through that your hand stays comfortable."
+        },
+        {
+          "type": "definition",
+          "term": "thermal conduction",
+          "statement": "Energy moving through a material from where it is hotter to where it is colder, passed on by the particles inside it; the material as a whole does not move.",
+          "plain": "The energy travels; the material doesn't."
+        },
+        {
+          "type": "text",
+          "text": "Conduction is the main way energy crosses a solid. A material that conducts quickly is a good thermal conductor. One that conducts only slowly is a bad thermal conductor, also called a thermal insulator."
+        },
+        {
+          "type": "text",
+          "text": "Typical good thermal conductors are [[metal|metals]]: copper, aluminium, silver, brass, iron and steel. Copper, aluminium and silver conduct several times better than iron or steel. Chemistry lists this as a typical metal property ({{lesson:C9.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Typical thermal insulators are plastics, wood, rubber, cork, wool and glass. Water and most other liquids conduct badly too (mercury, a liquid metal, is the exception). Gases such as air conduct worst of all."
+        },
+        {
+          "type": "text",
+          "text": "So many of the best insulators are mostly trapped air: foams such as expanded polystyrene, and fibres such as fibreglass loft insulation."
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking an insulator gives out warmth or keeps out \"cold\". It only slows energy transfer, either way: a foam box keeps ice cream cold just as a foam cup keeps tea hot."
+        },
+        {
+          "type": "check",
+          "id": "check-squashed-padding",
+          "prompt": "A winter jacket is padded with a thick layer of fluffy polyester fibres. Where a tight rucksack strap squashes the padding flat, the wearer's shoulders feel colder. Why?",
+          "hint": "Compare what fills the padding before and after it is squashed.",
+          "options": [
+            {
+              "text": "squashing pushes out the trapped air, so the thinner layer conducts energy out faster",
+              "correct": true
+            },
+            {
+              "text": "squashing lets cold pass in through the padding faster, so the shoulders feel it more",
+              "correct": false
+            },
+            {
+              "text": "squashed polyester fibres give out less thermal energy, so they warm the wearer less",
+              "correct": false
+            }
+          ],
+          "explain": "Fluffy padding is mostly still air, a very bad conductor. Squashed flat, it holds far less air and is much thinner, so energy is conducted out of the warm body faster. Cold does not flow in: energy flows out of the body, and the padding only slows it. Nor does polyester make warmth; it only slows the loss.",
+          "verify": {
+            "kind": "choice",
+            "truth": "squashing pushes out the trapped air, so the thinner layer conducts energy out faster"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-insulator-list",
+          "prompt": "A student is making a poster of thermal insulators. Which list contains only bad thermal conductors?",
+          "hint": "Judge each material in a list on its own: is it a metal or not?",
+          "options": [
+            {
+              "text": "cotton, felt and nylon",
+              "correct": true
+            },
+            {
+              "text": "mercury, rubber and wool",
+              "correct": false
+            },
+            {
+              "text": "bronze, cork and leather",
+              "correct": false
+            }
+          ],
+          "explain": "Cotton, felt and nylon are fibres or plastics, none of them a metal, so all three conduct badly. Mercury is the tempting slip: it is a liquid, but a liquid metal, so it conducts well. Bronze is an alloy of copper and tin, so it is a metal and a good conductor too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cotton, felt and nylon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparing",
+      "heading": "Comparing materials from evidence",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Papers often give results instead of materials. Read them with one idea: energy gets through a better conductor faster, so its far side changes temperature sooner."
+        },
+        {
+          "type": "example",
+          "id": "ex-unlabelled-cups",
+          "question": "Three cups of the same shape and wall thickness are stainless steel, glass and expanded polystyrene, numbered 1 to 3 in an unknown order. Each is filled with water at $80\\ °\\text{C}$ in a room at $20\\ °\\text{C}$. After one minute, the outside of cup 1 is at $52\\ °\\text{C}$, cup 2 at $74\\ °\\text{C}$ and cup 3 at $23\\ °\\text{C}$. Identify the material of each cup, and state which cup would keep a drink hot longest.",
+          "steps": [
+            "The best conductor lets energy through fastest, so its outside is hottest.",
+            "Rank the outsides (cup 2, cup 1, cup 3) and match them to metal, then glass, then air-filled foam."
+          ],
+          "answer": "Cup 2 is the stainless-steel cup: its outside is hottest, so energy is conducted through its wall fastest. Cup 1 is the glass cup, in between. Cup 3 is the expanded-polystyrene cup: its outside has barely warmed, so it is the best thermal insulator. Cup 3 would keep a drink hot longest, as the least energy is conducted out.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cup 2 steel (hottest outside), cup 1 glass, cup 3 polystyrene (coolest outside, best insulator); cup 3 keeps drink hot longest",
+            "requires": [
+              "cup 2 is the stainless-steel cup",
+              "cup 1 is the glass cup",
+              "cup 3 is the expanded-polystyrene cup",
+              "best thermal insulator",
+              "cup 3 would keep a drink hot longest"
+            ],
+            "forbids": [
+              "cup 2 is the glass",
+              "cup 3 is the stainless",
+              "cup 1 is the stainless",
+              "cup 2 would keep"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cups-thickness",
+          "prompt": "Another student fills a thin glass cup and a polystyrene cup with walls five times thicker, both with water at $80\\ °\\text{C}$. After a minute the glass feels warm outside and the polystyrene does not. She concludes that polystyrene is the better insulator. Why does her test not show this?",
+          "hint": "List everything that differs between her two cups.",
+          "options": [
+            {
+              "text": "her cups differ in wall thickness too, and a thicker wall also slows conduction",
+              "correct": true
+            },
+            {
+              "text": "glass is an insulator, so the glass cup should not have warmed outside at all",
+              "correct": false
+            },
+            {
+              "text": "both cups held water at 80 °C, so both outsides should have reached the same temperature",
+              "correct": false
+            }
+          ],
+          "explain": "She changed two things at once, material and thickness, so either could explain the result; the earlier test kept the walls the same. Glass is a bad conductor, not a perfect one, so some energy still gets through. Equal starting water doesn't mean equal outsides: that depends on how fast each wall conducts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "her cups differ in wall thickness too, and a thicker wall also slows conduction"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying a metal at room temperature \"is colder\" than wood because it feels colder. Both are at room temperature; the metal just conducts energy out of your skin faster."
+        },
+        {
+          "type": "check",
+          "id": "check-ice-blocks",
+          "prompt": "Equal blocks of aluminium, wood, glass and expanded polystyrene have stood on a bench all day. Identical ice cubes are placed on them at the same moment. On which block does the ice melt first?",
+          "hint": "Energy has to flow from each block into its ice cube. Which material lets energy through fastest?",
+          "options": [
+            {
+              "text": "aluminium",
+              "correct": true
+            },
+            {
+              "text": "expanded polystyrene",
+              "correct": false
+            },
+            {
+              "text": "wood",
+              "correct": false
+            },
+            {
+              "text": "glass",
+              "correct": false
+            }
+          ],
+          "explain": "The blocks are all at room temperature, so what differs is how fast each conducts energy into the ice: aluminium, a metal, is far fastest. Picking polystyrene comes from how it feels: warm only because it conducts energy out of your hand so slowly. Wood and glass conduct better than polystyrene, but far worse than any metal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "aluminium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "heading": "Conduction in terms of particles",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture the [[atom|atoms]] or molecules of a solid fixed in place, each jiggling about its own spot and linked to those around it. Warm one end and the jiggling there grows. Each particle nudges the next, so the stronger vibration, and the energy with it, works its way along."
+        },
+        {
+          "type": "text",
+          "text": "This is conduction by atomic or molecular lattice vibrations, and every solid conducts this way. Glass, plastic and wood have no mobile [[electron|electrons]], so they rely on it alone. In them it is slow, which is why they are thermal insulators."
+        },
+        {
+          "type": "text",
+          "text": "A [[metal|metal]] has a second route. It is a lattice of positive ions with [[delocalised-electron|delocalised electrons]] that belong to no single ion and wander through the whole metal (chemistry calls this metallic bonding)."
+        },
+        {
+          "type": "hlNote",
+          "text": "Chemistry builds the same picture of positive ions and delocalised electrons to explain metallic bonding.",
+          "lesson": "C2.7"
+        },
+        {
+          "type": "text",
+          "text": "At the hot end, the delocalised electrons gain kinetic energy. They speed off through the lattice and, bumping into ions further along, pass energy to them. The ions never leave their places; the electrons are the travellers."
+        },
+        {
+          "type": "figure",
+          "id": "P2-3-1-two-solids",
+          "alt": "Two bars heated at the left, the hot end, with the cool end on the right. Top, a non-metal solid such as glass or plastic: particles with vibration marks that shrink towards the cool end, labelled as vibrating about fixed positions and passing energy to their neighbours. Bottom, a metal such as copper: positive ions labelled as vibrating about fixed positions, with small dots between them labelled delocalised electrons that move freely through the metal, and an arrow saying fast electrons carry energy towards the cool end.",
+          "caption": "Both solids conduct by lattice vibrations; only the metal also has delocalised electrons to carry energy."
+        },
+        {
+          "type": "text",
+          "text": "A metal therefore has two routes working together, and the electron route is much the faster. The same electrons carry the charge when a metal conducts electricity ({{lesson:P4.2.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-skewers",
+          "question": "A cook pushes equal steel and bamboo skewers into two identical potatoes, with their ends sticking out into the hot oven. The potato with the steel skewer cooks through sooner. Explain, in terms of particles, why steel conducts thermal energy into the potato's centre faster than bamboo.",
+          "steps": [
+            "Both skewers are solids, so start with what every solid does: lattice vibrations.",
+            "Then add what only the metal has, and compare the two."
+          ],
+          "answer": "In both skewers, the particles in the hot part outside the potato vibrate more strongly. They pass this vibration on to neighbouring particles, so energy travels along by lattice vibrations. Steel is a metal, so it also has delocalised electrons. These gain kinetic energy in the hot part, move quickly along the skewer into the potato and collide with ions there, giving them energy. Bamboo has no delocalised electrons, so it conducts by lattice vibrations alone, which is much slower.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both: hot particles vibrate more, pass to neighbours (lattice vibrations); steel also has delocalised electrons that gain kinetic energy, move along and collide with ions; bamboo has none, so slower",
+            "requires": [
+              "vibrate more",
+              "neighbouring particles",
+              "lattice vibrations",
+              "delocalised electrons",
+              "kinetic energy",
+              "collide with ions",
+              "bamboo has no delocalised electrons"
+            ],
+            "forbids": [
+              "ions move along",
+              "atoms move along",
+              "bamboo has delocalised electrons",
+              "steel has no delocalised electrons"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mercury-water",
+          "prompt": "Mercury, a liquid metal, conducts thermal energy far better than water does. Which explains the difference?",
+          "hint": "Compare the particles that can carry energy through each liquid.",
+          "options": [
+            {
+              "text": "mercury has delocalised electrons that move through it, carrying energy along",
+              "correct": true
+            },
+            {
+              "text": "mercury atoms travel from the hot part to the cool part, carrying energy along",
+              "correct": false
+            },
+            {
+              "text": "water particles are larger, so they block energy passing through the water",
+              "correct": false
+            }
+          ],
+          "explain": "Like any metal, mercury has delocalised electrons. They gain kinetic energy where it is hot, move through the liquid and pass energy on in collisions. Water has none, so its particles can only pass energy to their neighbours, slowly. Atoms carrying energy by travelling would be the liquid flowing, which water does just as well, so it can't explain the difference; and particle size plays no part.",
+          "verify": {
+            "kind": "choice",
+            "truth": "mercury has delocalised electrons that move through it, carrying energy along"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "In thermal conduction, energy passes through a material from hotter to colder regions, passed on by its particles, while the material stays where it is.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Good thermal conductors: metals, such as copper, aluminium, silver, brass, iron and steel.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Thermal insulators (bad thermal conductors): plastics, wood, rubber, cork, wool, glass, water and most other liquids, and gases such as air. Materials that trap air, such as foams and fibres, are among the best insulators.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "All solids conduct by lattice vibrations: hotter atoms or molecules vibrate more and pass energy to their neighbours. Metals also have delocalised electrons that move through the metal and pass energy to ions further along, which is why metals conduct far better than glass, plastic or wood.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling water a good thermal conductor. Water and most other liquids conduct badly; a pan of water heats through mainly because the water itself moves ({{lesson:P2.3.2}}).",
+    "Treating all metals as equally good. Every metal is a good conductor, but copper and aluminium conduct several times better than steel, so check whether a question wants the best one.",
+    "Extended: Saying the atoms or ions travel along a hot metal bar. They stay in fixed positions and only vibrate harder; the delocalised electrons are what move through the metal.",
+    "Extended: Saying plastic or glass cannot conduct at all because it has no delocalised electrons. It still conducts by lattice vibrations, only slowly."
+  ],
+  "examTips": [
+    "\"Identify\" a good and a bad conductor from a list: judge each material on its own. Metals are the good conductors; plastics, wood, glass, most liquids (such as water, but not mercury) and gases are the bad ones.",
+    "Extended: To \"describe\" conduction in a metal, give both routes: particles vibrating harder and passing energy to their neighbours, and delocalised electrons moving through the metal and colliding with ions further along."
+  ],
+  "readingMinutes": 15
+}

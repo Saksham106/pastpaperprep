@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C9.5",
+  "slug": "corrosion-of-metals",
+  "title": "Corrosion of metals",
+  "level": "Core",
+  "topic": 28,
+  "summary": "Iron and steel [[rusting|rust]] only where oxygen and water reach the metal together. Paint, grease and plastic coatings stop rust by shutting both out. Extended adds zinc coatings, which keep protecting steel even after they are scratched.",
+  "goals": [
+    {
+      "text": "State the two conditions that must both be present for iron or steel to rust.",
+      "bullets": [
+        "C9.5-1"
+      ]
+    },
+    {
+      "text": "Name the common [[barrier-method|barrier methods]]: paint, grease or oil, and a plastic coating.",
+      "bullets": [
+        "C9.5-2"
+      ]
+    },
+    {
+      "text": "Describe how a barrier stops rust by keeping oxygen and water off the metal, and why a damaged barrier fails.",
+      "bullets": [
+        "C9.5-3"
+      ]
+    },
+    {
+      "text": "Describe galvanising as a zinc coating that acts both as a barrier and as [[sacrificial-protection|sacrificial protection]].",
+      "bullets": [
+        "C9.5-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Explain sacrificial protection using the [[reactivity-series|reactivity series]] and the loss of electrons.",
+      "bullets": [
+        "C9.5-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C6.3",
+    "C9.3",
+    "C9.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "why does iron rust",
+    "rusting conditions oxygen water",
+    "ways to prevent rust",
+    "barrier methods",
+    "galvanised steel zinc",
+    "sacrificial protection electrons"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-methane-oxidised",
+      "prompt": "Methane burns in air: methane + oxygen → carbon dioxide + water. Which substance is oxidised?",
+      "hint": "Use the oxygen definition: find the substance whose atoms end up joined to more oxygen than before.",
+      "options": [
+        {
+          "text": "methane",
+          "correct": true
+        },
+        {
+          "text": "oxygen",
+          "correct": false
+        },
+        {
+          "text": "carbon dioxide",
+          "correct": false
+        },
+        {
+          "text": "water",
+          "correct": false
+        }
+      ],
+      "explain": "The carbon and hydrogen in methane both end up combined with oxygen, as carbon dioxide and water, so methane gains oxygen and is oxidised. Oxygen is what gets added, not what gains it, and carbon dioxide and water are products. Revise it in {{lesson:C6.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "methane"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-above-iron",
+      "prompt": "Which pair of metals are both more reactive than iron?",
+      "hint": "Recall the reactivity series from the top, then check each metal in the pair against iron's place.",
+      "options": [
+        {
+          "text": "magnesium and zinc",
+          "correct": true
+        },
+        {
+          "text": "zinc and copper",
+          "correct": false
+        },
+        {
+          "text": "copper and silver",
+          "correct": false
+        },
+        {
+          "text": "silver and magnesium",
+          "correct": false
+        }
+      ],
+      "explain": "In the [[reactivity-series|reactivity series]], magnesium and zinc both sit above iron. Copper and silver sit below it, below hydrogen too, so any pair that includes one of them is wrong. Revise it in {{lesson:C9.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "magnesium and zinc"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "conditions",
+      "heading": "What makes iron rust",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many metals are slowly attacked by the air and water around them. This is called corrosion, and it weakens the metal over time."
+        },
+        {
+          "type": "text",
+          "text": "For iron, and for steel, which is mostly iron, this corrosion is called [[rusting|rusting]]. It leaves a flaky orange-brown solid, rust, which is iron oxide with water bound into it."
+        },
+        {
+          "type": "text",
+          "text": "Rusting happens only where the iron meets oxygen and water at the same time. The oxygen normally comes from the air, either directly or dissolved in the water. Take away either one and rusting stops."
+        },
+        {
+          "type": "text",
+          "text": "Rust forms as the iron takes in oxygen, so rusting is an [[oxidation|oxidation]] ({{lesson:C6.3}})."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{iron} + \\text{water} + \\text{oxygen} \\rightarrow \\text{rust}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A classic Paper 6 set-up puts one iron nail in each of three test tubes for about a week."
+        },
+        {
+          "type": "figure",
+          "id": "C9-5-three-tubes",
+          "alt": "An iron nail in each of three test tubes, left for about a week. Tube 1 is open to the air and the nail stands in tap water; the nail has orange-brown rust spots, labelled rusts. Tube 2 has a stopper, and the nail stands in boiled water covered by a thin film of oil; labelled water, no air, and no rust. Tube 3 has a stopper, and the nail hangs on a thread from the stopper, in dry air above a drying agent at the bottom; labelled air, no water, and no rust.",
+          "caption": "Only tube 1 gives the iron both oxygen and water."
+        },
+        {
+          "type": "text",
+          "text": "Air keeps dissolving into the open water of tube 1, so that nail has both. Boiling chases dissolved air out of the water in tube 2, and the oil layer stops it dissolving back."
+        },
+        {
+          "type": "text",
+          "text": "In tube 3, a drying agent such as anhydrous calcium chloride soaks up the water vapour. Comparing tube 1 with each of the others tells you which condition was missing."
+        },
+        {
+          "type": "check",
+          "id": "check-no-oil",
+          "prompt": "A student sets up tube 2 again but forgets the oil. The boiled water cools in the stoppered tube, which still holds some air above the water, and the tube is left for a week. What happens to the nail?",
+          "hint": "Ask whether the water can take in oxygen again once it has cooled, and what the nail then has around it.",
+          "options": [
+            {
+              "text": "it rusts, because oxygen from the trapped air dissolves back into the water",
+              "correct": true
+            },
+            {
+              "text": "it does not rust, because boiling removed all the oxygen for good",
+              "correct": false
+            },
+            {
+              "text": "it rusts, because water on its own is enough to rust iron",
+              "correct": false
+            },
+            {
+              "text": "it does not rust, because the nail is under the water and away from the air",
+              "correct": false
+            }
+          ],
+          "explain": "Without the oil, oxygen from the air above dissolves back into the cooled water, so the nail meets oxygen and water and rusts. Boiling only removes the dissolved air for as long as nothing lets it back in. Water on its own never rusts iron, which is the point of the real tube 2.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rusts, because oxygen from the trapped air dissolves back into the water"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pair-oxygen",
+          "prompt": "Look at the three tubes in the figure. Which two tubes should you compare to show that iron needs oxygen to rust?",
+          "hint": "Pick the pair in which only one condition differs, and check which condition that is.",
+          "options": [
+            {
+              "text": "tubes 1 and 2",
+              "correct": true
+            },
+            {
+              "text": "tubes 1 and 3",
+              "correct": false
+            },
+            {
+              "text": "tubes 2 and 3",
+              "correct": false
+            },
+            {
+              "text": "tube 1 alone",
+              "correct": false
+            }
+          ],
+          "explain": "Tubes 1 and 2 both give the nail water, but only tube 1 lets oxygen in, and only it rusts. Tubes 1 and 3 both have air and differ in water, so they show water is needed. In tubes 2 and 3 neither nail rusts, so comparing them shows nothing, and one tube alone has nothing to compare with.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tubes 1 and 2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-tube3-paste",
+          "prompt": "A class repeats tube 3 but leaves it for six weeks. One group finds orange-brown spots on their nail, and the drying-agent granules at the bottom of their tube have turned into a wet, sticky paste. Which is the best explanation for the rust?",
+          "hint": "Use the change in the granules as evidence, then decide which of the two conditions the nail must have met.",
+          "options": [
+            {
+              "text": "the drying agent was full of water and left the air above it damp",
+              "correct": true
+            },
+            {
+              "text": "dry air alone rusts iron if it is left for long enough",
+              "correct": false
+            },
+            {
+              "text": "the wet drying agent reacted with the iron to make rust",
+              "correct": false
+            }
+          ],
+          "explain": "A drying agent can hold only so much water; once the granules are a wet paste they take in no more, so water vapour builds up and the nail meets oxygen and water together. Dry air on its own never rusts iron, however long you wait. The drying agent only soaks up water; rust comes from the iron reacting with oxygen and water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the drying agent was full of water and left the air above it damp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "barriers",
+      "heading": "Barrier methods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Since rusting needs oxygen and water together, you can stop it by keeping them off the metal. A [[barrier-method|barrier method]] coats the iron with a layer that neither can get through."
+        },
+        {
+          "type": "text",
+          "text": "1. Painting: bridges, ships and playground climbing frames."
+        },
+        {
+          "type": "text",
+          "text": "2. Greasing or oiling: tools, machine parts and anything that slides or turns, where paint would wear away."
+        },
+        {
+          "type": "text",
+          "text": "3. Coating with plastic: dish racks, wire coat hangers and some garden tools."
+        },
+        {
+          "type": "text",
+          "text": "The barrier does not react with the iron or change it. It just sits between the metal and the air and water."
+        },
+        {
+          "type": "text",
+          "text": "So a barrier protects only while it is whole. Where it cracks, chips or wears through, oxygen and water reach the bare metal, and rust starts there."
+        },
+        {
+          "type": "example",
+          "id": "ex-frame-chip",
+          "question": "A steel climbing frame in a playground was painted all over when it was built. Years later a scooter knocks a small patch of paint off one bar, and a month after that there is rust at the chip but nowhere else on the bar. (a) Explain why rust forms at the chip but not on the rest of the bar. (b) The rust is sanded off and the chip is repainted. Explain why no new rust forms there.",
+          "steps": [
+            "(a) Name the two things rusting needs, then compare the chipped spot with the painted metal around it: which one can oxygen and water reach?",
+            "(b) Say what the new paint does to the oxygen and water."
+          ],
+          "answer": "(a) Rusting needs both oxygen and water. At the chip the steel is bare, so oxygen from the air and water from rain reach it, and it rusts. The rest of the bar is still covered by unbroken paint, which is a barrier: it keeps oxygen and water from reaching the steel, so the steel there cannot rust. (b) The new paint puts the barrier back over the bare steel. Oxygen and water can no longer reach it, so no new rust forms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) chip leaves bare steel which oxygen and water reach; rest covered by unbroken paint, a barrier keeping oxygen and water off; (b) new paint restores the barrier",
+            "requires": [
+              "barrier back",
+              "both oxygen and water",
+              "barrier",
+              "keeps oxygen and water from reaching",
+              "steel is bare",
+              [
+                "oxygen from the air",
+                "air"
+              ],
+              [
+                "water from rain",
+                "rain"
+              ],
+              "unbroken paint"
+            ],
+            "forbids": [
+              "paint reacts with",
+              "paint is more reactive",
+              "oxygen alone"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Describe how\" a barrier works: say that it keeps oxygen and water off the iron. Naming the method, or writing \"it protects the metal\", does not earn the mark."
+        },
+        {
+          "type": "check",
+          "id": "check-wax-nail",
+          "prompt": "Wax is a solid that air and water can't pass through. A student dips an iron nail in melted wax so that every part is covered, lets the wax set, then leaves the nail in damp air for a week. What do you predict?",
+          "hint": "Decide whether the wax acts like any coating you have met, then check what reaches the iron.",
+          "options": [
+            {
+              "text": "no rust, because the wax keeps air and water off the iron",
+              "correct": true
+            },
+            {
+              "text": "no rust, because the wax takes the water out of the damp air",
+              "correct": false
+            },
+            {
+              "text": "rust, because the damp air holds both oxygen and water",
+              "correct": false
+            },
+            {
+              "text": "rust, because wax is not one of the usual barrier methods",
+              "correct": false
+            }
+          ],
+          "explain": "An unbroken layer of wax works like paint: a barrier, so no oxygen or water touches the iron. The damp air does hold both, but they can't get through the wax. Wax doesn't dry the air the way a drying agent does, and any layer that shuts out air and water counts as a barrier, listed or not.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no rust, because the wax keeps air and water off the iron"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-not-barrier",
+          "prompt": "A boat builder protects steel parts from rust in four ways. Which one does NOT rely on a layer that shuts oxygen and water out?",
+          "hint": "For each method, ask whether a layer now separates the metal from the air and spray.",
+          "options": [
+            {
+              "text": "making the deck fittings from stainless steel",
+              "correct": true
+            },
+            {
+              "text": "painting the hull",
+              "correct": false
+            },
+            {
+              "text": "packing the winch gears with grease",
+              "correct": false
+            },
+            {
+              "text": "covering the guard wires with plastic",
+              "correct": false
+            }
+          ],
+          "explain": "Stainless steel is iron [[alloy|alloyed]] with chromium and other elements; it needs no coating to resist rust ({{lesson:C9.3}}). Paint, grease and a plastic cover are all layers that keep oxygen and water off the steel, so each one is a barrier method.",
+          "verify": {
+            "kind": "choice",
+            "truth": "making the deck fittings from stainless steel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zinc",
+      "heading": "Galvanising and sacrificial protection",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Galvanising coats steel with a thin layer of zinc, most often by lowering it into a bath of melted zinc. Roof sheets, nails, buckets and crash barriers are often galvanised."
+        },
+        {
+          "type": "text",
+          "text": "The zinc protects the steel in two ways. While the layer is whole, it is a barrier: it keeps oxygen and water off the steel, just like paint."
+        },
+        {
+          "type": "text",
+          "text": "It also gives [[sacrificial-protection|sacrificial protection]]. Even where the zinc is scratched through and the steel is bare, the steel does not rust while zinc remains next to it."
+        },
+        {
+          "type": "text",
+          "text": "This works because zinc sits higher than iron in the reactivity series. A more reactive metal loses electrons more readily, so the zinc gives up electrons in place of the iron:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{Zn(s) -> Zn^2+(aq) + 2e-}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Losing electrons is oxidation ({{lesson:C6.3}}), so the zinc is oxidised and slowly corrodes. Its electrons pass into the steel, so the iron atoms keep their own electrons and are not oxidised."
+        },
+        {
+          "type": "figure",
+          "id": "C9-5-galvanised-scratch",
+          "level": "Extended",
+          "alt": "Slice through scratched galvanised steel. A zinc layer sits on top of the steel, which is labelled mainly iron, but a scratch cuts through the zinc to bare steel. Rain water with dissolved oxygen fills the scratch and touches the zinc on both sides. The zinc beside the scratch is labelled zinc loses electrons, Zn to Zn 2+ plus 2 electrons, and two zinc ions are shown in the water. An arrow labelled electrons points from the zinc to the steel below. The exposed steel in the scratch is labelled no rust.",
+          "caption": "The zinc beside a scratch gives up its electrons, so the iron keeps its own."
+        },
+        {
+          "type": "text",
+          "text": "The zinc is used up instead of the iron: it is \"sacrificed\". A metal above iron in the series protects it this way only while the two metals touch. The most reactive metals, such as sodium, would just react away with the water, so zinc and magnesium are typical choices, often as blocks fixed to large steel structures that stand in seawater or damp soil."
+        },
+        {
+          "type": "text",
+          "text": "A metal below iron in the reactivity series, such as copper, can be only a barrier. Where such a coating breaks, the iron is now the metal that gives up electrons, so the steel rusts at the break."
+        },
+        {
+          "type": "example",
+          "id": "ex-galvanised-nail",
+          "question": "Galvanised steel nails are used to build a wooden garden shed. One nail head is dented by a hammer blow, and the zinc cracks to show steel underneath. Describe the two ways the zinc layer protects the nail: (a) on an undamaged nail, (b) at the crack.",
+          "steps": [
+            "(a) An unbroken coating works like any coating: say what it keeps off the steel.",
+            "(b) At the crack the barrier has failed, so ask which metal is higher in the reactivity series.",
+            "Say which metal gives up electrons, and what that means for the iron."
+          ],
+          "answer": "(a) On an undamaged nail the zinc is a barrier. It covers the steel and keeps oxygen and water off it, so the steel cannot rust. (b) At the crack the steel is bare, but the zinc gives sacrificial protection. Zinc is more reactive than iron, so the zinc gives up electrons in place of the iron. The zinc corrodes and the steel at the crack does not rust.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) barrier keeps oxygen and water off; (b) sacrificial: zinc more reactive, loses electrons instead of iron, zinc corrodes, steel does not rust",
+            "requires": [
+              "barrier",
+              "keeps oxygen and water off",
+              "sacrificial protection",
+              "zinc is more reactive than iron",
+              "gives up electrons in place of the iron",
+              [
+                "zinc corrodes",
+                "zinc is oxidised"
+              ],
+              "does not rust"
+            ],
+            "forbids": [
+              "iron is more reactive than zinc",
+              "zinc gains electrons",
+              "steel at the crack rusts",
+              "forms an alloy"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tank-rod",
+          "question": "A steel hot-water tank has a rod of magnesium fitted inside it, touching the steel. (a) Use the reactivity series and the idea of electron loss to explain how the rod stops the tank rusting. (b) Suggest why the rod has to be replaced every few years.",
+          "steps": [
+            "(a) Place magnesium and iron in the reactivity series.",
+            "Write what the magnesium does with its electrons, as a half-equation, and where those electrons go.",
+            "(b) Think about what happens to the magnesium atoms that lose electrons."
+          ],
+          "answer": "(a) Magnesium is higher than iron in the reactivity series. So magnesium loses electrons more readily than iron: $\\ce{Mg(s) -> Mg^2+(aq) + 2e-}$. The magnesium is oxidised instead of the iron. Its electrons pass into the steel, which means the iron keeps its own electrons and is not oxidised. (b) Each magnesium atom that loses electrons becomes an ion in the water, so the rod is slowly used up. Once it has gone, nothing protects the steel, so a new rod is fitted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) Mg above iron, loses electrons more readily, oxidised instead of iron, electrons into steel; (b) rod used up",
+            "requires": [
+              "magnesium is higher than iron",
+              "loses electrons more readily",
+              "Mg^2+",
+              "oxidised instead of the iron",
+              "iron keeps its own electrons",
+              "used up"
+            ],
+            "forbids": [
+              "iron is above magnesium",
+              "magnesium gains electrons",
+              "magnesium is reduced",
+              "iron loses electrons more readily"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-displacement-protector",
+          "prompt": "Metal Q displaces iron from aqueous iron(II) sulfate. Metal T does not, but iron displaces T from a solution of T's ions. Engineers want a metal block to fix onto the steel gates of a canal lock, below the water line, to stop the gates rusting. Which metal should they use, and why?",
+          "hint": "Use each displacement result to place the metal above or below iron, then recall which metals can protect iron sacrificially.",
+          "options": [
+            {
+              "text": "Q, as it is above iron in the reactivity series",
+              "correct": true
+            },
+            {
+              "text": "T, as it is below iron in the reactivity series",
+              "correct": false
+            },
+            {
+              "text": "T, as it is above iron in the reactivity series",
+              "correct": false
+            },
+            {
+              "text": "Q, as it is below iron in the reactivity series",
+              "correct": false
+            }
+          ],
+          "explain": "A metal displaces a less reactive one from its ions, so Q is above iron and T is below it. Only a metal above iron loses electrons more readily than iron, so Q corrodes in place of the steel. Choosing T reads the displacement results the wrong way round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q, as it is above iron in the reactivity series"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-aluminium-steel-joint",
+          "level": "Extended",
+          "prompt": "A boat's aluminium hull plate is held on with steel bolts, and the joint sits in seawater. What happens at the joint over the following years?",
+          "hint": "Place aluminium and iron in the reactivity series, then decide which metal gives up electrons to the other.",
+          "options": [
+            {
+              "text": "the aluminium corrodes and the steel is protected, as aluminium loses electrons more readily",
+              "correct": true
+            },
+            {
+              "text": "the steel corrodes and the aluminium is protected, as iron loses electrons more readily",
+              "correct": false
+            },
+            {
+              "text": "the aluminium corrodes and the steel is protected, as aluminium gains electrons from the iron",
+              "correct": false
+            },
+            {
+              "text": "neither metal changes, as only zinc or magnesium can give sacrificial protection",
+              "correct": false
+            }
+          ],
+          "explain": "Aluminium is higher than iron in the reactivity series, so where the two metals touch in seawater the aluminium gives up its electrons: it is oxidised and corrodes, and the steel bolts are protected. Reading the series upside down gives the second option. Gaining electrons is reduction, which doesn't corrode a metal. Zinc and magnesium are only the usual choices: aluminium is above iron too, so it corrodes in place of the steel.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the aluminium corrodes and the steel is protected, as aluminium loses electrons more readily"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Rusting of iron or steel needs oxygen and water together at the metal surface. Take away either one and it stops.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Barrier methods (painting, greasing or oiling, coating with plastic) keep oxygen and water off iron and steel, so the metal does not rust. They protect only while the layer is unbroken.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Galvanising puts a zinc coat on steel. It works as a barrier and as sacrificial protection: steel exposed at a scratch stays rust-free as long as zinc is left in contact with it.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Sacrificial protection: a metal higher than iron in the reactivity series (zinc or magnesium, for example) that touches the iron loses its electrons in preference and is oxidised in place of the iron: $\\ce{Zn(s) -> Zn^2+(aq) + 2e-}$. Copper and other metals lower than iron cannot protect it this way.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying iron rusts in water alone or in air alone, or that carbon dioxide is needed. Rust forms only where oxygen and water reach the iron together.",
+    "Saying a coating of paint or grease reacts with the iron to protect it. A barrier only sits on the surface and keeps oxygen and water away.",
+    "Listing stainless steel among barrier methods. It has no coating; it is an alloy whose make-up lets it resist rust.",
+    "Extended: writing that zinc protects iron by gaining electrons. Zinc loses electrons more readily than iron, so the zinc is oxidised and the iron is not.",
+    "Extended: assuming any metal coating keeps protecting steel after it is scratched. Sacrificial protection needs a metal higher than iron in the series, like zinc; a copper coating is only a barrier."
+  ],
+  "examTips": [
+    "\"State the conditions\" for rusting: give both oxygen (or air) and water. Naming only one of them loses marks.",
+    "To \"explain\" why a barrier fails at a scratch, say that oxygen and water can now reach the bare iron, not just that the coating is damaged.",
+    "Extended: to \"explain\" sacrificial protection, give both parts: zinc (or magnesium) is higher than iron in the reactivity series, and it loses electrons in place of the iron, so the iron is not oxidised."
+  ],
+  "readingMinutes": 22
+}

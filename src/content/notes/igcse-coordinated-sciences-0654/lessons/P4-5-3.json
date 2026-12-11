@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.5.3",
+  "slug": "magnetic-effect-of-current",
+  "title": "Magnetic effect of current",
+  "level": "Extended",
+  "topic": 35,
+  "summary": "Any current sets up a [[magnetic-field|magnetic field]] around it. Round a straight wire the field lines are circles; round a [[solenoid|solenoid]] they make the same shape as a bar magnet's field. Your right hand tells you which way the field points, a bigger current makes it stronger, and reversing the current reverses it everywhere.",
+  "goals": [
+    {
+      "text": "Describe the circular field around a straight wire, and find its direction with the right-hand grip rule.",
+      "bullets": [
+        "P4.5.3-1"
+      ]
+    },
+    {
+      "text": "Describe the field of a solenoid, and link the direction of its current to its poles, including from a compass reading.",
+      "bullets": [
+        "P4.5.3-1"
+      ]
+    },
+    {
+      "text": "Describe how a stronger, weaker or reversed current changes the field round a straight wire and round a solenoid.",
+      "bullets": [
+        "P4.5.3-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P4.1",
+    "P4.2.2"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "right-hand grip rule",
+    "magnetic field around a wire",
+    "solenoid field pattern",
+    "which end of a coil is north",
+    "field of a current-carrying wire"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nail-poles",
+      "prompt": "An unmagnetised iron nail is held near the N pole of a bar magnet, and then near its S pole. What happens each time?",
+      "hint": "Think about what the magnet does to the nail as the nail comes close.",
+      "options": [
+        {
+          "text": "it is pulled towards the N pole and towards the S pole",
+          "correct": true
+        },
+        {
+          "text": "it is pulled towards the S pole but pushed from the N pole",
+          "correct": false
+        },
+        {
+          "text": "it is pulled towards neither pole until it is magnetised",
+          "correct": false
+        }
+      ],
+      "explain": "Each pole induces the unlike pole in the nearer end of the nail, so either pole attracts it. Repulsion would need the nail to be a magnet before it came close. Revise it in {{lesson:P4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is pulled towards the N pole and towards the S pole"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-electrons-in-resistor",
+      "prompt": "The left-hand lead of a resistor is joined to the positive terminal of a battery and its right-hand lead to the negative terminal. Which way do the electrons move through the resistor?",
+      "hint": "Think about the sign of an electron's charge.",
+      "options": [
+        {
+          "text": "from right to left",
+          "correct": true
+        },
+        {
+          "text": "from left to right",
+          "correct": false
+        },
+        {
+          "text": "they stay still while the current flows",
+          "correct": false
+        }
+      ],
+      "explain": "Current is taken to flow from + to − round the circuit, so left to right here. Electrons are negative and drift the other way. The hand rules in this lesson always use the + to − direction. Revise it in {{lesson:P4.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "from right to left"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "wire",
+      "heading": "The field round a straight wire",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A wire carrying an [[electric-current|electric current]] always has a [[magnetic-field|magnetic field]] around it, which vanishes when the current stops. It is what makes an [[electromagnet|electromagnet]] from {{lesson:P4.1}} work."
+        },
+        {
+          "type": "text",
+          "text": "Round a long straight wire, the field lines form circles with the wire at their centre. Each circle is perpendicular to the wire. The circles crowd together near the wire, where the field is strongest, and spread out further away."
+        },
+        {
+          "type": "result",
+          "statement": "Right-hand grip rule: wrap your right hand round the wire with your thumb pointing the way the [[conventional-current|conventional current]] flows. Your curled fingers show which way the field lines go round.",
+          "why": "It sums up what plotting compasses show when they are placed round a real wire."
+        },
+        {
+          "type": "text",
+          "text": "Diagrams often look along the wire, so it appears as a small circle. A cross (×) means current into the page, like the tail of an arrow flying away from you; a dot (•) means current out of the page, like its tip."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-3-wire-fields",
+          "alt": "Two end-on views of a straight wire. On the left the wire is drawn as a circle holding a cross, for current into the page, and three field circles centred on it carry clockwise arrows. On the right the wire is a circle holding a dot, for current out of the page, and its three field circles carry anticlockwise arrows. In each view the gap between neighbouring circles widens towards the outside.",
+          "caption": "Seen end-on: cross = current into the page, dot = current out of it."
+        },
+        {
+          "type": "mistake",
+          "text": "Gripping with the left hand, or aiming the thumb along the electron flow, gives the field backwards. Right hand only, thumb along the conventional current (+ to −)."
+        },
+        {
+          "type": "example",
+          "id": "ex-wire-across-page",
+          "question": "A long straight wire runs across the page from left to right, and the current in it flows to the right. Describe the magnetic field the current produces, and state its direction just above the wire and just below it.",
+          "steps": [
+            "Pattern: circles round the wire, each perpendicular to it, so each circle passes up through the page on one side of the wire and down through it on the other.",
+            "Direction: point your right thumb to the right. Your fingers come out of the page above the wire and go back in below it."
+          ],
+          "answer": "The lines are circles with the wire at the centre of each, perpendicular to the wire and closer together near it. Just above the wire the field points out of the page. Just below the wire it points into the page.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "circles round the wire, perpendicular to it; above the wire out of the page, below it into the page",
+            "requires": [
+              "circles",
+              "wire at the centre",
+              "above the wire the field points out of the page",
+              "below the wire it points into the page"
+            ],
+            "forbids": [
+              "above the wire the field points into the page",
+              "parallel to the wire"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compass-under-wire",
+          "prompt": "A long straight wire runs north to south, held just above a plotting compass on the bench. A large current flows north along the wire, so close to the wire the Earth's field can be ignored. Which way does the N end of the compass needle point?",
+          "hint": "Use the grip rule with your thumb pointing north, then follow one circle round to the point under the wire.",
+          "options": [
+            {
+              "text": "west",
+              "correct": true
+            },
+            {
+              "text": "east",
+              "correct": false
+            },
+            {
+              "text": "north",
+              "correct": false
+            }
+          ],
+          "explain": "Looking north along the wire, the current flows away from you, so the field circles clockwise. At the bottom of a clockwise circle the field runs from right to left, which is west. East comes from using the left hand. North lies along the current, but the field circles the wire and is never along it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "west"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solenoid",
+      "heading": "The field of a solenoid",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "solenoid",
+          "statement": "A coil made of many turns of wire, much longer than it is wide. With a current in it, it produces a magnetic field shaped like a bar magnet's.",
+          "plain": "A coiled wire that behaves as a bar magnet while current flows."
+        },
+        {
+          "type": "text",
+          "text": "Well inside a [[solenoid|solenoid]], not near its ends, the lines run straight along the coil, parallel and equally spaced. So the field there is strong and almost the same everywhere."
+        },
+        {
+          "type": "text",
+          "text": "Outside, the lines spread out and loop round from one end to the other, as they do round a bar magnet. The end where they come out acts as an N pole; the end where they go back in acts as an S pole."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-3-solenoid-field",
+          "alt": "Side view of a solenoid sliced along its length, lying left to right. The upper row of turns shows dots, for current out of the page, and the lower row shows crosses, for current into the page. Inside the coil, straight parallel field lines point to the right. Outside, the lines leave the right-hand end, marked N, arch back above and below the coil with arrows pointing left, and re-enter at the left-hand end, marked S. The middle line runs straight through both ends.",
+          "caption": "Every line is a closed loop: S to N through the inside, N back to S round the outside."
+        },
+        {
+          "type": "text",
+          "text": "To find the N end, wrap your right hand round the coil so your fingers follow the conventional current in the turns. Your thumb then points at the N end."
+        },
+        {
+          "type": "text",
+          "text": "Or look straight at one end. Anticlockwise current, as you see it, makes that end an N pole; clockwise makes it an S pole. An electromagnet follows the same rules: its soft-iron core only makes the field stronger."
+        },
+        {
+          "type": "check",
+          "id": "check-magnet-pushed-away",
+          "prompt": "A solenoid is clamped to a bench with a current in it. When the N pole of a bar magnet is brought up to one end of the solenoid, end P, the magnet is pushed away. Looking straight at end P, which way does the conventional current go round the turns?",
+          "hint": "Only like poles repel. Name the pole at P first, then use the end-on rule.",
+          "options": [
+            {
+              "text": "anticlockwise",
+              "correct": true
+            },
+            {
+              "text": "clockwise",
+              "correct": false
+            },
+            {
+              "text": "straight along the axis, towards end P",
+              "correct": false
+            }
+          ],
+          "explain": "Like poles repel, so P must be an N pole. An N pole seen end-on has anticlockwise current. Clockwise comes from reading the push as unlike poles, which would make P an S pole, but unlike poles attract. The current goes round the turns; only the field inside runs along the axis.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anticlockwise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "changing",
+      "heading": "Changing the current",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The size of the current sets the strength of the field. Increase it and the field is stronger at every point, in the same pattern, so the lines are drawn more tightly packed. Reduce it and the field everywhere is weaker."
+        },
+        {
+          "type": "text",
+          "text": "The direction of the current sets the direction of the field. Reverse the current and every field line reverses: the circles round a wire go the other way, and a solenoid's poles swap. The pattern and the strength stay as they were."
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking a reversed current makes the field weaker or changes its shape. Reversing only turns the arrows round; for a given wire or coil, the size of the current decides the strength."
+        },
+        {
+          "type": "example",
+          "id": "ex-iron-pins",
+          "question": "A student winds a solenoid round an iron nail to make an electromagnet. With a current of $0.6\\ \\text{A}$ it picks up 9 small iron pins. (a) The current is raised to $1.2\\ \\text{A}$. Predict what happens to the number of pins, and explain. (b) The current is set back to $0.6\\ \\text{A}$, but reversed. Predict the number of pins, and explain.",
+          "steps": [
+            "Treat the size of the current and its direction as two separate changes.",
+            "(a) More current means a stronger field at every point.",
+            "(b) The pins are unmagnetised iron, which either pole attracts ({{lesson:P4.1}})."
+          ],
+          "answer": "(a) It picks up more pins, because the larger current makes a stronger magnetic field. (b) It picks up about 9 pins again. Reversing the current swaps the poles but leaves the field just as strong, and unmagnetised iron is attracted by an N pole or an S pole.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) more pins: stronger field; (b) about 9 again: poles swap, same strength, unmagnetised iron attracted by either pole",
+            "requires": [
+              "more pins",
+              "stronger magnetic field",
+              [
+                "about 9 pins",
+                "9 pins"
+              ],
+              "swaps the poles",
+              "just as strong"
+            ],
+            "forbids": [
+              "fewer pins",
+              "no pins",
+              "field is weaker"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compass-swing",
+          "prompt": "A plotting compass sits on a bench just north of a vertical wire. With no current, the needle points north. When a current flows, the needle swings round 30° towards the east and settles there. The current is then increased, in the same direction. What happens to the needle?",
+          "hint": "The needle settles between two fields. Which of them changes, and how?",
+          "options": [
+            {
+              "text": "it swings further towards the east, past 30°",
+              "correct": true
+            },
+            {
+              "text": "it stays at 30°, as the field's pattern has not changed",
+              "correct": false
+            },
+            {
+              "text": "it swings round to 30° towards the west",
+              "correct": false
+            }
+          ],
+          "explain": "The needle lines up between the Earth's field (north) and the wire's field (east here). A bigger current makes the wire's field stronger, so the needle turns further towards it. The pattern is unchanged, but the strength is not. A swing to the west would need the current reversed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it swings further towards the east, past 30°"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hung-solenoid",
+          "prompt": "A light solenoid hangs from a thread with its axis level, and flexible leads carry a current to it. Far from other magnets, it settles with end A pointing north. The current is then reversed. What does the solenoid do?",
+          "hint": "Decide what reversing the current does to each end, then recall how a freely hung magnet settles.",
+          "options": [
+            {
+              "text": "end A swings round to point south",
+              "correct": true
+            },
+            {
+              "text": "end A keeps pointing north, as the field's shape is unchanged",
+              "correct": false
+            },
+            {
+              "text": "end A keeps pointing north, but is held there more weakly",
+              "correct": false
+            }
+          ],
+          "explain": "A freely hung magnet settles with its N pole facing north ({{lesson:P4.1}}), so A was the N end. Reversing the current swaps the poles: A becomes the S end, so the solenoid swings round until the other end faces north. The shape is unchanged, but the direction is not. Reversing never weakens the field.",
+          "verify": {
+            "kind": "choice",
+            "truth": "end A swings round to point south"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Long straight wire: circular field lines with the wire at their centre, perpendicular to it, spaced further apart with distance because the field weakens away from the wire."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Right-hand grip rule: right thumb along the conventional current; the curled fingers give the direction of the field lines."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Solenoid: outside, a pattern like a bar magnet's; well inside, away from the ends, straight, parallel, evenly spaced lines (a strong, nearly uniform field) running from the S end to the N end. Seen end-on, anticlockwise conventional current marks an N pole and clockwise marks an S pole."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Increasing the current strengthens the field round a wire or a solenoid without changing its pattern; reducing it weakens the field. Reversing the current reverses the field everywhere (a solenoid's poles swap) and leaves its pattern and strength unchanged."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing the right circles with the arrows the wrong way round for the current shown. Grip the wire with your right hand, thumb along the conventional current, and copy your fingers.",
+    "Drawing straight lines spreading out from a wire like spokes. The field lines go round the wire; they never point towards it or away from it.",
+    "Letting solenoid field lines cross, or end at the coil's ends. Draw closed loops: through the inside from S to N, round the outside from N to S.",
+    "Saying that reversing the current weakens the field. Reversal changes only the direction; for a given wire or coil, the size of the current decides the strength."
+  ],
+  "examTips": [
+    "In a Paper 2 \"which diagram\" question, check the pattern first (circles centred on the wire, spreading out with distance), then the arrows with the grip rule.",
+    "\"Describe\" a field: give its shape, where it is strongest, and its direction, naming the rule you used.",
+    "When the current changes, describe strength and direction separately: \"stronger, lines closer\" for a bigger current, \"arrows reversed\" or \"poles swap\" for a reversed one."
+  ],
+  "readingMinutes": 15
+}

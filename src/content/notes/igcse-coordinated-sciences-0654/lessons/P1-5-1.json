@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.5.1",
+  "slug": "effects-of-forces",
+  "title": "Effects of forces",
+  "level": "Core",
+  "topic": 32,
+  "summary": "Every [[force|force]], whether a push or a pull, can change an object's size, shape or motion. Forces along one line combine into a single [[resultant-force|resultant force]]: when it is zero, an object at rest stays at rest and a moving one keeps going steadily in a straight line. [[friction|Friction]] and drag act against sliding and moving objects. Extended adds $F = ma$ and stretching springs.",
+  "goals": [
+    {
+      "text": "Say how forces can change an object's size, shape and motion, and determine the resultant of several forces along one straight line, with its direction.",
+      "bullets": [
+        "P1.5.1-1",
+        "P1.5.1-2"
+      ]
+    },
+    {
+      "text": "Describe the friction between touching surfaces, and the drag on things moving through water, air or any other liquid or gas.",
+      "bullets": [
+        "P1.5.1-3",
+        "P1.5.1-4",
+        "P1.5.1-5"
+      ]
+    },
+    {
+      "text": "Predict how an object moves when there is no resultant force on it, and use steady motion to find a missing force.",
+      "bullets": [
+        "P1.5.1-6"
+      ]
+    },
+    {
+      "text": "Use $F = ma$, knowing that the [[acceleration|acceleration]] always points the way the resultant force points.",
+      "bullets": [
+        "P1.5.1-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe how to collect load–extension results for a spring, and plot, sketch and interpret the graph.",
+      "bullets": [
+        "P1.5.1-8"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Define and use the [[spring-constant|spring constant]], $k = \\frac{F}{x}$, and locate the [[limit-of-proportionality|limit of proportionality]] on a graph of extension against load.",
+      "bullets": [
+        "P1.5.1-9",
+        "P1.5.1-10"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.2",
+    "P1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "resultant force along a line",
+    "balanced and unbalanced forces",
+    "friction and air resistance",
+    "F = ma",
+    "spring constant k = F/x",
+    "load extension graph limit of proportionality"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cyclist-steady-speed",
+      "prompt": "A cyclist rides $150\\ \\text{m}$ along a straight path in $30\\ \\text{s}$ at a steady speed. What is her speed, in m/s? Give 2 significant figures.",
+      "hint": "Speed is distance travelled divided by the time taken.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "$v = \\frac{s}{t} = \\frac{150}{30} = 5.0\\ \\text{m/s}$. Multiplying instead gives $4500$, which is not a sensible speed for a bike. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "150/30",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-weight-unit",
+      "prompt": "A force meter shows how hard gravity pulls on a bag of apples. In which unit is its scale marked?",
+      "hint": "Think about what a force meter's scale is marked in.",
+      "options": [
+        {
+          "text": "newtons",
+          "correct": true
+        },
+        {
+          "text": "kilograms",
+          "correct": false
+        },
+        {
+          "text": "newtons per kilogram",
+          "correct": false
+        }
+      ],
+      "explain": "Every force, including the pull of gravity, is measured in newtons (N). Kilograms are the unit for the amount of matter in the apples, and newtons per kilogram is the unit of the gravitational field strength $g$. Revise it in {{lesson:P1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "newtons"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "forces-and-resultant",
+      "heading": "What forces do, and the resultant force",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Any push or pull is a [[force|force]]. Forces are measured in newtons (N). Your [[weight|weight]] is one example: it is the force of gravity pulling you down."
+        },
+        {
+          "type": "text",
+          "text": "Forces can change three things about an object. They can change its size, as when you press a foam cushion down so it takes up less space. They can change its shape, as when you bend a straight paper clip into a hook. They can also change its motion: make it speed up, slow down or change direction."
+        },
+        {
+          "type": "check",
+          "id": "check-tennis-ball-wall",
+          "prompt": "A tennis ball hits a wall and bounces straight back at the same speed. While it touches the wall, the ball is flattened slightly. What has the force from the wall changed?",
+          "hint": "Compare the ball before, during and after the bounce: size and shape, then how it moves.",
+          "options": [
+            {
+              "text": "its shape and its direction of motion",
+              "correct": true
+            },
+            {
+              "text": "its shape only",
+              "correct": false
+            },
+            {
+              "text": "its shape and its speed",
+              "correct": false
+            },
+            {
+              "text": "nothing, since its speed afterwards is the same",
+              "correct": false
+            }
+          ],
+          "explain": "The ball is flattened, so its shape changes, and it ends up moving the opposite way, so its direction changes. A change of direction is a change in motion even when the speed is the same, which is the slip behind \"shape only\". Its speed is the same afterwards, so \"its shape and its speed\" is wrong, and \"nothing\" ignores both the flattening and the reversal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its shape and its direction of motion"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Usually more than one force acts on an object. The [[resultant-force|resultant force]] is one imaginary force that does the same job as all of them acting together."
+        },
+        {
+          "type": "text",
+          "text": "For forces along one straight line, first choose one direction as positive. Add up the forces acting that way, then subtract the forces acting the opposite way. A positive answer means the resultant acts in your chosen direction; a negative one means it acts the other way."
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-1-balloon-forces",
+          "alt": "A hot-air balloon that is moving upwards, with three vertical forces drawn on it. An arrow pointing up from the top of the balloon shows the upward force from the air, 7800 newtons. An arrow pointing down from the basket shows the weight, 7350 newtons. A shorter downward arrow at the side shows air resistance, 300 newtons.",
+          "caption": "The vertical forces on a rising hot-air balloon."
+        },
+        {
+          "type": "example",
+          "id": "ex-balloon-resultant",
+          "question": "The diagram shows the three vertical forces on a hot-air balloon while it rises. Determine the resultant force on the balloon. Take upwards as positive.",
+          "steps": [
+            "Upwards: only the force from the air, $+7800\\ \\text{N}$.",
+            "Downwards: the weight and the air resistance. The balloon is rising, so air resistance acts down. Together they total $7350 + 300 = 7650\\ \\text{N}$.",
+            "Resultant: $7800 - 7650 = +150\\ \\text{N}$.",
+            "The sign is positive, so the resultant force of $150\\ \\text{N}$ acts upwards."
+          ],
+          "answer": "$F = +150\\ \\text{N}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "7800 - 7350 - 300",
+            "unit": "N",
+            "signed": true
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Totalling every force as if they all pointed the same way. A force pointing the opposite way takes away from the others: subtract it, then say which way the resultant points."
+        },
+        {
+          "type": "check",
+          "id": "check-tow-tree-trunk",
+          "prompt": "A tractor drags a fallen tree trunk along the ground with a forward pull of $650\\ \\text{N}$. Friction from the ground acts backwards on the trunk. The resultant force on the trunk is $120\\ \\text{N}$ forwards. What is the size of the friction force, in N?",
+          "hint": "Write the resultant as the forward pull minus the backward force, then rearrange.",
+          "answer": {
+            "value": 530,
+            "tolerance": 0
+          },
+          "explain": "$120 = 650 - F$, so $F = 650 - 120 = 530\\ \\text{N}$. Adding the two numbers gives $770\\ \\text{N}$, but a backward force of that size would give a resultant pointing backwards.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "650 - 120",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "friction-and-drag",
+      "heading": "Friction and drag",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[friction|Friction]] acts where two surfaces press together. It pushes against one surface sliding over the other, so it can hold an object still or slow its sliding down."
+        },
+        {
+          "type": "text",
+          "text": "Friction also heats the surfaces as they rub. Sand a piece of wood hard for a minute and both the wood and the sandpaper feel warm."
+        },
+        {
+          "type": "text",
+          "text": "Friction is often useful. It stops a ladder's feet skidding across a floor, and it lets a rock climber's hands and boots grip."
+        },
+        {
+          "type": "text",
+          "text": "Objects moving through a liquid or a gas also feel friction. This kind of friction is called drag. In air it is called air resistance. Drag on a swimmer, a boat or a stone sinking through a pond always acts against its motion through the water or air."
+        },
+        {
+          "type": "example",
+          "id": "ex-rope-slide-explain",
+          "question": "A gymnast slides down a climbing rope while gripping it tightly. She goes down much more slowly than if she let go, and her palms become hot. Explain both of these effects.",
+          "steps": [
+            "Name the force and the two surfaces it acts between.",
+            "Say which way it acts, and so what it does to her motion.",
+            "Give its second effect, on the temperature of her hands."
+          ],
+          "answer": "Her hands and the rope are two surfaces rubbing together, so friction acts between them. Friction acts upwards on her, against her sliding motion, so it holds back her slide and she goes down more slowly. Friction between rubbing surfaces also produces heating, so her palms get hot.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "friction between hands and rope; acts upwards, against the sliding; slows the slide; rubbing surfaces heat up",
+            "requires": [
+              "friction",
+              [
+                "rubbing",
+                "rub"
+              ],
+              [
+                "upwards",
+                "against her sliding",
+                "against the motion"
+              ],
+              [
+                "heating",
+                "heats",
+                "hot"
+              ]
+            ],
+            "forbids": [
+              "friction acts downwards"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Calling every drag force \"air resistance\". In water or any other liquid it is still drag, but the fluid is not air, so call it drag (or water resistance)."
+        },
+        {
+          "type": "check",
+          "id": "check-diver-drag",
+          "prompt": "A gannet, a seabird, dives from high above the sea, plunges in and carries on under the water after a fish. Which force acts against its motion while it falls through the air, and which once it is under the water?",
+          "hint": "For each stage, ask what the bird is moving through, and which way each force on it points.",
+          "options": [
+            {
+              "text": "air resistance, then drag from the water",
+              "correct": true
+            },
+            {
+              "text": "air resistance, then air resistance again",
+              "correct": false
+            },
+            {
+              "text": "its weight, then drag from the water",
+              "correct": false
+            },
+            {
+              "text": "no force, then drag from the water",
+              "correct": false
+            }
+          ],
+          "explain": "In both stages the force against its motion is the drag from the fluid it moves through: in air that drag is called air resistance, and under water it is drag from the water. Calling it air resistance under water names the wrong fluid. Its weight pulls downwards, the same way it falls, so the weight does not act against the dive. The air does push back on a falling bird, so \"no force\" in the air is wrong.",
+          "verify": {
+            "kind": "choice",
+            "truth": "air resistance, then drag from the water"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-law",
+      "heading": "Balanced forces and steady motion",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When the forces on an object cancel out, the resultant force is zero and we say the forces are balanced. Balanced does not mean the object is still."
+        },
+        {
+          "type": "result",
+          "statement": "Unless a resultant force acts on it, an object that is still remains still, and an object that is moving carries on in a straight line at the same speed. This is often called Newton's first law.",
+          "why": "A force is needed to change motion, not to keep it going. A ball rolling across a field slows down because friction and air resistance give a resultant force against its motion, not because it runs out of force."
+        },
+        {
+          "type": "text",
+          "text": "So a resultant force is needed to start an object moving, to make it [[acceleration|speed up]] or slow down, or to change its direction."
+        },
+        {
+          "type": "example",
+          "id": "ex-space-probe-explain",
+          "question": "A space probe is so far from every star and planet that the gravity on it is too small to matter, and there is no air. It is moving at $15\\ \\text{km/s}$ when its engines switch off. A student says the probe will gradually slow down and stop. Explain why the student is wrong.",
+          "steps": [
+            "Say what forces act once the engines are off.",
+            "Work out the resultant force.",
+            "Apply the rule for zero resultant force, and say what the student has misunderstood."
+          ],
+          "answer": "With the engines off, there is no air to cause drag and gravity is negligible, so no force acts on the probe. The resultant force on it is zero. An object with zero resultant force keeps moving in a straight line at a constant speed. So the probe carries on at $15\\ \\text{km/s}$ in a straight line without slowing. A force is needed only to change its motion, not to keep it moving.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no forces act; resultant force zero; keeps moving in a straight line at constant speed; force needed only to change motion",
+            "requires": [
+              [
+                "no force acts",
+                "no forces act"
+              ],
+              [
+                "resultant force on it is zero",
+                "zero resultant force"
+              ],
+              [
+                "straight line"
+              ],
+              [
+                "constant speed"
+              ]
+            ],
+            "forbids": [
+              "slows down and stops",
+              "it will stop"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking a moving object must have a resultant force on it. With zero resultant force an object can be at rest or moving steadily in a straight line."
+        },
+        {
+          "type": "check",
+          "id": "check-which-has-resultant",
+          "prompt": "Which of these has a resultant force acting on it?",
+          "hint": "For each one, ask whether its speed or its direction of motion is changing.",
+          "options": [
+            {
+              "text": "a bus pulling away from a bus stop",
+              "correct": true
+            },
+            {
+              "text": "a parachutist falling at a steady speed",
+              "correct": false
+            },
+            {
+              "text": "a lorry on a straight motorway at a steady speed",
+              "correct": false
+            },
+            {
+              "text": "a book lying still on a desk",
+              "correct": false
+            }
+          ],
+          "explain": "The bus is speeding up, so its motion is changing and there must be a resultant force. The parachutist and the lorry move in straight lines at steady speeds, and the book stays at rest: forces act on all three, but they are balanced.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a bus pulling away from a bus stop"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-helicopter-lift",
+          "prompt": "A helicopter rises straight up at a constant speed. Its weight is $18\\,000\\ \\text{N}$ and the air resistance on it is $600\\ \\text{N}$. What upward force must the rotors provide, in N?",
+          "hint": "Use what the steady motion tells you about the resultant, and give each force its direction.",
+          "answer": {
+            "value": 18600,
+            "tolerance": 0
+          },
+          "explain": "Constant speed in a straight line means the resultant force is zero, so the upward force equals the total downward force: $18\\,000 + 600 = 18\\,600\\ \\text{N}$. The answer $17\\,400\\ \\text{N}$ comes from subtracting the air resistance, but on a rising helicopter it acts downwards.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18000 + 600",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "force-mass-acceleration",
+      "heading": "Force, mass and acceleration",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The resultant force decides how quickly an object's [[velocity|velocity]] changes. A bigger resultant force gives a bigger acceleration. The same force on a bigger [[mass|mass]] gives a smaller acceleration."
+        },
+        {
+          "type": "formula",
+          "tex": "F = ma",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $F$ stands for the resultant force (N), $m$ for the mass (kg) and $a$ for the acceleration ($\\text{m/s}^2$). Force and acceleration are both [[vector|vectors]], and the acceleration always has the direction of the resultant force."
+        },
+        {
+          "type": "text",
+          "text": "If the resultant force points along the motion, the object speeds up. If it points against the motion, the acceleration points backwards too, and the object slows down."
+        },
+        {
+          "type": "example",
+          "id": "ex-balloon-acceleration",
+          "question": "Use the hot-air balloon diagram above. Taking $g = 9.8\\ \\text{N/kg}$, calculate the acceleration of the balloon.",
+          "steps": [
+            "The resultant force is $150\\ \\text{N}$ upwards, found in the first section.",
+            "Find the mass from the weight: $m = \\frac{W}{g} = \\frac{7350}{9.8} = 750\\ \\text{kg}$.",
+            "Rearrange $F = ma$: $a = \\frac{F}{m} = \\frac{150}{750} = 0.20\\ \\text{m/s}^2$.",
+            "The resultant force is upwards, so the acceleration is upwards too: the balloon speeds up as it rises."
+          ],
+          "answer": "$a = 0.20\\ \\text{m/s}^2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(7800 - 7350 - 300)/(7350/9.8)",
+            "unit": "m/s^2"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-lorry-easing-off",
+          "question": "A loaded lorry of mass $15\\,000\\ \\text{kg}$ is travelling along a motorway. The driver eases off the accelerator, so the forward force from the engine falls to $2400\\ \\text{N}$. Air resistance and friction on the lorry total $4200\\ \\text{N}$. Taking forwards as positive, calculate the lorry's acceleration.",
+          "steps": [
+            "The two forces act in opposite directions, so subtract to find the resultant: $F = 2400 - 4200 = -1800\\ \\text{N}$.",
+            "The minus sign shows the resultant force points backwards, because the resistive forces are now bigger than the engine force.",
+            "Rearrange $F = ma$: $a = \\frac{F}{m} = \\frac{-1800}{15\\,000} = -0.12\\ \\text{m/s}^2$.",
+            "The lorry still moves forwards, but its acceleration is backwards, so it slows down. As it slows, air resistance falls, until the resistive forces total $2400\\ \\text{N}$ and match the engine force again."
+          ],
+          "answer": "$a = -0.12\\ \\text{m/s}^2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(2400 - 4200)/15000",
+            "unit": "m/s^2",
+            "signed": true
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Using the biggest force on the diagram as $F$. Work out the resultant of all the forces first; only that goes into $F = ma$."
+        },
+        {
+          "type": "check",
+          "id": "check-van-driving-force",
+          "prompt": "An electric delivery van of mass $2400\\ \\text{kg}$ speeds up along a straight road with an acceleration of $1.5\\ \\text{m/s}^2$. The resistive forces on it total $1100\\ \\text{N}$. What driving force does its motor provide, in N?",
+          "hint": "Find the resultant force from $F = ma$ first, then decide how the driving force and the resistive forces combine to give it.",
+          "answer": {
+            "value": 4700,
+            "tolerance": 0
+          },
+          "explain": "Resultant $= ma = 2400 \\times 1.5 = 3600\\ \\text{N}$ forwards. Driving force $-$ resistive forces $=$ resultant, so the driving force is $3600 + 1100 = 4700\\ \\text{N}$. $3600\\ \\text{N}$ is only the resultant, and $2500\\ \\text{N}$ subtracts the resistive forces instead of adding them.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2400*1.5 + 1100",
+            "dp": 0
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-skydiver-opens",
+          "prompt": "A skydiver is falling fast when she opens her parachute. Just after it opens, her weight is $720\\ \\text{N}$ and the air resistance on her is $1800\\ \\text{N}$. Which describes her motion at that moment?",
+          "hint": "Find the resultant force and its direction, then compare that direction with the way she is moving.",
+          "options": [
+            {
+              "text": "moving downwards and slowing down",
+              "correct": true
+            },
+            {
+              "text": "moving downwards and speeding up",
+              "correct": false
+            },
+            {
+              "text": "moving downwards at a steady speed",
+              "correct": false
+            },
+            {
+              "text": "moving upwards",
+              "correct": false
+            }
+          ],
+          "explain": "Resultant $= 1800 - 720 = 1080\\ \\text{N}$ upwards, so her acceleration is upwards, against her motion: she keeps falling but slows down. \"Moving upwards\" mixes up the direction of the force with the direction of motion; an upward resultant first slows her fall, it does not reverse it. \"Speeding up\" ignores that the drag is now bigger than her weight, and a steady speed would need the two forces to be equal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "moving downwards and slowing down"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "springs",
+      "heading": "Stretching springs",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hang a load on a spring and the spring gets longer: the force has changed its size. The load is the weight hanging on it, in N. The extension $x$ is how much longer the spring has become."
+        },
+        {
+          "type": "formula",
+          "tex": "x = \\text{loaded length} - \\text{unloaded length}",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-1-spring-apparatus",
+          "alt": "Apparatus for measuring how far a spring stretches. A spring hangs from the arm of a clamp stand. A hanger with slotted masses hangs from the lower end of the spring. A horizontal pointer fixed at the bottom of the spring reaches across to a vertical metre rule held in a second stand. A dashed line from an eye on the right, level with the pointer, shows where to look from.",
+          "caption": "Measuring the length of a loaded spring."
+        },
+        {
+          "type": "text",
+          "text": "1. With no load on the spring, read where the pointer sits on the metre rule, with your eye level with the pointer. This is the unloaded length."
+        },
+        {
+          "type": "text",
+          "text": "2. Hang the hanger on (its weight counts as part of the load) and read the pointer again. Keep adding slotted masses one at a time until you have at least six loads, reading the length each time."
+        },
+        {
+          "type": "text",
+          "text": "3. Subtract the unloaded length from each reading to get the extension. Record load and extension in a table with the unit in each column heading."
+        },
+        {
+          "type": "example",
+          "id": "ex-improve-spring-method",
+          "question": "A student hangs slotted masses on a spring. For each load she reads the total length of the spring from a metre rule, looking down at the pointer from above, and plots length against load. Suggest two improvements to her method, and explain each one.",
+          "steps": [
+            "Compare what she plots with what a load–extension graph needs.",
+            "Then look at how she reads the scale."
+          ],
+          "answer": "She should first measure the unloaded length and subtract it from each loaded length, because a load–extension graph needs the extension, not the total length. She should read the metre rule with her eye level with the pointer, because looking from above gives a parallax error in every reading.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "measure unloaded length and subtract to get extension; read with eye level with pointer to avoid parallax",
+            "requires": [
+              [
+                "unloaded length",
+                "original length"
+              ],
+              [
+                "subtract"
+              ],
+              [
+                "extension"
+              ],
+              [
+                "eye level"
+              ],
+              [
+                "parallax"
+              ]
+            ],
+            "forbids": [
+              "plot length against load"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Plot the results with extension against load (some questions swap the axes, so always read the labels). At first the crosses lie on a straight line that starts at the origin. Over that range extension and load are directly proportional: three times the load gives three times the extension."
+        },
+        {
+          "type": "figure",
+          "id": "P1-5-1-load-extension-graph",
+          "alt": "Extension, in centimetres, plotted up the side against load, in newtons, along the bottom. The load scale runs to 5.0 newtons at 0.2 newtons per small square; the extension scale runs to 20 centimetres at 0.5 centimetres per small square. Six crosses, every 0.5 newtons from 0.5 to 3.0 newtons, sit on a straight line from the origin at 2.0, 4.0, 6.0, 8.0, 10.0 and 12.0 centimetres. Two more crosses, 14.8 centimetres at 3.5 newtons and 19.2 centimetres at 4.0 newtons, lie above where that straight line would go, and after 3.0 newtons the line bends upwards through them.",
+          "caption": "Extension against load for one spring."
+        },
+        {
+          "type": "definition",
+          "term": "limit of proportionality",
+          "statement": "On a load–extension graph, the [[limit-of-proportionality|limit of proportionality]] marks the end of proportional stretching: for any bigger load, extension and load are no longer directly proportional.",
+          "plain": "Where the straight, through-the-origin part of the line ends."
+        },
+        {
+          "type": "definition",
+          "term": "spring constant",
+          "statement": "The [[spring-constant|spring constant]] $k$ of a spring is the force per unit extension.",
+          "plain": "A stiff spring has a large $k$: it needs a big force for each centimetre it stretches."
+        },
+        {
+          "type": "formula",
+          "tex": "k = \\frac{F}{x}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "In it, $F$ means the load (N) and $x$ the extension. With $x$ in m, $k$ is in N/m; with $x$ in cm, $k$ is in N/cm. The equation only holds up to the limit of proportionality."
+        },
+        {
+          "type": "example",
+          "id": "ex-graph-limit-and-k",
+          "question": "Use the graph above. Identify the limit of proportionality, giving its load. Then calculate $k$ for this spring in N/m.",
+          "steps": [
+            "Find where the crosses leave the straight line through the origin. Up to $3.0\\ \\text{N}$, each $1.0\\ \\text{N}$ adds $4.0\\ \\text{cm}$.",
+            "If the spring were still proportional, $3.5\\ \\text{N}$ would give $3.5 \\times 4.0 = 14.0\\ \\text{cm}$. The graph shows $14.8\\ \\text{cm}$, so the straight part ends at $3.0\\ \\text{N}$.",
+            "For $k$, pick a point on the straight part: $F = 2.0\\ \\text{N}$ and $x = 8.0\\ \\text{cm} = 0.080\\ \\text{m}$.",
+            "$k = \\frac{F}{x} = \\frac{2.0}{0.080} = 25\\ \\text{N/m}$. Check with another straight-part point: $\\frac{3.0}{0.120} = 25\\ \\text{N/m}$ too."
+          ],
+          "answer": "The straight part ends at $3.0\\ \\text{N}$, which is the limit of proportionality, and $k = 25\\ \\text{N/m}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "limit where the straight line ends: 3.0 N; k = 2.0/0.080 = 25 N/m",
+            "requires": [
+              [
+                "3.0N"
+              ],
+              [
+                "25N/m"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing by an extension in cm and calling the answer N/m. Change centimetres to metres first, or give $k$ in N/cm."
+        },
+        {
+          "type": "check",
+          "id": "check-spring-length-reading",
+          "prompt": "Use the graph above. With no load, this spring is $5.5\\ \\text{cm}$ long. Read from the graph: how long is the spring when a $2.4\\ \\text{N}$ load hangs from it, in cm? Give 1 decimal place.",
+          "hint": "Read the extension for this load from the graph, then check what the question asks for.",
+          "answer": {
+            "value": 15.1,
+            "tolerance": 0.25
+          },
+          "explain": "At $2.4\\ \\text{N}$ the line gives an extension of about $9.6\\ \\text{cm}$. Length $=$ unloaded length $+$ extension $= 5.5 + 9.6 = 15.1\\ \\text{cm}$. Any answer from $14.85$ to $15.35\\ \\text{cm}$ (half a small square either way) is accepted. Stopping at $9.6\\ \\text{cm}$ gives the extension, not the length.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "5.5 + 4.0*2.4",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.25
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-luggage-scale",
+          "prompt": "The spring inside a hanging luggage scale has a spring constant of $2500\\ \\text{N/m}$. A suitcase stretches it by $0.84\\ \\text{cm}$, and the spring is still on the straight part of its graph. Calculate the suitcase's weight in N, to 2 significant figures.",
+          "hint": "Rearrange $k = \\frac{F}{x}$ for $F$, and make the units of $k$ and $x$ match.",
+          "answer": {
+            "value": 21,
+            "tolerance": 0
+          },
+          "explain": "$F = kx$, with $x = 0.84\\ \\text{cm} = 0.0084\\ \\text{m}$, so $F = 2500 \\times 0.0084 = 21\\ \\text{N}$. Leaving $x$ in cm gives $2100\\ \\text{N}$, a hundred times too big.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2500*0.84/100",
+            "sf": 2
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-k-from-length-table",
+          "prompt": "A student records the total length of a spring for each load: $\\begin{array}{l|cccc} \\text{load / N} & 0 & 1.2 & 2.4 & 3.6 \\\\ \\hline \\text{length / cm} & 7.0 & 10.0 & 13.0 & 16.0 \\end{array}$ Calculate the spring constant in N/m, to 2 significant figures.",
+          "hint": "Turn one loaded length into an extension first, then use $k = \\frac{F}{x}$ with $x$ in metres.",
+          "answer": {
+            "value": 40,
+            "tolerance": 0
+          },
+          "explain": "At $2.4\\ \\text{N}$ the extension is $13.0 - 7.0 = 6.0\\ \\text{cm} = 0.060\\ \\text{m}$, so $k = \\frac{2.4}{0.060} = 40\\ \\text{N/m}$ (every row gives the same). Dividing by the length, $\\frac{2.4}{0.130}$, gives $18\\ \\text{N/m}$; leaving $6.0\\ \\text{cm}$ unconverted gives $0.40$, which is in N/cm.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2.4/((13.0-7.0)/100)",
+            "sf": 2
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-steeper-spring",
+          "prompt": "A second spring, Q, is tested and its line is drawn on the same axes as the graph above. The straight part of Q's line is steeper than the straight part of this spring's line. How does Q's spring constant compare?",
+          "hint": "Work out what a steeper line means on these axes, then use the definition of $k$.",
+          "options": [
+            {
+              "text": "Q has a smaller spring constant",
+              "correct": true
+            },
+            {
+              "text": "Q has a larger spring constant",
+              "correct": false
+            },
+            {
+              "text": "Q has the same spring constant",
+              "correct": false
+            }
+          ],
+          "explain": "With extension up the side, a steeper line means more extension for each newton. $k$ is the force per unit extension, so Q needs fewer newtons per centimetre: it is less stiff, with a smaller $k$. \"Larger\" treats the gradient of this graph as $k$, but here the gradient is $\\frac{1}{k}$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q has a smaller spring constant"
+          },
+          "level": "Extended"
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Force: any push or pull, in newtons (N). It may change an object's size, its shape and its motion (speed, direction or both)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Resultant of forces along one straight line: add the forces acting one way, subtract those acting the opposite way, and give both the size and the direction."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Friction is the force between two surfaces in contact: it can impede their sliding over each other, and it heats them as they rub. Drag: the friction a liquid or a gas exerts on an object moving through it; in air it is called air resistance."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Zero resultant force: a still object remains still, and a moving one carries on in a straight line at constant speed. Any resultant force changes the speed, the direction of motion, or both."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "$F = ma$: $F$ is the resultant force in N, $m$ the mass in kg and $a$ the acceleration in $\\text{m/s}^2$. $a$ always has the direction of the resultant force."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Extension = loaded length − unloaded length. Up to the limit of proportionality, a load–extension graph is a straight line through the origin: extension is directly proportional to load."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Spring constant: force per unit extension, $k = \\frac{F}{x}$ ($F$ the load in N, $x$ the extension), in N/m or N/cm. It holds only as far as the limit of proportionality, beyond which the graph is no longer a straight line through the origin."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Adding two forces that point in opposite directions. Subtract the smaller from the larger, and give the resultant the direction of the larger one.",
+    "Believing a moving object needs a resultant force to keep it going. With zero resultant force it keeps its speed and keeps going in a straight line.",
+    "Saying no forces act on something that moves steadily. Forces can act on it; they are balanced, so the resultant is zero.",
+    "Extended: putting a single force, such as the driving force, into $F = ma$. Find the resultant of all the forces first.",
+    "Extended: plotting the spring's length, or counting the loops at its ends, instead of the extension. Read the same point each time and subtract the unloaded length.",
+    "Extended: mixing cm and m in $k = \\frac{F}{x}$. Change the extension to metres to get $k$ in N/m."
+  ],
+  "examTips": [
+    "\"Determine\" a resultant: give its size, its unit and its direction (such as \"upwards\" or \"to the left\"). A size with no direction is an incomplete answer.",
+    "\"Explain\" steady motion: name the forces, state that they balance and that the resultant is therefore zero, then give the consequence: at rest, or a constant speed in a straight line.",
+    "Extended: \"Describe\" the spring experiment (Paper 5/6 style) in order: what you measure first (the unloaded length), what you change (the load), what you read each time (the new length, eye level with the pointer) and how you get the extension.",
+    "Extended: \"Sketch\" a load–extension graph with both axes labelled with quantity and unit, a straight line from the origin, then a curve after the limit of proportionality."
+  ],
+  "readingMinutes": 31
+}

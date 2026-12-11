@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P5.2.3",
+  "slug": "radioactive-decay",
+  "title": "Radioactive decay",
+  "level": "Core",
+  "topic": 36,
+  "summary": "[[radioactive-decay|Radioactive decay]] happens when an unstable nucleus changes and emits radiation: an [[alpha-particle|alpha particle]], a [[beta-particle|beta particle]], gamma radiation, or a particle with gamma. Each decay happens by itself and at random. After alpha or [[beta-decay|beta decay]] the [[proton-number|proton number]] is different, so the atom now belongs to another [[element|element]]. In beta decay, a single [[neutron|neutron]] turns into a [[proton|proton]] plus a fast [[electron|electron]]. Extended adds decay equations in [[nuclide-notation|nuclide notation]].",
+  "goals": [
+    {
+      "text": "Describe radioactive decay as a spontaneous, random change in an unstable nucleus that gives out $\\alpha$-particles or $\\beta$-particles and/or $\\gamma$-radiation.",
+      "bullets": [
+        "P5.2.3-1"
+      ]
+    },
+    {
+      "text": "Explain why $\\alpha$-decay and $\\beta$-decay leave a nucleus of a different element, while $\\gamma$-emission alone does not.",
+      "bullets": [
+        "P5.2.3-2"
+      ]
+    },
+    {
+      "text": "Describe what happens inside a nucleus in $\\beta$-emission: $\\text{neutron} \\rightarrow \\text{proton} + \\text{electron}$, with the electron sent out.",
+      "bullets": [
+        "P5.2.3-3"
+      ]
+    },
+    {
+      "text": "Write and complete decay equations in nuclide notation for $\\alpha$, $\\beta$ and $\\gamma$ emission.",
+      "bullets": [
+        "P5.2.3-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.2",
+    "C2.3",
+    "P5.1",
+    "P5.2.1",
+    "P5.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is radioactive decay",
+    "spontaneous and random decay",
+    "neutron to proton plus electron",
+    "does alpha decay change the element",
+    "alpha and beta decay equations",
+    "nuclide notation decay equation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-alpha-helium",
+      "prompt": "The particle emitted in alpha decay contains exactly the same particles as the nucleus of one kind of atom. Which atom?",
+      "hint": "Count the protons in an alpha particle; that count fixes the element.",
+      "options": [
+        {
+          "text": "helium",
+          "correct": true
+        },
+        {
+          "text": "hydrogen",
+          "correct": false
+        },
+        {
+          "text": "beryllium",
+          "correct": false
+        }
+      ],
+      "explain": "An alpha particle is 2 protons and 2 neutrons, which is a helium-4 nucleus. Beryllium has 4 protons: 4 is its total number of particles, not its proton count. Revise it in {{lesson:P5.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "helium"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-eight-protons",
+      "prompt": "A nucleus holds 8 protons and 9 neutrons. Protons in each nucleus: nitrogen 7, oxygen 8, fluorine 9, chlorine 17. Which element is it?",
+      "hint": "Only one of the two counts decides the element.",
+      "options": [
+        {
+          "text": "oxygen",
+          "correct": true
+        },
+        {
+          "text": "fluorine",
+          "correct": false
+        },
+        {
+          "text": "chlorine",
+          "correct": false
+        }
+      ],
+      "explain": "The number of protons decides the element, so 8 protons means oxygen. Fluorine comes from using the 9 neutrons, and chlorine from adding all 17 particles. Revise it in {{lesson:C2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "oxygen"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-decay-is",
+      "heading": "What radioactive decay is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Most nuclei around us never change. An unstable nucleus is different: at some moment it changes by itself and throws out radiation. This change is [[radioactive-decay|radioactive decay]]."
+        },
+        {
+          "type": "definition",
+          "term": "radioactive decay",
+          "statement": "Radioactive decay: an unstable nucleus alters its make-up, sending out an $\\alpha$-particle or a $\\beta$-particle, $\\gamma$-radiation, or a particle together with $\\gamma$-radiation.",
+          "plain": "An unstable nucleus changes and fires out radiation."
+        },
+        {
+          "type": "text",
+          "text": "These are the three emissions of {{lesson:P5.2.2}}. Alpha and beta are particles thrown out of the nucleus. [[gamma-rays|Gamma radiation]] is an electromagnetic wave, and it often leaves just after an alpha or beta particle."
+        },
+        {
+          "type": "text",
+          "text": "Decay is spontaneous. Nothing outside the nucleus starts it, so heating, cooling, high pressure or a chemical reaction leave the rate of decay unchanged."
+        },
+        {
+          "type": "text",
+          "text": "Decay is also random. You can't know in advance when one chosen nucleus will decay. Nor can you say which of the nuclei goes next."
+        },
+        {
+          "type": "text",
+          "text": "A sample of one [[isotope|isotope]] holds a huge number of nuclei, so a steady share of the undecayed ones decays each second. Over a few minutes, the [[count-rate|count rate]] from a long-lived source is therefore steady on average, yet each reading differs a little from the last."
+        },
+        {
+          "type": "example",
+          "id": "ex-count-wobble",
+          "question": "A detector is clamped near a radioactive source, and nothing is moved. The counter records these counts in five 10-second intervals: 212, 197, 225, 204, 189. Explain why the counts are not all the same.",
+          "steps": [
+            "Nothing in the set-up changed, so look for the cause inside the source itself.",
+            "Link the word random to the number of nuclei that decay in each interval."
+          ],
+          "answer": "Radioactive decay is random. Nobody can predict when each nucleus will decay, so the number of nuclei that decay in each 10 s interval varies by chance. The source and detector stayed the same, so the spread comes from the randomness of decay.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "decay is random; cannot predict when each nucleus decays; number decaying per interval varies by chance",
+            "requires": [
+              "random",
+              [
+                "nobody can predict when",
+                "cannot predict when",
+                "can't predict when"
+              ],
+              [
+                "number of nuclei that decay",
+                "number of decays"
+              ],
+              [
+                "varies by chance",
+                "varies"
+              ]
+            ],
+            "forbids": [
+              "detector is faulty",
+              "source is getting stronger"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking an old nucleus is \"due\" to decay soon. Age makes no difference: a nucleus formed long ago and one formed today are equally likely to decay in the coming second."
+        },
+        {
+          "type": "check",
+          "id": "check-two-cobalt-samples",
+          "prompt": "Sample A is a small block of cobalt-60 metal at room temperature. Sample B is the same number of cobalt-60 nuclei in a cobalt compound, dissolved in water at $80\\ ^\\circ\\text{C}$. How do the numbers of nuclei decaying each second compare?",
+          "hint": "List the two ways the samples differ, then use what spontaneous means.",
+          "options": [
+            {
+              "text": "they are equal, as heat and bonding leave the nucleus alone",
+              "correct": true
+            },
+            {
+              "text": "B's is larger, as the hotter nuclei have more energy",
+              "correct": false
+            },
+            {
+              "text": "A's is larger, as atoms bonded in a compound are held more firmly",
+              "correct": false
+            },
+            {
+              "text": "B's is larger, as dissolving frees the nuclei to decay",
+              "correct": false
+            }
+          ],
+          "explain": "Both differences, temperature and being in a compound, are outside the nucleus, and decay is spontaneous, so equal numbers of the same nuclei give the same rate. Picking B for heat treats decay like a reaction rate in chemistry; picking A treats the chemical bonds as holding the nucleus together; dissolving only spreads the atoms out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they are equal, as heat and bonding leave the nucleus alone"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-zero-count",
+          "prompt": "A counter is placed next to a very weak, long-lived radioactive source. It reads 0 in one 1 s interval and 3 in the next. A student says the source stopped decaying during the first second. What is the best reply?",
+          "hint": "Estimate how many decays per second to expect here, then ask whether they have to arrive evenly.",
+          "options": [
+            {
+              "text": "she is wrong: a weak source gives a few counts a second, unevenly spread, and one second can be empty",
+              "correct": true
+            },
+            {
+              "text": "she is right: a source that is still active gives at least one count in every second",
+              "correct": false
+            },
+            {
+              "text": "she is wrong: the counter was not working in that second, as nothing in the set-up was moved",
+              "correct": false
+            },
+            {
+              "text": "she is right: a source can pause and restart when more of its nuclei become unstable",
+              "correct": false
+            }
+          ],
+          "explain": "A very weak source gives only a few decays each second, and when each one happens is random, so some seconds hold none at all. Counting for a minute or more gives an average that shows the source is still active. Agreeing with her assumes decays arrive evenly; a faulty counter isn't needed to explain a spread that randomness already gives.",
+          "verify": {
+            "kind": "choice",
+            "truth": "she is wrong: a weak source gives a few counts a second, unevenly spread, and one second can be empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-element",
+      "heading": "Alpha and beta decay change the element",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The number of protons in a nucleus fixes the element, as you saw in {{lesson:C2.2}}. Change that number and the atom belongs to a different element."
+        },
+        {
+          "type": "text",
+          "text": "Alpha decay: an [[alpha-particle|alpha particle]] (2 protons bound to 2 neutrons) leaves the nucleus. The proton count drops by 2, which makes the nucleus a new element."
+        },
+        {
+          "type": "text",
+          "text": "Beta decay starts with a single neutron inside the nucleus. It becomes a proton, which remains in the nucleus, plus an electron, which is flung out at high speed. That electron is the [[beta-particle|beta particle]]."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{neutron} \\rightarrow \\text{proton} + \\text{electron}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Count the result: in [[beta-decay|beta decay]] the neutron count falls by 1 and the proton count rises by 1, so beta decay also gives a new element. The total number of [[nucleon|nucleons]] is unchanged: one kind has swapped for the other."
+        },
+        {
+          "type": "text",
+          "text": "Gamma emission removes energy and nothing else. With no protons or neutrons gained or lost, the element is still the same."
+        },
+        {
+          "type": "figure",
+          "id": "P5-2-3-beta-change",
+          "alt": "Two nuclei drawn as clusters of circles, with an arrow between them labelled neutron to proton plus electron. Before: 4 shaded circles (protons) and 6 open circles (neutrons), with one neutron ringed by a dashed circle. After: 5 shaded circles and 5 open circles, with the new proton ringed in the same place. A small dot labelled electron, emitted as the beta particle, moves away from the second nucleus along an arrow. A key shows a shaded circle for a proton, an open circle for a neutron and a small dot for an electron.",
+          "caption": "Beta decay: the ringed neutron becomes a proton, which stays, and an electron, which leaves."
+        },
+        {
+          "type": "example",
+          "id": "ex-three-decays",
+          "question": "Three unstable nuclei each decay once. Nucleus P: 84 protons and 126 neutrons before; 82 protons and 124 neutrons after. Nucleus Q: 19 protons and 21 neutrons before; 20 protons and 20 neutrons after. Nucleus R: 43 protons and 56 neutrons before; 43 protons and 56 neutrons after. (a) Identify the emission from each nucleus. (b) State which nucleus is still the same element, and explain why.",
+          "steps": [
+            "(a) For each nucleus, find the change in protons and the change in neutrons.",
+            "P has 2 protons and 2 neutrons fewer: that is an alpha particle leaving.",
+            "Q has one proton more and one neutron fewer: a neutron became a proton, and the electron left as a beta particle.",
+            "R has the same counts, so only gamma radiation left.",
+            "(b) Compare the proton numbers before and after, since they decide the element."
+          ],
+          "answer": "(a) P emitted an alpha particle, because it lost 2 protons and 2 neutrons. Q emitted a beta particle: one neutron changed into a proton and an electron, so it has one proton more and one neutron fewer. R emitted gamma radiation only, because its numbers of protons and neutrons did not change. (b) Only R is still the same element. The proton number decides the element, and R is the only nucleus whose proton number did not change.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "P alpha; Q beta (neutron to proton and electron); R gamma; only R same element because proton number decides element",
+            "requires": [
+              "P emitted an alpha particle",
+              "Q emitted a beta particle",
+              "neutron changed into a proton and an electron",
+              "R emitted gamma radiation",
+              "only R is still the same element",
+              "proton number decides the element"
+            ],
+            "forbids": [
+              "P emitted a beta particle",
+              "Q emitted an alpha particle",
+              "proton changed into a neutron",
+              "only P is still the same element",
+              "only Q is still the same element"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying the nucleus \"loses a neutron\" in beta decay. The neutron is not lost: it turns into a proton that stays, and only the electron leaves."
+        },
+        {
+          "type": "check",
+          "id": "check-sodium-beta",
+          "prompt": "A sodium-24 nucleus holds 11 protons and 13 neutrons. It gives out a beta particle. How many protons $p$ and neutrons $n$ does the new nucleus hold?",
+          "hint": "Write what one neutron turns into, then update both counts.",
+          "options": [
+            {
+              "text": "$p = 12, \\; n = 12$",
+              "correct": true
+            },
+            {
+              "text": "$p = 10, \\; n = 14$",
+              "correct": false
+            },
+            {
+              "text": "$p = 11, \\; n = 12$",
+              "correct": false
+            },
+            {
+              "text": "$p = 12, \\; n = 13$",
+              "correct": false
+            }
+          ],
+          "explain": "One neutron becomes a proton, so $n = 13 - 1 = 12$ and $p = 11 + 1 = 12$. The tempting $p = 11, \\; n = 12$ treats beta decay as a neutron escaping, but only the electron leaves. $p = 10, \\; n = 14$ runs the change backwards, and $p = 12, \\; n = 13$ adds the proton without using up a neutron.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'p': 11 + 1, 'n': 13 - 1}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-radon-alpha-parent",
+          "prompt": "A nucleus gives out an alpha particle, and the nucleus left behind is radon, with 86 protons. Protons per nucleus: polonium 84, radon 86, francium 87, radium 88, thorium 90. Which element was the nucleus before it decayed?",
+          "hint": "Work backwards: put back what the alpha particle carried away.",
+          "options": [
+            {
+              "text": "radium",
+              "correct": true
+            },
+            {
+              "text": "polonium",
+              "correct": false
+            },
+            {
+              "text": "thorium",
+              "correct": false
+            },
+            {
+              "text": "francium",
+              "correct": false
+            }
+          ],
+          "explain": "The alpha particle carried away 2 protons, so the original nucleus had $86 + 2 = 88$: radium. The tempting polonium subtracts the 2 protons instead of putting them back. Thorium adds 4, the alpha particle's total number of particles, and francium adds only 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "radium"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alpha-two-betas",
+          "prompt": "An unstable nucleus gives out an alpha particle. The nucleus formed then gives out a beta particle, and the next one gives out another beta particle. How does the final nucleus compare with the original one?",
+          "hint": "Track the proton count and the neutron count through each of the three steps.",
+          "options": [
+            {
+              "text": "the same element, with four fewer neutrons",
+              "correct": true
+            },
+            {
+              "text": "the same element, with two fewer neutrons",
+              "correct": false
+            },
+            {
+              "text": "a different element, with two fewer protons",
+              "correct": false
+            },
+            {
+              "text": "a different element, with four fewer protons",
+              "correct": false
+            }
+          ],
+          "explain": "Protons: −2 for the alpha, then +1 for each beta, so the proton number is back where it began: the same element. Neutrons: −2, then −1 for each beta, so four fewer. Same proton number, fewer nucleons: an isotope of the original ({{lesson:C2.3}}). The tempting \"two fewer neutrons\" forgets that each new proton was a neutron; \"four fewer protons\" lowers the count in beta decay.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the same element, with four fewer neutrons"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Paper 1/2 often asks which emissions change the element. Count protons: each single alpha or beta decay changes it, and gamma on its own never does."
+        }
+      ]
+    },
+    {
+      "id": "decay-equations",
+      "heading": "Decay equations",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A decay equation writes every nucleus and particle in [[nuclide-notation|nuclide notation]]. Left of the arrow: the nucleus before it decays. Right of the arrow: the nucleus formed, plus whatever was emitted."
+        },
+        {
+          "type": "text",
+          "text": "Each emission has its own symbol. An alpha particle is $^{4}_{2}\\alpha$, matching a helium nucleus, $^{4}_{2}\\text{He}$. A beta particle is $^{\\;\\,0}_{-1}\\beta$: it holds no nucleons, and its charge is $-1$. Gamma radiation is $\\gamma$, sometimes written $^{0}_{0}\\gamma$."
+        },
+        {
+          "type": "result",
+          "statement": "In a decay equation the top numbers (nucleon numbers) add to the same total on both sides, and so do the bottom numbers.",
+          "why": "No nucleons appear or vanish in a decay, and the total charge is the same before and after."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{alpha: } {}^{A}_{Z}\\text{X} \\rightarrow {}^{A-4}_{Z-2}\\text{Y} + {}^{4}_{2}\\alpha",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{beta: } {}^{A}_{Z}\\text{X} \\rightarrow {}^{A}_{Z+1}\\text{Y} + {}^{\\;\\,0}_{-1}\\beta",
+          "tag": "learn"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{gamma: } {}^{A}_{Z}\\text{X} \\rightarrow {}^{A}_{Z}\\text{X} + \\gamma",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-samarium-alpha",
+          "question": "A student writes the alpha decay of samarium-147 as $^{147}_{62}\\text{Sm} \\rightarrow {}^{143}_{62}\\text{Nd} + {}^{4}_{2}\\alpha$. Find the mistake, and give the correct nucleon number $A$ and proton number $Z$ of the neodymium (Nd).",
+          "steps": [
+            "Check the top numbers: $143 + 4 = 147$, which matches the left side.",
+            "Check the bottom numbers: $62 + 2 = 64$, but the left side has 62, so the bottom row does not balance.",
+            "Fix it: $62 = Z + 2$, so $Z = 60$. A nucleus with $Z = 62$ would still be samarium, not neodymium.",
+            "The equation is $^{147}_{62}\\text{Sm} \\rightarrow {}^{143}_{60}\\text{Nd} + {}^{4}_{2}\\alpha$."
+          ],
+          "answer": "$A = 143, \\; Z = 60$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'A': 147 - 4, 'Z': 62 - 2}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-neptunium-chain",
+          "question": "The table shows three nuclides in part of the neptunium-237 decay chain. Each decays into the next one. $\\begin{array}{l|c|c} \\text{nuclide} & A & Z \\\\ \\hline \\text{neptunium (Np)} & 237 & 93 \\\\ \\text{protactinium (Pa)} & 233 & 91 \\\\ \\text{uranium (U)} & 233 & 92 \\end{array}$ (a) Identify the particle emitted in each step from the changes in $A$ and $Z$. (b) Write the equation for the second step. (c) Some uranium nuclei formed in step 2 are left with extra energy and give out gamma radiation. Find $A$ and $Z$ of a uranium nucleus after it does so.",
+          "steps": [
+            "(a) Step 1: $A$ falls by 4 and $Z$ by 2, which matches $^{4}_{2}\\alpha$, so an alpha particle left.",
+            "Step 2: $A$ stays 233 and $Z$ rises by 1, which matches $^{\\;\\,0}_{-1}\\beta$, so a beta particle left.",
+            "(b) $^{233}_{91}\\text{Pa} \\rightarrow {}^{233}_{92}\\text{U} + {}^{\\;\\,0}_{-1}\\beta$. Check: top $233 = 233 + 0$; bottom $91 = 92 + (-1)$.",
+            "(c) $^{233}_{92}\\text{U} \\rightarrow {}^{233}_{92}\\text{U} + \\gamma$. Gamma carries 0 on top and 0 at the bottom, so neither number changes."
+          ],
+          "answer": "$A = 233, \\; Z = 92$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'A': 233 - 0, 'Z': 92 - 0}"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing a smaller proton number after beta decay. The $\\beta$ symbol carries $-1$ at the bottom, and $Z_\\text{new} + (-1)$ must equal the old $Z$, so $Z$ goes up by 1."
+        },
+        {
+          "type": "check",
+          "id": "check-mercury-parent",
+          "prompt": "A nucleus gives out a beta particle and becomes $^{198}_{80}\\text{Hg}$. Find $A$ and $Z$ of the nucleus that decayed.",
+          "hint": "The nucleus that decayed equals the new nucleus plus the particle, row by row.",
+          "options": [
+            {
+              "text": "$A = 198, \\; Z = 79$",
+              "correct": true
+            },
+            {
+              "text": "$A = 198, \\; Z = 81$",
+              "correct": false
+            },
+            {
+              "text": "$A = 199, \\; Z = 80$",
+              "correct": false
+            },
+            {
+              "text": "$A = 198, \\; Z = 80$",
+              "correct": false
+            }
+          ],
+          "explain": "Top: $A = 198 + 0 = 198$. Bottom: $Z = 80 + (-1) = 79$ (gold-198). The tempting $Z = 81$ applies the forward rule, $Z + 1$, to the new nucleus instead of working back. $A = 199$ treats beta decay as a neutron leaving; $Z = 80$ forgets the $-1$ on the $\\beta$ symbol.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'A': 198 + 0, 'Z': 80 + (-1)}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lead-chain",
+          "prompt": "A nucleus of $^{212}_{82}\\text{Pb}$ gives out a beta particle. The nucleus it forms then gives out an alpha particle. Find $A$ and $Z$ of the final nucleus.",
+          "hint": "Balance the first equation, then use its new nucleus as the start of the second.",
+          "options": [
+            {
+              "text": "$A = 208, \\; Z = 81$",
+              "correct": true
+            },
+            {
+              "text": "$A = 208, \\; Z = 79$",
+              "correct": false
+            },
+            {
+              "text": "$A = 210, \\; Z = 81$",
+              "correct": false
+            },
+            {
+              "text": "$A = 208, \\; Z = 80$",
+              "correct": false
+            }
+          ],
+          "explain": "Beta: $A$ stays 212 and $Z$ rises to 83. Alpha: $A = 212 - 4 = 208$ and $Z = 83 - 2 = 81$. The tempting $Z = 79$ lowers $Z$ in the beta step ($82 - 1 - 2$); $Z = 80$ leaves out the beta step, and $A = 210$ takes off only 2, the alpha particle's proton count, instead of its 4 nucleons.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'A': 212 - 0 - 4, 'Z': 82 + 1 - 2}"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Extended: in a decay equation, give both numbers on every particle, such as $^{4}_{2}\\alpha$ and $^{\\;\\,0}_{-1}\\beta$. Then add up the top row and the bottom row separately to check."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Radioactive decay: a spontaneous, random change in an unstable nucleus that gives out an $\\alpha$-particle or a $\\beta$-particle and/or $\\gamma$-radiation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Spontaneous: nothing outside the nucleus (temperature, pressure, chemical reactions) changes the rate of decay. Random: you can't predict when a particular nucleus will decay, or which one decays next."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Each single $\\alpha$-decay or $\\beta$-decay changes the number of protons, so the nucleus it leaves is a different element. $\\gamma$-emission alone leaves the element unchanged."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{neutron} \\rightarrow \\text{proton} + \\text{electron} \\quad \\text{(in the nucleus during }\\beta\\text{-emission; the proton stays and the electron is emitted)}"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "tex": "{}^{A}_{Z}\\text{X} \\rightarrow {}^{A-4}_{Z-2}\\text{Y} + {}^{4}_{2}\\alpha \\quad (\\alpha\\text{-decay; } A = \\text{nucleon number},\\ Z = \\text{proton number})"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "tex": "{}^{A}_{Z}\\text{X} \\rightarrow {}^{A}_{Z+1}\\text{Y} + {}^{\\;\\,0}_{-1}\\beta \\quad (\\beta\\text{-decay; } A = \\text{nucleon number},\\ Z = \\text{proton number})"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "$\\gamma$-emission: $^{A}_{Z}\\text{X} \\rightarrow {}^{A}_{Z}\\text{X} + \\gamma$. Every decay equation needs equal totals of top numbers on its two sides, and equal totals of bottom numbers."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying gamma emission changes the element because radiation leaves the nucleus. Gamma carries away energy only, so the proton number stays the same.",
+    "Saying the nucleus loses a neutron in beta decay. A neutron changes into a proton, which stays; only the electron is emitted.",
+    "Thinking heating, cooling or a chemical reaction can speed decay up or stop it. Decay is spontaneous: only the nucleus is involved.",
+    "Extended: writing a smaller proton number after beta decay. The $\\beta$ symbol carries $-1$ at the bottom, so $Z$ of the new nucleus is 1 more than the old $Z$.",
+    "Extended: subtracting the emitted particle's numbers when the nucleus that decayed is the unknown. Add them instead (for beta, adding $-1$ lowers $Z$), since the starting nucleus holds everything on the right-hand side."
+  ],
+  "examTips": [
+    "\"Describe\" beta emission at the level of particles: write neutron → proton + electron, then say the proton stays and the electron is emitted. \"An electron comes out\" alone misses the change.",
+    "For \"Explain\" questions on spontaneous and random, give each word its meaning in a sentence: no outside cause, and no way to predict when.",
+    "\"State\" which decays change the element by naming alpha and beta and leaving out gamma."
+  ],
+  "readingMinutes": 21
+}

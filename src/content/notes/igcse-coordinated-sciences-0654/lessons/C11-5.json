@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C11.5",
+  "slug": "alkenes",
+  "title": "Alkenes",
+  "level": "Core",
+  "topic": 30,
+  "summary": "[[alkene|Alkenes]] such as ethene are [[hydrocarbon|hydrocarbons]] whose molecules include a carbon–carbon [[double-bond|double bond]], which makes them [[unsaturated|unsaturated]]. [[bromine-water|Aqueous bromine]] tells them apart from [[alkane|alkanes]]: an alkene takes away its orange colour. Extended adds how alkenes are made by [[cracking|cracking]] and how other molecules add on at the double bond.",
+  "goals": [
+    {
+      "text": "State that alkenes contain a carbon–carbon double bond and are unsaturated hydrocarbons.",
+      "bullets": [
+        "C11.5-1"
+      ]
+    },
+    {
+      "text": "Describe how aqueous bromine shows whether a hydrocarbon is [[saturated|saturated]] or unsaturated, with the result for each.",
+      "bullets": [
+        "C11.5-2"
+      ]
+    },
+    {
+      "text": "Describe how cracking larger alkane molecules, at a high temperature over a [[catalyst|catalyst]], makes alkenes and hydrogen.",
+      "bullets": [
+        "C11.5-3"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe the [[addition-reaction|addition reactions]] of alkenes with bromine, with hydrogen (nickel catalyst) and with steam (acid catalyst).",
+      "bullets": [
+        "C11.5-4"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.5",
+    "C6.2",
+    "C11.1",
+    "C11.2",
+    "C11.4"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "bromine water test for alkenes",
+    "saturated vs unsaturated test",
+    "what is cracking",
+    "alkene addition reactions",
+    "ethene and steam"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-alkane-bonds",
+      "prompt": "Pentane, $\\ce{C5H12}$, is an alkane. What kind of bonds join its carbon atoms to one another?",
+      "hint": "Decide which family of compounds pentane belongs to, then recall the bonding in that family.",
+      "options": [
+        {
+          "text": "single bonds only",
+          "correct": true
+        },
+        {
+          "text": "one double bond, the rest single",
+          "correct": false
+        },
+        {
+          "text": "double bonds only",
+          "correct": false
+        }
+      ],
+      "explain": "Alkanes are saturated: every carbon–carbon bond is single. One double bond would make it an alkene, $\\ce{C5H10}$, with two fewer hydrogen atoms. Revise it in {{lesson:C11.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "single bonds only"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-catalyst-removed",
+      "prompt": "A coil of metal wire dipped into a slow reacting mixture makes it react much faster; the wire is acting as a catalyst. Halfway through, the coil is lifted out. What happens to the reaction?",
+      "hint": "Compare the reaction with the catalyst present and with it absent.",
+      "options": [
+        {
+          "text": "it slows down but keeps going",
+          "correct": true
+        },
+        {
+          "text": "it stops at once",
+          "correct": false
+        },
+        {
+          "text": "it keeps going at the faster rate",
+          "correct": false
+        }
+      ],
+      "explain": "A catalyst only speeds a reaction up: the reactants can still react without it, more slowly. So once the coil is out, the rate drops back to the slower one, but the reaction carries on. Expecting it to stop treats the catalyst as a reactant; expecting it to stay fast treats the catalyst as something that only starts the reaction. Revise it in {{lesson:C6.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it slows down but keeps going"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "double-bond",
+      "heading": "Alkenes: a carbon–carbon double bond",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[alkene|Alkenes]] are [[hydrocarbon|hydrocarbons]] as well: carbon and hydrogen atoms only. What sets them apart from alkanes is one bond. Each alkene molecule includes a carbon–carbon [[double-bond|double bond]], $\\ce{C=C}$, where the same two carbons share two pairs of electrons."
+        },
+        {
+          "type": "text",
+          "text": "Every other bond in the molecule is a single [[covalent-bond|covalent bond]]. The smallest alkene is ethene, $\\ce{C2H4}$, written $\\ce{CH2=CH2}$. Each of its carbons still forms four bonds: two to the other carbon and one to each of its own two hydrogens."
+        },
+        {
+          "type": "text",
+          "text": "A compound whose molecules have any carbon–carbon bond that is not single is [[unsaturated|unsaturated]] ({{lesson:C11.1}}). So alkenes are unsaturated hydrocarbons, while the alkanes of {{lesson:C11.4}} are [[saturated|saturated]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-four-bonds-claim",
+          "question": "A student says: \"Ethene must be saturated, because each of its carbon atoms has four bonds, just like the carbons in ethane.\" Explain why the student is wrong.",
+          "steps": [
+            "Start with the part that is true: count the bonds on one carbon in ethene.",
+            "Then apply the meaning of saturated. It depends on the bonds between carbon atoms, not on how many bonds each carbon has."
+          ],
+          "answer": "Each carbon in ethene does form four bonds, but two of them go to the other carbon. So a double bond, $\\ce{C=C}$, links the two carbon atoms. A saturated compound has only single bonds between its carbon atoms. Ethene's carbon–carbon bond is double, so ethene is unsaturated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "four bonds per carbon is true of both; ethene has a C=C double bond; saturated needs only single C-C bonds, so ethene is unsaturated",
+            "requires": [
+              "four bonds",
+              "double bond",
+              "only single bonds between its carbon atoms",
+              "ethene is unsaturated"
+            ],
+            "forbids": [
+              "ethene is saturated"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-four-carbon-chain",
+          "prompt": "A hydrocarbon molecule has a chain of four carbon atoms. Its three carbon–carbon bonds are single, double and single, in that order. Which row describes the compound?",
+          "hint": "Check every carbon–carbon bond, then apply the definitions of the two words in each option.",
+          "options": [
+            {
+              "text": "unsaturated, an alkene",
+              "correct": true
+            },
+            {
+              "text": "saturated, an alkane",
+              "correct": false
+            },
+            {
+              "text": "unsaturated, an alkane",
+              "correct": false
+            },
+            {
+              "text": "saturated, an alkene",
+              "correct": false
+            }
+          ],
+          "explain": "One carbon–carbon bond that is not single is enough to make the compound unsaturated, and a hydrocarbon with a $\\ce{C=C}$ bond is an alkene. Choosing saturated treats the two single bonds as a majority vote. Unsaturated with alkane mixes up the families: every alkane is saturated.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unsaturated, an alkene"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bromine-test",
+      "heading": "The aqueous bromine test",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[bromine-water|Aqueous bromine]], also called bromine water, is bromine dissolved in water. It is orange, and it sorts hydrocarbons into saturated and unsaturated."
+        },
+        {
+          "type": "text",
+          "text": "Add a few drops to a liquid hydrocarbon and shake, or bubble a gaseous one through it. An unsaturated hydrocarbon, such as an alkene, decolourises it: the orange turns colourless, because the bromine reacts at the $\\ce{C=C}$ bond. A saturated hydrocarbon, such as an alkane, causes no change, and the orange colour remains."
+        },
+        {
+          "type": "figure",
+          "id": "C11-5-bromine-test",
+          "alt": "Two test tubes after shaking with aqueous bromine. The left tube held a saturated hydrocarbon, an alkane: its liquid is still orange, labelled stays orange, no change. The right tube held an unsaturated hydrocarbon, an alkene: its liquid is now colourless, labelled orange to colourless, decolourised.",
+          "caption": "Only the unsaturated hydrocarbon removes the orange colour."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing \"clear\" for the alkene result. You could already see through the orange solution, so \"clear\" says nothing about its colour: write \"colourless\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-gas-jars",
+          "question": "Two gas jars have lost their labels: one holds ethane and the other holds ethene. A student plans to tell them apart by putting a lit splint into each jar. Explain why this will not work, then describe a test that will, giving the result for each gas.",
+          "steps": [
+            "Ask what each gas does with a flame: both are hydrocarbons.",
+            "Pick the reagent that reacts with a $\\ce{C=C}$ bond, then state the starting and final colours for each gas, or that nothing changes."
+          ],
+          "answer": "Both gases are hydrocarbons, so both burn: the splint gives the same result in each jar. Instead, shake each gas with a little aqueous bromine in its jar. Ethene decolourises the aqueous bromine: it goes from orange to colourless. This shows ethene is unsaturated. Ethane leaves the aqueous bromine orange, with no change, as ethane is saturated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both burn, so a splint cannot tell them apart; aqueous bromine, shake; ethene orange to colourless (unsaturated); ethane stays orange (saturated)",
+            "requires": [
+              "both burn",
+              "aqueous bromine",
+              "ethene decolourises",
+              "orange to colourless",
+              "ethane leaves the aqueous bromine orange",
+              "ethene is unsaturated",
+              "ethane is saturated"
+            ],
+            "forbids": [
+              "clear",
+              "colourless to orange",
+              "ethane decolourises"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drop-by-drop",
+          "prompt": "A student adds aqueous bromine one drop at a time to a small volume of a liquid alkene, shaking after each drop. Each of the first 15 drops loses its colour. From the 16th drop on, the orange colour stays. What does the orange colour staying show?",
+          "hint": "Think about which substance takes the colour away, and what happens when it runs out.",
+          "options": [
+            {
+              "text": "the alkene in the tube has been used up",
+              "correct": true
+            },
+            {
+              "text": "the liquid was a saturated hydrocarbon",
+              "correct": false
+            },
+            {
+              "text": "the bromine in the tube has been used up",
+              "correct": false
+            }
+          ],
+          "explain": "The bromine loses its colour by reacting at the alkene's double bonds. Once every alkene molecule has reacted, nothing is left to remove the colour, so the orange stays. A saturated liquid would never have decolourised the first 15 drops. The bromine has not run out: every new drop adds more, and its orange is the colour that stays.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the alkene in the tube has been used up"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-olive-oil",
+          "prompt": "Olive oil is made of molecules containing carbon, hydrogen and oxygen. A few drops are shaken with orange aqueous bromine, and the orange colour disappears. What does this result show about olive oil?",
+          "hint": "Decide what the test detects in a molecule, then check whether olive oil fits the meaning of each word in the options.",
+          "options": [
+            {
+              "text": "it is unsaturated",
+              "correct": true
+            },
+            {
+              "text": "it is an alkene",
+              "correct": false
+            },
+            {
+              "text": "it is saturated",
+              "correct": false
+            }
+          ],
+          "explain": "Decolourising shows a $\\ce{C=C}$ bond, so olive oil is unsaturated. It is not an alkene: alkenes are hydrocarbons, and olive oil contains oxygen. The test shows the double bond, not the family. Saturated reads the result the wrong way round: a saturated compound leaves the bromine orange.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it is unsaturated"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cracking",
+      "heading": "Making alkenes and hydrogen by cracking",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "[[petroleum|Petroleum]] ({{lesson:C11.3}}) contains hardly any alkenes, so they are manufactured. [[cracking|Cracking]] breaks larger alkane molecules into smaller ones."
+        },
+        {
+          "type": "text",
+          "text": "Two conditions are needed: a [[catalyst|catalyst]] and a high temperature. First the alkane is vaporised; its hot vapour then flows over the catalyst, where the molecules split."
+        },
+        {
+          "type": "text",
+          "text": "No atoms are gained or lost, so the products always add up to the starting molecule. They include at least one alkene, along with a smaller alkane, hydrogen, or both. In words: hexane → butane + ethene, or propane → propene + hydrogen."
+        },
+        {
+          "type": "example",
+          "id": "ex-crack-describe",
+          "question": "Describe how a refinery makes alkenes and hydrogen from large alkane molecules. Name the process and give its conditions.",
+          "steps": [
+            "Name the process that breaks large molecules into smaller ones.",
+            "Give both conditions, then the kinds of product."
+          ],
+          "answer": "The process is cracking. The large alkane molecules are heated to a high temperature, as a vapour, and passed over a catalyst. The molecules break into smaller ones. The products include alkenes, and hydrogen can form as well.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cracking: high temperature, catalyst; large alkanes break into smaller molecules including alkenes and hydrogen",
+            "requires": [
+              "cracking",
+              "high temperature",
+              "catalyst",
+              "smaller",
+              "alkenes",
+              "hydrogen"
+            ],
+            "forbids": [
+              "fractional distillation",
+              "nickel"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-crack-hexadecane",
+          "question": "A student says one molecule of hexadecane, $\\ce{C16H34}$, cracks into two molecules of $\\ce{C4H8}$ and one molecule of $\\ce{C8H16}$, and nothing else. Show that this cannot be right. Then write the balanced equation, with state symbols, in which the only other product is hydrogen.",
+          "steps": [
+            "Carbon: $2 \\times 4 + 8 = 16$, which matches the 16 in hexadecane.",
+            "Hydrogen: $2 \\times 8 + 16 = 32$, but hexadecane has 34. No atoms are lost in cracking, so 2 hydrogen atoms are missing from the student's products: one molecule of $\\ce{H2}$.",
+            "At cracking temperatures every substance is a gas. Check: 16 C and 34 H on each side."
+          ],
+          "answer": "$\\ce{C16H34(g) -> 2C4H8(g) + C8H16(g) + H2(g)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C16H34(g) -> 2C4H8(g) + C8H16(g) + H2(g)",
+            "states": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crack-hydrogen-count",
+          "prompt": "One molecule of an alkane is cracked. The only products are one molecule of propene, $\\ce{C3H6}$, one of ethene, $\\ce{C2H4}$, and one of hydrogen, $\\ce{H2}$. How many hydrogen atoms does the alkane molecule contain?",
+          "hint": "Atoms are not lost in cracking: total them on the product side.",
+          "options": [
+            {
+              "text": "$12$",
+              "correct": true
+            },
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$11$",
+              "correct": false
+            }
+          ],
+          "explain": "$6 + 4 + 2 = 12$, so the alkane is $\\ce{C5H12}$. 10 leaves out the hydrogen molecule, and 11 counts $\\ce{H2}$ as one atom instead of two.",
+          "verify": {
+            "kind": "exact",
+            "truth": "6+4+2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "addition",
+      "heading": "Addition reactions of alkenes",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "addition reaction",
+          "statement": "In an [[addition-reaction|addition reaction]], a molecule adds across the $\\ce{C=C}$ double bond of an alkene, and the two reactants form a single product.",
+          "plain": "Two molecules go in and one comes out, with nothing left over."
+        },
+        {
+          "type": "text",
+          "text": "The double bond opens into a single bond, and one new atom or group joins each of its two carbons. Alkenes take part in three of these reactions, shown here for ethene."
+        },
+        {
+          "type": "text",
+          "text": "1. Bromine adds with no catalyst. The product is 1,2-dibromoethane: $\\ce{C2H4(g) + Br2(l) -> C2H4Br2(l)}$. This is the reaction that removes the colour in the aqueous bromine test."
+        },
+        {
+          "type": "text",
+          "text": "2. Hydrogen adds over a nickel catalyst. The product is ethane, an alkane: $\\ce{C2H4(g) + H2(g) -> C2H6(g)}$."
+        },
+        {
+          "type": "text",
+          "text": "3. Steam adds with an acid catalyst. The product is ethanol, an alcohol: $\\ce{C2H4(g) + H2O(g) -> C2H5OH(g)}$. Its uses are in {{lesson:C11.6}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-propene-targets",
+          "question": "A chemist starts with propene, $\\ce{CH2=CHCH3}$, and wants three products: propane, $\\ce{CH3CH2CH3}$; $\\ce{CH2BrCHBrCH3}$; and an alcohol, $\\ce{C3H7OH}$. For each product, state what must be added to the propene and which catalyst, if any, is needed.",
+          "steps": [
+            "Compare each product with propene to see which atoms have joined it.",
+            "Two extra H atoms means hydrogen; two Br atoms means bromine; H and OH means steam.",
+            "Match each reagent with its catalyst."
+          ],
+          "answer": "For propane, add hydrogen with a nickel catalyst. For $\\ce{CH2BrCHBrCH3}$, add bromine, which needs no catalyst. For the alcohol $\\ce{C3H7OH}$, add steam with an acid catalyst. All three are addition reactions, so each gives just one product.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "propane: hydrogen + nickel; dibromo product: bromine, no catalyst; C3H7OH: steam + acid catalyst; addition",
+            "requires": [
+              "add hydrogen with a nickel catalyst",
+              "add bromine, which needs no catalyst",
+              "add steam with an acid catalyst",
+              "addition"
+            ],
+            "forbids": [
+              "hydrogen with an acid catalyst",
+              "bromine with a nickel catalyst",
+              "steam over nickel"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-butene-steam",
+          "question": "An alkene reacts with steam over an acid catalyst. The only product is an alcohol with $M_\\text{r} = 74$. Deduce the molecular formula of the alkene, then write the symbol equation, with state symbols, using molecular formulas. ($A_\\text{r}$: C = 12, H = 1, O = 16)",
+          "steps": [
+            "Addition gives one product, so the alkene's $M_\\text{r}$ is $74 - 18 = 56$, where 18 is the $M_\\text{r}$ of $\\ce{H2O}$.",
+            "An alkene with one $\\ce{C=C}$ has two H atoms for every C atom, so each carbon with its hydrogens counts $12 + 2 = 14$: $56 \\div 14 = 4$ carbons, giving $\\ce{C4H8}$.",
+            "The alcohol is then $\\ce{C4H9OH}$: $4 \\times 12 + 10 \\times 1 + 16 = 74$, which checks. At the temperature used, all three substances are gases."
+          ],
+          "answer": "$\\ce{C4H8(g) + H2O(g) -> C4H9OH(g)}$",
+          "video": null,
+          "verify": {
+            "kind": "chem-equation",
+            "truth": "C4H8(g) + H2O(g) -> C4H9OH(g)",
+            "states": true
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Adding a second product, such as hydrogen bromide, when an alkene reacts with bromine. Addition gives one product only."
+        },
+        {
+          "type": "check",
+          "id": "check-pentene-mr",
+          "prompt": "Pent-1-ene, $\\ce{CH2=CHCH2CH2CH3}$, reacts with bromine. What is the relative molecular mass, $M_\\text{r}$, of the product? ($A_\\text{r}$: C = 12, H = 1, Br = 80)",
+          "hint": "Write the formula of the product first, then add up the relative atomic masses of its atoms.",
+          "options": [
+            {
+              "text": "$149$",
+              "correct": false
+            },
+            {
+              "text": "$230$",
+              "correct": true
+            },
+            {
+              "text": "$150$",
+              "correct": false
+            }
+          ],
+          "explain": "Addition joins the whole $\\ce{Br2}$ molecule to the alkene, giving $\\ce{C5H10Br2}$: $5 \\times 12 + 10 \\times 1 + 2 \\times 80 = 230$. 149 treats it as substitution, $\\ce{C5H9Br}$ with hydrogen bromide given off, but addition gives one product only. 150 adds a single bromine atom instead of the whole molecule.",
+          "verify": {
+            "kind": "exact",
+            "truth": "5*12+10*1+2*80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Alkenes are unsaturated hydrocarbons: carbon and hydrogen only, and each molecule includes a $\\ce{C=C}$ bond, in which two carbons share two pairs of electrons.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Aqueous bromine test: shake the hydrocarbon with orange aqueous bromine. Unsaturated (alkene): orange → colourless. Saturated (alkane): stays orange.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Cracking: larger alkane molecules break into smaller ones at a high temperature over a catalyst, giving alkenes along with hydrogen, smaller alkanes or both.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Addition reactions give one product. Across its $\\ce{C=C}$ bond an alkene adds bromine with no catalyst, hydrogen over nickel (making an alkane) or steam with an acid catalyst (making an alcohol).",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the bromine \"changes colour\" without the colours. Give both: orange to colourless.",
+    "Writing that an alkane turns aqueous bromine colourless. Among hydrocarbons, only an unsaturated one does; an alkane leaves it orange.",
+    "Calling an alkene saturated because it is a hydrocarbon. Hydrocarbon is about the elements; the C=C bond makes it unsaturated.",
+    "Extended: writing heat alone for cracking. A catalyst is needed too, as well as a high temperature.",
+    "Extended: naming nickel as the catalyst for adding steam. Steam needs an acid catalyst; nickel goes with hydrogen."
+  ],
+  "examTips": [
+    "\"Describe\" the test with three things: the reagent (aqueous bromine), the alkene result (orange to colourless) and the alkane result (stays orange).",
+    "Extended: to \"Describe\" an addition reaction, name the substance added, the catalyst (or \"none\" for bromine) and the single product."
+  ],
+  "readingMinutes": 20
+}

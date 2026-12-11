@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.4",
+  "slug": "electrical-safety",
+  "title": "Electrical safety",
+  "level": "Core",
+  "topic": 35,
+  "summary": "Any wire carrying a current warms up. That heating effect is useful in a kettle, but in a cable it can start a fire, and a mains supply can also give a deadly shock. [[fuse|Fuses]] and trip switches switch off a circuit whose current climbs too high. A metal casing is connected to earth; a casing that cannot conduct (double insulation) needs no earth wire.",
+  "goals": [
+    {
+      "text": "Describe the heating effect of a current, and how the current and the [[resistance|resistance]] change it.",
+      "bullets": [
+        "P4.4-1"
+      ]
+    },
+    {
+      "text": "Name the danger from each mains hazard: worn insulation, hot cables, damp, and too many appliances on one plug, lead or socket.",
+      "bullets": [
+        "P4.4-2"
+      ]
+    },
+    {
+      "text": "Explain what fuses and trip switches do and how each one works, then pick a fuse rating or trip switch setting from an appliance's current or power.",
+      "bullets": [
+        "P4.4-3"
+      ]
+    },
+    {
+      "text": "Explain why an appliance's outer casing must either be connected to earth or be unable to conduct (double insulation).",
+      "bullets": [
+        "P4.4-4"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P4.2.1",
+    "P4.2.2",
+    "P4.2.4",
+    "P4.2.5",
+    "P4.3.1",
+    "P4.3.2"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "heating effect of current",
+    "mains electricity hazards",
+    "how to choose a fuse",
+    "trip switch circuit breaker",
+    "earth wire and double insulation",
+    "overloading a socket"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-fan-heater-power",
+      "prompt": "A fan heater takes a current of $8.0\\ \\text{A}$ from a $230\\ \\text{V}$ supply. What is its power, in kW, to 2 significant figures?",
+      "hint": "Use the equation that links power, current and voltage, then convert watts to kilowatts.",
+      "answer": {
+        "value": 1.8,
+        "tolerance": 0
+      },
+      "explain": "$P = IV = 8.0 \\times 230 = 1840\\ \\text{W}$, which is $1.8\\ \\text{kW}$ to 2 significant figures. Revise it in {{lesson:P4.2.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "8.0*230/1000",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-series-fuse-current",
+      "prompt": "A fuse is connected in series with a heater, and the heater takes a steady current. How does the current in the fuse compare with the current in the heater?",
+      "hint": "Think about how the current compares at different points of a single loop.",
+      "options": [
+        {
+          "text": "it is the same",
+          "correct": true
+        },
+        {
+          "text": "it is half as big",
+          "correct": false
+        },
+        {
+          "text": "it is zero until a fault happens",
+          "correct": false
+        }
+      ],
+      "explain": "When parts are joined in one loop, the current is the same at every point, so the fuse carries the heater's full current all the time. It is not shared out, and the fuse is not idle while things work normally. Revise it in {{lesson:P4.3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is the same"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "heating-effect",
+      "heading": "The heating effect of a current",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A charging cable feels slightly warm after a while. Every wire and component carrying an [[electric-current|electric current]] warms up: this is the heating effect of a current."
+        },
+        {
+          "type": "text",
+          "text": "Here is why. The electrons that make up the current keep bumping into the particles of the metal as they drift along. Each collision hands on some energy, so the particles vibrate more and the wire's [[thermal-energy|thermal energy]] rises: it gets hotter and warms its surroundings."
+        },
+        {
+          "type": "text",
+          "text": "In the same component, a larger current heats it much more. For the same current, a component with a larger [[resistance|resistance]] heats more, because it has a larger voltage across it."
+        },
+        {
+          "type": "text",
+          "text": "Kettles, toasters, irons and heaters use the heating effect on purpose, and so does a [[fuse|fuse]] ({{lesson:P4.3.1}}). In connecting cables the heat is wasted energy, and too much of it is a fire risk."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "A thicker cable of the same metal and length has a smaller resistance, because resistance is inversely proportional to cross-sectional area ({{lesson:P4.2.4}}). It heats less for the same current, which is why cookers and showers, which take large currents, have thick cables."
+        },
+        {
+          "type": "example",
+          "id": "ex-foam-cutter",
+          "question": "A hot-wire foam cutter is a thin metal wire stretched across a frame and connected to a low-voltage supply. Describe the heating effect that lets the wire slice through a block of polystyrene, and state what happens when the current is turned up.",
+          "steps": [
+            "Start with the current and what the moving electrons do inside the metal.",
+            "Link that to the wire's temperature, then to the polystyrene and to a larger current."
+          ],
+          "answer": "When the supply is on, there is a current in the thin wire. The moving electrons collide with the particles of the metal and transfer energy to them, so the wire's thermal energy increases and it gets hot. The hot wire melts the polystyrene it touches. With a larger current, energy is transferred faster, so the wire becomes hotter.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current in wire; electrons collide with metal particles and transfer energy; thermal energy rises so wire is hot and melts polystyrene; larger current makes it hotter",
+            "requires": [
+              [
+                "current"
+              ],
+              [
+                "collide",
+                "collisions"
+              ],
+              [
+                "thermal energy"
+              ],
+              [
+                "melts"
+              ],
+              [
+                "larger current"
+              ],
+              [
+                "hotter"
+              ]
+            ],
+            "forbids": [
+              "current is used up",
+              "uses up the current"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wire-results",
+          "prompt": "A student passes three currents through the same wire for one minute each, starting from room temperature, $20\\ °\\text{C}$, every time. The final temperatures are $23\\ °\\text{C}$ at $0.5\\ \\text{A}$, $32\\ °\\text{C}$ at $1.0\\ \\text{A}$ and $47\\ °\\text{C}$ at $1.5\\ \\text{A}$. Which conclusion do the results support?",
+          "hint": "Work out the temperature rise for each current before you compare anything.",
+          "options": [
+            {
+              "text": "each extra 0.5 A gives a bigger temperature step than the one before",
+              "correct": true
+            },
+            {
+              "text": "doubling the current doubles the temperature rise",
+              "correct": false
+            },
+            {
+              "text": "doubling the current doubles the final temperature",
+              "correct": false
+            },
+            {
+              "text": "each extra 0.5 A gives the same temperature step as the one before",
+              "correct": false
+            }
+          ],
+          "explain": "The rises are $3$, $12$ and $27\\ °\\text{C}$, so the steps grow: $+9$ then $+15\\ °\\text{C}$. Doubling the current makes the rise four times bigger, not twice. \"Doubles the final temperature\" compares $23$ with $32\\ °\\text{C}$ and forgets the room-temperature start.",
+          "verify": {
+            "kind": "choice",
+            "truth": "each extra 0.5 A gives a bigger temperature step than the one before"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hazards",
+      "heading": "Hazards of a mains supply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mains electricity is [[alternating-current|alternating current]] at around $230\\ \\text{V}$ in many countries. That is enough to drive a dangerous current through a person. It can harm you in two ways: a shock that can stop your heart, or a fire."
+        },
+        {
+          "type": "text",
+          "text": "(a) Damaged insulation. The plastic coating keeps your skin away from the metal inside. If it cracks or wears through, touching the exposed live wire gives an electric shock. If two bare wires touch each other, a huge current flows and can start a fire."
+        },
+        {
+          "type": "text",
+          "text": "(b) Overheating cables. A cable that carries more current than it was made for gets hot. Its insulation softens, melts or burns. Burning insulation can set nearby things alight, and it can expose bare wire too."
+        },
+        {
+          "type": "text",
+          "text": "(c) Damp conditions. Tap water and rainwater contain dissolved substances, so they [[electrical-conductor|conduct]]. Water can link a live part to your body, and wet skin lets a larger current through, so a shock is far more likely."
+        },
+        {
+          "type": "text",
+          "text": "(d) Overloading. Appliances plugged into one adaptor, multi-way socket or extension lead are in [[parallel-circuit|parallel]], so the plug, lead and wall socket carry the total of their currents. Too large a total makes them overheat, which can start a fire."
+        },
+        {
+          "type": "check",
+          "id": "check-fire-not-shock",
+          "prompt": "Which of these situations is mainly a fire hazard rather than an electric shock hazard?",
+          "hint": "For each situation, ask whether the danger comes from touching something live or from something getting too hot.",
+          "options": [
+            {
+              "text": "a heater, a kettle and an iron running from one adaptor",
+              "correct": true
+            },
+            {
+              "text": "a cracked plug case with part of a wire showing",
+              "correct": false
+            },
+            {
+              "text": "a radio standing in a puddle beside the kitchen sink",
+              "correct": false
+            }
+          ],
+          "explain": "Three high-power appliances on one adaptor draw a large total current, so the adaptor, plug and socket overheat. The other two are shock risks: a bare wire, and water linking a live part to a person.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a heater, a kettle and an iron running from one adaptor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fuses-trip-switches",
+      "heading": "Fuses and trip switches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Mains cables have a live wire, at the high alternating voltage, and a neutral wire near $0\\ \\text{V}$; many also have an earth wire. Fuses and trip switches go in the live wire, so cutting the current also cuts the appliance off from the high voltage."
+        },
+        {
+          "type": "text",
+          "text": "Inside a plug there is usually a [[fuse|fuse]]: a thin piece of wire in [[series-circuit|series]] with the appliance. The fuse's rating is the biggest current that can pass without the wire melting. A current above the rating makes the fuse wire so hot that it melts, which breaks the circuit. A melted fuse has to be replaced with a new one."
+        },
+        {
+          "type": "text",
+          "text": "A trip switch (circuit breaker) does the same job without melting. The current passes through a small electromagnet inside it. Above the switch's setting, the electromagnet pulls hard enough to snap the switch open. After the fault is fixed, you push it back on."
+        },
+        {
+          "type": "text",
+          "text": "To choose a rating or setting, find the normal current and pick the smallest value above it. Too low, and it cuts the supply in normal use. Far too high, and it might not act in a fault before the cable overheats."
+        },
+        {
+          "type": "example",
+          "id": "ex-fuse-air-conditioner",
+          "question": "A portable air conditioner is labelled $230\\ \\text{V}$, $1.5\\ \\text{kW}$. Fuses rated $2\\ \\text{A}$, $7\\ \\text{A}$, $10\\ \\text{A}$ and $13\\ \\text{A}$ are on sale. Choose the most suitable fuse for its plug, and give your reasons.",
+          "steps": [
+            "Convert the power to watts: $1.5\\ \\text{kW} = 1500\\ \\text{W}$.",
+            "Find the normal current: $I = \\frac{P}{V} = \\frac{1500}{230} = 6.52…\\ \\text{A}$.",
+            "The $2\\ \\text{A}$ fuse is below the normal current, so it would melt whenever the air conditioner ran.",
+            "The lowest rating above $6.52\\ \\text{A}$ is $7\\ \\text{A}$. A $10\\ \\text{A}$ or $13\\ \\text{A}$ fuse would let a larger fault current through before melting."
+          ],
+          "answer": "$7\\ \\text{A}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Piecewise((2, 1500/230 < 2), (7, 1500/230 < 7), (10, 1500/230 < 10), (13, 1500/230 < 13))",
+            "unit": "A"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Picking the rating nearest to the normal current, even when it is below it, such as $3\\ \\text{A}$ for a $3.4\\ \\text{A}$ appliance. That fuse would melt in normal use: always go up to the next rating."
+        },
+        {
+          "type": "example",
+          "id": "ex-crushed-drill-cable",
+          "question": "A drill's cable is crushed under a door, so its live and neutral wires touch. The circuit is protected by a trip switch set at $16\\ \\text{A}$. Explain how the trip switch protects the cable, and say what must be done afterwards.",
+          "steps": [
+            "Say what the touching wires do to the current, and compare it with the setting.",
+            "Describe what happens inside the trip switch, then the effect on the cable and what to do next."
+          ],
+          "answer": "With the live and neutral wires touching, the resistance is very low, so a very large current flows, far above the setting. The electromagnet inside the trip switch pulls the switch in the live wire open. This cuts off the current before the cable can get hot enough to start a fire. After the cable is replaced, the trip switch is reset by pushing it back on.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "wires touch: very low resistance, very large current; above setting; electromagnet opens the switch in the live wire; current stops before the cable overheats; reset after repair",
+            "requires": [
+              [
+                "very large current",
+                "large current"
+              ],
+              [
+                "setting"
+              ],
+              [
+                "electromagnet"
+              ],
+              [
+                "live wire"
+              ],
+              [
+                "hot enough",
+                "overheat"
+              ],
+              [
+                "reset"
+              ]
+            ],
+            "forbids": [
+              "reduces the current to 16",
+              "replace the trip switch"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-caravan-fuse",
+          "prompt": "One fuse protects the supply cable to a caravan. In the caravan, a fridge taking $2.0\\ \\text{A}$, a television taking $1.5\\ \\text{A}$ and a light taking $0.4\\ \\text{A}$ are connected in parallel. Which fuse is most suitable?",
+          "hint": "Find the current in the supply cable when all three are on, then compare it with each rating.",
+          "options": [
+            {
+              "text": "$5\\ \\text{A}$",
+              "correct": true
+            },
+            {
+              "text": "$3\\ \\text{A}$",
+              "correct": false
+            },
+            {
+              "text": "$13\\ \\text{A}$",
+              "correct": false
+            }
+          ],
+          "explain": "In parallel the currents add: $2.0 + 1.5 + 0.4 = 3.9\\ \\text{A}$ in the supply cable. The smallest rating above that is $5\\ \\text{A}$. $3\\ \\text{A}$ is below the total, so it would melt with everything on. $13\\ \\text{A}$ would let a fault current overheat the cable.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Piecewise((3, 2.0 + 1.5 + 0.4 < 3), (5, 2.0 + 1.5 + 0.4 < 5), (13, 2.0 + 1.5 + 0.4 < 13))",
+            "unit": "A"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-shower-trip",
+          "prompt": "An electrician fits a $40\\ \\text{A}$ trip switch to the circuit of a $9.5\\ \\text{kW}$ electric shower on a $230\\ \\text{V}$ supply, saying that $40\\ \\text{A}$ is the setting closest to the shower's current. What happens when the shower is switched on with no fault?",
+          "hint": "Find the shower's normal current, then compare it with the setting.",
+          "options": [
+            {
+              "text": "the shower keeps cutting out, as the switch trips whenever it runs",
+              "correct": true
+            },
+            {
+              "text": "the shower runs, and the switch trips only if a fault happens",
+              "correct": false
+            },
+            {
+              "text": "the shower runs, but its current is held down to the setting",
+              "correct": false
+            },
+            {
+              "text": "the shower runs, but its cable overheats as the setting is too high",
+              "correct": false
+            }
+          ],
+          "explain": "$I = \\frac{9500}{230} = 41.3\\ \\text{A}$, just above the $40\\ \\text{A}$ setting, so the switch trips in normal use. Closest is not enough: the setting must be above the normal current. A trip switch never holds a current at its setting; it only cuts it off. $40\\ \\text{A}$ is too low, not too high.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the shower keeps cutting out, as the switch trips whenever it runs"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stage-spotlights",
+          "prompt": "A school stage has identical $150\\ \\text{W}$ spotlights connected in parallel to a $230\\ \\text{V}$ supply. Their circuit has a trip switch set at $10\\ \\text{A}$. What is the largest number of spotlights that can be on together without the switch tripping?",
+          "hint": "Work backwards: find the largest total power the setting allows, then share it between the spotlights.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "Largest power: $P = IV = 10 \\times 230 = 2300\\ \\text{W}$, and $2300 \\div 150 = 15.3$. Only whole spotlights count, so 15. Rounding up to 16 is the slip: 16 draw $\\frac{2400}{230} = 10.4\\ \\text{A}$, above the setting, so the switch trips.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "floor(10*230/150)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "casings",
+      "heading": "Earthed and double-insulated casings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Inside an appliance, a live wire can work loose or rub through its insulation. If it touches a metal outer casing, the whole casing becomes live, because metal is an [[electrical-conductor|electrical conductor]]. Anyone who touches it becomes part of a path from the live wire to the ground and gets an electric shock."
+        },
+        {
+          "type": "text",
+          "text": "So the outer casing must be earthed, or unable to conduct at all."
+        },
+        {
+          "type": "text",
+          "text": "[[earthing|Earthing]] connects a metal casing, through the earth pin of the plug, to the ground. The earth wire's [[resistance|resistance]] is tiny, so a live wire touching the casing sends a big current along this path, well above the fuse rating. That melts the [[fuse|fuse]] (or opens the trip switch), which disconnects the live wire, so the casing stops being live."
+        },
+        {
+          "type": "figure",
+          "id": "P4-4-earthed-fault",
+          "alt": "Mains connections labelled live, neutral and earth, with the earth joined to the ground. The live wire passes through a fuse into a metal casing to a heating element; the neutral wire returns from the element. A green earth wire links the casing to the mains earth. A loose live wire touches the casing, marked as a fault, and arrows show the large fault current going into the casing, along the earth wire and into the ground.",
+          "caption": "A fault in an earthed appliance: the large current through the earth wire melts the fuse in the live wire."
+        },
+        {
+          "type": "text",
+          "text": "Double insulation: the casing is an insulator such as plastic, and the wires inside are insulated too. Even if a live wire touched the casing, the outside could not become live. Such an appliance has no earth wire; its cable has only live and neutral."
+        },
+        {
+          "type": "text",
+          "text": "A double-insulated appliance still needs a fuse. Its casing stops shocks, but a fault inside can still draw too large a current and overheat the cable."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-kettles",
+          "question": "A café has two kettles. One has a stainless steel body and a cable with three wires; the other has a plastic body and a cable with two wires. Explain why the steel kettle must be earthed, but the plastic kettle needs no earth wire.",
+          "steps": [
+            "Say what could happen to the steel body in a fault, and how the earth wire and fuse deal with it.",
+            "Then say why the plastic body cannot become live."
+          ],
+          "answer": "Steel conducts, so if a loose live wire touched the steel body, the body would become live and anyone touching it could get an electric shock. The earth wire is a low resistance path to the ground, so a fault causes a large current, which melts the fuse and cuts off the supply. The plastic body is an insulator, so it cannot become live. The plastic kettle is double-insulated and needs no earth wire.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "steel conducts, could become live, shock; earth wire low resistance, large fault current melts fuse, supply cut off; plastic is an insulator, cannot become live; double-insulated, no earth wire",
+            "requires": [
+              [
+                "conducts"
+              ],
+              [
+                "become live"
+              ],
+              [
+                "shock"
+              ],
+              [
+                "low resistance"
+              ],
+              [
+                "large current"
+              ],
+              [
+                "melts the fuse",
+                "fuse melts"
+              ],
+              [
+                "insulator"
+              ],
+              [
+                "double-insulated",
+                "double insulated",
+                "double insulation"
+              ]
+            ],
+            "forbids": [
+              "needs no fuse",
+              "high resistance path"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loose-earth",
+          "prompt": "In an old metal desk lamp, the earth wire has come loose from the casing. Later, a worn live wire touches the inside of the casing. What happens?",
+          "hint": "Trace where the current can go from the casing when the earth path is broken.",
+          "options": [
+            {
+              "text": "the casing becomes live and the fuse stays whole, so touching it gives a shock",
+              "correct": true
+            },
+            {
+              "text": "a large current flows to earth and melts the fuse, so the casing is safe",
+              "correct": false
+            },
+            {
+              "text": "the casing becomes live, but the fuse melts as soon as someone touches it",
+              "correct": false
+            },
+            {
+              "text": "the current returns through the neutral wire, so the casing is safe",
+              "correct": false
+            }
+          ],
+          "explain": "With the earth wire loose, there is no low-resistance path to the ground, so no large current flows: the fuse stays whole, the lamp keeps working and the casing stays live. A person touching it carries only a small current, far below the fuse rating, yet enough to harm them. \"Melts the fuse\" is what a connected earth wire would cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the casing becomes live and the fuse stays whole, so touching it gives a shock"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Explain\" earthing one link per sentence: the fault makes the casing live; the earth path has a low resistance; so the current is large; so the fuse melts or the trip switch opens, cutting off the supply."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Heating effect: a current in a wire or component transfers energy to its thermal store, so it gets hotter. In the same component a larger current heats more; for the same current, a larger resistance heats more."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mains hazards: damaged insulation (shock, and fire if bare wires touch), overheating cables (fire), damp conditions (shock), overloaded plugs, leads or sockets (total current too large, overheating, fire)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fuses and trip switches sit in the live wire and break the circuit once the current exceeds the rating (fuse) or setting (trip switch); only the trip switch can be reset. Pick the lowest rating or setting above the normal current, found from $I = \\frac{P}{V}$ (power over supply voltage)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An appliance's outer casing must be earthed or non-conducting. Earthed metal casing: if a live wire touches it, a large current flows through the low-resistance earth wire and melts the fuse (or opens the trip switch). Double-insulated: insulating casing, no earth wire, but still a fuse."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing the supply voltage, such as $230\\ \\text{V}$, as the fuse rating. A rating is a current in amperes, so work out the appliance's normal current first.",
+    "Thinking a fuse on its own stops you getting a shock. It protects the cable and appliance from too large a current; a current through your body big enough to harm you can be far too small to melt it. It protects people only together with an earth wire, which makes a fault current large.",
+    "Leaving out the fuse because an appliance is double-insulated. Its plastic casing replaces the earth wire, not the fuse: a fault inside can still overheat the cable."
+  ],
+  "examTips": [
+    "\"State\" a hazard by naming the danger as well as the cause: \"damp conditions: water conducts, risk of an electric shock\", not just \"water\".",
+    "Choosing a fuse: show $I = \\frac{P}{V}$ with the numbers substituted, state the current, then name the lowest rating above it and say why the others are unsuitable."
+  ],
+  "readingMinutes": 22
+}

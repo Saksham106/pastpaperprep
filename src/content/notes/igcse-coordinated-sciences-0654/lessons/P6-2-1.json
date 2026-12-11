@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P6.2.1",
+  "slug": "the-sun-as-a-star",
+  "title": "The Sun as a star",
+  "level": "Core",
+  "topic": 37,
+  "summary": "The Sun is the nearest [[star|star]] to us: a medium-sized ball of mostly hydrogen and helium, with most of its energy leaving as infrared, visible light and ultraviolet. Its huge [[mass|mass]] is why the planets orbit it, and its light takes real time to cross space. Extended adds [[orbital-speed|orbital speed]] and what powers a star.",
+  "goals": [
+    {
+      "text": "Describe the Sun as our nearest star: medium-sized, mostly hydrogen and helium, and radiating mostly infrared, visible light and ultraviolet.",
+      "bullets": [
+        "P6.2.1-1",
+        "P6.2.1-5"
+      ]
+    },
+    {
+      "text": "Use the [[light-year|light-year]] correctly, as a unit of distance.",
+      "bullets": [
+        "P6.2.1-1"
+      ]
+    },
+    {
+      "text": "Calculate how long light takes to cross a distance in the [[solar-system|Solar System]], and work back from a time to a distance.",
+      "bullets": [
+        "P6.2.1-2"
+      ]
+    },
+    {
+      "text": "Explain why the planets orbit the Sun, and name the [[force|force]] that holds an object in its orbit.",
+      "bullets": [
+        "P6.2.1-3",
+        "P6.2.1-4"
+      ]
+    },
+    {
+      "text": "Use $v = \\dfrac{2\\pi r}{T}$ for [[orbital-speed|orbital speed]], and say how the Sun's field strength and the planets' orbital speeds change with distance from the Sun.",
+      "bullets": [
+        "P6.2.1-6",
+        "P6.2.1-7"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "State what powers a star, and which reaction happens in a [[stable-star|stable star]].",
+      "bullets": [
+        "P6.2.1-8"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.2",
+    "P1.3",
+    "P1.5.1",
+    "P1.6.3",
+    "P2.3.3",
+    "P3.3",
+    "P6.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "what is a light-year",
+    "how long does light take from the Sun",
+    "why do planets orbit the Sun",
+    "what is the Sun made of",
+    "orbital speed 2 pi r over T",
+    "how do stars make energy"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-runner-distance",
+      "prompt": "A runner keeps up a steady $4.0\\ \\text{m/s}$ for 15 minutes. How far does she run?",
+      "hint": "Rearrange $v = \\frac{s}{t}$ to find $s$, and check the time is in seconds first.",
+      "options": [
+        {
+          "text": "$3600\\ \\text{m}$",
+          "correct": true
+        },
+        {
+          "text": "$60\\ \\text{m}$",
+          "correct": false
+        },
+        {
+          "text": "$225\\ \\text{m}$",
+          "correct": false
+        }
+      ],
+      "explain": "Use $s = vt$ with $t$ in seconds: $15 \\times 60 = 900\\ \\text{s}$, so $s = 4.0 \\times 900 = 3600\\ \\text{m}$. Leaving the time as 15 gives $60\\ \\text{m}$; dividing 900 by the [[speed|speed]] instead of multiplying gives $225\\ \\text{m}$. Revise it in {{lesson:P1.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "4.0*15*60",
+        "unit": "m"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-not-em",
+      "prompt": "Which of these is not an electromagnetic wave?",
+      "hint": "Ask which one needs a material to travel through.",
+      "options": [
+        {
+          "text": "sound waves",
+          "correct": true
+        },
+        {
+          "text": "ultraviolet",
+          "correct": false
+        },
+        {
+          "text": "infrared",
+          "correct": false
+        },
+        {
+          "text": "microwaves",
+          "correct": false
+        }
+      ],
+      "explain": "Sound is a vibration passed along by particles, so it can't cross empty space. Ultraviolet, infrared and microwaves are all electromagnetic waves, which can. Revise it in {{lesson:P3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "sound waves"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sun",
+      "heading": "The Sun: our closest star",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Sun is a [[star|star]]: a huge ball of very hot gas that gives out its own light. It is the closest star to the Earth, and the only one in the [[solar-system|Solar System]]."
+        },
+        {
+          "type": "text",
+          "text": "Stars come in a huge range of sizes, and the Sun sits in the middle of that range: it is a medium-sized star. Plenty of stars are smaller. Giants such as Rigel are about 80 times as wide."
+        },
+        {
+          "type": "text",
+          "text": "By mass, the Sun is mostly hydrogen and helium, the two lightest elements ({{lesson:C2.2}}). All the other elements together are only a small fraction of it."
+        },
+        {
+          "type": "text",
+          "text": "The Sun sends out energy across the [[electromagnetic-spectrum|electromagnetic spectrum]]. Most of it, though, leaves in just three regions: [[infrared-radiation|infrared]], visible light and ultraviolet. These are next-door neighbours in the spectrum ({{lesson:P3.3}}), with visible light between the other two."
+        },
+        {
+          "type": "text",
+          "text": "Plants capture the visible part to make food in photosynthesis ({{lesson:B6.1}}). The ultraviolet part is what burns unprotected skin."
+        },
+        {
+          "type": "example",
+          "id": "ex-rigel-brightness",
+          "question": "Rigel, a star in the constellation Orion, gives out tens of thousands of times as much light each second as the Sun. Yet from the Earth the Sun looks far brighter. Explain why, and state how the Sun's size compares with that of other stars.",
+          "steps": [
+            "How bright a star looks depends on how much light it gives out and how far away it is.",
+            "The Sun is our nearest star; Rigel is more than ten million times as far away, so its light is spread very thin when it arrives.",
+            "For size, place the Sun in the range of stars."
+          ],
+          "answer": "The Sun is the nearest star to the Earth. Rigel is more than ten million times further away, so only a tiny share of its light reaches us and it looks faint. The Sun is a medium-sized star: Rigel is one of the many stars that are much bigger, while many others are smaller.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the Sun is the closest star, Rigel is much further away; the Sun is medium-sized, some stars bigger, many smaller",
+            "requires": [
+              [
+                "nearest star",
+                "closest star"
+              ],
+              "medium-sized star",
+              [
+                "further away",
+                "further from"
+              ],
+              "smaller"
+            ],
+            "forbids": [
+              "largest star",
+              "biggest star"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sun-atom-mass",
+          "prompt": "The air around us is mostly nitrogen and oxygen. How does the average mass of one atom in the Sun compare with the average mass of one atom in the air?",
+          "hint": "Decide which elements make up most of each, then compare where those elements sit in the Periodic Table.",
+          "options": [
+            {
+              "text": "the Sun's atoms are lighter, as it is mostly hydrogen and helium",
+              "correct": true
+            },
+            {
+              "text": "the Sun's atoms are heavier, as the Sun has far more mass than the air",
+              "correct": false
+            },
+            {
+              "text": "they are about the same, as both are mostly oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "The Sun is mostly hydrogen and helium, the two lightest elements, so its atoms are on average far lighter than the nitrogen and oxygen atoms of air. The Sun's huge total mass comes from its enormous number of atoms, not from heavy ones. Picking \"about the same\" assumes the Sun is mostly oxygen, as if it burned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the Sun's atoms are lighter, as it is mostly hydrogen and helium"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sun-detectors",
+          "prompt": "A satellite studies the Sun with four detectors, one each for microwaves, infrared, ultraviolet and X-rays. Which two detectors collect the most energy?",
+          "hint": "Picture the spectrum and find the regions that carry most of the Sun's output.",
+          "options": [
+            {
+              "text": "infrared and ultraviolet",
+              "correct": true
+            },
+            {
+              "text": "ultraviolet and X-rays",
+              "correct": false
+            },
+            {
+              "text": "microwaves and infrared",
+              "correct": false
+            }
+          ],
+          "explain": "The Sun's output is mostly infrared, visible light and ultraviolet. With no visible-light detector, the infrared and ultraviolet ones collect the most. X-rays and microwaves get only a very small part of it; picking X-rays assumes a very hot object gives out mostly the highest-frequency waves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "infrared and ultraviolet"
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Deep in its core, a star releases huge amounts of energy from nuclear reactions. Inside a [[stable-star|stable star]] like the Sun, this is [[nuclear-fusion|nuclear fusion]]: hydrogen nuclei fuse, and helium nuclei are the product ({{lesson:P1.6.3}})."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Hydrogen is used up and helium builds up in the core. This is not burning, which is a chemical reaction with oxygen. Nor is it fission, which splits large nuclei in a nuclear power station."
+        },
+        {
+          "type": "check",
+          "id": "check-star-energy-route",
+          "level": "Extended",
+          "prompt": "Which describes how a stable star such as the Sun releases energy in its core, and how that energy reaches the Earth?",
+          "hint": "Check each half of every option on its own.",
+          "options": [
+            {
+              "text": "hydrogen nuclei fuse into helium; the energy crosses space as radiation",
+              "correct": true
+            },
+            {
+              "text": "hydrogen nuclei fuse into helium; the energy crosses space by conduction",
+              "correct": false
+            },
+            {
+              "text": "large nuclei split into smaller ones; the energy crosses space as radiation",
+              "correct": false
+            },
+            {
+              "text": "large nuclei split into smaller ones; the energy crosses space by convection",
+              "correct": false
+            }
+          ],
+          "explain": "A stable star releases energy by fusing hydrogen nuclei into helium. Splitting large nuclei is fission, the reaction in a nuclear power station. Space is empty, with no particles to pass energy along or to flow, so the energy can't cross it by conduction or convection; it travels as electromagnetic radiation ({{lesson:P2.3.3}}).",
+          "verify": {
+            "kind": "choice",
+            "truth": "hydrogen nuclei fuse into helium; the energy crosses space as radiation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "light-years",
+      "heading": "Light-years and light travel time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Distances to the stars are so vast that kilometres become clumsy. Astronomers measure them in light-years instead."
+        },
+        {
+          "type": "definition",
+          "term": "light-year",
+          "statement": "The distance that light travels through the [[vacuum|vacuum]] of space in one year.",
+          "plain": "A light-year tells you how far, not how long."
+        },
+        {
+          "type": "text",
+          "text": "If an object is 10 light-years from you, the light you see from it set out 10 years ago. Light-minutes and light-hours follow the same idea: the distance light covers in a minute or in an hour."
+        },
+        {
+          "type": "example",
+          "id": "ex-age-claim",
+          "question": "A star is 2600 light-years from the Earth. A student writes: \"So the star is 2600 years old.\" Explain what is wrong with this, and state what the 2600 light-years does tell you.",
+          "steps": [
+            "Decide what kind of quantity a light-year is.",
+            "Use its meaning to say what 2600 light-years describes.",
+            "Then link the distance to the time the light spends travelling."
+          ],
+          "answer": "A light-year measures distance, not time, so it cannot give the star's age. One light-year is how far light travels through the vacuum of space in one year. So the number gives the star's distance from us: its light takes 2600 years to reach the Earth, and we see the star as it was when that light set out.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a light-year is a distance; the star is 2600 light-years away and its light takes 2600 years to arrive",
+            "requires": [
+              [
+                "measures distance",
+                "a distance"
+              ],
+              "how far light travels",
+              [
+                "its light takes",
+                "as it was"
+              ]
+            ],
+            "forbids": [
+              "unit of time",
+              "light-year is a time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-furthest-light-units",
+          "prompt": "Which of these is furthest from the Earth?",
+          "hint": "Compare how long light takes from each one, in the same unit of time.",
+          "options": [
+            {
+              "text": "a star 4 light-years away",
+              "correct": true
+            },
+            {
+              "text": "a space probe 20 light-hours away",
+              "correct": false
+            },
+            {
+              "text": "a comet 50 light-minutes away",
+              "correct": false
+            }
+          ],
+          "explain": "Fifty minutes is under an hour, 20 hours is under a day, and 4 years is about 35 000 hours. So the star is by far the furthest. Choosing the comet goes by the biggest number and ignores the unit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a star 4 light-years away"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Even inside the Solar System, light takes a noticeable time to arrive. Light travels through space at $3.0 \\times 10^8\\ \\text{m/s}$, and so do radio waves. On Core papers the question gives you this value."
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Extended students must recall $3.0 \\times 10^8\\ \\text{m/s}$ for every electromagnetic wave travelling in a vacuum ({{lesson:P3.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Rearrange the [[speed|speed]] equation from {{lesson:P1.2}}, $v = \\frac{s}{t}$, to give the time, where $s$ is the distance and $v$ the speed of light:"
+        },
+        {
+          "type": "formula",
+          "tex": "t = \\dfrac{s}{v}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-jupiter-flash",
+          "question": "Astronomers on the Earth see a bright flash as a small asteroid hits Jupiter. At the time, Jupiter is $6.3 \\times 10^{11}\\ \\text{m}$ from the Earth. Light travels at $3.0 \\times 10^8\\ \\text{m/s}$. Calculate how many minutes before the flash was seen the impact really happened.",
+          "steps": [
+            "Write the equation: $t = \\frac{s}{v}$.",
+            "Substitute: $t = \\frac{6.3 \\times 10^{11}}{3.0 \\times 10^{8}} = 2100\\ \\text{s}$.",
+            "Convert to minutes: $2100 \\div 60 = 35$. The light we see left Jupiter 35 minutes before it reached us."
+          ],
+          "answer": "$t = 2100\\ \\text{s} = 35\\ \\text{min}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "6.3*10**11/(3.0*10**8)/60",
+            "unit": "min"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-probe-distance",
+          "question": "Radio signals from a space probe far beyond Neptune take 22 hours to reach the Earth. Radio waves travel at $3.0 \\times 10^8\\ \\text{m/s}$. Calculate the probe's distance from the Earth in metres, to 2 significant figures.",
+          "steps": [
+            "Convert the time to seconds: $t = 22 \\times 3600 = 79\\,200\\ \\text{s}$.",
+            "Rearrange $v = \\frac{s}{t}$ to $s = vt$.",
+            "Substitute: $s = 3.0 \\times 10^{8} \\times 79\\,200 = 2.376 \\times 10^{13}\\ \\text{m}$.",
+            "Round to 2 significant figures. That is about five times Neptune's distance from the Sun."
+          ],
+          "answer": "$s \\approx 2.4 \\times 10^{13}\\ \\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "3.0*10**8*22*3600",
+            "sf": 2,
+            "unit": "m"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Multiplying the speed of light by a time still in hours or minutes. Change the time to seconds first, so the distance comes out in metres."
+        },
+        {
+          "type": "check",
+          "id": "check-saturn-reply",
+          "prompt": "Controllers on the Earth radio a command to a probe at Saturn, $1.35 \\times 10^{12}\\ \\text{m}$ away. The probe replies the moment the command arrives. Radio waves travel at $3.0 \\times 10^8\\ \\text{m/s}$. How many hours after sending the command does the reply reach the Earth? Give your answer to 2 significant figures.",
+          "hint": "Use $t = \\frac{s}{v}$ for the whole journey of the signals, then convert seconds to hours.",
+          "answer": {
+            "value": 2.5,
+            "tolerance": 0
+          },
+          "explain": "Out and back is $2 \\times 1.35 \\times 10^{12} = 2.7 \\times 10^{12}\\ \\text{m}$. Then $t = \\frac{2.7 \\times 10^{12}}{3.0 \\times 10^{8}} = 9000\\ \\text{s}$, and $9000 \\div 3600 = 2.5$ hours. Counting only the outward trip gives about 1.3 hours.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*1.35*10**12/(3.0*10**8)/3600",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-comet-sunlight-km",
+          "prompt": "A comet is $2.7 \\times 10^{8}\\ \\text{km}$ from the Sun. Light travels at $3.0 \\times 10^{8}\\ \\text{m/s}$. How many minutes does sunlight take to reach the comet?",
+          "hint": "Check that the distance and the speed use the same length unit before you divide, then convert the time.",
+          "options": [
+            {
+              "text": "$15\\ \\text{min}$",
+              "correct": true
+            },
+            {
+              "text": "$900\\ \\text{min}$",
+              "correct": false
+            },
+            {
+              "text": "$0.015\\ \\text{min}$",
+              "correct": false
+            },
+            {
+              "text": "$54\\,000\\ \\text{min}$",
+              "correct": false
+            }
+          ],
+          "explain": "In metres the distance is $2.7 \\times 10^{11}\\ \\text{m}$, so $t = \\frac{2.7 \\times 10^{11}}{3.0 \\times 10^{8}} = 900\\ \\text{s}$, and $900 \\div 60 = 15$ minutes. Stopping at 900 s gives the 900; leaving the distance in km gives 0.9 s, or 0.015 min; multiplying by 60 instead of dividing gives 54 000.",
+          "verify": {
+            "kind": "exact",
+            "truth": "2.7*10**11/(3.0*10**8)/60",
+            "unit": "min"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbits",
+      "heading": "Why the planets orbit the Sun",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Roughly 99.8% of the Solar System's [[mass|mass]] is in the Sun. The planets, moons and minor planets all share what is left."
+        },
+        {
+          "type": "text",
+          "text": "At a given distance, an object with more mass pulls harder by gravity. The Sun's mass is so great that its pull on each planet is far stronger than any other pull on it. That is why the planets orbit the Sun."
+        },
+        {
+          "type": "text",
+          "text": "A planet is always moving, and left alone it would keep going in a straight line ({{lesson:P1.5.1}}). Changing its direction needs a [[force|force]]. The Sun's gravitational attraction supplies it, tugging the planet towards the Sun at every moment, so its path curves round into an orbit."
+        },
+        {
+          "type": "figure",
+          "id": "P6-2-1-orbit-force",
+          "alt": "A planet on a circular path round the Sun, seen from above and not to scale. The planet is at the top of the circle. An arrow from the planet points straight down at the Sun, labelled gravitational attraction of the Sun. A second arrow from the planet points to the right, along the circle's edge, labelled direction of motion. A dashed straight line carries on from that arrow, labelled straight-line path if the pull stopped. A small arrowhead on the circle shows the planet travelling clockwise.",
+          "caption": "The pull always points at the Sun, while the planet moves across it, so the planet keeps turning."
+        },
+        {
+          "type": "example",
+          "id": "ex-pull-vanishes",
+          "question": "Imagine that the Sun's gravitational pull on the Earth suddenly disappeared. Ignore the pull of the other planets. Describe how the Earth would then move, and explain why.",
+          "steps": [
+            "Name the force that was keeping the Earth on its curved path.",
+            "Ask what a moving object does when no resultant force acts on it.",
+            "Put the two together for the direction the Earth would take."
+          ],
+          "answer": "The Earth would move off in a straight line at a constant speed, in the direction it was moving at that instant. While it orbits, the Sun's gravitational attraction pulls it towards the Sun all the time, turning its path into a curve. With that force gone there is no resultant force, so its speed and direction stay the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "straight line at constant speed along its direction of motion; the Sun's gravitational attraction was what curved its path",
+            "requires": [
+              "straight line",
+              [
+                "constant speed",
+                "steady speed"
+              ],
+              "gravitational attraction",
+              [
+                "no resultant force",
+                "no force"
+              ]
+            ],
+            "forbids": [
+              "directly away from the sun",
+              "spiral"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dark-central-object",
+          "prompt": "Astronomers find a planet orbiting an object that gives out no light they can detect. What can they conclude about the object?",
+          "hint": "Think about what keeps any orbit going, and which property of the central object controls it.",
+          "options": [
+            {
+              "text": "it must have a far greater mass than the planet",
+              "correct": true
+            },
+            {
+              "text": "it must be wider than the planet",
+              "correct": false
+            },
+            {
+              "text": "it must be hotter than the planet",
+              "correct": false
+            },
+            {
+              "text": "nothing, as only a shining star can hold a planet",
+              "correct": false
+            }
+          ],
+          "explain": "The planet is held by the object's gravitational attraction, and at a given distance more mass pulls harder, so the object must have far more mass than the planet. Width isn't the deciding property: a very dense, dark object can pack a huge mass into a small space. Heat and light hold nothing in orbit, so a dark object can still keep a planet circling it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it must have a far greater mass than the planet"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-coasting-craft",
+          "prompt": "A spacecraft coasts round the Sun with its engines off, far from any planet. What keeps its path curving instead of running straight?",
+          "hint": "A curved path means the direction keeps changing. Ask what is needed to change a direction.",
+          "options": [
+            {
+              "text": "the gravitational attraction of the Sun",
+              "correct": true
+            },
+            {
+              "text": "its own speed, which carries it round the curve",
+              "correct": false
+            },
+            {
+              "text": "the push of sunlight on its solar panels",
+              "correct": false
+            },
+            {
+              "text": "nothing: in empty space no force is needed",
+              "correct": false
+            }
+          ],
+          "explain": "Changing direction needs a force. With the engines off and no planet nearby, the only big force is the Sun's gravitational attraction. Speed alone would carry the craft in a straight line, and sunlight pushes it away from the Sun, not round.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the gravitational attraction of the Sun"
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "The Sun's [[gravitational-field-strength|gravitational field]] gets weaker the further you are from the Sun. Planets further out are in a weaker field, and their [[orbital-speed|orbital speeds]] are lower. Mercury, the closest planet, moves fastest; Neptune, the furthest, moves slowest."
+        },
+        {
+          "type": "check",
+          "id": "check-probe-field",
+          "level": "Extended",
+          "prompt": "A $500\\ \\text{kg}$ probe coasts round the Sun. At the Earth's distance from the Sun, the Sun's gravitational field strength is $0.0059\\ \\text{N/kg}$. At the probe's position, the Sun pulls on it with a force of $1.3\\ \\text{N}$. Where is the probe?",
+          "hint": "Use $W = mg$ to find the field strength where the probe is, then compare it with the value at the Earth's distance.",
+          "options": [
+            {
+              "text": "further from the Sun than the Earth is",
+              "correct": true
+            },
+            {
+              "text": "closer to the Sun than the Earth is",
+              "correct": false
+            },
+            {
+              "text": "at the same distance from the Sun as the Earth",
+              "correct": false
+            }
+          ],
+          "explain": "At the probe, $g = \\frac{W}{m} = \\frac{1.3}{500} = 0.0026\\ \\text{N/kg}$, less than half the $0.0059\\ \\text{N/kg}$ at the Earth's distance. The Sun's field weakens with distance, so the probe is further out (about where Mars orbits). Picking \"closer\" assumes the field gets stronger further out; \"the same distance\" treats the Sun's field strength as one fixed value, like $g$ on the Earth's surface.",
+          "verify": {
+            "kind": "choice",
+            "truth": "further from the Sun than the Earth is"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-furthest-body",
+          "level": "Extended",
+          "prompt": "Three bodies, X, Y and Z, orbit the Sun in near-circular orbits. Their orbital speeds are: X, 24 km/s; Y, 35 km/s; Z, 18 km/s. Which one is furthest from the Sun?",
+          "hint": "Link each speed to how strong the Sun's pull is where that body orbits.",
+          "options": [
+            {
+              "text": "body Z",
+              "correct": true
+            },
+            {
+              "text": "body Y",
+              "correct": false
+            },
+            {
+              "text": "it can't be told without each body's mass",
+              "correct": false
+            }
+          ],
+          "explain": "Orbital speed falls as distance from the Sun increases, because the Sun's field is weaker further out. Z is slowest, so it is furthest; Y, the fastest, is closest. Picking Y assumes a bigger orbit needs a faster body. The speed depends on where the body orbits, not on its own mass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "body Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orbital-speed",
+      "heading": "Orbital speed",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Treat a planet's orbit as a circle of radius $r$. In one orbit the planet travels once round the circle, a distance equal to the circumference, $2\\pi r$. The time for one orbit is its orbital period, $T$."
+        },
+        {
+          "type": "definition",
+          "term": "orbital speed",
+          "statement": "The average speed of an object round its orbit: the distance round one complete orbit divided by the time that orbit takes.",
+          "plain": "How fast a planet or moon covers its path."
+        },
+        {
+          "type": "formula",
+          "tex": "v = \\dfrac{2\\pi r}{T}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Use $r$ in metres and $T$ in seconds to get $v$ in m/s. Change a period given in days or years into seconds first."
+        },
+        {
+          "type": "example",
+          "id": "ex-callisto-speed",
+          "question": "Callisto, one of Jupiter's moons, orbits Jupiter once every 16.7 days. Treat its orbit as a circle of radius $1.88 \\times 10^{9}\\ \\text{m}$. Calculate the orbital speed of Callisto in m/s, to 2 significant figures.",
+          "steps": [
+            "Convert the period to seconds: $T = 16.7 \\times 24 \\times 3600 = 1.443 \\times 10^{6}\\ \\text{s}$.",
+            "Distance round one orbit: $2\\pi r = 2\\pi \\times 1.88 \\times 10^{9} = 1.181 \\times 10^{10}\\ \\text{m}$.",
+            "Divide: $v = \\frac{1.181 \\times 10^{10}}{1.443 \\times 10^{6}} = 8187\\ \\text{m/s}$.",
+            "Round to 2 significant figures: about 8.2 km/s. The same equation works for any near-circular orbit, a moon's round its planet as well as a planet's round the Sun."
+          ],
+          "answer": "$v \\approx 8.2 \\times 10^{3}\\ \\text{m/s}$",
+          "video": null,
+          "verify": {
+            "kind": "standard-form",
+            "truth": "2*pi*1.88*10**9/(16.7*24*3600)",
+            "sf": 2,
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-asteroid-speed",
+          "prompt": "An asteroid travels round the Sun in a near-circular orbit of radius $4.1 \\times 10^{11}\\ \\text{m}$, taking 4.5 years for each orbit (1 year = 365 days). What is its orbital speed?",
+          "hint": "Find the distance round one orbit and the period in seconds, then divide.",
+          "options": [
+            {
+              "text": "$v \\approx 1.8 \\times 10^{4}\\ \\text{m/s}$",
+              "correct": true
+            },
+            {
+              "text": "$v \\approx 2.9 \\times 10^{3}\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$v \\approx 3.6 \\times 10^{4}\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$v \\approx 5.7 \\times 10^{11}\\ \\text{m/s}$",
+              "correct": false
+            }
+          ],
+          "explain": "$T = 4.5 \\times 365 \\times 24 \\times 3600 = 1.42 \\times 10^{8}\\ \\text{s}$, so $v = \\frac{2\\pi \\times 4.1 \\times 10^{11}}{1.42 \\times 10^{8}} \\approx 1.8 \\times 10^{4}\\ \\text{m/s}$. Leaving out $2\\pi$ gives $2.9 \\times 10^{3}$; using the diameter instead of the radius gives $3.6 \\times 10^{4}$; dividing by 4.5 without converting the years gives $5.7 \\times 10^{11}$.",
+          "verify": {
+            "kind": "standard-form",
+            "truth": "2*pi*4.1*10**11/(4.5*365*24*3600)",
+            "sf": 2,
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dwarf-planet-period",
+          "prompt": "A dwarf planet moves round the Sun at an average speed of $4.7\\ \\text{km/s}$. Treat its orbit as a circle of radius $5.9 \\times 10^{12}\\ \\text{m}$. What is its orbital period in years (1 year = 365 days)? Give your answer to 2 significant figures.",
+          "hint": "Rearrange the orbital speed equation for $T$, keep every quantity in SI units, then change seconds to years.",
+          "answer": {
+            "value": 250,
+            "tolerance": 0
+          },
+          "explain": "$T = \\frac{2\\pi r}{v} = \\frac{2\\pi \\times 5.9 \\times 10^{12}}{4700} = 7.89 \\times 10^{9}\\ \\text{s}$. One year is $3.1536 \\times 10^{7}\\ \\text{s}$, so $T \\approx 250$ years. Using $4.7$ instead of $4700$ gives a period a thousand times too long.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*pi*5.9*10**12/4700/(365*24*3600)",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The Sun is our nearest star: medium-sized, mainly hydrogen and helium, with most of its energy leaving as infrared, visible light and ultraviolet."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A light-year is a distance, not a time: how far light travels through the vacuum of space in one year."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Light (or radio) travel time over a distance $s$: $t = \\frac{s}{v}$, with $v$ the speed of light in space, $3.0 \\times 10^8\\ \\text{m/s}$ (given on Core papers). Convert $t$ to the unit the question asks for."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The Sun holds most of the Solar System's mass, which is why the planets orbit it. Whatever orbits the Sun is held there by the Sun's gravitational attraction."
+        },
+        {
+          "type": "formula",
+          "level": "Extended",
+          "tex": "v = \\dfrac{2\\pi r}{T} \\quad (v = \\text{orbital speed},\\ r = \\text{orbit radius},\\ T = \\text{orbital period})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The Sun's gravitational field weakens with distance from the Sun, so planets further out have lower orbital speeds."
+        },
+        {
+          "type": "fact",
+          "level": "Extended",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Nuclear reactions in a star's core release the energy that powers it. In a stable star like the Sun, hydrogen nuclei fuse to make helium."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating a light-year as a length of time. It is a distance: how far light travels in a year.",
+    "Finding a light travel time in seconds and stopping there when the question asks for minutes or hours. Divide by 60 or by 3600.",
+    "Naming oxygen or carbon as what the Sun is mostly made of. It is mostly hydrogen and helium.",
+    "Extended: saying the Sun shines by burning or by fission. Stable stars release energy by nuclear fusion, joining hydrogen nuclei to make helium.",
+    "Extended: using $v = \\frac{r}{T}$ without the $2\\pi$, or leaving $T$ in days or years. One orbit is a circumference, $2\\pi r$, and $T$ must be in seconds for an answer in m/s.",
+    "Extended: saying planets further out orbit faster, or at the same speed. Further from the Sun, the orbital speed is lower."
+  ],
+  "examTips": [
+    "To \"calculate\" a light travel time, show $t = \\frac{s}{v}$, then the numbers you substitute, then the answer in the unit the question asks for.",
+    "When asked to \"state\" the force that keeps a planet in orbit, write \"the gravitational attraction of the Sun\". Plain \"gravity\" leaves out whose pull it is.",
+    "\"Describe\" the Sun as a star in separate points: our nearest star, medium-sized, mostly hydrogen and helium, and radiating mostly infrared, visible light and ultraviolet.",
+    "Extended: in an orbital speed calculation, convert the period to seconds before you divide. A day is $24 \\times 3600 = 86\\,400\\ \\text{s}$."
+  ],
+  "readingMinutes": 27
+}

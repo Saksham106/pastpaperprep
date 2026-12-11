@@ -1,0 +1,851 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.2",
+  "slug": "motion",
+  "title": "Motion",
+  "level": "Core",
+  "topic": 32,
+  "summary": "[[speed|Speed]] tells you how many metres an object covers each second, and average speed spreads a whole trip's distance over its whole time. Two graphs show motion at a glance: on a [[distance-time-graph|distance–time graph]], steepness tells you the speed; on a [[speed-time-graph|speed–time graph]], the area beneath the line tells you how far the object went. Extended adds [[velocity|velocity]], [[acceleration|acceleration]] as a number, and the acceleration of free fall.",
+  "goals": [
+    {
+      "text": "Define speed, use $v = \\frac{s}{t}$, and work out the average speed for a whole journey.",
+      "bullets": [
+        "P1.2-1",
+        "P1.2-2"
+      ]
+    },
+    {
+      "text": "Say when an object is [[acceleration|accelerating]] or decelerating, and tell from the shape of either graph when it is at rest, steady, speeding up or slowing down.",
+      "bullets": [
+        "P1.2-3",
+        "P1.2-4",
+        "P1.2-5"
+      ]
+    },
+    {
+      "text": "Draw (sketch or plot) and interpret distance–time graphs, and work out a speed from the [[gradient|gradient]] of a straight section.",
+      "bullets": [
+        "P1.2-3",
+        "P1.2-6"
+      ]
+    },
+    {
+      "text": "Work out how far an object goes from the area beneath a speed–time graph, for constant speed and for constant acceleration.",
+      "bullets": [
+        "P1.2-3",
+        "P1.2-7"
+      ]
+    },
+    {
+      "text": "Define velocity and acceleration, calculate with $a = \\frac{\\Delta v}{\\Delta t}$ and with speed–time gradients, treat a deceleration as a negative acceleration, and tell constant from changing acceleration.",
+      "bullets": [
+        "P1.2-8",
+        "P1.2-9",
+        "P1.2-10",
+        "P1.2-11",
+        "P1.2-12"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Recall how big $g$, the acceleration of free fall close to the Earth's surface, is.",
+      "bullets": [
+        "P1.2-13"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "P1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "speed distance time",
+    "average speed",
+    "distance time graph",
+    "speed time graph",
+    "area under a speed time graph",
+    "acceleration calculation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-line-gradient",
+      "prompt": "A straight line on a graph passes through the points $(1, 4)$ and $(5, 24)$. What is its gradient?",
+      "hint": "Divide the change in the vertical value by the change in the horizontal value.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "Rise $= 24 - 4 = 20$ and run $= 5 - 1 = 4$, so the gradient is $\\frac{20}{4} = 5$. You'll use this to get speeds from graphs.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(24 - 4)/(5 - 1)",
+        "sf": 1
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-trapezium-area",
+      "prompt": "A trapezium has parallel sides of $3.0$ cm and $7.0$ cm, which are $4.0$ cm apart. What is its area, in $\\text{cm}^2$?",
+      "hint": "Average the two parallel sides, then multiply by the distance between them.",
+      "answer": {
+        "value": 20,
+        "tolerance": 0
+      },
+      "explain": "$\\frac{3.0 + 7.0}{2} \\times 4.0 = 20\\ \\text{cm}^2$. Areas like this give distances on speed–time graphs.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(3.0 + 7.0)/2*4.0",
+        "sf": 2
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hour-minutes-seconds",
+      "prompt": "How many seconds are there in 1 hour 12 minutes?",
+      "hint": "Turn the whole time into minutes first.",
+      "answer": {
+        "value": 4320,
+        "tolerance": 0
+      },
+      "explain": "1 hour 12 minutes is $72$ minutes, and $72 \\times 60 = 4320\\ \\text{s}$.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(60 + 12)*60",
+        "sf": 4
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "speed",
+      "heading": "Speed and average speed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a cyclist riding at $4\\ \\text{m/s}$. In each second of the ride she covers 4 metres. [[speed|Speed]] compares a distance with the time it took."
+        },
+        {
+          "type": "definition",
+          "term": "speed",
+          "statement": "The distance an object moves per unit time.",
+          "plain": "The number of metres covered in each second."
+        },
+        {
+          "type": "formula",
+          "tex": "v = \\frac{s}{t}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here $v$ is the speed, $s$ the distance and $t$ the time. Metres and seconds give a speed in m/s. For a distance, use $s = vt$; for a time, use $t = \\frac{s}{v}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-conveyor-speed",
+          "question": "A conveyor belt in a parcel depot carries a box $450$ cm in $9.0$ s. Calculate the speed of the box in m/s.",
+          "steps": [
+            "Change the distance to metres: $450 \\div 100 = 4.50\\ \\text{m}$.",
+            "Write the equation: $v = \\frac{s}{t}$.",
+            "Put the numbers in: $v = \\frac{4.50}{9.0} = 0.50$, in m/s.",
+            "Check: $450 \\div 9.0 = 50$ is the speed in cm/s, a hundred times the m/s value, as it should be."
+          ],
+          "answer": "$v = 0.50\\ \\text{m/s}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "450/100/9.0",
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Dividing centimetres or kilometres by seconds or minutes and calling the result m/s. Change the distance to metres and the time to seconds before you divide."
+        },
+        {
+          "type": "check",
+          "id": "check-scooter-distance",
+          "prompt": "An e-scooter moves along a cycle path at a steady $6.0\\ \\text{m/s}$ for $2.5$ minutes. How far does it travel, in metres? Give 2 significant figures.",
+          "hint": "Rearrange $v = \\frac{s}{t}$ for the distance, and look at the unit of the time.",
+          "answer": {
+            "value": 900,
+            "tolerance": 0
+          },
+          "explain": "$t = 2.5 \\times 60 = 150\\ \\text{s}$, so $s = vt = 6.0 \\times 150 = 900\\ \\text{m}$. Multiplying $6.0$ by $2.5$ gives $15$ m, which mixes seconds with minutes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6.0*2.5*60",
+            "sf": 2
+          }
+        },
+        {
+          "type": "text",
+          "text": "When an object's speed is going up, it is [[acceleration|accelerating]]. When its speed is going down, it is decelerating. A sprinter leaving the blocks accelerates; once past the finish line she decelerates."
+        },
+        {
+          "type": "text",
+          "text": "Few journeys keep one speed the whole way, so you often need the average speed. It treats the trip as a single piece: all the distance, $s_\\text{total}$, divided by all the time, $t_\\text{total}$, including any stops."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{average speed} = \\frac{s_\\text{total}}{t_\\text{total}}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-hike-average",
+          "question": "A hiker climbs a $6.0$ km path at $1.0\\ \\text{m/s}$, then comes back down the same path at $1.5\\ \\text{m/s}$. Calculate her average speed for the round trip.",
+          "steps": [
+            "Find the time for each half with $t = \\frac{s}{v}$, using $6.0\\ \\text{km} = 6000\\ \\text{m}$.",
+            "Up: $\\frac{6000}{1.0} = 6000\\ \\text{s}$. Down: $\\frac{6000}{1.5} = 4000\\ \\text{s}$.",
+            "Total distance $= 12\\,000\\ \\text{m}$ and total time $= 10\\,000\\ \\text{s}$.",
+            "Average speed $= \\frac{12\\,000}{10\\,000} = 1.2$, in m/s.",
+            "The mean of the two speeds, $1.25\\ \\text{m/s}$, is wrong: she spends longer on the slow half, so that half counts for more."
+          ],
+          "answer": "$\\text{average speed} = 1.2\\ \\text{m/s}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(6.0 + 6.0)*1000/(6.0*1000/1.0 + 6.0*1000/1.5)",
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swim-last-part",
+          "prompt": "A swimmer's average speed over a $400$ m race is $1.6\\ \\text{m/s}$. She swims the first $300$ m in $180$ s. How long does she take for the last $100$ m?",
+          "hint": "Use the average speed to find the time for the whole race first.",
+          "options": [
+            {
+              "text": "$70\\ \\text{s}$",
+              "correct": true
+            },
+            {
+              "text": "$62.5\\ \\text{s}$",
+              "correct": false
+            },
+            {
+              "text": "$60\\ \\text{s}$",
+              "correct": false
+            },
+            {
+              "text": "$250\\ \\text{s}$",
+              "correct": false
+            }
+          ],
+          "explain": "The whole race takes $\\frac{400}{1.6} = 250\\ \\text{s}$, so the last $100$ m takes $250 - 180 = 70\\ \\text{s}$. Dividing $100$ by $1.6$ gives $62.5$ s, but $1.6\\ \\text{m/s}$ is her average for the race, not her speed at the end. $60$ s assumes she kept her opening pace.",
+          "verify": {
+            "kind": "exact",
+            "truth": "400/1.6 - 180",
+            "unit": "s"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distance-time",
+      "heading": "Distance–time graphs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[distance-time-graph|distance–time graph]] plots how far an object has gone (up the side) against time (along the bottom). The steeper the line, the more distance is covered each second, so the faster the object moves."
+        },
+        {
+          "type": "text",
+          "text": "That steepness is the [[gradient|gradient]]. For a straight section, pick two points on it, $(t_1, s_1)$ and $(t_2, s_2)$. The rise in distance over the time taken is the speed."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{speed} = \\frac{s_2 - s_1}{t_2 - t_1}",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "P1-2-water-taxi-distance-time",
+          "alt": "Graph of distance against time for a water taxi over 100 seconds. Horizontal axis: time / s, 0 to 100, gridlines every 5 s. Vertical axis: distance / m, 0 to 200, gridlines every 10 m. Stage A, 0 to 20 s: a curve leaving the origin flat and bending upwards, reaching 30 m. Stage B, 20 to 60 s: a straight sloping line from 30 m up to 150 m. Stage C, 60 to 80 s: a curve that flattens out, reaching 180 m. Stage D, 80 to 100 s: a flat line at 180 m.",
+          "caption": "A water taxi's trip from one jetty to the next."
+        },
+        {
+          "type": "text",
+          "text": "A straight sloping line means equal distances in equal times: a constant speed. A horizontal line means the distance is not changing, so the object is at rest."
+        },
+        {
+          "type": "text",
+          "text": "A curve means the speed is changing. If the curve gets steeper, the object is accelerating; if it flattens out, the object is decelerating."
+        },
+        {
+          "type": "example",
+          "id": "ex-taxi-describe",
+          "question": "Use the water taxi's graph. Describe its motion in each of the stages A, B, C and D.",
+          "steps": [
+            "For each stage, note whether the line is straight or curved, and whether a curve gets steeper or flatter.",
+            "Turn each shape into a motion, and quote a value from the graph where it helps."
+          ],
+          "answer": "In stage A the line curves upwards and gets steeper, so the water taxi is accelerating. In stage B the line is straight and sloping, so it moves at a constant speed. In stage C the line gets less steep, so it is decelerating. In stage D the line is horizontal at 180 m, so it is at rest.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A: steeper curve, accelerating; B: straight sloping line, constant speed; C: less steep, decelerating; D: horizontal, at rest",
+            "requires": [
+              "steeper, so the water taxi is accelerating",
+              "sloping, so it moves at a constant speed",
+              "less steep, so it is decelerating",
+              "so it is at rest"
+            ],
+            "forbids": [
+              "steeper, so the water taxi is decelerating",
+              "less steep, so it is accelerating"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-taxi-gradient",
+          "question": "Use the graph. Calculate the speed of the water taxi in stage B.",
+          "steps": [
+            "Stage B is straight, so its gradient is the speed. Its ends are at $(20\\ \\text{s}, 30\\ \\text{m})$ and $(60\\ \\text{s}, 150\\ \\text{m})$.",
+            "Change in distance: $150 - 30 = 120\\ \\text{m}$. Change in time: $60 - 20 = 40\\ \\text{s}$.",
+            "$v = \\frac{120}{40} = 3.0$, in m/s."
+          ],
+          "answer": "$v = 3.0\\ \\text{m/s}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(150 - 30)/(60 - 20)",
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Taking the end of stage B, $150$ m at $60$ s, and dividing to get $2.5\\ \\text{m/s}$. The taxi had already gone $30$ m by $20$ s, so subtract the start values first."
+        },
+        {
+          "type": "check",
+          "id": "check-taxi-average",
+          "prompt": "Use the graph. What is the water taxi's average speed for the whole $100$ s?",
+          "hint": "Average speed uses totals, read from the start and the end of the graph.",
+          "options": [
+            {
+              "text": "$1.8\\ \\text{m/s}$",
+              "correct": true
+            },
+            {
+              "text": "$3.0\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$2.25\\ \\text{m/s}$",
+              "correct": false
+            },
+            {
+              "text": "$0.56\\ \\text{m/s}$",
+              "correct": false
+            }
+          ],
+          "explain": "A total of $180$ m in a total of $100$ s gives $1.8\\ \\text{m/s}$. $3.0\\ \\text{m/s}$ is only the stage B speed. $2.25\\ \\text{m/s}$ leaves out the $20$ s at rest, which still counts, and $0.56$ is time divided by distance.",
+          "verify": {
+            "kind": "exact",
+            "truth": "180/100",
+            "unit": "m/s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-red-light-graph",
+          "prompt": "A cyclist rides at a steady speed, then waits at a red light. Which describes her distance–time graph?",
+          "hint": "On this graph, what does the height of the line measure, and what happens to it while she waits?",
+          "options": [
+            {
+              "text": "a straight line sloping upwards, then a horizontal line",
+              "correct": true
+            },
+            {
+              "text": "a horizontal line, then a line along the time axis",
+              "correct": false
+            },
+            {
+              "text": "a straight line sloping upwards, then a line sloping back down to the time axis",
+              "correct": false
+            },
+            {
+              "text": "a curve getting steeper, then a horizontal line",
+              "correct": false
+            }
+          ],
+          "explain": "A steady speed gives a straight sloping line. While she waits, the distance she has ridden stays the same, so the line goes flat; it can't fall, because that distance never shrinks. A flat line then a line on the axis is her speed–time graph, and a steepening curve would mean speeding up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a straight line sloping upwards, then a horizontal line"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "A sketch needs labelled axes and the right shape, but no scale. When you plot, put time along the bottom, label each axis with quantity and unit (distance / m), fill at least half the grid, and draw a ruled line or smooth curve through the points."
+        }
+      ]
+    },
+    {
+      "id": "speed-time",
+      "heading": "Speed–time graphs and distance travelled",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A [[speed-time-graph|speed–time graph]] puts speed up the side. Now the height of the line, not its slope, tells you how fast the object is going."
+        },
+        {
+          "type": "text",
+          "text": "A horizontal line above the time axis means a constant speed. A line along the time axis means zero speed: at rest. A rising line means [[acceleration|accelerating]] and a falling line means decelerating."
+        },
+        {
+          "type": "mistake",
+          "text": "Treating a flat speed–time line as stopped. Flat means the speed isn't changing; the object has stopped only where the line sits on the time axis."
+        },
+        {
+          "type": "check",
+          "id": "check-van-parked",
+          "prompt": "From $60$ s to $100$ s, a delivery van's distance–time graph is a horizontal line at $300$ m. What is the area under its speed–time graph from $60$ s to $100$ s?",
+          "hint": "Use the distance–time graph to find the speed in this interval, then think about the shape under the speed–time line.",
+          "options": [
+            {
+              "text": "$0$ m",
+              "correct": true
+            },
+            {
+              "text": "$300$ m",
+              "correct": false
+            },
+            {
+              "text": "$12\\,000$ m",
+              "correct": false
+            },
+            {
+              "text": "$7.5$ m",
+              "correct": false
+            }
+          ],
+          "explain": "The distance stays at $300$ m, so the van is at rest: its speed–time line lies along the time axis and encloses no area. That matches the distance–time graph, where the distance moved in the interval is $300 - 300 = 0$ m. $300$ m is the total covered before the stop, $12\\,000$ m multiplies that height by $40$ s as if it were a speed, and $7.5$ m divides it by $40$ s.",
+          "verify": {
+            "kind": "exact",
+            "truth": "300 - 300",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Speed × time gives a distance. On this graph, speed × time is a height × a width, which is an area. So the area beneath the line equals the distance moved."
+        },
+        {
+          "type": "text",
+          "text": "At constant speed the shape under the line is a rectangle. At constant acceleration from rest (a straight line rising from zero) it is a triangle: $\\frac{1}{2} \\times \\text{time} \\times \\text{top speed}$. A stage that starts above zero speed gives a trapezium, which splits into a rectangle and a triangle."
+        },
+        {
+          "type": "figure",
+          "id": "P1-2-go-kart-speed-time",
+          "alt": "Graph of speed against time for a go-kart over 30 seconds. Horizontal axis: time / s, 0 to 30, gridlines every 1 s. Vertical axis: speed / (m/s), 0 to 10, gridlines every 0.5 m/s. From the origin the line climbs straight to 9 m/s at 6 s, runs flat at 9 m/s until 16 s, drops straight to 3 m/s at 22 s, then runs flat at 3 m/s until 30 s.",
+          "caption": "A go-kart speeds up, holds a steady speed, brakes, then runs steadily again."
+        },
+        {
+          "type": "example",
+          "id": "ex-kart-describe",
+          "question": "Use the go-kart's graph. Describe its motion from $0$ to $30$ s.",
+          "steps": [
+            "Split the graph into its four straight stages at $6$ s, $16$ s and $22$ s.",
+            "For each stage, say whether the line rises, falls or is flat, name the motion, and quote the speeds."
+          ],
+          "answer": "From $0$ to $6$ s the line rises, so the go-kart accelerates from rest to $9\\ \\text{m/s}$. From $6$ s to $16$ s the line is flat, so it moves at a constant $9\\ \\text{m/s}$. From $16$ s to $22$ s the line falls, so it decelerates to $3\\ \\text{m/s}$. From $22$ s to $30$ s the line is flat again, so it moves at a constant $3\\ \\text{m/s}$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "0-6 s accelerates from rest to 9 m/s; 6-16 s constant 9 m/s; 16-22 s decelerates to 3 m/s; 22-30 s constant 3 m/s",
+            "requires": [
+              "the line rises, so the go-kart accelerates",
+              "flat, so it moves at a constant",
+              "the line falls, so it decelerates",
+              [
+                "from rest"
+              ]
+            ],
+            "forbids": [
+              "the line rises, so the go-kart decelerates",
+              "the line falls, so it accelerates",
+              "is at rest"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-kart-first-16",
+          "question": "Use the go-kart's graph. Calculate how far the go-kart goes from $0$ to $16$ s.",
+          "steps": [
+            "Split the area from $0$ to $16$ s at $6$ s: a triangle, then a rectangle.",
+            "Triangle (constant acceleration from rest): $\\frac{1}{2} \\times 6 \\times 9 = 27\\ \\text{m}$.",
+            "Rectangle (constant speed): $(16 - 6) \\times 9 = 90\\ \\text{m}$.",
+            "Add the parts: $27 + 90 = 117$, in m."
+          ],
+          "answer": "$s = 117\\ \\text{m}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "Rational(1, 2)*6*9 + (16 - 6)*9",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Working out $16 \\times 9 = 144$ m, as if the go-kart did $9\\ \\text{m/s}$ from the start. While it speeds up from rest, the area is only half of a rectangle."
+        },
+        {
+          "type": "check",
+          "id": "check-kart-braking-distance",
+          "prompt": "Use the go-kart's graph. How far does it travel while it slows down, between $16$ s and $22$ s?",
+          "hint": "Split the area under the sloping line into a rectangle and a triangle.",
+          "options": [
+            {
+              "text": "$36\\ \\text{m}$",
+              "correct": true
+            },
+            {
+              "text": "$54\\ \\text{m}$",
+              "correct": false
+            },
+            {
+              "text": "$18\\ \\text{m}$",
+              "correct": false
+            },
+            {
+              "text": "$27\\ \\text{m}$",
+              "correct": false
+            }
+          ],
+          "explain": "The rectangle under $3\\ \\text{m/s}$ is $6 \\times 3 = 18$ m and the triangle above it is $\\frac{1}{2} \\times 6 \\times 6 = 18$ m, so $36$ m in all. $18$ m counts only one part, $54$ m assumes $9\\ \\text{m/s}$ throughout, and $27$ m draws the triangle down to zero speed.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(22 - 16)*3 + Rational(1, 2)*(22 - 16)*(9 - 3)",
+            "unit": "m"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sledge-final-speed",
+          "prompt": "A sledge starts from rest at the top of a snowy slope and speeds up at a steady rate. In the first $5.0$ s it slides $40$ m. What is its speed at $5.0$ s, in m/s? Give 2 significant figures.",
+          "hint": "Sketch its speed–time graph, then write the area under it using the unknown speed as the height.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "The graph is a triangle with base $5.0$ s and height $v$, so $\\frac{1}{2} \\times 5.0 \\times v = 40$ and $v = \\frac{2 \\times 40}{5.0} = 16\\ \\text{m/s}$. Dividing $40$ by $5.0$ gives $8.0\\ \\text{m/s}$: that is the average speed, only half the final speed when it starts from rest.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2*40/5.0",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "acceleration",
+      "heading": "Velocity and acceleration",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Speed tells you how fast. [[velocity|Velocity]] adds the direction too, so it is a [[vector|vector]], while speed is a [[scalar|scalar]] ({{lesson:P1.1}})."
+        },
+        {
+          "type": "definition",
+          "term": "velocity",
+          "statement": "Speed in a stated direction.",
+          "plain": "How fast, plus which way."
+        },
+        {
+          "type": "check",
+          "id": "check-toy-train-velocity",
+          "prompt": "A toy train runs round a circular track, covering the same distance every second. Which statement is correct?",
+          "hint": "Think about what happens to its direction as it goes round.",
+          "options": [
+            {
+              "text": "its speed stays the same, but its velocity keeps changing",
+              "correct": true
+            },
+            {
+              "text": "its speed and its velocity both stay the same",
+              "correct": false
+            },
+            {
+              "text": "its velocity stays the same, but its speed keeps changing",
+              "correct": false
+            },
+            {
+              "text": "its speed and its velocity both keep changing",
+              "correct": false
+            }
+          ],
+          "explain": "Equal distances each second mean a constant speed. Its direction keeps turning, and velocity includes direction, so the velocity changes. Treating velocity as another word for speed gives \"both stay the same\".",
+          "verify": {
+            "kind": "choice",
+            "truth": "its speed stays the same, but its velocity keeps changing"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "acceleration",
+          "statement": "How much the velocity changes per unit time.",
+          "plain": "The velocity gained, or lost, in each second."
+        },
+        {
+          "type": "formula",
+          "tex": "a = \\frac{\\Delta v}{\\Delta t}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "$\\Delta v$ is the change in velocity, worked out as final minus initial, and $\\Delta t$ is the time the change takes. The unit is $\\text{m/s}^2$: an acceleration of $2\\ \\text{m/s}^2$ adds $2\\ \\text{m/s}$ to the velocity every second."
+        },
+        {
+          "type": "example",
+          "id": "ex-cheetah-accel",
+          "question": "A cheetah starts from rest and reaches $24\\ \\text{m/s}$ in $3.0$ s. Calculate its acceleration, assuming it is constant.",
+          "steps": [
+            "From rest means the initial velocity is $0$, so $\\Delta v = 24 - 0 = 24\\ \\text{m/s}$.",
+            "Write the equation: $a = \\frac{\\Delta v}{\\Delta t}$.",
+            "Substitute: $a = \\frac{24}{3.0} = 8.0$, in $\\text{m/s}^2$.",
+            "So the cheetah gains $8.0\\ \\text{m/s}$ of speed in each second."
+          ],
+          "answer": "$a = 8.0\\ \\text{m/s}^2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(24 - 0)/3.0",
+            "unit": "m/s^2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "If the object moves along a straight line, the acceleration equals the slope ([[gradient|gradient]]) of a straight section of its speed–time graph."
+        },
+        {
+          "type": "text",
+          "text": "When an object slows down, its final speed is smaller than its initial speed. Counting its direction of motion as positive, $\\Delta v$ is then negative, and so is $a$. That is why a deceleration is a negative acceleration: slowing at $3\\ \\text{m/s}^2$ means $a = -3\\ \\text{m/s}^2$."
+        },
+        {
+          "type": "example",
+          "id": "ex-kart-braking-accel",
+          "question": "Use the go-kart's speed–time graph. Taking its direction of motion as positive, calculate its acceleration between $16$ s and $22$ s.",
+          "steps": [
+            "The line is straight here, so the acceleration is its gradient.",
+            "$\\Delta v = 3 - 9 = -6\\ \\text{m/s}$ (final minus initial) and $\\Delta t = 22 - 16 = 6\\ \\text{s}$.",
+            "$a = \\frac{-6}{6} = -1.0$, in $\\text{m/s}^2$.",
+            "The minus sign shows the go-kart is decelerating, at $1.0\\ \\text{m/s}^2$."
+          ],
+          "answer": "$a = -1.0\\ \\text{m/s}^2$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(3 - 9)/(22 - 16)",
+            "unit": "m/s^2",
+            "signed": true
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Subtracting the other way round, initial minus final. That flips the sign, so a braking go-kart seems to speed up."
+        },
+        {
+          "type": "check",
+          "id": "check-kart-first-accel",
+          "prompt": "Use the go-kart's graph. What is its acceleration during the first $6$ s, in $\\text{m/s}^2$? Give 2 significant figures.",
+          "hint": "Find the gradient of the first straight section.",
+          "answer": {
+            "value": 1.5,
+            "tolerance": 0
+          },
+          "explain": "$a = \\frac{9 - 0}{6 - 0} = 1.5\\ \\text{m/s}^2$. Dividing $6$ by $9$ gives $0.67$, which puts time over speed.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(9 - 0)/(6 - 0)",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-motorbike-stop",
+          "prompt": "A motorbike moving at $12\\ \\text{m/s}$ decelerates at $1.6\\ \\text{m/s}^2$ until it stops. Taking its direction of motion as positive, how long does it take to stop?",
+          "hint": "Rearrange $a = \\frac{\\Delta v}{\\Delta t}$ for $\\Delta t$, and give each quantity its sign.",
+          "options": [
+            {
+              "text": "$7.5\\ \\text{s}$",
+              "correct": true
+            },
+            {
+              "text": "$19.2\\ \\text{s}$",
+              "correct": false
+            },
+            {
+              "text": "$0.13\\ \\text{s}$",
+              "correct": false
+            }
+          ],
+          "explain": "$\\Delta v = 0 - 12 = -12\\ \\text{m/s}$ and $a = -1.6\\ \\text{m/s}^2$, so $\\Delta t = \\frac{-12}{-1.6} = 7.5\\ \\text{s}$. Both signs are negative, so the time comes out positive. $19.2$ multiplies instead of dividing, and $0.13$ divides the wrong way up.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(0 - 12)/(-1.6)",
+            "unit": "s"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The shape also shows whether the acceleration is steady. A straight sloping line has one gradient, so the acceleration is constant. A curve's gradient changes, so the acceleration is changing."
+        },
+        {
+          "type": "text",
+          "text": "In a table of speeds taken at equal time intervals, equal rises (or falls) in speed mean a constant acceleration. Rises that grow or shrink mean a changing acceleration."
+        },
+        {
+          "type": "check",
+          "id": "check-cars-changing",
+          "prompt": "A trolley's speed is measured once a second: $9.0$, $7.0$, $5.0$ and $3.0\\ \\text{m/s}$. A student says its acceleration is changing, because its speed changes every second. Which reply is correct?",
+          "hint": "Find how much the speed changes in each second, then compare those changes.",
+          "options": [
+            {
+              "text": "she is wrong: the speed drops by the same amount each second, so the acceleration is constant",
+              "correct": true
+            },
+            {
+              "text": "she is right: a speed that changes every second means a changing acceleration",
+              "correct": false
+            },
+            {
+              "text": "she is wrong: the speed is falling, so the trolley has no acceleration at all",
+              "correct": false
+            },
+            {
+              "text": "she is right: the speed is falling, so its acceleration is getting smaller",
+              "correct": false
+            }
+          ],
+          "explain": "The speed falls by $2.0\\ \\text{m/s}$ every second, so the acceleration is constant at $-2.0\\ \\text{m/s}^2$, a steady deceleration. A changing speed only shows there is an acceleration; the acceleration itself changes only when the change per second changes, as in $1, 2, 4, 8\\ \\text{m/s}$. Slowing down is a negative acceleration, not zero, and equal falls in speed do not make it smaller.",
+          "verify": {
+            "kind": "choice",
+            "truth": "she is wrong: the speed drops by the same amount each second, so the acceleration is constant"
+          }
+        }
+      ]
+    },
+    {
+      "id": "free-fall",
+      "heading": "The acceleration of free fall",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Drop an object near the ground and, if air resistance is small enough to ignore, its velocity grows by the same amount every second. That steady rate is the acceleration of free fall, $g$. It is the same for a light object as for a heavy one."
+        },
+        {
+          "type": "result",
+          "statement": "For an object falling freely close to the Earth's surface, $g$ is roughly constant, at about $9.8\\ \\text{m/s}^2$.",
+          "why": "A fall of a few metres, or even a few kilometres, barely changes the distance from the Earth's centre (about 6400 km), so the pull hardly changes."
+        },
+        {
+          "type": "text",
+          "text": "In {{lesson:P1.3}} the same number appears as the gravitational field strength, $9.8\\ \\text{N/kg}$."
+        },
+        {
+          "type": "check",
+          "id": "check-karabiner-fall",
+          "prompt": "A climber drops a karabiner from a ledge. Air resistance is small enough to ignore. Just before it lands, it is moving at $7.0\\ \\text{m/s}$. How long did it fall for, in s? Use $g = 9.8\\ \\text{m/s}^2$ and give 2 significant figures.",
+          "hint": "It started from rest. Rearrange $a = \\frac{\\Delta v}{\\Delta t}$ for the time.",
+          "answer": {
+            "value": 0.71,
+            "tolerance": 0
+          },
+          "explain": "$\\Delta t = \\frac{\\Delta v}{g} = \\frac{7.0}{9.8} = 0.714 \\approx 0.71\\ \\text{s}$. Multiplying instead gives $69$, far too long for a fall that ends at only $7.0\\ \\text{m/s}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7.0/9.8",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "v = \\frac{s}{t} \\quad (v \\text{ speed},\\ s \\text{ distance travelled},\\ t \\text{ time taken})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{average speed} = \\frac{s_\\text{total}}{t_\\text{total}} \\quad (\\text{all the distance travelled over all the time taken, stops included})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Speed is the distance moved per unit time. An object whose speed is increasing is accelerating; one whose speed is decreasing is decelerating."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Distance–time graph: the gradient of a straight section is the speed. Flat line: stationary. Straight slope: steady speed. Steepening curve: accelerating. Flattening curve: decelerating."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Speed–time graph: the area under the line is the distance moved (a rectangle for a steady speed, a triangle for constant acceleration from rest). Line on the time axis: stationary. Flat line above it: steady speed. Rising line: accelerating. Falling line: decelerating."
+        },
+        {
+          "type": "formula",
+          "tex": "a = \\frac{\\Delta v}{\\Delta t} \\quad (a \\text{ acceleration},\\ \\Delta v = \\text{final velocity} - \\text{initial velocity},\\ \\Delta t \\text{ time taken})",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Velocity: speed in a given direction. Acceleration: how much the velocity changes per unit time, in $\\text{m/s}^2$; counting the way it moves as positive, slowing down (deceleration) gives a negative acceleration. For straight-line motion the slope of a speed–time graph equals the acceleration: constant where the line is straight, changing where it curves."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Acceleration of free fall: close to the Earth's surface, $g$ is roughly constant, about $9.8\\ \\text{m/s}^2$."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Averaging the speeds of the stages of a trip. Average speed is the total distance divided by the total time, and the time spent stopped counts.",
+    "Mixing units, such as km divided by minutes, and labelling the result m/s. Change to metres and seconds before dividing, and always write the unit.",
+    "Giving the gradient of one straight section as the average speed for a whole trip. That gradient is the speed for that section only.",
+    "Using speed × time for a stage of steady acceleration from rest. The area under that straight line is a triangle, so halve the rectangle.",
+    "Extended: dropping the minus sign when an object slows down. Take the direction of motion as positive and $\\Delta v$ as final velocity minus initial velocity."
+  ],
+  "examTips": [
+    "\"Define\" speed in words: the distance travelled per unit time. If you write $v = \\frac{s}{t}$ instead, say what each letter stands for.",
+    "\"Calculate\": write the equation, substitute values in metres and seconds, then give the answer with its unit.",
+    "\"Describe\" motion from a graph: name each stage (at rest, constant speed, accelerating, decelerating) and quote values read from the graph, such as the speed and the times the stage starts and ends.",
+    "\"Determine\" how far an object went from a speed–time graph: show each shape you split the area into, with its area, then add them."
+  ],
+  "readingMinutes": 30
+}

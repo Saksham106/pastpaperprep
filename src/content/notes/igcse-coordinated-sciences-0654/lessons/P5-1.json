@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P5.1",
+  "slug": "the-nucleus",
+  "title": "The nucleus",
+  "level": "Core",
+  "topic": 36,
+  "summary": "An [[atom|atom]]'s [[nucleus-atom|nucleus]] is built from [[proton|protons]] and [[neutron|neutrons]], together called [[nucleon|nucleons]], and its [[electron|electrons]] move outside it. Two counts describe a nucleus: the [[proton-number|proton number]] $Z$ and the [[mass-number|nucleon number]] $A$, so it holds $A - Z$ neutrons. One [[element|element]] can have several [[isotope|isotopes]], and some are radioactive. Extended adds the charge on a nucleus, [[nuclear-fission|fission]] and [[nuclear-fusion|fusion]].",
+  "goals": [
+    {
+      "text": "Describe the particles in a nucleus, and give the relative charge of each particle in an atom.",
+      "bullets": [
+        "P5.1-1",
+        "P5.1-2"
+      ]
+    },
+    {
+      "text": "Define proton number $Z$ and nucleon number $A$, and calculate how many neutrons a nucleus holds.",
+      "bullets": [
+        "P5.1-3"
+      ]
+    },
+    {
+      "text": "Read [[nuclide-notation|nuclide notation]] $^{A}_{Z}\\text{X}$, and write it from a count of protons and neutrons.",
+      "bullets": [
+        "P5.1-4"
+      ]
+    },
+    {
+      "text": "State that one element can have several isotopes, and that only some isotopes are radioactive.",
+      "bullets": [
+        "P5.1-5"
+      ]
+    },
+    {
+      "text": "Give the relative charge on a nucleus from its proton number.",
+      "bullets": [
+        "P5.1-6"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Describe nuclear fission as splitting a nucleus and nuclear fusion as joining nuclei.",
+      "bullets": [
+        "P5.1-7"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.2",
+    "C2.3",
+    "P1.6.3",
+    "P4.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "protons neutrons and electrons charges",
+    "atomic number and mass number",
+    "how many neutrons in a nucleus",
+    "nuclide notation A Z X",
+    "radioactive isotopes",
+    "difference between fission and fusion"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-nucleon-from-electrons",
+      "prompt": "A neutral atom has 15 electrons and 16 neutrons. What is its nucleon number?",
+      "hint": "First use the fact that the atom is neutral to find one more count.",
+      "answer": {
+        "value": 31,
+        "tolerance": 0
+      },
+      "explain": "A neutral atom has as many protons as electrons, so it has 15 protons. Its nucleon number counts protons and neutrons: $15 + 16 = 31$. Revise it in {{lesson:C2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "15 + 16",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-foil-repelled",
+      "prompt": "A rubbed plastic ruler is negatively charged. It pushes a tiny charged scrap of foil away from it. What charge is on the foil?",
+      "hint": "Decide whether the force is an attraction or a repulsion, then use the rule for charges.",
+      "options": [
+        {
+          "text": "negative",
+          "correct": true
+        },
+        {
+          "text": "positive",
+          "correct": false
+        },
+        {
+          "text": "no charge",
+          "correct": false
+        }
+      ],
+      "explain": "Only charges of the same sign repel, so the foil is negative. A positive scrap, or an uncharged one, would be pulled towards the ruler instead. Revise it in {{lesson:P4.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "negative"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "inside",
+      "heading": "What a nucleus is made of",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every [[atom|atom]] has a tiny [[nucleus-atom|nucleus]] at its centre, and its [[electron|electrons]] move around outside it. Chemistry drew this same atom in {{lesson:C2.2}}. Physics now looks inside the nucleus."
+        },
+        {
+          "type": "text",
+          "text": "A nucleus contains two kinds of particle: [[proton|protons]] and [[neutron|neutrons]]. They are packed tightly together. Electrons are never part of the nucleus."
+        },
+        {
+          "type": "definition",
+          "term": "nucleon",
+          "statement": "A [[nucleon|nucleon]] is either of the two particles that make up a nucleus, a proton or a neutron.",
+          "plain": "One word that covers protons and neutrons together."
+        },
+        {
+          "type": "text",
+          "text": "Physicists compare the [[electric-charge|charges]] of these particles on a scale where the proton's charge is $+1$. Electrons carry a charge equal in size but opposite in sign. A neutron is uncharged."
+        },
+        {
+          "type": "result",
+          "statement": "A proton has relative charge $+1$, a neutron $0$ and an electron $-1$.",
+          "why": "These are relative values: each one compares a particle's charge with the proton's."
+        },
+        {
+          "type": "text",
+          "text": "In the nucleus, only the protons are charged, so every nucleus is positive."
+        },
+        {
+          "type": "example",
+          "id": "ex-helium-claim",
+          "question": "A student writes: \"A helium-4 nucleus is made of 2 protons, 2 neutrons and 2 electrons.\" Explain what is wrong with this, and state the relative charge of each kind of particle the student names.",
+          "steps": [
+            "Check each particle against what a nucleus can contain: only protons and neutrons.",
+            "The electrons are the error. Say where they really are.",
+            "Give the three relative charges, one per particle."
+          ],
+          "answer": "The electrons are not part of the nucleus: they move around outside it. The helium-4 nucleus is made of 2 protons and 2 neutrons only, so it has 4 nucleons. Their relative charges are $+1$ for the proton, $0$ for the neutron and $-1$ for the electron.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "electrons are outside the nucleus; nucleus is 2 protons and 2 neutrons; proton +1, neutron 0, electron -1",
+            "requires": [
+              [
+                "not part of the nucleus",
+                "outside"
+              ],
+              "2 protons and 2 neutrons",
+              "+1 for the proton",
+              "0 for the neutron",
+              "-1 for the electron"
+            ],
+            "forbids": [
+              "electrons in the nucleus",
+              "-1 for the neutron"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-charge-unchanged",
+          "prompt": "Which change to a nucleus would leave its overall charge the same?",
+          "hint": "Go through the options and ask what charge each particle added or removed carries.",
+          "options": [
+            {
+              "text": "adding one neutron",
+              "correct": true
+            },
+            {
+              "text": "adding one proton",
+              "correct": false
+            },
+            {
+              "text": "removing one proton",
+              "correct": false
+            },
+            {
+              "text": "swapping one neutron for one proton",
+              "correct": false
+            }
+          ],
+          "explain": "A neutron's relative charge is $0$, so adding one changes the mass but not the charge. Each of the other changes adds or removes a $+1$ proton. The swap is tempting because the number of nucleons stays the same, but the charge still rises by $+1$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "adding one neutron"
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "heading": "Proton number, nucleon number and nuclide notation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two whole numbers describe a nucleus. Both are counts of particles, so neither has a unit."
+        },
+        {
+          "type": "definition",
+          "term": "proton number",
+          "statement": "The [[proton-number|proton number]] (atomic number) $Z$ is how many protons a nucleus contains.",
+          "plain": "It tells you which element the atom belongs to."
+        },
+        {
+          "type": "definition",
+          "term": "nucleon number",
+          "statement": "The [[mass-number|nucleon number]] (mass number) $A$ is how many nucleons a nucleus contains: its protons and neutrons added together.",
+          "plain": "It counts everything in the nucleus."
+        },
+        {
+          "type": "text",
+          "text": "All nuclei of one element share the same $Z$. Every oxygen nucleus has 8 protons, and a nucleus with 9 protons is fluorine instead."
+        },
+        {
+          "type": "text",
+          "text": "$A$ counts protons and neutrons together, and $Z$ counts the protons alone. Take $Z$ away from $A$ and the neutrons are what remain."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{number of neutrons} = A - Z",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "[[nuclide-notation|Nuclide notation]] writes both counts beside the element's symbol X. The nucleon number goes at the top left and the proton number at the bottom left."
+        },
+        {
+          "type": "formula",
+          "tex": "^{A}_{Z}\\text{X}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-iodine-131",
+          "question": "Hospitals use the nuclide $^{131}_{53}\\text{I}$, a form of iodine. Determine the numbers of protons, neutrons and electrons in one neutral atom of it.",
+          "steps": [
+            "Let $p$, $n$ and $e$ stand for the numbers of protons, neutrons and electrons.",
+            "The bottom number is the proton number, so $p = 53$.",
+            "The top number is the nucleon number, $A = 131$. Take away the protons: $n = 131 - 53 = 78$.",
+            "Nuclide notation says nothing about electrons. In a neutral atom their $-1$ charges must cancel the 53 protons' $+1$ charges, so $e = 53$.",
+            "Check: $53 + 78 = 131$ nucleons, matching the top number."
+          ],
+          "answer": "$p = 53, \\; n = 78, \\; e = 53$",
+          "video": null,
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'p': 53, 'n': 131 - 53, 'e': 53}"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-tin-notation",
+          "question": "A tin nucleus (symbol Sn) holds 50 protons and 70 neutrons. A student writes it as $^{70}_{50}\\text{Sn}$. Explain the student's error, then find the correct $A$ and $Z$ and write the correct nuclide notation.",
+          "steps": [
+            "The bottom number, 50, is the proton count, so $Z = 50$ is right.",
+            "The top number must count every nucleon, but 70 counts only the neutrons. That is the error.",
+            "Add protons and neutrons: $A = 50 + 70 = 120$.",
+            "Place $A$ above and $Z$ below, both to the left of Sn."
+          ],
+          "answer": "The student put the neutron count on top, but the top number is the nucleon number, which counts protons and neutrons together. So $A = 50 + 70 = 120$ and $Z = 50$, and the notation is $^{120}_{50}\\text{Sn}$ (tin-120).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "top number is the nucleon number, not the neutron count; A = 120, Z = 50; 120 over 50 Sn",
+            "requires": [
+              [
+                "neutron count on top",
+                "only the neutrons"
+              ],
+              "nucleon number",
+              "A = 50 + 70 = 120",
+              "Z = 50",
+              "$^{120}_{50}\\text{Sn}$"
+            ],
+            "forbids": [
+              "$^{70}_{50}\\text{Sn}$ is correct",
+              "A = 70"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A nucleus can't have fewer nucleons than protons, so in nuclide notation the top number is never smaller than the bottom one. That is a quick check on any notation you write."
+        },
+        {
+          "type": "check",
+          "id": "check-silver-excess",
+          "prompt": "A nucleus of $^{107}_{47}\\text{Ag}$ holds more neutrons than protons. How many more?",
+          "hint": "Find each count from the notation first, then compare them.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0
+          },
+          "explain": "Protons $= Z = 47$ and neutrons $= A - Z = 107 - 47 = 60$, so there are $60 - 47 = 13$ more neutrons than protons. Answering 60 stops at the neutron count: the question compares it with the 47 protons, so take them away once more.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(107 - 47) - 47",
+            "dp": 0
+          }
+        },
+        {
+          "type": "figure",
+          "id": "P5-1-nucleus-count",
+          "alt": "One nucleus drawn as a tight cluster of eleven circles: five shaded circles are protons and six open circles are neutrons. A key beside it shows a shaded circle for a proton and an open circle for a neutron.",
+          "caption": "A nucleus drawn as its particles. Use the key to tell them apart."
+        },
+        {
+          "type": "check",
+          "id": "check-count-figure",
+          "prompt": "Count the particles in the nucleus in the figure. Which values of $A$ and $Z$ describe it?",
+          "hint": "Count each kind of circle separately, then match each count to what $A$ and $Z$ measure.",
+          "options": [
+            {
+              "text": "$A = 11, \\; Z = 5$",
+              "correct": true
+            },
+            {
+              "text": "$A = 6, \\; Z = 5$",
+              "correct": false
+            },
+            {
+              "text": "$A = 5, \\; Z = 11$",
+              "correct": false
+            },
+            {
+              "text": "$A = 11, \\; Z = 6$",
+              "correct": false
+            }
+          ],
+          "explain": "There are 5 shaded circles, so $Z = 5$ (this is boron). $A$ counts all $5 + 6 = 11$ nucleons. $A = 6$ comes from counting only the neutrons, and $Z = 6$ from taking the open circles as protons.",
+          "verify": {
+            "kind": "assignments",
+            "truth": "{'A': 5 + 6, 'Z': 5}"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proton-from-a",
+          "prompt": "A nucleus has a nucleon number of 81 and contains 46 neutrons. What is its proton number?",
+          "hint": "Start from what the nucleon number counts, then work backwards.",
+          "answer": {
+            "value": 35,
+            "tolerance": 0
+          },
+          "explain": "The nucleons are protons plus neutrons, so $Z = 81 - 46 = 35$ (this element is bromine). Adding the numbers instead gives 127, which is more particles than the nucleus has.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "81 - 46",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "level": "Extended",
+          "text": "Each proton carries $+1$ and each neutron $0$, so the charge on a nucleus comes from its protons alone. A nucleus whose proton number is $Z$ has a relative charge of $+Z$, whatever its neutron count."
+        },
+        {
+          "type": "check",
+          "id": "check-charge-to-neutrons",
+          "level": "Extended",
+          "prompt": "A nucleus has a relative charge of $+29$ and a nucleon number of 63. How many neutrons does it contain?",
+          "hint": "Use the charge to find one of the two counts first.",
+          "answer": {
+            "value": 34,
+            "tolerance": 0
+          },
+          "explain": "Only protons are charged, so a charge of $+29$ means $Z = 29$ (copper). Neutrons $= 63 - 29 = 34$. Reading the charge as the neutron count would give 29, the number of protons.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "63 - 29",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "isotopes",
+      "heading": "Isotopes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two atoms of one element must share a proton number, but they need not share a neutron number. Atoms of one element with different neutron numbers are its [[isotope|isotopes]], which chemistry met in {{lesson:C2.3}}."
+        },
+        {
+          "type": "text",
+          "text": "Many elements have two or more isotopes. You name an isotope by its element and nucleon number: carbon-12 and carbon-14 are both carbon, with 6 and 8 neutrons."
+        },
+        {
+          "type": "text",
+          "text": "Isotopes of one element are not all alike. Some have an unstable nucleus that gives out radiation: they are [[radioactivity|radioactive]]. Carbon-14 and iodine-131 are radioactive, while carbon-12 is not. {{lesson:P5.2.1}} looks at the radiation itself."
+        },
+        {
+          "type": "example",
+          "id": "ex-isotope-table",
+          "question": "A table describes three nuclei. Q: 6 protons, 8 neutrons, radioactive. R: 7 protons, 7 neutrons, not radioactive. T: 6 protons, 6 neutrons, not radioactive. (a) Which two nuclei are isotopes of the same element? Explain your choice. (b) A student says: \"Q is radioactive, so T must be radioactive too, because they are the same element.\" Explain why the student is wrong.",
+          "steps": [
+            "(a) Compare the proton numbers first: the same element means the same number of protons.",
+            "Q and T both have 6 protons, but different neutron numbers.",
+            "R has the same nucleon number as Q ($7 + 7 = 14 = 6 + 8$), but a different proton number, so it is another element.",
+            "(b) Being the same element does not make two isotopes alike in the nucleus. Read T's row of the table."
+          ],
+          "answer": "(a) Q and T are isotopes. Both contain 6 protons, which makes them one element, but they have different numbers of neutrons (8 and 6). R has 7 protons, so it is a different element, even though its nucleon number of 14 matches Q's. (b) Only some isotopes of an element are radioactive. The table shows T is not radioactive, although Q is, so sharing an element does not mean sharing radioactivity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Q and T: same 6 protons, different neutrons; R different element (7 protons); only some isotopes radioactive, T is not",
+            "requires": [
+              "Q and T are isotopes",
+              "6 protons",
+              [
+                "different numbers of neutrons",
+                "different number of neutrons"
+              ],
+              [
+                "different element",
+                "another element"
+              ],
+              "only some isotopes",
+              "T is not radioactive"
+            ],
+            "forbids": [
+              "different numbers of protons",
+              "R and Q are isotopes",
+              "all isotopes are radioactive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-isotope-of-p",
+          "prompt": "Nucleus P has 19 protons and 20 neutrons. Which of these nuclei is a different isotope of the same element as P?",
+          "hint": "Decide which count must match P's and which must not.",
+          "options": [
+            {
+              "text": "19 protons and 22 neutrons",
+              "correct": true
+            },
+            {
+              "text": "20 protons and 20 neutrons",
+              "correct": false
+            },
+            {
+              "text": "20 protons and 19 neutrons",
+              "correct": false
+            },
+            {
+              "text": "19 protons and 20 neutrons",
+              "correct": false
+            }
+          ],
+          "explain": "An isotope of P's element must also have 19 protons, with a different neutron count, so 19 protons and 22 neutrons. Matching the 20 neutrons but not the protons gives a different element. The last option is identical to P, so it is the same isotope, not a different one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "19 protons and 22 neutrons"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sodium-isotopes",
+          "prompt": "Sodium-23 is not radioactive, but sodium-22 and sodium-24 are. Which statement about the nuclei of sodium-22 and sodium-24 is correct?",
+          "hint": "Work out which count two isotopes of one element must share, then compare their nucleon numbers.",
+          "options": [
+            {
+              "text": "sodium-24 has two more neutrons than sodium-22",
+              "correct": true
+            },
+            {
+              "text": "sodium-24 has two more protons than sodium-22",
+              "correct": false
+            },
+            {
+              "text": "they have equal numbers of neutrons",
+              "correct": false
+            },
+            {
+              "text": "sodium-24 has 24 neutrons",
+              "correct": false
+            }
+          ],
+          "explain": "Both are sodium, so both nuclei hold the same number of protons. Their nucleon numbers differ by $24 - 22 = 2$, so the two extra nucleons must be neutrons. Two extra protons would make sodium-24 a different element, and 24 is its nucleon number, not its neutron count. Being radioactive does not change the proton count.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sodium-24 has two more neutrons than sodium-22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fission-fusion",
+      "heading": "Nuclear fission and nuclear fusion",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nuclei can also change into different nuclei. Two such changes release very large amounts of energy: breaking a big nucleus apart, and merging small ones."
+        },
+        {
+          "type": "definition",
+          "term": "nuclear fission",
+          "statement": "In [[nuclear-fission|nuclear fission]], one large nucleus breaks apart into two smaller nuclei.",
+          "plain": "Splitting: one big nucleus becomes two."
+        },
+        {
+          "type": "text",
+          "text": "In a nuclear reactor, a uranium-235 nucleus captures a neutron, then splits. The energy released heats water to make steam for the turbines, as in {{lesson:P1.6.3}}."
+        },
+        {
+          "type": "definition",
+          "term": "nuclear fusion",
+          "statement": "In [[nuclear-fusion|nuclear fusion]], light nuclei combine into a single heavier nucleus.",
+          "plain": "Joining: small nuclei become one bigger nucleus."
+        },
+        {
+          "type": "text",
+          "text": "Fusion powers the stars. In the Sun, hydrogen nuclei combine to form helium. Both processes change nuclei, not electrons, so neither is a chemical reaction like burning."
+        },
+        {
+          "type": "figure",
+          "id": "P5-1-fission-fusion",
+          "alt": "Two panels side by side. Left panel, nuclear fission: one large nucleus, then an arrow labelled energy released, then two smaller nuclei. Right panel, nuclear fusion: two small nuclei, then an arrow labelled energy released, then one larger nucleus.",
+          "caption": "Fission: one large nucleus becomes two smaller ones. Fusion: small nuclei merge into one. Energy is released in both."
+        },
+        {
+          "type": "example",
+          "id": "ex-star-fusion",
+          "question": "In some large, old stars, three helium-4 nuclei join to form one carbon-12 nucleus. (a) Name this process. (b) Describe how it differs from the process in a nuclear reactor.",
+          "steps": [
+            "(a) Look at the number of nuclei before and after: three become one.",
+            "Nuclei that join make one larger nucleus, which is fusion.",
+            "(b) A reactor splits uranium nuclei, so describe fission the same way: what goes in and what comes out."
+          ],
+          "answer": "(a) It is nuclear fusion: smaller nuclei merge into a single larger nucleus. (b) A nuclear reactor uses nuclear fission, in which a large nucleus such as uranium-235 splits into two smaller nuclei. So fusion joins nuclei together, while fission splits one apart.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) fusion, light nuclei merging; (b) the reactor uses fission, a big nucleus breaking in two",
+            "requires": [
+              "it is nuclear fusion",
+              "merge into a single larger nucleus",
+              "uses nuclear fission",
+              "splits into two smaller nuclei"
+            ],
+            "forbids": [
+              "it is nuclear fission",
+              "uses nuclear fusion",
+              "fusion splits",
+              "fission joins"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-uranium-233",
+          "prompt": "In some reactors, a uranium-233 nucleus (92 protons) absorbs a neutron. It becomes two nuclei, with 37 and 55 protons, and a few free neutrons. Which process is this?",
+          "hint": "Compare how many nuclei there are before and after, and how big they are.",
+          "options": [
+            {
+              "text": "nuclear fission",
+              "correct": true
+            },
+            {
+              "text": "nuclear fusion",
+              "correct": false
+            },
+            {
+              "text": "burning",
+              "correct": false
+            }
+          ],
+          "explain": "One large nucleus has split into two smaller ones, so this is fission. Fusion would need small nuclei joining into one. It is not burning, which is a chemical reaction and leaves every nucleus unchanged.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nuclear fission"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-fuses",
+          "prompt": "Which of these nuclei would you expect to take part in nuclear fusion?",
+          "hint": "Think about the size of the nuclei that each process starts with.",
+          "options": [
+            {
+              "text": "helium-3",
+              "correct": true
+            },
+            {
+              "text": "uranium-235",
+              "correct": false
+            },
+            {
+              "text": "plutonium-239",
+              "correct": false
+            }
+          ],
+          "explain": "Fusion joins small, light nuclei, and helium-3 has only 3 nucleons. Uranium-235 and plutonium-239 are very large nuclei: they are the ones split in fission, so choosing them mixes up the two processes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "helium-3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A nucleus contains protons and neutrons, together called nucleons; electrons are outside the nucleus. Relative charges: proton $+1$, neutron $0$, electron $-1$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Proton number (atomic number) $Z$: how many protons a nucleus holds. Nucleon number (mass number) $A$: how many protons and neutrons it holds in total."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{number of neutrons} = A - Z \\quad (A = \\text{nucleon number},\\ Z = \\text{proton number})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In nuclide notation $^{A}_{Z}\\text{X}$, X is the element's symbol, the nucleon number $A$ is at the top left and the proton number $Z$ at the bottom left."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Isotopes are atoms of one element with equal proton numbers and unequal neutron numbers. Many elements have several isotopes, and some isotopes are radioactive."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "The relative charge on a nucleus equals $+Z$, where $Z$ is its proton number, because neutrons are uncharged."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Nuclear fission: one large nucleus breaks into two smaller nuclei. Nuclear fusion: light nuclei combine into one heavier nucleus. Both release energy."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing the neutron count as the top number in nuclide notation. The top number is the nucleon number, so add the protons and neutrons first.",
+    "Putting electrons inside the nucleus. Only protons and neutrons are in the nucleus; electrons move around it, outside.",
+    "Saying isotopes of an element have different numbers of protons. A different proton number means a different element; isotopes differ in their neutrons.",
+    "Assuming that if one isotope of an element is radioactive, the others must be too. Carbon-14 is radioactive but carbon-12 is not, so judge each isotope on its own.",
+    "Extended: Giving the nucleon number as the relative charge on a nucleus. Neutrons carry no charge, so the charge is $+Z$, the proton number.",
+    "Extended: Swapping fission and fusion. Fission splits a large nucleus into smaller ones; fusion joins small nuclei into a larger one."
+  ],
+  "examTips": [
+    "\"Define\" proton number or nucleon number: say exactly what is counted and where, such as \"the number of protons in the nucleus\". \"The number of particles\" is too vague.",
+    "\"Calculate\" the number of neutrons: write $A - Z$ with the two numbers put in, then the answer. It is a count, so it has no unit.",
+    "Extended: to \"describe\" fission or fusion, say what size the nuclei are and whether they split or join, for example \"one large nucleus breaks into two smaller ones\". Write about nuclei, not atoms or molecules."
+  ],
+  "readingMinutes": 22
+}

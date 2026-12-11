@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "PS1.3",
+  "slug": "measurements-observations-and-drawings",
+  "title": "Measurements, observations and drawings",
+  "level": "Core",
+  "topic": 38,
+  "summary": "Most Paper 5 and 6 marks start with a reading, a table entry or a drawing. Read each scale to the right [[precision|precision]], correct any [[zero-error|zero error]], take enough readings, record them in a clear table, and draw and measure specimens from photographs.",
+  "goals": [
+    {
+      "text": "Read analogue and digital instruments, and diagrams of them, to the right precision.",
+      "bullets": [
+        "PS1.3-1"
+      ]
+    },
+    {
+      "text": "Spot a zero error and correct your readings for it.",
+      "bullets": [
+        "PS1.3-2"
+      ]
+    },
+    {
+      "text": "Decide when you have enough readings and repeats, and check each one against what you expect.",
+      "bullets": [
+        "PS1.3-3"
+      ]
+    },
+    {
+      "text": "Record observations and measurements in a clear table, with units and the same precision down each column.",
+      "bullets": [
+        "PS1.3-4"
+      ]
+    },
+    {
+      "text": "Draw a specimen from a photograph, label it, and calculate a [[magnification|magnification]] or an actual size.",
+      "bullets": [
+        "PS1.3-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "B2.2",
+    "PS1.1",
+    "PS1.2"
+  ],
+  "papers": [
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "reading a scale to half a division",
+    "zero error correction",
+    "results table headings and units",
+    "recording observations in practicals",
+    "biological drawing rules",
+    "magnification of a drawing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-seed-drawing",
+      "prompt": "A seed is 0.8 cm long. A student's drawing of it is 48 mm long. What is the magnification of the drawing?",
+      "hint": "Put both lengths in the same unit before you divide.",
+      "options": [
+        {
+          "text": "$6$",
+          "correct": true
+        },
+        {
+          "text": "$60$",
+          "correct": false
+        },
+        {
+          "text": "$\\tfrac{1}{6}$",
+          "correct": false
+        }
+      ],
+      "explain": "0.8 cm is 8 mm, and $48 \\div 8 = 6$. Dividing 48 by 0.8 mixes millimetres with centimetres and gives 60; $8 \\div 48$ puts the real seed on top. Revise it in {{lesson:B2.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "48/(0.8*10)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-foam-shaking",
+      "prompt": "A student adds different numbers of drops of washing-up liquid to flasks of water, shakes each flask and measures the height of the foam. Which plan keeps the shaking the same in every test?",
+      "hint": "A controlled variable is set to one fixed value before any test starts.",
+      "options": [
+        {
+          "text": "shake each flask 20 times, then measure the foam",
+          "correct": true
+        },
+        {
+          "text": "shake each flask until the foam stops rising",
+          "correct": false
+        },
+        {
+          "text": "shake the flasks with more drops for longer",
+          "correct": false
+        }
+      ],
+      "explain": "Twenty shakes is fixed before she starts, so only the number of drops changes. Shaking until the foam stops rising lets the foam decide how long each flask is shaken, and shaking some flasks for longer changes a second variable. Revise it in {{lesson:PS1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "shake each flask 20 times, then measure the foam"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "readings",
+      "heading": "Reading scales and displays",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On an analogue instrument, such as a burette, a thermometer or a needle meter, you judge a level or pointer against marks. A digital one displays the value as a number. Paper 6 often prints diagrams of instruments; read them the same way."
+        },
+        {
+          "type": "text",
+          "text": "1. Find what one small division is worth: the difference between two numbered marks ÷ the number of spaces between them."
+        },
+        {
+          "type": "text",
+          "text": "2. Get your eye level with the reading. For a liquid, read the lowest point of the meniscus, the curved surface."
+        },
+        {
+          "type": "text",
+          "text": "3. Record to the nearest small division, or to the nearest half division where the spaces are wide enough or the question asks."
+        },
+        {
+          "type": "definition",
+          "term": "precision",
+          "statement": "How finely a quantity is measured: the smallest step an instrument can be read to. Repeat readings that agree closely are also called precise.",
+          "plain": "How fine-grained a reading is."
+        },
+        {
+          "type": "text",
+          "text": "Write each reading to the [[precision|precision]] of the instrument. Precision is not [[accuracy|accuracy]]: an unzeroed balance gives fine readings that are all wrong."
+        },
+        {
+          "type": "text",
+          "text": "Copy a digital display in full, final zeros included: 0.50 A, not 0.5 A. Hand-timed stop-watch readings are the exception: reaction time dwarfs the hundredths, so give the precision asked, often the nearest second."
+        },
+        {
+          "type": "figure",
+          "id": "PS1-3-burette-voltmeter",
+          "alt": "Two instruments. A is part of a burette, marked in cubic centimetres. Numbered marks at 23, 24 and 25 increase down the tube, with ten small divisions between them. The lowest point of the liquid surface lies halfway between the third and fourth small divisions below 24. B is an analogue voltmeter with a curved scale numbered 0 to 5 volts and five small divisions between numbers. Its needle points halfway between the second and third small divisions after 3.",
+          "caption": "A burette and a voltmeter, as Paper 6 might draw them."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-burette",
+          "question": "Read the volume shown on burette A in the figure.",
+          "steps": [
+            "A burette measures how much liquid has run out, so its numbers grow as you go down the tube.",
+            "From 24 to 25 is $1\\ \\text{cm}^3$ split into 10 spaces: $0.1\\ \\text{cm}^3$ per division.",
+            "The meniscus is 3.5 divisions below 24: $24 + 3.5 \\times 0.1 = 24.35\\ \\text{cm}^3$. Burettes are read to the nearest half division, $0.05\\ \\text{cm}^3$."
+          ],
+          "answer": "$\\text{volume reading} = 24.35\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "24 + 3.5*0.1",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-read-voltmeter",
+          "prompt": "Read voltmeter B in the figure, in V.",
+          "hint": "Find the value of one small space first, then count on from the nearest number.",
+          "answer": {
+            "value": 3.5,
+            "tolerance": 0.1
+          },
+          "explain": "Each small space is $1 \\div 5 = 0.2$ V, and the needle is midway between 3.4 and 3.6: 3.5 V. Half a division either way, 3.4 to 3.6 V, is accepted. Taking each space as 0.1 V gives 3.25 V.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3 + 2.5*0.2",
+            "dp": 1,
+            "reading": true,
+            "maxTolerance": 0.1
+          }
+        },
+        {
+          "type": "definition",
+          "term": "zero error",
+          "statement": "The value an instrument shows when it is measuring nothing, such as a meter with no current through it or a balance with an empty pan.",
+          "plain": "The instrument's starting point is not zero."
+        },
+        {
+          "type": "text",
+          "text": "Check for a [[zero-error|zero error]] before you start. It shifts every reading by the same amount, a [[systematic-error|systematic error]], so correct each one:"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{corrected reading} = \\text{instrument reading} - \\text{zero reading}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A zero reading below zero is added: a needle resting at $-0.05$ A makes every current read $0.05$ A too low. Many rulers have their 0 mark a few millimetres in from the end, so line objects up with the 0 mark."
+        },
+        {
+          "type": "check",
+          "id": "check-ruler-gap",
+          "prompt": "A student's ruler has its 0 mark 3 mm in from the end. She stands the end of the ruler on the soil and reads the top of a seedling at the 8.4 cm mark. What is the true height of the seedling, in cm, to 1 decimal place?",
+          "hint": "Work out what the ruler would read at the soil, then use the correction equation.",
+          "answer": {
+            "value": 8.7,
+            "tolerance": 0
+          },
+          "explain": "The soil is 0.3 cm below the 0 mark, so the zero reading is $-0.3$ cm: $8.4 - (-0.3) = 8.7$ cm. Taking 0.3 away gives 8.1 cm, the gap the wrong way round.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8.4 - (-0.3)",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "enough",
+      "heading": "Enough readings, repeats and expected results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "One reading proves little. For a graph, take five or more values of the [[independent-variable|independent variable]], covering the [[range|range]]. To find an end point, such as a reaction finishing, read at regular intervals until the value stops changing."
+        },
+        {
+          "type": "text",
+          "text": "Repeat a measurement, usually three times, when it can vary: hand timing, counting, living material. Repeats reveal slips and give a [[mean|mean]]."
+        },
+        {
+          "type": "text",
+          "text": "Close repeats by the same person, method and apparatus show good [[repeatability|repeatability]]. A similar result from another student, method or apparatus shows [[reproducibility|reproducibility]]."
+        },
+        {
+          "type": "text",
+          "text": "Before writing a reading down, ask whether it fits what you expect in size and trend. If not, check the instrument, units and method, and measure again. Never alter a reading to fit."
+        },
+        {
+          "type": "example",
+          "id": "ex-flask-mass",
+          "question": "Marble chips react with dilute hydrochloric acid in a flask on a balance, and carbon dioxide escapes. A student records the mass each minute: 0 min, 152.40 g; 1 min, 151.62 g; 2 min, 151.15 g; 3 min, 150.86 g; 4 min, 150.68 g. Then she stops. Explain why her readings are not enough, and suggest what she should do.",
+          "steps": [
+            "Expected: the mass falls quickly, then more slowly, then stays the same once the reaction is over.",
+            "Mass lost each minute: 0.78 g, 0.47 g, 0.29 g, 0.18 g. Shrinking, but not yet zero."
+          ],
+          "answer": "Her readings are not enough, because the mass is still falling: it dropped by 0.18 g in the last minute. So the reaction has not finished, and her results don't show where the mass levels off. She should keep recording every minute until the mass stays the same for at least two readings in a row, then repeat the whole experiment.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mass still falling (0.18 g in last minute), reaction not finished; read every minute until it stays the same; repeat the experiment",
+            "requires": [
+              "still falling",
+              "0.18",
+              "not finished",
+              [
+                "stays the same",
+                "stops changing"
+              ],
+              "repeat"
+            ],
+            "forbids": [
+              "reaction has finished",
+              "mass increases"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pulse-slip",
+          "prompt": "A student measures a classmate's resting pulse rate and records 19 beats per minute. Which slip most likely explains this result?",
+          "hint": "Compare 19 with a typical resting pulse, then ask which slip moves a reading in that direction.",
+          "options": [
+            {
+              "text": "she counted for 15 s and forgot to multiply by 4",
+              "correct": true
+            },
+            {
+              "text": "she counted for 2 minutes and forgot to divide by 2",
+              "correct": false
+            },
+            {
+              "text": "her classmate had just walked up two flights of stairs",
+              "correct": false
+            },
+            {
+              "text": "her stop-watch showed each time to 0.01 s",
+              "correct": false
+            }
+          ],
+          "explain": "A resting pulse is usually 60 to 100 beats per minute, about four times 19 ($19 \\times 4 = 76$). Counting for 2 minutes or straight after stairs gives too high a value, and extra stop-watch digits don't change a count.",
+          "verify": {
+            "kind": "choice",
+            "truth": "she counted for 15 s and forgot to multiply by 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "heading": "Recording observations and results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A qualitative observation is described in words, not measured: a colour, a precipitate, fizzing, a lamp lighting. Give a colour change as before and after, such as blue to brick-red. If nothing happens, write \"stays blue\" or \"no change\"; a blank cell earns nothing."
+        },
+        {
+          "type": "text",
+          "text": "Write down what you observed, not what you think it shows. \"Fizzing\" is an observation; \"hydrogen given off\" is a conclusion, kept in its own column or sentence."
+        },
+        {
+          "type": "text",
+          "text": "Draw a ruled table before you start. The independent variable takes the first column; the readings follow, one column per repeat, and calculated values such as a mean come last."
+        },
+        {
+          "type": "text",
+          "text": "Each heading gives the quantity, then a solidus, then the unit: length / mm. Units never go in the cells, and a count has no unit. Keep one precision down each column, matching the instrument: 18.5, 19.0, 19.5 from a thermometer read to 0.5 °C."
+        },
+        {
+          "type": "example",
+          "id": "ex-bubbles-table",
+          "question": "A student counts the bubbles a piece of pondweed gives off in 1 minute, with a lamp 10 cm, 20 cm and 30 cm away, three times at each distance. At 10 cm she counts 48, 51 and 45; at 20 cm, 27, 30 and 26; at 30 cm, 14, 12 and 15. Draw a results table with a mean column, and fill it in.",
+          "steps": [
+            "Distance is the independent variable: first column, headed distance of lamp / cm. Counts have no unit.",
+            "Means: $144 \\div 3 = 48$, $83 \\div 3 = 27.66\\ldots$, $41 \\div 3 = 13.66\\ldots$. A mean of counts may take one extra decimal place, the same for the whole column.",
+            "$\\begin{array}{|c|c|c|c|c|} \\hline \\text{distance of lamp / cm} & \\text{count 1} & \\text{count 2} & \\text{count 3} & \\text{mean count} \\\\ \\hline 10 & 48 & 51 & 45 & 48.0 \\\\ 20 & 27 & 30 & 26 & 27.7 \\\\ 30 & 14 & 12 & 15 & 13.7 \\\\ \\hline \\end{array}$"
+          ],
+          "answer": "The table has five columns: distance of lamp / cm, then three columns of counts of bubbles in 1 minute with no unit in their headings, then the mean count. The means, each to 1 decimal place, are 48.0, 27.7 and 13.7.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "distance of lamp / cm first; three count columns with no unit; mean column 48.0, 27.7, 13.7",
+            "requires": [
+              "distance of lamp",
+              "no unit",
+              "48.0",
+              "27.7",
+              "13.7"
+            ],
+            "forbids": [
+              "27.66",
+              "13.66"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-melt-heading",
+          "prompt": "A student records the starting and final temperatures of water in a cup, then works out how much the temperature went up in a third column. Which heading should that third column have?",
+          "hint": "Read each heading as a description of the numbers that will sit below it.",
+          "options": [
+            {
+              "text": "rise in temperature / °C",
+              "correct": true
+            },
+            {
+              "text": "temperature / °C",
+              "correct": false
+            },
+            {
+              "text": "°C / rise in temperature",
+              "correct": false
+            },
+            {
+              "text": "rise in temperature, with °C after each value",
+              "correct": false
+            }
+          ],
+          "explain": "The numbers are rises, not temperatures, so the heading names that quantity, then the unit once after the solidus. \"Temperature\" alone would mean the readings themselves; the unit goes after the quantity, not before it; and °C after each value puts units in the cells.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rise in temperature / °C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-limewater-record",
+          "prompt": "A student drips aqueous sodium hydroxide into solution T. A white solid appears in the colourless solution; as she keeps adding more, it disappears again. Which record of what she saw earns full marks?",
+          "hint": "Check each record for both stages, and for words that describe only what she could see.",
+          "options": [
+            {
+              "text": "white precipitate, which dissolves in excess to give a colourless solution",
+              "correct": true
+            },
+            {
+              "text": "white precipitate forms, so solution T contains a metal ion",
+              "correct": false
+            },
+            {
+              "text": "goes cloudy white at first, then turns clear again in excess",
+              "correct": false
+            }
+          ],
+          "explain": "The record covers both stages in the words a test uses: a white precipitate, then a colourless solution in excess. The second stops at the first stage and adds a conclusion; the third says cloudy and clear, and clear is not a colour, since a blue solution can be clear too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "white precipitate, which dissolves in excess to give a colourless solution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawings",
+      "heading": "Drawing and measuring specimens",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 5 may give you a real specimen and Paper 6 a photograph. Record features you can see: the outline, how many parts and where, any veins, hairs or seeds. To compare two, take one feature at a time and say what it is like in each: \"P has a smooth edge; Q has a jagged edge.\""
+        },
+        {
+          "type": "text",
+          "text": "Measure in millimetres from the ruler's 0 mark, along a straight line between two clear points, often a line printed on the photograph."
+        },
+        {
+          "type": "text",
+          "text": "A biological drawing is a record, not art. Make it large, over half the space, with one clear, unbroken pencil line per edge and no shading; draw a layer that has thickness, like a seed coat, with two lines."
+        },
+        {
+          "type": "text",
+          "text": "Draw what this specimen shows, not a textbook version: count the parts and keep their positions and sizes. Label lines are ruled, touch the part, have no arrowheads and never cross."
+        },
+        {
+          "type": "text",
+          "text": "[[magnification|Magnification]] compares an image with the real thing ({{lesson:B2.2}}). Use one unit, normally mm, for both lengths; a magnification has no unit, so write it as ×3."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{magnification} = \\frac{\\text{length of image}}{\\text{actual length}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "So actual length = length of image ÷ magnification. For your own drawing, the drawing is the image."
+        },
+        {
+          "type": "example",
+          "id": "ex-dandelion-leaf",
+          "question": "A photograph of a dandelion leaf is labelled ×0.40, because the leaf is too long to show at full size. Line PQ along the leaf is $68\\ \\text{mm}$ long in the photograph, and $120\\ \\text{mm}$ on a student's drawing. (a) Calculate the actual length along PQ. (b) Her partner says the drawing's magnification is ×1.8, because $120 \\div 68 = 1.8$. Explain why this is wrong, and give the correct magnification to 2 significant figures.",
+          "steps": [
+            "(a) Actual length $= 68 \\div 0.40 = 170\\ \\text{mm}$. A magnification below 1 means the leaf is longer than its photograph.",
+            "(b) $120 \\div 68$ compares the drawing with the photograph. Magnification compares an image with the real leaf: $120 \\div 170 = 0.7058\\ldots \\approx 0.71$."
+          ],
+          "answer": "(a) The actual length along PQ is 170 mm. (b) Dividing 120 by 68 compares the drawing with the photograph, not with the real leaf. The magnification of the drawing is $120 \\div 170$ = ×0.71.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) 68/0.40 = 170 mm; (b) 120/68 compares drawing with photograph; 120/170 = 0.71",
+            "requires": [
+              "170",
+              [
+                "photograph"
+              ],
+              "real leaf",
+              "0.71"
+            ],
+            "forbids": [
+              "correct magnification is 1.8",
+              "correct magnification is ×1.8"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stamen-detail",
+          "prompt": "A photograph shows a flower with six stamens, each a thin stalk with an oval anther at its tip. How should a student draw the stamens to earn the detail marks?",
+          "hint": "Check each option against the specimen and the rules for lines and shading.",
+          "options": [
+            {
+              "text": "six stalks drawn as outlines, each topped by an oval anther",
+              "correct": true
+            },
+            {
+              "text": "six single lines, each ending in a dot for the anther",
+              "correct": false
+            },
+            {
+              "text": "six stalks drawn as outlines, each anther shaded in dark",
+              "correct": false
+            },
+            {
+              "text": "two stalks with oval anthers, as the six look alike",
+              "correct": false
+            }
+          ],
+          "explain": "Detail marks need each of the six stalks and anthers as outlines. A single line loses each part's shape, shading is never allowed, and drawing fewer parts than the specimen has loses detail.",
+          "verify": {
+            "kind": "choice",
+            "truth": "six stalks drawn as outlines, each topped by an oval anther"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-leaves",
+          "prompt": "Photograph X shows an oak leaf at ×0.5, 80 mm long in the photograph. Photograph Y shows a holly leaf at ×2, 120 mm long in the photograph. How many times longer is the real oak leaf than the real holly leaf? Give your answer to 2 significant figures.",
+          "hint": "Work out each leaf's actual length before you compare them.",
+          "answer": {
+            "value": 2.7,
+            "tolerance": 0
+          },
+          "explain": "Oak: $80 \\div 0.5 = 160$ mm; holly: $120 \\div 2 = 60$ mm; $160 \\div 60 \\approx 2.7$. Comparing the photographs directly, $80 \\div 120 \\approx 0.67$, ignores their different magnifications.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(80/0.5)/(120/2)",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Analogue scale: one small division = difference between two numbered marks ÷ spaces between them. Read at eye level (for a liquid, the lowest point of the meniscus), to the nearest division, or half division where the spaces allow or the question asks. Digital display: copy every digit, final zeros included (hand timing: the precision asked)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Zero error: corrected reading = instrument reading − the reading the instrument gives when measuring nothing. A zero reading below zero is added."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Take enough readings to show the pattern; when you need the end point, keep reading until the value stops changing. Repeat readings that can vary, and measure again any that don't fit what you expect; never change a reading to fit."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Results table: first column for the independent variable; headings quantity / unit (a count has none); no units in the cells; one precision down each column. Qualitative results: colour before and after, \"no change\" rather than a blank, and observations kept apart from conclusions."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Biological drawing: large, clear unbroken pencil lines, no shading, parts as in the specimen; label lines ruled, touching the part, with no arrowheads and never crossing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Magnification = length of image ÷ actual length of the same feature, both in the same unit; it has no unit. Actual length = length of image ÷ magnification."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing a part that has width, such as a stamen's stalk, as a single line, or shading petals or seeds. Draw each such part as an outline.",
+    "Putting the actual length on top when finding a magnification. Divide the image length by the actual length.",
+    "Writing a heading with no unit, or a unit in every cell. Write it once, after a solidus: current / A.",
+    "Writing 50 for a reading from a scale read to 0.5 cm³. Write 50.0."
+  ],
+  "examTips": [
+    "\"Calculate\" an actual size: state the length you measured in mm, divide it by the magnification, and round only at the end, to the significant figures the question asks for.",
+    "\"Describe\" a difference between two specimens: name one visible feature and say what it is like in each, never a feature such as taste that a photograph can't show."
+  ],
+  "readingMinutes": 21
+}

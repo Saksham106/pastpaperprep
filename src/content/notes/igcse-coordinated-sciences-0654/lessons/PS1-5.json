@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "PS1.5",
+  "slug": "evaluating-results-and-methods",
+  "title": "Evaluating results and methods",
+  "level": "Core",
+  "topic": 38,
+  "summary": "Paper 5 and 6 questions end by asking how far you can trust the results and the method. You judge the data, handle an [[anomalous-result|anomalous result]], test agreement within 10%, and name each error with its fix.",
+  "goals": [
+    {
+      "text": "Judge the quality of a set of results, pick out an [[anomalous-result|anomalous result]] and say what to do with it.",
+      "bullets": [
+        "PS1.5-1"
+      ]
+    },
+    {
+      "text": "Decide whether two results count as equal within the limits of experimental [[accuracy|accuracy]], using the 10% rule.",
+      "bullets": [
+        "PS1.5-2"
+      ]
+    },
+    {
+      "text": "Evaluate an experiment's apparatus, method and technique, including its control of variables.",
+      "bullets": [
+        "PS1.5-3"
+      ]
+    },
+    {
+      "text": "Name sources of error, tell [[random-error|random]] from [[systematic-error|systematic]] errors, and say what makes data or a [[conclusion|conclusion]] uncertain.",
+      "bullets": [
+        "PS1.5-4"
+      ]
+    },
+    {
+      "text": "Suggest a specific improvement and say which error it removes.",
+      "bullets": [
+        "PS1.5-5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "PS1.1",
+    "PS1.2",
+    "PS1.3",
+    "PS1.4"
+  ],
+  "papers": [
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "anomalous results what to do",
+    "within 10% experimental accuracy",
+    "random and systematic error",
+    "sources of error and improvements",
+    "evaluate the method coordinated sciences",
+    "uncertainty in results"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-balance-zero",
+      "prompt": "A top-pan balance shows 0.04 g with nothing on it. A student needs exactly 5.00 g of salt. What should the balance show once she has added the right amount, in g to 2 decimal places?",
+      "hint": "Decide what the balance adds to every reading.",
+      "answer": {
+        "value": 5.04,
+        "tolerance": 0
+      },
+      "explain": "The 0.04 g [[zero-error|zero error]] is added to every reading, so 5.00 g of salt shows as $5.00 + 0.04 = 5.04$ g. Stopping at 5.00 g would give only 4.96 g of salt. Revise it in {{lesson:PS1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "5.00 + 0.04",
+        "dp": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "quality",
+      "heading": "Quality of data and anomalous results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Good data have enough readings over a wide [[range|range]], repeats that agree closely, and every value recorded to the same [[precision|precision]]."
+        },
+        {
+          "type": "text",
+          "text": "Close repeats show good [[repeatability|repeatability]]; widely spread ones make their [[mean|mean]] less trustworthy."
+        },
+        {
+          "type": "definition",
+          "term": "anomalous result",
+          "statement": "A reading that breaks the pattern shown by the rest of the data: well away from its repeats, or well off the trend.",
+          "plain": "The odd one out."
+        },
+        {
+          "type": "text",
+          "text": "To find one, check each repeat against the others, then check each value against the trend. It can sit anywhere, not only at the top or bottom."
+        },
+        {
+          "type": "text",
+          "text": "Then look for a cause, like a misread scale, and retake that reading if you can. Exclude it from any mean and the [[line-of-best-fit|line of best fit]], but keep it in the table."
+        },
+        {
+          "type": "example",
+          "id": "ex-bean-root-anomaly",
+          "question": "A student grows bean seedlings at four temperatures, with repeats, and measures how far each root grows in 5 days. $\\begin{array}{c|ccc} \\text{temperature} / {}^\\circ\\text{C} & \\text{seed A} / \\text{mm} & \\text{seed B} / \\text{mm} & \\text{seed C} / \\text{mm} \\\\ \\hline 15 & 7 & 8 & 7 \\\\ 21 & 16 & 18 & 6 \\\\ 27 & 25 & 23 & 24 \\\\ 33 & 30 & 32 & 31 \\end{array}$ She writes: \"The anomalous result is 32 mm, because it is the largest. The mean growth at 21 °C is 13.3 mm.\" Explain what is wrong with her statement. Suggest a cause of the real anomaly, say how she should deal with it, and give the correct mean at 21 °C.",
+          "steps": [
+            "Test her claim: 32 mm sits close to its repeats, 30 mm and 31 mm, and continues the rise with temperature. Being the largest value doesn't make a result anomalous.",
+            "Compare repeats row by row: at 21 °C, 6 mm is far below 16 mm and 18 mm, and even below every root at 15 °C, though growth rises with temperature.",
+            "Her mean, 13.3 mm, includes 6 mm. Leave it out: $\\frac{16 + 18}{2} = 17$ mm."
+          ],
+          "answer": "She is wrong on both points. 32 mm is not anomalous: it is close to its repeats, 30 mm and 31 mm, and fits the rise in growth with temperature. The anomalous result is 6 mm, for seed C at 21 °C, because it is far below its repeats, 16 mm and 18 mm. That seed may have been damaged, or it may have germinated late. She should repeat that test with a fresh seed, keep 6 mm in the table and leave it out of the mean. The mean growth at 21 °C is then 17 mm, not 13.3 mm.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "32 mm fits its repeats and the trend, so not anomalous; 6 mm at 21 °C is anomalous; damaged or late seed; repeat it, keep it in the table, exclude it from the mean; mean 17 mm",
+            "requires": [
+              "32 mm is not anomalous",
+              "6 mm",
+              "far below its repeats",
+              [
+                "damaged",
+                "germinated late"
+              ],
+              "repeat that test",
+              "leave it out of the mean",
+              "17 mm"
+            ],
+            "forbids": [
+              "32 mm is anomalous",
+              "include it in the mean",
+              "change it to"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "PS1-5-heating-anomaly",
+          "alt": "Graph of temperature in degrees Celsius, from 10 to 50, against time in minutes, from 0 to 5. Six crosses: 20.0 degrees at 0 minutes, 24.5 at 1 minute, 29.0 at 2 minutes, 30.0 at 3 minutes, 38.0 at 4 minutes and 42.5 at 5 minutes. No line is drawn.",
+          "caption": "A metal block heated with an electric heater, one reading each minute."
+        },
+        {
+          "type": "check",
+          "id": "check-heating-anomaly",
+          "prompt": "The graph shows a student's readings as she heats a metal block with an electric heater. Which reading is anomalous?",
+          "hint": "Lay a ruler along the points and look for the one that breaks the steady rise.",
+          "options": [
+            {
+              "text": "the reading at 3 minutes",
+              "correct": true
+            },
+            {
+              "text": "the reading at 4 minutes",
+              "correct": false
+            },
+            {
+              "text": "the reading at 5 minutes",
+              "correct": false
+            },
+            {
+              "text": "none, as each temperature is higher than the last",
+              "correct": false
+            }
+          ],
+          "explain": "The other points rise about 4.5 °C a minute, so 3 minutes should be near 33.5 °C, not 30.0 °C. Each reading being higher than the last doesn't rule out an anomaly: 30.0 °C is a rise, just far too small. The jump to 4 minutes only looks odd because the 3-minute value is low, and 42.5 °C is just the largest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the reading at 3 minutes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "within-accuracy",
+      "heading": "Equal within the limits of experimental accuracy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Measurements rarely match exactly. So at this level, results within 10% of each other count as equal within the limits of experimental [[accuracy|accuracy]]."
+        },
+        {
+          "type": "text",
+          "text": "1. Find the difference between the two values."
+        },
+        {
+          "type": "text",
+          "text": "2. Divide it by the expected value. If none is expected, divide by either result (the larger is usual). Multiply by 100."
+        },
+        {
+          "type": "text",
+          "text": "3. Compare with 10%, then answer the question using both values."
+        },
+        {
+          "type": "example",
+          "id": "ex-density-two-methods",
+          "question": "A student finds the density of a metal block in two ways. Measuring its sides with a ruler gives $8.4\\ \\text{g/cm}^3$. Finding its volume by displacement of water gives $9.1\\ \\text{g/cm}^3$. She writes: \"The two values are different, so one of my methods must be wrong.\" Comment on her claim, using the limits of experimental accuracy.",
+          "steps": [
+            "No value is expected, so compare with the larger result.",
+            "$\\frac{9.1 - 8.4}{9.1} \\times 100 = 7.69…\\% \\approx 7.7\\%$, which is less than 10%."
+          ],
+          "answer": "Her claim is not justified. The values 8.4 g/cm³ and 9.1 g/cm³ differ by 0.7 g/cm³, which is 7.7% of 9.1 g/cm³. This is less than 10%, so the two values count as equal within the limits of experimental accuracy, and neither method is shown to be wrong.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "claim not justified: difference 0.7, 7.7% of 9.1, less than 10%, so equal within experimental accuracy",
+            "requires": [
+              "not justified",
+              "8.4",
+              "9.1",
+              "7.7%",
+              "less than 10%",
+              "equal within the limits of experimental accuracy"
+            ],
+            "forbids": [
+              "exactly equal",
+              "not equal"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hydrogen-percent",
+          "prompt": "Theory predicts that a piece of calcium added to water should give 90 cm³ of hydrogen. A student collects 78 cm³. Calculate the difference as a percentage of the predicted volume, to 2 significant figures.",
+          "hint": "Find the difference first, then compare it with the predicted volume.",
+          "answer": {
+            "value": 13,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{90 - 78}{90} \\times 100 = 13.3…\\% \\approx 13\\%$, over 10%, so the volumes don't count as equal. Dividing by 78 instead gives 15%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(90 - 78)/90*100",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ruler-catch",
+          "prompt": "A student tests whether people catch a falling ruler sooner with their writing hand. On average the ruler falls 16.8 cm before the writing hand catches it, and 17.9 cm with the other hand. Means within 10% of each other count as equal. What should she conclude?",
+          "hint": "Turn the gap between the means into a percentage first.",
+          "options": [
+            {
+              "text": "no clear difference, as they differ by about 6%",
+              "correct": true
+            },
+            {
+              "text": "the writing hand is faster, as its distance is 1.1 cm shorter",
+              "correct": false
+            },
+            {
+              "text": "the writing hand is faster, as they differ by about 94%",
+              "correct": false
+            },
+            {
+              "text": "no clear difference, as they differ by under 10 cm",
+              "correct": false
+            }
+          ],
+          "explain": "$\\frac{17.9 - 16.8}{17.9} \\times 100 = 6.1\\%$ (6.5% of 16.8 cm), under 10%, so the hands count as equal. A 1.1 cm gap alone ignores the rule; 94% is $16.8 \\div 17.9$, a ratio; 10% is not 10 cm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no clear difference, as they differ by about 6%"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-current-limit",
+          "prompt": "Theory predicts a current of 0.50 A in a circuit. A measured current agrees with the prediction, within the limits of experimental accuracy, if it lies between which two values, in A?",
+          "hint": "Work out how big a 10% difference from the predicted current is.",
+          "options": [
+            {
+              "text": "$0.45 \\text{ and } 0.55$",
+              "correct": true
+            },
+            {
+              "text": "$0.40 \\text{ and } 0.60$",
+              "correct": false
+            },
+            {
+              "text": "$0.45 \\text{ and } 0.50$",
+              "correct": false
+            }
+          ],
+          "explain": "10% of 0.50 A is 0.05 A, and a reading can be off either way: 0.45 A to 0.55 A. Taking 10% as 0.10 A gives 0.40 A to 0.60 A; stopping at 0.50 A assumes a reading can only fall short.",
+          "verify": {
+            "kind": "list",
+            "truth": "[0.50 - 0.10*0.50, 0.50 + 0.10*0.50]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "heading": "Sources of error and uncertainty",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every reading is a little off the true value; that gap is the measurement error. Say where it comes from and which kind it is."
+        },
+        {
+          "type": "definition",
+          "term": "random error",
+          "statement": "An error that changes unpredictably from one reading to the next, so repeat readings scatter above and below the true value.",
+          "plain": "Readings that wobble about."
+        },
+        {
+          "type": "text",
+          "text": "Reaction time with a stopwatch and judging a colour by eye are typical causes. Averaging repeats makes it smaller, as high and low readings partly cancel."
+        },
+        {
+          "type": "definition",
+          "term": "systematic error",
+          "statement": "An error that pushes every reading the same way, usually by a similar amount, so all the readings are too high or all too low.",
+          "plain": "Every reading is off in the same direction."
+        },
+        {
+          "type": "text",
+          "text": "Causes include a [[zero-error|zero error]], heat lost to the air in every run, or a step that always stops too soon. Repeats carry the same shift, so they don't help: correct the readings, or change the apparatus or method."
+        },
+        {
+          "type": "example",
+          "id": "ex-crystals-water-lost",
+          "question": "A student heats 2.50 g of blue hydrated copper(II) sulfate in a crucible for 5 minutes, then cools and weighs it to find the water lost. Three repeats give 0.84 g, 0.81 g and 0.86 g; the crystals contain 0.90 g of water. Explain whether the main error is random or systematic, suggest a likely cause, and say whether more repeats would help.",
+          "steps": [
+            "All three results are below 0.90 g, shifted the same way. The small spread between them is random error.",
+            "Mean: $\\frac{0.84 + 0.81 + 0.86}{3} = 0.836…\\ \\text{g} \\approx 0.84\\ \\text{g}$, still too low."
+          ],
+          "answer": "The main error is systematic, because all three results are below 0.90 g, so every result is shifted the same way. A likely cause is that 5 minutes of heating did not drive off all the water. More repeats would not help: their mean, 0.84 g, is still too low. She should heat, cool and weigh again until the mass stops changing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "systematic: all below 0.90 g; not all the water driven off; repeats don't help (mean 0.84 g); heat to constant mass",
+            "requires": [
+              "systematic",
+              "below 0.90",
+              "same way",
+              "did not drive off all the water",
+              "would not help",
+              "0.84"
+            ],
+            "forbids": [
+              "main error is random",
+              "repeats would remove"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-thermometers",
+          "prompt": "Pure water boils at 100.0 °C at normal pressure. Three groups each use their own thermometer to measure the boiling point of the same pure water four times. Readings in °C: $\\begin{array}{c|cccc} \\text{group} & \\text{1st} & \\text{2nd} & \\text{3rd} & \\text{4th} \\\\ \\hline \\text{P} & 98.5 & 101.5 & 99.0 & 101.0 \\\\ \\text{Q} & 101.5 & 102.0 & 101.5 & 102.0 \\\\ \\text{R} & 100.0 & 99.5 & 103.5 & 100.0 \\end{array}$ Which group's results show mainly a systematic error?",
+          "hint": "For each group, compare every reading with 100.0 °C and note which way it is off.",
+          "options": [
+            {
+              "text": "group Q",
+              "correct": true
+            },
+            {
+              "text": "group P",
+              "correct": false
+            },
+            {
+              "text": "group R",
+              "correct": false
+            }
+          ],
+          "explain": "Every Q reading is 1.5 to 2.0 °C above 100.0 °C, all shifted the same way: a systematic error, such as a thermometer that reads high. P's readings spread more, but they fall on both sides of 100.0 °C (mean 100.0 °C), which is random error. R has one anomalous reading, 103.5 °C; the rest sit close to 100 °C.",
+          "verify": {
+            "kind": "choice",
+            "truth": "group Q"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "uncertainty",
+          "statement": "The range of values within which the true value is likely to lie.",
+          "plain": "How far the real value could be from yours."
+        },
+        {
+          "type": "text",
+          "text": "[[uncertainty|Uncertainty]] in data comes from the instrument, which can only be read to its scale divisions, and from readings that are hard to take: a moving object, a fading colour, a value still changing."
+        },
+        {
+          "type": "text",
+          "text": "A [[conclusion|conclusion]] is uncertain too when there are few readings, a narrow range, spread-out repeats, a [[control-variable|control variable]] that drifted, or results close to the 10% limit."
+        },
+        {
+          "type": "check",
+          "id": "check-iodine-sampling",
+          "prompt": "A student times how long amylase takes to digest some starch. Every 30 s she puts a drop of the mixture onto iodine solution on a spotting tile, and records the time of the first drop that stays orange-brown. Which part of her method adds the most uncertainty to her times?",
+          "hint": "Ask how close to the real end-point each recorded time has to be.",
+          "options": [
+            {
+              "text": "she tests a drop of the mixture every 30 s",
+              "correct": true
+            },
+            {
+              "text": "her stopwatch shows times to 0.01 s",
+              "correct": false
+            },
+            {
+              "text": "she keeps the mixture in a water bath at 35 °C",
+              "correct": false
+            },
+            {
+              "text": "she adds the same volume of amylase each time",
+              "correct": false
+            }
+          ],
+          "explain": "The starch may have run out at any moment in the 30 s before the drop that showed it, so each time could be up to 30 s late. A 0.01 s stopwatch is finer than needed, and the water bath and equal volumes are controls.",
+          "verify": {
+            "kind": "choice",
+            "truth": "she tests a drop of the mixture every 30 s"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate-improve",
+      "heading": "Evaluating and improving a method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To evaluate a method, ask three questions. Was only the [[independent-variable|independent variable]] changed, with every [[control-variable|control variable]] kept the same? Was the apparatus set up suitably? Was each reading taken with a sound technique?"
+        },
+        {
+          "type": "text",
+          "text": "If a control variable changed too, you can't tell which one moved the [[dependent-variable|dependent variable]], so the test lacks [[validity|validity]]."
+        },
+        {
+          "type": "text",
+          "text": "An improvement states the precise change and which error it cuts. \"Use better equipment\" or \"be more careful\" earns nothing. Useful pairs:"
+        },
+        {
+          "type": "text",
+          "text": "1. Heat lost through the sides: insulate the container and add a lid."
+        },
+        {
+          "type": "text",
+          "text": "2. A temperature that drifts: use a thermostatically controlled water bath."
+        },
+        {
+          "type": "text",
+          "text": "3. A volume judged by eye: measure it with a measuring cylinder, or a burette or syringe."
+        },
+        {
+          "type": "text",
+          "text": "4. A short event timed by hand: make it last longer, as with timing many pendulum swings in {{lesson:P1.1}}, or use light gates."
+        },
+        {
+          "type": "text",
+          "text": "5. Too few results: repeat each reading, take a mean, and add values over a wider range."
+        },
+        {
+          "type": "example",
+          "id": "ex-insulation-cooling",
+          "question": "A student tests how the number of layers of paper towel round a boiling tube affects how fast hot water in it cools. Each time she fills the tube from a kettle until it looks half full, starts a stopwatch at 80 °C and reads the temperature after 5 minutes. The tubes stand beside an open window, and she tests each number of layers once. Evaluate her method and suggest two improvements, with a reason for each.",
+          "steps": [
+            "List what should stay the same besides the layers: the volume, the starting temperature, the surroundings.",
+            "Look for readings judged by eye, and too few results."
+          ],
+          "answer": "The volume of water was not controlled, because half full was judged by eye and a larger volume cools more slowly. She should measure the same volume each time, such as 20 cm³ with a measuring cylinder. Draughts from the open window may have cooled some tubes faster than others, so she should do every test in the same place, away from the window. She should also repeat each test and calculate a mean.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "volume not controlled (by eye) -> measuring cylinder; open window draughts -> same place away from window; single tests -> repeat and mean",
+            "requires": [
+              "volume",
+              "measuring cylinder",
+              "draughts",
+              [
+                "away from the window",
+                "same place"
+              ],
+              "repeat",
+              "mean"
+            ],
+            "forbids": [
+              "human error",
+              "be more careful"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-potometer-control",
+          "prompt": "A student uses a potometer to compare water uptake by leafy shoots in still air and in air from a fan, for 10 minutes each. Her shoot in still air has 12 leaves and takes up more water than her shoot by the fan, which has 6 leaves. She concludes that moving air slows water uptake. Why is her conclusion not valid?",
+          "hint": "Sort each difference between the two tests into changed on purpose, or meant to stay the same.",
+          "options": [
+            {
+              "text": "the still-air shoot had twice as many leaves to lose water from",
+              "correct": true
+            },
+            {
+              "text": "she changed the speed of the air between the two tests",
+              "correct": false
+            },
+            {
+              "text": "she timed both shoots for the same 10 minutes",
+              "correct": false
+            },
+            {
+              "text": "a fan speeds up uptake, so her readings must be wrong",
+              "correct": false
+            }
+          ],
+          "explain": "More leaves lose more water vapour, so the 12-leaf shoot could take up more water even in the same air; the leaf number changed along with the air speed, so she can't tell which caused the difference. The air speed is meant to change, the equal 10 minutes is a control done right, and results can't be dismissed just because they disagree with what is expected.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the still-air shoot had twice as many leaves to lose water from"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-curved-root",
+          "prompt": "A student measures curved maize roots by holding a straight ruler from the seed to each root tip. Her lengths are always shorter than the true lengths along the roots. Which change best removes this error?",
+          "hint": "Work out what makes every length come out short, then choose the change that stops it happening.",
+          "options": [
+            {
+              "text": "lay a thread along each root, then measure the thread against the ruler",
+              "correct": true
+            },
+            {
+              "text": "measure each root three times with the ruler and take the mean",
+              "correct": false
+            },
+            {
+              "text": "use a ruler marked in half-millimetres instead of millimetres",
+              "correct": false
+            }
+          ],
+          "explain": "A straight line from seed to tip is shorter than the curve, so every length is too short: a systematic error. A thread follows the curve and can then be straightened along the ruler. Repeats carry the same shortfall into the mean, and finer markings can't make a straight ruler follow a curve.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lay a thread along each root, then measure the thread against the ruler"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Anomalous result: the odd value out against its repeats or the trend. Look for a cause, repeat it if you can, exclude it from the mean and the line of best fit, and keep it in the table."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "In Papers 5 and 6, two results count as equal within the limits of experimental accuracy when they are within 10% of each other: compare the difference with the expected value, or with either result if none is expected."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Random error scatters repeats above and below the true value; averaging reduces it. Systematic error shifts every reading one way, as a zero error does; repeats don't remove it, so correct the readings or change the method."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A good method changes only the independent variable and keeps every control variable the same. Few, narrow-range or scattered readings, or results near the 10% limit, make a conclusion uncertain."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An improvement states the precise change and which error it cuts: a lid for heat loss, light gates for reaction time."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Answering \"are these equal?\" with \"no, the numbers differ\" and no percentage worked out.",
+    "Saying more repeats remove a systematic error. Every repeat carries the same shift, so correct the readings or change the apparatus.",
+    "Writing \"human error\", or a change with no reason, such as \"stir the mixture\". Say what it fixes: stirring spreads the heat evenly."
+  ],
+  "examTips": [
+    "\"Comment\" on whether two results agree: state both values, work out the percentage difference, compare it with 10%, then conclude.",
+    "\"Evaluate\" a method by naming a variable that wasn't kept the same, or a hard reading, and why it matters.",
+    "\"Suggest\" an improvement as a pair: the exact change (apparatus, quantity or value) and the error it removes."
+  ],
+  "readingMinutes": 23
+}

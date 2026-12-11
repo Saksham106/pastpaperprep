@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "C11.1",
+  "slug": "formulas-and-terminology",
+  "title": "Formulas and terminology",
+  "level": "Core",
+  "topic": 30,
+  "summary": "Chemists draw organic [[molecule|molecules]] as [[displayed-formula|displayed formulas]], with every atom and every bond on show. Whether a [[compound|compound]] counts as [[saturated|saturated]] or [[unsaturated|unsaturated]] depends only on the bonds that link its carbon atoms. Extended students also meet the [[homologous-series|homologous series]]: families of compounds that react alike.",
+  "goals": [
+    {
+      "text": "Draw the displayed formula of a [[molecule|molecule]] from a description, and read one to find its molecular formula or count its bonds.",
+      "bullets": [
+        "C11.1-1"
+      ]
+    },
+    {
+      "text": "State what saturated and unsaturated mean, and decide which a compound is by looking at its carbon–carbon bonds.",
+      "bullets": [
+        "C11.1-2",
+        "C11.1-3"
+      ]
+    },
+    {
+      "text": "State what a homologous series is.",
+      "bullets": [
+        "C11.1-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use a given general formula to write or check members of a series, and describe the trend in their physical properties.",
+      "bullets": [
+        "C11.1-5"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "C2.1",
+    "C2.5",
+    "C3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "displayed formula organic",
+    "saturated and unsaturated compounds",
+    "what is a homologous series",
+    "how to draw a displayed formula",
+    "general formula homologous series"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-methane-pairs",
+      "prompt": "In a molecule of methane, $\\ce{CH4}$, each hydrogen atom shares one pair of electrons with the carbon atom. How many bonds does one methane molecule contain?",
+      "hint": "Decide what one bond is in terms of electrons, then count.",
+      "options": [
+        {
+          "text": "$4$",
+          "correct": true
+        },
+        {
+          "text": "$8$",
+          "correct": false
+        },
+        {
+          "text": "$5$",
+          "correct": false
+        }
+      ],
+      "explain": "One shared pair of electrons makes one bond, and there are four C–H pairs, so 4. 8 counts the shared electrons rather than the pairs; 5 counts the atoms. Revise it in {{lesson:C2.5}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "4*1"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-compound-molecule",
+      "prompt": "Which of these is a molecule of a compound rather than of an element?",
+      "hint": "Count the different kinds of atom in each, not the total number of atoms.",
+      "options": [
+        {
+          "text": "$\\ce{HCl}$",
+          "correct": true
+        },
+        {
+          "text": "$\\ce{O3}$",
+          "correct": false
+        },
+        {
+          "text": "$\\ce{Cl2}$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\ce{HCl}$ contains atoms of two different elements bonded together, so it is a compound. $\\ce{O3}$ and $\\ce{Cl2}$ have more than one atom, but every atom belongs to the same element. Revise it in {{lesson:C2.1}}.",
+      "verify": {
+        "kind": "formula",
+        "truth": "formula(\"HCl\")",
+        "given": true
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "displayed",
+      "heading": "Displayed formulas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Carbon atoms join into chains, so the same set of atoms can often be put together in more than one way. A [[displayed-formula|displayed formula]] removes the doubt. It shows each atom as its symbol and each [[covalent-bond|covalent bond]] as a line ({{lesson:C2.5}})."
+        },
+        {
+          "type": "text",
+          "text": "In the molecules of this topic, each atom forms a set number of bonds. Carbon forms 4, nitrogen 3 and oxygen 2; hydrogen and chlorine form 1 each. A [[double-bond|double bond]] is two shared pairs of electrons. You draw it as two lines, and it counts as 2 of an atom's bonds. A triple bond is three shared pairs, drawn as three lines."
+        },
+        {
+          "type": "text",
+          "text": "Only the connections matter. The angles on paper are not the real shape, so a chain can be drawn straight or bent, as long as each atom keeps the same neighbours."
+        },
+        {
+          "type": "example",
+          "id": "ex-draw-chloroethene",
+          "question": "Chloroethene, $\\ce{C2H3Cl}$, is the starting material for PVC. Its molecule has a C=C link, with the chlorine atom attached to one of the two carbons. Draw the displayed formula of chloroethene, then check it bond by bond.",
+          "steps": [
+            "Lay down the skeleton first: two carbon atoms with two lines between them.",
+            "Attach the chlorine to one carbon with a single line. That carbon now has $2 + 1 = 3$ bonds, so it needs one hydrogen atom.",
+            "The other carbon has only the 2 bonds of the double bond, so it needs two hydrogen atoms.",
+            "Check against the formula: 2 carbon, $1 + 2 = 3$ hydrogen and 1 chlorine atom, matching $\\ce{C2H3Cl}$."
+          ],
+          "answer": "A double bond, drawn as two lines, links the two carbon atoms. One carbon carries the chlorine atom and one hydrogen atom, each on a single line. The other carbon carries two hydrogen atoms on single lines. Each carbon then has 4 bonds, and each hydrogen and the chlorine have 1.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "C=C; one C with Cl and 1 H; other C with 2 H; each C 4 bonds",
+            "requires": [
+              "double bond",
+              "chlorine atom and one hydrogen atom",
+              "two hydrogen atoms",
+              "each carbon then has 4 bonds"
+            ],
+            "forbids": [
+              "three hydrogen atoms",
+              "5 bonds",
+              "single bond between the carbon atoms"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "C11-1-chloroethene",
+          "alt": "Chloroethene drawn as a displayed formula. Two C atoms sit side by side, linked by two lines for the double bond. On the left-hand carbon, one H is drawn above and one below. On the right-hand carbon, one H is drawn above and a Cl is drawn to the right. Every other link is one line.",
+          "caption": "Chloroethene: count the lines on each atom to check it."
+        },
+        {
+          "type": "text",
+          "text": "To interpret a displayed formula, count each kind of atom. That gives the [[molecular-formula|molecular formula]] ({{lesson:C3.1}}). Organic formulas usually start with C, then H, then the other elements."
+        },
+        {
+          "type": "figure",
+          "id": "C11-1-compound-k",
+          "alt": "Compound K drawn as a displayed formula. Along one line: H, C, C, N, H, each joined to the next by one line. Both carbon atoms have an H drawn above and an H drawn below. The N has a second H drawn below it.",
+          "caption": "Compound K."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-k",
+          "question": "Deduce the molecular formula of compound K, shown above.",
+          "steps": [
+            "Carbon: two atoms in the chain. Nitrogen: one.",
+            "Hydrogen: 3 on the first carbon (left, above and below), 2 on the second carbon and 2 on the nitrogen. That is $3 + 2 + 2 = 7$.",
+            "Check the bonds: each C has 4 lines, the N has 3 and each H has 1."
+          ],
+          "answer": "$\\ce{C2H7N}$",
+          "video": null,
+          "verify": {
+            "kind": "formula",
+            "truth": "molecular_formula(empirical_formula({\"C\": 2*12, \"H\": (3+2+2)*1, \"N\": 14}), 2*12 + (3+2+2)*1 + 14)"
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Missing the hydrogen atoms on a nitrogen or oxygen atom when you count. Go round every atom in the drawing, not just the carbons."
+        },
+        {
+          "type": "check",
+          "id": "check-k-bonds",
+          "prompt": "How many covalent bonds are there in one molecule of compound K?",
+          "hint": "Each line in the drawing stands for one shared pair of electrons.",
+          "options": [
+            {
+              "text": "$9$",
+              "correct": true
+            },
+            {
+              "text": "$10$",
+              "correct": false
+            },
+            {
+              "text": "$8$",
+              "correct": false
+            },
+            {
+              "text": "$7$",
+              "correct": false
+            }
+          ],
+          "explain": "Count the lines: 1 C–C, 1 C–N, 5 C–H and 2 N–H make 9. 10 counts the atoms instead of the bonds. 8 leaves out one N–H bond, and 7 counts only the bonds to hydrogen.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1+1+5+2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-propyne-pairs",
+          "prompt": "Propyne, $\\ce{C3H4}$, is a fuel gas. In its molecule, a carbon carrying one hydrogen atom is triple-bonded to the middle carbon. The middle carbon is single-bonded to a third carbon, which carries three hydrogen atoms. How many pairs of electrons are shared in one molecule of propyne?",
+          "hint": "Sketch the displayed formula, then count the lines.",
+          "options": [
+            {
+              "text": "$8$",
+              "correct": true
+            },
+            {
+              "text": "$6$",
+              "correct": false
+            },
+            {
+              "text": "$7$",
+              "correct": false
+            },
+            {
+              "text": "$16$",
+              "correct": false
+            }
+          ],
+          "explain": "Lines: 1 C–H, 3 for the triple bond, 1 C–C and 3 C–H, so $1 + 3 + 1 + 3 = 8$. 6 counts the triple bond as one pair; 7 counts the atoms; 16 counts the shared electrons.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1+3+1+3"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Draw\" a displayed formula: show every bond as a line, including O–H and N–H bonds. Writing a group as $\\ce{CH3}$ or $\\ce{OH}$ without its bonds loses the mark."
+        }
+      ]
+    },
+    {
+      "id": "saturation",
+      "heading": "Saturated and unsaturated",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The link between two carbon atoms may be a single bond, or it may be a double (or triple) bond. Chemists sort compounds by which kind their molecules contain."
+        },
+        {
+          "type": "definition",
+          "term": "saturated compound",
+          "statement": "In a [[saturated|saturated]] compound, each molecule has only single bonds between its carbon atoms.",
+          "plain": "Look along the carbon chain: every carbon–carbon link is a single line."
+        },
+        {
+          "type": "definition",
+          "term": "unsaturated compound",
+          "statement": "In an [[unsaturated|unsaturated]] compound, each molecule has at least one bond between two carbon atoms that is not single, usually a $\\ce{C=C}$ double bond.",
+          "plain": "Somewhere in the chain, two carbons share more than one pair of electrons."
+        },
+        {
+          "type": "text",
+          "text": "Bonds from carbon to any other element are ignored. A molecule with a $\\ce{C=O}$ or a $\\ce{C-Cl}$ bond, but only single C–C bonds, is still saturated. [[alkane|Alkanes]] are saturated and [[alkene|alkenes]] are unsaturated ({{lesson:C11.4}} and {{lesson:C11.5}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-saturation-two",
+          "question": "Look again at chloroethene and compound K in the section above. State whether each one is saturated or unsaturated, and explain your answer.",
+          "steps": [
+            "Find every bond that joins two carbon atoms. Ignore bonds from carbon to H, Cl or N.",
+            "Chloroethene: its only C–C link is the double bond.",
+            "Compound K: its only C–C link is a single bond."
+          ],
+          "answer": "Chloroethene is unsaturated, because the bond between its two carbon atoms is a double bond. Compound K is saturated, because its only carbon–carbon bond is a single bond. Its C–N bond does not affect the answer.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "chloroethene unsaturated (C=C); K saturated (only C-C single)",
+            "requires": [
+              "chloroethene is unsaturated",
+              "double bond",
+              "compound k is saturated",
+              "carbon–carbon bond is a single bond"
+            ],
+            "forbids": [
+              "chloroethene is saturated",
+              "compound k is unsaturated"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "\"Explain\" why a compound is unsaturated by saying which atoms the double bond links: two carbon atoms. A bare \"it has a double bond\" misses the mark."
+        },
+        {
+          "type": "figure",
+          "id": "C11-1-four-molecules",
+          "alt": "Four molecules, A to D, as displayed formulas. A: a row of three C atoms then O then H. C1 and C2 are linked by two lines; C2 and C3 by one. C1 has an H above and below, C2 has an H above, and C3 has an H above and below. B: a row of H, C, C, O, H; the first C has an H above and below, and the second C has an O above it linked by two lines. C: a row of Cl, C, C, Cl, every link one line, with an H above and below each C. D: two C atoms linked by two lines; the left one has an H above and below, the right one a Cl above and below.",
+          "caption": "Molecules A to D."
+        },
+        {
+          "type": "check",
+          "id": "check-unsaturated-ad",
+          "prompt": "A student sorts molecules A to D with one rule: \"any molecule with a double bond in its drawing is unsaturated\". For which molecule does this rule give the wrong answer?",
+          "hint": "For each molecule, compare the rule's answer with the definition's answer.",
+          "options": [
+            {
+              "text": "B",
+              "correct": true
+            },
+            {
+              "text": "A",
+              "correct": false
+            },
+            {
+              "text": "D",
+              "correct": false
+            },
+            {
+              "text": "none: the rule is right for all four",
+              "correct": false
+            }
+          ],
+          "explain": "B's only double bond joins carbon to oxygen, and its C–C bond is single, so B is saturated, but the rule calls it unsaturated. A and D each have a $\\ce{C=C}$ bond, so the rule is right to call them unsaturated, and C has no double bond at all. \"None\" accepts the rule, but the rule counts bonds from carbon to other atoms, which the definition ignores.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-triple-bond",
+          "prompt": "The gas burned in oxy-fuel welding torches has two carbon atoms joined by a triple bond, and each carbon is also bonded to one hydrogen atom. Which statement about this gas is correct?",
+          "hint": "Go back to the exact wording of each definition.",
+          "options": [
+            {
+              "text": "unsaturated, because of its triple bond",
+              "correct": true
+            },
+            {
+              "text": "saturated, because it has no C=C double bond",
+              "correct": false
+            },
+            {
+              "text": "saturated, because each carbon has four bonds",
+              "correct": false
+            },
+            {
+              "text": "unsaturated, because it has only two hydrogen atoms",
+              "correct": false
+            }
+          ],
+          "explain": "The test is whether every C–C bond is single. A triple bond is not single, so the gas is unsaturated. \"No C=C\" treats unsaturated as meaning a double bond only. Every carbon in an organic molecule has four bonds, and the hydrogen count is not the test either: only the C–C bond decides.",
+          "verify": {
+            "kind": "choice",
+            "truth": "unsaturated, because of its triple bond"
+          }
+        }
+      ]
+    },
+    {
+      "id": "series",
+      "heading": "Homologous series",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Millions of carbon compounds exist, so chemists group them into families. Ethane and butane, for example, are both alkanes, and they react in similar ways."
+        },
+        {
+          "type": "definition",
+          "term": "homologous series",
+          "statement": "A [[homologous-series|homologous series]] is a group of related compounds that have similar chemical properties.",
+          "plain": "Once you know one member's reactions, you can predict the rest."
+        },
+        {
+          "type": "text",
+          "text": "The members of a series share two general features. 1. They have the same general formula. This one pattern, written with $n$, gives the molecular formula of every member. You don't need to recall any general formula: a question gives it."
+        },
+        {
+          "type": "text",
+          "text": "2. Their physical properties show a trend. Neighbouring members differ by $\\ce{CH2}$, and as the molecules get bigger, the boiling point rises steadily from one member to the next."
+        },
+        {
+          "type": "example",
+          "id": "ex-chloroalkanes",
+          "question": "Four compounds in one homologous series boil at these temperatures: $\\ce{CH3Cl}$, $-24\\ °\\text{C}$; $\\ce{C2H5Cl}$, $12\\ °\\text{C}$; $\\ce{C3H7Cl}$, $47\\ °\\text{C}$; $\\ce{C4H9Cl}$, $78\\ °\\text{C}$. Their general formula is $\\mathrm{C}_{n}\\mathrm{H}_{2n+1}\\mathrm{Cl}$. (a) Write the molecular formula of the member with 6 carbon atoms. (b) Describe the two features of a homologous series that these data show.",
+          "steps": [
+            "(a) Put $n = 6$ into the pattern: the number of hydrogen atoms is $2 \\times 6 + 1 = 13$.",
+            "So the formula is $\\ce{C6H13Cl}$.",
+            "(b) Test each given formula against the pattern: $n = 1, 2, 3$ and $4$ all fit.",
+            "Then read down the boiling points: each one is higher than the one before."
+          ],
+          "answer": "(a) The member with 6 carbon atoms is $\\ce{C6H13Cl}$. (b) All four compounds have the same general formula, $\\mathrm{C}_{n}\\mathrm{H}_{2n+1}\\mathrm{Cl}$. Their physical properties show a trend: the boiling point increases as the number of carbon atoms increases.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) n=6: 2*6+1 = 13 H, C6H13Cl; (b) same general formula; boiling point rises with n",
+            "requires": [
+              [
+                "C6H13Cl",
+                "$\\ce{C6H13Cl}$"
+              ],
+              "same general formula",
+              "boiling point increases",
+              "number of carbon atoms increases"
+            ],
+            "forbids": [
+              "boiling point decreases",
+              "same boiling point"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Saying the members of a series have the same physical properties. Their chemical properties are similar, but physical properties such as boiling point change steadily along the series."
+        },
+        {
+          "type": "check",
+          "id": "check-chloroalkane-naoh",
+          "level": "Extended",
+          "prompt": "When warmed with aqueous sodium hydroxide, chloroethane, $\\ce{C2H5Cl}$, reacts to form ethanol. Using the series in the example above, what would you predict for $\\ce{C4H9Cl}$?",
+          "hint": "Decide whether the reaction depends on a chemical property or a physical one.",
+          "options": [
+            {
+              "text": "it reacts in a similar way, and it boils at a higher temperature",
+              "correct": true
+            },
+            {
+              "text": "it does not react, as its boiling point is higher",
+              "correct": false
+            },
+            {
+              "text": "it reacts, and it boils at the same temperature",
+              "correct": false
+            },
+            {
+              "text": "it does not react, as its general formula is different",
+              "correct": false
+            }
+          ],
+          "explain": "$\\ce{C4H9Cl}$ fits the same general formula, so it is in the same series and reacts in a similar way. Its boiling point, a physical property, is higher ($78\\ °\\text{C}$ against $12\\ °\\text{C}$), but that doesn't stop the reaction. Being in one series doesn't mean the same boiling point.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it reacts in a similar way, and it boils at a higher temperature"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-general",
+          "level": "Extended",
+          "prompt": "Another homologous series has the general formula $\\mathrm{C}_{n}\\mathrm{H}_{2n-2}$. One member has 10 hydrogen atoms in each molecule. How many carbon atoms does it have?",
+          "hint": "Set the hydrogen part of the pattern equal to 10 and solve for $n$.",
+          "options": [
+            {
+              "text": "$6$",
+              "correct": true
+            },
+            {
+              "text": "$4$",
+              "correct": false
+            },
+            {
+              "text": "$5$",
+              "correct": false
+            },
+            {
+              "text": "$12$",
+              "correct": false
+            }
+          ],
+          "explain": "$2n - 2 = 10$, so $2n = 12$ and $n = 6$. 4 comes from using $2n + 2$, and 5 from using $2n$. 12 stops before halving.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(10+2)/2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "In a displayed formula, each atom is a symbol and each covalent bond is a line. In organic molecules, carbon forms 4 bonds, nitrogen 3, oxygen 2, and hydrogen and chlorine 1; a double bond counts as 2.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Saturated: all of the molecule's C–C bonds are single, as in alkanes. Unsaturated: one or more C–C bonds are double or triple, such as $\\ce{C=C}$ in alkenes. Bonds from carbon to other atoms, such as $\\ce{C=O}$, don't count.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Homologous series: related compounds with similar chemical properties. The members share one general formula, and their physical properties show a trend, such as boiling point rising as the molecules get bigger.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing a dot-and-cross diagram when a displayed formula is asked for. Show each shared pair as a line.",
+    "Labelling a molecule unsaturated just because it contains a $\\ce{C=O}$ bond. Only bonds between two carbon atoms decide.",
+    "Defining saturated as \"full of hydrogen\" or \"has single bonds\". Say that all the carbon–carbon bonds are single.",
+    "Extended: thinking members of a homologous series have the same boiling point. Their chemical properties are similar; their physical properties show a trend."
+  ],
+  "examTips": [
+    "\"Draw\" a displayed formula, then count the lines on each atom: 4 on C, 3 on N, 2 on O, 1 on H and Cl.",
+    "\"State\" what saturated means: all the carbon–carbon bonds are single. For unsaturated, say a carbon–carbon bond is not single, for example a $\\ce{C=C}$ double bond.",
+    "Extended: \"Describe\" the features of a homologous series as separate points: the same general formula, a trend in physical properties and similar chemical properties."
+  ],
+  "readingMinutes": 18
+}

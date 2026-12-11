@@ -1,0 +1,675 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P1.1",
+  "slug": "physical-quantities-and-measurement-techniques",
+  "title": "Physical quantities and measurement techniques",
+  "level": "Core",
+  "topic": 32,
+  "summary": "A good result needs the right instrument, read the right way: a ruler for length, a measuring cylinder for the volume of a liquid, and a clock, stop-watch or digital timer for time. When one thing is too thin or too quick to measure well, measure a large number of them at once and divide. On the Extended course you also meet [[scalar|scalars]] and [[vector|vectors]].",
+  "goals": [
+    {
+      "text": "Describe how to find a length with a ruler and the volume of a liquid with a measuring cylinder, reading each scale correctly.",
+      "bullets": [
+        "P1.1-1"
+      ]
+    },
+    {
+      "text": "Choose a clock, stop-watch or digital timer to suit how long an event lasts, and describe how to use it.",
+      "bullets": [
+        "P1.1-2"
+      ]
+    },
+    {
+      "text": "Work out the average size of a tiny object, or the length of a brief event, from a measurement of many of them, including the [[period-oscillation|period]] of a pendulum.",
+      "bullets": [
+        "P1.1-3"
+      ]
+    },
+    {
+      "text": "Explain how a scalar differs from a vector, and sort time, distance, speed, mass, temperature, energy, weight, force, acceleration, velocity and gravitational field strength into the right group.",
+      "bullets": [
+        "P1.1-4",
+        "P1.1-5",
+        "P1.1-6"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "how to read a measuring cylinder",
+    "bottom of the meniscus",
+    "light gates and digital timer",
+    "period of a pendulum",
+    "diameter of a thin wire",
+    "scalar and vector quantities"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-carton-litres",
+      "prompt": "A drinks carton holds $0.25$ litres. How many $\\text{cm}^3$ is that?",
+      "hint": "One litre is $1000\\ \\text{cm}^3$.",
+      "answer": {
+        "value": 250,
+        "tolerance": 0
+      },
+      "explain": "$0.25 \\times 1000 = 250\\ \\text{cm}^3$. One $\\text{cm}^3$ is the same as one millilitre, so this is also $250$ ml.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "0.25*1000",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-battery-share",
+      "prompt": "Eight identical batteries together have a mass of $184\\ \\text{g}$. What is the mass of one battery, in g?",
+      "hint": "Share the total equally between the batteries.",
+      "answer": {
+        "value": 23,
+        "tolerance": 0
+      },
+      "explain": "$184 \\div 8 = 23\\ \\text{g}$. Dividing a total by the number of identical items is the trick this lesson uses for tiny lengths and short times.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "184/8",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "length-volume",
+      "heading": "Rulers and measuring cylinders",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A ruler or metre rule marked in millimetres lets you record a length to the nearest $0.1\\ \\text{cm}$."
+        },
+        {
+          "type": "text",
+          "text": "Put the object's end against the zero of the scale and read the mark beside its far end. If zero can't be used, start from any mark and subtract that first reading from the second."
+        },
+        {
+          "type": "text",
+          "text": "Keep your eye square on to the mark you are reading. Seen from one side, the mark seems to move against the scale, so the reading comes out too high or too low. This is a parallax error."
+        },
+        {
+          "type": "text",
+          "text": "A ruler can also give a volume. For a rectangular block (cuboid), measure its length, width and height, then multiply: volume = length × width × height."
+        },
+        {
+          "type": "text",
+          "text": "A measuring cylinder gives the volume of a liquid, in $\\text{cm}^3$ (one $\\text{cm}^3$ is one millilitre). Stand it on a level bench before you read it."
+        },
+        {
+          "type": "text",
+          "text": "Water creeps up the glass, so its surface dips in the middle. This curved surface is the meniscus. Read the scale at its lowest point, with your eye at the same height."
+        },
+        {
+          "type": "figure",
+          "id": "P1-1-measuring-cylinder",
+          "alt": "Part of a measuring cylinder scale in cubic centimetres. The numbered marks are 10, 15 and 20, with ten equal small spaces between each numbered pair, so one small division is 0.5 cubic centimetres. The water surface curves up where it meets the glass. The lowest point of the curve, labelled bottom of the meniscus, is level with the third small mark above 15. A dashed line runs from it to an eye at the same height.",
+          "caption": "Read the lowest point of the curved surface, with your eye level with it."
+        },
+        {
+          "type": "text",
+          "text": "To read any scale, start with the value of a single small division: take the gap between two numbered marks and divide it by the number of spaces in that gap. Then count divisions up from the numbered mark below."
+        },
+        {
+          "type": "example",
+          "id": "ex-poured-volume",
+          "question": "The figure shows the water in a measuring cylinder before a student pours some of it into a beaker. Afterwards the cylinder reads $9.0\\ \\text{cm}^3$. What volume of water did she pour out?",
+          "steps": [
+            "Value of one division: $15$ and $20$ differ by $5\\ \\text{cm}^3$, and that gap holds $10$ spaces, so each is $5 \\div 10 = 0.5\\ \\text{cm}^3$.",
+            "The bottom of the meniscus is $3$ divisions above $15$: $15 + 3 \\times 0.5 = 16.5\\ \\text{cm}^3$ before pouring.",
+            "Volume poured out = reading before − reading after: $16.5 - 9.0 = 7.5\\ \\text{cm}^3$."
+          ],
+          "answer": "$V = 7.5\\ \\text{cm}^3$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "15 + 3*(20 - 15)/10 - 9.0",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Pick a cylinder only a little larger than the volume you need. Its divisions are usually smaller, so you can read it more precisely. {{lesson:C12.1}} compares the cylinder with the burette and pipette used in chemistry, and {{lesson:P1.4}} uses a cylinder to find the volume of a solid by displacement."
+        },
+        {
+          "type": "mistake",
+          "text": "Reading the water level where it touches the glass, at the top of the curve. Read the lowest point of the meniscus instead."
+        },
+        {
+          "type": "check",
+          "id": "check-rubber-volume",
+          "prompt": "A student measures a rectangular rubber (eraser) with a ruler. It is $48\\ \\text{mm}$ long, $2.5\\ \\text{cm}$ wide and $1.5\\ \\text{cm}$ thick. What is its volume?",
+          "hint": "Volume of a rectangular block = length × width × height.",
+          "options": [
+            {
+              "text": "$18\\ \\text{cm}^3$",
+              "correct": true
+            },
+            {
+              "text": "$180\\ \\text{cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$12\\ \\text{cm}^3$",
+              "correct": false
+            },
+            {
+              "text": "$8.8\\ \\text{cm}^3$",
+              "correct": false
+            }
+          ],
+          "explain": "$48\\ \\text{mm} = 4.8\\ \\text{cm}$, so $V = 4.8 \\times 2.5 \\times 1.5 = 18\\ \\text{cm}^3$. Multiplying by $48$ without changing it to cm gives $180$, ten times too big; leaving out the thickness gives $12$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(48/10)*2.5*1.5",
+            "unit": "cm^3"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pick-cylinder",
+          "prompt": "A student must measure out about $8\\ \\text{cm}^3$ of water, in one go, as precisely as possible. Which measuring cylinder should she use?",
+          "hint": "Think about what each cylinder can hold and what one of its divisions is worth.",
+          "options": [
+            {
+              "text": "a 10 cm³ cylinder marked every 0.2 cm³",
+              "correct": true
+            },
+            {
+              "text": "a 5 cm³ cylinder marked every 0.1 cm³",
+              "correct": false
+            },
+            {
+              "text": "a 50 cm³ cylinder marked every 1 cm³",
+              "correct": false
+            },
+            {
+              "text": "a 250 cm³ cylinder marked every 2 cm³",
+              "correct": false
+            }
+          ],
+          "explain": "The $5\\ \\text{cm}^3$ cylinder has the finest scale but can't hold $8\\ \\text{cm}^3$ at once. Of the cylinders that can, the $10\\ \\text{cm}^3$ one has the smallest divisions, so it reads most precisely. A larger cylinder holds more, but each division is worth more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 10 cm³ cylinder marked every 0.2 cm³"
+          }
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "heading": "Timing an interval",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Match the timer to how long the event lasts. For an event lasting minutes or hours, such as a jelly setting in a fridge, a clock or watch is good enough."
+        },
+        {
+          "type": "text",
+          "text": "A stop-watch suits intervals of a few seconds to a few minutes. You start and stop it by hand, and your reaction time is roughly $0.1$ to $0.3\\ \\text{s}$. So the hundredths it shows can't be trusted for a hand-timed reading."
+        },
+        {
+          "type": "text",
+          "text": "For intervals under about a second, use a digital timer switched by light gates. Each gate sends a beam of light across the path. When an object cuts the beam, the gate signals the timer at once, with no human reaction time."
+        },
+        {
+          "type": "text",
+          "text": "A stop-watch display such as $1{:}12.35$ stands for $1$ minute $12.35$ seconds. To get seconds, multiply the minutes by $60$ and add: $72.35\\ \\text{s}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-train-light-gates",
+          "question": "A toy train takes roughly $0.3\\ \\text{s}$ to run between two marks $25\\ \\text{cm}$ apart on a straight track. Describe how to time this accurately with a digital timer, and explain why a hand-operated stop-watch is not suitable.",
+          "steps": [
+            "Compare the time being measured with a human reaction time.",
+            "Say where the light gates go and what they are connected to.",
+            "Say what starts the timer, what stops it, and how to make the result reliable."
+          ],
+          "answer": "Place a light gate at each mark and connect both gates to a digital timer. The train cuts the beam of the first gate, which starts the timer. It then cuts the beam of the second gate, which stops the timer. Repeat the run several times and take the [[mean|mean]]. A stop-watch is unsuitable because reaction time, roughly $0.2\\ \\text{s}$, is nearly as long as the $0.3\\ \\text{s}$ being measured.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "light gate at each mark linked to a digital timer; first beam broken starts it, second stops it; repeat and average; reaction time is comparable to 0.3 s",
+            "requires": [
+              [
+                "light gate",
+                "light gates"
+              ],
+              [
+                "digital timer"
+              ],
+              [
+                "starts the timer"
+              ],
+              [
+                "stops the timer"
+              ],
+              [
+                "mean",
+                "average"
+              ],
+              [
+                "reaction time"
+              ]
+            ],
+            "forbids": [
+              "stop-watch is suitable"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Reading a display such as $1{:}12.35$ as $112.35\\ \\text{s}$. The figure before the colon counts minutes, so multiply it by $60$ before adding the seconds."
+        },
+        {
+          "type": "check",
+          "id": "check-dough-clock",
+          "prompt": "Bread dough is left to rise. The kitchen clock reads $10{:}48$ when the dough goes in and $12{:}05$ when it comes out. For how many minutes did it rise?",
+          "hint": "Count the minutes up to the next whole hour first.",
+          "answer": {
+            "value": 77,
+            "tolerance": 0
+          },
+          "explain": "From $10{:}48$ to $11{:}48$ is $60$ minutes, and from $11{:}48$ to $12{:}05$ is $17$ more: $77$ minutes. Subtracting $10.48$ from $12.05$ as decimals gives $1.57$, which is wrong because an hour has $60$ minutes, not $100$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(12*60 + 5) - (10*60 + 48)",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "multiples",
+      "heading": "Measure many, then divide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some things are too thin for a ruler. A thin wire may be well under $1\\ \\text{mm}$ across, less than one division on a millimetre scale. Line up many of them, measure the total, and divide by how many there are."
+        },
+        {
+          "type": "text",
+          "text": "The answer is the average for one. The ruler's reading error is about the same whatever length you measure, so spread over many items it matters far less."
+        },
+        {
+          "type": "example",
+          "id": "ex-wire-coil",
+          "question": "A student wraps thin copper wire tightly round a pencil, making $40$ turns that touch side by side. The coil is $2.6\\ \\text{cm}$ long. Calculate the diameter of the wire in mm.",
+          "steps": [
+            "Change the coil length to mm: $2.6\\ \\text{cm} = 26\\ \\text{mm}$.",
+            "The turns touch side by side, so the coil is $40$ wire diameters long.",
+            "Diameter $= 26 \\div 40 = 0.65\\ \\text{mm}$."
+          ],
+          "answer": "$d = 0.65\\ \\text{mm}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2.6*10/40",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Short times work the same way. A pendulum may take only a second or two per oscillation, just a few times longer than a human reaction time. Time many swings: the reaction-time error stays about the same size, so it becomes a small part of the total."
+        },
+        {
+          "type": "definition",
+          "term": "period of an oscillation",
+          "statement": "The [[period-oscillation|period]] of an oscillation is the time taken for one complete oscillation, measured in seconds.",
+          "plain": "For a pendulum: out to one side, across to the other, and back to where it started."
+        },
+        {
+          "type": "figure",
+          "id": "P1-1-pendulum-oscillation",
+          "alt": "A pendulum: a bob on a string, held by a clamp at the top. Its left turning point, A, shows the bob solid; faint outlines mark the centre of the swing and the right turning point, B. A fixed marker stands just below the centre of the swing. One curved arrow runs from A to B and a second from B back to A. A note reads: A to B and back to A equals one oscillation, passing the marker twice.",
+          "caption": "One oscillation takes the bob past the marker twice, once each way."
+        },
+        {
+          "type": "text",
+          "text": "Set a fixed marker just under the middle of the swing. That is where the bob is quickest, so you can judge the instant it goes by most sharply. Start the stop-watch as the bob passes the marker, and count one oscillation each time it passes again going the same way."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{period} = \\dfrac{\\text{total time for all the oscillations}}{\\text{number of oscillations timed}}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-pendulum-improve",
+          "question": "A student finds the period of a pendulum like this. She starts the stop-watch when the bob is at one end of its swing and stops it when the bob next arrives back at that end. She writes this one time down as the period. Suggest two improvements to her method and give a reason for each.",
+          "steps": [
+            "Compare one oscillation with a human reaction time.",
+            "Ask where in the swing the bob's position is easiest to judge.",
+            "Say how to turn a longer timing into a period, and how to make it reliable."
+          ],
+          "answer": "Time at least $10$ complete oscillations and divide the total by the number timed. One oscillation lasts only a second or two, so the reaction-time error is a large part of it; over many oscillations the same error is a small part of the total. Start and stop the stop-watch as the bob passes a fixed marker at the centre of the swing, not at the end. At the end the bob slows down and stops for an instant, so it is hard to tell exactly when it gets there; at the centre it moves fastest, so the moment it passes is sharp. Then repeat the timing and take the [[mean|mean]] period.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "time 10+ oscillations and divide because one oscillation is comparable with reaction time; start/stop as the bob passes a marker at the centre where it is fastest, not at the end where it slows; repeat and average",
+            "requires": [
+              [
+                "10 complete oscillations",
+                "many oscillations"
+              ],
+              [
+                "divide"
+              ],
+              [
+                "reaction"
+              ],
+              [
+                "marker"
+              ],
+              [
+                "centre"
+              ],
+              [
+                "fastest"
+              ],
+              [
+                "mean",
+                "average"
+              ]
+            ],
+            "forbids": [
+              "time a single swing",
+              "time one swing",
+              "start at the end"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Counting every pass of the marker as an oscillation. The bob passes it twice in each oscillation, once each way, so count passes in one direction only."
+        },
+        {
+          "type": "check",
+          "id": "check-float-period",
+          "prompt": "A float bobs up and down on a pond. A student times $10$ complete up-and-down oscillations four times: $42.7\\ \\text{s}$, $41.9\\ \\text{s}$, $47.0\\ \\text{s}$ and $42.4\\ \\text{s}$. In one of these she lost count. What is the period of the float's oscillation, in s? Give your answer to 3 significant figures.",
+          "hint": "Decide which timing to leave out, then find the mean of the rest before dividing.",
+          "answer": {
+            "value": 4.23,
+            "tolerance": 0
+          },
+          "explain": "The $47.0\\ \\text{s}$ timing is far from the others, so it is the miscount. Mean of the rest $= \\frac{42.7 + 41.9 + 42.4}{3} = 42.33\\ \\text{s}$ for $10$ oscillations, so the period is $4.23\\ \\text{s}$. Keeping $47.0$ in the mean gives $43.5\\ \\text{s}$ and a period of $4.35\\ \\text{s}$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(42.7 + 41.9 + 42.4)/3/10",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-how-many-oscillations",
+          "prompt": "A pendulum has a period of about $1.8\\ \\text{s}$. Starting and stopping a stop-watch by hand adds an error of about $0.2\\ \\text{s}$ to each timing. What is the smallest whole number of oscillations a student should time so that this error is no more than $1\\%$ of the total time?",
+          "hint": "First work out the total time of which $0.2\\ \\text{s}$ is $1\\%$.",
+          "options": [
+            {
+              "text": "$12$",
+              "correct": true
+            },
+            {
+              "text": "$11$",
+              "correct": false
+            },
+            {
+              "text": "$20$",
+              "correct": false
+            },
+            {
+              "text": "$36$",
+              "correct": false
+            }
+          ],
+          "explain": "$0.2\\ \\text{s}$ is $1\\%$ of $0.2 \\times 100 = 20\\ \\text{s}$, so the timing must last at least $20\\ \\text{s}$. $20 \\div 1.8 = 11.1$, and $11$ oscillations take only $19.8\\ \\text{s}$, so round up to $12$. Rounding down gives $11$; using the $20\\ \\text{s}$ as the number of oscillations gives $20$; multiplying by the period instead of dividing gives $36$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "ceiling(0.2*100/1.8)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bead-row",
+          "prompt": "Twelve identical beads are threaded on a wire so that they touch. Laid along a ruler, the row runs from the $3.0\\ \\text{cm}$ mark to the $9.0\\ \\text{cm}$ mark. What is the diameter of one bead?",
+          "hint": "Find the length of the whole row first.",
+          "options": [
+            {
+              "text": "$5.0\\ \\text{mm}$",
+              "correct": true
+            },
+            {
+              "text": "$7.5\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$5.5\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$0.50\\ \\text{mm}$",
+              "correct": false
+            }
+          ],
+          "explain": "The row is $9.0 - 3.0 = 6.0\\ \\text{cm} = 60\\ \\text{mm}$ long, so one bead is $60 \\div 12 = 5.0\\ \\text{mm}$. Taking $9.0\\ \\text{cm}$ as the row's length ignores the starting mark and gives $7.5\\ \\text{mm}$. Dividing by $11$ gives $5.5\\ \\text{mm}$, and leaving the answer in cm but writing mm gives $0.50$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(9.0 - 3.0)*10/12",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Describe how to time a pendulum on Paper 5 or 6 by naming each step: a fixed marker at the centre of the swing, at least $10$ oscillations timed, the total divided by that number, and repeats with a mean."
+        }
+      ]
+    },
+    {
+      "id": "scalars-vectors",
+      "heading": "Scalars and vectors",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some quantities are fully described by a size and a unit, such as a mass of $3\\ \\text{kg}$. Others also need a direction: a $3\\ \\text{N}$ push to the left has a very different effect from one straight up."
+        },
+        {
+          "type": "definition",
+          "term": "scalar",
+          "statement": "A [[scalar|scalar]] quantity has magnitude (size) only.",
+          "plain": "A number and a unit tell you all there is to know."
+        },
+        {
+          "type": "definition",
+          "term": "vector",
+          "statement": "A [[vector|vector]] quantity has magnitude and direction.",
+          "plain": "You must also say which way, such as downwards or due north."
+        },
+        {
+          "type": "text",
+          "text": "The scalars you need: time, distance, speed, mass, temperature and energy."
+        },
+        {
+          "type": "text",
+          "text": "The vectors you need: weight, force, acceleration, velocity and gravitational field strength."
+        },
+        {
+          "type": "text",
+          "text": "Two pairs catch students out. Velocity is speed in a stated direction, so speed is a scalar but velocity is a vector. Weight is a force pulling towards the centre of the Earth, so it is a vector, while mass is a scalar."
+        },
+        {
+          "type": "example",
+          "id": "ex-field-strength-vector",
+          "level": "Extended",
+          "question": "Near the Earth's surface the gravitational field strength is $9.8\\ \\text{N/kg}$. A student says this is a scalar, because a number and a unit describe it fully. Explain why the student is wrong.",
+          "steps": [
+            "Say what gravitational field strength tells you: the force on each kilogram.",
+            "Ask whether that force has a direction.",
+            "Decide which group a quantity with a direction belongs to."
+          ],
+          "answer": "Gravitational field strength is the gravitational force on each kilogram of mass, and a force always acts in a particular direction. Near the Earth the pull on every mass points downwards, towards the centre of the Earth, so the field strength has a direction as well as a size. That makes it a vector, not a scalar. A full description is $9.8\\ \\text{N/kg}$ downwards.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "field strength is force per kg; force has direction (towards centre of Earth / downwards); so it has magnitude and direction and is a vector",
+            "requires": [
+              [
+                "force"
+              ],
+              [
+                "direction"
+              ],
+              [
+                "downwards",
+                "centre of the Earth"
+              ],
+              [
+                "vector"
+              ]
+            ],
+            "forbids": [
+              "the student is right",
+              "it is a scalar"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-car-vector",
+          "prompt": "A $950\\ \\text{kg}$ car speeds up along a straight road for $5.0\\ \\text{s}$, and its engine transfers $80\\ \\text{kJ}$ of energy. Which of these quantities is a vector?",
+          "hint": "Ask which quantity needs a direction before it is fully described.",
+          "options": [
+            {
+              "text": "the pull of the Earth on the car",
+              "correct": true
+            },
+            {
+              "text": "the car's speed",
+              "correct": false
+            },
+            {
+              "text": "the car's mass",
+              "correct": false
+            },
+            {
+              "text": "the energy transferred",
+              "correct": false
+            }
+          ],
+          "explain": "The Earth's pull on the car is its weight, a force acting downwards, so it is a vector. Speed has no direction; velocity, speed in a stated direction, would be the vector. Mass and energy have size only: it is the car's weight, not its mass, that is the vector.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the pull of the Earth on the car"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "check",
+          "id": "check-misplaced-pair",
+          "prompt": "A student sorts six quantities. Scalars: distance, speed, weight. Vectors: acceleration, temperature, force. Which two are in the wrong lists?",
+          "hint": "Test each quantity: does it need a direction?",
+          "options": [
+            {
+              "text": "weight and temperature",
+              "correct": true
+            },
+            {
+              "text": "weight and acceleration",
+              "correct": false
+            },
+            {
+              "text": "speed and temperature",
+              "correct": false
+            },
+            {
+              "text": "speed and acceleration",
+              "correct": false
+            }
+          ],
+          "explain": "Weight is a force acting downwards, so it belongs with the vectors. Temperature has no direction, so it is a scalar. Speed (no direction) and acceleration (has a direction) are already in the right lists.",
+          "verify": {
+            "kind": "choice",
+            "truth": "weight and temperature"
+          },
+          "level": "Extended"
+        },
+        {
+          "type": "mistake",
+          "text": "Calling mass a vector because weight is one. Mass has size only; weight is the force of gravity on that mass and acts downwards."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ruler marked in mm: read to the nearest $0.1\\ \\text{cm}$ with your eye square on to the mark; if the object doesn't start at zero, subtract the starting reading. Volume of a rectangular block (cuboid) = length × width × height."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Measuring cylinder: stand it on a level surface and for water (and most liquids) read the lowest point of the meniscus, keeping your eye at that height. One small division = gap between two numbered marks ÷ number of spaces between them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Timers: a clock or watch for minutes or hours, a stop-watch for a few seconds to a few minutes, a digital timer with light gates for under about a second. A stop-watch worked by hand carries a reaction-time error of about $0.1$ to $0.3\\ \\text{s}$."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tiny length or short time: measure many together, divide the total by the number of items or oscillations, then repeat and take the mean."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Period of an oscillation: the time for one complete oscillation, in s (a pendulum goes out, across and back to its start). Period = total time for the oscillations timed ÷ number of oscillations timed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended",
+          "text": "Scalar: magnitude only (time, distance, speed, mass, temperature, energy). Vector: magnitude and direction (weight, force, acceleration, velocity, gravitational field strength)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Timing a single swing of a pendulum. One swing is too short to time well by hand: time at least $10$ oscillations, divide by the number, and repeat.",
+    "Counting each pass of the marker as a whole oscillation. One oscillation passes the marker twice, so count passes in one direction only.",
+    "Reading a length from a ruler mark that isn't zero without subtracting the starting reading.",
+    "Reading a stop-watch display such as $2{:}03.50$ as $203.50\\ \\text{s}$. It is $2 \\times 60 + 3.50 = 123.50\\ \\text{s}$.",
+    "Extended: calling weight a scalar, like mass. Weight is a pull of gravity with a direction (downwards), which makes it a vector."
+  ],
+  "examTips": [
+    "Describe a measurement (Papers 3 to 6): name the instrument, say how you read it (eye level, lowest point of the meniscus for water and most liquids, starting mark) and how you reach the result, by subtracting two readings or sharing a total.",
+    "Calculate a period or an average thickness: show the total measured, what you divide it by, and the final value with its unit.",
+    "Extended: to State or Identify the vectors in a list, ask whether each quantity needs a direction. Weight, force, acceleration, velocity and gravitational field strength do."
+  ],
+  "readingMinutes": 24
+}

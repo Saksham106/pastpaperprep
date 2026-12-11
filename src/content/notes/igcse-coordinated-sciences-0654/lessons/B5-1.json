@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "B5.1",
+  "slug": "enzymes",
+  "title": "Enzymes",
+  "level": "Core",
+  "topic": 5,
+  "summary": "[[enzyme|Enzymes]] are [[protein|proteins]] that make the chemical reactions in cells fast enough for life, and come out of each reaction unchanged. Each enzyme works best at a particular temperature and [[ph|pH]]. You'll describe these effects from data and plan the experiments that measure them.",
+  "goals": [
+    {
+      "text": "Describe enzymes as proteins that act as biological [[catalyst|catalysts]] in every metabolic reaction.",
+      "bullets": [
+        "B5.1-1"
+      ]
+    },
+    {
+      "text": "Describe how temperature and pH change enzyme activity, reading the optimum from a graph or table.",
+      "bullets": [
+        "B5.1-2"
+      ]
+    },
+    {
+      "text": "Plan an investigation into the effect of temperature or pH, and work out rates from its results.",
+      "bullets": [
+        "B5.1-2"
+      ]
+    },
+    {
+      "text": "Describe and explain enzyme action and specificity using the [[active-site|active site]], substrate, enzyme–substrate complex and [[product|product]].",
+      "bullets": [
+        "B5.1-3",
+        "B5.1-4"
+      ],
+      "level": "Extended"
+    },
+    {
+      "text": "Use [[kinetic-energy|kinetic energy]], how often collisions happen, the fit of the active site and [[denaturation|denaturation]] to explain why temperature and pH change the rate.",
+      "bullets": [
+        "B5.1-5",
+        "B5.1-6"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [
+    "B4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "enzymes as biological catalysts",
+    "optimum temperature and pH of an enzyme",
+    "enzyme activity graph",
+    "active site and specificity",
+    "why enzymes are denatured",
+    "protease and milk enzyme practical"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-protein-element",
+      "prompt": "Which chemical element is found in proteins but not in carbohydrates or fats?",
+      "hint": "List the elements of each of the three groups, then compare the lists.",
+      "options": [
+        {
+          "text": "nitrogen",
+          "correct": true
+        },
+        {
+          "text": "carbon",
+          "correct": false
+        },
+        {
+          "text": "oxygen",
+          "correct": false
+        },
+        {
+          "text": "hydrogen",
+          "correct": false
+        }
+      ],
+      "explain": "Carbohydrates and fats are built from carbon, hydrogen and oxygen only. Proteins contain those three as well, plus nitrogen. Revise it in {{lesson:B4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "nitrogen"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-gelatine-biuret",
+      "prompt": "Gelatine is a protein. A student dissolves some in water and adds biuret solution. What colour does the mixture become?",
+      "hint": "Recall which food test biuret solution is used for, and its colour change.",
+      "options": [
+        {
+          "text": "purple",
+          "correct": true
+        },
+        {
+          "text": "blue",
+          "correct": false
+        },
+        {
+          "text": "blue-black",
+          "correct": false
+        },
+        {
+          "text": "brick-red",
+          "correct": false
+        }
+      ],
+      "explain": "Biuret solution starts blue and turns purple with protein. Staying blue would mean no protein; blue-black is the iodine result for starch, and brick-red the Benedict's result for reducing sugar. Revise it in {{lesson:B4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "purple"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "catalysts",
+      "heading": "Enzymes: catalysts made of protein",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Inside every cell, thousands of chemical reactions run at once. Some break big [[molecule|molecules]] into small ones; others build big molecules, such as proteins, from small ones. Together they are the cell's metabolic reactions."
+        },
+        {
+          "type": "text",
+          "text": "Left to themselves at body temperature, most of these reactions would crawl along far too slowly to keep anything alive, and heating cells enough to speed them up would damage the cells. Cells solve this with [[enzyme|enzymes]]."
+        },
+        {
+          "type": "definition",
+          "term": "enzyme",
+          "statement": "A protein, made by living cells, that works as a biological catalyst. There is an enzyme behind every metabolic reaction.",
+          "plain": "A protein that cells make to speed up their own reactions."
+        },
+        {
+          "type": "text",
+          "text": "A [[catalyst|catalyst]] increases the rate of a reaction and is still there, unchanged, when the reaction ends. So one enzyme molecule can be used over and over, on molecule after molecule of the substance it acts on."
+        },
+        {
+          "type": "text",
+          "text": "Enzymes are called biological catalysts because living cells make them. Chemistry meets the same idea in {{lesson:C6.2}}, where catalysts speed up reactions in the laboratory and in industry."
+        },
+        {
+          "type": "text",
+          "text": "Enzymes are [[protein|proteins]], so anything that breaks proteins down can stop an enzyme working."
+        },
+        {
+          "type": "check",
+          "id": "check-yeast-extract",
+          "prompt": "Scientists extract substance X from yeast. X makes sugar break down much faster. Which pair of results, from tests on X itself, would show that X is an enzyme?",
+          "hint": "Split the definition of an enzyme into its two parts, and pick the result that fits each part.",
+          "options": [
+            {
+              "text": "biuret solution turns purple; the mass of X is the same after the reaction",
+              "correct": true
+            },
+            {
+              "text": "biuret solution turns purple; the mass of X falls during the reaction",
+              "correct": false
+            },
+            {
+              "text": "Benedict's solution turns orange; the mass of X is the same after the reaction",
+              "correct": false
+            },
+            {
+              "text": "iodine solution turns blue-black; the mass of X is the same after the reaction",
+              "correct": false
+            }
+          ],
+          "explain": "An enzyme is a protein, so X turns biuret solution purple, and a catalyst is not used up, so the mass of X is unchanged at the end. A falling mass would make X a reactant. Benedict's and iodine solutions detect reducing sugar and starch, not protein ({{lesson:B4.1}}).",
+          "verify": {
+            "kind": "choice",
+            "truth": "biuret solution turns purple; the mass of X is the same after the reaction"
+          }
+        }
+      ]
+    },
+    {
+      "id": "temperature-ph",
+      "heading": "How temperature and pH change enzyme activity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Enzyme activity is the rate of the reaction an enzyme catalyses: how fast it turns the substance it acts on into [[product|products]]. Experiments measure it as a rate, such as gas given off per minute, or as the time a change takes."
+        },
+        {
+          "type": "figure",
+          "id": "B5-1-activity-graphs",
+          "alt": "Two sketch graphs of enzyme activity. Against temperature: low but not zero when cold, climbing to its highest point, the optimum temperature, then dropping steeply to zero. Against pH, 0 to 14: enzyme A peaks at pH 2 and enzyme B at pH 8, each falling on both sides of its peak.",
+          "caption": "The optimum is where activity peaks. Each enzyme has its own optimum pH."
+        },
+        {
+          "type": "text",
+          "text": "Temperature. Read the left-hand graph from left to right. A cold enzyme still works, but slowly. As the temperature rises, activity climbs until the curve peaks at the optimum temperature. In humans, many enzymes peak near body temperature, about 37 °C."
+        },
+        {
+          "type": "text",
+          "text": "Past the peak, the curve drops much faster than it rose, reaching zero at high temperatures. That loss lasts: an enzyme heated until it stops working stays inactive when it is cooled. Cold does no such harm; a chilled enzyme speeds up again as soon as it is warmed."
+        },
+        {
+          "type": "text",
+          "text": "[[ph|pH]]. The right-hand graph shows that each enzyme peaks at its own optimum pH, with lower activity on both sides of it. Enzyme B peaks in slightly alkaline conditions, at pH 8; enzyme A peaks in strong acid, at pH 2. Many enzymes peak near neutral, but no single pH suits them all."
+        },
+        {
+          "type": "example",
+          "id": "ex-intestine-ph-table",
+          "question": "An enzyme from the small intestine is tested at 37 °C in buffers of different pH. Activity in arbitrary units: pH 3, 0; pH 5, 18; pH 7, 46; pH 8, 52; pH 9, 40; pH 11, 6. Describe the effect of pH on its activity.",
+          "steps": [
+            "Describe the trend from the lowest pH up to the highest activity, quoting the data.",
+            "Name the pH with the highest activity: that is the optimum shown by these results.",
+            "Describe the trend above the optimum, again with the data."
+          ],
+          "answer": "As the pH rises from 3 to 8, the activity increases from 0 to 52 units. The highest activity is at pH 8, so the optimum pH in these results is about 8. Above pH 8 the activity decreases, falling to 6 units at pH 11.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "activity rises from 0 to 52 between pH 3 and 8; optimum about pH 8; activity falls above pH 8 to 6 at pH 11",
+            "requires": [
+              "increases",
+              "from 0 to 52",
+              "optimum",
+              "decreases",
+              [
+                "6 units",
+                "to 6"
+              ]
+            ],
+            "forbids": [
+              "killed",
+              "optimum ph is 7"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-milk-protease-method",
+          "question": "Milk powder mixed with water gives a cloudy suspension. A protease, an enzyme that digests protein, turns the suspension clear. Describe how you could use this to investigate the effect of temperature on the activity of the protease.",
+          "steps": [
+            "Say what you change and how: the temperature, set with water baths, with both liquids warmed before mixing.",
+            "Say what you measure and how you judge the end point.",
+            "Name the variables you keep the same, the repeats and a control.",
+            "Say how the results show the activity."
+          ],
+          "answer": "Use syringes to put 5 cm³ of milk suspension and 5 cm³ of pH 7 buffer solution in one test tube, and 1 cm³ of protease solution in another. Stand both tubes in a water bath at 20 °C for 5 minutes, so each reaches that temperature. Pour the protease into the milk, start a stopwatch, and hold the tube in front of a card marked with a black cross. Record the time until the cross can be seen through the liquid. Repeat at 30, 40, 50 and 60 °C, with the same volumes, concentrations and pH. Do each temperature three times and calculate the mean time. As a control, use boiled and cooled protease: the milk stays cloudy, showing that active protease causes the clearing. The shorter the time, the higher the activity, so the shortest mean time is nearest the optimum.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temperature changed with water baths; liquids equilibrated separately; time for cross to be visible measured; volumes, concentrations and pH (buffer) kept the same; repeats and mean; boiled protease control; shorter time means higher activity",
+            "requires": [
+              "water bath",
+              [
+                "5 minutes",
+                "reaches that temperature"
+              ],
+              "stopwatch",
+              "cross",
+              [
+                "volumes",
+                "volume"
+              ],
+              "buffer",
+              [
+                "three times",
+                "repeat"
+              ],
+              "mean",
+              "boiled",
+              "control",
+              "shorter the time"
+            ],
+            "forbids": [
+              "dropping pipette",
+              "longer the time, the higher"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-catalase-discs",
+          "prompt": "Paper discs soaked in catalase sink in hydrogen peroxide solution, then float up as oxygen bubbles collect on them. Times to float: P at 10 °C, 48 s; Q at 25 °C, 21 s; R at 35 °C, 12 s; S at 50 °C, 30 s; T at 70 °C, no rise in 5 minutes. A student concludes that catalase worked best in tube P, because its disc took longest. Which correction is right?",
+          "hint": "Decide first whether a long time to float means a fast or a slow reaction.",
+          "options": [
+            {
+              "text": "the shortest time means the fastest reaction, so R worked best",
+              "correct": true
+            },
+            {
+              "text": "none: the longest time means the most oxygen, so P worked best",
+              "correct": false
+            },
+            {
+              "text": "S's disc rose at the highest temperature, so S worked best",
+              "correct": false
+            }
+          ],
+          "explain": "Each disc rises once enough oxygen has collected on it, so the sooner it rises, the faster the catalase is working: 12 s in R is the highest activity, and P's 48 s is the lowest of the discs that rose. Every disc needs about the same oxygen to rise, so a longer time does not mean more oxygen. S took longer than Q and R, so the warmest tube with a rising disc was not the fastest.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the shortest time means the fastest reaction, so R worked best"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-powder-ph",
+          "prompt": "An enzyme in a biological washing powder works fastest at pH 9. Which change would increase its activity?",
+          "hint": "Compare how far each starting and final pH is from the optimum.",
+          "options": [
+            {
+              "text": "raising the pH from 7 to 8",
+              "correct": true
+            },
+            {
+              "text": "raising the pH from 9 to 11",
+              "correct": false
+            },
+            {
+              "text": "lowering the pH from 8 to 7",
+              "correct": false
+            }
+          ],
+          "explain": "Moving towards the optimum raises activity, so 7 to 8 helps. Going from 9 to 11 moves away from it: more alkaline is not always better. Lowering from 8 to 7 also moves away from pH 9; it assumes every enzyme prefers neutral.",
+          "verify": {
+            "kind": "choice",
+            "truth": "raising the pH from 7 to 8"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-milk-rate",
+          "prompt": "In the milk method above, at 40 °C the cross appears after 46 s, 50 s and 68 s. Find the mean time, leaving out the anomalous result, then calculate the rate as 1000 ÷ mean time in seconds. Give the rate to 3 significant figures.",
+          "hint": "Spot the time that does not fit the other two before you average.",
+          "answer": {
+            "value": 20.8,
+            "tolerance": 0
+          },
+          "explain": "68 s is far from the other two, so leave it out. Mean $= \\frac{46 + 50}{2} = 48\\ \\text{s}$, and rate $= \\frac{1000}{48} = 20.83\\ldots \\approx 20.8$. Including 68 s gives a mean of 54.7 s and a rate of 18.3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1000/avg([46,50])",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-milk-ph-controls",
+          "prompt": "A student adapts the milk method above to investigate pH, using buffers of pH 4, 6, 8 and 10 in place of the pH 7 buffer. Which two variables must the student keep the same?",
+          "hint": "Sort the variables into the one changed, the one measured and the ones held fixed.",
+          "options": [
+            {
+              "text": "temperature and volume of protease",
+              "correct": true
+            },
+            {
+              "text": "pH and volume of protease",
+              "correct": false
+            },
+            {
+              "text": "temperature and time for the cross to appear",
+              "correct": false
+            },
+            {
+              "text": "pH and time for the cross to appear",
+              "correct": false
+            }
+          ],
+          "explain": "pH is now the variable being changed, so it cannot also be kept the same; one water bath holds the temperature fixed, alongside the volumes. The time for the cross to appear is what is measured, so it is not held fixed either.",
+          "verify": {
+            "kind": "choice",
+            "truth": "temperature and volume of protease"
+          }
+        }
+      ]
+    },
+    {
+      "id": "active-site",
+      "heading": "Active site, substrate and specificity",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every enzyme acts on a particular molecule, called its substrate. The substrate binds at one small part of the enzyme's surface, a dip of a particular shape called the [[active-site|active site]]."
+        },
+        {
+          "type": "text",
+          "text": "The substrate's shape and the active site's shape are [[complementary-shape|complementary]]: the substrate slots in the way the right key slots into its lock. Complementary means matching, not identical."
+        },
+        {
+          "type": "text",
+          "text": "1. A substrate molecule collides with the enzyme and fits into the active site. 2. Enzyme and substrate together form an enzyme–substrate complex, and the reaction happens. 3. The products leave the active site. The enzyme is exactly as it was, ready to bind another substrate molecule."
+        },
+        {
+          "type": "figure",
+          "id": "B5-1-enzyme-action",
+          "alt": "Five panels. Panel 1: a substrate with a rounded lower end moves towards an enzyme; labels substrate, enzyme and active site, a rounded hollow of matching shape. Panel 2: the substrate sits in the active site, labelled enzyme–substrate complex. Panel 3: two products, the halves of the substrate, move away, labelled products and enzyme unchanged. Panel 4: a molecule with a different shape, square at the bottom, rests on the active site but cannot enter, captioned wrong shape: no fit. Panel 5: an enzyme whose active site has changed shape to a shallow jagged dip, with the substrate above, captioned denatured: no fit.",
+          "caption": "Panels 1–3 show one cycle of enzyme action. Panel 4 shows specificity; panel 5 shows a denatured enzyme."
+        },
+        {
+          "type": "text",
+          "text": "The same cycle serves two kinds of reaction. In one, the substrate is split into two or more smaller products, as in the figure; in the other, small substrate molecules are joined into a larger one."
+        },
+        {
+          "type": "text",
+          "text": "This is why enzymes are specific. Each one catalyses the reaction of a single substrate, or a single type of substrate, because nothing without the complementary shape can bind and form a complex. An enzyme that digests starch cannot digest cellulose, though both are glucose chains, because cellulose's glucose units are linked into a shape that does not fit."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that the substrate has an active site, or that the active site and the substrate are identical in shape. The active site belongs to the enzyme, and its shape is complementary to the substrate."
+        },
+        {
+          "type": "example",
+          "id": "ex-lactase-milk",
+          "question": "Lactase is added to milk to make lactose-free milk. It breaks lactose, the sugar in milk, into glucose and galactose, but it does not break down the protein in the milk. Describe how lactase acts on lactose, and explain why it does not act on the protein.",
+          "steps": [
+            "Name the substrate and say how it reaches and fits the active site.",
+            "Name the complex, then the products and what happens to the enzyme.",
+            "Explain specificity: compare the protein's shape with the active site."
+          ],
+          "answer": "Lactose is the substrate of lactase. A lactose molecule collides with lactase and fits into its active site, whose shape is complementary to lactose. They form an enzyme–substrate complex, in which lactose is broken down into the products, glucose and galactose. These are released, and the unchanged lactase can bind another lactose molecule. The milk protein lacks a complementary shape, so it cannot enter the active site and no enzyme–substrate complex forms: lactase is specific to lactose.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lactose is the substrate; fits active site of complementary shape; enzyme-substrate complex; products glucose and galactose released; enzyme unchanged; protein not complementary, cannot fit, no complex; specific",
+            "requires": [
+              "substrate",
+              "active site",
+              "complementary",
+              "substrate complex",
+              "glucose and galactose",
+              "unchanged",
+              [
+                "lacks a complementary shape",
+                "cannot enter"
+              ],
+              "specific"
+            ],
+            "forbids": [
+              "same shape as the active site",
+              "active site of the lactose",
+              "lactase is used up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sucrase-tube",
+          "level": "Extended",
+          "prompt": "Sucrase breaks sucrose into glucose and fructose. A sucrase solution is mixed with sucrose solution and left until no sucrose remains. Which molecules are now in the tube, apart from water?",
+          "hint": "Follow the complex to the end of the reaction, and remember what a catalyst is.",
+          "options": [
+            {
+              "text": "sucrase, glucose and fructose",
+              "correct": true
+            },
+            {
+              "text": "glucose and fructose only",
+              "correct": false
+            },
+            {
+              "text": "sucrase–sucrose complexes, glucose and fructose",
+              "correct": false
+            }
+          ],
+          "explain": "Each complex breaks apart, releasing the products and the unchanged enzyme. Leaving out sucrase treats the catalyst as a used-up reactant.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sucrase, glucose and fructose"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-galactose-shape",
+          "level": "Extended",
+          "prompt": "An enzyme in yeast acts on glucose. Galactose molecules contain exactly the same atoms as glucose, but arranged in a different shape. Predict what happens when galactose is added to this enzyme.",
+          "hint": "Decide what a molecule needs in order to form a complex with this enzyme, then test galactose against it.",
+          "options": [
+            {
+              "text": "galactose is not changed, because it does not fit the active site",
+              "correct": true
+            },
+            {
+              "text": "galactose is broken down, because it has the same atoms as glucose",
+              "correct": false
+            },
+            {
+              "text": "galactose is broken down, because the active site changes to fit it",
+              "correct": false
+            },
+            {
+              "text": "galactose is not changed, because it denatures the enzyme",
+              "correct": false
+            }
+          ],
+          "explain": "Binding depends on shape. Galactose is not complementary to this active site, so no complex forms. Having the same atoms is not enough, and the active site does not reshape itself around any molecule.",
+          "verify": {
+            "kind": "choice",
+            "truth": "galactose is not changed, because it does not fit the active site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "explaining",
+      "heading": "Explaining the effects of temperature and pH",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Take the rising side of the temperature graph first. When the mixture is warmed, the enzyme molecules and the substrate molecules gain [[kinetic-energy|kinetic energy]], so they move about faster and run into each other more often."
+        },
+        {
+          "type": "text",
+          "text": "A collision is effective when the substrate lands in the active site and a complex forms. With more of these every second, complexes and products form faster, so the rate rises. This is the [[collision-theory|collision theory]] of {{lesson:C6.2}}, applied to enzymes."
+        },
+        {
+          "type": "text",
+          "text": "Past the optimum, the extra energy works against the enzyme. As the protein shakes more violently, its folded shape starts to come apart and the active site distorts. Substrate molecules that arrive no longer fit it well, so fewer collisions end in a complex and the rate falls."
+        },
+        {
+          "type": "definition",
+          "term": "denaturation",
+          "statement": "Lasting damage to an enzyme's shape that distorts its active site, so the substrate no longer fits. High temperature causes it, and so does a pH well away from the enzyme's optimum.",
+          "plain": "The enzyme is bent out of shape for good."
+        },
+        {
+          "type": "text",
+          "text": "Once every molecule is [[denaturation|denatured]], the rate is zero, and cooling does not restore the shape. Cold causes no denaturation: the molecules simply collide less often."
+        },
+        {
+          "type": "text",
+          "text": "A change in pH does not alter the molecules' kinetic energy: it changes how well the substrate fits. The further the pH moves from the optimum, the more the active site is distorted and the fewer complexes form each second. A pH well away from the optimum denatures the enzyme."
+        },
+        {
+          "type": "example",
+          "id": "ex-pineapple-jelly",
+          "question": "Fresh pineapple contains a protease that digests gelatine, a protein, so jelly made with it does not set. Jelly made with canned pineapple, heated to about 90 °C, sets normally. (a) Explain why the canned pineapple lets the jelly set. (b) The protease's optimum is well above 35 °C, and it digests dissolved gelatine faster at 35 °C than at 20 °C. A student says this is because warming changes the active site to fit gelatine better. Explain why she is wrong, and give the correct explanation.",
+          "steps": [
+            "(a) 90 °C is far above the optimum: link the heat to the shape of the active site, then to fit.",
+            "(a) Name the result: denaturation, so no digestion and the jelly sets.",
+            "(b) Below the optimum the active site keeps its shape: say so, then link higher temperature to kinetic energy, collisions and complexes."
+          ],
+          "answer": "(a) At 90 °C, far above its optimum, the protease molecules vibrate so much that their shape changes. The active site changes shape, so gelatine no longer fits it and no enzyme–substrate complexes form. The protease is denatured, so the gelatine is not digested and the jelly sets. (b) Below the optimum the active site does not change shape; it already fits gelatine, and a change of shape would lower the rate, not raise it. Raising the temperature from 20 °C to 35 °C gives the protease and gelatine molecules more kinetic energy, so they move about faster and collide more often. There are more effective collisions, so more enzyme–substrate complexes form each second and the gelatine is digested faster.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) heat changes shape of active site, gelatine no longer fits, no complexes, denatured; (b) below the optimum the active site does not change shape; more kinetic energy at 35 °C, more frequent collisions, more effective collisions, more complexes per second",
+            "requires": [
+              "active site changes shape",
+              "no longer fits",
+              "denatured",
+              "does not change shape",
+              "more kinetic energy",
+              "collide more often",
+              "effective collisions",
+              "substrate complexes form each second"
+            ],
+            "forbids": [
+              "killed",
+              "less kinetic energy at 35",
+              "protease is used up"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Claiming that past the optimum the molecules slow down, or that the product stops fitting. They move faster than ever; what fails is the substrate's fit in the changed active site."
+        },
+        {
+          "type": "check",
+          "id": "check-heated-quarter-rate",
+          "level": "Extended",
+          "prompt": "An enzyme solution (optimum 35 °C) is kept at 60 °C for 15 minutes, then cooled to 35 °C and given its substrate. It reacts at about a quarter of the rate of an unheated sample at 35 °C. Which explains the lower rate?",
+          "hint": "Both samples react at the same temperature, so look for a lasting change and what caused it.",
+          "options": [
+            {
+              "text": "most enzyme molecules were denatured by the heat, so fewer active sites fit the substrate",
+              "correct": true
+            },
+            {
+              "text": "most enzyme molecules were denatured by the cooling, so fewer active sites fit the substrate",
+              "correct": false
+            },
+            {
+              "text": "most enzyme molecules were killed by the heat, so fewer are alive to make products",
+              "correct": false
+            },
+            {
+              "text": "most enzyme molecules were used up by the heat, so fewer are left to make products",
+              "correct": false
+            }
+          ],
+          "explain": "The lasting change came from the heat: at 60 °C most molecules lost their active-site shape for good. Cooling lowers kinetic energy but never denatures an enzyme. Enzymes are not alive, and a catalyst is not used up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "most enzyme molecules were denatured by the heat, so fewer active sites fit the substrate"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pea-two-tubes",
+          "level": "Extended",
+          "prompt": "An enzyme from pea seeds works fastest at pH 7 and 35 °C. Tube A is kept at pH 7 and 15 °C; tube B at pH 4 and 35 °C. Both react at about half the maximum rate. Which explains the lower rate in each tube?",
+          "hint": "For each tube, find the condition that is away from its optimum, then ask what that condition changes.",
+          "options": [
+            {
+              "text": "A: fewer collisions; B: the active site has changed shape",
+              "correct": true
+            },
+            {
+              "text": "A: the active site has changed shape; B: fewer collisions",
+              "correct": false
+            },
+            {
+              "text": "A and B: fewer collisions, as the molecules move more slowly",
+              "correct": false
+            },
+            {
+              "text": "A and B: the active site has changed shape, so less substrate fits",
+              "correct": false
+            }
+          ],
+          "explain": "In A only the temperature is below the optimum: the molecules have less kinetic energy and collide less often, but the active sites keep their shape. In B the temperature is at the optimum, so kinetic energy is unchanged; pH 4 alters the active site's shape, so the substrate fits fewer enzyme molecules. Cold does not change the shape, and pH does not change how fast the molecules move.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A: fewer collisions; B: the active site has changed shape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Enzymes are proteins that act as biological catalysts: they speed up metabolic reactions without being changed themselves. Every metabolic reaction involves enzymes.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Each enzyme has an optimum temperature and an optimum pH, where its activity is highest. Below the optimum temperature its activity is lower; above it, activity falls steeply and stops at high temperatures.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Enzyme activity falls on both sides of the optimum pH, and different enzymes have different optimum pH values.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "To investigate temperature, set it with water baths and fix the pH with a buffer; to investigate pH, use buffers at one temperature. A boiled-enzyme tube is the control.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "In each cycle the substrate binds to the active site, forming an enzyme–substrate complex; then the products leave and the enzyme, unchanged, binds the next substrate molecule. Only a molecule whose shape is complementary to the active site can bind, which makes each enzyme specific.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "Up to the optimum temperature, extra kinetic energy makes effective collisions more frequent, so enzyme–substrate complexes form faster. Beyond it, the active site distorts, fewer substrate molecules fit, and the enzyme ends up denatured.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        },
+        {
+          "type": "fact",
+          "text": "A pH away from the optimum alters the active site's shape, so the substrate fits less well; a pH well away from it denatures the enzyme. Denaturation is permanent, and enzymes are denatured, not killed.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying that heat kills an enzyme. An enzyme is a protein molecule, not a living thing: describe what happens to its activity instead.",
+    "Writing units in every cell of a results table, or m for minutes. Put the unit once in the column heading after a solidus, as time / s or time / min.",
+    "Choosing a dropping pipette to measure the enzyme solution. It has no scale, so name a syringe or a measuring cylinder.",
+    "Extended: writing that a low temperature denatures an enzyme. In the cold the active site keeps its shape; the molecules just meet less often, and activity returns on warming.",
+    "Extended: bringing kinetic energy into an explanation of a pH change. pH alters the shape of the active site; it does not change how fast the molecules move."
+  ],
+  "examTips": [
+    "For \"Describe\" with enzyme data, give three things in order: what happens as the variable rises towards the peak, the optimum value, and what happens beyond it. Quote numbers from the data, each with its unit.",
+    "For a Paper 5 or 6 plan, give the independent variable with its values, the dependent variable and how it is measured, two fixed variables with the way each is held constant (water bath, buffer), repeats and a control.",
+    "Extended: \"Explain\" a drop in activity past the optimum step by step: the heat alters the active site's shape, so the substrate cannot fit, so fewer enzyme–substrate complexes form; the enzyme is denatured. Writing \"denatured\" on its own is not a full explanation.",
+    "Extended: on the rising side of the temperature curve the active site has not changed shape, so build the explanation from kinetic energy and the frequency of effective collisions."
+  ],
+  "readingMinutes": 29
+}

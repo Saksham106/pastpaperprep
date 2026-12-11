@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "P4.5.5",
+  "slug": "the-d-c-motor",
+  "title": "The d.c. motor",
+  "level": "Extended",
+  "topic": 35,
+  "summary": "Pass a current round a coil that sits in a [[magnetic-field|magnetic field]] and its two sides are pushed opposite ways, which can spin it. Adding turns, raising the current or using stronger magnets gives a bigger turning effect. An [[electric-motor|electric motor]] adds a split-ring commutator and brushes, so the coil keeps spinning the same way.",
+  "goals": [
+    {
+      "text": "Explain why a coil with a current in it can turn when it sits between magnetic poles, using the forces on its sides and their [[moment|moments]].",
+      "bullets": [
+        "P4.5.5-1"
+      ]
+    },
+    {
+      "text": "State the three changes that increase the turning effect on the coil, and spot changes that do not.",
+      "bullets": [
+        "P4.5.5-1"
+      ]
+    },
+    {
+      "text": "Describe how a d.c. motor keeps turning one way, and the jobs of its split-ring commutator and brushes.",
+      "bullets": [
+        "P4.5.5-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "P1.5.2",
+    "P4.2.2",
+    "P4.5.4"
+  ],
+  "papers": [
+    "P2",
+    "P4"
+  ],
+  "synonyms": [
+    "how a dc motor works",
+    "split ring commutator",
+    "why does a coil turn in a magnetic field",
+    "increase the turning effect of a motor",
+    "brushes in an electric motor"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-valve-key",
+      "prompt": "A plumber grips both ends of a T-shaped valve key and looks down on it from above. She pushes the right-hand end away from her and pulls the left-hand end towards her, equally hard. Which way does the key turn, as she sees it?",
+      "hint": "Find the moment of each force about the centre of the key, and its sense.",
+      "options": [
+        {
+          "text": "anticlockwise",
+          "correct": true
+        },
+        {
+          "text": "it does not turn, as the forces are equal and opposite",
+          "correct": false
+        },
+        {
+          "text": "clockwise",
+          "correct": false
+        }
+      ],
+      "explain": "Both forces have an anticlockwise moment about the centre, so the moments add. Equal and opposite forces cancel each other's turning only when they act along the same line. Revise it in {{lesson:P1.5.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "anticlockwise"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-lhr-finger",
+      "prompt": "In Fleming's rule for the push on a wire, which part of the left hand points along the conventional current?",
+      "hint": "Recall the memory aid that pairs each quantity with a finger or the thumb.",
+      "options": [
+        {
+          "text": "the second finger",
+          "correct": true
+        },
+        {
+          "text": "the first finger",
+          "correct": false
+        },
+        {
+          "text": "the thumb",
+          "correct": false
+        }
+      ],
+      "explain": "First finger: field. Second finger: current. Thumb: force, or motion. Revise it in {{lesson:P4.5.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the second finger"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "turning",
+      "heading": "Why a coil turns",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a rectangular coil of wire on an axle, free to spin in the gap of a [[permanent-magnet|permanent magnet]]. Current goes out along one long side of the coil and returns along the other."
+        },
+        {
+          "type": "text",
+          "text": "By the [[motor-effect|motor effect]] ({{lesson:P4.5.4}}), opposite currents in the same field are pushed opposite ways, as the [[left-hand-rule|left-hand rule]] shows. So one long side is forced upwards while its partner is forced downwards."
+        },
+        {
+          "type": "text",
+          "text": "These two forces are the same size and point opposite ways. They don't cancel, though, because each acts on a different side of the axle. Both give a [[moment|moment]] about the axle in one sense, so their turning effects add and the coil rotates."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-5-coil-positions",
+          "alt": "Two end-on views of a coil on an axle, with the magnet's N pole to the left and its S pole to the right. Left view: the coil lies along the field; its left side, current into the page, is pushed down and its right side, current out of the page, is pushed up: biggest turning effect. Right view: the coil stands upright, square-on to the field; the upper side is forced up and the lower side down, along a line through the axle: no turning effect.",
+          "caption": "The same forces act in both positions; only on the left do they turn the coil."
+        },
+        {
+          "type": "text",
+          "text": "Position matters. The turning effect peaks when the coil lies along the field lines. With the coil square-on to the field (its plane at right angles to the field lines), both forces line up through the axle and have no moment, so a coil switched on there doesn't start to turn."
+        },
+        {
+          "type": "example",
+          "id": "ex-cancel-claim",
+          "question": "Ali looks at a motor coil lying along the field lines and says: \"The forces on the two sides are equal and opposite, so they cancel and the coil cannot turn.\" Explain why Ali is wrong.",
+          "steps": [
+            "Agree with what is true: the forces are equal and opposite.",
+            "Then ask where each force acts compared with the axle, and what that means for their moments."
+          ],
+          "answer": "Ali is right that the forces have equal sizes and opposite directions, so the coil is not pushed sideways. But the two forces are not in line: one acts on each side of the axle. Their moments about the axle turn the coil the same way, so the moments add up. This gives a resultant turning effect, and the coil turns.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "equal and opposite forces, but not in line: one on each side of the axle; moments in the same sense add; resultant turning effect",
+            "requires": [
+              "not in line",
+              "each side of the axle",
+              [
+                "moments about the axle",
+                "moment"
+              ],
+              "same way",
+              "moments add up",
+              "turning effect"
+            ],
+            "forbids": [
+              "no turning effect",
+              "cannot turn because"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The turning effect gets bigger with:"
+        },
+        {
+          "type": "text",
+          "text": "(a) more turns on the coil, since every turn adds two more pushes;"
+        },
+        {
+          "type": "text",
+          "text": "(b) a larger current, which makes the push on every side larger;"
+        },
+        {
+          "type": "text",
+          "text": "(c) a stronger [[magnetic-field|magnetic field]] (stronger magnets, or poles brought closer), which also makes every push larger."
+        },
+        {
+          "type": "text",
+          "text": "Reversing the current, or swapping the poles, makes the coil turn the other way. Neither change makes the turning effect bigger."
+        },
+        {
+          "type": "check",
+          "id": "check-two-ways-marks",
+          "prompt": "An exam question asks for two changes that would make a d.c. motor's coil turn with a bigger turning effect. Which student's answer earns both marks?",
+          "hint": "Test each part on its own: does it make the turning effect bigger, and does it say which way to change?",
+          "options": [
+            {
+              "text": "fit stronger magnets, and turn up the supply so the current is larger",
+              "correct": true
+            },
+            {
+              "text": "turn up the supply so the current is larger, and swap the supply leads round",
+              "correct": false
+            },
+            {
+              "text": "fit stronger magnets, and turn them round so the poles swap",
+              "correct": false
+            },
+            {
+              "text": "change the magnet, and change the current",
+              "correct": false
+            }
+          ],
+          "explain": "A stronger field and a larger current each make every push larger, so both parts score. Swapping the leads reverses the current and turning the magnets round swaps the poles: each only makes the coil turn the other way, so those answers score once. \"Change the magnet\" and \"change the current\" don't say which way, so neither scores.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fit stronger magnets, and turn up the supply so the current is larger"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-one-side-outside",
+          "prompt": "In a badly built model motor, only one side of the coil lies between the magnet's poles. The coil starts along the field and a current is switched on. What happens?",
+          "hint": "Work out the moment of each force about the axle, then add them.",
+          "options": [
+            {
+              "text": "it turns, with half the usual turning effect",
+              "correct": true
+            },
+            {
+              "text": "it does not turn, as there is no opposite force to pair with",
+              "correct": false
+            },
+            {
+              "text": "it turns, with the usual turning effect",
+              "correct": false
+            }
+          ],
+          "explain": "The side in the field still has a moment about the axle, so the coil turns, but with one moment instead of two the turning effect halves. A single force can turn an object about a pivot; it needs no partner.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it turns, with half the usual turning effect"
+          }
+        }
+      ]
+    },
+    {
+      "id": "commutator",
+      "heading": "Keeping a d.c. motor turning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On its own, the coil would swing until it was square-on to the field, overshoot, get pushed back and settle there. To keep it spinning one way, its current must flip every half turn, at the instant the coil is square-on."
+        },
+        {
+          "type": "definition",
+          "term": "split-ring commutator",
+          "statement": "A copper ring cut into two halves with an insulating gap between them, mounted on the axle so it turns with the coil. Each half is joined to one end of the coil.",
+          "plain": "A switch that turns with the coil and flips its current twice in every turn."
+        },
+        {
+          "type": "text",
+          "text": "Two brushes, usually carbon blocks, stay still and press lightly on the spinning ring. They are wired to the [[direct-current|direct current]] supply, so current goes in through one brush, round the coil and out through the other. Because they slide, the coil's leads never twist."
+        },
+        {
+          "type": "figure",
+          "id": "P4-5-5-motor",
+          "alt": "Perspective drawing of a simple d.c. motor. A flat rectangular coil lies level in the gap of a magnet, N pole to the left and S pole to the right, with dashed field lines from N to S. The axle carries a split ring of two separate metal halves, one joined to each end of the coil. Two fixed brushes touch the ring and are wired to the terminals of a d.c. supply. Current runs away from the viewer along the coil's left side, which has a downward force arrow, and back along its right side, which has an upward one.",
+          "caption": "The split ring turns with the coil; the brushes stay put."
+        },
+        {
+          "type": "text",
+          "text": "1. The pushes on the two long sides start the coil spinning. When it is square-on to the field, the brushes slide across the gaps in the ring; there is no turning effect at that moment, but the coil's motion carries it through."
+        },
+        {
+          "type": "text",
+          "text": "2. Each brush has now moved onto the opposite half of the ring, which flips the coil's current."
+        },
+        {
+          "type": "text",
+          "text": "3. So the side passing the N pole always has current in one direction and is always pushed the same way. The coil keeps spinning in one direction."
+        },
+        {
+          "type": "text",
+          "text": "A running motor transfers energy from the supply to the kinetic store of the coil and whatever it drives ({{lesson:P1.6.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-side-x-one-turn",
+          "question": "In a d.c. motor, side X of the coil starts beside the N pole, with the coil lying along the field and the force on X acting downwards. Describe what happens to the current in side X, and to the force on it, during one complete turn, and explain how this keeps the motor turning one way.",
+          "steps": [
+            "Split the turn where the coil is square-on to the field: after a quarter turn and after three-quarters of a turn.",
+            "For each part, say which pole X is beside, which way its current flows and which way its force acts."
+          ],
+          "answer": "After a quarter turn the coil is square-on to the field and the brushes cross the gaps in the split ring, so the current in X reverses. X is now rising past the S pole, and the force on it acts upwards, turning the coil the same way as before. After three-quarters of a turn the current in X reverses again, and its force points down as it passes the N pole. So the current flips every half turn, the coil always turns in the same direction, and the brushes keep it connected.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "current in X reverses at the quarter and three-quarter turn positions (every half turn); force on X down beside N, up beside S; coil always turned the same way; brushes keep contact",
+            "requires": [
+              "quarter turn",
+              "current in X reverses",
+              "force on it acts upwards",
+              "three-quarters of a turn",
+              "every half turn",
+              "same direction",
+              "brushes"
+            ],
+            "forbids": [
+              "reverses the magnetic field",
+              "speeds up"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Thinking the commutator speeds the motor up or adds force. All it does is flip the coil's current each half turn, which keeps the rotation going one way."
+        },
+        {
+          "type": "check",
+          "id": "check-gaps-bridged",
+          "prompt": "In an old d.c. motor, conducting dust from the brushes fills both gaps in the split ring, so its two halves are joined. What happens when the motor is switched on?",
+          "hint": "Trace the easiest path the current can take from the supply and back.",
+          "options": [
+            {
+              "text": "the coil stays still, as the current goes from brush to brush through the ring",
+              "correct": true
+            },
+            {
+              "text": "the coil rocks to and fro and stops, as its current no longer reverses",
+              "correct": false
+            },
+            {
+              "text": "the coil spins as before, as both brushes still touch the ring",
+              "correct": false
+            }
+          ],
+          "explain": "With the gaps bridged, the ring joins the two brushes directly. The coil's two ends are now joined to the same piece of metal, so the current takes the ring and almost none goes round the coil: no force, no turning effect. Rocking needs a current in the coil that never flips, but the coil gets almost none. Spinning as before forgets the easy path through the ring.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the coil stays still, as the current goes from brush to brush through the ring"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-top-side-current",
+          "prompt": "A motor coil is seen end-on. The magnet's N pole is at the top of the page and its S pole at the bottom, and the coil lies along the field, so its two sides are at the top and the bottom. Which way must the current flow in the top side for the coil to turn anticlockwise?",
+          "hint": "Decide which way the top side must be pushed, then use the left-hand rule backwards.",
+          "options": [
+            {
+              "text": "into the page",
+              "correct": true
+            },
+            {
+              "text": "out of the page",
+              "correct": false
+            },
+            {
+              "text": "down the page",
+              "correct": false
+            },
+            {
+              "text": "to the left",
+              "correct": false
+            }
+          ],
+          "explain": "Anticlockwise needs the top side pushed left. First finger down the page (field), thumb to the left (force): the second finger points into the page. Out of the page comes from using the right hand. A current down the page, along the field, feels no force, and left is the force's direction, not the current's.",
+          "verify": {
+            "kind": "choice",
+            "truth": "into the page"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A coil carrying a current between magnetic poles is pushed opposite ways on its two sides. Unless the coil's plane is perpendicular to the field lines, the two moments about the axle add, so the coil rotates."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The turning effect on the coil rises with (a) the number of turns, (b) the current and (c) how strong the magnetic field is. Swapping the current's direction, or the field's, makes the coil spin the other way with a turning effect of the same size; swapping both leaves the rotation as it was."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "d.c. motor: the split-ring commutator spins with the coil and flips the coil's current every half turn, each time the coil's plane is perpendicular to the field lines, so the rotation stays one way. The fixed brushes press on the ring and feed current to the spinning coil."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the forces on the two sides balance, so the coil can't turn. They act on either side of the axle, so their turning effects add.",
+    "Giving \"reverse the current\" as a way to get a bigger turning effect. It only makes the coil turn the other way.",
+    "Saying the commutator reverses the magnetic field. The magnets are fixed; the commutator reverses the current in the coil.",
+    "Mixing up the parts: the brushes are the fixed contacts, and the split ring turns with the coil. Slip rings are not split and belong to an a.c. generator."
+  ],
+  "examTips": [
+    "\"State\" each change with its direction: \"more turns\", \"a larger current\", \"a stronger magnet\". \"Change the magnet\" is too vague for the mark.",
+    "To \"describe\" a d.c. motor, give separate points: the two sides pushed opposite ways, the turning effect this makes, the current flipped by the commutator each half turn so the rotation stays one way, and the brushes keeping contact."
+  ],
+  "readingMinutes": 15
+}

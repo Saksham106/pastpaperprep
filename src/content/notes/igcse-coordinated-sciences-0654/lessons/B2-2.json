@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "B2.2",
+  "slug": "size-of-specimens",
+  "title": "Size of specimens",
+  "level": "Core",
+  "topic": 2,
+  "summary": "A photograph, a microscope view or your own drawing rarely shows a specimen at its real size. [[magnification|Magnification]] is the factor that scales the real specimen up (or down) to the image, and one formula links it to the image size and the actual size. Know it and you can find any one of the three from the other two.",
+  "goals": [
+    {
+      "text": "State how magnification links image size to actual size, and turn the formula round to find either length.",
+      "bullets": [
+        "B2.2-1"
+      ]
+    },
+    {
+      "text": "Measure an image with a ruler in millimetres, then work out how big the real specimen is, or how much a photograph or drawing enlarges it.",
+      "bullets": [
+        "B2.2-2"
+      ]
+    },
+    {
+      "text": "Change lengths between millimetres and micrometres so both sizes share a unit before you use the formula.",
+      "bullets": [
+        "B2.2-3"
+      ],
+      "level": "Extended"
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "synonyms": [
+    "magnification equation biology",
+    "how to work out actual size of a cell",
+    "image size divided by actual size",
+    "magnification of my drawing",
+    "millimetres to micrometres",
+    "rearranging the magnification formula"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shell-ruler",
+      "prompt": "A shell lies along a ruler. One end is at the 0 mark and the other is at the third small division after the 5 cm mark. How long is the shell in millimetres?",
+      "hint": "Count how many millimetres make up each whole centimetre first.",
+      "options": [
+        {
+          "text": "$53\\ \\text{mm}$",
+          "correct": true
+        },
+        {
+          "text": "$5.3\\ \\text{mm}$",
+          "correct": false
+        },
+        {
+          "text": "$8\\ \\text{mm}$",
+          "correct": false
+        },
+        {
+          "text": "$530\\ \\text{mm}$",
+          "correct": false
+        }
+      ],
+      "explain": "Each centimetre is 10 mm, so 5 cm is 50 mm, and three more divisions make 53 mm. The value 5.3 is the length in cm with the wrong unit, and 8 comes from adding 5 and 3.",
+      "verify": {
+        "kind": "exact",
+        "truth": "5*10+3",
+        "unit": "mm"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-seedling-growth",
+      "prompt": "Growth rate = increase in height ÷ time. A sunflower seedling grows at a steady $3$ mm per day. How much taller is it after $12$ days?",
+      "hint": "Rearrange the formula so that the increase in height stands alone.",
+      "options": [
+        {
+          "text": "$36\\ \\text{mm}$",
+          "correct": true
+        },
+        {
+          "text": "$4\\ \\text{mm}$",
+          "correct": false
+        },
+        {
+          "text": "$15\\ \\text{mm}$",
+          "correct": false
+        },
+        {
+          "text": "$0.25\\ \\text{mm}$",
+          "correct": false
+        }
+      ],
+      "explain": "Increase in height = growth rate × time $= 3 \\times 12 = 36$ mm. Dividing 12 by 3 gives 4 and dividing 3 by 12 gives 0.25; adding the numbers gives 15. None of these follows from the formula.",
+      "verify": {
+        "kind": "exact",
+        "truth": "3*12",
+        "unit": "mm"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "formula",
+      "heading": "The magnification formula",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You meet images of living things all the time: a photograph in a textbook, the view down a microscope, a drawing you make in a practical. Most of them show the specimen larger than life."
+        },
+        {
+          "type": "text",
+          "text": "The [[magnification|magnification]] of an image says how many times larger it is than the real specimen. The specimen's real length is called its actual size."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{magnification} = \\dfrac{\\text{image size}}{\\text{actual size}} \\qquad \\text{(lengths in one unit, e.g. mm)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "text",
+          "text": "Measure the image and the specimen in millimetres (mm). The units cancel, so a magnification is a plain number. Write it after a times sign: ×6 means every length in the image is six times the real one."
+        },
+        {
+          "type": "text",
+          "text": "An image can also be smaller than the real thing. A photograph of a whole horse fits on a page, so its magnification is below 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-tadpole-photo",
+          "question": "A textbook photograph shows a frog tadpole. In the photograph the tadpole is $11.7\\ \\text{cm}$ long, and the real tadpole is $18\\ \\text{mm}$ long. Calculate how many times the photograph magnifies the tadpole.",
+          "steps": [
+            "The lengths are in different units, so change the photograph length into mm first: $11.7\\ \\text{cm} = 117\\ \\text{mm}$.",
+            "The photograph length is the image size and the real length is the actual size: $\\text{magnification} = \\dfrac{117}{18} = 6.5$",
+            "Check the answer makes sense: the photograph is bigger than the tadpole, so the magnification should be above 1. Write it as ×6.5, with no unit."
+          ],
+          "answer": "$\\text{magnification} = 6.5$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "117/18"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-moth-photo",
+          "prompt": "A moth's wingspan is $38\\ \\text{mm}$. In a poster photograph the wingspan measures $85\\ \\text{mm}$. Calculate the magnification of the photograph, to 2 significant figures.",
+          "hint": "Decide which length belongs on top of the fraction before you divide.",
+          "answer": {
+            "value": 2.2,
+            "tolerance": 0
+          },
+          "explain": "$85 \\div 38 = 2.236\\ldots$, which is 2.2 to 2 significant figures, so ×2.2. Dividing 38 by 85 gives 0.45, a value below 1 for an image that is bigger than the moth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "85/38",
+            "sf": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaf-drawing",
+          "prompt": "A student measures a fresh ivy leaf at $64\\ \\text{mm}$ long. Her drawing of it is $96\\ \\text{mm}$ long, and she labels the drawing ×0.67. Which comment on her label is right?",
+          "hint": "Work out the magnification yourself, then compare it with her label.",
+          "options": [
+            {
+              "text": "wrong: the fraction is upside down, so it should be ×1.5",
+              "correct": true
+            },
+            {
+              "text": "right: a magnification is the actual size ÷ the image size",
+              "correct": false
+            },
+            {
+              "text": "wrong: it should be ×32, the difference between the lengths",
+              "correct": false
+            },
+            {
+              "text": "wrong only because it needs a unit: ×0.67 mm",
+              "correct": false
+            }
+          ],
+          "explain": "Magnification = image ÷ actual $= 96 \\div 64 = 1.5$, so ×1.5. She divided 64 by 96; a value below 1 for a drawing bigger than the leaf gives that away. The difference, 32, is a length in mm, not a number of times, and a magnification never carries a unit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wrong: the fraction is upside down, so it should be ×1.5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "using",
+      "heading": "Finding the actual size or the image size",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rearranging the formula gives the other two lengths: $\\text{actual size} = \\dfrac{\\text{image size}}{\\text{magnification}}$ and $\\text{image size} = \\text{magnification} \\times \\text{actual size}$."
+        },
+        {
+          "type": "text",
+          "text": "Test every answer against the image. For an enlarged image, the actual size you work out must be smaller than the image size; if it comes out bigger, you multiplied where you should have divided. For an image with a magnification below 1, the actual size comes out bigger."
+        },
+        {
+          "type": "check",
+          "id": "check-giraffe-guide",
+          "prompt": "A field guide prints a photograph of a giraffe labelled ×0.01. The giraffe is $50\\ \\text{mm}$ tall in the photograph. How tall is the real giraffe?",
+          "hint": "Pick the arrangement of the formula with actual size on its own, then test the answer against the photograph.",
+          "options": [
+            {
+              "text": "$0.5\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$5000\\ \\text{mm}$",
+              "correct": true
+            },
+            {
+              "text": "$50\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$500\\ \\text{mm}$",
+              "correct": false
+            }
+          ],
+          "explain": "Actual size = image size ÷ magnification $= 50 \\div 0.01 = 5000$ mm, which is 5 m. Multiplying gives 0.5 mm, smaller than the photograph, though a magnification below 1 means the photograph is the smaller one. 50 mm treats the photograph as actual size, and 500 mm divides by 0.1 instead of 0.01.",
+          "verify": {
+            "kind": "exact",
+            "truth": "50/0.01",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "text",
+          "text": "On Papers 5 and 6 you may get a photograph with a printed magnification and a line drawn across the specimen. Your job is to measure that line, the same ruler skill physics uses in {{lesson:P1.1}}."
+        },
+        {
+          "type": "text",
+          "text": "1. Put the ruler's 0 mark, not its end, exactly on one end of the line."
+        },
+        {
+          "type": "text",
+          "text": "2. Read the other end to the nearest small division. A centimetre holds 10 divisions of 1 mm each, so 2.9 cm is 29 mm."
+        },
+        {
+          "type": "text",
+          "text": "3. Record the length in mm with its unit. Then divide it by the magnification printed beside the photograph."
+        },
+        {
+          "type": "text",
+          "text": "If a printed ruler doesn't start at 0 on one end of the line, read both ends and subtract the smaller reading from the larger."
+        },
+        {
+          "type": "figure",
+          "id": "B2-2-bean-ruler",
+          "alt": "A broad bean seed photographed at magnification ×2, above a ruler. The kidney-shaped seed lies on its side with a small oval scar on its curved-in lower edge. Dashed lines drop from the left and right ends of the seed to line PQ below it. The ruler, marked in centimetres with millimetre divisions, does not start at P: P is level with the 1 centimetre mark, and Q lines up with the sixth small division after the 5 centimetre mark.",
+          "caption": "A broad bean seed photographed at ×2. Line PQ is the length of the seed."
+        },
+        {
+          "type": "example",
+          "id": "ex-bean-actual",
+          "question": "Measure line PQ in the figure with the ruler shown. Then calculate the actual length of the bean seed. Show your working.",
+          "steps": [
+            "P is level with the 1 cm mark, not the 0 mark. Q lines up with the sixth small division after 5 cm, so Q reads 5.6 cm. PQ = 5.6 − 1.0 = 4.6 cm = 46 mm.",
+            "$\\text{actual size} = \\dfrac{\\text{image size}}{\\text{magnification}} = \\dfrac{46}{2} = 23$ mm",
+            "Check: 23 mm is half of 46 mm, which fits a photograph at ×2 that makes the seed look larger."
+          ],
+          "answer": "$\\text{actual length} = 23\\ \\text{mm}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "46/2",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "text",
+          "text": "For your own drawing, measure the same line on the drawing. Divide that by the real length of the specimen, never by its length in an enlarged photograph. A photograph printed at actual size (×1) is the exception: there the photograph length is the real length. To plan a drawing at a set magnification, multiply the real length instead."
+        },
+        {
+          "type": "check",
+          "id": "check-bean-plan",
+          "prompt": "You are asked to draw the bean seed from the figure at a magnification of ×4. Using the actual length of the seed, how long should line PQ be on your drawing?",
+          "hint": "Decide which of the three lengths you are finding, then pick the matching arrangement of the formula.",
+          "options": [
+            {
+              "text": "$92\\ \\text{mm}$",
+              "correct": true
+            },
+            {
+              "text": "$5.75\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$184\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$0.17\\ \\text{mm}$",
+              "correct": false
+            }
+          ],
+          "explain": "Image size = magnification × actual size $= 4 \\times 23 = 92$ mm. Using the photograph's 46 mm instead of the real 23 mm gives 184 mm, which is ×8 of the real seed. Dividing gives 5.75 mm or 0.17 mm, both smaller than the seed itself.",
+          "verify": {
+            "kind": "exact",
+            "truth": "4*(46/2)",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaflet-actual-photo",
+          "prompt": "A Paper 6 photograph shows a horse-chestnut leaflet at its actual size. Line XY across the leaflet is $41\\ \\text{mm}$ on the photograph. On a student's drawing, the same line XY is $107\\ \\text{mm}$. Calculate the magnification of the drawing, to 2 significant figures.",
+          "hint": "Decide what the photograph's length tells you about the real leaflet, then use the formula.",
+          "answer": {
+            "value": 2.6,
+            "tolerance": 0
+          },
+          "explain": "At actual size the photograph's 41 mm is the real length, so magnification $= 107 \\div 41 = 2.609\\ldots$, which is ×2.6 to 2 significant figures. Dividing 41 by 107 gives 0.38, below 1 for a drawing larger than the leaflet; ×2.61 has one figure too many.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "107/41",
+            "sf": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "micrometres",
+      "heading": "Millimetres and micrometres",
+      "level": "Extended",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Cells are far smaller than a millimetre, so their sizes are usually given in micrometres (μm). One millimetre is 1000 μm."
+        },
+        {
+          "type": "text",
+          "text": "Going from mm to μm, multiply by 1000. Going from μm to mm, divide by 1000. A length written in μm is always the larger number of the two."
+        },
+        {
+          "type": "text",
+          "text": "A ruler measures the image in mm. When a cell's actual size is in μm, change one of the lengths so that both share a unit, then use the formula."
+        },
+        {
+          "type": "example",
+          "id": "ex-cheek-cell",
+          "question": "A human cheek cell is $60\\ \\mu\\text{m}$ wide. In a photomicrograph its image is $30\\ \\text{mm}$ wide. A student writes: magnification $= 30 \\div 60 = \\times 0.5$. Explain the mistake and calculate the correct magnification.",
+          "steps": [
+            "Spot the slip: 30 is in mm and 60 is in μm, so the two lengths don't share a unit.",
+            "Change the image size into μm: $30 \\times 1000 = 30\\,000\\ \\mu\\text{m}$.",
+            "$\\text{magnification} = \\dfrac{30\\,000}{60} = 500$, written ×500. The student's mistake was dividing a length in mm by one in μm. Check: the image is far bigger than the cell, so the answer must be well above 1, not ×0.5."
+          ],
+          "answer": "$\\text{magnification} = 500$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "30*1000/60"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-palisade-convert",
+          "prompt": "A palisade mesophyll cell is $80\\ \\mu\\text{m}$ long. What is its length in millimetres?",
+          "hint": "Ask whether the number should get bigger or smaller when the unit gets bigger.",
+          "options": [
+            {
+              "text": "$80000\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$0.8\\ \\text{mm}$",
+              "correct": false
+            },
+            {
+              "text": "$0.08\\ \\text{mm}$",
+              "correct": true
+            },
+            {
+              "text": "$0.008\\ \\text{mm}$",
+              "correct": false
+            }
+          ],
+          "explain": "$80 \\div 1000 = 0.08$ mm. Multiplying by 1000 gives 80 000 mm, a bigger number for a bigger unit, which is backwards. Dividing by 100 (0.8) or by 10 000 (0.008) uses the wrong conversion factor.",
+          "verify": {
+            "kind": "exact",
+            "truth": "80/1000",
+            "unit": "mm"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bacteria-chain",
+          "prompt": "An electron micrograph labelled ×8000 shows a chain of five identical rod-shaped bacteria lying end to end. The image of the whole chain is $80\\ \\text{mm}$ long. Calculate the actual length of one bacterium in μm, to the nearest whole number.",
+          "hint": "Find the actual length of the whole chain first, then think about units and the number of cells.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "Actual chain length $= 80 \\div 8000 = 0.01$ mm $= 10$ μm, and one bacterium is $10 \\div 5 = 2$ μm. Stopping at 10 μm gives the whole chain, and leaving the answer in mm gives 0.002, a number for the wrong unit.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "80/8000*1000/5",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "To find a specimen's real size, divide the image size by the magnification. To find an image size, multiply the actual size by the magnification. Keep both lengths in one unit.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A magnification is a plain number written after ×, with no unit. It is above 1 for an enlarged image and below 1 for an image smaller than the specimen.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Measuring an image: put the ruler's 0 mark on one end of the line and read the other end in mm. For your own drawing, divide the drawing's length by the specimen's real length.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "1 mm = 1000 μm. Multiply a length in mm by 1000 to get μm, or divide a length in μm by 1000 to get mm, before using the magnification formula.",
+          "tag": "learn",
+          "cheatSheet": true,
+          "level": "Extended"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Multiplying the image size by the magnification to get the actual size. For an enlarged image the real specimen is smaller, so you must divide; your answer should come out below the image length.",
+    "Putting the fraction upside down, as actual size ÷ image size. An enlarged image then seems to have a magnification below 1, which tells you the lengths are swapped.",
+    "Putting mm after a magnification (×6.5 mm). Magnification counts how many times larger, so it never carries a unit.",
+    "Measuring from the tip of the ruler rather than its 0 line, or leaving the reading in centimetres when millimetres are wanted.",
+    "Giving more or fewer significant figures than the question asks. If it says 2 significant figures, 1.458… becomes 1.5, not 1 or 1.46.",
+    "Extended: dividing a length in mm by one in μm. Change one of them first, using 1 mm = 1000 μm."
+  ],
+  "examTips": [
+    "\"Calculate\": write the formula, substitute your numbers, then give the answer with a unit (no unit for a magnification). When a question asks for working, show each line.",
+    "On Papers 5 and 6, record a measured length to the nearest mm with its unit, then use that same recorded value in the calculation that follows.",
+    "Extended: look at the unit printed on the answer line. When it is μm, turn your mm result into μm (× 1000) before writing it."
+  ],
+  "readingMinutes": 16
+}

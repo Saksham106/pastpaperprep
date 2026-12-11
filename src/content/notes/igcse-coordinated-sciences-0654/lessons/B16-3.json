@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-coordinated-sciences-0654-2025",
+  "item": "B16.3",
+  "slug": "monohybrid-inheritance",
+  "title": "Monohybrid inheritance",
+  "level": "Core",
+  "topic": 16,
+  "summary": "Parents hand genetic information to their offspring, and each offspring ends up with two [[allele|alleles]] of a [[gene|gene]]. Those two alleles are its [[genotype|genotype]]; the features you can see are its [[phenotype|phenotype]]. With a genetic diagram, a [[punnett-square|Punnett square]] or a family tree, you can forecast offspring and also reason back to the parents.",
+  "goals": [
+    {
+      "text": "Say what inheritance, genotype and phenotype mean, and deduce what an organism looks like from its [[dominant|dominant]] and [[recessive|recessive]] alleles.",
+      "bullets": [
+        "B16.3-1",
+        "B16.3-2",
+        "B16.3-3",
+        "B16.3-8",
+        "B16.3-9"
+      ]
+    },
+    {
+      "text": "Describe [[homozygous|homozygous]] and [[heterozygous|heterozygous]] organisms, and say when a cross is pure-breeding.",
+      "bullets": [
+        "B16.3-4",
+        "B16.3-5",
+        "B16.3-6",
+        "B16.3-7"
+      ]
+    },
+    {
+      "text": "Use genetic diagrams and Punnett squares to show the possible genotypes of offspring, predict 3 : 1 and 1 : 1 phenotypic ratios, and work back from results to the parents.",
+      "bullets": [
+        "B16.3-11",
+        "B16.3-12"
+      ]
+    },
+    {
+      "text": "Use a family pedigree to tell a dominant allele from a recessive one, and to work out each relative's genotype.",
+      "bullets": [
+        "B16.3-10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "B16.1"
+  ],
+  "papers": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "synonyms": [
+    "genotype and phenotype",
+    "homozygous vs heterozygous",
+    "what does pure-breeding mean",
+    "Punnett square 3 : 1 ratio",
+    "pedigree diagram genetics",
+    "monohybrid cross"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-gene-or-allele",
+      "prompt": "Which pair of words completes this sentence? \"The ___ for flower colour in pea plants comes in two ___: one gives purple flowers and one gives white flowers.\"",
+      "hint": "Decide which word names the length of DNA and which names its different forms.",
+      "options": [
+        {
+          "text": "gene ... alleles",
+          "correct": true
+        },
+        {
+          "text": "allele ... genes",
+          "correct": false
+        },
+        {
+          "text": "chromosome ... genes",
+          "correct": false
+        },
+        {
+          "text": "gene ... chromosomes",
+          "correct": false
+        }
+      ],
+      "explain": "The flower-colour [[gene|gene]] is one length of DNA, and its purple and white forms are its [[allele|alleles]]. Swapping the two words is the usual slip; a chromosome carries many genes, not two forms of one. Revise it in {{lesson:B16.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "gene ... alleles"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-egg-sex-chromosome",
+      "prompt": "Which sex chromosome can a human egg cell carry?",
+      "hint": "Write down a woman's two sex chromosomes, then remember that a gamete takes one of the pair.",
+      "options": [
+        {
+          "text": "X only",
+          "correct": true
+        },
+        {
+          "text": "X or Y",
+          "correct": false
+        },
+        {
+          "text": "Y only",
+          "correct": false
+        },
+        {
+          "text": "both X and Y",
+          "correct": false
+        }
+      ],
+      "explain": "A woman is XX, so whichever one an egg receives, it is an X. \"X or Y\" describes sperm, which come from an XY man. A gamete gets one chromosome of the pair, never both. Revise it in {{lesson:B16.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "X only"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "terms",
+      "heading": "Inheritance, genotype and phenotype",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "inheritance",
+          "statement": "Passing genetic information on from each generation to the one after it.",
+          "plain": "How offspring come to resemble their parents."
+        },
+        {
+          "type": "text",
+          "text": "The information travels in [[gamete|gametes]]. For the genes in this lesson, a sperm or egg carries just one [[allele|allele]] of each [[gene|gene]]. At [[fertilisation|fertilisation]] two gametes join, so the offspring has two alleles of the gene, one from each parent."
+        },
+        {
+          "type": "text",
+          "text": "Those two alleles may match or differ. Biologists keep apart what an organism carries, its [[genotype|genotype]], and what it looks like, its [[phenotype|phenotype]]."
+        },
+        {
+          "type": "definition",
+          "term": "genotype",
+          "statement": "The genetic make-up of an organism, described by which alleles of a gene it carries, for example $Rr$.",
+          "plain": "The pair of letters."
+        },
+        {
+          "type": "definition",
+          "term": "phenotype",
+          "statement": "The features of an organism that can be observed, such as the texture of its coat or the colour of its seeds.",
+          "plain": "What you can see or measure."
+        },
+        {
+          "type": "text",
+          "text": "Give each allele one letter. The [[dominant|dominant]] one (defined next) takes the capital, the other the same letter in lower case. Choose a letter that looks different in its two forms, such as $R$ and $r$, not $C$ and $c$."
+        },
+        {
+          "type": "definition",
+          "term": "dominant allele",
+          "statement": "An allele that shows in the phenotype if the organism has even one copy of it. It is written as a capital letter.",
+          "plain": "One copy is enough."
+        },
+        {
+          "type": "definition",
+          "term": "recessive allele",
+          "statement": "An allele that shows in the phenotype only when no dominant allele of the same gene is present. It is written in lower case.",
+          "plain": "It shows only when nothing masks it."
+        },
+        {
+          "type": "example",
+          "id": "ex-rabbit-rex-fur",
+          "question": "In rabbits, the allele for normal fur, $F$, is dominant to the allele for short, velvety rex fur, $f$. Explain why two rabbits with different genotypes can both have normal fur, while every rex rabbit has the same genotype. [4]",
+          "steps": [
+            "List the possible genotypes: $FF$, $Ff$ and $ff$.",
+            "Apply the dominant rule: any genotype containing $F$ gives normal fur.",
+            "Apply the recessive rule: only the genotype with no $F$ at all gives rex fur."
+          ],
+          "answer": "Rabbits with genotypes $FF$ and $Ff$ both have normal fur. This is because $F$ is dominant, so it is expressed if even one copy is present. In $Ff$ the rex allele is carried but not expressed. The rex allele is recessive, so rex fur needs a genotype without any $F$. Every rex rabbit therefore has two rex alleles, $ff$.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "FF and Ff both normal as F is dominant and expressed with one copy; f carried but not expressed in Ff; rex only when no F, so always ff",
+            "requires": [
+              "both have normal fur",
+              "dominant",
+              [
+                "even one copy",
+                "one copy"
+              ],
+              [
+                "carried but not expressed",
+                "not expressed"
+              ],
+              "recessive",
+              [
+                "without any",
+                "no dominant allele"
+              ]
+            ],
+            "forbids": [
+              "blend",
+              "half rex",
+              "rex is dominant"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Reading \"dominant\" as \"most common\" or \"stronger\". Plenty of dominant alleles are rare; the word only says the allele shows whenever an organism has it."
+        },
+        {
+          "type": "check",
+          "id": "check-beetle-gametes",
+          "prompt": "In a species of leaf beetle, the allele for green wing cases, $G$, is dominant to the allele for brown wing cases, $g$. A beetle has the genotype $Gg$. Which describes the beetle and its gametes?",
+          "hint": "Decide which allele shows in the phenotype, then how many alleles of the gene go into one gamete.",
+          "options": [
+            {
+              "text": "green wing cases; each gamete carries G or g",
+              "correct": true
+            },
+            {
+              "text": "green wing cases; each gamete carries Gg",
+              "correct": false
+            },
+            {
+              "text": "brown wing cases; each gamete carries G or g",
+              "correct": false
+            },
+            {
+              "text": "green-brown wing cases; each gamete carries G or g",
+              "correct": false
+            }
+          ],
+          "explain": "One $G$ is enough to show, so a $Gg$ beetle has green wing cases, with $g$ carried but hidden. A gamete gets just one allele of the gene, $G$ or $g$, so \"carries Gg\" copies the whole genotype into the gamete. Brown wing cases need $gg$, and the two alleles don't blend into an in-between colour.",
+          "verify": {
+            "kind": "choice",
+            "truth": "green wing cases; each gamete carries G or g"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-genotype-not-phenotype",
+          "prompt": "A gardener records four facts about one pea plant. Which fact describes its genotype rather than its phenotype?",
+          "hint": "Ask which fact you could not find out just by looking at or measuring the plant.",
+          "options": [
+            {
+              "text": "its cells carry one tall and one short allele",
+              "correct": true
+            },
+            {
+              "text": "its stem grows to a height of 1.8 m",
+              "correct": false
+            },
+            {
+              "text": "its flowers are purple with pale edges",
+              "correct": false
+            },
+            {
+              "text": "its seeds are round and yellow in colour",
+              "correct": false
+            }
+          ],
+          "explain": "The genotype is the alleles the plant carries, which you can't see. Height, flower colour and seed shape can all be observed or measured, so each is part of its phenotype. Height is the tempting slip: a measured number is still an observed feature, not the alleles behind it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its cells carry one tall and one short allele"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zygosity",
+      "heading": "Homozygous, heterozygous and pure-breeding",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "homozygous",
+          "statement": "Carrying the same allele twice for one gene, as in $YY$ or $yy$.",
+          "plain": "Both letters match."
+        },
+        {
+          "type": "definition",
+          "term": "heterozygous",
+          "statement": "Carrying two different alleles for one gene, as in $Yy$.",
+          "plain": "The letters differ."
+        },
+        {
+          "type": "text",
+          "text": "Every gamete from a [[homozygous|homozygous]] parent carries the same allele: a $yy$ pea plant can only pass on $y$. A $Yy$ plant passes on $Y$ in about half of its gametes and $y$ in the other half."
+        },
+        {
+          "type": "definition",
+          "term": "pure-breeding",
+          "statement": "Two identical homozygous organisms bred together are pure-breeding: all their offspring share the parents' genotype, and so their phenotype too.",
+          "plain": "Like always gives like."
+        },
+        {
+          "type": "text",
+          "text": "A [[heterozygous|heterozygous]] organism is not pure-breeding. It can pass on either of its alleles, so its offspring can end up with a genotype different from its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-pea-seed-lines",
+          "question": "In pea plants, the allele for yellow seeds, $Y$, is dominant to the allele for green seeds, $y$. A grower finds that two green-seeded plants always give green-seeded offspring. Two yellow-seeded plants from another bed give mostly yellow-seeded offspring and a few green-seeded ones. Explain these results. [5]",
+          "steps": [
+            "Start from the recessive phenotype: its genotype is certain.",
+            "Work out the gametes each green parent can make.",
+            "Then ask which alleles a green offspring of yellow parents must have received."
+          ],
+          "answer": "Green is recessive, so a green-seeded plant shows it only with no $Y$: both green parents are homozygous, $yy$. Every gamete they make carries $y$, so every offspring is $yy$ with green seeds: the two green plants are pure-breeding. Each green offspring of the yellow plants received $y$ from both parents. So both yellow parents carry $y$ and are heterozygous, $Yy$, which is why they are not pure-breeding.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "green recessive so green parents yy homozygous; all gametes y so all offspring green, pure-breeding; green offspring got y from both yellow parents, so they are heterozygous Yy and not pure-breeding",
+            "requires": [
+              "green is recessive",
+              "homozygous",
+              [
+                "every gamete they make carries y",
+                "every gamete carries y"
+              ],
+              "pure-breeding",
+              [
+                "y from both parents",
+                "from both parents"
+              ],
+              "heterozygous",
+              "not pure-breeding"
+            ],
+            "forbids": [
+              "green is dominant",
+              "yellow plants are pure-breeding"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sunflower-offspring",
+          "prompt": "In sunflowers, the allele for a single flower head, $H$, is dominant to the allele for branched heads, $h$. A grower crosses an $HH$ plant with an $hh$ plant, and every offspring has a single head. Which statement about these offspring is correct?",
+          "hint": "Work out the gametes each parent makes, then ask what happens when two of the offspring are bred together.",
+          "options": [
+            {
+              "text": "all are Hh; bred together, they can give branched plants",
+              "correct": true
+            },
+            {
+              "text": "all are HH; bred together, they cannot give branched plants",
+              "correct": false
+            },
+            {
+              "text": "all are Hh; bred together, they cannot give branched plants",
+              "correct": false
+            },
+            {
+              "text": "half are HH, half Hh; bred together, they can give branched plants",
+              "correct": false
+            }
+          ],
+          "explain": "The $HH$ parent passes on only $H$ and the $hh$ parent only $h$, so every offspring is $Hh$, not a mixture. Both parents were homozygous, but not identical, so this isn't a pure-breeding cross. Two $Hh$ plants each pass on $h$ half the time, so some of their offspring are $hh$ and branched. Choosing \"cannot\" with $Hh$ forgets the hidden $h$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all are Hh; bred together, they can give branched plants"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crosses",
+      "heading": "Genetic diagrams and Punnett squares",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A monohybrid cross follows a single gene from two parents to their offspring. Every offspring takes one allele from its mother and one from its father, so start by listing the gametes each parent can make."
+        },
+        {
+          "type": "text",
+          "text": "A genetic diagram sets the cross out in a fixed order: parental phenotypes, parental genotypes, gametes, a [[punnett-square|Punnett square]], then the offspring's genotypes, their phenotypes and the ratio."
+        },
+        {
+          "type": "definition",
+          "term": "Punnett square",
+          "statement": "A grid that lists the gametes of one parent across its top and those of the other down its side. Each box joins one gamete from each, giving one possible offspring genotype.",
+          "plain": "Every way the gametes can meet, in one table."
+        },
+        {
+          "type": "example",
+          "id": "ex-cattle-black-red",
+          "question": "In cattle, the allele for a black coat, $B$, is dominant to the allele for a red coat, $b$. A farmer mates a heterozygous black bull with many heterozygous black cows. She expects half of the calves to be red, \"because each parent carries one red allele and one black one\". Draw a genetic diagram to find the expected ratio of black calves to red calves, and use it to correct her.",
+          "steps": [
+            "Parental phenotypes: black $\\times$ black. Parental genotypes: $Bb \\times Bb$.",
+            "Gametes: from each parent, half carry $B$ and half carry $b$.",
+            "Punnett square: $\\begin{array}{c|cc} & B & b \\\\ \\hline B & BB & Bb \\\\ b & Bb & bb \\end{array}$",
+            "Offspring genotypes: $BB$, $Bb$, $Bb$ and $bb$, three different genotypes in the ratio $1 : 2 : 1$.",
+            "Offspring phenotypes: $BB$ and both $Bb$ boxes contain $B$, so three boxes are black. Only the $bb$ box is red.",
+            "Correct the farmer: half of each parent's gametes carry $b$, but a calf is red only when both gametes carry $b$, which happens in one box of the four, not two."
+          ],
+          "answer": "$\\text{black} : \\text{red} = 3 : 1$",
+          "video": null,
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1 + 2, 1]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The four boxes are equally likely. So every calf from this cross has a 1 in 4 (25%) chance of a red coat, whatever its brothers and sisters look like."
+        },
+        {
+          "type": "mistake",
+          "text": "Expecting four calves from a $Bb \\times Bb$ cross (black dominant to red) to include exactly one red calf. Every fertilisation is a fresh chance, so a small family can be far from 3 : 1; the ratio appears only across large numbers."
+        },
+        {
+          "type": "check",
+          "id": "check-sheep-never-black",
+          "prompt": "In sheep, the allele for white wool, $A$, is dominant to the allele for black wool, $a$. Two $Aa$ sheep produce 48 lambs over several seasons. The farmer wants to keep only lambs that could never have a black lamb, whichever sheep they are later bred with. Use a Punnett square to find how many of the 48 lambs are expected to meet this.",
+          "hint": "Decide which genotype can never pass on the allele for black wool, then find its share of the square and scale up to 48.",
+          "answer": {
+            "value": 12,
+            "tolerance": 0
+          },
+          "explain": "A black lamb is $aa$, so it needs an $a$ from each parent; only an $AA$ sheep can never pass on $a$. The square holds $AA$, $Aa$, $Aa$ and $aa$, so $48 \\times \\frac{1}{4} = 12$ lambs are $AA$. Answering 36 keeps every white lamb, but the $Aa$ ones carry a hidden $a$; 24 counts the heterozygous lambs instead; 9 takes a quarter of the 36 white lambs rather than of all 48.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "48*1/4",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rose-comb-chicks",
+          "prompt": "In chickens, the allele for a rose comb, $R$, is dominant to the allele for a single comb, $r$. A farmer mates an $RR$ cockerel with several $Rr$ hens. Which describes the chicks expected from this cross?",
+          "hint": "List the gametes each parent can make, fill in the Punnett square, then read off genotypes and phenotypes separately.",
+          "options": [
+            {
+              "text": "all rose comb, half RR and half Rr",
+              "correct": true
+            },
+            {
+              "text": "all rose comb, every one of them Rr",
+              "correct": false
+            },
+            {
+              "text": "three rose comb to one single comb, RR, Rr and rr",
+              "correct": false
+            },
+            {
+              "text": "half rose comb and half single comb",
+              "correct": false
+            }
+          ],
+          "explain": "The cockerel passes on only $R$; the hens pass on $R$ or $r$. The square holds $RR$, $RR$, $Rr$ and $Rr$: two genotypes, but every chick has an $R$, so all have rose combs. \"Half rose, half single\" reads the 1 : 1 genotype ratio as a phenotype ratio. 3 : 1 needs $Rr \\times Rr$; \"every one Rr\" forgets the hens' $R$ gametes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "all rose comb, half RR and half Rr"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The other ratio to know comes from crossing a heterozygous organism with a homozygous recessive one. Half of the heterozygote's gametes carry the recessive allele, and every gamete from the other parent does too. So half the offspring show the recessive phenotype: 1 : 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-horse-foals",
+          "question": "In horses, the allele for a black coat, $E$, is dominant to the allele for a chestnut coat, $e$. A chestnut stallion is mated with several black mares, each of which had a chestnut mother. Explain how you know the genotype of the mares, then draw a genetic diagram and work out the expected ratio of black foals to chestnut foals. [4]",
+          "steps": [
+            "Chestnut is recessive, so the stallion is $ee$ and makes only $e$ gametes.",
+            "Each mare's chestnut mother was $ee$ and passed on an $e$. The mare is black, so she also has an $E$: she is $Ee$.",
+            "Punnett square, the mares' gametes along the top: $\\begin{array}{c|cc} & E & e \\\\ \\hline e & Ee & ee \\\\ e & Ee & ee \\end{array}$",
+            "Two boxes $Ee$ (black) and two boxes $ee$ (chestnut): an expected ratio of 1 : 1."
+          ],
+          "answer": "The stallion is chestnut, so he is homozygous recessive, $ee$, and passes on only $e$. Each mare is black, so she has at least one $E$; her chestnut mother was $ee$ and passed on an $e$, so the mare is heterozygous, $Ee$. The Punnett square gives $Ee$ and $ee$ foals in equal numbers, a 1 : 1 ratio of black to chestnut. Among a few foals the real counts can differ from 1 : 1, because a ratio is a probability, not an exact count.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stallion ee passes on only e; mares black with a chestnut ee mother, so Ee heterozygous; square gives Ee and ee equally, 1 : 1; ratio is a probability",
+            "requires": [
+              "homozygous recessive",
+              [
+                "passes on only e",
+                "pass on only e"
+              ],
+              "chestnut mother",
+              "heterozygous",
+              [
+                "1 : 1",
+                "1:1"
+              ],
+              "probability"
+            ],
+            "forbids": [
+              "mares are homozygous",
+              "3 : 1",
+              "stallion is heterozygous"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mink-fur-ratio",
+          "prompt": "In mink, the allele for dark brown fur, $D$, is dominant to the allele for pale platinum fur, $d$. A dark brown mink is mated with a platinum mink. Two of their dark brown offspring are then mated with each other. What ratio of dark brown to platinum young is expected from this second mating?",
+          "hint": "Fix the genotype of the dark brown offspring first, then draw the square for the second mating.",
+          "options": [
+            {
+              "text": "$3 : 1$",
+              "correct": true
+            },
+            {
+              "text": "$1 : 1$",
+              "correct": false
+            },
+            {
+              "text": "$1 : 3$",
+              "correct": false
+            }
+          ],
+          "explain": "The platinum parent is $dd$, so every offspring of the first mating received a $d$; a dark brown one must therefore be $Dd$. $Dd \\times Dd$ gives three boxes with $D$ to one $dd$: 3 : 1. The answer 1 : 1 belongs to $Dd \\times dd$, a dark brown offspring mated back with a platinum mink; 1 : 3 is the right numbers in the wrong order.",
+          "verify": {
+            "kind": "ratio",
+            "truth": "[1 + 2, 1]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pedigrees",
+      "heading": "Pedigree diagrams",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A pedigree diagram is a family tree that tracks one characteristic. Usually a square is a male and a circle a female, and the key says what a filled symbol means. Check the key every time."
+        },
+        {
+          "type": "text",
+          "text": "A short horizontal line joins a couple, and a line drops from it to a bar that holds their children. Roman numerals label the generations, and each person has a number."
+        },
+        {
+          "type": "figure",
+          "id": "B16-3-earwax-pedigree",
+          "alt": "Pedigree of earwax type over three generations. Generation I: male 1 and female 2 have wet earwax and are a couple. Their children in generation II are female 4 with dry earwax, female 5 with wet earwax and male 6 with wet earwax. Male 3, wet earwax, from outside the family, is the partner of female 4, and their children in generation III are male 8 and female 9, both wet. Female 7, dry earwax, from outside the family, is the partner of male 6, and their children are female 10, dry, and male 11, wet. Key: square male, circle female, filled symbol dry earwax, open symbol wet earwax.",
+          "caption": "Earwax type in one family. Earwax is either wet or dry."
+        },
+        {
+          "type": "text",
+          "text": "Search for two parents with the same phenotype whose child has the other one. When the gene is not on the X or Y chromosome, that child shows the [[recessive|recessive]] phenotype and has two recessive alleles, one from each parent. So both parents are heterozygous."
+        },
+        {
+          "type": "text",
+          "text": "This works both ways. Two unaffected parents with an affected child show the characteristic is recessive. Two affected parents with an unaffected child show it is dominant."
+        },
+        {
+          "type": "example",
+          "id": "ex-earwax-recessive",
+          "question": "The diagram shows earwax type in a family; it is controlled by one gene that is not on the X or Y chromosome. A student says: \"Individual 10 has dry earwax like her mother 7, so dry earwax must be dominant.\" (a) Explain why 10 cannot show which allele is dominant, and use other individuals to show that dry earwax is recessive. (b) Using $E$ and $e$, explain why individual 6 must be heterozygous. [6]",
+          "steps": [
+            "(a) 10's parents differ: 6 is wet and 7 is dry. Check whether she would match one of them whichever allele is dominant.",
+            "Then find a couple who are alike with a child unlike them: 1 and 2, with daughter 4.",
+            "(b) Use what 6 looks like, then use his daughter 10, who has dry earwax."
+          ],
+          "answer": "(a) 10's parents have different phenotypes, so she would look like one of them whichever allele is dominant; her earwax settles nothing. Individuals 1 and 2 both have wet earwax, but their daughter 4 has dry earwax. She must have received an allele for dry earwax from each of them, yet neither parent shows it. So the dry allele is masked by the wet allele: it is recessive. (b) Individual 6 has wet earwax, so he has at least one $E$. His daughter 10 has dry earwax, so she is $ee$ and one $e$ came from him. So 6 is $Ee$, heterozygous.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1 and 2 wet with dry daughter 4; she got a dry allele from each; neither shows it so recessive; 6 is wet so has E; daughter 10 is ee with one e from 6; 6 is Ee heterozygous",
+            "requires": [
+              [
+                "different phenotypes",
+                "parents differ"
+              ],
+              "1 and 2",
+              "wet earwax",
+              [
+                "daughter 4",
+                "individual 4"
+              ],
+              [
+                "from each of them",
+                "from each parent"
+              ],
+              [
+                "neither parent shows it",
+                "not shown"
+              ],
+              "recessive",
+              [
+                "daughter 10",
+                "individual 10"
+              ],
+              "heterozygous"
+            ],
+            "forbids": [
+              "dry earwax is dominant",
+              "6 is homozygous"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-earwax-could-be-ee",
+          "prompt": "Use the same diagram. Which two people with wet earwax could be homozygous?",
+          "hint": "For each wet person, look for a dry parent or a dry child; either one fixes their genotype.",
+          "options": [
+            {
+              "text": "3 and 5",
+              "correct": true
+            },
+            {
+              "text": "1 and 2",
+              "correct": false
+            },
+            {
+              "text": "8 and 9",
+              "correct": false
+            },
+            {
+              "text": "6 and 11",
+              "correct": false
+            }
+          ],
+          "explain": "Neither 3 nor 5 has a dry parent or a dry child in the diagram, so each could be $EE$ or $Ee$. 1, 2 and 6 each have a dry child, so they are $Ee$. Picking 8 and 9 misses that their mother 4 is $ee$ and gave each of them an $e$; the same holds for 11 and his mother 7.",
+          "verify": {
+            "kind": "choice",
+            "truth": "3 and 5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-earwax-3-4-child",
+          "prompt": "Individuals 3 and 4 plan another child. Which statement about the chance that this child has dry earwax is correct?",
+          "hint": "Fix 4's genotype from her phenotype, list every genotype 3 could have, and draw a square for each.",
+          "options": [
+            {
+              "text": "0% or 50%, depending on 3's genotype",
+              "correct": true
+            },
+            {
+              "text": "0% or 25%, depending on 3's genotype",
+              "correct": false
+            },
+            {
+              "text": "50%, because 3 must be heterozygous",
+              "correct": false
+            },
+            {
+              "text": "0%, because 8 and 9 both have wet earwax",
+              "correct": false
+            }
+          ],
+          "explain": "4 has dry earwax, so she is $ee$, and 3 could be $EE$ or $Ee$. $EE \\times ee$ gives only $Ee$, a 0% chance; $Ee \\times ee$ gives $Ee$ and $ee$ equally, a 50% chance. Two wet children don't settle it: an $Ee$ father gives a 1 in 2 chance of wet earwax with each child, so two wet children are quite likely. \"0% or 25%\" uses $Ee \\times Ee$, forgetting that 4 shows the recessive phenotype; \"3 must be heterozygous\" assumes what the diagram doesn't show.",
+          "verify": {
+            "kind": "choice",
+            "truth": "0% or 50%, depending on 3's genotype"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dog-leg-parents",
+          "prompt": "In one breed of dog, leg length depends on one gene, which is not on the X or Y chromosome. Two short-legged dogs have a litter of six puppies: four short-legged and two with normal legs. Using $A$ for the dominant allele and $a$ for the recessive allele, what are the genotypes of the parents?",
+          "hint": "Decide which phenotype is hidden in the parents, then work out the alleles of a puppy that shows it.",
+          "options": [
+            {
+              "text": "Aa and Aa",
+              "correct": true
+            },
+            {
+              "text": "AA and AA",
+              "correct": false
+            },
+            {
+              "text": "AA and Aa",
+              "correct": false
+            },
+            {
+              "text": "aa and aa",
+              "correct": false
+            }
+          ],
+          "explain": "Normal legs appear in puppies but not in their parents, so normal legs are recessive and short legs dominant. A normal-legged puppy is $aa$, with an $a$ from each parent, so both short-legged parents are $Aa$. \"aa and aa\" takes short legs as recessive, but then every puppy would be short-legged. $AA \\times AA$ or $AA \\times Aa$ could give no $aa$ puppy, as an $AA$ parent never passes on $a$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Aa and Aa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Inheritance: genetic information handed down from parents to offspring, generation after generation.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Genotype: which alleles of a gene an organism carries, e.g. $Ee$. Phenotype: the features you can observe in it, e.g. wet earwax.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A dominant allele (capital letter) shows in the phenotype whenever the genotype contains it. A recessive allele (lower case) shows only if the genotype contains no dominant allele of the gene.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Homozygous means the two alleles match ($EE$, $ee$); heterozygous means they differ ($Ee$). Breeding two identical homozygous organisms gives pure-breeding offspring; heterozygous organisms never breed pure.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "When the gene is not on the X or Y chromosome and one allele is dominant, crossing two heterozygotes gives a 3 : 1 phenotypic ratio, and a heterozygote crossed with a homozygous recessive gives 1 : 1. Ratios are probabilities, not exact counts.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Pedigrees (gene not on the X or Y chromosome): if two parents share a phenotype and their child has the other one, the child's phenotype is recessive and both parents are heterozygous.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using \"pure-breeding\" to mean \"homozygous\". Homozygous describes the two alleles one organism has; pure-breeding describes what happens when two identical homozygous organisms breed together.",
+    "Forgetting that a heterozygote shows the dominant phenotype. If a condition is caused by a dominant allele, a heterozygous person has the condition, not just a hidden copy of it.",
+    "When the gene is not on the X or Y chromosome, giving someone with the dominant phenotype two dominant alleles when a parent or child of theirs shows the recessive phenotype. That relative has two recessive alleles, one shared with them, so they must be heterozygous.",
+    "Putting two letters, such as $Ee$, in a gamete. Gametes hold a single allele of the gene, so write $E$ or $e$.",
+    "Giving 3 : 1 for a heterozygous $\\times$ homozygous recessive cross, or writing a ratio back to front. Draw the square each time, and give the ratio in the order the question names the phenotypes."
+  ],
+  "examTips": [
+    "When a question asks for a genetic diagram, write every row: parental phenotypes, parental genotypes, gametes, the Punnett square, offspring genotypes and offspring phenotypes. Marks usually go to the rows, so a ratio on its own can score little.",
+    "\"Deduce\" a genotype from a pedigree by naming people by number and saying which allele each must have passed on, for example \"10 is $ee$, so one $e$ came from 6\".",
+    "\"Describe\" homozygous or heterozygous using the word alleles: \"two different alleles of a gene\". Writing \"two different genes\" loses the mark."
+  ],
+  "readingMinutes": 29
+}

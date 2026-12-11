@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="t">
+  <title id="t">Energy paths between the Sun, the air and the ground. Sunlight crosses the air; part of it bounces off and returns to space, and the ground takes in the rest and warms up. The warm ground gives off thermal energy, which a carbon dioxide or methane molecule in the air takes in and then gives out again in every direction: part goes up and out to space, and part comes back down to the ground.</title>
+  <defs>
+    <marker id="g-sun" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--t2-ink)"/>
+    </marker>
+    <marker id="g-heat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--t5-ink)"/>
+    </marker>
+  </defs>
+  <text x="12" y="26" font-family="inherit" font-size="15" fill="var(--muted)">space</text>
+  <!-- atmosphere band -->
+  <rect x="0" y="120" width="680" height="95" fill="var(--t1-ink)" fill-opacity="0.08"/>
+  <text x="12" y="140" font-family="inherit" font-size="14" fill="var(--muted)">atmosphere</text>
+  <g fill="var(--t1-ink)" fill-opacity="0.3" stroke="var(--t1-ink)" stroke-width="1.4">
+    <circle cx="60" cy="185" r="6"/>
+    <circle cx="140" cy="150" r="6"/>
+    <circle cx="370" cy="140" r="6"/>
+    <circle cx="395" cy="205" r="6"/>
+    <circle cx="640" cy="140" r="6"/>
+    <circle cx="545" cy="135" r="6"/>
+  </g>
+  <!-- the absorbing molecule -->
+  <circle cx="250" cy="168" r="9" fill="var(--t1-ink)" fill-opacity="0.6" stroke="var(--t1-ink)" stroke-width="2"/>
+  <text x="272" y="166" font-family="inherit" font-size="14" fill="var(--t1-ink)">CO₂ or CH₄ molecule</text>
+  <text x="286" y="184" font-family="inherit" font-size="14" fill="var(--t1-ink)">absorbs it, then</text>
+  <text x="286" y="202" font-family="inherit" font-size="14" fill="var(--t1-ink)">emits it again</text>
+  <!-- ground -->
+  <rect x="0" y="312" width="680" height="78" fill="var(--t3-ink)" fill-opacity="0.25"/>
+  <line x1="0" y1="312" x2="680" y2="312" stroke="currentColor" stroke-width="2"/>
+  <text x="12" y="360" font-family="inherit" font-size="15" fill="currentColor">Earth's surface</text>
+  <!-- Sun -->
+  <circle cx="612" cy="56" r="30" fill="var(--t2-ink)" fill-opacity="0.45" stroke="var(--t2-ink)" stroke-width="2"/>
+  <text x="612" y="61" font-family="inherit" font-size="14" fill="currentColor" text-anchor="middle">Sun</text>
+  <!-- energy from the Sun reaches the surface -->
+  <line x1="590" y1="84" x2="486" y2="306" stroke="var(--t2-ink)" stroke-width="3" marker-end="url(#g-sun)"/>
+  <text x="572" y="176" font-family="inherit" font-size="14" fill="var(--t2-ink)">energy from</text>
+  <text x="572" y="194" font-family="inherit" font-size="14" fill="var(--t2-ink)">the Sun</text>
+  <text x="512" y="278" font-family="inherit" font-size="14" fill="var(--t2-ink)">the rest is absorbed,</text>
+  <text x="512" y="296" font-family="inherit" font-size="14" fill="var(--t2-ink)">warming the surface</text>
+  <!-- some reflected back to space -->
+  <line x1="478" y1="306" x2="430" y2="38" stroke="var(--t2-ink)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#g-sun)"/>
+  <text x="420" y="40" font-family="inherit" font-size="14" fill="var(--t2-ink)" text-anchor="end">some reflected</text>
+  <text x="420" y="58" font-family="inherit" font-size="14" fill="var(--t2-ink)" text-anchor="end">back to space</text>
+  <!-- thermal energy emitted by the surface, absorbed by the molecule -->
+  <line x1="338" y1="306" x2="260" y2="180" stroke="var(--t5-ink)" stroke-width="3" marker-end="url(#g-heat)"/>
+  <text x="340" y="242" font-family="inherit" font-size="14" fill="var(--t5-ink)">thermal energy</text>
+  <text x="340" y="260" font-family="inherit" font-size="14" fill="var(--t5-ink)">emitted by the</text>
+  <text x="340" y="278" font-family="inherit" font-size="14" fill="var(--t5-ink)">warm surface</text>
+  <!-- emitted again in all directions -->
+  <line x1="246" y1="157" x2="222" y2="40" stroke="var(--t5-ink)" stroke-width="2" marker-end="url(#g-heat)"/>
+  <text x="210" y="40" font-family="inherit" font-size="14" fill="var(--t5-ink)" text-anchor="end">some emitted</text>
+  <text x="210" y="58" font-family="inherit" font-size="14" fill="var(--t5-ink)" text-anchor="end">out to space</text>
+  <line x1="242" y1="178" x2="180" y2="306" stroke="var(--t5-ink)" stroke-width="3" marker-end="url(#g-heat)"/>
+  <text x="168" y="250" font-family="inherit" font-size="14" fill="var(--t5-ink)" text-anchor="end">some emitted back</text>
+  <text x="168" y="268" font-family="inherit" font-size="14" fill="var(--t5-ink)" text-anchor="end">to the surface</text>
+</svg>
