@@ -44,7 +44,7 @@ import { TopicRing } from "@/components/TopicRing";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
 import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
-import { FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
+import { FIRST_SCREEN_HEADER, FIRST_SCREEN_SIGN_LIMIT, FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, parseSignedAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
 import type { FirstScreenFreeAsset } from "@/lib/free-public-assets";
 import { useListScrollAnchor } from "@/components/useListScrollAnchor";
 import { buildPaperPath } from "@/lib/worksheet-build-links";
@@ -654,6 +654,9 @@ access: ExplorerAccess;
   }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad, studyKnown, retryOnly, results, retryAtLoad]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
+  // A member's first questions (the list before the free-only filter), signed inside the bootstrap request.
+  const firstScreenSignIds = useEffectEvent(() => matching.slice(0, FIRST_SCREEN_SIGN_LIMIT)
+    .filter((question) => !isPreviewQuestion(question.bankSlug, question.id)).map((question) => question.id));
   // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
   // secondary topic) lists nothing by main topic: offer the questions that partly cover it instead of a bare empty list.
   const partialTopicFallback = useMemo(() => {
@@ -970,6 +973,19 @@ access: ExplorerAccess;
     return () => cancelAnimationFrame(frame);
   }, [focusId, shownQuestions]);
 
+  const applySignedAssets = (assets: Map<string, SignedAsset>, owner: string | null) => {
+    if (!scopeIsCurrent() || !assets.size) return;
+    if (bank && owner) rememberAssets(owner, bank, assets);
+    setSignedAssets((current) => new Map([...current, ...assets]));
+    const detailsById = new Map([...assets.values()].flatMap((asset) => asset.details ? [[asset.questionId, asset.details] as const] : []));
+    if (detailsById.size) {
+      setCatalogQuestions((current) => current.map((question) => {
+        const details = detailsById.get(question.id);
+        return details ? mergeQuestionRichDetails(question, details) : question;
+      }));
+    }
+  };
+
   useEffect(() => {
     if (!bootstrapUrl) return;
     let cancelled = false;
@@ -997,10 +1013,15 @@ access: ExplorerAccess;
         setBootstrapPending(false);
       });
     }
-    fetch(bootstrapUrl, { cache: "no-store", credentials: "same-origin" })
+    // First visit in this tab (nothing cached) on the bank's default view: the bootstrap also signs the first screen
+    // of paid questions, so a member's images don't wait for a second request after it (and the page makes one call
+    // fewer). With URL filters the first screen isn't known yet, so those pages sign as usual.
+    const sign = !cached && !localPreview && !window.location.search ? firstScreenSignIds() : [];
+    const signRequests = sign.map((questionId) => ({ questionId, kind: "question" as const }));
+    fetch(bootstrapUrl, { cache: "no-store", credentials: "same-origin", ...(sign.length ? { headers: { [FIRST_SCREEN_HEADER]: sign.join(",") } } : {}) })
       .then(async (response) => {
         if (!response.ok) throw new Error("Member state unavailable");
-        return response.json() as Promise<{ access: ExplorerAccess; exportMarker?: string; studyState: ExplorerStudyState; studyStateUnavailable?: boolean }>;
+        return response.json() as Promise<{ access: ExplorerAccess; exportMarker?: string; studyState: ExplorerStudyState; studyStateUnavailable?: boolean; firstAssets?: Record<string, unknown> }>;
       })
       .then((payload) => {
         if (cancelled || !scopeIsCurrent()) return;
@@ -1030,6 +1051,10 @@ access: ExplorerAccess;
           setStudyError("Saved and attempted question state could not load. Your bank access is unaffected.");
         }
         if (payload.access.bankAccess) setFreeOnly(false);
+        if (signRequests.length && payload.firstAssets) {
+          try { applySignedAssets(parseSignedAssets(payload.firstAssets, signRequests), owner); }
+          catch { /* malformed: the page signs these as usual */ }
+        }
       })
       .catch(() => {
         if (cancelled || !scopeIsCurrent()) return;
@@ -1043,7 +1068,9 @@ access: ExplorerAccess;
         if (!cancelled && scopeIsCurrent()) setBootstrapPending(false);
       });
     return () => { cancelled = true; };
-  // studyAttempt re-runs the member read when the student retries a failed practised list.
+  // studyAttempt re-runs the member read when the student retries a failed practised list. applySignedAssets only
+  // calls setters and scope checks, and localPreview is fixed for the page: neither should re-run the member read.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bank, bootstrapUrl, scopeIsCurrent, studyAttempt]);
 
   useEffect(() => {
@@ -1255,19 +1282,6 @@ access: ExplorerAccess;
     const nextUrl = `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`;
     window.history.replaceState(window.history.state, "", nextUrl);
   }, [bootstrapPending, effectiveCourseRoute, effectiveFreeOnly, filters, locationHydrated, partialTopics, resolvedAccess.bankAccess, routePreset, savedOnly, unseenOnly, retryOnly, search, sharedSetView, sort, topicPage, visible, worksheetId, worksheetMode, bank]);
-
-  const applySignedAssets = (assets: Map<string, SignedAsset>, owner: string | null) => {
-    if (!scopeIsCurrent() || !assets.size) return;
-    if (bank && owner) rememberAssets(owner, bank, assets);
-    setSignedAssets((current) => new Map([...current, ...assets]));
-    const detailsById = new Map([...assets.values()].flatMap((asset) => asset.details ? [[asset.questionId, asset.details] as const] : []));
-    if (detailsById.size) {
-      setCatalogQuestions((current) => current.map((question) => {
-        const details = detailsById.get(question.id);
-        return details ? mergeQuestionRichDetails(question, details) : question;
-      }));
-    }
-  };
 
   /**
    * Signs what isn't signed yet: links this session already holds are reused (no request, no

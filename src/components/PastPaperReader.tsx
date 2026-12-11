@@ -20,6 +20,13 @@ export const PAPER_ZOOM = { min: 0.5, max: 3, step: 1.25 } as const;
 export const clampPaperZoom = (scale: number) => Math.min(PAPER_ZOOM.max, Math.max(PAPER_ZOOM.min, Math.abs(scale - 1) < 0.04 ? 1 : scale));
 /** The page width at zoom 1: the stage less the page's padding, never above 820 px, on an 8 px grid. */
 export const paperFitWidth = (stageWidth: number) => Math.max(100, Math.round(Math.min(stageWidth - 32, 820) / 8) * 8);
+/** True at most once per 1.5 s (and records the time), so a pinch or wheel burst sends one zoom event. */
+function zoomEventDue(last: { current: number }): boolean {
+  const now = Date.now();
+  if (now - last.current <= 1500) return false;
+  last.current = now;
+  return true;
+}
 const spread = (touches: TouchList) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
 
 type ReaderProps = { paper?: PaperReaderConfig; kind?: PaperDocumentKind; onKindChange?: (kind: PaperDocumentKind) => void; analyticsBank?: string };
@@ -101,8 +108,7 @@ function PastPaperReaderSession({ paper, kind: controlledKind, onKindChange, ana
     flushScrollAnchor();
     setScale(target);
     // One event per burst: a pinch or wheel fires dozens of steps.
-    const now = Date.now();
-    if (now - lastZoomEvent.current > 1500) { lastZoomEvent.current = now; trackProductEvent("past_paper_zoom", { bank: analyticsBank ?? "unknown", via, percent: Math.round(target * 100) }); }
+    if (zoomEventDue(lastZoomEvent)) trackProductEvent("past_paper_zoom", { bank: analyticsBank ?? "unknown", via, percent: Math.round(target * 100) });
   }
   function selectDocument(next: PaperDocumentKind) {
     flushScrollAnchor();

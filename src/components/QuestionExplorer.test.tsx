@@ -1650,6 +1650,26 @@ describe("QuestionExplorer asset loading", () => {
     expect(fetchMock.mock.calls.filter(([input]) => String(input).startsWith("/api/banks/bootstrap"))).toHaveLength(1);
   });
 
+  it("on the default view, signs a member's first screen inside the bootstrap instead of a second request", async () => {
+    window.history.replaceState({}, "", "/banks/ib-sl");
+    document.cookie = "sb-test-auth-token=x; path=/";
+    let firstScreen: string | null = null;
+    const fetchMock = assetFetch(() => Promise.resolve(new Response(JSON.stringify({
+      access: member, studyState: { savedIds: [], attemptedIds: [] },
+      firstAssets: { expiresIn: 3600, assets: [{ questionId: paidQuestion.id, kind: "question", urls: [`https://assets.example/first-${paidQuestion.id}.webp`] }] },
+    }), { status: 200 })));
+    const tracked = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).startsWith("/api/banks/bootstrap")) firstScreen = new Headers(init?.headers).get("x-ppp-first-screen");
+      return fetchMock(input, init);
+    });
+    vi.stubGlobal("fetch", tracked);
+    render(<QuestionExplorer questions={[paidQuestion]} bankSlug="ib-sl" access={anonymous} initialState={fullBank} bootstrapUrl="/api/banks/bootstrap?bank=ib-sl" hydrateFromLocation />);
+
+    await waitFor(() => expect(screen.getByRole("img", { name: /original question/i })).toHaveAttribute("src", expect.stringContaining(`first-${paidQuestion.id}`)));
+    expect(firstScreen).toBe(paidQuestion.id);
+    expect(signBodies(fetchMock)).toHaveLength(0);
+  });
+
   it("signs paid questions from this tab's cached access without waiting for bootstrap", async () => {
     document.cookie = "sb-test-auth-token=x; path=/";
     writeCachedAccess("ib-sl", sessionFingerprint(document.cookie)!, { access: member });
