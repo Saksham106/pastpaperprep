@@ -70,8 +70,35 @@ export type SideTrim = { sourceX: number; widthPx: number };
  * or when even the ink alone is wider than `maxWidthMm`.
  */
 export function planSideTrim(pixels: Uint8ClampedArray, widthPx: number, heightPx: number, pxPerMm: number, maxWidthMm: number): SideTrim | null {
+  if (!Number.isFinite(pxPerMm) || pxPerMm <= 0) return null;
+  const ink = inkColumns(pixels, widthPx, heightPx);
+  if (!ink) return null;
+  const margin = Math.round(SIDE_MARGIN_MM * pxPerMm);
+  const sourceX = Math.max(0, ink.left - margin);
+  const end = Math.min(widthPx, ink.right + 1 + margin);
+  const width = end - sourceX;
+  if (width >= widthPx || width / pxPerMm > maxWidthMm) return null;
+  return { sourceX, widthPx: width };
+}
+
+/**
+ * A page-wide window centred on the ink, for a full exam page rendered on a canvas wider than its paper (the
+ * same print scale with extra blank margin). Cutting it back to `windowPx` lets it print like the paper's other
+ * pages. Returns null unless the image is wider than the window and its ink, plus `SIDE_MARGIN_MM` either side, fits.
+ */
+export function planPageWindow(pixels: Uint8ClampedArray, widthPx: number, heightPx: number, pxPerMm: number, windowPx: number): SideTrim | null {
+  if (!Number.isFinite(pxPerMm) || pxPerMm <= 0 || !Number.isSafeInteger(windowPx) || windowPx < 1 || widthPx <= windowPx) return null;
+  const ink = inkColumns(pixels, widthPx, heightPx);
+  if (!ink) return null;
+  const margin = Math.round(SIDE_MARGIN_MM * pxPerMm);
+  if (ink.right + 1 - ink.left + 2 * margin > windowPx) return null;
+  const centred = Math.round((ink.left + ink.right + 1 - windowPx) / 2);
+  return { sourceX: Math.min(widthPx - windowPx, Math.max(0, centred)), widthPx: windowPx };
+}
+
+function inkColumns(pixels: Uint8ClampedArray, widthPx: number, heightPx: number): { left: number; right: number } | null {
   if (!Number.isSafeInteger(widthPx) || widthPx < 1 || !Number.isSafeInteger(heightPx) || heightPx < 1 ||
-    pixels.length < widthPx * heightPx * 4 || !Number.isFinite(pxPerMm) || pxPerMm <= 0) return null;
+    pixels.length < widthPx * heightPx * 4) return null;
   let left = widthPx, right = -1;
   for (let y = 0; y < heightPx; y += 1) {
     const row = y * widthPx * 4;
@@ -84,11 +111,5 @@ export function planSideTrim(pixels: Uint8ClampedArray, widthPx: number, heightP
       if (pixels[offset] < TRIM_INK_LEVEL || pixels[offset + 1] < TRIM_INK_LEVEL || pixels[offset + 2] < TRIM_INK_LEVEL) { right = x; break; }
     }
   }
-  if (right < left) return null;
-  const margin = Math.round(SIDE_MARGIN_MM * pxPerMm);
-  const sourceX = Math.max(0, left - margin);
-  const end = Math.min(widthPx, right + 1 + margin);
-  const width = end - sourceX;
-  if (width >= widthPx || width / pxPerMm > maxWidthMm) return null;
-  return { sourceX, widthPx: width };
+  return right < left ? null : { left, right };
 }
