@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.2",
+  "slug": "sequence-and-selection-if-and-case",
+  "title": "Sequence and selection: IF and CASE",
+  "level": "0478",
+  "topic": 8,
+  "summary": "A program runs its statements in [[sequence|sequence]]: one after another, in the order they are written. [[selection|Selection]] lets it choose which statements to run: an IF statement tests a condition, and a CASE statement picks one branch from the value of a [[variable|variable]]. Paper 2 asks you to trace, write and correct both.",
+  "goals": [
+    {
+      "text": "Explain why the order of statements matters, and trace a short program that runs in sequence.",
+      "bullets": [
+        "8.1.2-1"
+      ]
+    },
+    {
+      "text": "Find and correct a statement that is in the wrong place in an algorithm.",
+      "bullets": [
+        "8.1.2-1"
+      ]
+    },
+    {
+      "text": "Write and trace IF … THEN … ENDIF and IF … THEN … ELSE … ENDIF, including conditions joined with AND or OR.",
+      "bullets": [
+        "8.1.2-2"
+      ]
+    },
+    {
+      "text": "Write and trace a CASE statement with an OTHERWISE clause, and choose between IF and CASE for a task.",
+      "bullets": [
+        "8.1.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.3",
+    "7.4",
+    "8.1.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "if statement pseudocode",
+    "case statement pseudocode",
+    "if then else igcse",
+    "sequence and selection",
+    "case of otherwise endcase",
+    "conditional statements"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-boolean",
+      "prompt": "A program stores the result of the comparison `Age >= 18` in a variable. Which data type should that variable have?",
+      "hint": "List the values a comparison can give.",
+      "options": [
+        {
+          "text": "BOOLEAN",
+          "correct": true
+        },
+        {
+          "text": "INTEGER",
+          "correct": false
+        },
+        {
+          "text": "CHAR",
+          "correct": false
+        },
+        {
+          "text": "STRING",
+          "correct": false
+        }
+      ],
+      "explain": "A comparison is either TRUE or FALSE, and BOOLEAN holds exactly those two values. INTEGER would suit `Age` itself, not the result of comparing it. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "BOOLEAN"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-decision",
+      "prompt": "Which [[flowchart|flowchart]] symbol shows a step where an algorithm chooses between two paths?",
+      "hint": "Think about which symbol has two labelled exits.",
+      "options": [
+        {
+          "text": "a diamond (decision)",
+          "correct": true
+        },
+        {
+          "text": "a rectangle (process)",
+          "correct": false
+        },
+        {
+          "text": "a parallelogram (input/output)",
+          "correct": false
+        },
+        {
+          "text": "a rounded box (terminator)",
+          "correct": false
+        }
+      ],
+      "explain": "A decision is a diamond with a question inside and two exits labelled Yes and No. A rectangle is a process such as a calculation, with one exit. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a diamond (decision)"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sequence",
+      "heading": "Sequence: one statement after another",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To make tea you boil the water, then pour it. Swap the two steps and you pour cold water. A program is the same: the order of its statements decides what it does."
+        },
+        {
+          "type": "definition",
+          "term": "sequence",
+          "statement": "Running statements one after another, in the order they are written. Each statement uses the values left by the statements before it.",
+          "plain": "Doing the steps in order, from the top down."
+        },
+        {
+          "type": "text",
+          "text": "Programs are built from [[sequence|sequence]], [[selection|selection]] and [[iteration|iteration]] ({{lesson:8.1.3}}). In a program with no selection, no loop and no procedure calls, each statement runs exactly once, from the top down."
+        },
+        {
+          "type": "text",
+          "text": "A game counts the coins a player earns in one level: 10 coins, tripled by a power-up, then 4 more for reaching the flag."
+        },
+        {
+          "type": "code",
+          "id": "code-coins",
+          "pseudocode": "DECLARE Coins : INTEGER\nCoins ← 10\nCoins ← Coins * 3\nCoins ← Coins + 4\nOUTPUT Coins",
+          "python": "coins = 10\ncoins = coins * 3\ncoins = coins + 4\nprint(coins)",
+          "caption": "Five statements that run in sequence."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-coins",
+          "question": "Complete a [[trace-table|trace table]] for the algorithm above and state what it outputs. [3]",
+          "steps": [
+            "`Coins` is the only variable, so the columns are Coins and OUTPUT. The second statement stores 10.",
+            "The third statement uses the value `Coins` holds now: $10 \\times 3 = 30$. `Coins` already has a value in this row, so 30 starts a new row.",
+            "The fourth statement uses 30, not the starting 10: $30 + 4 = 34$. The last statement outputs it: $\\begin{array}{c|c} \\text{Coins} & \\text{OUTPUT} \\\\ \\hline 10 &  \\\\ 30 &  \\\\ 34 & 34 \\end{array}$"
+          ],
+          "answer": "It outputs 34.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-coins"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-coins-swap",
+          "prompt": "The programmer swaps the third and fourth statements of the coins algorithm, so the 4 coins are added before the power-up triples them. What does it output now?",
+          "hint": "Run the statements in their new order, using the value `Coins` holds after each one.",
+          "answer": {
+            "value": 42,
+            "tolerance": 0
+          },
+          "explain": "`Coins ← Coins + 4` now runs first, giving 14; then `Coins ← Coins * 3` gives 42. Answering 34 ignores the new order. Answering 30 works each line from the starting 10, but each statement uses the value the one before it left.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(10 + 4) * 3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Order errors. A statement can only use a value that an earlier statement has already stored. Paper 2 may print a numbered algorithm with a statement in the wrong place and ask you to find and correct it."
+        },
+        {
+          "type": "code",
+          "id": "code-laps-bug",
+          "pseudocode": "DECLARE Laps : INTEGER\nDECLARE LapLength : INTEGER\nDECLARE Distance : INTEGER\nOUTPUT \"Laps?\"\nINPUT Laps\nDistance ← Laps * LapLength\nOUTPUT \"Lap length in metres?\"\nINPUT LapLength\nOUTPUT \"Distance: \", Distance, \" m\"",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-laps-bug",
+          "prompt": "A running app should input the number of laps and the length of one lap, then output the distance run. Identify the error in the algorithm above and its correction.",
+          "hint": "Follow the lines in order and note when each variable is first given a value.",
+          "options": [
+            {
+              "text": "line 6 should come after line 8",
+              "correct": true
+            },
+            {
+              "text": "line 9 should come before line 6",
+              "correct": false
+            },
+            {
+              "text": "line 8 should come before line 7",
+              "correct": false
+            },
+            {
+              "text": "line 3 should come after line 8",
+              "correct": false
+            }
+          ],
+          "explain": "Line 6 multiplies by `LapLength` before line 8 inputs it, so there is no lap length to use yet. Moving line 6 after line 8 fixes it. Moving line 9 earlier would output the distance before it is worked out, and line 8 must stay after its prompt.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 6 should come after line 8"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-laps",
+          "pseudocode": "DECLARE Laps : INTEGER\nDECLARE LapLength : INTEGER\nDECLARE Distance : INTEGER\nOUTPUT \"Laps?\"\nINPUT Laps\nOUTPUT \"Lap length in metres?\"\nINPUT LapLength\nDistance ← Laps * LapLength\nOUTPUT \"Distance: \", Distance, \" m\"",
+          "python": "print(\"Laps?\")\nlaps = int(input())\nprint(\"Lap length in metres?\")\nlap_length = int(input())\ndistance = laps * lap_length\nprint(f\"Distance: {distance} m\")",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-laps",
+          "prompt": "The user types 6, then 400, into the corrected algorithm. Which shows everything it outputs?",
+          "hint": "Write down every OUTPUT in the order it runs, prompts included.",
+          "options": [
+            {
+              "text": "Laps? Lap length in metres? Distance: 2400 m",
+              "correct": true
+            },
+            {
+              "text": "Distance: 2400 m",
+              "correct": false
+            },
+            {
+              "text": "Laps? Lap length in metres? Distance: 2400",
+              "correct": false
+            },
+            {
+              "text": "Laps? Lap length in metres? Distance: 406 m",
+              "correct": false
+            }
+          ],
+          "explain": "$6 \\times 400 = 2400$. Both prompts are output before their inputs, so they are part of the output. The last OUTPUT joins three values, so \" m\" is printed after the number. Adding instead of multiplying gives 406.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-laps",
+            "input": "6\n400"
+          }
+        }
+      ]
+    },
+    {
+      "id": "if-statements",
+      "heading": "Selection with IF",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone shows a low-battery warning only when the charge drops below 20%. The program makes a decision: the warning is shown or it isn't."
+        },
+        {
+          "type": "definition",
+          "term": "selection",
+          "statement": "Choosing which statements to run by testing a condition (an IF statement) or the value of a variable (a CASE statement). Statements on a path that isn't chosen are skipped.",
+          "plain": "The program takes one path or another, depending on the data."
+        },
+        {
+          "type": "text",
+          "text": "A condition is a comparison that is either TRUE or FALSE, a [[boolean|Boolean]] value. It uses a [[relational-operator|relational operator]]: `=`, `<>` (not equal), `<`, `<=`, `>` or `>=`. In a condition `=` only compares; it never stores a value. The operators have their own lesson, {{lesson:8.1.4}}."
+        },
+        {
+          "type": "text",
+          "text": "IF without ELSE. Write `IF Charge < 20`, then `THEN` and the statements to run, then `ENDIF`. If the condition is TRUE, the statements under THEN run; if it is FALSE, they are skipped. Either way, the program carries on after ENDIF."
+        },
+        {
+          "type": "text",
+          "text": "IF with ELSE. Add `ELSE` and a second set of statements. Exactly one of the two sets runs: the THEN set when the condition is TRUE, the ELSE set when it is FALSE."
+        },
+        {
+          "type": "text",
+          "text": "Layout. THEN and ELSE go two spaces in from IF, and the statements under them two spaces further. Every IF has its own ENDIF."
+        },
+        {
+          "type": "text",
+          "text": "A library charges a fine for a book returned late: 20 pence for admin plus 5 pence for each day late. A book returned on time costs nothing."
+        },
+        {
+          "type": "code",
+          "id": "code-fine",
+          "pseudocode": "DECLARE DaysLate : INTEGER\nDECLARE Fine : INTEGER\nOUTPUT \"Days late?\"\nINPUT DaysLate\nIF DaysLate > 0\n  THEN\n    Fine ← 20 + DaysLate * 5\n  ELSE\n    Fine ← 0\nENDIF\nOUTPUT \"Fine: \", Fine, \" pence\"",
+          "python": "print(\"Days late?\")\ndays_late = int(input())\nif days_late > 0:\n    fine = 20 + days_late * 5\nelse:\n    fine = 0\nprint(f\"Fine: {fine} pence\")",
+          "caption": "IF with ELSE: one of the two assignments runs."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-2-fine-flowchart",
+          "alt": "A flowchart read from top to bottom. START leads down to an input/output box, OUTPUT \"Days late?\", then to an input/output box, INPUT DaysLate, then to a decision diamond, DaysLate > 0? Its Yes exit runs left, then down to a process box, Fine ← 20 + DaysLate * 5. Its No exit runs right, then down to a process box, Fine ← 0. From each process box an arrow runs down, then across into the side of the same input/output box, OUTPUT \"Fine: \", Fine, \" pence\", which leads down to STOP.",
+          "caption": "The fine algorithm as a [[flowchart|flowchart]]. The statements run in sequence down the chart; the decision diamond is the [[selection|selection]], and the two paths meet again before the output."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-fine",
+          "question": "A book is returned 4 days late. Complete a trace table for the fine algorithm and state what it outputs. [3]",
+          "steps": [
+            "The prompt is output, then 4 is input into `DaysLate`.",
+            "The condition `DaysLate > 0` is $4 > 0$, which is TRUE, so the THEN statement runs. Multiply before adding: $20 + 4 \\times 5 = 40$. The ELSE statement is skipped.",
+            "After ENDIF the last OUTPUT runs. The prompt goes in the OUTPUT column too: $\\begin{array}{c|c|c} \\text{DaysLate} & \\text{Fine} & \\text{OUTPUT} \\\\ \\hline 4 & 40 & \\text{\"Days late?\"} \\\\  &  & \\text{\"Fine: 40 pence\"} \\end{array}$"
+          ],
+          "answer": "It outputs: Days late? Fine: 40 pence.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-fine",
+            "input": "4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fine-zero",
+          "prompt": "This time the book comes back on time, so the user types 0. Which shows everything the algorithm outputs?",
+          "hint": "Test the condition with the value typed, then follow only the path it chooses.",
+          "options": [
+            {
+              "text": "Days late? Fine: 0 pence",
+              "correct": true
+            },
+            {
+              "text": "Days late? Fine: 20 pence",
+              "correct": false
+            },
+            {
+              "text": "Fine: 0 pence",
+              "correct": false
+            }
+          ],
+          "explain": "$0 > 0$ is FALSE, so only the ELSE statement runs and `Fine` is 0. Reading `>` as `>=` makes the condition TRUE and gives $20 + 0 \\times 5 = 20$. The prompt is printed too, so it belongs in the answer.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-fine",
+            "input": "0"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fine-reverse",
+          "prompt": "Another run of the fine algorithm ends with the line `Fine: 55 pence`. How many days late was that book?",
+          "hint": "Decide which path gave this fine, then undo its calculation one step at a time.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "A fine above 0 comes from the THEN path, so $20 + \\text{days} \\times 5 = 55$. Take off the 20 to get 35, then divide by 5: 7 days. Dividing 55 by 5 without removing the 20 gives 11.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(55 - 20) / 5",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Joining conditions. A [[logical-operator|logical operator]] joins or reverses conditions. `AND` is TRUE only when both conditions are TRUE; `OR` is TRUE when at least one is; `NOT` reverses one condition. Each side needs a full comparison: `Score >= 40 AND Score <= 60`, not `Score >= 40 AND <= 60`."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-climb",
+          "question": "A climbing centre lets a climber use the tall wall only if they are at least 10 years old and at least 130 cm tall. Write the [[pseudocode|pseudocode]] to: input the climber's age and height in cm, each with a prompt; output \"Tall wall OK\" if both rules are met; then output \"Have fun\" for every climber. [5]",
+          "steps": [
+            "Declare `Age` and `Height` as INTEGER, and output a prompt before each INPUT. (1 mark)",
+            "Test both rules in one condition joined by AND: `IF Age >= 10 AND Height >= 130`. \"At least\" includes the limit, so use `>=`. (1 mark)",
+            "Put `OUTPUT \"Tall wall OK\"` under THEN. No ELSE is needed, because nothing else happens when a rule fails. (1 mark)",
+            "Close the selection with ENDIF. (1 mark)",
+            "Put `OUTPUT \"Have fun\"` after ENDIF, so it runs for every climber. (1 mark)"
+          ],
+          "answer": "The algorithm outputs a prompt before inputting `Age` and another before inputting `Height`. It tests `IF Age >= 10 AND Height >= 130` and outputs \"Tall wall OK\" under THEN. The selection ends with ENDIF, and `OUTPUT \"Have fun\"` comes after the ENDIF, so every climber sees it. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompts and inputs; IF Age >= 10 AND Height >= 130; output under THEN; ENDIF; Have fun after the ENDIF",
+            "requires": [
+              [
+                "prompt"
+              ],
+              [
+                "AND"
+              ],
+              [
+                "Age >= 10"
+              ],
+              [
+                "Height >= 130"
+              ],
+              [
+                "ENDIF"
+              ],
+              [
+                "after the ENDIF"
+              ]
+            ],
+            "forbids": [
+              "Age > 10",
+              "Height > 130",
+              "OR Height"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-climb",
+          "pseudocode": "DECLARE Age : INTEGER\nDECLARE Height : INTEGER\nOUTPUT \"Age?\"\nINPUT Age\nOUTPUT \"Height in cm?\"\nINPUT Height\nIF Age >= 10 AND Height >= 130\n  THEN\n    OUTPUT \"Tall wall OK\"\nENDIF\nOUTPUT \"Have fun\"",
+          "python": "print(\"Age?\")\nage = int(input())\nprint(\"Height in cm?\")\nheight = int(input())\nif age >= 10 and height >= 130:\n    print(\"Tall wall OK\")\nprint(\"Have fun\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-climb",
+          "prompt": "A climber aged 12 who is 125 cm tall types 12, then 125, into the answer above. Which shows everything it outputs?",
+          "hint": "Work out each side of the AND on its own, then combine them.",
+          "options": [
+            {
+              "text": "Age? Height in cm? Have fun",
+              "correct": true
+            },
+            {
+              "text": "Age? Height in cm? Tall wall OK Have fun",
+              "correct": false
+            },
+            {
+              "text": "Age? Height in cm?",
+              "correct": false
+            },
+            {
+              "text": "Age? Height in cm? Tall wall OK",
+              "correct": false
+            }
+          ],
+          "explain": "`Age >= 10` is TRUE but `Height >= 130` is FALSE, and AND needs both, so the THEN statement is skipped. `OUTPUT \"Have fun\"` is after ENDIF, so it still runs. Reading AND as OR would also output Tall wall OK.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-climb",
+            "input": "12\n125"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Selection errors. Paper 2 also prints numbered algorithms whose selection is wrong: a comparison the wrong way round, the wrong operator or a missing ENDIF. Trace a value on each path to find the line."
+        },
+        {
+          "type": "text",
+          "text": "A spelling test app should award a star for 15 or more words right out of 20. Otherwise it outputs how many more words the learner needed."
+        },
+        {
+          "type": "code",
+          "id": "code-badge-bug",
+          "pseudocode": "DECLARE WordsRight : INTEGER\nOUTPUT \"Words right out of 20?\"\nINPUT WordsRight\nIF WordsRight > 15\n  THEN\n    OUTPUT \"Star earned\"\n  ELSE\n    OUTPUT \"Words needed: \", 15 - WordsRight\nENDIF",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-badge-bug",
+          "prompt": "Identify the error in the spelling test algorithm above and its correction.",
+          "hint": "Trace the algorithm with a number on the limit and with one on each side of it.",
+          "options": [
+            {
+              "text": "line 4 should be IF WordsRight >= 15",
+              "correct": true
+            },
+            {
+              "text": "line 4 should be IF WordsRight < 15",
+              "correct": false
+            },
+            {
+              "text": "line 4 should be IF WordsRight >= 16",
+              "correct": false
+            },
+            {
+              "text": "line 8 should output WordsRight - 15",
+              "correct": false
+            }
+          ],
+          "explain": "Exactly 15 words right should earn the star, but $15 > 15$ is FALSE, so line 4 sends it to ELSE and it outputs Words needed: 0. `>=` includes the limit. `WordsRight >= 16` lets exactly the same numbers through as the faulty line. `WordsRight < 15` hands the star to low results, and `WordsRight - 15` makes the words needed negative.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 4 should be IF WordsRight >= 15"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-badge",
+          "pseudocode": "DECLARE WordsRight : INTEGER\nOUTPUT \"Words right out of 20?\"\nINPUT WordsRight\nIF WordsRight >= 15\n  THEN\n    OUTPUT \"Star earned\"\n  ELSE\n    OUTPUT \"Words needed: \", 15 - WordsRight\nENDIF",
+          "python": "print(\"Words right out of 20?\")\nwords_right = int(input())\nif words_right >= 15:\n    print(\"Star earned\")\nelse:\n    print(f\"Words needed: {15 - words_right}\")",
+          "caption": "The corrected algorithm."
+        },
+        {
+          "type": "check",
+          "id": "check-badge",
+          "prompt": "A learner types 11 into the corrected algorithm. Which shows everything it outputs?",
+          "hint": "Test the condition with the value typed, then work out the expression on the path it chooses.",
+          "options": [
+            {
+              "text": "Words right out of 20? Words needed: 4",
+              "correct": true
+            },
+            {
+              "text": "Words right out of 20? Words needed: -4",
+              "correct": false
+            },
+            {
+              "text": "Words right out of 20? Star earned",
+              "correct": false
+            },
+            {
+              "text": "Words needed: 4",
+              "correct": false
+            }
+          ],
+          "explain": "`11 >= 15` is FALSE, so the ELSE statement runs and outputs $15 - 11 = 4$ after its message. Working out `WordsRight - 15` instead gives −4. Star earned would need the condition TRUE. The prompt is output first, so it is part of the answer.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-badge",
+            "input": "11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-statements",
+      "heading": "Selection with CASE, and choosing IF or CASE",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A heater's dial has settings 1, 2 and 3, each with its own temperature. The program compares one variable with a list of values, and a CASE statement does that in one block."
+        },
+        {
+          "type": "text",
+          "text": "CASE. `CASE OF Setting` names the variable. Each line below it is a value, a colon and one statement, such as `2 : Target ← 20`. The values are tested in order from the top. The first one that matches runs its statement, then the program jumps to the line after ENDCASE; the rest are not tested."
+        },
+        {
+          "type": "text",
+          "text": "OTHERWISE. An `OTHERWISE` line, if there is one, must be the last case. Its statement runs when no value matches; without it, an unmatched value runs nothing. The whole CASE has one ENDCASE, and each case line is two spaces in from CASE."
+        },
+        {
+          "type": "text",
+          "text": "Python has no CASE in this form. The Python tabs use `if … elif … else`, which also tests in order and runs only the first match."
+        },
+        {
+          "type": "code",
+          "id": "code-dial",
+          "pseudocode": "DECLARE Setting : INTEGER\nDECLARE Target : INTEGER\nTarget ← 18\nOUTPUT \"Dial setting?\"\nINPUT Setting\nCASE OF Setting\n  1 : Target ← 16\n  2 : Target ← 20\n  3 : Target ← 23\n  OTHERWISE OUTPUT \"Setting not recognised\"\nENDCASE\nOUTPUT \"Target: \", Target",
+          "python": "target = 18\nprint(\"Dial setting?\")\nsetting = int(input())\nif setting == 1:\n    target = 16\nelif setting == 2:\n    target = 20\nelif setting == 3:\n    target = 23\nelse:\n    print(\"Setting not recognised\")\nprint(f\"Target: {target}\")",
+          "caption": "Sets the target temperature in °C from the dial; 18 is the default."
+        },
+        {
+          "type": "check",
+          "id": "check-dial-other",
+          "prompt": "The dial is faulty and sends 4. Which shows everything the algorithm above outputs?",
+          "hint": "Compare 4 with each case value in order, then carry on after ENDCASE.",
+          "options": [
+            {
+              "text": "Dial setting? Setting not recognised Target: 18",
+              "correct": true
+            },
+            {
+              "text": "Dial setting? Setting not recognised",
+              "correct": false
+            },
+            {
+              "text": "Dial setting? Target: 23",
+              "correct": false
+            },
+            {
+              "text": "Dial setting? Target: 18",
+              "correct": false
+            }
+          ],
+          "explain": "4 matches none of 1, 2 or 3, so OTHERWISE outputs its message. The program then carries on after ENDCASE and outputs `Target`, which still holds the 18 it was given before the CASE. Stopping after the message forgets the line after ENDCASE; 23 assumes the last case catches larger values, but a case matches only its own value.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-dial",
+            "input": "4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "IF or CASE? Use CASE when one variable is compared with several single values, such as a menu choice or a letter code. Use IF when a condition needs `<` or `>`, a range of values or more than one variable. Choosing between more than two paths with IF puts one IF inside another: [[nested-statement|nested statements]], in {{lesson:8.1.6}}."
+        },
+        {
+          "type": "check",
+          "id": "check-choose",
+          "prompt": "A swimming club's app awards gold for a 50 m time under 40 seconds, silver for 40 to 49 seconds and bronze for 50 to 59 seconds. Times are whole numbers. Which statement should it use to pick the award?",
+          "hint": "Look at what decides each result, then at what each kind of statement can test.",
+          "options": [
+            {
+              "text": "IF, because each award covers a range of times",
+              "correct": true
+            },
+            {
+              "text": "CASE, because there are three different awards",
+              "correct": false
+            },
+            {
+              "text": "CASE, because only one variable is tested",
+              "correct": false
+            },
+            {
+              "text": "FOR loop, because there are three awards",
+              "correct": false
+            }
+          ],
+          "explain": "Each award covers many times, and a CASE line compares the variable with one value, so IF conditions such as `Time < 40` fit. One variable suits CASE only when each case is a single value; a line for every second from 40 to 59 isn't sensible. A loop repeats statements; it doesn't choose between them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "IF, because each award covers a range of times"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A smoothie bar's till takes the cup size as a single letter."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-smoothie",
+          "question": "A smoothie bar sells three cup sizes: S for 2 pounds, M for 3 pounds and L for 4 pounds. Write the pseudocode to input the size as a single character, with a prompt. Then use a CASE statement to output the price with a message, or output \"Unknown size\" for any other character. [5]",
+          "steps": [
+            "Declare `Size` as CHAR, output a prompt, then `INPUT Size`. (1 mark)",
+            "Start with `CASE OF Size` and end with one ENDCASE after the last case. (1 mark)",
+            "Write the cases for 'S' and 'M': each is the value in single quotes (a CHAR), a colon and an OUTPUT of the price. (1 mark)",
+            "Add the case for 'L' in the same way. (1 mark)",
+            "Make OTHERWISE the last case, outputting \"Unknown size\". (1 mark)"
+          ],
+          "answer": "The algorithm outputs a prompt and inputs the letter into `Size`. It uses `CASE OF Size` with cases 'S', 'M' and 'L', each outputting its price with a message, and OTHERWISE outputs \"Unknown size\". A single ENDCASE closes it. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompt and input; CASE OF Size; cases 'S', 'M', 'L' output the price; OTHERWISE outputs Unknown size; one ENDCASE",
+            "requires": [
+              [
+                "prompt"
+              ],
+              [
+                "CASE OF Size"
+              ],
+              [
+                "'S'"
+              ],
+              [
+                "'L'"
+              ],
+              [
+                "OTHERWISE"
+              ],
+              [
+                "single ENDCASE",
+                "one ENDCASE"
+              ]
+            ],
+            "forbids": [
+              "ENDCASE after each"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-smoothie",
+          "pseudocode": "DECLARE Size : CHAR\nOUTPUT \"Cup size (S, M or L)?\"\nINPUT Size\nCASE OF Size\n  'S' : OUTPUT \"Price: 2 pounds\"\n  'M' : OUTPUT \"Price: 3 pounds\"\n  'L' : OUTPUT \"Price: 4 pounds\"\n  OTHERWISE OUTPUT \"Unknown size\"\nENDCASE",
+          "python": "print(\"Cup size (S, M or L)?\")\nsize = input()\nif size == \"S\":\n    print(\"Price: 2 pounds\")\nelif size == \"M\":\n    print(\"Price: 3 pounds\")\nelif size == \"L\":\n    print(\"Price: 4 pounds\")\nelse:\n    print(\"Unknown size\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-smoothie",
+          "prompt": "A customer types a lower-case m into the answer above. Which shows everything it outputs?",
+          "hint": "Compare the character typed with each case value exactly as it is written.",
+          "options": [
+            {
+              "text": "Cup size (S, M or L)? Unknown size",
+              "correct": true
+            },
+            {
+              "text": "Cup size (S, M or L)? Price: 3 pounds",
+              "correct": false
+            },
+            {
+              "text": "Cup size (S, M or L)? Price: 3 pounds Unknown size",
+              "correct": false
+            },
+            {
+              "text": "Cup size (S, M or L)?",
+              "correct": false
+            }
+          ],
+          "explain": "'m' and 'M' are different characters, so no case matches and OTHERWISE runs. Price: 3 pounds assumes the comparison ignores upper and lower case. Only one branch of a CASE runs, so a price and the message are never both output.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-smoothie",
+            "input": "m"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IF … THEN … ENDIF runs the THEN statements only when the condition is TRUE. With ELSE, exactly one set runs: THEN when the condition is TRUE, ELSE when it is FALSE. Either way the program carries on after ENDIF."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "CASE OF compares one variable with single values, in order, and runs only the statement of the first value that matches. OTHERWISE, which must be the last case, runs when no value matches. One ENDCASE closes the whole statement."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sequence: statements run one after another in the order they are written, and each uses the values left by the statements before it, so changing the order can change the result."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Use CASE when one variable is compared with several single values. Use IF when a condition needs < or >, a range of values or more than one variable."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing an ENDCASE after every case. A CASE statement has a single ENDCASE, after its last case.",
+    "Using `>` when the question says \"at least\" or \"or more\". At least 130 means `>= 130`; test the limit value itself to check your condition.",
+    "Putting a statement that should always run inside THEN or ELSE. Anything every user should see goes after ENDIF.",
+    "Writing `=` to store a value inside IF or CASE. Use `←` to assign; `=` in a condition only compares.",
+    "Leaving the quotes off a CHAR case value. Write `'S' : …`, not `S : …`, which would compare with a variable called S."
+  ],
+  "examTips": [
+    "Paper 2 often asks for the line number of a selection statement in a printed algorithm: give the IF or CASE OF line. To describe selection, say that it chooses which statements run, depending on a condition or the value of a variable.",
+    "When you trace an IF or CASE on Paper 2, note which path runs for each input. A variable is written in the table only when a statement that runs gives it a value, and the statements after ENDIF or ENDCASE still run.",
+    "To rewrite IF statements that test one variable for single values as a CASE on Paper 2, name the variable once in CASE OF, give each value its own case line, use OTHERWISE for the \"anything else\" path, and close with one ENDCASE."
+  ],
+  "readingMinutes": 26
+}

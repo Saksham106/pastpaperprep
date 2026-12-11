@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.4",
+  "slug": "pseudocode-and-explaining-an-algorithm",
+  "title": "Pseudocode and explaining an algorithm",
+  "level": "0478",
+  "topic": 7,
+  "summary": "[[pseudocode|Pseudocode]] sets out an [[algorithm|algorithm]] in English-like statements, laid out the way Paper 2 prints them, so any programmer can turn it into code. You'll write pseudocode from a list of requirements, and work out what a given algorithm does: its purpose in one sentence, and the processes it uses.",
+  "goals": [
+    {
+      "text": "Read and write [[pseudocode|pseudocode]] in the layout Paper 2 uses: upper-case keywords, meaningful names, ← to store a value, indentation and comments.",
+      "bullets": [
+        "7.4-1"
+      ]
+    },
+    {
+      "text": "Plan a solution from a list of requirements: its inputs, processes and outputs, then the order of the statements.",
+      "bullets": [
+        "7.4-1"
+      ]
+    },
+    {
+      "text": "Write a complete algorithm that earns each feature mark: prompts, starting values, a loop, decisions and output with messages.",
+      "bullets": [
+        "7.4-1"
+      ]
+    },
+    {
+      "text": "State the purpose of a given algorithm in one sentence, after a dry run on data of your own.",
+      "bullets": [
+        "7.4-2"
+      ]
+    },
+    {
+      "text": "Describe the processes in a given algorithm, stage by stage, in the order they run.",
+      "bullets": [
+        "7.4-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.2.1",
+    "7.1",
+    "7.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "igcse pseudocode",
+    "cambridge pseudocode format",
+    "how to write pseudocode",
+    "write an algorithm in pseudocode",
+    "state the purpose of an algorithm",
+    "describe the processes in an algorithm"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-decompose-input",
+      "prompt": "A car-sharing app reads the fuel cost of a trip and the number of passengers, divides the cost between them, and shows each person's share. When the problem is decomposed, which of these is an input?",
+      "hint": "Ask whether each item comes into the program, is worked out by it, goes out of it, or doesn't matter.",
+      "options": [
+        {
+          "text": "the number of passengers",
+          "correct": true
+        },
+        {
+          "text": "each person's share shown on screen",
+          "correct": false
+        },
+        {
+          "text": "dividing the cost between the passengers",
+          "correct": false
+        },
+        {
+          "text": "the music played during the trip",
+          "correct": false
+        }
+      ],
+      "explain": "The number of passengers is typed in, so it is an input. Each share is the output, and dividing the cost is the process. The music doesn't change the answer, so [[abstraction|abstraction]] removes it. Revise it in {{lesson:7.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number of passengers"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-decision-symbol",
+      "prompt": "A [[flowchart|flowchart]] box holds `Lives = 0?` and has two exits, labelled Yes and No. Which symbol is it drawn in?",
+      "hint": "Recall what each flowchart symbol is used for.",
+      "options": [
+        {
+          "text": "a diamond (decision)",
+          "correct": true
+        },
+        {
+          "text": "a rectangle (process)",
+          "correct": false
+        },
+        {
+          "text": "a parallelogram (input/output)",
+          "correct": false
+        },
+        {
+          "text": "a rounded box (terminator)",
+          "correct": false
+        }
+      ],
+      "explain": "A question with a Yes exit and a No exit is a decision, drawn as a diamond. A rectangle holds a process such as an assignment, and has one exit. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a diamond (decision)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-high-level",
+      "prompt": "Why do most programmers write in a [[high-level-language|high-level language]] rather than a low-level one?",
+      "hint": "Compare who each kind of language is designed to suit.",
+      "options": [
+        {
+          "text": "its English-like statements are easier to read and write",
+          "correct": true
+        },
+        {
+          "text": "it gives direct control of the hardware",
+          "correct": false
+        },
+        {
+          "text": "the processor runs it without any translation",
+          "correct": false
+        },
+        {
+          "text": "it is the language the CPU is built to understand",
+          "correct": false
+        }
+      ],
+      "explain": "High-level statements look like English and maths, so programs are quicker to write and easier to read and fix. Direct hardware control is what low-level languages give, and high-level code must be translated before the processor can run it. Revise it in {{lesson:4.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "its English-like statements are easier to read and write"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "exam-format",
+      "heading": "Pseudocode in the exam's format",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A recipe card says \"stir every 2 minutes until it thickens\". Any cook can follow it, whatever pans they own. [[pseudocode|Pseudocode]] does the same for an [[algorithm|algorithm]]: any programmer can turn it into code in the language they use."
+        },
+        {
+          "type": "definition",
+          "term": "pseudocode",
+          "statement": "A way of writing an algorithm in English-like statements with set keywords and layout (such as INPUT, IF … THEN … ENDIF, and ← to store a value). It doesn't belong to any one programming language, so it can be turned into code in any language.",
+          "plain": "An algorithm written in structured, code-like English."
+        },
+        {
+          "type": "text",
+          "text": "Programmers write pseudocode at the [[design|design]] stage of the [[program-development-life-cycle|program development life cycle]], before any code exists. A [[flowchart|flowchart]] is the other way to set out the steps. Pseudocode reads like a [[high-level-language|high-level language]], so it turns into a program line by line."
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 prints algorithms as flowcharts or in Cambridge pseudocode, and every code answer is written in pseudocode, except the final scenario question, where Python, Visual Basic or Java may be used instead. Writing it the way the paper prints it makes your logic easy for an examiner to follow."
+        },
+        {
+          "type": "text",
+          "text": "Keywords and names. Keywords such as INPUT, IF and WHILE are in upper case. The names you choose, called [[identifier|identifiers]], are meaningful words joined in mixed case, such as `TotalCost`, with no spaces or underscores."
+        },
+        {
+          "type": "text",
+          "text": "Storing a value. `Score ← Score + 5` works out the right-hand side with the current value, then stores the result in the [[variable|variable]] on the left. In pseudocode `=` only compares two values, as in `IF Score = 10`, so never use it to store one."
+        },
+        {
+          "type": "text",
+          "text": "Declaring. `DECLARE Lives : INTEGER` names a variable and its [[data-type|data type]] before it is used. `CONSTANT MaxLives ← 5` names a [[constant|constant]], a value that can't change while the program runs."
+        },
+        {
+          "type": "text",
+          "text": "Input and output. `INPUT Hours` stores what the user types in `Hours`. `OUTPUT \"Cost: \", Cost` prints its items one after another on one line, with nothing added between them, so put any spaces you need inside the quotes."
+        },
+        {
+          "type": "text",
+          "text": "Layout. Lines inside an IF or a loop are indented, and each structure closes with its end keyword: IF … ENDIF, CASE … ENDCASE, FOR … NEXT, WHILE … ENDWHILE, REPEAT … UNTIL. A [[comment|comment]] starts with `//` and is ignored when the program runs. {{lesson:8.1.2}} and {{lesson:8.1.3}} teach decisions and loops in full."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-hire",
+          "question": "A rowing-boat hire shop charges 3 pounds for each hour, and takes 2 pounds off any hire of more than 4 hours. Write pseudocode to input the number of hours, work out the cost and output it with a message. [4]",
+          "steps": [
+            "Name the values first. `Hours` is input and `Cost` is worked out, both whole numbers, so INTEGER. The hourly rate never changes, so make it a constant, `PricePerHour`.",
+            "Output a prompt, then `INPUT Hours`, so the user knows what to type. (1 mark)",
+            "`Cost ← Hours * PricePerHour` multiplies the hours by the rate and stores the result in `Cost`. (1 mark)",
+            "`IF Hours > 4` takes 2 off `Cost`. Use `>`, because a hire of exactly 4 hours gets no discount. Close it with ENDIF. (1 mark)",
+            "Output the cost with a message. The spaces sit inside the quotes, beside the values. (1 mark)"
+          ],
+          "answer": "It outputs a prompt and inputs the number of hours. It multiplies the hours by the hourly rate of 3 and stores the result in Cost. If the hours are more than 4, it takes 2 off Cost. It then outputs the cost with a message. It earns all 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompt and input hours; Cost ← Hours * 3; IF Hours > 4 take 2 off; output with a message",
+            "requires": [
+              [
+                "prompt"
+              ],
+              [
+                "multiplies"
+              ],
+              [
+                "more than 4"
+              ],
+              [
+                "takes 2 off"
+              ],
+              [
+                "with a message"
+              ]
+            ],
+            "forbids": [
+              "4 or more",
+              "at least 4"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-hire",
+          "pseudocode": "// Works out the cost of one boat hire\nCONSTANT PricePerHour ← 3\nDECLARE Hours : INTEGER\nDECLARE Cost : INTEGER\nOUTPUT \"How many hours?\"\nINPUT Hours\nCost ← Hours * PricePerHour\nIF Hours > 4\n  THEN\n    Cost ← Cost - 2\nENDIF\nOUTPUT Hours, \" hours cost \", Cost, \" pounds\"",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "text",
+          "text": "A short trace shows it works. With the input 6, `Cost` is 6 × 3 = 18. 6 > 4 is TRUE, so `Cost` drops to 16. The prompt is an output too, so it goes in the OUTPUT column: $\\begin{array}{c|c|c} \\text{Hours} & \\text{Cost} & \\text{OUTPUT} \\\\ \\hline 6 & 18 & \\text{\"How many hours?\"} \\\\  & 16 & \\text{\"6 hours cost 16 pounds\"} \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-hire-output",
+          "prompt": "A customer types 4 into the answer above. Which shows everything it outputs?",
+          "hint": "Follow the lines in order with Hours holding 4, and test the IF condition exactly as written.",
+          "options": [
+            {
+              "text": "How many hours? 4 hours cost 12 pounds",
+              "correct": true
+            },
+            {
+              "text": "How many hours? 4 hours cost 10 pounds",
+              "correct": false
+            },
+            {
+              "text": "4 hours cost 12 pounds",
+              "correct": false
+            },
+            {
+              "text": "How many hours? Hours hours cost Cost pounds",
+              "correct": false
+            }
+          ],
+          "explain": "`Cost` is 4 × 3 = 12, and 4 > 4 is FALSE, so no discount. 10 treats `>` as \"4 or more\". Leaving out \"How many hours?\" forgets that a prompt is an output. Names outside quotes print their values, not the names.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-hire",
+            "input": "4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-store-points",
+          "prompt": "A game adds 10 to a player's `Points` each time they collect a coin. Which pseudocode statement does this?",
+          "hint": "For each option, ask what is worked out and where the result ends up.",
+          "options": [
+            {
+              "text": "Points ← Points + 10",
+              "correct": true
+            },
+            {
+              "text": "Points ← 10",
+              "correct": false
+            },
+            {
+              "text": "Points = Points + 10",
+              "correct": false
+            },
+            {
+              "text": "Points + 10",
+              "correct": false
+            }
+          ],
+          "explain": "`Points ← Points + 10` adds 10 to the current value and stores it back in `Points`. `Points ← 10` throws the old score away. With `=`, pseudocode compares the two sides, so nothing is stored. `Points + 10` works out a value but never stores it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Points ← Points + 10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "designing",
+      "heading": "Designing a solution from requirements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before you build flat-pack furniture, you lay out the parts and read the steps. Before you write an algorithm, list what goes in, what happens to it and what comes out."
+        },
+        {
+          "type": "text",
+          "text": "1. Read the requirements and use [[decomposition|decomposition]] ({{lesson:7.1}}): list the inputs, the processes, the outputs, and any values to store, such as limits and rates."
+        },
+        {
+          "type": "text",
+          "text": "2. Choose a meaningful name and a data type for each value. A fixed value, such as a price limit, becomes a constant."
+        },
+        {
+          "type": "text",
+          "text": "3. Choose the structures. Repeated a known number of times: a FOR loop. Repeated until the user stops, or until a value is valid: WHILE or REPEAT. A choice between actions: IF or CASE."
+        },
+        {
+          "type": "text",
+          "text": "4. Write it in this order: declare and set starting values (a running total or counter to 0, before the loop that adds to it); input with a prompt; process; output with a message. A final result is output once, after the loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-delivery",
+          "question": "An online shop adds a delivery charge of 4 pounds to any order that totals less than 30 pounds. Orders of 30 pounds or more are delivered free. Write the pseudocode for an algorithm to: input the number of items in an order; input the price of each item, in whole pounds, and total the prices; add the delivery charge when it applies; output the amount to pay, with a message. [6]",
+          "steps": [
+            "Plan. Inputs: the number of items, then each price. Processes: total the prices, then decide on delivery. Output: the amount to pay. Store 30 and 4 as constants.",
+            "Declare the variables, and set `Total` to 0 before the loop. (1 mark)",
+            "Output a prompt, then input the number of items into `Items`. (1 mark)",
+            "Loop with `FOR Item ← 1 TO Items`: once `Items` is known, so is the number of passes. (1 mark)",
+            "Inside the loop, input each price and add it to `Total` ([[totalling|totalling]], {{lesson:7.5}}). (1 mark)",
+            "After the loop, `IF Total < FreeFrom` adds `Delivery`. Use `<`, because an order of exactly 30 pounds is free. (1 mark)",
+            "Output the amount with a message, once, after the loop. (1 mark)"
+          ],
+          "answer": "The algorithm sets Total to 0, outputs a prompt and inputs the number of items. A FOR loop runs once per item: it inputs each price and adds it to Total. After the loop, if Total is less than 30, it adds the 4 pounds delivery charge. It then outputs the amount to pay with a message, once. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Total ← 0; prompt and input items; FOR loop per item; input price and add to Total; IF Total < 30 add 4 after the loop; output with message",
+            "requires": [
+              [
+                "Total to 0"
+              ],
+              [
+                "prompt"
+              ],
+              [
+                "FOR loop"
+              ],
+              [
+                "adds it to Total"
+              ],
+              [
+                "less than 30"
+              ],
+              [
+                "after the loop"
+              ],
+              [
+                "with a message"
+              ]
+            ],
+            "forbids": [
+              "30 or less",
+              "inside the loop it outputs"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-delivery",
+          "pseudocode": "// Works out the amount to pay for one order\nCONSTANT FreeFrom ← 30\nCONSTANT Delivery ← 4\nDECLARE Items : INTEGER\nDECLARE Item : INTEGER\nDECLARE Price : INTEGER\nDECLARE Total : INTEGER\nTotal ← 0\nOUTPUT \"Enter the number of items, then each price\"\nINPUT Items\nFOR Item ← 1 TO Items\n    INPUT Price\n    Total ← Total + Price\nNEXT Item\nIF Total < FreeFrom\n  THEN\n    Total ← Total + Delivery\nENDIF\nOUTPUT \"Amount to pay: \", Total, \" pounds\"",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-delivery-output",
+          "prompt": "The user types 3, then the prices 14, 7 and 9, into the answer above. Which shows everything it outputs?",
+          "hint": "Trace it with Total, Item and Price columns, then test the IF condition with the final Total.",
+          "options": [
+            {
+              "text": "Enter the number of items, then each price Amount to pay: 30 pounds",
+              "correct": true
+            },
+            {
+              "text": "Enter the number of items, then each price Amount to pay: 34 pounds",
+              "correct": false
+            },
+            {
+              "text": "Enter the number of items, then each price Amount to pay: 25 pounds",
+              "correct": false
+            },
+            {
+              "text": "Amount to pay: 30 pounds",
+              "correct": false
+            }
+          ],
+          "explain": "The prices total 14 + 7 + 9 = 30. 30 < 30 is FALSE, so no delivery is added. 34 adds delivery to an order of exactly 30 pounds, as `<=` would. 25 stops a pass early: 14 + 7 = 21, plus 4. The prompt is printed too.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-delivery",
+            "input": "3\n14\n7\n9"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-delivery-reverse",
+          "prompt": "The answer above outputs `Amount to pay: 32 pounds`. What could the prices have added up to?",
+          "hint": "Work backwards through the IF statement, trying both of its outcomes.",
+          "options": [
+            {
+              "text": "28 pounds or 32 pounds",
+              "correct": true
+            },
+            {
+              "text": "28 pounds only",
+              "correct": false
+            },
+            {
+              "text": "32 pounds only",
+              "correct": false
+            },
+            {
+              "text": "32 pounds or 36 pounds",
+              "correct": false
+            }
+          ],
+          "explain": "A total of 28 is less than 30, so 4 is added: 32. A total of 32 is not less than 30, so nothing is added: 32. \"28 only\" forgets that large orders pay no delivery; 36 adds the 4 pounds instead of taking it away.",
+          "verify": {
+            "kind": "choice",
+            "truth": "28 pounds or 32 pounds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "purpose",
+      "heading": "Explaining what an algorithm does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A friend texts you directions with no destination: left at the bakery, past the park, third door on the right. You follow them in your head and realise they lead to the library. Paper 2 often prints an algorithm with no title and asks you to work out what it is for."
+        },
+        {
+          "type": "definition",
+          "term": "purpose of an algorithm",
+          "statement": "What the algorithm achieves overall: the result it produces from its inputs, stated in a sentence, without describing each step.",
+          "plain": "What the algorithm is for."
+        },
+        {
+          "type": "text",
+          "text": "State the purpose. Give one sentence about the result: \"it outputs the total of the values input\". \"It adds V to T\" only repeats a line."
+        },
+        {
+          "type": "text",
+          "text": "Describe the processes. Give the stages in the order they run: starting values, input, the loop, each decision or calculation, then the output. Say what each stage does to which variable; quote line numbers if the paper prints them."
+        },
+        {
+          "type": "text",
+          "text": "Finding the purpose. Single-letter names hide what each variable holds, so [[dry-run|dry-run]] the algorithm on small data of your own ({{lesson:7.9}}). Then compare the output with the input and say what each variable holds."
+        },
+        {
+          "type": "code",
+          "id": "code-steps",
+          "pseudocode": "DECLARE P : INTEGER\nDECLARE V : INTEGER\nDECLARE U : INTEGER\nDECLARE D : INTEGER\nINPUT P\nU ← 0\nFOR D ← 2 TO 7\n    INPUT V\n    IF V > P\n      THEN\n        U ← U + 1\n    ENDIF\n    P ← V\nNEXT D\nOUTPUT U",
+          "caption": "An algorithm with no title."
+        },
+        {
+          "type": "example",
+          "id": "ex-purpose-steps",
+          "question": "This pseudocode represents an algorithm. (a) State the purpose of the algorithm. [1] (b) Describe the processes involved in the algorithm. [4]",
+          "steps": [
+            "Dry-run it with seven numbers of your own, such as 40, 52, 52, 47, 60, 71, 38: $\\begin{array}{c|c|c|c|c} \\text{P} & \\text{U} & \\text{D} & \\text{V} & \\text{OUTPUT} \\\\ \\hline 40 & 0 &  &  &  \\\\ 52 & 1 & 2 & 52 &  \\\\ 52 &  & 3 & 52 &  \\\\ 47 &  & 4 & 47 &  \\\\ 60 & 2 & 5 & 60 &  \\\\ 71 & 3 & 6 & 71 &  \\\\ 38 &  & 7 & 38 & 3 \\end{array}$",
+            "`U` went up when 52 followed 40, 60 followed 47 and 71 followed 60. It stayed the same when 52 followed 52, because 52 > 52 is FALSE. So `P` holds the previous number, and `U` counts the rises.",
+            "(a) It inputs seven numbers and outputs how many of them are greater than the number just before. (1 mark)",
+            "(b) The first number is input into `P`, and the counter `U` is set to 0. (1 mark)",
+            "A FOR loop runs six times, inputting each of the other numbers into `V`. (1 mark)",
+            "If `V` is greater than `P`, 1 is added to `U` ([[counting|counting]]). (1 mark)",
+            "`V` is then stored in `P`, so the next number is compared with it. After the loop, `U` is output. (1 mark)"
+          ],
+          "answer": "(a) It inputs seven numbers and outputs how many of them are greater than the number just before. (b) The first number is input into P and the counter U is set to 0. A FOR loop runs six times, inputting each of the other numbers into V. If V is greater than P, 1 is added to U. V is then stored in P, so the next number is compared with it, and U is output after the loop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) outputs how many numbers are greater than the one before; (b) first number into P, U set to 0; loop inputs six more into V; if V > P add 1 to U; P ← V; output U after the loop",
+            "requires": [
+              [
+                "greater than the number just before"
+              ],
+              [
+                "U is set to 0"
+              ],
+              [
+                "FOR loop"
+              ],
+              [
+                "1 is added to U"
+              ],
+              [
+                "stored in P"
+              ],
+              [
+                "output after the loop"
+              ]
+            ],
+            "forbids": [
+              "greater than or equal",
+              "greater than the first number"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-steps-output",
+          "prompt": "The same algorithm is run with the input data 30, 35, 33, 33, 40, 45, 50. What does it output?",
+          "hint": "Keep a column for P and one for U, and update P at the end of every pass.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The rises are 30 to 35, 33 to 40, 40 to 45 and 45 to 50, so U ends at 4. 6 compares every number with the first one, 30, as if `P ← V` were missing. 5 counts 33 after 33 as a rise.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-steps",
+            "input": "30\n35\n33\n33\n40\n45\n50"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Here is another algorithm with no title. `DIV(N, 10)` divides N by 10 and keeps only the whole-number part, so `DIV(47, 10)` is 4."
+        },
+        {
+          "type": "code",
+          "id": "code-digits",
+          "pseudocode": "DECLARE N : INTEGER\nDECLARE C : INTEGER\nINPUT N\nC ← 0\nREPEAT\n    N ← DIV(N, 10)\n    C ← C + 1\nUNTIL N = 0\nOUTPUT C",
+          "caption": "A second algorithm with no title."
+        },
+        {
+          "type": "check",
+          "id": "check-digits-purpose",
+          "prompt": "A whole number of 0 or more is input. Which answer states the purpose of the algorithm above?",
+          "hint": "Dry-run it with a number of your own, such as 352, and compare the output with the input.",
+          "options": [
+            {
+              "text": "It outputs how many digits the number has",
+              "correct": true
+            },
+            {
+              "text": "It outputs the number divided by 10",
+              "correct": false
+            },
+            {
+              "text": "It outputs the last digit of the number",
+              "correct": false
+            },
+            {
+              "text": "It divides N by 10 and adds 1 to C until N is 0, then outputs C",
+              "correct": false
+            }
+          ],
+          "explain": "352 becomes 35, 3, then 0, and C counts 3 passes: one per digit. The last option is true, but it repeats the lines instead of saying what they achieve. Dividing by 10 happens on every pass, not once, and the last digit would need MOD, not DIV.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It outputs how many digits the number has"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-digits-processes",
+          "prompt": "The next part asks: describe the processes in the algorithm above. [3] Which answer earns the marks?",
+          "hint": "Match each phrase to a line of the algorithm, and check whether that line is inside or outside the loop.",
+          "options": [
+            {
+              "text": "C is set to 0; N is divided by 10, keeping the whole-number part, and 1 is added to C; this repeats until N is 0; then C is output",
+              "correct": true
+            },
+            {
+              "text": "C is set to 0; N is replaced by its remainder when divided by 10, and 1 is added to C; this repeats until N is 0; then C is output",
+              "correct": false
+            },
+            {
+              "text": "C is set to 0; N is divided by 10, keeping the whole-number part; this repeats until N is 0; then 1 is added to C and C is output",
+              "correct": false
+            },
+            {
+              "text": "It works out how many digits the number has and outputs that count",
+              "correct": false
+            }
+          ],
+          "explain": "Lines in order: `C ← 0`, then inside the REPEAT `N ← DIV(N, 10)` and `C ← C + 1`, until N = 0, then `OUTPUT C`. Adding 1 after the loop would make C 1 for every input, such as 1 for 352. The remainder is MOD, not DIV. The last option states the purpose, not the processes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "C is set to 0; N is divided by 10, keeping the whole-number part, and 1 is added to C; this repeats until N is 0; then C is output"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-digits-zero",
+          "prompt": "The algorithm above is run with the input 0. What does it output?",
+          "hint": "Look at where the loop's condition is tested, then follow the lines in order.",
+          "answer": {
+            "value": 1,
+            "tolerance": 0
+          },
+          "explain": "REPEAT runs its body before the test: `DIV(0, 10)` is 0 and C becomes 1. Then N = 0 is TRUE, so the loop stops and 1 is output, which is right, since 0 has one digit. 0 comes from testing the condition before the body, as a WHILE loop would.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-digits",
+            "input": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cambridge pseudocode: keywords in upper case, meaningful identifiers such as `TotalCost`, `←` to store a value (`=` only compares), lines inside IF and loops indented, each structure closed (ENDIF, ENDCASE, NEXT, ENDWHILE, UNTIL), and `//` before a comment."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Write an algorithm in this order: declare and set starting values (a total or counter to 0 before the loop that adds to it), input with a prompt, process (a loop for repeated work, IF or CASE for choices), then output with a message. A final result is output once, after the loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "State the purpose of an algorithm: one sentence on the result it produces from its inputs, not a list of its lines. Describe the processes: each stage in the order it runs (starting values, input, loop, decision or calculation, output) and what it does."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`OUTPUT A, B` prints the values one after another on one line with nothing between them, so put any spaces inside the quotes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To find what an algorithm does, dry-run it on small data of your own, then compare its output with its input."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Restating the code when asked for the purpose. \"It adds each value to T\" repeats a line; \"it outputs the total of the values input\" states the purpose.",
+    "Setting a total or counter to 0 inside the loop, or not at all. It is then reset on every pass or used before it has a value; set it once, before the loop.",
+    "Putting a final OUTPUT inside the loop, so it prints on every pass. Output a final result once, after the loop ends.",
+    "Checking an input with IF alone. It reports the error but never asks again; use a loop that repeats the input until the value is valid.",
+    "Getting a boundary wrong. \"Aged 13 or over\" needs `Age >= 13`; `Age > 13` turns away a 13-year-old. Test the boundary value itself."
+  ],
+  "examTips": [
+    "\"Write the pseudocode\" on Paper 2: marks go to each feature the question lists, so tick off every requirement as you write it: prompts, starting values, the loop, each process and the output with a message. Use exact operators: `Total < 30`, not \"total is under 30\".",
+    "\"State the purpose\" on Paper 2 wants what the algorithm achieves, in one sentence. \"Describe the processes\" wants one point per stage, in order, naming the variables.",
+    "When a Paper 2 algorithm uses single-letter names, write what each one holds beside it (P: previous number) before you answer. A later part may ask you for meaningful names."
+  ],
+  "readingMinutes": 26
+}

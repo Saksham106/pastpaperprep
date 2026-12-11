@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.2.2",
+  "slug": "output-devices",
+  "title": "Output devices",
+  "level": "0478",
+  "topic": 3,
+  "summary": "An [[output-device|output device]] turns the binary results of processing into something people can see, hear or hold, or into movement. You need nine: LED and LCD screens, DLP and LCD projectors, inkjet, laser and 3D printers, speakers and [[actuator|actuators]]. Paper 1 asks you to name one for a situation, describe how it works and say why it suits the job.",
+  "goals": [
+    {
+      "text": "Explain what an [[output-device|output device]] is and why a computer system needs one.",
+      "bullets": [
+        "3.2.2-1"
+      ]
+    },
+    {
+      "text": "Describe how a speaker makes sound and how an [[actuator|actuator]] makes movement.",
+      "bullets": [
+        "3.2.2-1"
+      ]
+    },
+    {
+      "text": "Describe how LED and LCD screens and DLP and LCD projectors make an image, and compare them.",
+      "bullets": [
+        "3.2.2-1"
+      ]
+    },
+    {
+      "text": "Describe how inkjet, laser and 3D printers work.",
+      "bullets": [
+        "3.2.2-1"
+      ]
+    },
+    {
+      "text": "Choose the most suitable output device for a given situation, and justify the choice.",
+      "bullets": [
+        "3.2.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.2"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is an output device",
+    "how does a laser printer work",
+    "inkjet vs laser printer",
+    "DLP vs LCD projector",
+    "LED vs LCD screen",
+    "what is an actuator"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pixel-count",
+      "prompt": "An image is 30 [[pixel|pixels]] wide and 20 pixels high. How many pixels does it have? Give a whole number.",
+      "hint": "Use the image's width and height in pixels.",
+      "answer": {
+        "value": 600,
+        "tolerance": 0
+      },
+      "explain": "The number of pixels is width × height: 30 × 20 = 600. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "30*20",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-resolution-meaning",
+      "prompt": "A screen's resolution is given as 1280 × 720. What does this tell you?",
+      "hint": "Think about what an image's resolution counts.",
+      "options": [
+        {
+          "text": "the number of pixels across and down",
+          "correct": true
+        },
+        {
+          "text": "the number of colours each pixel can show",
+          "correct": false
+        },
+        {
+          "text": "the width and height of the screen in millimetres",
+          "correct": false
+        }
+      ],
+      "explain": "Resolution counts pixels: 1280 across and 720 down. The number of colours depends on the colour depth, and the size in millimetres is the screen's physical size. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the number of pixels across and down"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "output-devices",
+      "heading": "Output devices, speakers and actuators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A key box outside a holiday flat checks the code a guest types, then shows a message, beeps and unlocks its little door. Checking the code is processing. The message, the beep and the moving bolt are all output."
+        },
+        {
+          "type": "definition",
+          "term": "output device",
+          "statement": "A hardware device that converts the results of processing from binary data into a form people can understand, such as an image, sound, a printed copy or a solid object, or into a physical action such as movement.",
+          "plain": "The part that lets a computer show, say, print or do something with its results."
+        },
+        {
+          "type": "text",
+          "text": "Inside the computer, results are binary data: electrical signals that people can't see, hear or use. An [[output-device|output device]] is needed to convert them into light, sound, a printed copy or movement. Without one, the computer could still process data, but nobody would get the result."
+        },
+        {
+          "type": "text",
+          "text": "Input devices ({{lesson:3.2.1}}) carry data into the computer, and output devices carry results out of it. Storage devices keep data. A touch screen does two jobs: it is both an input and an output device."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-2-device-families",
+          "alt": "Diagram sorting output devices by what they produce. A box at the top, Output devices, has arrows down to five boxes. Images on a screen leads down to a box listing LED screen and LCD screen. Projected images leads down to a box listing DLP projector and LCD projector. Printed or solid copies leads down to a box listing inkjet printer, laser printer and 3D printer. Sound leads down to a box with speaker. Movement leads down to a box with actuator.",
+          "caption": "The nine output devices you need, grouped by what they produce."
+        },
+        {
+          "type": "text",
+          "text": "Speaker. A speaker turns digital sound data into sound waves. 1. A digital-to-analogue converter (DAC) turns the binary data into a changing electric current, which is amplified."
+        },
+        {
+          "type": "text",
+          "text": "2. The current flows through a coil of wire fixed to a light cone. The coil sits next to a permanent magnet."
+        },
+        {
+          "type": "text",
+          "text": "3. As the current changes, the coil's magnetic field changes, so the magnet pushes and pulls the coil. The cone vibrates, moving the air to make sound waves. Headphones are small speakers."
+        },
+        {
+          "type": "definition",
+          "term": "actuator",
+          "statement": "An output device that converts an electrical signal from a microprocessor into physical movement, for example a motor that turns, a solenoid that pushes or pulls a bolt, or a pump that moves a liquid.",
+          "plain": "The part that makes something move when the computer says so."
+        },
+        {
+          "type": "text",
+          "text": "An [[actuator|actuator]] is the output end of a control system. A [[sensor|sensor]] sends readings to a [[microprocessor|microprocessor]], which compares them with stored values and decides what to do ({{lesson:6.1}}). The actuator carries out that decision; it makes no decision itself."
+        },
+        {
+          "type": "example",
+          "id": "ex-keybox-actuator",
+          "question": "A key box outside a holiday flat has a keypad and a door held shut by a bolt. Describe how the box's microprocessor and an actuator open the door when a guest types the right code. [3]",
+          "steps": [
+            "The microprocessor compares the code entered on the keypad with the code stored for that box.",
+            "If the two codes match, it sends a signal to the actuator. If they don't match, no signal is sent and the door stays locked.",
+            "The actuator, such as a solenoid, moves the bolt back, so the door can open."
+          ],
+          "answer": "The microprocessor compares the code entered with the code stored for that box. If the codes match, it sends a signal to the actuator. The actuator, such as a solenoid, moves the bolt back, so the door opens.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "microprocessor compares entered code with stored code; if they match it sends a signal to the actuator; actuator moves the bolt so the door opens",
+            "requires": [
+              "compares",
+              [
+                "code stored",
+                "stored code"
+              ],
+              [
+                "sends a signal",
+                "signal to the actuator"
+              ],
+              [
+                "moves the bolt",
+                "bolt back"
+              ]
+            ],
+            "forbids": [
+              "actuator compares",
+              "actuator decides",
+              "keypad opens"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-feeder-output",
+          "prompt": "An automatic pet feeder has a keypad for setting meal times, a weight sensor under the bowl, a memory card holding the feeding plan and a motor that turns to drop food into the bowl. Which of these is an output device?",
+          "hint": "Ask which way the data or signal travels for each part: into the computer, out of it, or kept.",
+          "options": [
+            {
+              "text": "the motor that turns to drop food",
+              "correct": true
+            },
+            {
+              "text": "the weight sensor under the bowl",
+              "correct": false
+            },
+            {
+              "text": "the keypad for setting meal times",
+              "correct": false
+            },
+            {
+              "text": "the memory card holding the feeding plan",
+              "correct": false
+            }
+          ],
+          "explain": "The motor is an actuator: it turns the microprocessor's signal into movement, so it is output. The weight sensor reacts to the bowl, but it sends readings in, so it is input, like the keypad. The memory card is storage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the motor that turns to drop food"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-speaker-first-step",
+          "prompt": "A music app sends the binary data for a song to a speaker. Which change has to happen before the speaker's cone can move?",
+          "hint": "Follow the data from the app to the coil, one stage at a time.",
+          "options": [
+            {
+              "text": "the digital data is converted to an analogue current",
+              "correct": true
+            },
+            {
+              "text": "the analogue sound is converted to digital data",
+              "correct": false
+            },
+            {
+              "text": "the binary data goes unchanged into the coil",
+              "correct": false
+            },
+            {
+              "text": "the sound waves travel along the wire to the cone",
+              "correct": false
+            }
+          ],
+          "explain": "A DAC turns the binary data into a changing current, and that current drives the coil. Converting analogue sound to digital is what a microphone's system does, the other way round. Unchanged binary would only switch the coil on and off, and sound waves are made by the cone, not carried by the wire.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the digital data is converted to an analogue current"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screens-projectors",
+      "heading": "Screens and projectors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone screen, a TV and a classroom projector all build a picture from thousands of tiny dots. Each dot is a [[pixel|pixel]], and the number of pixels across and down is the screen's [[image-resolution|resolution]]."
+        },
+        {
+          "type": "text",
+          "text": "Every colour on a screen is made by mixing red, green and blue (RGB) light. A pixel with full red and full green but no blue looks yellow; all three at full brightness look white."
+        },
+        {
+          "type": "text",
+          "text": "LCD screen. A liquid crystal display (LCD) is a flat panel of pixels arranged in a grid, called a matrix. Liquid crystals give out no light of their own, so the screen is backlit: light shines through it from behind, usually from LEDs."
+        },
+        {
+          "type": "text",
+          "text": "Each pixel has red, green and blue parts, each behind a colour filter. A voltage changes how the liquid crystals twist, so each part blocks the light or lets some or all of it through. Mixing the three amounts gives the pixel's colour."
+        },
+        {
+          "type": "text",
+          "text": "LED screen. In a light emitting diode (LED) screen, each pixel is made of tiny red, green and blue LEDs that give out their own light. Changing each LED's brightness mixes the pixel's colour."
+        },
+        {
+          "type": "text",
+          "text": "With no backlight, an LED screen can be thinner and has higher contrast, because a pixel can be switched fully off. LED screens are also bright, energy efficient, give out little heat and last a long time."
+        },
+        {
+          "type": "text",
+          "text": "Many TVs sold as \"LED\" are really LCD screens lit from behind by LEDs. November 2020 and November 2022 Paper 1 mark schemes described an LED screen in each of these two ways, so describe the one the question describes."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-lcd",
+          "question": "Describe how an LCD screen displays a coloured image. [4]",
+          "steps": [
+            "The screen is a grid (a matrix) of pixels.",
+            "The liquid crystals give out no light, so the screen is backlit, usually by LEDs.",
+            "A voltage changes how the liquid crystals in each pixel twist, blocking the light or letting it through.",
+            "Each pixel has red, green and blue filters, and the amounts of red, green and blue light mix to make its colour."
+          ],
+          "answer": "The screen is a grid (a matrix) of pixels. The screen is backlit, usually by LEDs, because liquid crystals give out no light of their own. A voltage changes how the liquid crystals twist, blocking the light or letting it through. Each pixel has red, green and blue filters, and the amounts of red, green and blue light mix to make its colour.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pixels in a matrix; backlit by LEDs; voltage changes how liquid crystals twist to block or let through light; red, green and blue filters mixed",
+            "requires": [
+              "pixels",
+              "matrix",
+              "backlit",
+              "liquid crystals",
+              [
+                "blocking",
+                "block"
+              ],
+              "red, green and blue"
+            ],
+            "forbids": [
+              "crystals give out light",
+              "crystals produce light",
+              "front-lit"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-led-sign-count",
+          "prompt": "A shop's LED sign is 64 pixels wide and 24 pixels high. Each pixel is made of one red, one green and one blue LED. How many LEDs does the sign have? Give a whole number.",
+          "hint": "Count the pixels first, then use what each pixel is made of.",
+          "answer": {
+            "value": 4608,
+            "tolerance": 0
+          },
+          "explain": "The sign has 64 × 24 = 1536 pixels. Each pixel has 3 LEDs, so 1536 × 3 = 4608. An answer of 1536 counts pixels, not LEDs.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "64*24*3",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Projectors. A projector throws a large image onto a wall or screen, so a whole room can see it. Both kinds you need start with a very bright light source, such as a lamp."
+        },
+        {
+          "type": "text",
+          "text": "DLP projector. A digital light processing (DLP) projector uses a chip covered in a huge number of tiny mirrors, one for each pixel. Each mirror tilts many times a second. Tilted on, it reflects light through the lens, so its pixel is bright; tilted off, it sends the light away, so the pixel is dark."
+        },
+        {
+          "type": "text",
+          "text": "The more often a mirror is on, the brighter its pixel looks. Colour comes from a spinning colour wheel between the lamp and the chip. It lets through red, then green, then blue light, and the chip shows each colour's image in turn, fast enough for the eye to blend them."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-2-dlp-light-path",
+          "alt": "Block diagram of the light path in a DLP projector. An arrow labelled white light points right from a box labelled Lamp to a box labelled Spinning colour wheel (red, green, blue). An arrow labelled one colour at a time points right from the colour wheel to a box labelled Mirror chip: one tiny tilting mirror per pixel. From the mirror chip, an arrow labelled on mirrors points down and left to a box labelled Lens, and an arrow labelled off mirrors points straight down to a box labelled Light absorber. An arrow points left from the lens to a box labelled Screen.",
+          "caption": "Light from the \"on\" mirrors reaches the screen; light from the \"off\" mirrors is absorbed."
+        },
+        {
+          "type": "text",
+          "text": "LCD projector. A liquid crystal display (LCD) projector splits the lamp's white light into red, green and blue beams. Each beam passes through its own small LCD panel, whose pixels block or let through light. A prism combines the three images, and a lens projects them."
+        },
+        {
+          "type": "text",
+          "text": "Comparing them. A DLP projector usually gives higher contrast and can be smaller and lighter, so it is easier to carry. Colours from an LCD projector are usually more vivid and accurate, and its image often looks sharper. It shows all three colours at the same moment."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-dlp",
+          "question": "Describe how a DLP projector produces a coloured image on a screen. [4]",
+          "steps": [
+            "White light from a bright lamp passes through a spinning colour wheel, which lets red, green and blue light through in turn.",
+            "The light shines onto a chip of tiny mirrors, one mirror for each pixel.",
+            "Each mirror tilts towards the lens to make its pixel bright, or away from it to make the pixel dark, many times a second.",
+            "The light passes through a lens onto the screen, and the eye blends the red, green and blue images into one coloured image."
+          ],
+          "answer": "White light from a lamp passes through a spinning colour wheel, which lets red, green and blue light through in turn. The light shines onto a chip of tiny mirrors, one for each pixel. Each mirror tilts towards the lens to make its pixel bright, or away to make it dark, many times a second. The light passes through a lens onto the screen, and the eye blends the red, green and blue images into one coloured image.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "lamp light through a spinning colour wheel; chip of tiny mirrors, one per pixel; mirrors tilt on or off; lens projects; red, green and blue images blended",
+            "requires": [
+              "colour wheel",
+              "tiny mirrors",
+              "each pixel",
+              "tilts",
+              "lens",
+              "red, green and blue"
+            ],
+            "forbids": [
+              "liquid crystals",
+              "LCD panel"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rainbow-flashes",
+          "prompt": "Watching a film from a projector, a viewer sees brief flashes of red, green and blue at the edges of a bright, fast-moving object. Which projector is it, and why?",
+          "hint": "Work out which projector shows the three colours at the same moment and which shows them one after another.",
+          "options": [
+            {
+              "text": "a DLP projector, because its colour wheel shows the colours one after another",
+              "correct": true
+            },
+            {
+              "text": "an LCD projector, because its three panels show the colours one after another",
+              "correct": false
+            },
+            {
+              "text": "a DLP projector, because each mirror shows all three colours at the same moment",
+              "correct": false
+            },
+            {
+              "text": "an LCD projector, because its liquid crystals give out coloured light",
+              "correct": false
+            }
+          ],
+          "explain": "A DLP's colour wheel sends red, green and blue in turn, so a moving eye can catch them apart. An LCD projector's three panels work at the same moment and their images are combined, so it doesn't make these flashes, called the rainbow effect. Liquid crystals give out no light at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a DLP projector, because its colour wheel shows the colours one after another"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trainer-projector",
+          "prompt": "A safety trainer runs courses in a different town each week and carries her projector on the train. She shows slides of mostly text and diagrams. Which projector suits her best?",
+          "hint": "Match each projector's strengths to what this trainer needs most.",
+          "options": [
+            {
+              "text": "a DLP projector, as it weighs less in a travel bag",
+              "correct": true
+            },
+            {
+              "text": "an LCD projector, as its colour reproduction is truer",
+              "correct": false
+            },
+            {
+              "text": "an LCD projector, as it weighs less in a travel bag",
+              "correct": false
+            },
+            {
+              "text": "a DLP projector, as its colour reproduction is truer",
+              "correct": false
+            }
+          ],
+          "explain": "She carries it every week, so size and weight matter most, and a DLP projector can be smaller and lighter. Truer colour is a real LCD strength, but text slides don't need it. Truer colour belongs to LCD, not DLP, and lightness to DLP, not LCD.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a DLP projector, as it weighs less in a travel bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "printers",
+      "heading": "Inkjet, laser and 3D printers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A printer makes a hard copy: output you can hold, keep and take away, such as a ticket or a report. A 3D printer goes further and makes a solid object."
+        },
+        {
+          "type": "text",
+          "text": "Inkjet printer. The page's data is sent to the printer and held in its buffer, a small temporary store. A print head moves from side to side across the paper, spraying tiny droplets of liquid ink through nozzles. After each pass the paper moves on a little, until the page is complete."
+        },
+        {
+          "type": "text",
+          "text": "The droplets are made in one of two ways. Thermal bubble: a tiny heater boils the ink, making a bubble that pushes a droplet out of the nozzle. Piezoelectric: a crystal behind each nozzle changes shape when a current flows, squeezing a droplet out."
+        },
+        {
+          "type": "text",
+          "text": "If the paper jams or the ink runs out, the printer sends an [[interrupt|interrupt]] to the computer, so a message can be shown ({{lesson:4.1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Laser printer. A laser printer holds the data for a whole page in its memory, then prints the whole page in one go. It uses toner, a dry powder, not liquid ink. It works in a cycle around a rotating drum."
+        },
+        {
+          "type": "figure",
+          "id": "3-2-2-laser-cycle",
+          "alt": "Cycle diagram of a laser printer with six rounded boxes joined by arrows in a loop, clockwise from the top. Box 1: Drum is given an electric charge. Box 2: Laser changes the charge where text or images go. Box 3: Toner powder sticks to that pattern. Box 4: Paper rolls past the drum and takes the toner. Box 5: Fuser heats the paper: toner melts and sticks. Box 6: Drum's charge is removed for next page. An arrow from box 6 leads back to box 1.",
+          "caption": "One turn of the cycle prints one page. The laser draws the page as a pattern of charge, and the fuser fixes the toner."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-laser",
+          "question": "Describe how a laser printer prints a page. [5]",
+          "steps": [
+            "The drum is given an electric charge.",
+            "A laser beam scans the rotating drum and changes the charge where the text and images will be.",
+            "Toner powder sticks only to that pattern on the drum.",
+            "The paper rolls past the drum and the toner moves onto the paper.",
+            "The paper passes through a fuser, whose heated rollers melt the toner so it sticks permanently. The drum's charge is then removed, ready for the next page."
+          ],
+          "answer": "The drum is given an electric charge. A laser beam scans the rotating drum and changes the charge where the text and images will be. Toner powder sticks only to that pattern. The paper rolls past the drum and the toner moves onto it. A fuser's heated rollers melt the toner so it sticks permanently, and the drum's charge is removed ready for the next page.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "charged drum; laser changes charge in the page pattern; toner sticks to the pattern; paper takes the toner; fuser melts toner on; drum discharged",
+            "requires": [
+              "drum",
+              "charge",
+              "laser",
+              "toner",
+              "paper",
+              "fuser",
+              "melt"
+            ],
+            "forbids": [
+              "sprays",
+              "nozzles",
+              "liquid ink"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-inkjet-card-error",
+          "prompt": "Ama's revision card on inkjet printers says: 1: Data sent to the printer waits in a buffer. 2: A print head moves side to side over the paper. 3: A heater boils a little ink, and the bubble pushes a droplet out of a nozzle. 4: A heated fuser melts the ink onto the paper. Which line is wrong, and why?",
+          "hint": "Check each line against the parts an inkjet printer really has and what each part does.",
+          "options": [
+            {
+              "text": "line 4, because a fuser melts toner and belongs to a laser printer",
+              "correct": true
+            },
+            {
+              "text": "line 3, because droplets are made by a crystal that changes shape",
+              "correct": false
+            },
+            {
+              "text": "line 1, because only a laser printer stores the page's data first",
+              "correct": false
+            },
+            {
+              "text": "line 2, because the paper moves sideways under a fixed print head",
+              "correct": false
+            }
+          ],
+          "explain": "A heated fuser melts toner, the last stage of a laser printer; inkjet droplets need none. Line 3 is right: thermal bubble is one way, a shape-changing (piezoelectric) crystal the other. An inkjet uses a buffer too, and its print head moves, not the paper.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 4, because a fuser melts toner and belongs to a laser printer"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Choosing a printer. An inkjet printer is usually cheaper to buy and gives high-quality colour photos, whereas a laser printer usually prints much faster and costs less per page, because a toner cartridge prints many more pages than an ink cartridge. So a laser printer suits printing many pages, and an inkjet suits printing a few pages and photos."
+        },
+        {
+          "type": "text",
+          "text": "3D printer. A 3D printer makes a solid object from a digital design, drawn with computer-aided design (CAD) software or made by a 3D scanner. Software slices the design into very thin horizontal layers."
+        },
+        {
+          "type": "text",
+          "text": "The printer builds the object layer by layer, from the bottom up. Many 3D printers squeeze melted plastic through a heated nozzle; others harden liquid resin with light, or bind powder. Each layer sets before the next is added. Uses include prototypes, artificial limbs and spare parts."
+        },
+        {
+          "type": "check",
+          "id": "check-library-printer",
+          "prompt": "A university library has one shared printer. Hundreds of students print long essays in black and white on it every day, and the library wants the lowest running cost per page. Which printer, and why?",
+          "hint": "Decide what matters most here, then match it to the printer whose way of working gives it.",
+          "options": [
+            {
+              "text": "a laser printer: each page costs less, as toner lasts for many pages",
+              "correct": true
+            },
+            {
+              "text": "an inkjet printer: it costs less to buy and suits colour photos",
+              "correct": false
+            },
+            {
+              "text": "a laser printer: it costs less as it sprays toner through nozzles",
+              "correct": false
+            },
+            {
+              "text": "an inkjet printer: its liquid ink costs less per page than toner",
+              "correct": false
+            }
+          ],
+          "explain": "High volume and low cost per page point to a laser printer, which is also the faster one. The inkjet's lower buying price and photo quality are true, but they aren't what the library needs. Spraying through nozzles is how an inkjet works, not a laser printer, and inkjet ink costs more per page, not less.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a laser printer: each page costs less, as toner lasts for many pages"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dental-model",
+          "prompt": "A dental clinic makes a plastic model of each patient's teeth. A scan of the mouth gives a digital design, and a device builds the model from it. Which device builds the model?",
+          "hint": "Separate the device that captures the shape from the device that makes the object.",
+          "options": [
+            {
+              "text": "a 3D printer",
+              "correct": true
+            },
+            {
+              "text": "a 3D scanner",
+              "correct": false
+            },
+            {
+              "text": "a laser printer",
+              "correct": false
+            },
+            {
+              "text": "an inkjet printer",
+              "correct": false
+            }
+          ],
+          "explain": "A 3D printer is an output device that builds the model layer by layer from the design. The 3D scanner is the input device that captured the shape in the first place. Laser and inkjet printers only print onto flat paper.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a 3D printer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An output device converts the results of processing from binary data into a form people can understand (images, sound, a printed copy or a solid object) or into a physical action. It is needed because people can't see, hear or use the binary data inside a computer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Actuator: an output device that turns an electrical signal from a microprocessor into movement, such as a motor, solenoid or pump. In a control system the sensor sends data in, the microprocessor decides, and the actuator acts."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inkjet printer: a print head moves side to side, spraying droplets of liquid ink through nozzles (thermal bubble or piezoelectric). Laser printer: a charged rotating drum, a laser that changes the charge in the page's pattern, toner powder and a heated fuser. 3D printer: builds a solid object layer by layer from a digital design."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "LCD screen: backlit, usually by LEDs; liquid crystals block or let through light; red, green and blue filters mix colours. LED screen (not an LED-backlit LCD): each pixel's red, green and blue LEDs give out their own light, so no backlight is needed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DLP projector: a lamp, a spinning colour wheel and a chip of tiny tilting mirrors, one per pixel. LCD projector: the lamp's light is split into red, green and blue beams, each passes through its own LCD panel, and the three images are combined and projected."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Speaker: a DAC turns digital data into an analogue current; the changing current in a coil next to a permanent magnet makes a cone vibrate, producing sound waves."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling an actuator an input device because it is part of a control system. It receives a signal and makes something move, so it is an output device.",
+    "Writing that an inkjet printer uses toner or powder. Toner belongs to laser printers; an inkjet printer sprays liquid ink through nozzles.",
+    "Giving a microphone, a sensor or a storage device when an output device is asked for. Check that the device carries results out of the computer.",
+    "Saying one device is \"better\" with no reason. Give a feature and link it to the situation: an LCD projector gives truer colours, so an art class sees paintings as they really are.",
+    "Writing that the liquid crystals in an LCD give out light. They only block or let through the light from the backlight.",
+    "Naming an actuator without its action. Say what it moves and what that achieves, for example a motor turns to close a window."
+  ],
+  "examTips": [
+    "\"Identify\" or \"Give\" an output device for a system (Paper 1): name a hardware device that fits the situation, such as a speaker when the system must give spoken messages. Don't repeat a device the question already names.",
+    "\"Describe\" how a printer, screen or projector works (Paper 1): one step per sentence, in order, with the key words: nozzles and liquid ink; drum, charge, toner and fuser; backlight and liquid crystals; colour wheel and tilting mirrors.",
+    "\"Explain\" why a device suits a situation: give a feature, then link it to the situation with \"so\". For example, an inkjet printer is cheaper to buy, so a student who prints a few pages at home saves money."
+  ],
+  "readingMinutes": 28
+}

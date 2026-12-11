@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "9.1",
+  "slug": "single-table-databases",
+  "title": "Single-table databases",
+  "level": "0478",
+  "topic": 9,
+  "summary": "A [[database|database]] keeps data in a [[table|table]] of [[field|fields]] (columns) and [[record|records]] (rows). Each field has a [[data-type|data type]], and one field, the [[primary-key|primary key]], tells every record apart. Paper 2 asks you to count fields and records, choose data types, identify the primary key and design a table from a description; querying tables with SQL is in {{lesson:9.2}}.",
+  "goals": [
+    {
+      "text": "Describe a database table in terms of its fields and records, and count them.",
+      "bullets": [
+        "9.1-1"
+      ]
+    },
+    {
+      "text": "Choose the most suitable data type for a field: text/alphanumeric, character, [[boolean|Boolean]], [[integer|integer]], [[real|real]] or date/time.",
+      "bullets": [
+        "9.1-2"
+      ]
+    },
+    {
+      "text": "Explain what a primary key is for, and pick a suitable one from a given table.",
+      "bullets": [
+        "9.1-3"
+      ]
+    },
+    {
+      "text": "Define a single-table database from a list of storage requirements, with field names, data types, a primary key and [[validation|validation]] checks.",
+      "bullets": [
+        "9.1-1",
+        "9.1-2",
+        "9.1-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2.2",
+    "7.7",
+    "8.1.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "fields and records",
+    "database data types",
+    "what is a primary key",
+    "single table database",
+    "database table design",
+    "text alphanumeric Boolean data type"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-goals-type",
+      "prompt": "A program stores the number of goals a hockey team scores in one match. Which data type should its variable have?",
+      "hint": "Can a team score part of a goal?",
+      "options": [
+        {
+          "text": "integer",
+          "correct": true
+        },
+        {
+          "text": "real",
+          "correct": false
+        },
+        {
+          "text": "string",
+          "correct": false
+        },
+        {
+          "text": "Boolean",
+          "correct": false
+        }
+      ],
+      "explain": "A number of goals is always a whole number, so integer. Real allows a decimal part that can never happen here, and a [[string|string]] would hold the digits as text. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "integer"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-presence-check",
+      "prompt": "An online booking form won't let you continue until the Surname box has something typed in it. Which validation check is this?",
+      "hint": "Ask what the form tests about the box: its pattern, its length, its type, or something else.",
+      "options": [
+        {
+          "text": "a presence check",
+          "correct": true
+        },
+        {
+          "text": "a length check",
+          "correct": false
+        },
+        {
+          "text": "a format check",
+          "correct": false
+        },
+        {
+          "text": "a type check",
+          "correct": false
+        }
+      ],
+      "explain": "The form only tests that the box is not empty, so it is a [[presence-check|presence check]]. A [[length-check|length check]] counts characters against set limits, and a [[format-check|format check]] tests a pattern; the form tests neither. Revise it in {{lesson:7.7}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a presence check"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "fields-records",
+      "heading": "Tables, fields and records",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school cookery club keeps a card for every recipe it has tried. Each card has the same headings: the dish, the cuisine, how many people it serves and whether it is vegetarian. A [[database|database]] keeps this kind of data on a computer."
+        },
+        {
+          "type": "definition",
+          "term": "database",
+          "statement": "A structured collection of data, stored so that it is kept and can be searched, sorted and updated. A single-table database keeps all of its data in one table.",
+          "plain": "An organised store of data that a computer can search."
+        },
+        {
+          "type": "definition",
+          "term": "table",
+          "statement": "The structure in a database that holds data about one type of item, such as recipes or members, organised into fields (columns) and records (rows).",
+          "plain": "A grid of data about one kind of thing."
+        },
+        {
+          "type": "definition",
+          "term": "field",
+          "statement": "One column of a table. It holds one item of data, such as the number of servings, for every record, and all its values have the same data type.",
+          "plain": "One heading and everything under it."
+        },
+        {
+          "type": "definition",
+          "term": "record",
+          "statement": "One row of a table. It holds all the data about one item, such as one recipe, with one value for each field.",
+          "plain": "Everything about one thing."
+        },
+        {
+          "type": "figure",
+          "id": "9-1-table-parts",
+          "alt": "Part of a database table called RECIPES, drawn as a grid with a shaded heading row and three rows of data. The headings are RecipeCode, Dish, Cuisine, Serves and Vegetarian. Row 1: RC101, Lentil soup, Indian, 4, TRUE. Row 2: RC102, Chicken tagine, Moroccan, 6, FALSE. Row 3: RC103, Veggie lasagne, Italian, 8, TRUE. A dashed frame labelled Primary key surrounds the whole RecipeCode column. A dashed frame labelled Field surrounds the whole Serves column. On the left, a box labelled Field names points right to the heading row, and a box labelled One record (one row) points right to row 2.",
+          "caption": "Every column is a field and every row of data is a record. The shaded heading row holds the field names; it is not a record."
+        },
+        {
+          "type": "text",
+          "text": "In the figure, Serves is one [[field|field]]: its column holds the number of servings for every recipe. The row starting RC102 is one [[record|record]]: it holds everything about the chicken tagine."
+        },
+        {
+          "type": "text",
+          "text": "Give each field a short name with no spaces, joining words with capital letters: RecipeCode rather than Recipe Code. Recent Paper 2 tables name fields this way, and a good name says what the field holds."
+        },
+        {
+          "type": "text",
+          "text": "Here is the whole RECIPES [[table|table]]."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|c|l} \\text{RecipeCode} & \\text{Dish} & \\text{Cuisine} & \\text{Serves} & \\text{Vegetarian} \\\\ \\hline \\text{RC101} & \\text{Lentil soup} & \\text{Indian} & 4 & \\text{TRUE} \\\\ \\text{RC102} & \\text{Chicken tagine} & \\text{Moroccan} & 6 & \\text{FALSE} \\\\ \\text{RC103} & \\text{Veggie lasagne} & \\text{Italian} & 8 & \\text{TRUE} \\\\ \\text{RC104} & \\text{Fish tacos} & \\text{Mexican} & 4 & \\text{FALSE} \\\\ \\text{RC105} & \\text{Mushroom risotto} & \\text{Italian} & 2 & \\text{TRUE} \\\\ \\text{RC106} & \\text{Beef chilli} & \\text{Mexican} & 6 & \\text{FALSE} \\\\ \\text{RC107} & \\text{Falafel wraps} & \\text{Lebanese} & 4 & \\text{TRUE} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-count-recipes",
+          "question": "How many fields and how many records does the RECIPES table above contain? State both numbers. [2]",
+          "steps": [
+            "Fields: count the column headings: RecipeCode, Dish, Cuisine, Serves and Vegetarian. That is 5 fields.",
+            "Records: count the rows of data under the headings, from RC101 to RC107. That is 7 records; the heading row is not a record."
+          ],
+          "answer": "RECIPES has 5 fields and 7 records.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "5 fields; 7 records",
+            "requires": [
+              "5 fields",
+              "7 records"
+            ],
+            "forbids": [
+              "8 records",
+              "7 fields",
+              "5 records"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lockers-change",
+          "prompt": "A leisure centre's LOCKERS table has 4 fields and 120 records, one record for each locker. The centre fits 15 new lockers and adds them to the table. It also starts storing the colour of every locker. How many fields and records does LOCKERS have now?",
+          "hint": "For each change, decide whether it adds a column or a row.",
+          "options": [
+            {
+              "text": "5 fields and 135 records",
+              "correct": true
+            },
+            {
+              "text": "4 fields and 135 records",
+              "correct": false
+            },
+            {
+              "text": "19 fields and 121 records",
+              "correct": false
+            },
+            {
+              "text": "135 fields and 5 records",
+              "correct": false
+            }
+          ],
+          "explain": "Each new locker is a new record: 120 + 15 = 135 records. Colour is a new item of data stored for every locker, so it is a new field: 4 + 1 = 5. The answer 19 fields and 121 records swaps the roles: it adds the lockers as columns (4 + 15) and the colour as a row.",
+          "verify": {
+            "kind": "choice",
+            "truth": "5 fields and 135 records"
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "heading": "Choosing data types",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop stores a shoe size, a price and a members-only tick in different ways. In a table, each field has a [[data-type|data type]], which sets the kind of value it can hold."
+        },
+        {
+          "type": "text",
+          "text": "You met data types for variables in {{lesson:8.1.1}}. Databases in this course use six."
+        },
+        {
+          "type": "text",
+          "text": "Text/alphanumeric. Any mix of letters, digits, spaces and symbols: names, descriptions, and codes such as RC101. In a program this is a [[string|string]]."
+        },
+        {
+          "type": "text",
+          "text": "Character. Exactly one [[char|character]], such as a size letter S, M or L."
+        },
+        {
+          "type": "text",
+          "text": "[[boolean|Boolean]]. Only two possible values, TRUE or FALSE, often shown as Yes or No."
+        },
+        {
+          "type": "text",
+          "text": "[[integer|Integer]]. A whole number, such as a number of items in stock or a number of seats."
+        },
+        {
+          "type": "text",
+          "text": "[[real|Real]]. A number that can have a decimal part, such as a price of 2.75 or a length of 1.6 metres."
+        },
+        {
+          "type": "text",
+          "text": "Date/time. A date, such as 14/03/2026, or a time of day, such as 09:45."
+        },
+        {
+          "type": "text",
+          "text": "A phone number is made of digits, but it is a label, not an amount. It is never used in a calculation and it may start with 0, which an integer would drop. So a phone number is text/alphanumeric."
+        },
+        {
+          "type": "text",
+          "text": "To choose, ask in this order. Is it a date or a time of day? Is it a yes/no value that is only ever TRUE or FALSE? Is it a number for counting or calculating: whole (integer) or with a decimal part (real)? Is it exactly one character? If none of these, it is text/alphanumeric."
+        },
+        {
+          "type": "example",
+          "id": "ex-bikes-types",
+          "question": "A bike-hire scheme stores details of its bikes in a table called BIKES.\n\n$\\begin{array}{l|l} \\text{Field} & \\text{Description} \\\\ \\hline \\text{BikeCode} & \\text{a code for each bike, such as BK0417} \\\\ \\text{FrameSize} & \\text{one letter: S, M or L} \\\\ \\text{Electric} & \\text{whether the bike has a motor} \\\\ \\text{RidesThisMonth} & \\text{how many times it was hired this month, such as 38} \\\\ \\text{HourlyRate} & \\text{the hire price per hour in dollars, such as 1.75} \\\\ \\text{LastServiced} & \\text{the date of its last service, such as 21/10/2026} \\end{array}$\n\nComplete the table by giving the most suitable data type for each field. Choose from Boolean, character, date/time, integer, real and text/alphanumeric. [3]",
+          "steps": [
+            "BikeCode mixes letters and digits, such as BK0417, so it is text/alphanumeric.",
+            "FrameSize is always one letter, so it is character.",
+            "Electric has only two values: the bike has a motor or it doesn't. So it is Boolean.",
+            "RidesThisMonth is a count, a whole number, so it is integer.",
+            "HourlyRate has a decimal part, such as 1.75, so it is real.",
+            "LastServiced holds a date, so it is date/time."
+          ],
+          "answer": "BikeCode: text/alphanumeric; FrameSize: character; Electric: Boolean; RidesThisMonth: integer; HourlyRate: real; LastServiced: date/time",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "BikeCode text/alphanumeric; FrameSize character; Electric Boolean; RidesThisMonth integer; HourlyRate real; LastServiced date/time",
+            "requires": [
+              "BikeCode: text/alphanumeric",
+              "FrameSize: character",
+              "Electric: Boolean",
+              "RidesThisMonth: integer",
+              "HourlyRate: real",
+              "LastServiced: date/time"
+            ],
+            "forbids": [
+              "FrameSize: text",
+              "HourlyRate: integer",
+              "RidesThisMonth: real"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phone-type",
+          "prompt": "A dental surgery's PATIENTS table has a field ContactNumber, holding values such as 07700900461. Which data type is most suitable for ContactNumber?",
+          "hint": "Ask whether the value is ever used in a calculation, and what happens to its first digit.",
+          "options": [
+            {
+              "text": "text/alphanumeric",
+              "correct": true
+            },
+            {
+              "text": "integer",
+              "correct": false
+            },
+            {
+              "text": "real",
+              "correct": false
+            },
+            {
+              "text": "character",
+              "correct": false
+            }
+          ],
+          "explain": "A contact number is never added up or compared as an amount, and as an integer 07700900461 would lose its leading 0. So it is text/alphanumeric. Integer is the tempting slip because every character is a digit. Character holds only one character, not eleven.",
+          "verify": {
+            "kind": "choice",
+            "truth": "text/alphanumeric"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-boolean-field",
+          "prompt": "A café's MENU table needs exactly one Boolean field. Which of these fields could be Boolean?",
+          "hint": "Count how many different values each field could hold.",
+          "options": [
+            {
+              "text": "Vegan, which records if the dish is vegan",
+              "correct": true
+            },
+            {
+              "text": "Spice, which records if the dish is mild, medium or hot",
+              "correct": false
+            },
+            {
+              "text": "Calories, which records the energy in one portion",
+              "correct": false
+            },
+            {
+              "text": "Allergen, which records a one-letter allergy code",
+              "correct": false
+            }
+          ],
+          "explain": "A dish is either vegan or not, so Vegan has only two values: TRUE or FALSE. Spice sounds like a choice, but it has three values, so it is text. Calories is a number with many values (integer), and a one-letter code is character.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Vegan, which records if the dish is vegan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "primary-key",
+      "heading": "Primary keys",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two students in a school can share a name, but never a student number. When a database must find exactly one record, it uses a field like that."
+        },
+        {
+          "type": "definition",
+          "term": "primary key",
+          "statement": "A field whose value is different (unique) in every record of a table, so it can be used to uniquely identify each record.",
+          "plain": "The field that tells every record apart."
+        },
+        {
+          "type": "text",
+          "text": "The purpose of a [[primary-key|primary key]] is to identify each record: give its value and you get exactly one record, never two. So its values can't repeat, and it can't be left empty."
+        },
+        {
+          "type": "text",
+          "text": "To identify a suitable primary key, look down each column for a value that appears twice. Names, dates, yes/no values and quantities usually repeat. A code or ID made for the purpose, such as RC101, is designed to be unique. With no data to look at, decide what one record is about, then ask whether two records could ever share the value."
+        },
+        {
+          "type": "example",
+          "id": "ex-routes-key",
+          "question": "A climbing centre stores its climbing routes in a table called ROUTES.\n\n$\\begin{array}{l|l|c|l|l} \\text{RouteCode} & \\text{Colour} & \\text{Grade} & \\text{Setter} & \\text{DateSet} \\\\ \\hline \\text{WA01} & \\text{Yellow} & 3 & \\text{Priya} & \\text{04/09/2026} \\\\ \\text{WA02} & \\text{Blue} & 5 & \\text{Tom} & \\text{04/09/2026} \\\\ \\text{WA03} & \\text{Yellow} & 6 & \\text{Priya} & \\text{11/09/2026} \\\\ \\text{WB01} & \\text{Red} & 4 & \\text{Kofi} & \\text{18/09/2026} \\\\ \\text{WB02} & \\text{Blue} & 5 & \\text{Tom} & \\text{25/09/2026} \\end{array}$\n\n(a) Identify the most suitable field for the primary key. [1]\n(b) Explain why Setter would not be a suitable primary key. [2]",
+          "steps": [
+            "Check each column for repeats. Colour repeats (Yellow, Blue), Grade repeats (5), Setter repeats (Priya, Tom) and DateSet repeats (04/09/2026).",
+            "(a) RouteCode is the only field with a different value in every record.",
+            "(b) Setter holds the same name in more than one record.",
+            "(b) So a Setter value can't pick out one route: a primary key must uniquely identify each record."
+          ],
+          "answer": "(a) RouteCode. (b) The same setter, such as Priya, appears in more than one record, so Setter values are not unique. A primary key must uniquely identify each record, so Setter can't pick out a single route.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) RouteCode; (b) Setter repeats so not unique; a primary key must uniquely identify each record",
+            "requires": [
+              "RouteCode",
+              [
+                "not unique",
+                "repeat"
+              ],
+              "uniquely identify each record"
+            ],
+            "forbids": [
+              "Setter is unique",
+              "Colour is the primary key"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-email",
+          "prompt": "A chess club's MEMBERS table:\n\n$\\begin{array}{l|l|l|c} \\text{Email} & \\text{FirstName} & \\text{TutorGroup} & \\text{YearJoined} \\\\ \\hline \\text{amira.k@club.test} & \\text{Amira} & \\text{10B} & 2024 \\\\ \\text{ben.o@club.test} & \\text{Ben} & \\text{9A} & 2025 \\\\ \\text{amira.s@club.test} & \\text{Amira} & \\text{10B} & 2025 \\\\ \\text{joel.m@club.test} & \\text{Joel} & \\text{11C} & 2024 \\end{array}$\n\nWhich field is most suitable as the primary key?",
+          "hint": "Check each column for a value that appears more than once.",
+          "options": [
+            {
+              "text": "Email",
+              "correct": true
+            },
+            {
+              "text": "TutorGroup",
+              "correct": false
+            },
+            {
+              "text": "FirstName",
+              "correct": false
+            },
+            {
+              "text": "YearJoined",
+              "correct": false
+            }
+          ],
+          "explain": "Only Email is different in every record. TutorGroup looks like a code, but 10B appears twice, so it can't pick out one member. FirstName and YearJoined repeat too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Email"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-key-showings",
+          "prompt": "A cinema's new SHOWINGS table holds one record per showing; most films are shown several times a week. Its fields are ShowingCode (a code for each showing, such as SH0915), FilmCode (a code for each film, such as FM207), ScreenNumber (1 to 6) and StartTime (such as 19:30). Which field is most suitable as the primary key?",
+          "hint": "Decide what one record is about, then ask of each field whether two records could ever hold the same value.",
+          "options": [
+            {
+              "text": "ShowingCode",
+              "correct": true
+            },
+            {
+              "text": "FilmCode",
+              "correct": false
+            },
+            {
+              "text": "StartTime",
+              "correct": false
+            },
+            {
+              "text": "ScreenNumber",
+              "correct": false
+            }
+          ],
+          "explain": "Only ShowingCode belongs to one showing. FilmCode is the tempting slip: it is a code, but a film shown five times puts its FilmCode in five records. Two screens can start at 19:30, and each screen is used many times.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ShowingCode"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-unique-field",
+          "prompt": "A bakery's CAKES table has the fields Flavour, Size, Price and Layers. Several cakes share each flavour, each size, each price and each number of layers. What is the best way to give CAKES a suitable primary key?",
+          "hint": "Use the definition: what must be true of every value in a primary key?",
+          "options": [
+            {
+              "text": "add a new field that holds a different code for each cake",
+              "correct": true
+            },
+            {
+              "text": "make Flavour the primary key and add a presence check to it",
+              "correct": false
+            },
+            {
+              "text": "make Price the primary key, because a price is a number",
+              "correct": false
+            },
+            {
+              "text": "choose whichever existing field has the fewest repeated values",
+              "correct": false
+            }
+          ],
+          "explain": "No existing field is unique, so a new ID field, with its own code for every cake, is needed. A presence check only stops Flavour being empty: two cakes could still both be lemon. The field with the fewest repeats still has repeats, and being a number doesn't make Price unique.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add a new field that holds a different code for each cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "heading": "Defining a table from requirements",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A youth orchestra writes down what it needs to store about each player. Paper 2 asks you to turn a list like that into a table design."
+        },
+        {
+          "type": "text",
+          "text": "1. Name the table, and decide what one record is about: here, one player."
+        },
+        {
+          "type": "text",
+          "text": "2. Make one field for each item of data, each with a clear name and no spaces."
+        },
+        {
+          "type": "text",
+          "text": "3. Choose a data type for each field."
+        },
+        {
+          "type": "text",
+          "text": "4. Choose the primary key: a field that will be unique for every record. If no field will be, add an ID field."
+        },
+        {
+          "type": "text",
+          "text": "5. Add validation rules, so that unreasonable data is rejected when it is entered."
+        },
+        {
+          "type": "text",
+          "text": "[[validation|Validation]] works in a database as it does in a program ({{lesson:7.7}}). Each field can have a rule that the database checks whenever data is entered or changed."
+        },
+        {
+          "type": "text",
+          "text": "[[range-check|Range check]]. For a number or date with limits, such as a mark from 0 to 100."
+        },
+        {
+          "type": "text",
+          "text": "[[length-check|Length check]]. For a code or text that must have an exact number of characters, or a number of characters between set limits."
+        },
+        {
+          "type": "text",
+          "text": "[[format-check|Format check]]. For a code that follows a pattern, such as two letters then four digits."
+        },
+        {
+          "type": "text",
+          "text": "[[presence-check|Presence check]]. For a field that must not be left empty, such as the primary key."
+        },
+        {
+          "type": "text",
+          "text": "[[type-check|Type check]]. Rejects data that doesn't match the field's data type, such as letters in an integer field."
+        },
+        {
+          "type": "text",
+          "text": "[[check-digit|Check digit]]. For a code that ends in a check digit, such as an ISBN: the digit is recalculated from the others and compared ({{lesson:2.2.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Validation only checks that data is reasonable, not that it is correct. A grade of 6 typed instead of 5 is still accepted, because 6 is inside the range."
+        },
+        {
+          "type": "example",
+          "id": "ex-players-design",
+          "question": "A youth orchestra wants a single-table database, PLAYERS, to store these details about each player: a membership number of two capital letters then four digits, such as YO4127; the player's full name; the instrument they play; their music grade, a whole number from 1 to 8; whether they have paid this term's fee; the date they joined.\n\n(a) Give a suitable field name and data type for each item of data. [4]\n(b) Identify the primary key. [1]\n(c) Suggest a suitable validation check for the grade, and one for the membership number. [2]",
+          "steps": [
+            "(a) One field per item: MemberNo, FullName, Instrument, Grade, FeePaid, DateJoined, each joined up with no spaces.",
+            "(a) MemberNo mixes letters and digits, and FullName and Instrument are words: text/alphanumeric. Grade is a whole number: integer. FeePaid is yes or no: Boolean. DateJoined is a date: date/time.",
+            "(b) MemberNo, because every player is given a different membership number. Names could repeat.",
+            "(c) Grade has limits, 1 and 8, so a range check. MemberNo has a fixed pattern, so a format check (a length check of 6 characters is another sensible answer)."
+          ],
+          "answer": "(a) MemberNo: text/alphanumeric; FullName: text/alphanumeric; Instrument: text/alphanumeric; Grade: integer; FeePaid: Boolean; DateJoined: date/time. (b) MemberNo is the primary key, because each player has a different membership number. (c) Grade: a range check that accepts only values from 1 to 8. MemberNo: a format check that accepts only two capital letters followed by four digits.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fields with types; MemberNo primary key; range check 1 to 8 on Grade; format check on MemberNo",
+            "requires": [
+              "MemberNo: text/alphanumeric",
+              "Grade: integer",
+              "FeePaid: Boolean",
+              "DateJoined: date/time",
+              "MemberNo is the primary key",
+              "range check",
+              "1 to 8",
+              [
+                "format check",
+                "length check"
+              ]
+            ],
+            "forbids": [
+              "FullName is the primary key",
+              "Grade: real"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-format-not-length",
+          "prompt": "A ferry company's TICKETS table has a field TicketRef. Every reference is a capital letter, three digits, then a capital letter, such as K204B. A clerk types K2O4B, with the letter O in place of a zero. Which validation check on TicketRef would reject this entry?",
+          "hint": "For each check, say what it tests, then test K2O4B against it.",
+          "options": [
+            {
+              "text": "a format check",
+              "correct": true
+            },
+            {
+              "text": "a length check",
+              "correct": false
+            },
+            {
+              "text": "a presence check",
+              "correct": false
+            },
+            {
+              "text": "a type check",
+              "correct": false
+            }
+          ],
+          "explain": "Only a format check tests which kind of character sits in each position, so it finds the letter O where a digit must be. K2O4B has 5 characters, the right number, so a length check accepts it. It isn't empty, and TicketRef is a text field, so presence and type checks accept it too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a format check"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A table holds data about one type of item. A field is one column, holding one item of data for every record; a record is one row, holding all the data about one item. The heading row holds field names and is not a record."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A primary key uniquely identifies each record: no two records may hold the same value in that field. Names, dates and quantities usually repeat; if no field is unique, add an ID field."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data types: text/alphanumeric (letters, digits and symbols, such as names, codes like BK0417 and phone numbers), character (exactly one character), Boolean (only TRUE or FALSE, such as yes/no), integer (whole numbers), real (numbers with a decimal part), date/time (a date or a time of day)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To define a table from requirements: name it, give one field per item of data with a data type, choose the primary key, and add validation such as range, length, format and presence checks."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Choosing character for a code or a size word. Character holds exactly one character; a value of two or more characters needs text/alphanumeric.",
+    "Choosing a name as the primary key. People, products and places can share a name, so choose a field whose values can never repeat, such as an ID code.",
+    "Writing \"key\" for the field that identifies each record. Write \"primary key\" in full.",
+    "Choosing integer for values with a decimal part, such as 3.5. Integer holds whole numbers only, so use real.",
+    "Counting the heading row as a record. The headings are field names; count only the rows of data.",
+    "Choosing Boolean for a field with many values, such as a stock level. Boolean has only two possible values."
+  ],
+  "examTips": [
+    "\"Identify\" the primary key (Paper 2): write the field name exactly as the table spells it. If a reason is asked for, say its value is unique in every record, so it uniquely identifies each record.",
+    "\"Complete\" a data-type table (Paper 2): use only the types the question lists. Look for a decimal part, a single character or a yes/no value, and follow any instruction such as using each type once.",
+    "\"State\" the number of fields and records (Paper 2): fields are the column headings and records are the rows of data. Count the rows themselves, because the codes in a table can skip numbers."
+  ],
+  "readingMinutes": 24
+}

@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Describe the difference between system software and application software' (give an example of each if asked) → make one point per type, saying what each does: system software provides the services the computer requires (it runs, manages and maintains the hardware and software); application software provides the services the user requires (it lets the user carry out their own tasks). Then name one example of each: an operating system or anti-virus; a word processor, spreadsheet or web browser. Examples alone describe neither type, and who installed a program never decides its type ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the type of software' for a named program, or 'tick the example of utility software' → ask whose needs the program serves and what job it does: a task the user wants done (writing, browsing, a database, a game, a shop's till program) → application software; one job that maintains or protects the computer (anti-virus, backup, file compression, defragmentation) → utility software, a kind of system software; runs the whole computer → the operating system; held in ROM and starts the computer → firmware, such as the bootloader. How much someone depends on it doesn't change the type ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give two functions of an operating system' or 'identify one other function' → write each function's name with its verb, chosen from the syllabus nine: managing files, handling interrupts, providing an interface, managing peripherals and drivers, managing memory, managing multitasking, providing a platform for running applications, providing system security, managing user accounts. Skip any function the question already gives (it earns nothing), and never offer loading the bootloader (bootstrap): that is the firmware's job before the OS starts ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the role of the operating system in managing memory', 'managing multitasking' or 'managing peripherals' → one action of the OS per mark. Memory: allocates RAM to each process when it starts, checking there is enough free; stops two processes using the same memory location; deallocates the memory when the process ends. Multitasking: shares processor time between the programs, switching so quickly that they seem to run at the same time, and shares memory and other resources between them. Peripherals: installs and updates a device driver for each device, which translates between the OS and that device; sends data to and receives data from it through the driver ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Which operating system function is this?' from a scenario → match what the OS itself is doing, not what the user did: recording where a file is kept, folders, copy, move or delete → managing files; separate logins, each user's own files and settings, an administrator who can install software → managing user accounts; asking for a password, controlling who can open or change each file, installing security updates → providing system security; windows, icons, menus or typed commands → providing an interface; applications saving or printing through the OS's services → providing a platform for running applications ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State what is meant by firmware' or 'give an example of firmware' → software held in non-volatile memory, such as ROM, that controls the hardware directly; it is kept with the power off, so it is ready at switch-on. Example: the bootloader (some mark schemes call it the bootstrap, and accept the BIOS). Don't answer with OS jobs such as managing files ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how hardware, firmware and an operating system are needed to run an application', or 'complete the statements' about which software runs on which → work up from switch-on, one layer per sentence: the hardware runs the bootloader, firmware in ROM; the bootloader loads the OS from secondary storage into RAM and starts it; the OS runs on the firmware and manages the hardware; the application runs on the OS, which gives it memory and processor time. The bootloader loads the OS, never the reverse, so if the firmware can't run, neither the OS nor any application starts ({{lesson:4.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State the purpose of an interrupt', 'identify the type' or 'give an example of a hardware (software) interrupt' → purpose: a signal to the CPU that something needs the processor's attention. Type: ask what generated the signal. A device, when something happens to it (a key pressed, the mouse moved or clicked, a screen tapped, a USB device plugged in, a printer out of paper or jammed) → hardware; a running program, usually an error (division by zero, two processes trying to use the same memory location) → software. Clicking an app's icon is a mouse event, so hardware. Never repeat an example the question gives ({{lesson:4.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how the CPU handles an interrupt' or 'how the interrupt is serviced after it is queued' [4–5] → one step per sentence, in this order: the OS gives the interrupt a priority and places it in the interrupt queue; the CPU completes its current FDE cycle (never stopping mid-instruction); it checks the queue for an interrupt of higher priority than the current task, and if there is none it carries on with the task's next cycle while the interrupt waits; if there is one, it saves the task's register contents, including the PC, on the stack; it identifies the source and runs the matching ISR (interrupt handler); then it restores the registers so the task carries on from where it stopped. In a scenario, add what the ISR does, such as showing the paper-jam message ({{lesson:4.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why interrupts are needed' or 'state what would happen if interrupts were not used' → give each cause with its effect: without interrupts the CPU would have to keep checking every device again and again (polling), and most checks find nothing, so processing time is wasted and an urgent event waits for its device's next check; with interrupts the CPU runs its tasks until a signal arrives, and the queue is checked after every FDE cycle, so an urgent event is dealt with quickly. Pausing and resuming tasks this way also helps the operating system multitask ({{lesson:4.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Tick true or false' for statements about interrupts → true: interrupts can be hardware or software; the operating system handles them (it gives each a priority, keeps the queue and runs the ISRs); they help the computer multitask. False: the interrupt decides which program has priority (the OS does); a lower-priority interrupt is ignored or deleted (it waits in the queue); the CPU stops part-way through an instruction (it finishes the FDE cycle first) ({{lesson:4.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe what is meant by a high-level language' or 'a low-level language' → define it first, then add a feature for each further mark. High-level: uses English-like statements, so reading, writing and debugging it are easier; it is machine independent (portable); a compiler or an interpreter must translate it into machine code before the CPU can execute it. Low-level: close to the machine code the CPU processes; machine code and assembly language are the two kinds; each is written for one type of CPU. A benefit alone, such as 'it controls the hardware', doesn't say what the language is ({{lesson:4.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain two differences between a high-level and a low-level language' or 'compare' them → take two of the four syllabus points and put both languages in each, joined by 'whereas': reading and writing (English-like statements vs mnemonics or binary); debugging (easier vs harder); machine independence (high-level is translated for each type of CPU, whereas low-level runs only on the type it was written for); direct manipulation of hardware (low-level can, whereas high-level can't). For 'explain', add why or what it means for the program ({{lesson:4.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give reasons why the programmer chose a low-level (or high-level) language' for a scenario → read what the program must do. A small or embedded device that controls its own hardware, with little memory → low-level: it can directly manipulate the hardware (registers, memory addresses) and can be written to be memory efficient and run faster. Must run on different types of CPU, be written quickly or be updated by other programmers → high-level: machine independent, and easier to read, write and debug. Drawbacks are the reverse: low-level code must be rewritten for a different type of CPU and is hard to debug; high-level code can't directly manipulate the hardware and may need more memory ({{lesson:4.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe what is meant by assembly language' and 'identify the translator it needs' → it is a low-level language; each instruction is a mnemonic such as LDA, ADD or STA, usually followed by an operand, standing for one machine code instruction of one CPU's instruction set. An assembler translates it, each line becoming one machine code instruction. A compiler or an interpreter is only for high-level code, and machine code needs no translator ({{lesson:4.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Tick which statements apply to' high-level language, assembly language and machine code → go row by row, ticking every language that fits: needs a translator: high-level and assembly; an example of a low-level language: assembly and machine code; uses mnemonics: assembly only; uses English-like statements: high-level only; can directly manipulate the hardware: assembly and machine code; portable (machine independent): high-level only ({{lesson:4.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a compiler (or an interpreter) translates the code and reports errors' → compiler: translates the whole high-level program into machine code in one go, before any of it is executed, and produces an executable file; if it finds errors it gives one error report listing all of them, with no executable file, so nothing runs until every error is fixed. Interpreter: translates one line and executes it before going on to the next; it stops at the first line with an error and reports that error, after the lines before it have already run; it makes no executable file, so the program is translated again every time it runs ({{lesson:4.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give one similarity' and 'explain two differences between a compiler and an interpreter' → similarity: both translate high-level source code into machine code, and both report errors in the code. Differences, each naming both translators: the compiler translates the whole program at once before it runs, whereas the interpreter goes line by line, executing each line as it translates it; the compiler produces an executable file, whereas the interpreter produces none; the compiler reports all the errors together, whereas the interpreter stops at the first error it reaches ({{lesson:4.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain when it is most appropriate to use an interpreter (a compiler)' or 'describe the advantages of an interpreter during development' → name the stage, then give each reason with 'so'. Interpreter while developing and testing: it stops at the line with the error, so it can be fixed straight away; the program runs again at once without the whole of it being compiled first; parts can be tested before the whole program is written. Compiler for the finished program to distribute: the executable file runs without a translator; it runs faster, since it is already machine code; the source code isn't handed out, so it can't easily be copied or changed. If asked for a compiler's benefits while developing: one report of every error, so they are fixed together, and an executable that can be tested again without retranslating ({{lesson:4.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe three functions of an IDE and how each helps', 'identify functions of an IDE' or 'explain the purpose of an IDE' → purpose: software with the tools to write, translate, run, test and debug code in one place. Name each function, then what it does for the programmer: code editor (type and change the code); run-time environment (run and test the program inside the IDE and see its output); translators (compiler and/or interpreter built in); error diagnostics (find errors and show where each one is, by line); auto-completion (offers to finish keywords and identifiers, so less typing and no misspelt names); auto-correction (fixes common typing mistakes automatically); prettyprint (colour and indentation make the code easier to read). In a list, terms such as MAC address, IP address or machine independence are not IDE functions ({{lesson:4.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

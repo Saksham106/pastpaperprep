@@ -52,7 +52,7 @@ function Stage({ stage, level, understood, nextItem }: { stage: TopicStage; leve
   const done = shown.filter((lesson) => understood.has(lesson.item)).length;
   const progress = done === shown.length ? "full" : done > 0 ? "part" : "none";
   const counts = stage.counts;
-  const questions = !counts ? "" : stage.hlOnly ? `${counts.extension} ${labels.extension} questions` : `${counts.base} ${labels.base} · ${counts.extension} ${labels.extension} questions`;
+  const questions = !counts ? "" : course.levels.single ? `${counts[level]} questions` : stage.hlOnly ? `${counts.extension} ${labels.extension} questions` : `${counts.base} ${labels.base} · ${counts.extension} ${labels.extension} questions`;
   return (
     <div className={styles.stage} data-stage={stage.id} data-progress={progress} style={{ "--p": `${Math.round((100 * done) / shown.length)}%` } as CSSProperties}>
       <span className={styles.node} aria-hidden="true" />
@@ -94,7 +94,7 @@ export function CourseTopicView({ topic, courseHref, stages }: { topic: { n: num
             <div className={styles.tNum}>{topic.label ? topic.label.toUpperCase() : <>TOPIC {topic.n}</>}</div>
             <h1>{topic.name}</h1>
             <p className={styles.tMeta}>
-              {shownCount} lessons{level === "extension" ? ` · ${hlOnlyCount} ${labels.extensionOnly}` : ""}{topic.questionTotals[level] ? ` · ${topic.questionTotals[level]} past-paper questions ${course.bankPhrase.replace("{level}", labels[level])}` : ""}
+              {shownCount} lessons{level === "extension" && !levels.single ? ` · ${hlOnlyCount} ${labels.extensionOnly}` : ""}{topic.questionTotals[level] ? ` · ${topic.questionTotals[level]} past-paper questions ${course.bankPhrase.replace("{level}", labels[level])}` : ""}
             </p>
           </div>
           <div className={styles.tActions}>
@@ -106,7 +106,7 @@ export function CourseTopicView({ topic, courseHref, stages }: { topic: { n: num
       </div>
 
       <section className={`${styles.band} ${styles.bandSl}`} data-band="sl" data-dimmed="false">
-        <div className={styles.bandH}><h2>{`● ${labels.base.toUpperCase()} AND ${labels.extension.toUpperCase()}`}</h2><span>{bandCount(sl)} lessons</span></div>
+        <div className={styles.bandH}><h2>{levels.single ? "● LESSONS" : `● ${labels.base.toUpperCase()} AND ${labels.extension.toUpperCase()}`}</h2><span>{bandCount(sl)} lessons</span></div>
         <div className={styles.flow}>
           {sl.map((stage) => <Stage key={stage.id} stage={stage} level={level} understood={understood} nextItem={next?.item} />)}
         </div>

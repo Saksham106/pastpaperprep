@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.3.2",
+  "slug": "data-compression",
+  "title": "Data compression",
+  "level": "0478",
+  "topic": 1,
+  "summary": "[[data-compression|Data compression]] makes a file smaller, so it needs less storage space, less [[bandwidth|bandwidth]] and less time to send. [[lossy-compression|Lossy compression]] deletes some data for good to make a much smaller file; [[lossless-compression|lossless compression]], such as [[run-length-encoding|run length encoding (RLE)]], loses nothing, so the original comes back exactly. Paper 1 asks you to describe both methods and choose the right one for a file.",
+  "goals": [
+    {
+      "text": "Explain why files are compressed: less storage space, less [[bandwidth|bandwidth]] and shorter transmission time.",
+      "bullets": [
+        "1.3.2-1"
+      ]
+    },
+    {
+      "text": "Describe how lossy compression makes image and sound files smaller, and calculate the new file size.",
+      "bullets": [
+        "1.3.2-2"
+      ]
+    },
+    {
+      "text": "Describe how lossless compression and run length encoding (RLE) work, and work out the size of a row stored with RLE.",
+      "bullets": [
+        "1.3.2-2"
+      ]
+    },
+    {
+      "text": "Choose lossy or lossless compression for a given file, and explain why.",
+      "bullets": [
+        "1.3.2-1",
+        "1.3.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "1.2.2",
+    "1.3.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "lossy vs lossless compression",
+    "run length encoding",
+    "RLE compression",
+    "why compress files",
+    "file compression",
+    "benefits of compressing a file"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-image-size-kib",
+      "prompt": "An image is 320 [[pixel|pixels]] wide and 256 pixels high, with a [[colour-depth|colour depth]] of 8 [[bit|bits]]. What is its file size in KiB? Give a whole number.",
+      "hint": "Multiply pixels by bits per pixel, then convert bits to [[byte|bytes]] and bytes to KiB.",
+      "answer": {
+        "value": 80,
+        "tolerance": 0
+      },
+      "explain": "$320 \\times 256 = 81\\,920$ pixels, at 8 bits (1 byte) each, is $81\\,920$ bytes, and $81\\,920 \\div 1024 = 80$ KiB. Revise it in {{lesson:1.3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "320*256*8/8/1024",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-colour-depth",
+      "prompt": "A photo editor lets you set an image's colour depth. What does the colour depth measure?",
+      "hint": "Think about what is stored when the image is saved, and in what unit.",
+      "options": [
+        {
+          "text": "how many bits each pixel's colour takes",
+          "correct": true
+        },
+        {
+          "text": "how many different colours the image contains",
+          "correct": false
+        },
+        {
+          "text": "how many pixels go across and down the image",
+          "correct": false
+        },
+        {
+          "text": "how many bits the whole image takes",
+          "correct": false
+        }
+      ],
+      "explain": "Colour depth counts the bits that store one pixel's colour; $n$ bits give $2^n$ possible colours. The number of colours is a result of it, not what it measures. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "how many bits each pixel's colour takes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-compress",
+      "heading": "Why files are compressed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your phone says there is not enough storage to save a long video. The same video also takes ages to send on a slow connection. Making the file smaller fixes both problems."
+        },
+        {
+          "type": "definition",
+          "term": "data compression",
+          "statement": "Using an algorithm to reduce the size of a file. The smaller file needs less storage space, less bandwidth and less time to transmit.",
+          "plain": "Making a file take up fewer bits."
+        },
+        {
+          "type": "text",
+          "text": "Image, sound and video files are large (you worked out image and sound file sizes in {{lesson:1.3.1}}). Storage space is limited, and so is the speed of every network connection. That is the need for [[data-compression|data compression]]."
+        },
+        {
+          "type": "definition",
+          "term": "bandwidth",
+          "statement": "The amount of data that can be sent along a connection in a given time, measured in bits per second.",
+          "plain": "How much data a connection can carry each second."
+        },
+        {
+          "type": "text",
+          "text": "Less storage space. A compressed file takes up fewer [[byte|bytes]], so more files fit on a phone, a memory stick or a web server."
+        },
+        {
+          "type": "text",
+          "text": "Less [[bandwidth|bandwidth]]. A video that is streamed must arrive at least as fast as it plays. Compressing it lowers the number of bits needed each second, so it plays on a slower connection with less buffering."
+        },
+        {
+          "type": "text",
+          "text": "Shorter transmission time. With the same bandwidth, fewer bits take less time to send, so uploads and downloads are quicker. A smaller file is also more likely to fit under an email attachment size limit."
+        },
+        {
+          "type": "check",
+          "id": "check-streaming-benefit",
+          "prompt": "A student watches a compressed recording of a lesson, streamed over a slow home connection. Which effect of the compression helps the video play without stopping?",
+          "hint": "Think about what the connection has to do every second while the video plays.",
+          "options": [
+            {
+              "text": "it needs less bandwidth, so the data arrives fast enough",
+              "correct": true
+            },
+            {
+              "text": "it takes up less storage space on the laptop",
+              "correct": false
+            },
+            {
+              "text": "it improves the picture quality of each frame",
+              "correct": false
+            },
+            {
+              "text": "it encrypts the video so it cannot be intercepted",
+              "correct": false
+            }
+          ],
+          "explain": "Streaming needs the data to arrive as fast as it plays, so needing less bandwidth is what helps. Less storage space is a real benefit, but a stream isn't saved on the laptop, so it doesn't answer the question. Compression never improves quality, and it doesn't encrypt anything.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it needs less bandwidth, so the data arrives fast enough"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-upload-time-saved",
+          "prompt": "An architect uploads a building plan of 4800 KiB over a connection that carries 400 KiB of data each second. Compression shrinks the plan to 1200 KiB. How many seconds does compression save on the upload? Give a whole number.",
+          "hint": "Work out the upload time before and after compression.",
+          "answer": {
+            "value": 9,
+            "tolerance": 0
+          },
+          "explain": "Before: $4800 \\div 400 = 12$ seconds. After: $1200 \\div 400 = 3$ seconds. Compression saves $12 - 3 = 9$ seconds. An answer of 3 is how long the compressed upload takes, not the time saved; 12 is the time before compression.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4800/400 - 1200/400",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lossy",
+      "heading": "Lossy compression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many messaging apps shrink a photo before sending it. The copy your friend receives is smaller, and a little less sharp, than the one on your phone."
+        },
+        {
+          "type": "definition",
+          "term": "lossy compression",
+          "statement": "A type of compression that reduces the size of a file by permanently deleting some of its data. The original file cannot be restored from the compressed one.",
+          "plain": "Throw some detail away for good to get a much smaller file."
+        },
+        {
+          "type": "text",
+          "text": "[[lossy-compression|Lossy compression]] uses an algorithm to choose data a person is unlikely to miss, then deletes it. What it removes depends on the kind of file."
+        },
+        {
+          "type": "text",
+          "text": "Images. Reduce the [[image-resolution|image resolution]], so there are fewer [[pixel|pixels]] to store. Reduce the [[colour-depth|colour depth]], so each pixel's colour is stored in fewer [[bit|bits]]."
+        },
+        {
+          "type": "text",
+          "text": "Sound. Lower the [[sample-rate|sample rate]]: the file then holds fewer samples for each second. Lower the [[sample-resolution|sample resolution]]: each sample then takes fewer bits. Remove sounds the human ear cannot hear, such as very high-pitched sounds, or quiet sounds hidden by louder ones at the same moment."
+        },
+        {
+          "type": "text",
+          "text": "The price is quality: fewer colours, a blurrier picture or a less accurate sound. The more data is removed, the smaller the file and the lower the quality."
+        },
+        {
+          "type": "example",
+          "id": "ex-drone-colour-depth",
+          "question": "A drone takes an aerial photo 1280 pixels wide and 800 pixels high, with a colour depth of 24 bits. Before sending it to the pilot's tablet, the drone uses lossy compression that reduces only the colour depth, to 8 bits. Calculate the file size after compression. Give your answer in KiB. [3]",
+          "steps": [
+            "Find the number of pixels: $1280 \\times 800 = 1\\,024\\,000$ pixels.",
+            "Multiply by the new colour depth to get bits: $1\\,024\\,000 \\times 8 = 8\\,192\\,000$ bits.",
+            "Divide by 8 for bytes: $8\\,192\\,000 \\div 8 = 1\\,024\\,000$ bytes.",
+            "Divide by 1024 for KiB: $1\\,024\\,000 \\div 1024 = 1000$ KiB.",
+            "Check: at 24 bits the photo was 3 times larger, $3000$ KiB. A third of the colour depth gives a third of the size."
+          ],
+          "answer": "File size after compression in KiB $= 1000$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "1280*800*8/8/1024"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bakery-colour-depth",
+          "prompt": "A bakery's website photo has a colour depth of 24 bits and a file size of 1440 KiB. Lossy compression changes only its colour depth, and the new file is 480 KiB. What is the new colour depth? Give your answer in bits.",
+          "hint": "The resolution has not changed, so compare the two file sizes.",
+          "answer": {
+            "value": 8,
+            "tolerance": 0
+          },
+          "explain": "The number of pixels is the same, so the file size is in proportion to the colour depth. $480 \\div 1440 = \\tfrac{1}{3}$, and $24 \\times \\tfrac{1}{3} = 8$ bits. An answer of 3 is how many times smaller the file became, not the colour depth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "24*480/1440",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-radio-lossy-sound",
+          "question": "A radio station keeps recordings of its phone-in show on its website, so listeners can replay them. Describe how lossy compression could reduce the size of these sound files. [4]",
+          "steps": [
+            "A compression algorithm permanently removes data from the sound file.",
+            "The sample rate is lowered, so the file holds fewer samples per second.",
+            "The sample resolution is lowered, so each sample takes fewer bits.",
+            "Sounds the human ear cannot hear are removed.",
+            "The removed data cannot be restored, so the file stays smaller."
+          ],
+          "answer": "A compression algorithm permanently removes data from each sound file. It can lower the sample rate, so the file holds fewer samples for each second of sound. It can lower the sample resolution, so each sample takes fewer bits. It can remove sounds the human ear cannot hear, such as very high-pitched sounds. The removed data cannot be restored, so the file is smaller.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "algorithm permanently removes data; lower sample rate; lower sample resolution; removes sounds the ear cannot hear; cannot be restored",
+            "requires": [
+              "permanently removes",
+              [
+                "lower the sample rate",
+                "reduce the sample rate",
+                "reduces the sample rate"
+              ],
+              [
+                "lower the sample resolution",
+                "reduce the sample resolution",
+                "reduces the sample resolution"
+              ],
+              [
+                "cannot hear",
+                "can't hear"
+              ],
+              "cannot be restored"
+            ],
+            "forbids": [
+              "can be restored",
+              "no data is removed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-voice-clip-lossy",
+          "prompt": "A language-learning app records each spoken answer as a short sound clip and uploads it for a teacher to hear. Which change to the clip is lossy compression?",
+          "hint": "For each option, ask whether the original clip could be rebuilt afterwards, and whether the file gets smaller.",
+          "options": [
+            {
+              "text": "re-saving it at 10,000 Hz instead of 40,000 Hz",
+              "correct": true
+            },
+            {
+              "text": "storing each run of identical samples once, with a count",
+              "correct": false
+            },
+            {
+              "text": "re-saving it with 24 bits per sample instead of 16",
+              "correct": false
+            },
+            {
+              "text": "splitting the clip into packets before sending it",
+              "correct": false
+            }
+          ],
+          "explain": "At 10,000 Hz only a quarter of the samples are kept, so sound data is deleted for good: lossy. Storing each run with a count is run length encoding, which loses nothing. 24 bits per sample makes the file bigger, not smaller. Splitting into packets is how the clip is sent, not how it is made smaller.",
+          "verify": {
+            "kind": "choice",
+            "truth": "re-saving it at 10,000 Hz instead of 40,000 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lossless-rle",
+      "heading": "Lossless compression and RLE",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shopping list that says \"6 eggs\" holds the same information as writing \"egg\" six times, in less space. Nothing is lost: you can always write the six eggs out again."
+        },
+        {
+          "type": "definition",
+          "term": "lossless compression",
+          "statement": "A type of compression that reduces the size of a file without permanently losing any data. When the file is decompressed, the original is restored exactly.",
+          "plain": "Smaller, but every bit comes back."
+        },
+        {
+          "type": "text",
+          "text": "[[lossless-compression|Lossless compression]] matters wherever one changed bit would matter: a text document, a program, a spreadsheet of numbers, or an original photo or recording that will be edited or printed. The cost is size: a lossless file is usually larger than a lossy one of the same data, because nothing is thrown away."
+        },
+        {
+          "type": "definition",
+          "term": "run length encoding (RLE)",
+          "statement": "A lossless compression method that stores each run of consecutive identical values as one copy of the value and a count of how many times it repeats.",
+          "plain": "Write \"6 green\" instead of \"green\" six times."
+        },
+        {
+          "type": "text",
+          "text": "A run is a group of identical values next to each other, such as pixels of one colour along a row. In this lesson, each count and each colour code in [[run-length-encoding|RLE]] takes 1 byte. Text works the same way: `HHHHHMM` can be stored as 5 H, 2 M."
+        },
+        {
+          "type": "figure",
+          "id": "1-3-2-rle-row",
+          "alt": "Two rows of cells, one above the other. The top row, labelled before: 12 pixels, 1 byte each (12 bytes), reads G, G, G, G, G, G, B, B, B, G, G, G from left to right, and its seventh, eighth and ninth cells (the three Bs) are highlighted. The bottom row, labelled after RLE: count, then colour (6 bytes), has six cells reading 6, G, 3, B, 3, G.",
+          "caption": "G and B stand for the 1-byte codes for green and blue. Each run becomes a count, then the colour."
+        },
+        {
+          "type": "text",
+          "text": "To decompress, write each value out as many times as its count says. That gives back the original row exactly, which is why RLE is lossless."
+        },
+        {
+          "type": "text",
+          "text": "RLE only saves space when the data has long runs, such as an icon with large blocks of one colour. In a detailed photo, neighbouring pixels are often different, so many runs are only 1 long. Storing a count for each of those can make the file bigger."
+        },
+        {
+          "type": "example",
+          "id": "ex-train-rle-saving",
+          "question": "One row of a train's destination display is 24 pixels, where K is black and A is amber: `KKKKKKKKKAAAKKKKKAAAAAAA`. Uncompressed, each pixel's colour code takes 1 byte. RLE stores each run as a 1-byte count and a 1-byte colour code. Calculate how many bytes RLE saves on this row. [2]",
+          "steps": [
+            "Uncompressed size: 24 pixels at 1 byte each is 24 bytes.",
+            "Find the runs from left to right: 9 K, 3 A, 5 K, 7 A. The two black runs are separate, because amber pixels lie between them.",
+            "Check the counts: $9 + 3 + 5 + 7 = 24$ pixels.",
+            "RLE size: 4 runs at 2 bytes each is 8 bytes.",
+            "Saving: $24 - 8 = 16$ bytes."
+          ],
+          "answer": "Bytes saved $= 24 - 8 = 16$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "24 - 4*2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sprite-decode",
+          "prompt": "A row of a pixel-art sprite is stored with RLE as `7 R 2 W 7 R`: a count, then a colour code, each 1 byte. Without compression, each pixel takes 1 byte. How many bytes did the row take before it was compressed?",
+          "hint": "Decompress the row first: write out each run.",
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          },
+          "explain": "Decompressing gives 7 red, 2 white and 7 red pixels: $7 + 2 + 7 = 16$ pixels, so 16 bytes. An answer of 6 is the size of the RLE version, not the original.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7 + 2 + 7",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chessboard-rle",
+          "prompt": "A chessboard icon has a row of 10 pixels that alternate black, white, black, white, and so on. Uncompressed, each pixel takes 1 byte. Using the same RLE (a 1-byte count and a 1-byte colour code per run), how many bytes does the RLE version of the row take?",
+          "hint": "Count the runs first, then the bytes each run needs.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "No two neighbouring pixels match, so every run is 1 pixel long: 10 runs at 2 bytes each is 20 bytes. That is larger than the 10 bytes uncompressed, so RLE made this row bigger. An answer of 4 counts only the two colours, not the runs.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10*2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-watch-icons-rle",
+          "question": "A smartwatch stores its menu icons, which have large areas of a single colour. Describe how run length encoding (RLE) reduces the file size of an icon. [3]",
+          "steps": [
+            "RLE finds runs of consecutive pixels of the same colour.",
+            "Each run is stored once, as the colour code and a count.",
+            "No data is lost, so decompressing restores the icon exactly."
+          ],
+          "answer": "RLE finds runs of consecutive pixels that are the same colour. Each run is stored once, as the colour code and a count of how many pixels it covers, instead of storing every pixel. The icon has long runs, so far fewer values are stored. No data is lost, so the icon is restored exactly when it is decompressed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "finds runs of consecutive same-colour pixels; each stored once as colour code and count; no data permanently removed, restored exactly",
+            "requires": [
+              "runs of consecutive pixels",
+              "count",
+              [
+                "no data is permanently removed",
+                "no data is lost"
+              ],
+              "restored exactly"
+            ],
+            "forbids": [
+              "permanently removes",
+              "removes pixels"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Repeated words and patterns. In text or sound, the same word or pattern often appears many times, spread through the file rather than in one run. Lossless compression then finds each repeated word or pattern, stores it once in an index (a numbered table), and replaces every copy with its short index number. A story that uses `dragon` 150 times stores `dragon` once as entry 7, and each copy becomes 7. Decompressing swaps every number back for its word, so the original is restored exactly. Many Paper 1 mark schemes for describing lossless compression reward these points: repeated patterns found, indexed, and no data removed."
+        },
+        {
+          "type": "example",
+          "id": "ex-greenhouse-log-lossless",
+          "question": "A greenhouse controller writes a line to a text log file every minute. Most lines are one of a few phrases, such as `heater on`, `vent open` and `soil dry`. The log is compressed with lossless compression before it is uploaded each night. Describe how lossless compression could reduce the size of the log file. [4]",
+          "steps": [
+            "A compression algorithm finds the phrases that repeat in the log.",
+            "Each repeated phrase is stored once in an index, with a number.",
+            "Every copy of the phrase in the log is replaced by its index number, which takes fewer bytes than the phrase.",
+            "No data is lost, so decompressing gives back the original log exactly."
+          ],
+          "answer": "A compression algorithm finds the phrases that repeat in the log, such as heater on. Each repeated phrase is stored once in an index, with a number. Every copy of the phrase in the log is replaced by its index number, which takes fewer bytes than the phrase itself. No data is lost, so the log is restored exactly when it is decompressed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "algorithm finds repeated phrases; each stored once in an index; every copy replaced by its index number; no data permanently removed, restored exactly",
+            "requires": [
+              [
+                "repeat"
+              ],
+              [
+                "index"
+              ],
+              [
+                "replaced"
+              ],
+              [
+                "no data is permanently removed",
+                "no data is lost"
+              ],
+              [
+                "restored exactly"
+              ]
+            ],
+            "forbids": [
+              "permanently removes",
+              "colour depth",
+              "sample rate"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Choosing. Use lossless compression when the file must come back exactly: text, program code, numerical data, or an original that will be edited or printed. Use lossy compression when a much smaller file matters more than perfect quality, and people are unlikely to notice the loss, such as photos on a website or streamed music and video."
+        },
+        {
+          "type": "example",
+          "id": "ex-weather-choose",
+          "question": "A weather service compresses two files before putting them on its website: a spreadsheet of hourly rainfall readings, and a live video from a camera pointing at the sky. Explain which type of compression suits each file. [4]",
+          "steps": [
+            "The spreadsheet should use lossless compression.",
+            "Every reading must be restored exactly; lossy would permanently change or remove values.",
+            "The video should use lossy compression.",
+            "The much smaller file needs less bandwidth to stream, and viewers are unlikely to notice the lower quality."
+          ],
+          "answer": "The spreadsheet should use lossless compression. Every reading must be restored exactly, and lossy compression would permanently change or remove some of the values. The video should use lossy compression. It makes the file much smaller, so the stream needs less bandwidth and buffers less, and viewers are unlikely to notice the small loss of quality.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "spreadsheet lossless because readings must be restored exactly; video lossy because much smaller, less bandwidth, loss unlikely to be noticed",
+            "requires": [
+              "spreadsheet should use lossless",
+              "restored exactly",
+              "video should use lossy",
+              "bandwidth",
+              [
+                "unlikely to notice",
+                "not notice"
+              ]
+            ],
+            "forbids": [
+              "spreadsheet should use lossy",
+              "video should use lossless"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scan-method",
+          "prompt": "A hospital scanner compresses a scan image and sends it to a doctor. When the doctor's computer decompresses it, every pixel is exactly the same as in the original scan. Which method could the scanner have used?",
+          "hint": "Decide whether the method is lossy or lossless from what happened, then match it to an option.",
+          "options": [
+            {
+              "text": "storing each run of identical pixels once, with a count",
+              "correct": true
+            },
+            {
+              "text": "storing fewer pixels across and down the image",
+              "correct": false
+            },
+            {
+              "text": "storing each pixel's colour in fewer bits",
+              "correct": false
+            },
+            {
+              "text": "storing less detail, then rebuilding it exactly when opened",
+              "correct": false
+            }
+          ],
+          "explain": "Every pixel came back unchanged, so no data was lost: only RLE, which is lossless, does that. Fewer pixels or fewer bits per pixel delete data for good. Deleted detail can never be rebuilt exactly, which is the mistake in the last option.",
+          "verify": {
+            "kind": "choice",
+            "truth": "storing each run of identical pixels once, with a count"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lossy compression permanently deletes data, so the original can't be restored: for example, an image's resolution or colour depth is lowered; a sound's sample rate or sample resolution is lowered, or sounds the human ear cannot hear are removed. Lossless compression permanently loses no data, so the original is restored exactly."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Run length encoding (RLE) is lossless: each run of consecutive identical values is stored once, with a count of how many times it repeats. It saves space only when the data has long runs; data with few runs can get bigger."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Data compression uses an algorithm to make a file smaller; the smaller file needs less storage space, less bandwidth and less time to transmit (upload or download)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choose lossless for files that must come back exactly (text, program code, numerical data, originals to edit or print). Choose lossy when a much smaller file matters more than perfect quality (photos on websites, streamed music and video)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming a file format, such as MP3 or ZIP, when the question asks for a compression method. Name the method: lossy compression, lossless compression or run length encoding (RLE).",
+    "Saying lossless compression lowers the quality. It permanently removes no data, so the decompressed file is exactly the original.",
+    "Saying the data removed by lossy compression can be got back later. It is deleted for good; only lossless compression lets the original be restored.",
+    "Writing only that compression makes a file \"faster\" or \"better\". Say what changes and why: the smaller file takes less time to transmit, needs less bandwidth and needs less storage space.",
+    "Joining two runs of the same colour when another colour lies between them. In RLE they are separate runs, each with its own count."
+  ],
+  "examTips": [
+    "\"Give\" benefits of compression (Paper 1): give each as its own point: less storage space, less bandwidth, less time to upload or download. \"The file is smaller\" is the effect, not a benefit, when the question already says the size is reduced.",
+    "\"Describe\" how lossy compression works (Paper 1): say an algorithm removes data permanently, then name what it removes for that kind of file, such as resolution or colour depth for an image; sample rate, sample resolution or sounds people cannot hear for sound.",
+    "\"Describe\" how RLE works (Paper 1): runs of identical values are found; each run is stored once with a count; no data is lost, so decompressing gives back the original exactly.",
+    "\"Explain why\" a method suits a file (Paper 1): tie the reason to the file in the question, and say what would go wrong with the other method, such as a spreadsheet's values changing under lossy compression."
+  ],
+  "readingMinutes": 27
+}

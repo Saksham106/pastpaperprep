@@ -213,7 +213,7 @@ export function readingMinutes(lesson, calculatorSteps = (block) => block.steps 
         case "result": strings.push(block.statement, block.why); break;
         case "formula": strings.push("$x$"); break;
         case "figure": strings.push(block.caption ?? ""); break;
-        case "code": strings.push(block.caption ?? "", block.python ?? block.sql ?? ""); break;
+        case "code": strings.push(block.caption ?? "", block.pseudocode ?? block.python ?? block.sql ?? ""); break;
         case "example": examples++; strings.push(block.question, ...block.steps, block.answer); if (block.check) check(block.check); break;
         case "check": check(block); break;
         case "calculator": strings.push(...(Object.values(calculatorSteps(block) ?? {})[0] ?? [])); break;

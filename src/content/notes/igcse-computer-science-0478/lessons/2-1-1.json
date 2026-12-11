@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "2.1.1",
+  "slug": "packets-and-packet-switching",
+  "title": "Packets and packet switching",
+  "level": "0478",
+  "topic": 2,
+  "summary": "Before data crosses a network, it is broken into small [[packet|packets]]. Each packet has a header, a [[payload|payload]] and a trailer, and [[router|routers]] send each packet on its own route; the receiver puts the packets back in order. Paper 1 asks you to describe a packet's structure and explain how [[packet-switching|packet switching]] works.",
+  "goals": [
+    {
+      "text": "Explain why data is broken into packets before it is sent across a network.",
+      "bullets": [
+        "2.1.1-1"
+      ]
+    },
+    {
+      "text": "Describe the structure of a packet: the header, the payload and the trailer, and the three items the header holds.",
+      "bullets": [
+        "2.1.1-1"
+      ]
+    },
+    {
+      "text": "Explain how packet switching sends data, what a router does, and why the packets are reordered at the end.",
+      "bullets": [
+        "2.1.1-1"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "data packets",
+    "structure of a packet",
+    "packet header payload trailer",
+    "packet switching",
+    "what does a router do",
+    "why packets arrive out of order"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-parcel-addresses",
+      "prompt": "You post a parcel to a friend. Which addresses do you write on it, so that it can be delivered, or returned to you if it can't be?",
+      "hint": "Think about who needs to receive it in each case.",
+      "options": [
+        {
+          "text": "your friend's address and yours",
+          "correct": true
+        },
+        {
+          "text": "your friend's address only",
+          "correct": false
+        },
+        {
+          "text": "your own address only",
+          "correct": false
+        },
+        {
+          "text": "the post office's address",
+          "correct": false
+        }
+      ],
+      "explain": "Your friend's address gets it delivered. Your own address is needed to send it back if delivery fails, so writing only one of them covers only one of the two jobs.",
+      "verify": {
+        "kind": "choice",
+        "truth": "your friend's address and yours"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-page-numbers",
+      "prompt": "You drop the six printed pages of an essay and they scatter on the floor. What lets you put them back in the right order?",
+      "hint": "Ask what is printed on every page that is different for each one.",
+      "options": [
+        {
+          "text": "the page number printed on each page",
+          "correct": true
+        },
+        {
+          "text": "the title printed on the first page",
+          "correct": false
+        },
+        {
+          "text": "the order you pick the pages up in",
+          "correct": false
+        }
+      ],
+      "explain": "Each page carries its own number, so the order can be rebuilt however the pages landed. The order you pick them up in is just the order they fell.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the page number printed on each page"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "packets",
+      "heading": "Why data is sent in packets, and what a packet holds",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "When a family moves house, they don't carry the whole house in one go. They pack it into numbered boxes, each labelled with the new address. A computer sends a file across a network in a similar way."
+        },
+        {
+          "type": "definition",
+          "term": "packet",
+          "statement": "A small unit of data that a file or message is broken into before it is sent across a network. Each packet has three parts: a header, a payload and a trailer.",
+          "plain": "One small, labelled piece of a bigger file."
+        },
+        {
+          "type": "text",
+          "text": "Data sent across a network such as the internet is broken into [[packet|packets]], not sent as one huge block. Small packets share the network's links, so one large file doesn't block a link while it is sent. If a packet is lost or damaged, only that packet has to be sent again, not the whole file."
+        },
+        {
+          "type": "text",
+          "text": "Every packet has the same three parts, in this order: header, payload, trailer."
+        },
+        {
+          "type": "definition",
+          "term": "packet header",
+          "statement": "The first part of a packet. It holds the destination address (where the packet is going), the originator's address (the address of the device that sent it) and the packet number (its place in the order of packets).",
+          "plain": "The label on the box."
+        },
+        {
+          "type": "definition",
+          "term": "payload",
+          "statement": "The part of a packet that holds the actual data being sent: one piece of the file or message.",
+          "plain": "What is inside the box."
+        },
+        {
+          "type": "definition",
+          "term": "packet trailer",
+          "statement": "The last part of a packet. It marks the end of the packet and usually holds data used to check the packet for errors, such as a checksum.",
+          "plain": "The seal at the end of the box."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-1-packet-parts",
+          "alt": "Diagram of one packet, drawn as a dashed frame labelled One packet holding three boxes side by side, from left to right. The first box, Header, lists destination address, originator's address and packet number. The middle box, Payload, says the actual data: one piece of the file. The last box, Trailer, says marks the end of the packet, and error-checking data such as a checksum.",
+          "caption": "Learn the order: header, payload, trailer. Only the payload holds the data being sent."
+        },
+        {
+          "type": "text",
+          "text": "The two addresses in the [[packet-header|packet header]] are usually [[ip-address|IP addresses]], which identify devices on a network ({{lesson:3.4}}). The packet number counts up through the file: 1 for the first piece, 2 for the next, and so on."
+        },
+        {
+          "type": "text",
+          "text": "The [[payload|payload]] is the only part that holds the file's own data. The [[packet-trailer|packet trailer]]'s error-checking value, such as a [[checksum|checksum]], is worked out from the data, so the receiver can tell whether the packet was damaged on the way ({{lesson:2.2.1}})."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing just \"address\" as an item in the header. Say which one: the destination address or the originator's address."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-packet-photo",
+          "question": "A delivery driver takes a photo of a parcel left at a customer's door. A tablet sends the photo to the delivery company's server, broken into packets. Describe the structure of one of these packets. [4]",
+          "steps": [
+            "The packet has three parts: a header, a payload and a trailer.",
+            "The header holds the destination address (the server), the originator's address (the tablet) and the packet number.",
+            "The payload holds the actual data: one piece of the photo.",
+            "The trailer shows where the packet ends and holds error-checking data, such as a checksum."
+          ],
+          "answer": "Each packet has three parts: a header, a payload and a trailer. The header holds the destination address, which is the server's address, the originator's address, which is the tablet's address, and the packet number. The payload holds the actual data: one piece of the photo. The trailer shows where the packet ends and holds error-checking data, such as a checksum.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three parts header, payload, trailer; header: destination address (server), originator's address (tablet), packet number; payload: piece of the photo; trailer: where the packet ends, error-checking data",
+            "requires": [
+              "header",
+              "payload",
+              "trailer",
+              "destination address",
+              "originator's address",
+              "packet number",
+              [
+                "piece of the photo",
+                "part of the photo"
+              ],
+              [
+                "packet ends",
+                "end of the packet"
+              ],
+              [
+                "error-checking",
+                "checksum"
+              ]
+            ],
+            "forbids": [
+              "header holds the photo",
+              "payload holds the destination",
+              "trailer holds the destination"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reply-address",
+          "prompt": "A games console sends a request, split into packets, to a game server. The server must send its reply back to the console. Which item does the server read to find where to send the reply?",
+          "hint": "Decide which device is sending each packet and which is receiving it.",
+          "options": [
+            {
+              "text": "the originator's address in the header",
+              "correct": true
+            },
+            {
+              "text": "the destination address in the header",
+              "correct": false
+            },
+            {
+              "text": "the packet number in the header",
+              "correct": false
+            },
+            {
+              "text": "the error-checking data in the trailer",
+              "correct": false
+            }
+          ],
+          "explain": "The console sent the packets, so its address is the originator's address. The destination address in those packets is the server's own address, so a reply sent there would go to the server itself. The packet number gives order, not a place.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the originator's address in the header"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-differs-in-headers",
+          "prompt": "Packet 1 and packet 2 of the same photo are sent from one tablet to one server. Which header item is different in packet 1 and packet 2?",
+          "hint": "Go through the header items one at a time and ask whether each one changes from piece to piece.",
+          "options": [
+            {
+              "text": "the packet number",
+              "correct": true
+            },
+            {
+              "text": "the destination address",
+              "correct": false
+            },
+            {
+              "text": "the originator's address",
+              "correct": false
+            },
+            {
+              "text": "none of them, because both packets go to the same server",
+              "correct": false
+            }
+          ],
+          "explain": "Both packets go from the same tablet to the same server, so the destination address and the originator's address are the same in both. The packet number gives each packet its place in the order, so it changes: 1, then 2. Not every header item is the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the packet number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "switching",
+      "heading": "Packet switching and routers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Friends leaving a concert in separate cars pick their own roads to the same restaurant. They often arrive in a different order from the order they left. Packets cross a network in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "packet switching",
+          "statement": "A method of sending data across a network. The data is broken into packets; each packet may take a different route, controlled by routers; the packets can reach the receiver out of order; when every packet is in, the receiver uses the packet numbers to rebuild the data in the right order.",
+          "plain": "Split the data, send each piece its own way, then rebuild it."
+        },
+        {
+          "type": "definition",
+          "term": "router",
+          "statement": "A device that receives packets and forwards each one towards its destination, using the destination address in the packet's header to choose the route it takes. Routers also connect networks together, such as a home network to the internet.",
+          "plain": "A junction that reads each packet's label and sends it the right way."
+        },
+        {
+          "type": "text",
+          "text": "[[packet-switching|Packet switching]] runs in four steps."
+        },
+        {
+          "type": "text",
+          "text": "1. The data is broken into packets. Each packet gets a header with the destination address, the originator's address and its packet number."
+        },
+        {
+          "type": "text",
+          "text": "2. Each packet is sent separately. At every [[router|router]] on the way, the router reads the destination address and forwards the packet along the best route at that moment, such as the least busy one."
+        },
+        {
+          "type": "text",
+          "text": "3. Some routes are longer or busier than others. So packets of the same file can take different routes, and they may arrive out of order."
+        },
+        {
+          "type": "text",
+          "text": "4. The receiver waits until the last packet has arrived. Then it uses the packet numbers to put the packets back in order and rebuild the data."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-1-packet-routes",
+          "alt": "Network diagram of packet switching. On the left, a box labelled Sender: data split into packets 1, 2, 3. On the right, a box labelled Receiver: arrive 2, 3, 1; reordered to 1, 2, 3. Between them are four round boxes labelled Router: router A top left, router B bottom left, router C top right and router D bottom right. Arrows show each packet's route. An arrow labelled packets 1, 2 points from the sender to router A, and an arrow labelled packet 3 points from the sender to router B. From router A, an arrow labelled packet 1, busy link points right to router C, and an arrow labelled packet 2 points down and right to router D. An arrow labelled packet 3 points right from router B to router D. An arrow labelled packet 1 points from router C to the receiver, and an arrow labelled packets 2, 3 points from router D to the receiver.",
+          "caption": "Each router picks the next step for each packet. Packet 1 meets a busy link, so it arrives last; the receiver reorders all three once the last one has arrived."
+        },
+        {
+          "type": "text",
+          "text": "Because routes are chosen packet by packet, a broken or busy link doesn't stop the transfer as long as another route exists: the next packets go round it. A packet that is lost on the way is sent again ({{lesson:2.2.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-switching-video",
+          "question": "A school uploads a video of its sports day to a video-sharing service across the internet. The upload uses packet switching. Explain how the video is transmitted. [5]",
+          "steps": [
+            "The video is broken into packets.",
+            "Each packet has a header with the addresses and a packet number.",
+            "Each packet may take a different route.",
+            "Routers control the route of each packet, using the destination address.",
+            "The packets can reach the receiver in a different order from the one they were sent in.",
+            "When the last packet arrives, they are reordered using the packet numbers."
+          ],
+          "answer": "The video is broken into packets. Each packet is given a header holding the destination address, the originator's address and a packet number. Each packet may take a different route to the video-sharing service. Routers control the route each packet takes, forwarding it towards the destination address. The packets can arrive out of order. When the last packet arrives, the receiver reorders them by their packet numbers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "broken into packets; header with addresses and packet number; different routes; routers control the route; out of order; reordered by packet number once the last packet arrives",
+            "requires": [
+              "broken into packets",
+              "header",
+              "different route",
+              [
+                "routers control",
+                "router controls"
+              ],
+              "out of order",
+              "last packet",
+              "packet numbers"
+            ],
+            "forbids": [
+              "same route",
+              "server controls",
+              "sender controls"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-why-out-of-order",
+          "question": "Explain why packets from the same file may arrive at the receiver in a different order from the order they were sent in. [2]",
+          "steps": [
+            "Each packet can be sent along a different route, chosen by the routers.",
+            "Routes differ in length and in how busy they are, so the time taken differs."
+          ],
+          "answer": "Each packet may take a different route, chosen by the routers. Some routes are longer or busier than others, so a packet sent later can arrive before a packet sent earlier.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "different routes chosen by routers; routes longer or busier, so a later packet can arrive first",
+            "requires": [
+              "different route",
+              [
+                "longer or busier",
+                "busier or longer"
+              ],
+              [
+                "arrive before",
+                "arrive first"
+              ]
+            ],
+            "forbids": [
+              "same route",
+              "sent in the wrong order"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-mark",
+          "prompt": "A phone sends a voice message using packet switching. A student's answer to \"Explain how the message is transmitted. [5]\" reads: \"The message is split into packets, each with a header holding the destination address and packet number. The packets take different paths, so they can turn up in any order. When every packet is in, they are sorted by packet number.\" Which sentence would earn another mark?",
+          "hint": "Tick off each marking point of a full answer that the student has already made, then test each option against what is left.",
+          "options": [
+            {
+              "text": "Routers choose the route that each packet takes.",
+              "correct": true
+            },
+            {
+              "text": "The sending phone chooses the route for every packet.",
+              "correct": false
+            },
+            {
+              "text": "Each packet can travel along a different path.",
+              "correct": false
+            },
+            {
+              "text": "The packets are put back in order as each one arrives.",
+              "correct": false
+            }
+          ],
+          "explain": "The student never says which device controls the route, so the router point is the missing mark. The phone sends the packets but doesn't choose their routes. Different paths is already credited, and reordering waits for the last packet.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Routers choose the route that each packet takes."
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-packet-number",
+          "prompt": "A message is broken into 7 packets, numbered 1 to 7. So far the receiver holds packets whose headers show the numbers 5, 2, 7, 1, 6 and 3. Which packet number must still arrive before the receiver can reorder the packets?",
+          "hint": "List the packet numbers the full message should have, then cross off the ones that have arrived.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The message needs packets 1 to 7. Crossing off 5, 2, 7, 1, 6 and 3 leaves 4. Packet 7 has already arrived, but it isn't the last one in: the receiver waits until every packet is there, so the highest number arriving doesn't mean the message is complete.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1 + 2 + 3 + 4 + 5 + 6 + 7) - (5 + 2 + 7 + 1 + 6 + 3)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-broken-link",
+          "prompt": "A large file is being sent across a network using packet switching. The network has several routes between the two computers. Halfway through, the cable between two routers on the route being used is cut. What happens to the packets that have not been sent yet?",
+          "hint": "Think about which device makes the choice for each packet, and at what moment it makes it.",
+          "options": [
+            {
+              "text": "routers forward them along another route",
+              "correct": true
+            },
+            {
+              "text": "the whole file is sent again from the start",
+              "correct": false
+            },
+            {
+              "text": "they wait until the cable is repaired",
+              "correct": false
+            }
+          ],
+          "explain": "Each packet's route is chosen as it travels, so routers send the remaining packets round the cut cable. Resending the whole file treats the transfer as one fixed connection, but packets that already arrived are kept; only a packet lost on the cut cable is sent again.",
+          "verify": {
+            "kind": "choice",
+            "truth": "routers forward them along another route"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A packet has three parts. Header: destination address, originator's address, packet number. Payload: the actual data. Trailer: shows where the packet ends, and usually holds error-checking data, such as a checksum."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Packet switching: the data is broken into packets; each packet may take a different route; routers control the route; packets can arrive out of order; when the last packet arrives, they are reordered using the packet numbers."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A router reads the destination address in a packet's header and forwards the packet towards that destination, choosing the route it takes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Packets of one file may arrive out of order because each can take a different route, and some routes are longer or busier than others."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the data being sent in the header. The header holds the addresses and the packet number; the data itself is the payload.",
+    "Saying the sending computer or a server chooses each packet's route. Routers control the route of every packet.",
+    "Describing all the packets travelling along one fixed route. Each packet is routed on its own, so packets of one file can take different routes.",
+    "Saying the packets are put in order as each one arrives. The receiver waits until the last packet has arrived, then reorders them using the packet numbers.",
+    "Mixing up the destination address and the originator's address. The destination is where the packet is going; the originator is the device that sent it."
+  ],
+  "examTips": [
+    "\"Describe the structure of a packet\" (Paper 1): name the three parts in order, header, payload and trailer, and give an example of what each one holds. Papers have asked for both the name and an example of each part.",
+    "\"Explain how data is transmitted using packet switching\" (Paper 1): write one step per sentence, in order: broken into packets; header added; different routes; routers control the route; may arrive out of order; reordered using packet numbers once the last packet has arrived.",
+    "\"Identify\" items in a packet header (Paper 1): the three header items are the packet number, the destination address and the originator's address. The payload and the trailer are other parts of the packet, not header items.",
+    "\"Draw and annotate\" packet switching (Paper 1): draw the sender, several routers and the receiver, show packets taking different routes, and label that they arrive out of order and are reordered using the packet numbers."
+  ],
+  "readingMinutes": 19
+}

@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "10.1",
+  "slug": "logic-gates-and-their-truth-tables",
+  "title": "Logic gates and their truth tables",
+  "level": "0478",
+  "topic": 10,
+  "summary": "A [[logic-gate|logic gate]] takes [[binary|binary]] inputs and gives one binary output, following a fixed rule. Paper 2 expects you to know six of them (NOT, AND, OR, NAND, NOR and XOR): their symbols, their rules and their [[truth-table|truth tables]]. Every circuit question builds on these.",
+  "goals": [
+    {
+      "text": "Recognise and draw the standard symbol for each [[logic-gate|logic gate]]: NOT, AND, OR, NAND, NOR and XOR.",
+      "bullets": [
+        "10.1-1"
+      ]
+    },
+    {
+      "text": "Describe what each gate outputs, knowing that NOT has one input and every other gate two.",
+      "bullets": [
+        "10.1-2"
+      ]
+    },
+    {
+      "text": "Complete the [[truth-table|truth table]] for each gate, with the rows in binary order.",
+      "bullets": [
+        "10.1-2"
+      ]
+    },
+    {
+      "text": "Identify a gate from its symbol, its truth table, a few test results or a description of what it does.",
+      "bullets": [
+        "10.1-1",
+        "10.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "8.1.1",
+    "8.1.4"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "logic gate symbols",
+    "AND OR NOT gates",
+    "NAND NOR XOR truth tables",
+    "truth table for each logic gate",
+    "what does an XOR gate do",
+    "EOR gate"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-three-bits",
+      "prompt": "How many different patterns can 3 [[bit|bits]] make?",
+      "hint": "Each extra bit doubles the number of patterns.",
+      "answer": {
+        "value": 8,
+        "tolerance": 0
+      },
+      "explain": "$2^3 = 8$: the patterns 000, 001, 010, 011, 100, 101, 110 and 111. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "2**3",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-or-false",
+      "prompt": "Hot and Windy are [[boolean|BOOLEAN]] variables. Which values make the pseudocode condition `Hot OR Windy` FALSE?",
+      "hint": "Work out the condition for each pair of values in turn.",
+      "options": [
+        {
+          "text": "Hot is FALSE and Windy is FALSE",
+          "correct": true
+        },
+        {
+          "text": "Hot is TRUE and Windy is TRUE",
+          "correct": false
+        },
+        {
+          "text": "Hot is TRUE and Windy is FALSE",
+          "correct": false
+        }
+      ],
+      "explain": "OR is TRUE when at least one value is TRUE, so it is FALSE only when both are FALSE. Hot TRUE with Windy FALSE makes `Hot AND Windy` FALSE, but OR needs only one TRUE value, so `Hot OR Windy` is TRUE. Revise it in {{lesson:8.1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Hot is FALSE and Windy is FALSE"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "basic-gates",
+      "heading": "Logic gates, truth tables, and NOT, AND and OR",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bike light comes on only when its switch is on and its battery has charge. A tiny circuit inside makes that decision, using 1s and 0s."
+        },
+        {
+          "type": "definition",
+          "term": "logic gate",
+          "statement": "An electronic component that applies a fixed rule to one or more binary inputs, each 0 or 1, to give one binary output.",
+          "plain": "A tiny part that makes one yes-or-no decision."
+        },
+        {
+          "type": "text",
+          "text": "Each input and the output of a [[logic-gate|logic gate]] is one [[bit|bit]]: 1 means on (a high voltage) and 0 means off (a low voltage). The rules match the [[logical-operator|logical operators]] AND, OR and NOT in pseudocode ({{lesson:8.1.4}}), with 1 for TRUE and 0 for FALSE."
+        },
+        {
+          "type": "text",
+          "text": "In 0478, a [[not-gate|NOT gate]] has one input. Every other gate has exactly two inputs, and every gate has one output."
+        },
+        {
+          "type": "definition",
+          "term": "truth table",
+          "statement": "A table that lists every possible combination of inputs to a gate or circuit, with the output for each one. The rows count up in binary: two inputs give 4 rows (00, 01, 10, 11) and three inputs give 8 rows (000 to 111).",
+          "plain": "A complete list of what goes in and what comes out."
+        },
+        {
+          "type": "text",
+          "text": "A [[truth-table|truth table]] for one input has 2 rows, because 1 bit has 2 values. Two inputs give $2^2 = 4$ rows. Keep the rows in binary order: exam tables are printed that way, and it stops you missing a row."
+        },
+        {
+          "type": "definition",
+          "term": "NOT gate",
+          "statement": "A gate with one input whose output is the opposite of its input: an input of 1 gives 0, and an input of 0 gives 1.",
+          "plain": "It flips the bit."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-not-gate",
+          "alt": "The NOT gate symbol, labelled NOT: a triangle pointing right, with a small circle at its tip. Input A enters on the left, and output X leaves on the right.",
+          "caption": "The NOT gate: a triangle with a small circle at its tip. The circle means \"invert\"."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} A & \\text{NOT } A \\\\ \\hline 0 & 1 \\\\ 1 & 0 \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "AND gate",
+          "statement": "A gate with two inputs whose output is 1 only when both inputs are 1. If either input is 0, or both are, the output is 0.",
+          "plain": "Both inputs must be on."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-and-gate",
+          "alt": "The AND gate symbol, labelled AND: a D shape with a flat back and a round front. Inputs A and B enter on the left, and output X leaves on the right.",
+          "caption": "The AND gate: a flat back and a round front, like the letter D."
+        },
+        {
+          "type": "definition",
+          "term": "OR gate",
+          "statement": "A gate with two inputs whose output is 1 when at least one input is 1. The output is 0 only when both inputs are 0.",
+          "plain": "At least one input must be on."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-or-gate",
+          "alt": "The OR gate symbol, labelled OR: a shape with a curved back that comes to a point at the front. Inputs A and B enter on the left, and output X leaves on the right.",
+          "caption": "The OR gate: a curved back and a pointed front."
+        },
+        {
+          "type": "text",
+          "text": "The [[and-gate|AND gate]] and [[or-gate|OR gate]] truth tables, side by side. They agree in rows 00 and 11 and differ in rows 01 and 10. $\\begin{array}{cc|c|c} A & B & A \\text{ AND } B & A \\text{ OR } B \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-bike-light-and",
+          "question": "A bike light L comes on only when its switch S is on and its battery sensor C shows the battery is charged. S = 1 means the switch is on, and C = 1 means the battery is charged. Identify the single logic gate that controls L, and write L as a logic expression. [2]",
+          "steps": [
+            "Read the rule: L = 1 needs S = 1 and C = 1 at the same time. In every other case the light stays off.",
+            "Build the truth table, rows in binary order: $\\begin{array}{cc|c} S & C & L \\\\ \\hline 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 1 & 1 & 1 \\end{array}$",
+            "The output column 0 0 0 1 has a single 1, in row 11. That is the rule of an AND gate.",
+            "Check one row against the words: switch on but battery flat is S = 1, C = 0, so L = 0 and the light stays off."
+          ],
+          "answer": "It is an AND gate: L = S AND C",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "S AND C"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-and-or-differ",
+          "prompt": "An AND gate and an OR gate are given the same two inputs, A and B. The AND gate outputs 0, but the OR gate outputs 1. Which inputs could they be?",
+          "hint": "Work out both gates' outputs for each pair of inputs.",
+          "options": [
+            {
+              "text": "A is 0 and B is 1",
+              "correct": true
+            },
+            {
+              "text": "A is 0 and B is 0",
+              "correct": false
+            },
+            {
+              "text": "A is 1 and B is 1",
+              "correct": false
+            },
+            {
+              "text": "none: the two gates always agree",
+              "correct": false
+            }
+          ],
+          "explain": "With A = 0 and B = 1, AND needs both inputs to be 1, so it gives 0, while OR needs only one, so it gives 1. With 0 and 0 both gates give 0, and with 1 and 1 both give 1. The gates disagree whenever exactly one input is 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A is 0 and B is 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inverted-gates",
+      "heading": "NAND, NOR and XOR",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a TV game show, two contestants each press Yes or No, and a lamp lights when their answers disagree. No single AND, OR or NOT gate follows that rule, but one gate in this section does."
+        },
+        {
+          "type": "definition",
+          "term": "NAND gate",
+          "statement": "NOT AND: a gate with two inputs whose output is the opposite of AND. The output is 0 only when both inputs are 1; for every other pair of inputs it is 1.",
+          "plain": "AND, then flip the answer."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-nand-gate",
+          "alt": "The NAND gate symbol, labelled NAND: a D shape with a flat back, a round front and a small circle at its tip. Inputs A and B enter on the left, and output X leaves on the right.",
+          "caption": "The NAND gate: the AND shape plus a small circle at its tip."
+        },
+        {
+          "type": "definition",
+          "term": "NOR gate",
+          "statement": "NOT OR: a gate with two inputs whose output is the opposite of OR. The output is 1 only when both inputs are 0; if either input is 1, it is 0.",
+          "plain": "OR, then flip the answer."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-nor-gate",
+          "alt": "The NOR gate symbol, labelled NOR: a shape with a curved back that comes to a point at the front, and a small circle at its tip. Inputs A and B enter on the left, and output X leaves on the right.",
+          "caption": "The NOR gate: the OR shape plus a small circle at its tip."
+        },
+        {
+          "type": "definition",
+          "term": "XOR gate",
+          "statement": "Exclusive OR, also written EOR: a gate with two inputs whose output is 1 when its two inputs differ (one is 1 and the other 0), and 0 when they match (both 0 or both 1).",
+          "plain": "One input on, but not both."
+        },
+        {
+          "type": "figure",
+          "id": "10-1-xor-gate",
+          "alt": "The XOR gate symbol, labelled XOR: a shape with a curved back that comes to a point at the front, and a second curved line just behind its back. Inputs A and B enter on the left, and output X leaves on the right.",
+          "caption": "The XOR gate: the OR shape with a second curved line just behind its back."
+        },
+        {
+          "type": "text",
+          "text": "Put each gate beside the one it inverts. In every row, the NAND value is the opposite of the AND value, and the NOR value is the opposite of the OR value. $\\begin{array}{cc|c|c|c|c|c} A & B & \\text{AND} & \\text{NAND} & \\text{OR} & \\text{NOR} & \\text{XOR} \\\\ \\hline 0 & 0 & 0 & 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 & 1 & 0 & 1 \\\\ 1 & 0 & 0 & 1 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 0 & 1 & 0 & 0 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-or-xor",
+          "question": "Compare the outputs of an OR gate and an XOR gate. [2]",
+          "steps": [
+            "Marking point: what is the same. Both gates output 0 for inputs 00, and both output 1 for inputs 01 and 10.",
+            "Marking point: the difference, naming both gates. With inputs 11, the [[or-gate|OR gate]] outputs 1, whereas the [[xor-gate|XOR gate]] outputs 0."
+          ],
+          "answer": "An OR gate and an XOR gate give the same output for three of the four input pairs: 0 for inputs 00, and 1 for inputs 01 and 10. When both inputs are 1, an OR gate outputs 1, whereas an XOR gate outputs 0.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same output for 00, 01 and 10; with both inputs 1, OR outputs 1 whereas XOR outputs 0",
+            "requires": [
+              "same output",
+              "both inputs are 1",
+              "OR gate outputs 1",
+              "XOR gate outputs 0"
+            ],
+            "forbids": [
+              "XOR gate outputs 1 when both inputs are 1",
+              "OR gate outputs 0 when both inputs are 1"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ride-bars",
+          "prompt": "A fairground ride has two safety bars, each with a sensor that gives 1 when its bar is locked. A warning light W must be on unless both bars are locked. Which single gate gives W from the two sensors?",
+          "hint": "Write W for each of the four pairs of sensor values, then match the column to a gate.",
+          "options": [
+            {
+              "text": "NAND gate",
+              "correct": true
+            },
+            {
+              "text": "NOR gate",
+              "correct": false
+            },
+            {
+              "text": "AND gate",
+              "correct": false
+            },
+            {
+              "text": "OR gate",
+              "correct": false
+            }
+          ],
+          "explain": "W is 0 only when both sensors give 1, so its column is 1 1 1 0: NAND. NOR would switch W off as soon as one bar is locked. AND gives the opposite of what is needed, and OR lights W whenever a bar is locked.",
+          "verify": {
+            "kind": "choice",
+            "truth": "NAND gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identify-gates",
+      "heading": "Identifying a gate from its symbol or truth table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A technician finds an unlabelled gate on a board and has to work out what it is. Exam questions do the same: they show a symbol, a truth table or some test results and ask which gate it is."
+        },
+        {
+          "type": "text",
+          "text": "From a symbol. 1. Look at the body: a triangle with a small circle is NOT, a flat back is AND, a curved back is OR. 2. A second curved line behind the curved back makes it [[xor-gate|XOR]]. 3. A small circle on the output inverts it: AND becomes [[nand-gate|NAND]] and OR becomes [[nor-gate|NOR]]."
+        },
+        {
+          "type": "text",
+          "text": "From a truth table. A table with 2 rows belongs to the [[not-gate|NOT gate]]. For the five two-input gates, count the 1s in the output column. One 1: AND if it is in row 11, NOR if it is in row 00. Three 1s: OR if the 0 is in row 00, NAND if the 0 is in row 11. Two 1s, in rows 01 and 10: XOR."
+        },
+        {
+          "type": "example",
+          "id": "ex-test-results-nor",
+          "question": "A technician tests an unlabelled gate with two inputs, A and B, and output X. Inputs A = 0, B = 0 give X = 1. Inputs A = 1, B = 1 give X = 0. Inputs A = 0, B = 1 give X = 0. Identify the gate, and write X as a logic expression. [2]",
+          "steps": [
+            "Row 00 gives 1. AND, OR and XOR all output 0 for inputs 00, so it is none of those.",
+            "Row 11 gives 0. Both NAND and NOR output 0 for inputs 11, so this row doesn't decide between them.",
+            "Row 01 decides: NAND outputs 1 for inputs 01, but NOR outputs 0. The test gave 0, so it is a NOR gate.",
+            "Check the untested row 10: NOR gives 0 there too. The full column is 1 0 0 0, a single 1 in row 00, as the counting method says."
+          ],
+          "answer": "It is a NOR gate: X = A NOR B",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "A NOR B"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-further-test",
+          "prompt": "A two-input gate is tested twice. Inputs A = 1, B = 0 give an output of 1, and inputs A = 1, B = 1 give an output of 0. More than one gate fits both results. Which further test tells them apart?",
+          "hint": "List the gates that fit each result, then compare the gates left on each untested row.",
+          "options": [
+            {
+              "text": "A is 0 and B is 0",
+              "correct": true
+            },
+            {
+              "text": "A is 0 and B is 1",
+              "correct": false
+            },
+            {
+              "text": "none: the two results already show it is XOR",
+              "correct": false
+            }
+          ],
+          "explain": "Inputs 10 giving 1 fits OR, NAND and XOR; inputs 11 giving 0 rules out OR, leaving NAND and XOR. For inputs 00, NAND gives 1 but XOR gives 0, so that test decides. For inputs 01 both give 1, so it decides nothing. Stopping at XOR forgets that NAND fits both results too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A is 0 and B is 0"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "10-1-unlabelled-gate",
+          "alt": "A single gate with no label: a shape with a curved back that comes to a point at the front, and a second curved line just behind its back. Inputs P and Q enter on the left, and output Z leaves on the right.",
+          "caption": "A gate with no label, for the check below."
+        },
+        {
+          "type": "check",
+          "id": "check-unlabelled-gate",
+          "prompt": "The figure shows one gate with no label. For which inputs is Z = 1?",
+          "hint": "Name the gate from its back, its front and any extra marks, then apply its rule.",
+          "options": [
+            {
+              "text": "only when P and Q are different",
+              "correct": true
+            },
+            {
+              "text": "when at least one of P and Q is 1",
+              "correct": false
+            },
+            {
+              "text": "only when P and Q are both 0",
+              "correct": false
+            }
+          ],
+          "explain": "A curved back with a second curved line behind it is XOR, so Z = 1 for inputs 01 and 10. Missing the extra line reads it as OR, which also gives 1 for inputs 11. Reading the extra line as an inverting mark gives NOR, but only a small circle on the output inverts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "only when P and Q are different"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-ones",
+          "prompt": "Inputs A = 1 and B = 1 go into each of these five gates: AND, OR, NAND, NOR and XOR. How many of the five gates output 1?",
+          "hint": "Work out each gate's output in turn, then count the 1s.",
+          "answer": {
+            "value": 2,
+            "tolerance": 0
+          },
+          "explain": "AND gives 1 and OR gives 1. NAND and NOR invert those to 0, and XOR gives 0 because the inputs are the same: $1 + 1 + 0 + 0 + 0 = 2$. Treating XOR like OR gives 3.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1 + 1 + 0 + 0 + 0",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gate rules, for inputs A and B: AND is 1 only when both inputs are 1. OR is 1 when at least one input is 1. XOR is 1 only when the two inputs are different. NOT has one input and outputs its opposite."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "NAND and NOR are AND and OR with the output inverted: NAND is 0 only when both inputs are 1, and NOR is 1 only when both inputs are 0."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Symbols: NOT is a triangle with a small circle; AND has a flat back and a round front; OR has a curved back and a pointed front; XOR is the OR shape with a second curved line behind it. A small circle on the output turns AND into NAND and OR into NOR."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A truth table lists every combination of inputs, counting up in binary: 1 input gives 2 rows, 2 inputs give 4 rows (00 to 11) and 3 inputs give 8 rows (000 to 111)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "To identify one of the five two-input gates from its output column: a single 1 is AND (in row 11) or NOR (in row 00); three 1s are OR (0 in row 00) or NAND (0 in row 11); 1s in rows 01 and 10 only are XOR."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Leaving the small circle off a NAND or NOR symbol, or adding one to AND or OR. The circle is the only difference between AND and NAND, and between OR and NOR.",
+    "Drawing XOR as a plain OR shape. XOR needs the second curved line behind its back.",
+    "Giving XOR an output of 1 when both inputs are 1. That is OR; XOR outputs 1 only when its inputs are different.",
+    "Mixing up NAND and NOR. NAND is the opposite of AND, so it is 0 only for inputs 11; NOR is the opposite of OR, so it is 1 only for inputs 00.",
+    "Drawing a NOT gate with two inputs, or any gate with three. In 0478, NOT has one input and every other gate has two.",
+    "Writing truth-table rows in any order. Count up in binary: 00, 01, 10, 11."
+  ],
+  "examTips": [
+    "\"Draw\" a gate symbol (Paper 2): check the back (flat or curved), the front, any second curved line and the small circle. Give every gate two inputs except NOT, which has one.",
+    "\"Complete\" a gate's truth table: keep the rows in the order printed (00, 01, 10, 11) and apply the gate's rule one row at a time.",
+    "\"Identify\" a gate from a table or a description: give its name, such as NOR. Count the 1s in the output column first, then look at which rows they are in."
+  ],
+  "readingMinutes": 19
+}

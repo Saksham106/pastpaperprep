@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.6",
+  "slug": "linear-search-and-bubble-sort",
+  "title": "Linear search and bubble sort",
+  "level": "0478",
+  "topic": 7,
+  "summary": "A [[linear-search|linear search]] finds a value by checking each item in turn, from the first. A [[bubble-sort|bubble sort]] puts a list in order by comparing neighbours and swapping them, pass after pass. Paper 2 asks you to write, trace and correct both in [[pseudocode|pseudocode]], and the scenario question often needs one of them.",
+  "goals": [
+    {
+      "text": "Describe how a [[linear-search|linear search]] works, and trace one on a small array, including a value that appears twice or not at all.",
+      "bullets": [
+        "7.6-1"
+      ]
+    },
+    {
+      "text": "Write a linear search that outputs where a value is, or one not-found message after the loop.",
+      "bullets": [
+        "7.6-1"
+      ]
+    },
+    {
+      "text": "Describe how a [[bubble-sort|bubble sort]] works, and give the list after each pass.",
+      "bullets": [
+        "7.6-1"
+      ]
+    },
+    {
+      "text": "Write a bubble sort in ascending or descending order, with a swap through a temporary variable, a flag that stops it after a pass with no swaps, and a second array kept in step.",
+      "bullets": [
+        "7.6-1"
+      ]
+    },
+    {
+      "text": "Find and correct the common errors in both methods.",
+      "bullets": [
+        "7.6-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.3",
+    "7.4",
+    "7.5",
+    "8.1.3",
+    "8.2.1"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "linear search pseudocode",
+    "bubble sort pseudocode",
+    "bubble sort igcse computer science",
+    "searching and sorting algorithms",
+    "bubble sort python",
+    "linear search python"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-array-element",
+      "prompt": "The array `Seats` holds 14, 9, 22 and 6 at indexes 1 to 4, and `Index` holds 2. What is the value of `Seats[Index + 1]`?",
+      "hint": "Work out the index inside the brackets first, then look up that element.",
+      "options": [
+        {
+          "text": "22, the element at index 3",
+          "correct": true
+        },
+        {
+          "text": "9, the element at index 2",
+          "correct": false
+        },
+        {
+          "text": "10, one more than the element at index 2",
+          "correct": false
+        }
+      ],
+      "explain": "`Index + 1` is 3, so this is `Seats[3]`, which holds 22. 10 adds 1 to the element instead of to the index. Revise it in {{lesson:8.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "22, the element at index 3"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-for-passes",
+      "prompt": "`Top` holds 6. How many times does the body of `FOR Index ← 1 TO Top - 1` run?",
+      "hint": "Work out the end value, then count the values from the start value to it.",
+      "answer": {
+        "value": 5,
+        "tolerance": 0
+      },
+      "explain": "`Top - 1` is 5, so `Index` takes the values 1, 2, 3, 4 and 5: five passes. The end value is included. Revise it in {{lesson:8.1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "6 - 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-count",
+      "prompt": "`Count` starts at 0. A loop adds 1 to `Count` for each value greater than 30 in the list 31, 18, 30, 45. What does `Count` hold after the loop?",
+      "hint": "Test each value against the condition exactly as written.",
+      "answer": {
+        "value": 2,
+        "tolerance": 0
+      },
+      "explain": "31 and 45 are greater than 30. 30 is not, because `>` leaves out the value itself. So `Count` is 2. Revise it in {{lesson:7.5}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "linear-search",
+      "heading": "Linear search",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You look for your name on a printed list of exam rooms. You start at the top and read down, one line at a time, until you find it or reach the bottom. That is a [[linear-search|linear search]]."
+        },
+        {
+          "type": "definition",
+          "term": "linear search",
+          "statement": "A standard method of solution that looks for a value in a list by checking each item in turn, starting from the first. It stops at a match or after the last item has been checked; if no item matched, the value is not in the list. To find every occurrence, the search carries on to the end of the list.",
+          "plain": "Look at the items one after another until you find the one you want."
+        },
+        {
+          "type": "text",
+          "text": "In an [[array|array]], an [[index|index]] variable starts at 1. Each pass compares the element at that index with the value wanted. If they match, the search has found it; if not, the index goes up by 1 and the next element is checked."
+        },
+        {
+          "type": "text",
+          "text": "The list doesn't need to be in order, because every item can be checked. The cost is time: when the value is near the end, or missing, almost every item, or every item, is checked."
+        },
+        {
+          "type": "figure",
+          "id": "7-6-search-raffle",
+          "alt": "A row of six cells labelled Ticket, with the indexes 1 to 6 written above the cells. The cells hold 41, 17, 88, 17, 62 and 35. Cells 1 and 2 (41 and 17) are greyed out: they were checked and did not match. Cell 3, holding 88, is highlighted, with an arrow below it pointing up at the cell, labelled match at Index 3. Cells 4 to 6 are drawn normally: the search stopped before reaching them.",
+          "caption": "Searching `Ticket` for 88. Two elements fail before a match at index 3, and the search stops there."
+        },
+        {
+          "type": "text",
+          "text": "A school fair draws six raffle tickets and stores their numbers in `Ticket[1:6]`. This [[algorithm|algorithm]] inputs a ticket number and searches for it. `Found` is a flag: a BOOLEAN that starts FALSE and becomes TRUE when there is a match."
+        },
+        {
+          "type": "code",
+          "id": "code-raffle",
+          "pseudocode": "// Ticket[1:6] already holds the six numbers drawn\nDECLARE Wanted : INTEGER\nDECLARE Index : INTEGER\nDECLARE Found : BOOLEAN\nINPUT Wanted\nFound ← FALSE\nIndex ← 1\nWHILE Found = FALSE AND Index <= 6 DO\n    IF Ticket[Index] = Wanted\n      THEN\n        Found ← TRUE\n      ELSE\n        Index ← Index + 1\n    ENDIF\nENDWHILE\nIF Found = TRUE\n  THEN\n    OUTPUT \"Drawn in position \", Index\n  ELSE\n    OUTPUT \"Not drawn\"\nENDIF",
+          "python": "# ticket already holds the six numbers drawn\nwanted = int(input())\nfound = False\nindex = 0\nwhile not found and index <= 5:\n    if ticket[index] == wanted:\n        found = True\n    else:\n        index = index + 1\nif found:\n    print(f\"Drawn in position {index + 1}\")\nelse:\n    print(\"Not drawn\")",
+          "caption": "A linear search that stops at the first match. Python lists start at index 0, so the Python tab counts from 0 to 5 and prints `index + 1` as the position."
+        },
+        {
+          "type": "text",
+          "text": "The [[pre-condition-loop|WHILE loop]] carries on only while nothing has been found and `Index` is still inside the array. After the loop, one IF decides which message to output, so a message is output once."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-raffle",
+          "question": "The tickets drawn are 41, 17, 88, 17, 62 and 35, stored in `Ticket[1]` to `Ticket[6]`. Complete a [[trace-table|trace table]] for the algorithm above with the input 62, and state the output. [4]",
+          "steps": [
+            "Row 1 holds the values set before the loop: Wanted 62, Found FALSE, Index 1. The array doesn't change, so it needs no columns.",
+            "Each pass compares `Ticket[Index]` with 62. Ticket[1] to Ticket[4] (41, 17, 88, 17) don't match, so the ELSE adds 1 to Index each time.",
+            "$\\begin{array}{c|c|c|c} \\text{Wanted} & \\text{Found} & \\text{Index} & \\text{OUTPUT} \\\\ \\hline 62 & \\text{FALSE} & 1 &  \\\\  &  & 2 &  \\\\  &  & 3 &  \\\\  &  & 4 &  \\\\  &  & 5 &  \\\\  & \\text{TRUE} &  & \\text{\"Drawn in position 5\"} \\end{array}$",
+            "In the fifth pass `Ticket[5]` is 62, so Found becomes TRUE and Index stays 5. The WHILE condition is now FALSE, so the loop ends and the IF outputs the position. `Ticket[6]` is never checked."
+          ],
+          "answer": "It outputs Drawn in position 5",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-raffle",
+            "input": "62",
+            "setup": "DECLARE Ticket : ARRAY[1:6] OF INTEGER\nTicket[1] ← 41\nTicket[2] ← 17\nTicket[3] ← 88\nTicket[4] ← 17\nTicket[5] ← 62\nTicket[6] ← 35",
+            "pythonSetup": "ticket = [41, 17, 88, 17, 62, 35]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-raffle-never",
+          "prompt": "With the same six tickets, which output can the algorithm never give, whatever number is input?",
+          "hint": "For each option, find an input that would give it, then trace the search with that input.",
+          "options": [
+            {
+              "text": "Drawn in position 4",
+              "correct": true
+            },
+            {
+              "text": "Drawn in position 6",
+              "correct": false
+            },
+            {
+              "text": "Drawn in position 1",
+              "correct": false
+            }
+          ],
+          "explain": "Position 4 holds 17, but so does position 2. The search stops at the first match, so the input 17 always gives position 2. Position 6 is reached for 35, because `Index <= 6` is still TRUE when Index is 6. Position 1 comes from 41, matched on the first pass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Drawn in position 4"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-raffle-index",
+          "prompt": "The algorithm is run with the input 50, which is not one of the tickets. What value does `Index` hold when the WHILE loop ends?",
+          "hint": "Trace the loop up to the test that comes out FALSE.",
+          "answer": {
+            "value": 7,
+            "tolerance": 0
+          },
+          "explain": "No element matches, so every pass adds 1 to Index. After `Ticket[6]` fails, Index becomes 7, `Index <= 6` is FALSE, the loop ends and Not drawn is output. 6 is the last index checked, not the value Index ends with.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "6 + 1",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Finding every match. When a value can appear more than once and you need every position, the loop must visit every element. Use a FOR loop ({{lesson:8.1.3}}) and don't stop at the first match. Count the matches ([[counting|counting]]), so that after the loop you know whether to output a not-found message."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-lockers",
+          "question": "A swimming pool has 8 lockers. The array `LockerUser[1:8]` already holds the wristband number of the swimmer using each locker, or 0 if it is empty. One swimmer may use more than one locker. Write an algorithm in pseudocode that: inputs a wristband number, with a prompt; uses a linear search to output \"Locker \" and the locker number for every locker that wristband is using; outputs \"No lockers in use\" once if there are none. [5]",
+          "steps": [
+            "Output a prompt and input the wristband number into `Band`. This comes before the loop, because one number is searched for. (1 mark)",
+            "Set `Matches ← 0` before the loop. (1 mark)",
+            "Loop with `FOR Locker ← 1 TO 8`, so every locker is checked, not just those up to the first match. (1 mark)",
+            "Inside the loop, test `LockerUser[Locker] = Band`; on a match, output the locker number and add 1 to `Matches`. (1 mark)",
+            "After `NEXT Locker`, output \"No lockers in use\" only if `Matches = 0`. (1 mark)"
+          ],
+          "answer": "The algorithm outputs a prompt, inputs `Band` and sets `Matches` to 0. A FOR loop checks every locker from 1 to 8. When `LockerUser[Locker] = Band` it outputs the locker number and adds 1 to `Matches`. After the loop, if `Matches = 0` it outputs No lockers in use. It earns all 5 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompt and input before the loop; Matches set to 0; FOR loop over every locker; compare and output each match, adding 1 to Matches; after the loop output the message if Matches = 0",
+            "requires": [
+              [
+                "prompt"
+              ],
+              [
+                "Matches` to 0",
+                "Matches to 0"
+              ],
+              [
+                "every locker"
+              ],
+              [
+                "LockerUser[Locker] = Band"
+              ],
+              [
+                "adds 1 to"
+              ],
+              [
+                "After the loop"
+              ],
+              [
+                "Matches = 0"
+              ]
+            ],
+            "forbids": [
+              "stops at the first",
+              "inside the loop it outputs No lockers"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-lockers",
+          "pseudocode": "// LockerUser[1:8] already holds a wristband number, or 0, for each locker\nDECLARE Band : INTEGER\nDECLARE Locker : INTEGER\nDECLARE Matches : INTEGER\nOUTPUT \"Enter wristband number\"\nINPUT Band\nMatches ← 0\nFOR Locker ← 1 TO 8\n    IF LockerUser[Locker] = Band\n      THEN\n        OUTPUT \"Locker \", Locker\n        Matches ← Matches + 1\n    ENDIF\nNEXT Locker\nIF Matches = 0\n  THEN\n    OUTPUT \"No lockers in use\"\nENDIF",
+          "python": "# locker_user already holds a wristband number, or 0, for each locker\nprint(\"Enter wristband number\")\nband = int(input())\nmatches = 0\nfor locker in range(8):\n    if locker_user[locker] == band:\n        print(f\"Locker {locker + 1}\")\n        matches = matches + 1\nif matches == 0:\n    print(\"No lockers in use\")",
+          "caption": "Answer to the example above. The Python list index runs from 0 to 7, so it prints `locker + 1`."
+        },
+        {
+          "type": "check",
+          "id": "check-lockers-output",
+          "prompt": "`LockerUser` holds 0, 306, 214, 0, 306, 159, 0 and 723 for lockers 1 to 8. The swimmer types 306 into the answer above. Which shows everything it outputs?",
+          "hint": "Work through the loop one locker at a time, writing each output as it happens.",
+          "options": [
+            {
+              "text": "Enter wristband number Locker 2 Locker 5",
+              "correct": true
+            },
+            {
+              "text": "Enter wristband number Locker 2",
+              "correct": false
+            },
+            {
+              "text": "Enter wristband number Locker 5",
+              "correct": false
+            },
+            {
+              "text": "Enter wristband number Locker 2 Locker 5 No lockers in use",
+              "correct": false
+            }
+          ],
+          "explain": "The FOR loop checks all 8 lockers, so both matches, 2 and 5, are output. `Matches` ends at 2, so the message after the loop isn't output. Locker 2 alone stops at the first match; Locker 5 alone keeps only the last match, as a search that stores one position does.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-lockers",
+            "input": "306",
+            "setup": "DECLARE LockerUser : ARRAY[1:8] OF INTEGER\nLockerUser[1] ← 0\nLockerUser[2] ← 306\nLockerUser[3] ← 214\nLockerUser[4] ← 0\nLockerUser[5] ← 306\nLockerUser[6] ← 159\nLockerUser[7] ← 0\nLockerUser[8] ← 723",
+            "pythonSetup": "locker_user = [0, 306, 214, 0, 306, 159, 0, 723]"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A common slip puts the not-found message in an ELSE inside the loop. This version of the locker search has that error."
+        },
+        {
+          "type": "code",
+          "id": "code-lockers-bug",
+          "numbered": true,
+          "pseudocode": "DECLARE Band : INTEGER\nDECLARE Locker : INTEGER\nOUTPUT \"Enter wristband number\"\nINPUT Band\nFOR Locker ← 1 TO 8\n    IF LockerUser[Locker] = Band\n      THEN\n        OUTPUT \"Locker \", Locker\n      ELSE\n        OUTPUT \"No lockers in use\"\n    ENDIF\nNEXT Locker",
+          "caption": "A locker search with an error. The line numbers are not part of the code."
+        },
+        {
+          "type": "check",
+          "id": "check-lockers-bug",
+          "prompt": "Using the same lockers, the swimmer types 214 into the version above. How many times does it output No lockers in use?",
+          "hint": "Go through the lockers one at a time and decide which branch of the IF runs for each.",
+          "options": [
+            {
+              "text": "7 times",
+              "correct": true
+            },
+            {
+              "text": "8 times",
+              "correct": false
+            },
+            {
+              "text": "once",
+              "correct": false
+            },
+            {
+              "text": "never",
+              "correct": false
+            }
+          ],
+          "explain": "214 matches only locker 3, so the OUTPUT under ELSE, on line 10, runs for the other 7 lockers. \"Never\" assumes the message only appears when nothing matches; that is true only once the message is moved after the loop, behind a test such as `Matches = 0`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "7 times"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bubble-sort",
+      "heading": "Bubble sort",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A PE teacher lines a team up by height, but only lets two students swap if they stand next to each other. Walking along the line and swapping any neighbours in the wrong order, again and again, ends with everyone in order. That is the idea of a [[bubble-sort|bubble sort]]."
+        },
+        {
+          "type": "definition",
+          "term": "bubble sort",
+          "statement": "A standard method of solution that sorts a list by making passes through it. Each pass works along the part of the list not yet sorted (the whole list on the first pass), comparing each pair of adjacent items and swapping them if they are in the wrong order. Passes repeat until a pass makes no swaps, or until one fewer pass than the number of items has been made.",
+          "plain": "Keep walking along the list swapping neighbours that are out of order, until nothing needs swapping."
+        },
+        {
+          "type": "text",
+          "text": "One pass into ascending order compares items 1 and 2 and swaps them if the first is larger, then items 2 and 3, and so on to the last pair. Five items make four pairs, so a pass over them makes four comparisons."
+        },
+        {
+          "type": "figure",
+          "id": "7-6-bubble-pass",
+          "alt": "Five rows of five cells show one pass of a bubble sort into ascending order. Row 1, labelled start, has the positions 1 to 5 written above its cells and holds 34, 19, 52, 27, 45. Row 2, labelled 1 and 2: swap, holds 19, 34, 52, 27, 45, with the first two cells highlighted. Row 3, labelled 2 and 3: no swap, holds 19, 34, 52, 27, 45, with cells 2 and 3 highlighted. Row 4, labelled 3 and 4: swap, holds 19, 34, 27, 52, 45, with cells 3 and 4 highlighted. Row 5, labelled 4 and 5: swap, holds 19, 34, 27, 45, 52, with cells 4 and 5 highlighted. The largest value, 52, has moved to the last cell.",
+          "caption": "One pass of a bubble sort into ascending order. Each row compares the two highlighted cells, and 52 is carried to the end."
+        },
+        {
+          "type": "text",
+          "text": "Once a pass reaches the largest value, it wins every comparison and is carried to the end. So after pass 1 the largest item is in its final place, after pass 2 the second largest, and so on. Each pass can check one pair fewer, and n items need at most n − 1 passes."
+        },
+        {
+          "type": "text",
+          "text": "A swap needs a third variable. `Temp ← Height[Index]` keeps a copy of the first value, so it isn't lost when `Height[Index] ← Height[Index + 1]` overwrites it."
+        },
+        {
+          "type": "text",
+          "text": "A design class builds five paper towers, measures them in centimetres and stores the heights in `Height[1:5]`. This bubble sort puts them in ascending order. `Top` is the position of the last item still to be sorted, and the flag `Swapped` records whether a pass made any swap."
+        },
+        {
+          "type": "code",
+          "id": "code-bubble",
+          "pseudocode": "// Height[1:5] already holds the five heights\nDECLARE Top : INTEGER\nDECLARE Index : INTEGER\nDECLARE Temp : INTEGER\nDECLARE Swapped : BOOLEAN\nTop ← 5\nREPEAT\n    Swapped ← FALSE\n    FOR Index ← 1 TO Top - 1\n        IF Height[Index] > Height[Index + 1]\n          THEN\n            Temp ← Height[Index]\n            Height[Index] ← Height[Index + 1]\n            Height[Index + 1] ← Temp\n            Swapped ← TRUE\n        ENDIF\n    NEXT Index\n    Top ← Top - 1\nUNTIL Swapped = FALSE OR Top = 1",
+          "python": "# height already holds the five heights\ntop = 5\nwhile True:\n    swapped = False\n    for index in range(top - 1):\n        if height[index] > height[index + 1]:\n            temp = height[index]\n            height[index] = height[index + 1]\n            height[index + 1] = temp\n            swapped = True\n    top = top - 1\n    if not swapped or top == 1:\n        break",
+          "caption": "A bubble sort into ascending order that stops after a pass with no swaps. In Python, `range(top - 1)` gives the indexes 0 to `top - 2`, the same pairs counted from 0."
+        },
+        {
+          "type": "text",
+          "text": "The FOR loop is one pass. It ends at `Top - 1` because each element is compared with the one after it: going to `Top` would compare the last item with a position past it. The [[post-condition-loop|REPEAT loop]] makes passes until one makes no swaps or only one item is left to sort."
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 may also give a search or a sort as a [[flowchart|flowchart]]. Trace it the same way: one comparison at a time, writing each swap as it happens."
+        },
+        {
+          "type": "example",
+          "id": "ex-passes-height",
+          "question": "`Height` holds 63, 41, 88, 57 and 70 when the algorithm above starts. Give the contents of `Height` after each pass, and state how many passes the algorithm makes. [4]",
+          "steps": [
+            "Pass 1 (Top is 5) compares four pairs. 63 > 41: swap. 63 and 88: no swap. 88 > 57: swap. 88 > 70: swap. Height is now 41, 63, 57, 70, 88, with 88 in its final place.",
+            "Pass 2 (Top is 4) compares three pairs. 41 and 63: no swap. 63 > 57: swap. 63 and 70: no swap. Height is now 41, 57, 63, 70, 88.",
+            "The list is in order, but Swapped is TRUE, so the sort can't know that yet and makes another pass.",
+            "Pass 3 (Top is 3) compares 41 with 57 and 57 with 63: no swaps. Swapped stays FALSE, so the UNTIL condition is TRUE and the sort stops."
+          ],
+          "answer": "After pass 1, Height holds 41, 63, 57, 70, 88. After pass 2 it holds 41, 57, 63, 70, 88, and pass 3 leaves it unchanged. The algorithm makes 3 passes: the third makes no swaps, so it stops.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pass 1: 41, 63, 57, 70, 88; pass 2: 41, 57, 63, 70, 88; pass 3 no swaps; 3 passes",
+            "requires": [
+              [
+                "41, 63, 57, 70, 88"
+              ],
+              [
+                "41, 57, 63, 70, 88"
+              ],
+              [
+                "3 passes"
+              ],
+              [
+                "no swaps"
+              ]
+            ],
+            "forbids": [
+              "4 passes",
+              "2 passes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-top-early",
+          "prompt": "This time `Height` holds 20, 26, 31, 29, 35 when the bubble sort above starts. What value does `Top` hold when the sort stops?",
+          "hint": "Trace one pass at a time, writing down Top and Swapped at the end of each pass.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "Pass 1 swaps 31 and 29, so Swapped is TRUE and Top becomes 4. Pass 2 makes no swaps and Top becomes 3, so the UNTIL condition is TRUE. 4 stops after the first pass, before a pass with no swaps has shown the list is in order; 1 ignores the flag and makes every possible pass.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bubble",
+            "setup": "DECLARE Height : ARRAY[1:5] OF INTEGER\nHeight[1] ← 20\nHeight[2] ← 26\nHeight[3] ← 31\nHeight[4] ← 29\nHeight[5] ← 35",
+            "pythonSetup": "height = [20, 26, 31, 29, 35]",
+            "pseudocode": "OUTPUT Top",
+            "python": "print(top)"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Find and correct the error. Paper 2 prints a faulty algorithm with line numbers and asks which line is wrong and what it should be. A student typed the tower sort again and made one error."
+        },
+        {
+          "type": "code",
+          "id": "code-bubble-bug",
+          "numbered": true,
+          "pseudocode": "Top ← 5\nREPEAT\n    Swapped ← FALSE\n    FOR Index ← 1 TO Top - 1\n        IF Height[Index] > Height[Index + 1]\n          THEN\n            Temp ← Height[Index]\n            Height[Index] ← Height[Index + 1]\n            Height[Index + 1] ← Temp\n            Swapped ← TRUE\n        ENDIF\n    NEXT Index\n    Top ← Top - 1\nUNTIL Swapped = TRUE OR Top = 1",
+          "caption": "A bubble sort with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "check",
+          "id": "check-bubble-bug-line",
+          "prompt": "`Height` holds 40, 25, 33, 18, 52 when the version above starts. It stops with `Height` holding 25, 33, 18, 40, 52, which is not in order. Which line has the error, and what is the correction?",
+          "hint": "Trace the faulty code on this data, then compare where it stops with where a correct bubble sort would stop.",
+          "options": [
+            {
+              "text": "line 14: Swapped = TRUE should be Swapped = FALSE",
+              "correct": true
+            },
+            {
+              "text": "line 3: Swapped ← FALSE should be Swapped ← TRUE",
+              "correct": false
+            },
+            {
+              "text": "line 4: TO Top - 1 should be TO Top",
+              "correct": false
+            },
+            {
+              "text": "line 5: the > in the IF should be <",
+              "correct": false
+            }
+          ],
+          "explain": "Pass 1 makes three swaps and carries 40 to position 4, so Swapped is TRUE and line 14 ends the sort after one pass. It must stop after a pass with no swaps, which is `Swapped = FALSE`, giving the sort above. Starting the flag TRUE on line 3 still stops after one pass; `<` sorts into descending order; going to `Top` reads `Height[6]`, past the end.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 14: Swapped = TRUE should be Swapped = FALSE"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-desc-first-pass",
+          "prompt": "A student changes `>` to `<` in the IF line of the bubble sort above, to sort into descending order. `Height` holds 35, 72, 50, 81, 44. What does `Height` hold after the first pass?",
+          "hint": "Compare each adjacent pair in turn, from the left, using the new condition.",
+          "options": [
+            {
+              "text": "Height: 72, 50, 81, 44, 35",
+              "correct": true
+            },
+            {
+              "text": "Height: 35, 50, 72, 44, 81",
+              "correct": false
+            },
+            {
+              "text": "Height: 81, 72, 50, 44, 35",
+              "correct": false
+            },
+            {
+              "text": "Height: 72, 35, 50, 81, 44",
+              "correct": false
+            }
+          ],
+          "explain": "With `<`, a pair swaps when the first value is smaller, so 35 is carried past 72, 50, 81 and 44 to the end. 35, 50, 72, 44, 81 is the ascending pass that `>` gives. One pass can't finish the sort: 81 moves only one place to the left.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Height: 72, 50, 81, 44, 35"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Parallel arrays. Exam data often sits in two arrays that share an index, such as names in one and scores in the other. When the sort swaps two elements of one array, it must swap the same two elements of the other, or the names no longer match their scores."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-cakes",
+          "question": "A bakery stores the names of its 4 cakes in `CakeName[1:4]` and the number of each sold today in `Sold[1:4]`; the same index refers to the same cake. Write an algorithm in pseudocode that uses a bubble sort to put both arrays into descending order of the number sold, then outputs each cake's name and number sold. [6]",
+          "steps": [
+            "Outer loop: REPEAT … UNTIL, with `Swapped ← FALSE` at the start of each pass. (1 mark)",
+            "Inner loop: `FOR Index ← 1 TO Top - 1`, so `Sold[Index + 1]` never goes past the last item still to be sorted. (1 mark)",
+            "Compare with `<`: `IF Sold[Index] < Sold[Index + 1]` swaps when the smaller number comes first, so larger numbers move to the front. (1 mark)",
+            "Swap the two numbers through `TempSold`, and set `Swapped ← TRUE`. (1 mark)",
+            "In the same IF, swap the two names through `TempName`, so each name stays with its number. (1 mark)",
+            "Take 1 from `Top` after each pass and stop with `UNTIL Swapped = FALSE OR Top = 1`. Then a FOR loop outputs each name with its number. (1 mark)"
+          ],
+          "answer": "The algorithm repeats passes, setting Swapped to FALSE at the start of each one. An inner FOR loop runs from 1 to Top - 1 and tests `Sold[Index] < Sold[Index + 1]`. When that is TRUE it swaps the two numbers through `TempSold` and the two names through `TempName`, and sets Swapped to TRUE. Top goes down by 1 after each pass, and the sort stops when a pass makes no swaps or Top is 1. A FOR loop then outputs each name with its number sold. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "outer REPEAT with Swapped reset; inner FOR to Top - 1; compare with <; swap Sold through TempSold and CakeName through TempName; stop after a pass with no swaps; output each name and number",
+            "requires": [
+              [
+                "Swapped to FALSE"
+              ],
+              [
+                "Top - 1"
+              ],
+              [
+                "Sold[Index] < Sold[Index + 1]"
+              ],
+              [
+                "TempSold"
+              ],
+              [
+                "TempName"
+              ],
+              [
+                "no swaps"
+              ],
+              [
+                "outputs each name"
+              ]
+            ],
+            "forbids": [
+              "Sold[Index] > Sold[Index + 1]"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-cakes",
+          "pseudocode": "// CakeName[1:4] and Sold[1:4] already hold the data\nDECLARE Top : INTEGER\nDECLARE Index : INTEGER\nDECLARE TempSold : INTEGER\nDECLARE TempName : STRING\nDECLARE Swapped : BOOLEAN\nTop ← 4\nREPEAT\n    Swapped ← FALSE\n    FOR Index ← 1 TO Top - 1\n        IF Sold[Index] < Sold[Index + 1]\n          THEN\n            TempSold ← Sold[Index]\n            Sold[Index] ← Sold[Index + 1]\n            Sold[Index + 1] ← TempSold\n            TempName ← CakeName[Index]\n            CakeName[Index] ← CakeName[Index + 1]\n            CakeName[Index + 1] ← TempName\n            Swapped ← TRUE\n        ENDIF\n    NEXT Index\n    Top ← Top - 1\nUNTIL Swapped = FALSE OR Top = 1\nFOR Index ← 1 TO 4\n    OUTPUT CakeName[Index], \" \", Sold[Index]\nNEXT Index",
+          "python": "# cake_name and sold already hold the data\ntop = 4\nwhile True:\n    swapped = False\n    for index in range(top - 1):\n        if sold[index] < sold[index + 1]:\n            temp_sold = sold[index]\n            sold[index] = sold[index + 1]\n            sold[index + 1] = temp_sold\n            temp_name = cake_name[index]\n            cake_name[index] = cake_name[index + 1]\n            cake_name[index + 1] = temp_name\n            swapped = True\n    top = top - 1\n    if not swapped or top == 1:\n        break\nfor index in range(4):\n    print(f\"{cake_name[index]} {sold[index]}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-cakes-output",
+          "prompt": "`CakeName` holds \"Plum\", \"Date\", \"Fig\", \"Lime\" and `Sold` holds 12, 20, 12, 20. What does the answer above output?",
+          "hint": "Trace the passes, swapping both arrays together, and test each pair with the condition exactly as written.",
+          "options": [
+            {
+              "text": "Date 20 Lime 20 Plum 12 Fig 12",
+              "correct": true
+            },
+            {
+              "text": "Lime 20 Date 20 Fig 12 Plum 12",
+              "correct": false
+            },
+            {
+              "text": "Plum 20 Date 20 Fig 12 Lime 12",
+              "correct": false
+            },
+            {
+              "text": "Plum 12 Fig 12 Date 20 Lime 20",
+              "correct": false
+            }
+          ],
+          "explain": "`12 < 20` is TRUE, so Date moves in front of Plum, then Lime in front of Fig, then Lime in front of Plum. `20 < 20` is FALSE, so equal numbers keep their order. Plum 20 … swaps only `Sold`, so the names no longer match; Plum 12 Fig 12 … is the ascending order that `>` gives.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-cakes",
+            "setup": "DECLARE CakeName : ARRAY[1:4] OF STRING\nDECLARE Sold : ARRAY[1:4] OF INTEGER\nCakeName[1] ← \"Plum\"\nCakeName[2] ← \"Date\"\nCakeName[3] ← \"Fig\"\nCakeName[4] ← \"Lime\"\nSold[1] ← 12\nSold[2] ← 20\nSold[3] ← 12\nSold[4] ← 20",
+            "pythonSetup": "cake_name = [\"Plum\", \"Date\", \"Fig\", \"Lime\"]\nsold = [12, 20, 12, 20]"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swap-temp",
+          "prompt": "A student writes the swap without a temporary variable: `Sold[Index] ← Sold[Index + 1]`, then `Sold[Index + 1] ← Sold[Index]`. `Index` is 2, `Sold[2]` holds 14 and `Sold[3]` holds 31. What do they hold after these two lines?",
+          "hint": "Run the two assignments in order, writing down both elements after each one.",
+          "options": [
+            {
+              "text": "both hold 31",
+              "correct": true
+            },
+            {
+              "text": "both hold 14",
+              "correct": false
+            },
+            {
+              "text": "Sold[2] holds 31 and Sold[3] holds 14",
+              "correct": false
+            },
+            {
+              "text": "Sold[2] holds 14 and Sold[3] holds 31",
+              "correct": false
+            }
+          ],
+          "explain": "The first line copies 31 into `Sold[2]`, and the 14 is lost. The second line copies that 31 back into `Sold[3]`. 31 and 14 is the swap the student wanted, which needs the 14 kept in a temporary variable first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "both hold 31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Linear search: check each item in turn, from the first, stopping at a match or after the last item. The list doesn't need to be sorted. To find every match, check every item."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Bubble sort: each pass works along the unsorted part of the list (all of it on the first pass), comparing each pair of adjacent items and swapping any pair in the wrong order, so after the first pass the largest item (ascending) or smallest (descending) is at the end. Stop after a pass with no swaps, or after n − 1 passes for n items."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ascending order swaps when `List[Index] > List[Index + 1]`; descending order swaps when `List[Index] < List[Index + 1]`. The inner loop runs from 1 to one less than the last position still to be sorted."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Swap through a temporary variable: `Temp ← List[Index]`, `List[Index] ← List[Index + 1]`, `List[Index + 1] ← Temp`. With parallel arrays, swap the same two positions in every array."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Output a not-found message once, after the search loop, using a flag or a count of matches; never in an ELSE inside the loop."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Putting the not-found OUTPUT in an ELSE inside the search loop. It then prints for every element that doesn't match. Set a flag or count matches inside the loop, and output the message once, after it.",
+    "Swapping without a temporary variable. After `List[Index] ← List[Index + 1]` the first value is gone, so both elements end up equal. Copy it into `Temp` first.",
+    "Keeping `>` from an ascending sort when the question asks for descending order. `>` moves larger values to the end; for descending order, compare with `<`.",
+    "Sorting one of two parallel arrays. If only the numbers are swapped, the names no longer match them. Swap both arrays inside the same IF.",
+    "Running the inner loop up to the last position. `List[Index + 1]` is then past the end of the array. End the inner loop one position earlier, at `Top - 1`."
+  ],
+  "examTips": [
+    "\"Describe\" a linear search or a bubble sort on Paper 2: give its steps in order, such as \"compares each pair of adjacent items\", \"swaps them if they are in the wrong order\", \"repeats until a pass makes no swaps\".",
+    "When Paper 2 asks you to write a bubble sort, include every part: an outer loop, an inner loop over adjacent pairs, the comparison, a swap through a temporary variable and a condition that stops the sort. Each part is a separate feature of a full answer.",
+    "Several recent scenario questions on Paper 2 ask you to sort parallel arrays or search an array. Use the array names the question gives, and swap every array at the same index."
+  ],
+  "readingMinutes": 30
+}

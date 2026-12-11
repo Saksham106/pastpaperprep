@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.2.2",
+  "slug": "representing-sound-and-images",
+  "title": "Representing sound and images",
+  "level": "0478",
+  "topic": 1,
+  "summary": "A computer stores only [[binary|binary]], so sound and pictures must be turned into numbers. Sound is [[sampling|sampled]]: its height is measured many times a second and each measurement is stored in binary. An image is split into [[pixel|pixels]], and each pixel's colour is stored as a binary code. Paper 1 asks you to explain both, and to say how the settings change quality and file size.",
+  "goals": [
+    {
+      "text": "Explain how and why a sound wave is sampled and stored as binary.",
+      "bullets": [
+        "1.2.2-1"
+      ]
+    },
+    {
+      "text": "State what [[sample-rate|sample rate]] and [[sample-resolution|sample resolution]] mean, and work out how many amplitude levels a sample resolution gives.",
+      "bullets": [
+        "1.2.2-1"
+      ]
+    },
+    {
+      "text": "Explain how an image is stored as binary using pixels, and state what [[image-resolution|image resolution]] and [[colour-depth|colour depth]] mean.",
+      "bullets": [
+        "1.2.2-2"
+      ]
+    },
+    {
+      "text": "Describe how sample rate, sample resolution, image resolution and colour depth affect quality and file size.",
+      "bullets": [
+        "1.2.2-1",
+        "1.2.2-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "sample rate and sample resolution",
+    "how sound is stored in binary",
+    "colour depth",
+    "pixels and image resolution",
+    "bit depth",
+    "sampling sound"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-denary-6",
+      "prompt": "Write the denary number 6 as a three-digit binary number.",
+      "hint": "Write the place values 4, 2 and 1 above three boxes, then put a 1 or a 0 in each box.",
+      "options": [
+        {
+          "text": "$110_2$",
+          "correct": true
+        },
+        {
+          "text": "$011_2$",
+          "correct": false
+        },
+        {
+          "text": "$101_2$",
+          "correct": false
+        }
+      ],
+      "explain": "$6 = 4 + 2$, so the [[bit|bits]] are 1, 1, 0. Writing the bits in reverse gives $011$, which is 3. $101$ is 5. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "4 + 2",
+        "base": 2,
+        "bits": 3
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-bits-in-bytes",
+      "prompt": "How many bits are there in 5 bytes?",
+      "hint": "Use the number of bits in one byte.",
+      "answer": {
+        "value": 40,
+        "tolerance": 0
+      },
+      "explain": "One byte is 8 bits, so 5 bytes are $5 \\times 8 = 40$ bits. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "5*8",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sound",
+      "heading": "Representing sound",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You speak into a phone to send a voice note. Your voice is a sound wave: the air pressure rises and falls smoothly, with no jumps."
+        },
+        {
+          "type": "text",
+          "text": "A sound wave is [[analogue-data|analogue data]]: its value changes continuously. A computer can only store and process [[digital-data|digital data]], made of separate values in [[binary|binary]]. So the wave has to be converted, by [[sampling|sampling]], before it can be stored."
+        },
+        {
+          "type": "definition",
+          "term": "sampling",
+          "statement": "Measuring the amplitude (height) of a sound wave at set time intervals, and storing each measurement, called a sample, as a binary number.",
+          "plain": "Taking lots of quick snapshots of the wave's height and writing each one down in binary."
+        },
+        {
+          "type": "text",
+          "text": "The recorder measures the wave's height, then measures again a moment later, and so on. Each measurement is rounded to the nearest level the [[bit|bits]] allow. The binary values are stored in order, so the wave can be rebuilt when it is played back."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-2-sound-samples",
+          "alt": "A bar chart of eight sound samples taken one after another at equal time intervals. Each bar's height is the amplitude level measured at that moment, and the bar shows the 3-bit binary code stored for it. From left to right the levels are 4, 6, 7, 6, 3, 2, 1 and 2, stored as 100, 110, 111, 110, 011, 010, 001 and 010. A box along the bottom reads: time, samples taken at equal time intervals, with an arrow pointing right. A box on the left reads: amplitude level, with an arrow pointing up.",
+          "caption": "Eight samples of a sound wave, each stored with 3 bits. 3 bits allow 8 amplitude levels, 0 (000) to 7 (111)."
+        },
+        {
+          "type": "text",
+          "text": "Two settings decide how the sound is stored: how often it is sampled, and how many bits each sample gets."
+        },
+        {
+          "type": "definition",
+          "term": "sample rate",
+          "statement": "The number of samples taken in one second, measured in hertz (Hz).",
+          "plain": "How many snapshots of the wave are taken each second."
+        },
+        {
+          "type": "definition",
+          "term": "sample resolution",
+          "statement": "The number of bits that store each sample.",
+          "plain": "How many bits each snapshot gets, which sets how finely its height can be recorded."
+        },
+        {
+          "type": "text",
+          "text": "With $n$ bits there are $2^n$ different patterns, so a [[sample-resolution|sample resolution]] of $n$ bits gives $2^n$ amplitude levels. The figure uses 3 bits, so it has $2^3 = 8$ levels."
+        },
+        {
+          "type": "example",
+          "id": "ex-levels-5-bit",
+          "question": "A recording app uses a sample resolution of 5 bits. How many different amplitude levels can each sample store? [1]",
+          "steps": [
+            "Each bit has 2 values, and each extra bit doubles the number of patterns.",
+            "5 bits give $2 \\times 2 \\times 2 \\times 2 \\times 2$ patterns, from $00000$ to $11111$."
+          ],
+          "answer": "$2^5 = 32$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "2**5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-levels-needed",
+          "prompt": "A sound engineer needs every sample to be able to take at least 100 different amplitude levels. What is the smallest sample resolution that allows this?",
+          "hint": "Work out how many levels each number of bits gives, doubling as you add a bit.",
+          "options": [
+            {
+              "text": "7 bits",
+              "correct": true
+            },
+            {
+              "text": "6 bits",
+              "correct": false
+            },
+            {
+              "text": "100 bits",
+              "correct": false
+            },
+            {
+              "text": "128 bits",
+              "correct": false
+            }
+          ],
+          "explain": "6 bits give $2^6 = 64$ levels, which is too few. 7 bits give $2^7 = 128$ levels, which is enough. 100 bits treats the resolution as the number of levels. 128 is the number of levels that 7 bits give, not a number of bits.",
+          "verify": {
+            "kind": "choice",
+            "truth": "7 bits"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-birdsong",
+          "question": "A ranger records birdsong on a handheld digital recorder. Explain how the analogue sound is converted to digital data. [4]",
+          "steps": [
+            "The amplitude (height) of the sound wave is measured at set time intervals.",
+            "The number of samples taken each second is the sample rate.",
+            "Each sample is converted to a binary number, using the number of bits set by the sample resolution.",
+            "The binary values are stored in sequence."
+          ],
+          "answer": "The sound wave is sampled: its amplitude (height) is measured at set time intervals. The number of samples taken each second is the sample rate. Each sample is converted to a binary number, with the number of bits set by the sample resolution. The binary values of the samples are stored in sequence.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "amplitude measured at set time intervals; sample rate is samples per second; each sample converted to binary using the sample resolution's bits; stored in sequence",
+            "requires": [
+              "amplitude",
+              [
+                "set time intervals",
+                "regular intervals"
+              ],
+              "sample rate",
+              "binary number",
+              "sample resolution",
+              [
+                "in sequence",
+                "in order"
+              ]
+            ],
+            "forbids": [
+              "sample rate is the number of bits",
+              "sample resolution is the number of samples"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sample-rate",
+          "prompt": "A bat detector takes 64,000 samples of a bat's call in 0.25 seconds. What is its sample rate? Give your answer in hertz (samples per second) as a whole number.",
+          "hint": "Scale the number of samples up to one whole second.",
+          "answer": {
+            "value": 256000,
+            "tolerance": 0
+          },
+          "explain": "One second is four lots of 0.25 seconds, so the detector takes $64\\,000 \\times 4 = 256\\,000$ samples per second: 256,000 Hz. 64,000 is the number of samples in a quarter of a second, not per second. Multiplying by 0.25 instead of dividing gives 16,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "64000/0.25",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "heading": "Representing images",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Zoom far into a photo in an image editor and it breaks up into tiny squares, each a single colour. Those squares are how the computer stores the picture."
+        },
+        {
+          "type": "definition",
+          "term": "pixel",
+          "statement": "The smallest part of a digital image (short for picture element). Each pixel is a single colour, stored as a binary code.",
+          "plain": "One tiny square of colour in a picture."
+        },
+        {
+          "type": "text",
+          "text": "The computer splits the image into a grid of [[pixel|pixels]] and gives each pixel's colour a binary code. In a black-and-white image one bit per pixel is enough, for example 1 for black and 0 for white. The codes are stored in order, row by row."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-2-pixel-arrow",
+          "alt": "A grid of 48 pixels, 8 pixels wide and 6 pixels high, labelled row 1 to row 6 down the left side. Each pixel holds one bit: 1 marks a black pixel and is drawn shaded, and 0 marks a white pixel and is drawn unshaded. The rows read: row 1, 00011000; row 2, 00111100; row 3, 01111110; row 4, 00011000; row 5, 00011000; row 6, 00011000. The shaded pixels make an arrow pointing up.",
+          "caption": "A black-and-white image of an arrow, 8 pixels wide and 6 pixels high. Each pixel is stored as one bit."
+        },
+        {
+          "type": "definition",
+          "term": "image resolution",
+          "statement": "The number of pixels in an image, often given as its width × height in pixels.",
+          "plain": "How many pixels make up the picture."
+        },
+        {
+          "type": "text",
+          "text": "The arrow has an [[image-resolution|image resolution]] of 8 × 6, so it has $8 \\times 6 = 48$ pixels. With one bit per pixel, its pixel data is 48 bits."
+        },
+        {
+          "type": "definition",
+          "term": "colour depth",
+          "statement": "The number of bits that store the colour of each pixel.",
+          "plain": "How many bits each pixel gets for its colour."
+        },
+        {
+          "type": "text",
+          "text": "A [[colour-depth|colour depth]] of $n$ bits gives $2^n$ possible colours. The arrow uses 1 bit, so it has $2^1 = 2$ colours. A colour depth of 8 bits gives $2^8 = 256$ colours."
+        },
+        {
+          "type": "text",
+          "text": "The pixel codes alone are just a long run of bits. The file also stores [[metadata|metadata]]: data about the image, such as its width, height and colour depth, and sometimes the date and time it was taken. The computer uses it to split the bits into pixels and rows and rebuild the picture."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-map-scan",
+          "question": "A museum scans an old printed map so it can be stored on a computer. Explain how the scanned image is represented as binary. [3]",
+          "steps": [
+            "The image is divided into a grid of pixels.",
+            "Each pixel is a single colour.",
+            "Each pixel's colour is converted to a binary code, and the codes are stored in order."
+          ],
+          "answer": "The scanned image is divided into a grid of pixels. Each pixel is a single colour. Each pixel's colour is converted to a binary code, with as many bits as the colour depth, and the codes are stored in order.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "divided into a grid of pixels; each pixel one colour; each colour given a binary code, stored in order",
+            "requires": [
+              "grid of pixels",
+              [
+                "single colour",
+                "one colour"
+              ],
+              "binary code"
+            ],
+            "forbids": [
+              "colour depth is the number of colours"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-icon-bits",
+          "prompt": "An app icon is 24 pixels wide and 10 pixels high. It uses exactly 30 different colours, with the smallest colour depth that allows this. How many bits does its pixel data take? Give a whole number.",
+          "hint": "Find the colour depth first, then count the pixels.",
+          "answer": {
+            "value": 1200,
+            "tolerance": 0
+          },
+          "explain": "4 bits give only 16 colours, so the colour depth is 5 bits ($2^5 = 32$). The icon has $24 \\times 10 = 240$ pixels, so $240 \\times 5 = 1200$ bits. Using 4 bits gives 960. Using 30 as the colour depth gives 7200: 30 is the number of colours, not bits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "24*10*ceiling(log(30, 2))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-metadata",
+          "prompt": "A program opens an image file. It knows each pixel uses 8 bits, but the pixel data is one long run of bits with no sign of where one row of pixels ends and the next begins. Which item of metadata lets it rebuild the rows?",
+          "hint": "Decide what the program is missing, then which item supplies it.",
+          "options": [
+            {
+              "text": "the width of the image in pixels",
+              "correct": true
+            },
+            {
+              "text": "the colour depth of the image",
+              "correct": false
+            },
+            {
+              "text": "the total number of pixels",
+              "correct": false
+            },
+            {
+              "text": "the date and time it was taken",
+              "correct": false
+            }
+          ],
+          "explain": "The width says how many pixels make one row, so the program counts that many pixels, then starts a new row. The colour depth is metadata too, but the program already knows each pixel is 8 bits. The total number of pixels doesn't say how they split into rows. The date and time don't affect how the image is drawn.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the width of the image in pixels"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality-size",
+      "heading": "Quality and file size",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone camera lets you pick a smaller photo size to save space, and a voice recorder may offer a \"high quality\" setting that fills the storage faster. Both trade quality against file size."
+        },
+        {
+          "type": "text",
+          "text": "Sound. A higher [[sample-rate|sample rate]] leaves shorter gaps between samples, so more of the wave's changes are captured and the recording is more accurate. A higher sample resolution gives more amplitude levels, so each sample is closer to the wave's true height. Either way, more bits are stored, so the file is larger."
+        },
+        {
+          "type": "text",
+          "text": "Images. A higher image resolution means more pixels, so the image shows more detail and looks less blocky when enlarged. A greater colour depth gives more possible colours, so shades are shown more accurately. Either way, more bits are stored, so the file is larger."
+        },
+        {
+          "type": "text",
+          "text": "The size of the data is the product of the settings: sample rate × sample resolution × length in seconds for sound, and width × height × colour depth for an image. So, with the other settings unchanged, doubling one setting doubles the data. The full calculations, in KiB and MiB, are in {{lesson:1.3.1}}. These sizes count only the samples or pixels, not the metadata."
+        },
+        {
+          "type": "example",
+          "id": "ex-memo-size",
+          "question": "A voice memo app stores recordings without compression. A memo recorded at a sample rate of 32,000 Hz with a sample resolution of 16 bits has 10 MiB of sound data. The same memo is recorded again at 8,000 Hz with 8 bits. Work out the size of the new sound data in MiB. [2]",
+          "steps": [
+            "The length is the same, so only the two settings change.",
+            "The sample rate falls from 32,000 to 8,000 Hz: a quarter as many samples.",
+            "The sample resolution falls from 16 to 8 bits: half as many bits per sample.",
+            "$10 \\times \\tfrac{1}{4} \\times \\tfrac{1}{2} = 1.25$ MiB."
+          ],
+          "answer": "New size of the sound data in MiB $= 1.25$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "10*Rational(8000, 32000)*Rational(8, 16)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-resolution-reverse",
+          "prompt": "A podcast clip recorded at 22,050 Hz with a sample resolution of 16 bits has 4 MiB of sound data. The same clip is recorded again at 44,100 Hz and has 12 MiB of sound data. What sample resolution, in bits, was used the second time?",
+          "hint": "Work out how much of the growth the new sample rate explains, then what is left.",
+          "answer": {
+            "value": 24,
+            "tolerance": 0
+          },
+          "explain": "Doubling the sample rate alone would give $4 \\times 2 = 8$ MiB. The data is $12 \\div 8 = 1.5$ times bigger again, so the resolution is $16 \\times 1.5 = 24$ bits. Forgetting the sample rate changed gives $16 \\times 3 = 48$ bits.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "16*(Rational(12, 4)/Rational(44100, 22050))",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-precise-same-size",
+          "prompt": "A sleep-tracking app records sound at 48,000 Hz with a sample resolution of 8 bits. The developer wants each sample's height stored more precisely, with no more sound data per second. Which new setting does this?",
+          "hint": "For each option, work out what happens to the bits per sample and to the bits stored each second.",
+          "options": [
+            {
+              "text": "24,000 Hz and 16 bits",
+              "correct": true
+            },
+            {
+              "text": "96,000 Hz and 8 bits",
+              "correct": false
+            },
+            {
+              "text": "48,000 Hz and 16 bits",
+              "correct": false
+            },
+            {
+              "text": "96,000 Hz and 4 bits",
+              "correct": false
+            }
+          ],
+          "explain": "16 bits give $2^{16}$ levels instead of $2^8$, so each height is more precise, and $24\\,000 \\times 16 = 384\\,000$ bits per second, as before ($48\\,000 \\times 8$). 48,000 Hz and 16 bits is also more precise, but doubles the data. At 96,000 Hz, 8 bits is no more precise and 4 bits is less.",
+          "verify": {
+            "kind": "choice",
+            "truth": "24,000 Hz and 16 bits"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-sprite-depth",
+          "question": "A game designer reduces the colour depth of a character drawing from 8 bits to 4 bits. Its resolution stays the same. Explain two effects of this change. [4]",
+          "steps": [
+            "The number of possible colours falls from 256 to 16.",
+            "So the colours and shading are shown less accurately, and the quality drops.",
+            "Each pixel now uses 4 bits instead of 8.",
+            "So the pixel data needs half as many bits, and the file size decreases."
+          ],
+          "answer": "The number of possible colours falls from 256 ($2^8$) to 16 ($2^4$). So the colours and shading are shown less accurately, and the image quality drops. Each pixel is now stored with 4 bits instead of 8. So the pixel data needs half as many bits, and the file size decreases.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "colours fall from 256 to 16 so quality drops; 4 bits per pixel instead of 8 so file size decreases",
+            "requires": [
+              "256",
+              "16",
+              [
+                "less accurately",
+                "quality drops"
+              ],
+              "4 bits instead of 8",
+              [
+                "file size decreases",
+                "smaller file"
+              ]
+            ],
+            "forbids": [
+              "file size increases",
+              "more colours"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-image-halved",
+          "prompt": "A photo has 6 MiB of pixel data. It is resized to half its width and half its height, with the same colour depth. What is the size of the new pixel data?",
+          "hint": "Work out what happens to the number of pixels when both measurements change.",
+          "options": [
+            {
+              "text": "1.5 MiB",
+              "correct": true
+            },
+            {
+              "text": "3 MiB",
+              "correct": false
+            },
+            {
+              "text": "6 MiB",
+              "correct": false
+            }
+          ],
+          "explain": "Half the width and half the height leave $\\tfrac{1}{2} \\times \\tfrac{1}{2} = \\tfrac{1}{4}$ of the pixels, so $6 \\div 4 = 1.5$ MiB. Halving only once gives 3 MiB. 6 MiB assumes only the colour depth sets the size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1.5 MiB"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-blocky",
+          "prompt": "A game shows a logo stored at 64 × 64 pixels with a colour depth of 24 bits. Stretched across a large screen, it looks blocky, with visible squares, but its colours look right. Which change to the stored image would fix the blockiness?",
+          "hint": "Match the problem to the setting that controls it.",
+          "options": [
+            {
+              "text": "increase the image resolution",
+              "correct": true
+            },
+            {
+              "text": "increase the colour depth",
+              "correct": false
+            },
+            {
+              "text": "increase the sample resolution",
+              "correct": false
+            },
+            {
+              "text": "store it with lossless compression",
+              "correct": false
+            }
+          ],
+          "explain": "Blockiness means each pixel is drawn too big, so the logo needs more pixels: a higher resolution. A greater colour depth adds colours, but the colours are already right. Sample resolution is a sound setting. Lossless compression keeps the same pixels, so the logo looks the same.",
+          "verify": {
+            "kind": "choice",
+            "truth": "increase the image resolution"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sound is converted to binary by sampling: the wave's amplitude is measured at set time intervals and each sample is stored as a binary number. Sample rate = samples per second; sample resolution = bits per sample."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An image is stored as a grid of pixels, each pixel's colour a binary code. Image resolution = the number of pixels (width × height); colour depth = bits per pixel."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "$n$ bits give $2^n$ values: a sample resolution of $n$ bits gives $2^n$ amplitude levels, and a colour depth of $n$ bits gives $2^n$ colours."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "With the other settings unchanged, raising the sample rate or sample resolution gives a more accurate recording and a larger file, and raising the image resolution or colour depth gives a better-quality image and a larger file."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Uncompressed data size in bits is the product of the settings (sound: sample rate × sample resolution × length in seconds; image: width × height in pixels × colour depth), so doubling one setting, with the others unchanged, doubles the data."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling colour depth the number of colours. It is the number of bits per pixel: a colour depth of 8 bits gives 256 colours.",
+    "Mixing up sample rate and sample resolution. Rate is how many samples each second; resolution is how many bits each sample has.",
+    "Reading \"16-bit colour depth\" as 16 pixels or a 16-bit file. It means each pixel's colour is stored in 16 bits.",
+    "Writing only \"the image is made of pixels\". Say the image is divided into pixels and each pixel's colour is given a binary code.",
+    "Saying a higher resolution just gives \"better quality\". Say it means more pixels, so more detail, and more bits to store."
+  ],
+  "examTips": [
+    "In a Paper 1 \"Explain how sound is converted\" question, give one point per sentence: amplitude measured, at set time intervals (the sample rate), each sample converted to binary (the sample resolution), stored in sequence.",
+    "When Paper 1 asks for the effect of changing a setting, give both effects with a reason each: quality or accuracy, and file size.",
+    "\"State what is meant by\" colour depth or sample resolution needs the word bits: bits per pixel, bits per sample."
+  ],
+  "readingMinutes": 23
+}

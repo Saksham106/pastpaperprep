@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Convert the denary number to an 8-bit binary number', or 'convert the binary number to denary' (positive whole numbers, up to 16 bits) → write the place values over the bits: 1 on the right, doubling to the left (128 over the eighth bit, 32 768 over the sixteenth); to get binary, go from the left, putting 1 wherever the place value fits into what is left and taking it away, otherwise 0, and give exactly the number of bits asked for, leading 0s included; to get denary, add the place values that sit over a 1; convert the answer back to check it. For 'the largest value' or 'the fewest bits': n bits hold 0 to $2^n - 1$, so find the smallest n whose $2^n - 1$ reaches the value ({{lesson:1.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why a computer can only process data in binary' → give the cause, then the effect: the processor is built from logic gates made of switches with only two states, on and off, which stand for 1 and 0; so every form of data (text, numbers, images, sound, instructions) must be converted to binary before it can be processed. 'Binary is faster' or 'easier' is not a reason ({{lesson:1.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Convert the hexadecimal number to a 12-bit binary number', or 'convert the binary number to hexadecimal' → hex to binary: turn each hex digit into its own 4-bit nibble using the place values 8, 4, 2, 1 (A = 10 up to F = 15), keeping every leading 0, so each hex digit gives exactly 4 bits; binary to hex: split the bits into fours starting from the right, pad a short leftmost group with 0s on its left, and write each group as one digit, 10 to 15 as A to F, never as a two-digit number ({{lesson:1.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Convert the hexadecimal number to denary', or 'convert the denary number to hexadecimal' (positive whole numbers) → hex to denary: the place values from the right are 1, 16, 256 and 4096; multiply each digit's value (A to F as 10 to 15) by its place value and add; denary to hex: divide by 16 and note the remainder, keep dividing the whole-number answer by 16 until it is 0, then write the remainders from the last one to the first, each as one digit 0 to F; or convert to binary and group the bits in fours; check by multiplying the answer back out ({{lesson:1.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give one benefit of hexadecimal' or 'explain why hexadecimal is used' instead of binary → link the points in a chain: one hex digit stands for 4 bits, so the value is a quarter of the length; a shorter value is easier for people to read, remember and type, so fewer mistakes are made when it is copied or checked; it also converts to and from binary more simply than denary does. Never say hex uses less memory: the computer stores the same bits either way. For 'identify a use': error codes, MAC addresses, IPv6 addresses, HTML colour codes, and memory addresses and dumps when debugging ({{lesson:1.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Add the two 8-bit binary numbers' and 'show your working' → line the numbers up and start at the right-hand column; count the 1s in each column, carry included: none writes 0, one writes 1, two write 0 and carry 1, three write 1 and carry 1; put each carry above the next column before you add that column; if a 1 is carried out of the leftmost column, write it as a ninth bit and say it is the overflow; check by converting both numbers and the answer to denary ({{lesson:1.1.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why an overflow error occurs', or 'give the value the register holds' after one → compare the result with the register's limit: n bits storing numbers with no sign hold at most $2^n - 1$ (255 for 8 bits, 65 535 for 16); say the result is above that limit, so it needs one more bit than the register has, and that bit is lost; when two positive n-bit numbers are added, the register keeps the right-hand n bits, which is the true sum minus $2^n$ (minus 256 for 8 bits). A result of all 1s still fits ({{lesson:1.1.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Perform a logical left (or right) shift of n places' on a positive 8-bit integer and 'state the effect' → move every bit n places that way; the n bits pushed past that end are lost and n 0s fill the empty places at the other end, so the answer still has all 8 bits; the effect, as long as only 0s are lost: a left shift multiplies by $2^n$ and a right shift divides by $2^n$ (three places: by 8); if a right shift loses a 1, the result is rounded down; if a left shift loses a 1, the result is wrong, because the true answer needs more than 8 bits ({{lesson:1.1.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Convert the denary number to an 8-bit two's complement integer', or 'convert the two's complement integer to denary' → a positive number is ordinary 8-bit binary with an MSB of 0; for a negative number, write it without the minus sign in 8 bits, flip every bit, then add 1, carrying through any 1s at the right-hand end; to read a pattern, add the place values over the 1s with the MSB worth −128 (an MSB of 1 means negative), and use this to check every answer; only −128 to +127 can be stored in 8 bits ({{lesson:1.1.5}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how the computer represents the text' → one point per sentence: a character set such as ASCII or Unicode is used; each character in the set has its own unique binary code; each character typed is converted to its code; the codes are stored in binary in the order of the characters. For 'give the code' of a character when another's code is given: count how many letters apart the two are, without counting the given letter, and add that number to its code (subtract it for an earlier letter); capitals and lower-case letters have different codes, and a digit typed as text is stored as its character code ('7' is 55), not as its value ({{lesson:1.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Compare ASCII and Unicode', or 'give a benefit or a drawback of Unicode' → name both in each point, joined by 'whereas': ASCII uses 7 bits per character (8 in extended ASCII) whereas Unicode uses more bits, up to 32; ASCII has 128 characters (256 extended) whereas Unicode has far more; ASCII covers mainly English letters, digits and symbols whereas Unicode also covers other languages' scripts and emojis; the same text takes less storage in ASCII whereas in Unicode it makes a larger file ({{lesson:1.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how analogue sound is converted to digital data' → give each step as its own point: the amplitude (height) of the sound wave is measured at set time intervals; the number of samples taken each second is the sample rate; each sample is converted to a binary number, with as many bits as the sample resolution; the binary values are stored in sequence, so the wave can be rebuilt when it is played ({{lesson:1.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how an image is stored in binary', or 'state what is meant by' image resolution or colour depth → the image is divided into a grid of pixels; each pixel is a single colour, and that colour is given a binary code; the codes are stored in order; image resolution is the number of pixels (width × height); colour depth is the number of bits for each pixel's colour, so a colour depth of n bits gives $2^n$ colours (16-bit colour depth: 16 bits per pixel, not 16 colours) ({{lesson:1.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the effect of increasing' (or reducing) the sample rate, sample resolution, image resolution or colour depth → give two effects, each with its reason: quality, because more samples each second, more amplitude levels, more pixels or more colours make the recording more accurate or the image more detailed and its colours truer; file size, because more bits are stored, so the file is larger; lowering a setting reverses both. With the other settings unchanged, doubling one setting doubles the data ({{lesson:1.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Calculate the file size' of an uncompressed image or sound file 'in KiB' (or MiB) → first find bits: image = width × height in pixels × colour depth in bits; sound = sample rate in Hz × sample resolution in bits × length in seconds, with minutes changed to seconds first; divide by 8 for bytes (skip this if the colour depth is given in bytes), then by 1024, never 1000, once for each step up to KiB, MiB or GiB, and stop at the unit asked for; without a calculator, cancel powers of 2 such as $32\\,768 = 32 \\times 1024$; write each stage on its own line ({{lesson:1.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Calculate' a missing colour depth, height or sample rate from a file size, or 'how many files fit' in a given space → turn the size back into bits: × 1024 for each step down to bytes, then × 8 (stop at bytes if the colour depth is in bytes); divide by the values you are given; for 'how many fit', put both sizes in the same unit, divide the space by one file's size and round down to whole files ({{lesson:1.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Which is the largest unit', 'how many bits are in a byte' or 'which file is larger' → know the order from smallest: bit, nibble (4 bits), byte (8 bits), KiB (1024 bytes), then MiB, GiB, TiB, PiB and EiB, each 1024 of the unit before; to compare sizes, put them in the same unit first, multiplying when you go down to a smaller unit and dividing when you go up ({{lesson:1.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give the benefits of compressing the file' → give each as a separate point, tied to the scenario: it takes less storage space; it needs less bandwidth, so a stream plays with less buffering; it takes less time to upload, download or send, and may fit under an email attachment limit. 'The file is smaller' only repeats what compression does, so it is not a benefit when the question has said so ({{lesson:1.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how lossy compression reduces the file size' → say a compression algorithm permanently deletes data that people are unlikely to notice, so the original can't be restored; then name what is removed for that kind of file: for an image, lower the resolution or the colour depth; for sound, lower the sample rate or sample resolution, or remove sounds the human ear can't hear. For 'which type suits this file': lossy when a much smaller file matters more than perfect quality (web photos, streamed music and video); lossless when every bit must come back (text, program code, numerical data, originals to edit or print), and say what would go wrong with the other type ({{lesson:1.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how run length encoding (RLE)' or lossless compression 'reduces the file size' → RLE: find each run of consecutive identical values and store it once, as the value and a count of how many times it repeats; for text with repeated words or phrases, store each once in an index and replace every copy with its index number; finish with: no data is lost, so decompressing restores the original exactly. To 'calculate the bytes saved', count the runs (two runs of the same value with another value between them are separate), multiply by the bytes per run, and subtract from the uncompressed size; data with few long runs can get bigger ({{lesson:1.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

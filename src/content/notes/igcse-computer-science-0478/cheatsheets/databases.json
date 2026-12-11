@@ -1,0 +1,89 @@
+{
+  "lines": [
+    {
+      "text": "'State the number of fields and records' in a table → fields: count the column headings; records: count the rows of data under them, never the heading row, and count the rows themselves because the codes can skip numbers. If the table changes, a new item of data stored for every record adds a field (column) and each new item stored adds a record (row) ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the table with the most appropriate data type for each field' → use only the types the question lists, and for each field ask in this order: a date or a time of day → date/time; only ever two values, such as yes/no → Boolean; a number used for counting or calculating → integer if always whole, real if it can have a decimal part (1.75); exactly one character (S, M or L) → character; anything else, including codes like BK0417 and phone numbers (never calculated, may start with 0) → text/alphanumeric ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify a data type for field X and state the reason', or 'write one field for each data type' → name the type, then give the feature of that field's own values that decides it: only TRUE or FALSE (Boolean), a whole-number count (integer), a decimal part such as 2.75 (real), exactly one letter (character), a mix of letters and digits or words (text/alphanumeric), a date (date/time). For the reverse table, pick a different field for each type and check its values against that type's rule ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State the purpose of a primary key' → it uniquely identifies each record: its value is different in every record of the table, so giving it picks out exactly one record. Write 'primary key' in full, not 'key' ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give the name of the most appropriate field for the primary key' and 'state the reason' → look down each column for a value that appears twice; choose the field whose value is different in every record (usually a code or ID made for the purpose) and write its name exactly as the table spells it; reason: its values are unique, so it uniquely identifies each record ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why field X would not be a suitable primary key' → quote a value of X that appears in more than one record (or, with no data shown, say how two records could share it, such as two members with the same name), so X is not unique and can't uniquely identify each record ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State whether any of the fields would be suitable as a primary key' → decide what one record is about, then ask of each field whether two records could ever hold the same value; if every field could repeat, answer no: none is certain to be unique, so add a new ID field with a different code for each record ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give a suitable field name and data type for each item' when setting up a single-table database from a list of requirements → name the table and decide what one record is about; make one field per item of data, named with no spaces (MemberNo, DateJoined); give each a data type; choose the primary key, adding an ID field if no item will be unique; then add a validation check to each field that needs one ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Suggest a suitable validation check' for a database field → match the check to the rule the data must follow, and give the rule: a number or date with limits → range check (accepts only 1 to 8); an exact number of characters, or a number between limits → length check; a pattern such as two capital letters then four digits → format check; must not be left empty → presence check; must match the field's data type → type check; a code ending in a check digit → check digit. A validation check tests that data is reasonable, not that it is correct ({{lesson:9.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'State what SELECT, FROM, WHERE and ORDER BY are used for', or match SQL keywords to descriptions → SELECT lists the fields to show; FROM names the table; WHERE gives the condition a record must meet to be output; ORDER BY sorts the output on a field (ascending unless DESC); SUM adds up a numeric field over the records kept; COUNT counts the records kept ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give the output' of an SQL statement that lists fields → FROM: find the table; WHERE: test every record against the condition (`<` and `>` leave out the boundary value, `<=` and `>=` keep it); ORDER BY: sort the records kept on its field, ascending (smallest or A to Z first) unless DESC, even when that field isn't shown, and with no ORDER BY keep the table's order; then write one row per record, showing only the fields after SELECT, in SELECT's order ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Give the output' of a SUM or COUNT statement → keep the records WHERE allows (every record if there is no WHERE); for SUM, add their values in the bracketed field; for COUNT, count those records, skipping any with an empty cell in the bracketed field; write one value, never a list of rows ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the SQL statement' with two conditions: AND or OR? → decide one record at a time: if every record listed must pass both tests, use AND; if passing either test is enough, use OR (it also keeps records that pass both). The word 'and' in the question doesn't decide it: trails in the North and the East need OR, since no trail is in both. Write each condition in full (`Region = \"North\" OR Region = \"East\"`), and with AND and OR in one WHERE, put brackets round the OR part whenever it must be decided before the AND, because SQL works out AND first ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the SQL statement to display only' some fields → SELECT exactly the fields asked for, separated by commas, in the order the question gives (never `*` or extra fields); FROM the table name; WHERE every condition, with text values in quotation marks (`Crop = \"Beans\"`) and numbers and TRUE or FALSE without; ORDER BY the sort field with DESC for largest or Z to A first, ASC or nothing for smallest or A to Z first; end with a semicolon, then tick each requirement in the question off against the statement ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the SQL statement' to find a total or a number of records → for 'the total' of a numeric field, `SELECT SUM(Field)` on the field to add; for 'how many', `SELECT COUNT(Field)` on a field every record has, such as the primary key; then FROM the table and WHERE the condition the records must meet, as in any query ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Find and correct the error' in an SQL statement → run it on one record that should be left out (or one that should be listed) and compare clause by clause with the question: the fields after SELECT, the table, AND against OR, `<` against `<=`, missing quotes round text, a field name missing from the second condition, ASC against DESC, SUM against COUNT; write the corrected clause in full ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain the purpose of' an SQL statement → two points per statement: first what it does to which records (it counts the records whose Crop is Squash), then what that tells the user (the number of plots growing squash) ({{lesson:9.2}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

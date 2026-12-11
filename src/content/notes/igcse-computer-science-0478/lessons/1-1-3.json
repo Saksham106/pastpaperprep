@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "1.1.3",
+  "slug": "binary-addition-and-overflow",
+  "title": "Binary addition and overflow",
+  "level": "0478",
+  "topic": 1,
+  "summary": "You add [[binary|binary]] numbers column by column from the right, as in [[denary|denary]], but you carry as soon as a column reaches 2. If the answer is too big for the register, such as above 255 for 8 [[bit|bits]], the extra bit is lost: that is [[overflow|overflow]]. Paper 1 asks you to add two 8-bit numbers with full working and to explain why overflow happens.",
+  "goals": [
+    {
+      "text": "Add two positive 8-bit binary integers, carrying correctly, and check the sum in denary.",
+      "bullets": [
+        "1.1.3-1"
+      ]
+    },
+    {
+      "text": "Explain what overflow is and why it happens when a sum is greater than 255 in an 8-bit register.",
+      "bullets": [
+        "1.1.3-1"
+      ]
+    },
+    {
+      "text": "Work out the 8 bits a register keeps after overflow, and the true sum from those bits.",
+      "bullets": [
+        "1.1.3-1"
+      ]
+    },
+    {
+      "text": "Find the largest value a register of a given size can hold, such as 16 bits, and spot a result that goes past it.",
+      "bullets": [
+        "1.1.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "binary addition",
+    "adding binary numbers",
+    "overflow error",
+    "8-bit overflow",
+    "carry in binary addition",
+    "binary sum"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-0100-1101",
+      "prompt": "Convert the 8-bit binary number $0100\\,1101$ to denary.",
+      "hint": "Write 128, 64, 32, … above the bits and add the place values under each 1.",
+      "answer": {
+        "value": 77,
+        "tolerance": 0
+      },
+      "explain": "$64 + 8 + 4 + 1 = 77$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "64 + 8 + 4 + 1",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-98",
+      "prompt": "Convert the denary number 98 to an 8-bit binary number.",
+      "hint": "Take away the largest place value that fits, then the next, and so on.",
+      "options": [
+        {
+          "text": "$0110\\,0010_2$",
+          "correct": true
+        },
+        {
+          "text": "$0010\\,0011_2$",
+          "correct": false
+        },
+        {
+          "text": "$1100\\,0100_2$",
+          "correct": false
+        }
+      ],
+      "explain": "$98 = 64 + 32 + 2$, so it is $0110\\,0010$. Reading the remainders of repeated division from the top gives $0010\\,0011$, which is 35. Putting the padding 0 on the right gives $1100\\,0100$, which is 196. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "base",
+        "truth": "64 + 32 + 2",
+        "base": 2,
+        "bits": 8
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "adding",
+      "heading": "Adding two 8-bit binary numbers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tram counts the passengers who board at two stops, each count in one [[byte|byte]]. To find the total, the processor adds the two bytes bit by bit."
+        },
+        {
+          "type": "text",
+          "text": "[[binary|Binary]] addition works like the column addition you do in [[denary|denary]]. You start at the right and move left. The difference is when you carry: in denary at 10, in binary at 2."
+        },
+        {
+          "type": "definition",
+          "term": "carry (in binary addition)",
+          "statement": "The 1 passed into the next column to the left when a column adds up to 2 or 3 (10 or 11 in binary). It is added in with that column's two bits.",
+          "plain": "The 1 you move one column left when a column is too big for one bit."
+        },
+        {
+          "type": "text",
+          "text": "A column holds at most two [[bit|bits]] and a carry. Only the number of 1s in it matters (1 + 0 + carry 1 is the 1 + 1 case), so there are only four cases to learn:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c|c} \\text{bits in the column} & \\text{write} & \\text{carry} \\\\ \\hline 0 + 0 & 0 & 0 \\\\ 0 + 1 & 1 & 0 \\\\ 1 + 1 & 0 & 1 \\\\ 1 + 1 + 1 & 1 & 1 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "1 + 1 is 2, which is 10 in binary: write 0 and carry 1. 1 + 1 + 1 is 3, which is 11 in binary: write 1 and carry 1."
+        },
+        {
+          "type": "text",
+          "text": "Write each carry above the next column before you add that column. That way none is forgotten, and the examiner can see your working."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-3-column-addition",
+          "alt": "Five rows of eight cells, one above the other, lined up in columns. The top row, labelled place value, reads 128, 64, 32, 16, 8, 4, 2, 1 from left to right. The row labelled carries has a 1 in each of the six left-hand cells and its two right-hand cells empty. The row labelled 91 reads 0, 1, 0, 1, 1, 0, 1, 1. The row labelled 54 reads 0, 0, 1, 1, 0, 1, 1, 0. The bottom row, labelled sum 145, reads 1, 0, 0, 1, 0, 0, 0, 1. In the 16 column the carry, the two bits and the sum cell are highlighted, because 1 + 1 + 1 gives 1, carry 1.",
+          "caption": "Adding 91 and 54. Each carry sits above the column it is added into; the 16 column has three 1s."
+        },
+        {
+          "type": "example",
+          "id": "ex-91-plus-54",
+          "question": "The tram's two counts are $0101\\,1011$ and $0011\\,0110$. Use binary addition to find their total as an 8-bit binary number, writing out each carry. [3]",
+          "steps": [
+            "Write one number under the other with the columns lined up, and start with the rightmost column.",
+            "1 column: 1 + 0 = 1. 2 column: 1 + 1 = 10, so write 0 and carry 1 into the 4 column.",
+            "4 column: 0 + 1 + carry 1 = 10, write 0, carry 1. 8 column: 1 + 0 + carry 1 = 10, write 0, carry 1.",
+            "16 column: 1 + 1 + carry 1 = 11, write 1, carry 1. The 32 and 64 columns each give 10: write 0, carry 1.",
+            "128 column: 0 + 0 + carry 1 = 1. No carry leaves this column, so the sum fits in 8 bits.",
+            "The working, with the carries on top: $\\begin{array}{r|cccccccc} \\text{carries} & 1 & 1 & 1 & 1 & 1 & 1 & & \\\\ & 0 & 1 & 0 & 1 & 1 & 0 & 1 & 1 \\\\ + & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 0 \\\\ \\hline & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 \\end{array}$",
+            "Check in denary: $0101\\,1011 = 91$, $0011\\,0110 = 54$, and $91 + 54 = 145 = 128 + 16 + 1$, which is $1001\\,0001$."
+          ],
+          "answer": "$0101\\,1011 + 0011\\,0110 = 1001\\,0001_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "(64 + 16 + 8 + 2 + 1) + (32 + 16 + 4 + 2)",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-109-plus-27",
+          "prompt": "Add the 8-bit binary numbers $0110\\,1101$ and $0001\\,1011$ using binary addition.",
+          "hint": "Add from the right, one column at a time, and write each carry above the next column.",
+          "options": [
+            {
+              "text": "$1000\\,1000_2$",
+              "correct": true
+            },
+            {
+              "text": "$0111\\,1111_2$",
+              "correct": false
+            },
+            {
+              "text": "$0111\\,0110_2$",
+              "correct": false
+            },
+            {
+              "text": "$1000\\,0000_2$",
+              "correct": false
+            }
+          ],
+          "explain": "Carries run from the 1 column all the way to the 128 column, and the 8 column is 1 + 1 + carry 1, so write 1, carry 1: the sum is $1000\\,1000$ ($109 + 27 = 136$). Writing that 8 column as 0 gives $1000\\,0000$, which is 128. Writing 1 for 1 + 1 gives $0111\\,1111$. Writing 0 for 1 + 1 but never carrying gives $0111\\,0110$.",
+          "verify": {
+            "kind": "base",
+            "truth": "(64 + 32 + 8 + 4 + 1) + (16 + 8 + 2 + 1)",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-find-the-slip",
+          "prompt": "A student adds $0100\\,1110$ and $0001\\,0111$ and writes $0110\\,0001$. One column is wrong. Which one? Columns are named by their place value.",
+          "hint": "Do the addition yourself, writing the carries, and compare your answer with the student's column by column.",
+          "options": [
+            {
+              "text": "the 4 column",
+              "correct": true
+            },
+            {
+              "text": "the 2 column",
+              "correct": false
+            },
+            {
+              "text": "the 8 column",
+              "correct": false
+            },
+            {
+              "text": "the 16 column",
+              "correct": false
+            }
+          ],
+          "explain": "The right sum is $0110\\,0101$ ($78 + 23 = 101$). The 4 column is 1 + 1 + carry 1 = 11, so it should be 1, carry 1; the student wrote 0. The 2 column (1 + 1 = 10) and the 8 and 16 columns (a 1 plus a carry, 10) all correctly give 0, so they only look suspicious because they hold carries.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the 4 column"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overflow",
+      "heading": "Overflow",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A game stores each player's coins in one byte. A player with 200 coins opens a chest of 100. The true total, 300, does not fit in 8 bits. The byte is held in a [[register|register]], a small store inside the processor that holds one value."
+        },
+        {
+          "type": "definition",
+          "term": "overflow",
+          "statement": "An error that happens when the result of a calculation is too large to be stored in the number of bits available, for example a sum greater than 255 when two positive 8-bit binary numbers are added. The extra bit is lost, so the value stored is wrong.",
+          "plain": "The answer is too big for the space it has to go in."
+        },
+        {
+          "type": "text",
+          "text": "The largest number 8 bits can hold is $1111\\,1111 = 255$. Two 8-bit numbers can add up to as much as $255 + 255 = 510$, and anything above 255 needs a ninth bit. That causes [[overflow|overflow]]."
+        },
+        {
+          "type": "text",
+          "text": "In the addition, the ninth bit is the carry out of the 128 column. The register has nowhere to put it, so it is lost and only the right-hand 8 bits are kept."
+        },
+        {
+          "type": "figure",
+          "id": "1-1-3-overflow-bit",
+          "alt": "Five rows of nine cells, one above the other, lined up in columns. The top row, labelled place value, reads 256, 128, 64, 32, 16, 8, 4, 2, 1 from left to right, and its 256 cell is greyed out. The row labelled carries has a 1 in each of the six left-hand cells and its three right-hand cells empty. The row labelled 182 has an empty first cell, then 1, 0, 1, 1, 0, 1, 1, 0. The row labelled 109 has an empty first cell, then 0, 1, 1, 0, 1, 1, 0, 1. The bottom row, labelled sum 291, reads 1, 0, 0, 1, 0, 0, 0, 1, 1, and its first cell is highlighted as the ninth bit, which does not fit in the 8-bit register.",
+          "caption": "Adding 182 and 109. The carry out of the 128 column becomes a ninth bit, worth 256, that the 8-bit register can't hold."
+        },
+        {
+          "type": "example",
+          "id": "ex-182-plus-109",
+          "question": "Find the sum of the 8-bit binary numbers $1011\\,0110$ and $0110\\,1101$ by binary addition. Write every carry, and include any carry out of the leftmost column in your binary answer. [4]",
+          "steps": [
+            "1 column: 0 + 1 = 1. 2 column: 1 + 0 = 1.",
+            "4 column: 1 + 1 = 10, write 0, carry 1. 8 column: 0 + 1 + carry 1 = 10, write 0, carry 1. 16 column: 1 + 0 + carry 1 = 10, write 0, carry 1.",
+            "32 column: 1 + 1 + carry 1 = 11, write 1, carry 1. 64 column: 0 + 1 + carry 1 = 10, write 0, carry 1.",
+            "128 column: 1 + 0 + carry 1 = 10. Write 0, and the carry 1 goes out of the leftmost column as a ninth bit.",
+            "The working, with the carries on top: $\\begin{array}{r|ccccccccc} \\text{carries} & 1 & 1 & 1 & 1 & 1 & 1 & & & \\\\ & & 1 & 0 & 1 & 1 & 0 & 1 & 1 & 0 \\\\ + & & 0 & 1 & 1 & 0 & 1 & 1 & 0 & 1 \\\\ \\hline & 1 & 0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 \\end{array}$",
+            "Check in denary: $182 + 109 = 291 = 256 + 32 + 2 + 1$. The leading 1 is the overflow bit, worth 256."
+          ],
+          "answer": "$1011\\,0110 + 0110\\,1101 = 1\\,0010\\,0011_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "(128 + 32 + 16 + 4 + 2) + (64 + 32 + 8 + 4 + 1)",
+            "base": 2
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-overflow",
+          "question": "The sum in the example above has to be stored in an 8-bit register. Explain why an overflow error occurs. [2]",
+          "steps": [
+            "The sum, 291, is more than 255, which is the biggest number an 8-bit register can store.",
+            "The result needs 9 bits, but the register has only 8, so the ninth bit is lost."
+          ],
+          "answer": "The sum is 291, which is greater than 255, the largest value an 8-bit register can hold. The result needs 9 bits, but the register has only 8 bits, so the ninth bit is lost and the value stored is wrong.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "result greater than 255; needs 9 bits but the register has 8, so the ninth bit is lost",
+            "requires": [
+              [
+                "greater than 255",
+                "more than 255",
+                "above 255"
+              ],
+              [
+                "9 bits",
+                "ninth bit",
+                "nine bits"
+              ],
+              [
+                "lost"
+              ]
+            ],
+            "forbids": [
+              "greater than 256",
+              "largest value is 256"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-boundary-255",
+          "prompt": "A smart meter adds two energy readings, $1010\\,0101$ and $0101\\,1010$, in an 8-bit register. Does overflow occur?",
+          "hint": "Add the two numbers, then ask whether any carry leaves the leftmost column.",
+          "options": [
+            {
+              "text": "No, the sum is 255, which fits in 8 bits",
+              "correct": true
+            },
+            {
+              "text": "Yes, the sum is 256, which needs 9 bits",
+              "correct": false
+            },
+            {
+              "text": "Yes, the sum is all 1s, so the register is full",
+              "correct": false
+            },
+            {
+              "text": "No, two 8-bit numbers can never overflow",
+              "correct": false
+            }
+          ],
+          "explain": "No column has two 1s, so there are no carries: the sum is $1111\\,1111 = 255$, the largest 8-bit value, and it fits. Taking 256 as the limit, or calling a register of all 1s overflow, confuses the 256 possible values with the largest one. Two 8-bit numbers can overflow: the example above did.",
+          "verify": {
+            "kind": "choice",
+            "truth": "No, the sum is 255, which fits in 8 bits"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-pair",
+          "prompt": "A warehouse scanner adds the masses of two crates, in kilograms, in an 8-bit register. Which pair of masses causes an overflow error?",
+          "hint": "Add each pair, writing the carries, or convert each pair to denary and compare the sum with the 8-bit limit.",
+          "options": [
+            {
+              "text": "0111 1111 and 0111 1111",
+              "correct": false
+            },
+            {
+              "text": "1001 0110 and 0110 1100",
+              "correct": true
+            },
+            {
+              "text": "1100 1010 and 0011 0101",
+              "correct": false
+            },
+            {
+              "text": "0101 1000 and 0011 0100",
+              "correct": false
+            }
+          ],
+          "explain": "$150 + 108 = 258$, above 255: the carry out of the 128 column is lost. $127 + 127 = 254$: a carry goes into every column from the 2 column up, but none leaves the 128 column. $202 + 53 = 255$ is all 1s, which fits. $88 + 52 = 140$: a carry reaches the 128 column but doesn't leave it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1001 0110 and 0110 1100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stored-byte",
+          "prompt": "A ferry's ticket system adds $1110\\,1001$ and $0100\\,1100$ in an 8-bit register, and overflow occurs. Which 8-bit pattern does the register hold afterwards?",
+          "hint": "Add the numbers with all their carries, then decide which bits the register keeps.",
+          "options": [
+            {
+              "text": "$0011\\,0101_2$",
+              "correct": true
+            },
+            {
+              "text": "$1001\\,1010_2$",
+              "correct": false
+            },
+            {
+              "text": "$1111\\,1111_2$",
+              "correct": false
+            },
+            {
+              "text": "$0010\\,0101_2$",
+              "correct": false
+            }
+          ],
+          "explain": "The full sum is $1\\,0011\\,0101$ ($233 + 76 = 309$). The register keeps the right-hand 8 bits, $0011\\,0101 = 53$, and the ninth bit is lost. Keeping the left-hand 8 bits gives $1001\\,1010$. A register doesn't stop at $1111\\,1111$. Losing the carry from the 8 column gives $0010\\,0101$.",
+          "verify": {
+            "kind": "base",
+            "truth": "(128 + 64 + 32 + 8 + 1) + (64 + 8 + 4) - 2**8",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-true-sum",
+          "prompt": "Two positive 8-bit numbers are added, and the processor reports an overflow error. The 8-bit register now holds $0001\\,1110$. What was the true sum, in denary? Give a whole number.",
+          "hint": "Work out what the lost ninth bit was worth, then add the value the register still holds.",
+          "answer": {
+            "value": 286,
+            "tolerance": 0
+          },
+          "explain": "The register holds $16 + 8 + 4 + 2 = 30$. The lost ninth bit was a 1, worth 256, so the true sum was $256 + 30 = 286$. Answering 30 ignores the lost bit; adding 255 instead of 256 gives 285.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "2**8 + 16 + 8 + 4 + 2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "Every register has a limit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A car's trip counter stores the distance driven, in metres, in a register. However far the car goes, the number must fit in that register's bits."
+        },
+        {
+          "type": "text",
+          "text": "The number of bits in a register is fixed when the hardware is designed. With $n$ bits, a register holds whole numbers with no sign (not [[twos-complement|two's complement]]) from 0 up to $2^n - 1$: all $n$ bits set to 1."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|c} \\text{register} & \\text{largest value} \\\\ \\hline \\text{8-bit} & 2^8 - 1 = 255 \\\\ \\text{12-bit} & 2^{12} - 1 = 4095 \\\\ \\text{16-bit} & 2^{16} - 1 = 65\\,535 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Overflow happens whenever a result is larger than the register's limit."
+        },
+        {
+          "type": "text",
+          "text": "When two positive numbers of the register's size are added and overflow, the lost bit is worth the next place value: 256 for 8 bits, 65 536 for 16 bits. So the stored value is the true sum minus that amount, often a much smaller number than expected."
+        },
+        {
+          "type": "example",
+          "id": "ex-16-bit-limit",
+          "question": "A sound recorder stores each sample in a 16-bit register. Calculate the largest denary value the register can store. [1]",
+          "steps": [
+            "The largest value has all 16 bits set to 1.",
+            "16 bits give $2^{16} = 65\\,536$ different values. Counting starts at 0, so the largest is one less."
+          ],
+          "answer": "$2^{16} - 1 = 65535$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "2**16 - 1",
+            "base": 10
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-16-bit-wrap",
+          "prompt": "A car's trip counter stores the distance driven, in metres, in a 16-bit register. It reads 65 530, and the car then drives 9 more metres. What value does the register hold after the addition? Give a whole number.",
+          "hint": "Compare the true result with the 16-bit limit, then take away what the lost bit was worth.",
+          "answer": {
+            "value": 3,
+            "tolerance": 0
+          },
+          "explain": "The true result, 65 539, is above the 16-bit limit of 65 535, so overflow occurs. The lost bit is worth 65 536, so the register holds 65 539 − 65 536 = 3. Answering 65 539 ignores the limit, and 65 535 assumes the register stops at its largest value.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "65530 + 9 - 2**16",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binary addition, from the right: 0 + 0 = 0; 0 + 1 = 1; 1 + 1 = 10 (write 0, carry 1); 1 + 1 + 1 = 11 (write 1, carry 1)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Overflow is an error when a result is too large for the register's bits, such as a sum above 255 when two positive 8-bit binary numbers are added. In an addition, the carry out of the leftmost column is lost, so the stored value is wrong."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An $n$-bit register storing whole numbers with no sign (not two's complement) holds 0 to $2^n - 1$: 255 for 8 bits, 65 535 for 16 bits."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "When two positive 8-bit numbers are added and overflow, the register keeps the right-hand 8 bits: the true sum minus 256."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing 2 for 1 + 1. Binary has only the digits 0 and 1, so 1 + 1 is 10: write 0 and carry 1.",
+    "Treating 1 + 1 + 1 like 1 + 1. Three 1s make 11, so write 1 and carry 1, not 0.",
+    "Losing a carry. Write each carry above the next column before you add that column, or every bit to its left can come out wrong.",
+    "Saying 256 is the largest 8-bit value. As positive binary, 8 bits give 256 different values, 0 to 255, so the largest is 255 and an 8-bit sum overflows from 256.",
+    "Calling a result of all 1s overflow. $1111\\,1111$ is 255, which fits; overflow needs a carry out of the leftmost column.",
+    "Dropping leading zeros. An 8-bit answer has all 8 bits: $0011\\,0101$, not 110101."
+  ],
+  "examTips": [
+    "On Paper 1, \"Show all your working\" for a binary addition means the carries: write each one above or below its column so the examiner can see it.",
+    "If a carry leaves the leftmost column, write it as a ninth bit in your answer and say that it is the overflow.",
+    "To explain overflow, give two linked points: the result is greater than 255 (the limit for positive 8-bit binary numbers), and it needs a ninth bit that the register can't store, so that bit is lost.",
+    "Check every sum in denary: convert both numbers and the answer, and the totals must match."
+  ],
+  "readingMinutes": 19
+}

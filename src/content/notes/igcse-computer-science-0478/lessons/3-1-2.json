@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.1.2",
+  "slug": "cpu-performance-instruction-sets-embedded-systems",
+  "title": "CPU performance, instruction sets and embedded systems",
+  "level": "0478",
+  "topic": 3,
+  "summary": "A [[cpu|CPU]]'s performance depends on how many [[core|cores]] it has, the size of its [[cache|cache]] and the speed of its [[clock|clock]]. Every CPU can carry out only the [[machine-code|machine code]] commands in its [[instruction-set|instruction set]]. An [[embedded-system|embedded system]] is a small computer built into a device to do one job, unlike a laptop that does many. Paper 1 asks you to explain each of these.",
+  "goals": [
+    {
+      "text": "Describe what a core, the cache and the clock are in a CPU.",
+      "bullets": [
+        "3.1.2-1"
+      ]
+    },
+    {
+      "text": "Explain how the number of cores, the cache size and the clock speed can affect a CPU's performance, and when they don't help.",
+      "bullets": [
+        "3.1.2-1"
+      ]
+    },
+    {
+      "text": "State what an instruction set is, and use one to decode a [[machine-code|machine code]] instruction.",
+      "bullets": [
+        "3.1.2-2"
+      ]
+    },
+    {
+      "text": "Describe the characteristics of an embedded system and explain why a device is, or is not, one.",
+      "bullets": [
+        "3.1.2-3"
+      ]
+    },
+    {
+      "text": "Identify devices that use embedded systems, and tell them apart from general purpose computers.",
+      "bullets": [
+        "3.1.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "3.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "cores cache clock speed",
+    "how to improve CPU performance",
+    "what is an instruction set",
+    "what is an embedded system",
+    "embedded system vs general purpose computer",
+    "dual core vs quad core"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-decode-unit",
+      "prompt": "An instruction has just been copied into the CIR. Which component now works out what the instruction means?",
+      "hint": "Think about which stage of the FDE cycle comes next, and which unit carries it out.",
+      "options": [
+        {
+          "text": "the control unit (CU)",
+          "correct": true
+        },
+        {
+          "text": "the arithmetic logic unit (ALU)",
+          "correct": false
+        },
+        {
+          "text": "the memory data register (MDR)",
+          "correct": false
+        },
+        {
+          "text": "the program counter (PC)",
+          "correct": false
+        }
+      ],
+      "explain": "Working out what an instruction means is the decode stage, and the CU decodes. The ALU only calculates and compares once it is told to; the MDR and PC hold values. Revise it in {{lesson:3.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the control unit (CU)"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nibble-denary",
+      "prompt": "Convert the 4-bit [[binary|binary]] number $1101$ to denary.",
+      "hint": "Write 8, 4, 2, 1 above the bits and add the place values under each 1.",
+      "answer": {
+        "value": 13,
+        "tolerance": 0
+      },
+      "explain": "$8 + 4 + 1 = 13$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "8 + 4 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cores-cache-clock",
+      "heading": "Cores, cache and clock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café with one barista makes one drink at a time. It serves more people each minute if it hires more baristas, keeps the popular ingredients on the counter, or has each barista work faster."
+        },
+        {
+          "type": "text",
+          "text": "A CPU's performance is how many instructions it can process each second. Three parts of the CPU affect it, in the same three ways: the cores, the cache and the clock."
+        },
+        {
+          "type": "definition",
+          "term": "core",
+          "statement": "A processing unit within the CPU that runs its own fetch–decode–execute cycle, independently of the other cores. A dual-core CPU has two cores and a quad-core CPU has four.",
+          "plain": "One complete processor; a CPU can hold several."
+        },
+        {
+          "type": "text",
+          "text": "Each [[core|core]] has its own [[control-unit|CU]], [[alu|ALU]] and [[register|registers]], so each one runs its own FDE cycle. With more cores, more instructions can be processed at the same time (simultaneously), so performance can increase."
+        },
+        {
+          "type": "text",
+          "text": "More cores help only when there is work to share between them: a program that splits its work into parts, or several programs running at once. A program written to run on one core uses one core, however many the CPU has. The cores also spend some time sharing out work, so doubling the cores usually gives less than double the performance."
+        },
+        {
+          "type": "definition",
+          "term": "cache",
+          "statement": "Small, very fast memory inside the CPU that keeps copies of frequently used data and instructions, which the CPU can read more quickly than from RAM.",
+          "plain": "The CPU's shelf of things it uses most."
+        },
+        {
+          "type": "text",
+          "text": "Reading from RAM is slow compared with the CPU, so the CPU checks the [[cache|cache]] first. A larger cache can hold more of the data and instructions a program keeps reusing. The CPU then waits for RAM less often, so performance can increase."
+        },
+        {
+          "type": "text",
+          "text": "The gain gets smaller as the cache grows: once it already holds what a program reuses most, extra cache adds little. Cache also costs much more per byte than RAM, so it stays small."
+        },
+        {
+          "type": "definition",
+          "term": "clock",
+          "statement": "The component in the CPU that sends out regular pulses to keep all the CPU's operations in step. Its clock speed is the number of pulses per second, which sets the number of FDE cycles each core can perform each second.",
+          "plain": "The CPU's drumbeat."
+        },
+        {
+          "type": "text",
+          "text": "Clock speed is measured in hertz (Hz), pulses per second. 1 GHz (gigahertz) is one billion pulses per second. For IGCSE, take one [[fetch-decode-execute-cycle|FDE cycle]] per pulse, so a core with a 2 GHz [[clock|clock]] can perform 2 billion FDE cycles each second."
+        },
+        {
+          "type": "text",
+          "text": "A faster clock lets each core perform more FDE cycles each second, so more instructions are processed per second and performance can increase. It doesn't always help: the CPU still waits when data must come from RAM, and a faster clock makes the CPU hotter, so it may overheat and have to slow down."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-2-cores-cache-clock",
+          "alt": "Block diagram of a quad-core CPU and RAM. A dashed frame labelled CPU holds four boxes in a row, labelled Core 1, Core 2, Core 3 and Core 4, each with the words CU, ALU, registers. Below them, inside the frame, is a wide box labelled Cache: frequently used data and instructions. A two-headed arrow joins each core to the cache. To the right of the cores, inside the frame, is a box labelled Clock: sends pulses that keep every core in step. Below the CPU frame, outside it, is a box labelled RAM. A two-headed arrow labelled slower to reach joins the cache and RAM.",
+          "caption": "Four cores means up to four FDE cycles at the same time. The cache sits between the cores and the slower RAM."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-three-upgrades",
+          "question": "A cinema's ticket server is slow at busy times. The owner can upgrade its CPU in three ways: more cores, a larger cache or a higher clock speed. Explain how each upgrade could improve the server's performance. [6]",
+          "steps": [
+            "More cores: each core is an extra processing unit.",
+            "So several instructions can be processed at the same time, for example for different customers' bookings.",
+            "Larger cache: more frequently used data and instructions are kept in the cache.",
+            "So the CPU fetches them from RAM less often, and fast cache is quicker to access than RAM.",
+            "Higher clock speed: the clock sends more pulses per second.",
+            "So each core performs more FDE cycles each second, and more instructions are processed per second."
+          ],
+          "answer": "More cores means the server has more processing units, so more instructions can be processed at the same time, such as several customers' bookings at once. A larger cache can store more frequently used data and instructions. The CPU then has to fetch from RAM less often, and data in the cache can be accessed faster than data in RAM. A higher clock speed means more clock pulses per second. Each core can then perform more FDE cycles per second, so more instructions are processed each second.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more cores: more instructions processed at the same time; larger cache: more frequently used data and instructions stored, less fetching from slower RAM; higher clock speed: more FDE cycles per second, more instructions per second",
+            "requires": [
+              [
+                "at the same time",
+                "simultaneously"
+              ],
+              "frequently used data and instructions",
+              [
+                "from RAM less often",
+                "faster than data in RAM"
+              ],
+              [
+                "FDE cycles per second",
+                "pulses per second"
+              ],
+              "instructions are processed each second"
+            ],
+            "forbids": [
+              "cache is secondary storage",
+              "stores data permanently",
+              "more cores means a faster clock"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-watch-cycles",
+          "prompt": "An e-reader has a single-core CPU with a clock speed of 1.2 GHz. Taking one FDE cycle per clock pulse, how many FDE cycles can it perform in half a second? Give the answer as a whole number.",
+          "hint": "Turn GHz into pulses per second first, then scale for the time given.",
+          "answer": {
+            "value": 600000000,
+            "tolerance": 0
+          },
+          "explain": "1.2 GHz is 1,200,000,000 pulses per second, so half a second gives 600,000,000 FDE cycles. Reading giga as mega gives 600,000, and forgetting the half gives 1,200,000,000.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "1.2 * 10**9 / 2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-one-core-program",
+          "prompt": "A musician uses an old audio program that can run its instructions on only one core. Laptop P has a dual-core 3.6 GHz CPU. Laptop Q has an eight-core 2.4 GHz CPU. Both have the same cache size. Which laptop should run this program faster, and why?",
+          "hint": "Work out how many cores this program can use, then compare what that core can do on each laptop.",
+          "options": [
+            {
+              "text": "P, because the one core the program uses runs more FDE cycles per second",
+              "correct": true
+            },
+            {
+              "text": "Q, because its eight cores can process more instructions at the same time",
+              "correct": false
+            },
+            {
+              "text": "Q, because eight cores at 2.4 GHz give more cycles in total than two at 3.6 GHz",
+              "correct": false
+            },
+            {
+              "text": "neither, because the same cache size gives the same performance",
+              "correct": false
+            }
+          ],
+          "explain": "The program can use only one core, so the extra cores in Q sit idle. Q's total of cycles across eight cores is real, but this program gets the cycles of one core: 2.4 billion per second on Q against 3.6 billion on P. Equal cache doesn't make the CPUs equal, because the clock speeds differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "P, because the one core the program uses runs more FDE cycles per second"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-feature-cache",
+          "prompt": "Two laptops differ in one CPU feature only. A photo app runs the same filter on 50 photos in turn. The first photo takes as long on both, but every later photo is faster on laptop X. Which feature does X have?",
+          "hint": "For each feature, work out which of the photos it would speed up.",
+          "options": [
+            {
+              "text": "a larger cache, so it keeps more of the reused instructions inside the CPU",
+              "correct": true
+            },
+            {
+              "text": "a higher clock speed, so each core performs more FDE cycles per second",
+              "correct": false
+            },
+            {
+              "text": "more cores, so more instructions can be processed at the same time",
+              "correct": false
+            }
+          ],
+          "explain": "A faster clock, or extra cores the app can use, would speed up every photo, the first included. For the first photo, both laptops fetch the filter from RAM; after that, X's larger cache keeps it, so X stops waiting for RAM. Choosing the clock misses that the first photo would be faster too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a larger cache, so it keeps more of the reused instructions inside the CPU"
+          }
+        }
+      ]
+    },
+    {
+      "id": "instruction-sets",
+      "heading": "Instruction sets and machine code",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A TV remote has a fixed set of buttons. It can do what those buttons offer and nothing else. A CPU is the same: it can carry out only the commands it was built to recognise."
+        },
+        {
+          "type": "definition",
+          "term": "instruction set",
+          "statement": "The list of all the commands that a CPU can process. The commands are machine code, and the CPU can carry out only the commands in its own instruction set.",
+          "plain": "Every command a CPU understands."
+        },
+        {
+          "type": "definition",
+          "term": "machine code",
+          "statement": "Instructions in [[binary|binary]] that a CPU can execute directly, with no translation. Each instruction is one of the commands in the CPU's instruction set.",
+          "plain": "The binary a CPU actually runs."
+        },
+        {
+          "type": "text",
+          "text": "The [[instruction-set|instruction set]] is what the CU uses in the decode stage ({{lesson:3.1.1}}). The CU splits the instruction in the CIR into its [[opcode|opcode]] and [[operand|operand]], then matches the opcode with a command in the instruction set. That tells it which operation to carry out."
+        },
+        {
+          "type": "text",
+          "text": "Every program, whatever language it was written in, must be in [[machine-code|machine code]] from the CPU's instruction set before it can run. Translators do this ({{lesson:4.2.2}}). CPUs from different families have different instruction sets, so machine code made for one family won't run on another."
+        },
+        {
+          "type": "text",
+          "text": "Here is the instruction set of a made-up CPU, shortened to five commands. Each instruction is 8 bits: the first four bits are the opcode and the last four the operand, which here is an address in RAM."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{c|l|l} \\text{Opcode} & \\text{Command} & \\text{What it does with the operand (an address)} \\\\ \\hline 0001 & \\text{LOAD} & \\text{copy the value at the address into the ACC} \\\\ 0010 & \\text{ADD} & \\text{add the value at the address to the ACC} \\\\ 0011 & \\text{SUB} & \\text{subtract the value at the address from the ACC} \\\\ 0100 & \\text{STORE} & \\text{copy the ACC into the address} \\\\ 1111 & \\text{HALT} & \\text{stop (the operand is ignored)} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-decode-add",
+          "question": "A CPU uses the instruction set in the table above. The CIR holds the machine code instruction $0010\\,1001$. (a) State what is meant by an instruction set. [1] (b) Describe how the CU decodes this instruction, and what happens when it is executed. [3]",
+          "steps": [
+            "(a) Define it as the list of all the commands a CPU can process, in machine code.",
+            "(b) The CU splits the instruction into the opcode, $0010$, and the operand, $1001$.",
+            "It matches opcode $0010$ with the instruction set and finds ADD.",
+            "The operand $1001$ is $8 + 1 = 9$, so it is address 9: the value stored at address 9 is added to the value in the ACC."
+          ],
+          "answer": "(a) An instruction set is the list of all the commands a CPU can process, written in machine code. (b) The CU splits the instruction into the opcode 0010 and the operand 1001. It matches opcode 0010 with the instruction set, which shows it is ADD. When it is executed, the value stored at address 9 is fetched and added to the value in the ACC.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) list of all machine code commands the CPU can process; (b) opcode 0010 and operand 1001; opcode matched in the instruction set as ADD; value at address 9 added to the ACC",
+            "requires": [
+              "list of all",
+              "machine code",
+              "opcode 0010",
+              "operand 1001",
+              "ADD",
+              "address 9"
+            ],
+            "forbids": [
+              "adds 9 to the ACC",
+              "the number 9 is added"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-encode-sub",
+          "prompt": "A programmer wants this made-up CPU to subtract the value stored at address 5 from the ACC. Using the table, which machine code instruction does this?",
+          "hint": "Find the opcode for the command first, then write the address as a 4-bit binary operand.",
+          "options": [
+            {
+              "text": "the instruction 0011 0101",
+              "correct": true
+            },
+            {
+              "text": "the instruction 0101 0011",
+              "correct": false
+            },
+            {
+              "text": "the instruction 0010 0101",
+              "correct": false
+            }
+          ],
+          "explain": "SUB has opcode 0011, and address 5 is 0101 in binary, so the instruction is 0011 0101. Writing the address first gives 0101 0011, but the CPU reads the first four bits as the opcode, and 0101 isn't in this instruction set. 0010 is the ADD row, one row too high.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the instruction 0011 0101"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-other-cpu",
+          "prompt": "A game is translated into machine code for a phone's CPU. The same machine code file is copied to a computer whose CPU has a different instruction set. What happens when the computer tries to run it?",
+          "hint": "Think about what the CU needs in order to decode each instruction.",
+          "options": [
+            {
+              "text": "it fails, because the CU matches each opcode against a different list of commands",
+              "correct": true
+            },
+            {
+              "text": "it runs normally, because all machine code is binary and every CPU reads binary",
+              "correct": false
+            },
+            {
+              "text": "it runs more slowly, because the CPU first translates each instruction it doesn't know",
+              "correct": false
+            },
+            {
+              "text": "it works, as long as the computer's clock is at least as fast as the phone's",
+              "correct": false
+            }
+          ],
+          "explain": "The CU decodes by matching each opcode with its own instruction set. In a different instruction set the opcodes mean something else, or nothing, so the program fails. Being binary isn't enough, and a CPU doesn't translate machine code: the game must be translated again for the new CPU. Clock speed changes how fast, not which commands exist.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it fails, because the CU matches each opcode against a different list of commands"
+          }
+        }
+      ]
+    },
+    {
+      "id": "embedded-systems",
+      "heading": "Embedded systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bread maker has a few buttons and a small screen. It runs the same handful of baking programs for years, and you can't install an app on it. Inside it is a small computer with one job."
+        },
+        {
+          "type": "definition",
+          "term": "embedded system",
+          "statement": "A computer system built into a larger device to perform a dedicated function. It has a [[microprocessor|microprocessor]] and its own hardware, designed for that one job.",
+          "plain": "A small computer hidden inside a device, doing one job."
+        },
+        {
+          "type": "text",
+          "text": "Dedicated function. An [[embedded-system|embedded system]] does one job, or a small set of related jobs, such as controlling a washing cycle or a car's brakes."
+        },
+        {
+          "type": "text",
+          "text": "Built in. It is part of a larger device, with a microprocessor and its own hardware made for that job."
+        },
+        {
+          "type": "text",
+          "text": "Firmware. Its program is [[firmware|firmware]], stored in ROM or flash memory. The user can't easily change or reprogram it; any updates come from the manufacturer."
+        },
+        {
+          "type": "text",
+          "text": "Small and low-cost. Because it does one job, it is usually small, uses little power and costs little to make."
+        },
+        {
+          "type": "text",
+          "text": "Embedded systems are found in domestic appliances (microwaves, fridges, dishwashers), cars (engine control, airbags, anti-lock brakes), security systems (alarm panels, door entry), lighting systems (motion-sensing lights) and vending machines."
+        },
+        {
+          "type": "text",
+          "text": "A general purpose computer, such as a PC or a laptop, is the opposite. It performs many different functions, and the user can install new software to give it more. A smartphone and a tablet are general purpose for the same reason."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-2-microwave-embedded",
+          "alt": "Block diagram of a microwave oven. A dashed frame labelled Microwave oven holds everything. Inside it, a smaller dashed frame labelled Embedded system holds a box labelled Microprocessor and, below it, a box labelled ROM: firmware (cooking programs). An arrow points up from ROM to the microprocessor. On the left, inside the oven frame, are two input boxes, Keypad and Door switch, each with an arrow pointing to the microprocessor. On the right are three output boxes, Display, Heater and Turntable motor, each with an arrow pointing from the microprocessor to it.",
+          "caption": "The embedded system is the microprocessor and its firmware. Inputs come in, and it controls the outputs for one job: cooking."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-door-lock",
+          "question": "A hotel room door has an electronic lock that opens when a guest taps a key card. The lock has a microprocessor. Explain why the lock's controller is an embedded system. [2]",
+          "steps": [
+            "It performs one dedicated function: checking the key card and unlocking the door.",
+            "It is built into a larger device, the door lock, and runs firmware that the guest can't reprogram."
+          ],
+          "answer": "It performs a dedicated function: checking key cards and unlocking the door. It is built into a larger device, the lock, with a microprocessor and firmware made for that one job, which can't easily be reprogrammed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "dedicated function of checking key cards and unlocking; built into a larger device with a microprocessor and firmware that can't easily be reprogrammed",
+            "requires": [
+              "dedicated function",
+              "built into a larger device",
+              "firmware"
+            ],
+            "forbids": [
+              "performs many different functions",
+              "general purpose"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-firmware-update",
+          "prompt": "A car's anti-lock braking controller has a fault. At a service, the garage installs a firmware update from the car maker that fixes it. Is the controller still an embedded system?",
+          "hint": "Check each characteristic of an embedded system against what the controller does after the update.",
+          "options": [
+            {
+              "text": "yes, because it still performs one dedicated function inside the car",
+              "correct": true
+            },
+            {
+              "text": "no, because an embedded system's software can never be changed",
+              "correct": false
+            },
+            {
+              "text": "no, because anything that can be updated is a general purpose computer",
+              "correct": false
+            },
+            {
+              "text": "yes, because every device with a microprocessor is an embedded system",
+              "correct": false
+            }
+          ],
+          "explain": "An update fixes the same braking job; it doesn't let the controller do many different things, so it is still embedded. \"Can never be changed\" is too strong: firmware is hard for the user to change, but the maker can update it. A laptop also has a microprocessor, so having one doesn't make a device embedded.",
+          "verify": {
+            "kind": "choice",
+            "truth": "yes, because it still performs one dedicated function inside the car"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-printer-laptop",
+          "prompt": "A school's 3D printer runs one program, stored in its firmware, that reads a design file and builds the object layer by layer. Students make the design files on a laptop. Which is correct?",
+          "hint": "Ask what each device does: one dedicated job, or many different jobs chosen by the user.",
+          "options": [
+            {
+              "text": "printer: embedded system; laptop: general purpose computer",
+              "correct": true
+            },
+            {
+              "text": "printer: general purpose computer; laptop: general purpose computer",
+              "correct": false
+            },
+            {
+              "text": "printer: embedded system; laptop: embedded system",
+              "correct": false
+            },
+            {
+              "text": "printer: general purpose computer; laptop: embedded system",
+              "correct": false
+            }
+          ],
+          "explain": "The printer builds many different objects, but it always does the same one job, from one program in firmware, so it is embedded; calling it general purpose mixes up many objects with many functions. The laptop's processor is built into its case, but the laptop runs any software the user installs, so it is general purpose.",
+          "verify": {
+            "kind": "choice",
+            "truth": "printer: embedded system; laptop: general purpose computer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "More cores, a larger cache or a higher clock speed can each improve CPU performance: more cores process more instructions at the same time, when there is work to share (a program that splits its work, or several programs at once); a larger cache means fewer slow fetches from RAM; a higher clock speed gives more FDE cycles per second."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A core is one processing unit within the CPU, running its own FDE cycle. Cache is small, fast memory in the CPU that stores frequently used data and instructions. The clock sends regular pulses; clock speed is pulses per second (1 GHz is one billion)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An embedded system is a computer system built into a larger device to perform a dedicated function, with a microprocessor and firmware that the user can't easily change. They are found in domestic appliances, cars, security and lighting systems, and vending machines."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An instruction set is the list of all the machine code commands a CPU can process. The CU uses it to decode the opcode of each instruction. Machine code is binary that the CPU executes directly, with no translation."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A general purpose computer, such as a PC or laptop, performs many different functions and lets the user install new software, so it is not an embedded system."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming an upgrade without its effect, such as \"add more cores\". Say what it changes: more instructions processed at the same time (when there is work to share), fewer fetches from RAM, or more FDE cycles per second.",
+    "Judging two CPUs on clock speed alone. A CPU with a lower clock speed but more cores can process more instructions at the same time, when there is work to share between them, such as several programs running at once.",
+    "Calling cache a kind of secondary storage, or saying it keeps data permanently. It is small, fast memory inside the CPU for frequently used data and instructions.",
+    "Describing an instruction set as the instructions in one program. It is the list of every machine code command the CPU can process, whatever program is running.",
+    "Calling a laptop, PC or smartphone an embedded system because its processor is built in. They perform many different functions, so they are general purpose computers."
+  ],
+  "examTips": [
+    "\"Explain\" how a factor affects performance (Paper 1): give the change, then what it allows, then the effect, such as \"higher clock speed, so more FDE cycles per second, so more instructions processed each second\".",
+    "\"Describe\" a clock speed such as 2 GHz (Paper 1): turn the units into a number of cycles, \"2 billion FDE cycles per second\", rather than just \"it is fast\".",
+    "\"Give\" or \"Explain\" why a device is an embedded system (Paper 1): use that device's job as the dedicated function, then add that it is built into the device with a microprocessor and firmware.",
+    "\"Explain\" why a computer is not an embedded system: say what it does that an embedded system doesn't, performing many different functions and letting the user install software."
+  ],
+  "readingMinutes": 24
+}

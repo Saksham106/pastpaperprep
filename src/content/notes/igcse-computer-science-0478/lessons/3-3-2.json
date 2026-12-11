@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "3.3.2",
+  "slug": "magnetic-optical-and-solid-state-storage",
+  "title": "Magnetic, optical and solid-state storage",
+  "level": "0478",
+  "topic": 3,
+  "summary": "[[secondary-storage|Secondary storage]] comes in three types. [[magnetic-storage|Magnetic storage]] (an HDD) magnetises spinning platters, [[optical-storage|optical storage]] (CD, DVD, Blu-ray) uses a laser with pits and lands, and [[solid-state-storage|solid-state storage]] (SSD, SD card, USB flash drive) traps electrons in transistors. Paper 1 asks you to describe how each works, give examples, and choose the right one for a job.",
+  "goals": [
+    {
+      "text": "Describe how magnetic storage writes and reads data, using platters, tracks and sectors, the read/write head and an electromagnet.",
+      "bullets": [
+        "3.3.2-1"
+      ]
+    },
+    {
+      "text": "Describe how optical storage uses a laser to create and read pits and lands.",
+      "bullets": [
+        "3.3.2-1"
+      ]
+    },
+    {
+      "text": "Describe how solid-state (flash memory) storage holds bits in transistors with control gates and floating gates, using NAND or NOR technology.",
+      "bullets": [
+        "3.3.2-1"
+      ]
+    },
+    {
+      "text": "Give examples of each type: HDD; CD, DVD and Blu-ray; SSD, SD card and USB flash drive.",
+      "bullets": [
+        "3.3.2-1"
+      ]
+    },
+    {
+      "text": "Compare the three types and justify the most suitable one for a situation.",
+      "bullets": [
+        "3.3.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.3.1",
+    "1.3.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "how does a hard disk drive work",
+    "pits and lands",
+    "how does an SSD store data",
+    "control gate and floating gate",
+    "magnetic optical solid state storage",
+    "HDD vs SSD"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-saved-games",
+      "prompt": "A games console is unplugged overnight. In the morning the saved games are still there, but the game that was running has to load again. Why?",
+      "hint": "Decide where each one was held, and what happens to that storage without power.",
+      "options": [
+        {
+          "text": "saves are in secondary storage, which is non-volatile; the running game was in RAM, which is volatile",
+          "correct": true
+        },
+        {
+          "text": "saves are in RAM, which is non-volatile; the running game was in secondary storage, which is volatile",
+          "correct": false
+        },
+        {
+          "text": "saves are in secondary storage, which the CPU accesses directly; the running game was in RAM, which is volatile",
+          "correct": false
+        },
+        {
+          "text": "saves are in ROM, which the console writes to; the running game was in RAM, which is volatile",
+          "correct": false
+        }
+      ],
+      "explain": "Saved files go to secondary storage, which keeps data without power. A running program is held in RAM, which loses it. The CPU doesn't access secondary storage directly, and ROM can't be written to when you save. Revise it in {{lesson:3.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "saves are in secondary storage, which is non-volatile; the running game was in RAM, which is volatile"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-kib-cells",
+      "prompt": "A USB flash drive stores one bit in each memory cell. How many cells are needed to hold exactly 1 KiB of data? Give a whole number.",
+      "hint": "Convert KiB to bytes, then bytes to bits.",
+      "answer": {
+        "value": 8192,
+        "tolerance": 0
+      },
+      "explain": "1 KiB is 1024 bytes and each byte is 8 bits, so 1024 × 8 = 8192 cells. Using 1000 bytes gives 8000, but KiB is a binary unit. Revise it in {{lesson:1.3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1024*8",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "magnetic-optical",
+      "heading": "Magnetic and optical storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A spinning disc, with an arm that swings across it to the right place: that is how two of the three types of [[secondary-storage|secondary storage]] find your data. The first stores it as tiny magnets."
+        },
+        {
+          "type": "definition",
+          "term": "magnetic storage",
+          "statement": "Secondary storage that holds data as tiny magnetised areas on the surfaces of spinning platters, which are split into tracks and sectors. An electromagnet in a read/write head, carried on a moving arm, writes and reads the 1s and 0s.",
+          "plain": "Data kept as tiny magnets on spinning discs."
+        },
+        {
+          "type": "text",
+          "text": "The main example of [[magnetic-storage|magnetic storage]] is the hard disk drive (HDD), fitted inside a computer or plugged in as an external drive. Like all secondary storage, it is [[non-volatile|non-volatile]]: it keeps its data with the power off."
+        },
+        {
+          "type": "text",
+          "text": "Platters. An HDD has one or more circular platters coated with a magnetic material. They spin at high speed while the drive is working."
+        },
+        {
+          "type": "text",
+          "text": "Tracks and sectors. Each platter surface is divided into tracks, rings around the centre. Each track is divided into sectors, short sections of the ring that each have their own address."
+        },
+        {
+          "type": "text",
+          "text": "Read/write head. A head sits just above each platter surface, on an arm. The arm moves the head across to the right track, and the head waits for the right sector to spin underneath it."
+        },
+        {
+          "type": "text",
+          "text": "Writing. The head is an electromagnet. It magnetises each tiny area of the platter one way or the other: one direction stands for 1 and the opposite direction for 0."
+        },
+        {
+          "type": "text",
+          "text": "Reading. As the areas pass under the head, it senses the direction each one is magnetised in. The drive turns these directions back into 1s and 0s."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-2-hdd-steps",
+          "alt": "Flow diagram of a hard disk drive at work, five boxes. Top left, Platters spin: magnetic surface split into tracks and sectors. An arrow points right to Arm moves the read/write head to the right track. An arrow points right to Head waits for the right sector to spin under it. From that box two arrows point down. The left arrow, labelled write, leads to Electromagnet magnetises tiny areas: one direction is 1, the other is 0. The right arrow, labelled read, leads to Head senses the direction of each area: 1 or 0.",
+          "caption": "The platters spin and the arm moves, so an HDD has moving parts."
+        },
+        {
+          "type": "text",
+          "text": "Moving the head and waiting for the sector both take time. So an HDD is slower to reach data than solid-state storage, and a hard knock while it is working can damage it."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-hdd",
+          "question": "A school keeps its attendance records on a server with a hard disk drive. Describe how the hard disk drive stores the data. [4]",
+          "steps": [
+            "Platters that spin, each surface split into tracks and sectors.",
+            "An arm moves the read/write head to the right track.",
+            "An electromagnet in the head magnetises tiny areas.",
+            "Two directions of magnetisation stand for 1 and 0."
+          ],
+          "answer": "The HDD has platters that spin, and the surface of each one is split into tracks and sectors. An arm moves the read/write head to the correct track, and the right sector spins under it. The head uses an electromagnet to magnetise tiny areas of the platter surface. Each area is magnetised in one of two directions, which represent 1 and 0.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "spinning platters in tracks and sectors; read/write head on a moving arm; electromagnet magnetises areas; direction of magnetisation gives 1 or 0",
+            "requires": [
+              "platters",
+              "tracks and sectors",
+              "read/write head",
+              "electromagnet",
+              [
+                "two directions",
+                "direction"
+              ]
+            ],
+            "forbids": [
+              "laser",
+              "pits",
+              "no moving parts",
+              "floating gate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hdd-scattered-file",
+          "prompt": "A music file is saved on an HDD in pieces: some on a track near the edge of a platter, some on a track near the centre. Why does the HDD take longer to read it than a file saved in neighbouring sectors of one track?",
+          "hint": "Follow what the moving parts must do to reach each piece.",
+          "options": [
+            {
+              "text": "the arm must move the head across to each track, then wait for each sector",
+              "correct": true
+            },
+            {
+              "text": "the platter must stop spinning each time the head moves to another track",
+              "correct": false
+            },
+            {
+              "text": "the electromagnet must change direction before it can read another track",
+              "correct": false
+            },
+            {
+              "text": "the laser must refocus each time it moves to a track of a different size",
+              "correct": false
+            }
+          ],
+          "explain": "The head reads only what spins under it, so a distant track means moving the arm, then waiting for the sector to come round. The platters never stop between reads, the electromagnet's direction sets bits only when writing, and a laser belongs to optical discs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the arm must move the head across to each track, then wait for each sector"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The second type stores data as a pattern on a shiny disc. Shine a torch at a mirror and the light comes straight back; shine it at crumpled foil and the light scatters."
+        },
+        {
+          "type": "definition",
+          "term": "optical storage",
+          "statement": "Secondary storage that holds data as pits and lands along a spiral track on a reflective disc. A laser writes data to a recordable disc by burning pits into its surface, and reads it from the way the pits and lands reflect its light.",
+          "plain": "Data read by a laser from tiny dips and flat parts on a shiny disc."
+        },
+        {
+          "type": "text",
+          "text": "Examples of [[optical-storage|optical storage]] are the compact disc (CD), the digital versatile disc (DVD) and the Blu-ray disc. Each has one long spiral track that runs from the centre outwards."
+        },
+        {
+          "type": "text",
+          "text": "Writing. The disc spins, and a laser on a moving arm is shone onto the track. On a recordable disc, the laser burns tiny pits into the reflective surface. The flat areas left between the pits are called lands. Strictly, on a CD-R or DVD-R the laser darkens a dye layer, and each dark spot reflects like a pit; \"burns pits\" is the wording mark schemes give the mark for."
+        },
+        {
+          "type": "text",
+          "text": "Reading. A lower-power laser is shone at the spinning track. A land reflects the light straight back to a light sensor. A pit scatters the light, so much less of it returns. The pattern of reflections is converted into the binary 1s and 0s."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-2-optical-read",
+          "alt": "Block diagram of an optical disc being read, five boxes. Top left, Laser on a moving arm. An arrow labelled shines on the disc points right to Spinning disc: one spiral track of pits and lands. From the disc two arrows point down. The left arrow, labelled land: light reflected back, leads to Light sensor. The right arrow, labelled pit: light scattered, leads to Little light returns, and an arrow from that box points left to Light sensor. An arrow from Light sensor points left to Pattern of reflections converted to 1s and 0s.",
+          "caption": "Reading an optical disc: lands send the laser light back to the sensor, and pits scatter it."
+        },
+        {
+          "type": "text",
+          "text": "A CD drive reads with a near-infrared laser, just beyond red light, and a DVD drive with a red laser. A Blu-ray drive uses a blue-violet laser, which has a shorter wavelength still. A shorter wavelength lets the pits and tracks be smaller and closer together, so a Blu-ray disc holds the most data and a CD the least. For the mark, \"red laser\" has been accepted for both CDs and DVDs (November 2020 mark scheme), and a June 2024 question described optical storage as using \"a red or blue laser\"."
+        },
+        {
+          "type": "example",
+          "id": "ex-read-dvd",
+          "question": "A theatre gives everyone in the audience a DVD of the show. Describe how a DVD player reads the data from the disc. [4]",
+          "steps": [
+            "The disc spins and a red laser shines on the track.",
+            "The track holds pits and lands.",
+            "Lands reflect light to a sensor; pits scatter it.",
+            "The pattern of reflections is converted to binary."
+          ],
+          "answer": "The disc is spun and a red laser is shone onto its spiral track. The track is made of pits and lands. Light that hits a land is reflected back to a sensor, while light that hits a pit is scattered, so less returns. The sensor converts the pattern of reflections into 1s and 0s.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "disc spun and laser shone on track; pits and lands; lands reflect to sensor, pits scatter; reflections converted to binary",
+            "requires": [
+              "spun",
+              "laser",
+              "pits and lands",
+              "reflected",
+              "scattered",
+              "sensor",
+              [
+                "1s and 0s",
+                "binary"
+              ]
+            ],
+            "forbids": [
+              "absorb",
+              "electromagnet",
+              "burns pits",
+              "magnetised"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-scratched-disc",
+          "prompt": "A Blu-ray disc has a fine scratch across part of its track. The scratch scatters any light that hits it. What is most likely to happen when that part of the disc is read?",
+          "hint": "Follow the laser light from a land, then from a pit, to the sensor.",
+          "options": [
+            {
+              "text": "lands under the scratch look dark to the sensor, so they can be read as pits",
+              "correct": true
+            },
+            {
+              "text": "pits under the scratch look bright to the sensor, so they can be read as lands",
+              "correct": false
+            },
+            {
+              "text": "the laser burns new pits along the scratch, so the old data is overwritten",
+              "correct": false
+            },
+            {
+              "text": "the head cannot sense the magnetised areas there, so every bit reads as 0",
+              "correct": false
+            }
+          ],
+          "explain": "A land normally reflects strongly, but the scratch scatters its light, so the sensor may read it as a pit and give wrong bits. A scratch can only lose light, so a pit can't look brighter. Reading uses a lower-power laser that burns nothing, and magnetised areas belong to an HDD.",
+          "verify": {
+            "kind": "choice",
+            "truth": "lands under the scratch look dark to the sensor, so they can be read as pits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solid-state",
+      "heading": "Solid-state (flash memory) storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A phone can be dropped, shaken in a bag and run all day on a battery, and its photos are still safe. Its storage has no spinning disc at all: it is made of flash memory chips."
+        },
+        {
+          "type": "definition",
+          "term": "solid-state storage",
+          "statement": "Secondary storage made of flash memory chips with no moving parts. It uses NAND or NOR technology: each transistor has a control gate and a floating gate, and whether electrons are trapped on the floating gate stores a 1 or a 0.",
+          "plain": "Data kept as trapped electrons in chips."
+        },
+        {
+          "type": "text",
+          "text": "Examples of [[solid-state-storage|solid-state storage]] are the solid-state drive (SSD) inside many laptops, the SD card in a camera and the USB flash drive, which plugs into a [[usb|USB]] port."
+        },
+        {
+          "type": "text",
+          "text": "Transistors. Flash memory is made of billions of tiny transistors laid out in a grid. In the simplest design, each transistor is one memory cell that holds one bit."
+        },
+        {
+          "type": "text",
+          "text": "NAND or NOR. These are the two ways the transistors can be wired together. For the exam you name them; you don't need to explain the wiring."
+        },
+        {
+          "type": "text",
+          "text": "Control gate and floating gate. Each transistor has two gates, one above the other. The floating gate is surrounded by insulating material, so electrons put on it stay trapped, even with the power off."
+        },
+        {
+          "type": "text",
+          "text": "Writing. A voltage on the control gate pulls electrons from the channel below, through a thin insulating layer, onto the floating gate. This changes the cell's bit, for example from 1 to 0. Erasing removes the electrons again."
+        },
+        {
+          "type": "text",
+          "text": "Reading. Trapped electrons change whether current flows through the transistor when the cell is read. Current or no current gives the cell's 1 or 0."
+        },
+        {
+          "type": "figure",
+          "id": "3-3-2-flash-cell",
+          "alt": "Diagram of one flash memory cell drawn as a stack of five layers, top to bottom: Control gate: a voltage is applied here; Insulating layer; Floating gate: trapped electrons or none = 1 or 0; Thin insulating layer; Channel: current flows or not when read. To the right of the stack, a box reads Writing: a voltage on the control gate pulls electrons from the channel, through the thin layer, onto the floating gate. An arrow points left from this box to the floating gate.",
+          "caption": "One flash cell. The insulating layers keep electrons on the floating gate without power, so the storage is non-volatile."
+        },
+        {
+          "type": "text",
+          "text": "Nothing moves, so solid-state storage reaches data quickly, uses little power and survives knocks. But each cell can be written only a limited number of times before it wears out."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-flash",
+          "question": "A delivery drone saves its flight video to an SD card. Explain how the SD card stores the data. [4]",
+          "steps": [
+            "Flash memory, NAND or NOR technology.",
+            "Transistors in a grid, each with a control gate and a floating gate.",
+            "A voltage on the control gate traps electrons on the floating gate.",
+            "Trapped or not gives 1 or 0, kept without power."
+          ],
+          "answer": "The SD card uses flash memory, built with NAND or NOR technology. It is made of transistors laid out in a grid, each with a control gate and a floating gate. To store a bit, a voltage on the control gate moves electrons onto the floating gate, where they are trapped. Whether electrons are trapped or not gives the transistor a value of 1 or 0, which stays when the power is off.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flash memory with NAND or NOR; transistors in a grid with control and floating gates; voltage moves electrons onto floating gate where trapped; trapped or not gives 1 or 0, kept without power",
+            "requires": [
+              "flash memory",
+              "NAND or NOR",
+              "transistors",
+              "control gate",
+              "floating gate",
+              "electrons",
+              "1 or 0"
+            ],
+            "forbids": [
+              "electromagnet",
+              "laser",
+              "platter",
+              "magnetise"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ssd-not-hdd",
+          "prompt": "A laptop has an SSD, and the school's server has an HDD. Which statement is true of the SSD but not of the HDD?",
+          "hint": "Test each statement against both drives, one at a time.",
+          "options": [
+            {
+              "text": "it keeps working if the laptop is jolted while it saves",
+              "correct": true
+            },
+            {
+              "text": "it holds on to its data with no power",
+              "correct": false
+            },
+            {
+              "text": "it keeps its data on tracks that are divided into sectors",
+              "correct": false
+            },
+            {
+              "text": "it reads each bit with a sensor that detects reflected light",
+              "correct": false
+            }
+          ],
+          "explain": "Nothing moves inside an SSD, so a jolt can't knock anything out of place, whereas a jolt can damage a working HDD's head and platters. Keeping data without power is true of both, so it isn't a difference. Tracks and sectors belong to the HDD, and reflected light to optical discs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it keeps working if the laptop is jolted while it saves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comparing",
+      "heading": "Comparing and choosing storage",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A backpack, a suitcase and a wallet all carry things, but each suits a different trip. Paper 1 gives you a situation and asks which type of storage suits it, and why."
+        },
+        {
+          "type": "text",
+          "text": "Moving parts. An HDD spins its platters and moves its arm, and an optical drive spins the disc and moves the laser, whereas solid-state storage has no moving parts."
+        },
+        {
+          "type": "text",
+          "text": "Speed. Solid-state storage reaches any data fastest, because nothing has to move into place. An HDD is slower, and an optical disc is slower still."
+        },
+        {
+          "type": "text",
+          "text": "Durability. Solid-state storage is small, light and survives knocks, whereas a knock can damage a working HDD and an optical disc can be scratched."
+        },
+        {
+          "type": "text",
+          "text": "Power. Solid-state storage uses little power, whereas an HDD or optical drive needs a motor to spin the disc."
+        },
+        {
+          "type": "text",
+          "text": "Cost and capacity. Magnetic storage costs less per [[gibibyte|GiB]] than solid-state storage, so large amounts of data are cheaper to keep on HDDs. Optical discs are cheap to make, so they suit handing out copies, but each one holds much less than an HDD."
+        },
+        {
+          "type": "text",
+          "text": "Wear. Each flash cell survives a limited number of writes, whereas magnetic storage can be rewritten many more times, so it suits data that is overwritten all day."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-hdd-bluray",
+          "question": "A family keeps its photo collection on an HDD and posts a copy to relatives on a Blu-ray disc. Describe two differences between how the HDD and the Blu-ray disc store the data. [4]",
+          "steps": [
+            "The HDD stores data as magnetised areas on its platters.",
+            "The Blu-ray disc stores data as pits and lands on its surface.",
+            "The HDD writes and reads using an electromagnet in its read/write head.",
+            "The Blu-ray disc is written and read using a blue-violet laser."
+          ],
+          "answer": "The HDD stores data as tiny magnetised areas on its platters, whereas the Blu-ray disc stores data as pits and lands on its surface. The HDD writes and reads data using an electromagnet in its read/write head, whereas the Blu-ray disc is written and read using a blue-violet laser.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "HDD magnetised areas vs Blu-ray pits and lands; HDD electromagnet head vs Blu-ray blue-violet laser",
+            "requires": [
+              "magnetised",
+              "pits and lands",
+              "electromagnet",
+              "laser",
+              "whereas"
+            ],
+            "forbids": [
+              "no moving parts",
+              "red laser",
+              "floating gate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-difference-sd-hdd",
+          "prompt": "A student is asked for one difference between an SD card and an HDD. Which sentence earns the marks?",
+          "hint": "Mark each sentence as an examiner would, against exactly what the question asks for.",
+          "options": [
+            {
+              "text": "an SD card has no moving parts, whereas an HDD has spinning platters and an arm",
+              "correct": true
+            },
+            {
+              "text": "an SD card has no moving parts, so it is less likely to be damaged if dropped",
+              "correct": false
+            },
+            {
+              "text": "both are non-volatile, so both keep their data when the power is off",
+              "correct": false
+            },
+            {
+              "text": "an SD card uses transistors, whereas an HDD stores its data using a laser",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first gives a true feature of each device. The second describes the SD card alone, the third is a similarity, and the fourth gives the HDD a laser, which belongs to optical discs.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an SD card has no moving parts, whereas an HDD has spinning platters and an arm"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-choose-zoo",
+          "question": "A zoo is choosing storage for two uses. (a) Handheld devices that keepers carry around the zoo all day to record feeding. (b) Thousands of copies of a short wildlife film, given free to visitors to play on a home DVD player, so each copy must cost very little. Identify the most suitable type of storage for each use, and justify each choice. [6]",
+          "steps": [
+            "(a) Solid-state storage.",
+            "(a) No moving parts, so less likely to be damaged if a keeper drops the device.",
+            "(a) Low power, so the battery lasts the working day.",
+            "(b) Optical storage, a DVD.",
+            "(b) Cheap to make per disc, so thousands of copies cost little.",
+            "(b) Plays in the visitors' home DVD players."
+          ],
+          "answer": "(a) Solid-state storage. With no moving parts, it is less likely to be damaged when a keeper drops a device. It uses little power, so the battery lasts the whole working day. (b) Optical storage, a DVD. Each disc is cheap to make, so thousands of copies cost little. A DVD can be played in the visitors' home DVD players.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) solid-state: no moving parts so not damaged if dropped; low power so battery lasts; (b) optical DVD: cheap per disc; plays in home DVD player",
+            "requires": [
+              "solid-state",
+              "no moving parts",
+              "little power",
+              "optical",
+              "cheap",
+              "DVD players"
+            ],
+            "forbids": [
+              "HDD",
+              "magnetic"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cctv-storage",
+          "prompt": "A school's CCTV recorder records video from every camera, day and night. It keeps several weeks of footage, so it needs a lot of capacity, and it rewrites its storage all the time. Which choice and reason fit best?",
+          "hint": "Pick out the two needs the recorder has, then test each reason against them.",
+          "options": [
+            {
+              "text": "magnetic, because it is cheaper per GiB and lasts through more rewrites",
+              "correct": true
+            },
+            {
+              "text": "solid-state, because it has no moving parts and survives being knocked",
+              "correct": false
+            },
+            {
+              "text": "optical, because a Blu-ray disc holds more data than a DVD or a CD",
+              "correct": false
+            },
+            {
+              "text": "solid-state, because its flash cells last through more rewrites than magnetic",
+              "correct": false
+            }
+          ],
+          "explain": "The recorder needs cheap capacity and constant rewriting, and magnetic storage gives both. No moving parts is true of solid-state but meets neither need, and the last option reverses the fact: flash cells wear out sooner. Even a Blu-ray disc holds far less than an HDD.",
+          "verify": {
+            "kind": "choice",
+            "truth": "magnetic, because it is cheaper per GiB and lasts through more rewrites"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leaflet-type",
+          "prompt": "A leaflet for a storage device says: \"The data sits on many separate circles, one inside another, and each circle is split into numbered sections. An arm moves out to the right circle.\" Which type of storage is described, and what is an example?",
+          "hint": "Test each part of the description against each type of storage in turn.",
+          "options": [
+            {
+              "text": "magnetic, such as a hard disk drive",
+              "correct": true
+            },
+            {
+              "text": "optical, such as a Blu-ray disc",
+              "correct": false
+            },
+            {
+              "text": "magnetic, such as a USB flash drive",
+              "correct": false
+            },
+            {
+              "text": "solid-state, such as an SSD",
+              "correct": false
+            }
+          ],
+          "explain": "Separate circles split into sections are tracks and sectors, so it is magnetic, such as an HDD. An optical disc also spins under a part on an arm, but its data runs along one spiral track, not separate circles. A USB flash drive is solid-state, and nothing in an SSD moves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "magnetic, such as a hard disk drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Magnetic storage, such as an HDD: spinning platters, each surface split into tracks and sectors. An electromagnet in the read/write head, moved by an arm, magnetises tiny areas one way or the other for 1 and 0, and reads them by sensing each direction."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Optical storage (CD, DVD, Blu-ray): to write a recordable disc, a laser burns pits into the spinning disc's spiral track, leaving lands between them. To read, lands reflect laser light back to a sensor and pits scatter it, and the pattern gives the 1s and 0s."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Solid-state storage (SSD, SD card, USB flash drive): flash memory using NAND or NOR technology. Each transistor has a control gate and a floating gate; electrons trapped on the floating gate, or none, store a 1 or a 0 with no power needed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Solid-state storage has no moving parts, so it reaches data faster, uses less power and survives knocks better than magnetic or optical storage. Magnetic storage costs less per GiB and lasts through more rewrites than flash memory."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A CD is read with a near-infrared laser and a DVD with a red laser (the November 2020 mark scheme accepted \"red laser\" for both). Blu-ray uses a blue-violet laser with a shorter wavelength, so its pits can be smaller, and a Blu-ray disc holds the most data of the three."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that a pit absorbs the laser light. A pit scatters the light, so less returns to the sensor; a land reflects it straight back.",
+    "Describing one type only in a \"difference\". Each point names both: \"an optical drive spins its disc, whereas nothing moves in solid-state storage\".",
+    "Justifying a choice with a feature of a different type, such as an HDD \"because it has no moving parts\". Check each reason is true of the type you chose.",
+    "Writing \"faster\" or \"better\" with no comparison or reason. Say what is faster than what, and why: nothing has to move into place in solid-state storage.",
+    "Repeating the example the question already gives. If it names an SSD, give an SD card or a USB flash drive as other solid-state examples.",
+    "Mixing up the technologies. Platters with tracks and sectors and an electromagnet are magnetic; a laser with pits and lands is optical; control and floating gates are solid-state."
+  ],
+  "examTips": [
+    "\"Describe\" how storage works (Paper 1): one feature per sentence, naming the part that does each job: platters, tracks and sectors, head and electromagnet; or disc, laser, pits and lands, sensor; or transistors, control and floating gates, electrons, NAND or NOR.",
+    "\"Give\" an example: name a kind of device, not a brand. HDD for magnetic; CD, DVD or Blu-ray for optical; SSD, SD card or USB flash drive for solid-state.",
+    "\"Identify\" the most suitable storage and justify it (Paper 1): each reason must be true of the type you chose and linked to the situation, such as \"no moving parts, so it is less likely to be damaged when the device is dropped\"."
+  ],
+  "readingMinutes": 29
+}

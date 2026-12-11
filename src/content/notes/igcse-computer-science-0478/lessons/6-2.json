@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "6.2",
+  "slug": "robotics",
+  "title": "Robotics",
+  "level": "0478",
+  "topic": 6,
+  "summary": "[[robotics|Robotics]] covers the design, construction and operation of [[robot|robots]]. A robot is a machine with three characteristics: a framework with moving parts (its mechanical structure), electrical components including [[sensor|sensors]], a [[microprocessor|microprocessor]] and [[actuator|actuators]], and a program that can be changed. Paper 1 asks you to describe these characteristics and to explain the advantages and disadvantages of robots in a given role.",
+  "goals": [
+    {
+      "text": "Describe what is meant by robotics, with examples such as factory equipment, domestic robots and drones.",
+      "bullets": [
+        "6.2-1"
+      ]
+    },
+    {
+      "text": "Describe the three characteristics of a robot, using the parts of the robot a question describes.",
+      "bullets": [
+        "6.2-2"
+      ]
+    },
+    {
+      "text": "Decide whether a machine is a robot, and which characteristic each of its parts shows.",
+      "bullets": [
+        "6.2-2"
+      ]
+    },
+    {
+      "text": "Describe the roles robots perform in industry, transport, agriculture, medicine, the home and entertainment.",
+      "bullets": [
+        "6.2-3"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of using robots in a given scenario, for the person the question names.",
+      "bullets": [
+        "6.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.1",
+    "3.2.2",
+    "3.2.3",
+    "6.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is robotics",
+    "characteristics of a robot",
+    "mechanical structure electrical components programmable",
+    "advantages and disadvantages of robots",
+    "uses of robots",
+    "robots in industry agriculture medicine"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-analogue-readings",
+      "prompt": "A fruit-picking robot's light sensor sends analogue readings. What must happen to them before the robot's microprocessor can process them?",
+      "hint": "Ask what form of data a microprocessor works with, and compare it with the form the sensor sends.",
+      "options": [
+        {
+          "text": "an ADC converts them to digital data",
+          "correct": true
+        },
+        {
+          "text": "the sensor compares them with stored values",
+          "correct": false
+        },
+        {
+          "text": "an actuator turns them into movement",
+          "correct": false
+        },
+        {
+          "text": "nothing, as a microprocessor processes analogue data",
+          "correct": false
+        }
+      ],
+      "explain": "A microprocessor can only process digital data, so an ADC converts the analogue readings first. The sensor only measures and sends, and an actuator acts later, on the microprocessor's signal. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an ADC converts them to digital data"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-greenhouse-decides",
+      "prompt": "In an automatic greenhouse, a moisture sensor sends readings, and a pump waters the plants when the soil is too dry. Which part decides when to water?",
+      "hint": "Work out the job each part does in the control loop.",
+      "options": [
+        {
+          "text": "the microprocessor, as soon as a reading is below its stored value",
+          "correct": true
+        },
+        {
+          "text": "the moisture sensor, as soon as it measures dry soil",
+          "correct": false
+        },
+        {
+          "text": "the pump, as soon as it receives a dry reading",
+          "correct": false
+        }
+      ],
+      "explain": "The sensor only measures and sends data, and the pump only acts on a signal. The microprocessor compares each reading with the stored value and signals the pump. Revise it in {{lesson:6.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the microprocessor, as soon as a reading is below its stored value"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "robots",
+      "heading": "Robotics and the characteristics of a robot",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A robot lawnmower cuts the grass while its owners are at work. It finds the edge of the lawn, steers round a sleeping cat and returns to its dock to charge, with nobody guiding it."
+        },
+        {
+          "type": "definition",
+          "term": "robotics",
+          "statement": "The branch of computer science that deals with the design, construction and operation of robots.",
+          "plain": "Everything involved in planning, building and running robots."
+        },
+        {
+          "type": "text",
+          "text": "In [[robotics|robotics]], design is planning a robot's shape, parts and program. Construction is building its framework and fitting its electrical components. Operation is programming the robot and running it, so that it carries out its tasks."
+        },
+        {
+          "type": "text",
+          "text": "Examples you may meet in a question include factory equipment, such as arms that weld or paint, domestic robots, such as robot vacuum cleaners and lawnmowers, and drones, which are flying robots."
+        },
+        {
+          "type": "definition",
+          "term": "robot",
+          "statement": "A machine that is programmable and has a mechanical structure or framework with moving parts, together with electrical components, for example sensors, a microprocessor and actuators.",
+          "plain": "A machine with a body, electronics and a program that tells it what to do."
+        },
+        {
+          "type": "text",
+          "text": "A [[robot|robot]] has three characteristics. A question about any robot expects you to find all three in it."
+        },
+        {
+          "type": "text",
+          "text": "Mechanical structure. The robot has a physical framework, or body, that holds its parts together. Moving parts fixed to it, such as wheels, legs, arms, grippers or rotors, let it move or handle objects. A fixed case round some electronics, with nothing that moves, does not count."
+        },
+        {
+          "type": "text",
+          "text": "Electrical components. [[sensor|Sensors]] measure the robot's surroundings and send the data to a [[microprocessor|microprocessor]]. The microprocessor processes the data and decides what to do. [[actuator|Actuators]], such as motors, then move the robot's parts."
+        },
+        {
+          "type": "text",
+          "text": "Programmable. The robot carries out a program stored in its memory. The program can be changed, so the same robot can be set to do a new task, or the same task in a new way."
+        },
+        {
+          "type": "figure",
+          "id": "6-2-lawnmower-parts",
+          "alt": "Block diagram of a robot lawnmower's parts. A large dashed frame labelled Robot lawnmower: mechanical structure (body, wheels, blade) surrounds everything. On the left, a dashed frame labelled Sensors holds two boxes: Proximity sensor (measures distance to obstacles) above Magnetic field sensor (measures the boundary wire's magnetic field). An arrow points from each sensor box right to a box in the middle labelled Microprocessor compares data with stored values. On the right, a dashed frame labelled Actuators holds two boxes: Wheel motors above Blade motor. An arrow points from the Microprocessor box right to each actuator box. Below the Microprocessor box is a box labelled Stored program (can be changed), with an arrow pointing up from it to the Microprocessor box.",
+          "caption": "All three characteristics in one robot: the frame round everything is the mechanical structure, the sensor, microprocessor and motor boxes are electrical components, and the stored program makes it programmable."
+        },
+        {
+          "type": "text",
+          "text": "The electrical components work in the loop from {{lesson:6.1}}. A sensor sends data, the microprocessor compares it with stored values, and it signals an actuator when action is needed. The program sets the stored values and the actions."
+        },
+        {
+          "type": "text",
+          "text": "Some robots act on their own, with no person in control. Others, such as many drones and the robot arms used in surgery, are guided by a person through remote controls. Both kinds are robots, because both have all three characteristics."
+        },
+        {
+          "type": "text",
+          "text": "A robot does not need artificial intelligence: many robots only follow their program. Some also use [[machine-learning|machine learning]], so they can adapt their own processes as they collect more data ({{lesson:6.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-pool-robot-characteristics",
+          "question": "A family buys a pool-cleaning robot. It crawls along the floor and walls of their swimming pool on rubber tracks, scrubbing them with spinning brushes. The owners can set it to clean only the floor. Describe three characteristics of the pool-cleaning robot that make it a robot. [3]",
+          "steps": [
+            "Mechanical structure: a waterproof body, or framework, with the tracks and brushes fixed to it.",
+            "Electrical components: a sensor, such as a proximity sensor that measures the distance to the walls; a microprocessor that processes the sensor data; actuators, such as the motors that drive the tracks and spin the brushes.",
+            "Programmable: its cleaning program can be changed, as when the owners set it to clean only the floor."
+          ],
+          "answer": "The pool-cleaning robot has a mechanical structure: a waterproof framework with the tracks and brushes fixed to it. It has electrical components, for example a proximity sensor that measures the distance to the walls, a microprocessor that processes the sensor data, and motors that act as actuators to drive the tracks and spin the brushes. It is programmable, because its cleaning program can be changed, for example to clean only the floor.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "mechanical structure: framework with tracks and brushes; electrical components: proximity sensor, microprocessor, motors as actuators; programmable: the cleaning program can be changed",
+            "requires": [
+              "mechanical structure",
+              "electrical components",
+              [
+                "proximity sensor",
+                "sensor"
+              ],
+              "microprocessor",
+              [
+                "actuators",
+                "actuator"
+              ],
+              "programmable"
+            ],
+            "forbids": [
+              "artificial intelligence",
+              "the sensor decides"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-co2-monitor-not-robot",
+          "question": "A school fits a carbon dioxide monitor in each classroom. It has a gas sensor, a microprocessor that compares each reading with a limit stored in its program, a small screen and a buzzer that sounds when the room needs fresh air. Students call it \"the classroom robot\". Explain why the monitor is not a robot. [3]",
+          "steps": [
+            "A robot has a mechanical structure, a framework with moving parts; the monitor is a fixed box with no moving parts.",
+            "A robot has actuators, such as motors, that move its parts; the monitor has none, because its screen and buzzer are [[output-device|output devices]] that move nothing.",
+            "So the monitor cannot move itself or act on anything around it; it only measures the air and warns people."
+          ],
+          "answer": "A robot has a mechanical structure, a framework with moving parts, but the monitor is a fixed box with no moving parts. A robot has actuators, such as motors, that move its parts, but the monitor has none: its screen and buzzer are output devices that move nothing. So the monitor cannot move itself or act on anything around it; it only measures the air and warns people. Its sensor, microprocessor and program are not enough, because a robot needs all three characteristics.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no mechanical structure: a fixed box with no moving parts; no actuators: the screen and buzzer move nothing; so it cannot move itself or act on objects",
+            "requires": [
+              "mechanical structure",
+              "moving parts",
+              [
+                "actuators",
+                "actuator"
+              ],
+              "cannot move"
+            ],
+            "forbids": [
+              "no sensor",
+              "no microprocessor",
+              "not programmable",
+              "artificial intelligence"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-machine-robot",
+          "prompt": "A science museum labels four machines as robots. Which one really has all three characteristics of a robot?",
+          "hint": "Test each machine against the three characteristics in turn.",
+          "options": [
+            {
+              "text": "a window cleaner that follows a stored route and uses edge sensors to stay on the glass",
+              "correct": true
+            },
+            {
+              "text": "a phone app with a cartoon guide that talks visitors round the exhibits",
+              "correct": false
+            },
+            {
+              "text": "a clockwork toy dog that walks forward after its key has been wound up",
+              "correct": false
+            },
+            {
+              "text": "a desk fan that a visitor turns between three speeds with a dial",
+              "correct": false
+            }
+          ],
+          "explain": "The window cleaner has a moving body, sensors and motors, and it follows a program. The phone app is software only, with no mechanical structure. The clockwork dog moves but has no electrical components and runs no program. The fan's motor is electrical, but the fan only does what the dial is set to: it runs no program.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a window cleaner that follows a stored route and uses edge sensors to stay on the glass"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-warehouse-motor-characteristic",
+          "prompt": "A warehouse robot that carries shelves to packing staff has a steel frame, four wheels, a camera, a microprocessor and a small motor driving each wheel. Which characteristic of a robot does each of these motors show?",
+          "hint": "Decide what job the motor does, then match that job to a characteristic.",
+          "options": [
+            {
+              "text": "electrical components, as an actuator",
+              "correct": true
+            },
+            {
+              "text": "electrical components, as a sensor",
+              "correct": false
+            },
+            {
+              "text": "a mechanical structure, as a moving part",
+              "correct": false
+            },
+            {
+              "text": "being programmable, as it follows its route",
+              "correct": false
+            }
+          ],
+          "explain": "A motor turns an electrical signal into movement, so it is an actuator, one of the electrical components. The wheels it turns are part of the mechanical structure, but the motor itself is electrical. A sensor measures, and the motor measures nothing. The route the robot follows is its program in memory, not the motor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "electrical components, as an actuator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "roles",
+      "heading": "Roles robots perform",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Robots take on jobs that are heavy, repetitive, dangerous or need great precision. Their roles fall into six areas."
+        },
+        {
+          "type": "text",
+          "text": "Industry. Robot arms weld, paint and assemble products on production lines. In warehouses, robots fetch shelves, move heavy goods and pack orders into boxes."
+        },
+        {
+          "type": "text",
+          "text": "Transport. Self-driving cars and driverless trains carry passengers. At ports, robot cranes and driverless vehicles move and stack shipping containers."
+        },
+        {
+          "type": "text",
+          "text": "Agriculture. Robots pick fruit, remove weeds and milk cows. Drones spray crops and photograph fields, so the farmer can spot plants that are unhealthy."
+        },
+        {
+          "type": "text",
+          "text": "Medicine. Robot arms, guided by a surgeon, make very small, precise movements during operations. Other robots dispense medicines in hospital pharmacies or disinfect empty rooms with ultraviolet light."
+        },
+        {
+          "type": "text",
+          "text": "Domestic settings. Robots vacuum floors, mow lawns and clean windows or swimming pools in people's homes."
+        },
+        {
+          "type": "text",
+          "text": "Entertainment. Animatronic robots play characters in theme parks and films. Robot arms carry riders on some rides, and camera drones film sport and live events."
+        },
+        {
+          "type": "example",
+          "id": "ex-sewer-robot-reasons",
+          "question": "A city council sends a small robot on tracks through its old sewer pipes. The pipes are too narrow for a person to crawl through and can contain toxic gases. The robot's camera and gas sensors send data back to engineers on the surface. Explain two reasons why a robot is used for this role instead of a person. [4]",
+          "steps": [
+            "Reason 1: the pipes can contain toxic gases.",
+            "So no worker is sent into the pipes to breathe them in or be harmed.",
+            "Reason 2: the pipes are too narrow for a person.",
+            "But the robot is small enough to travel through them and send back data from places no person can reach."
+          ],
+          "answer": "The sewer pipes can contain toxic gases. Using a robot means no worker has to go into the pipes, so nobody can breathe in the gases or be harmed. The pipes are too narrow for a person to crawl through. The robot is small enough to travel along them, so its camera and gas sensors can send back data from places no person could reach.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "toxic gases, so no worker is harmed; pipes too narrow for a person, but the robot fits and sends back data",
+            "requires": [
+              "toxic gases",
+              [
+                "no worker",
+                "nobody"
+              ],
+              [
+                "harmed",
+                "harm"
+              ],
+              "too narrow",
+              [
+                "small enough",
+                "fits"
+              ]
+            ],
+            "forbids": [
+              "robots never make mistakes",
+              "sensors decide"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-robot-job",
+          "prompt": "A bicycle factory is choosing which job to give its new robot arm. Which job suits a robot better than a person?",
+          "hint": "For each job, ask whether a program written in advance could handle it, and what the robot would gain over a person.",
+          "options": [
+            {
+              "text": "spraying paint on bike frames in a booth full of harmful fumes",
+              "correct": true
+            },
+            {
+              "text": "calming a customer whose new bike has an unusual fault",
+              "correct": false
+            },
+            {
+              "text": "choosing the colours for next year's bikes",
+              "correct": false
+            },
+            {
+              "text": "repairing a machine that has broken in a way never seen before",
+              "correct": false
+            }
+          ],
+          "explain": "Spraying paint is the same movement each time, so a program can cover it, and the fumes would harm a person. Calming a customer needs human contact, and choosing colours needs judgement no program has. A new kind of breakdown is the unexpected situation a robot's program does not cover.",
+          "verify": {
+            "kind": "choice",
+            "truth": "spraying paint on bike frames in a booth full of harmful fumes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Advantages and disadvantages of robots",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Whether a robot is worth using depends on who you ask. The owner, the workers and the customers each gain and lose different things."
+        },
+        {
+          "type": "text",
+          "text": "Advantages. Each one is a point, then the reason it matters."
+        },
+        {
+          "type": "text",
+          "text": "Works without breaks. A robot can work 24 hours a day without getting tired, so more is produced."
+        },
+        {
+          "type": "text",
+          "text": "Consistent and precise. It repeats the same movement accurately every time, so there are fewer errors and the quality stays the same."
+        },
+        {
+          "type": "text",
+          "text": "Safer for people. It can work in dangerous places, such as near toxic chemicals, radiation, deep water or explosives, so no person is put at risk."
+        },
+        {
+          "type": "text",
+          "text": "Takes on heavy and boring work. Workers no longer lift heavy loads or repeat dull tasks, so they are less likely to be injured and can do more skilled work."
+        },
+        {
+          "type": "text",
+          "text": "Lower wage costs. Over time the owner may spend less on wages, because fewer workers are needed."
+        },
+        {
+          "type": "text",
+          "text": "Disadvantages. Again, each is a point with its reason."
+        },
+        {
+          "type": "text",
+          "text": "Expensive. Robots cost a lot to buy, set up and maintain, and they need skilled technicians to repair and reprogram them."
+        },
+        {
+          "type": "text",
+          "text": "Job losses. Workers whose tasks are taken over may lose their jobs, or need retraining for new ones."
+        },
+        {
+          "type": "text",
+          "text": "Limited to its program. A robot without AI can only do what its program covers, so an unexpected situation may stop it or make it act wrongly."
+        },
+        {
+          "type": "text",
+          "text": "Breakdowns. If a part, a sensor or the software fails, the work stops until the robot is repaired."
+        },
+        {
+          "type": "text",
+          "text": "Less human contact. People who are served or cared for by robots may see fewer people, which some find lonely or hard to cope with."
+        },
+        {
+          "type": "example",
+          "id": "ex-milking-robot",
+          "question": "A dairy farm replaces its workers' twice-a-day milking with a milking robot. Each cow walks into the robot's stall whenever it chooses, and the robot attaches the milking cups and records how much milk the cow gives at every visit. Explain one advantage and one disadvantage to the farmer of using the milking robot. [4]",
+          "steps": [
+            "Advantage: the robot records each cow's milk at every visit.",
+            "So the farmer can spot a cow whose milk suddenly drops, which can be a sign of illness, and treat it early.",
+            "Disadvantage: the milking robot is expensive to buy, install and maintain.",
+            "So the farmer has to pay a large amount before saving anything on wages, and a breakdown needs a skilled technician."
+          ],
+          "answer": "One advantage is that the robot records how much milk each cow gives at every visit. So the farmer can spot a cow whose milk suddenly drops, which can be a sign of illness, and treat it early. One disadvantage is that the milking robot is expensive to buy, install and maintain. So the farmer has to pay a large amount before saving anything on wages, and needs a skilled technician whenever it breaks down.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: records each cow's milk, so the farmer spots illness early; disadvantage: expensive to buy, install and maintain, so a large cost before wage savings",
+            "requires": [
+              "advantage",
+              "records",
+              [
+                "illness",
+                "ill"
+              ],
+              "disadvantage",
+              "expensive",
+              [
+                "maintain",
+                "maintenance"
+              ]
+            ],
+            "forbids": [
+              "robots never break down",
+              "no maintenance"
+            ]
+          }
+        },
+        {
+          "type": "examTip",
+          "text": "Name who gains. Saving on wages helps the owner; no heavy lifting helps the workers; faster, more accurate service helps the customers. An advantage given to the wrong person earns no marks."
+        },
+        {
+          "type": "check",
+          "id": "check-pharmacy-patients",
+          "prompt": "A hospital pharmacy installs a robot that picks boxes of medicine from its shelves for each prescription, scanning each box's barcode as it does. Which is an advantage to the hospital's patients?",
+          "hint": "Work out who gains from each option before choosing.",
+          "options": [
+            {
+              "text": "fewer wrong medicines are handed out",
+              "correct": true
+            },
+            {
+              "text": "the hospital pays fewer pharmacy staff",
+              "correct": false
+            },
+            {
+              "text": "pharmacy staff no longer climb ladders to high shelves",
+              "correct": false
+            },
+            {
+              "text": "the robot can be reprogrammed for new shelves",
+              "correct": false
+            }
+          ],
+          "explain": "Every option is a true advantage, but only one helps the patients: scanning each box means fewer wrong medicines. Paying fewer staff is an advantage to the hospital as an employer. Not climbing ladders helps the staff, and reprogramming helps whoever runs the pharmacy.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fewer wrong medicines are handed out"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cleaning-robot-blocked",
+          "prompt": "A shopping centre's floor-cleaning robot follows a programmed route each night. One night a new display stand blocks part of the route. The robot stops in front of it and waits until a member of staff steers it round the stand. Which disadvantage of robots does this show?",
+          "hint": "Ask what went wrong in this event, then which disadvantage describes it.",
+          "options": [
+            {
+              "text": "it may not cope with a situation its program does not cover",
+              "correct": true
+            },
+            {
+              "text": "it is expensive to buy, set up and maintain",
+              "correct": false
+            },
+            {
+              "text": "the centre's cleaning staff may lose their jobs",
+              "correct": false
+            },
+            {
+              "text": "its sensors cannot detect objects in its path",
+              "correct": false
+            }
+          ],
+          "explain": "The robot detected the stand, since it stopped, so its sensors worked. Its program had no way round the new obstacle, so it could not carry on alone. The cost and the job losses are real disadvantages, but nothing in this event shows them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it may not cope with a situation its program does not cover"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A robot has three characteristics: a mechanical structure, meaning a framework or body with moving parts; electrical components, for example sensors, a microprocessor and actuators; and it is programmable, so its program can be changed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Advantages of robots, each with its reason: they work without breaks, so output rises; they are consistent and precise, so there are fewer errors; they work in dangerous places, so people stay safe; they take heavy and repetitive work from workers, who are injured less; over time they may cut wage costs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Disadvantages of robots: they are expensive to buy, set up and maintain; workers may lose jobs or need retraining; a robot without AI does only what its program covers, so it may not cope with the unexpected; a breakdown stops the work; people may get less human contact."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Robotics is the branch of computer science dealing with the design, construction and operation of robots, such as factory equipment, domestic robots and drones."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A robot may act on its own or be guided by a person by remote control, and it does not need AI: it is a robot if it has all three characteristics."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling any automated or smart device a robot. Check the device against all three characteristics; if one is missing, such as a mechanical structure, it is not a robot.",
+    "Saying a robot must have artificial intelligence. Many robots only follow their program; AI is not one of the three characteristics.",
+    "Saying the sensor decides what the robot does. The sensor only sends data; the microprocessor compares it with stored values and signals the actuators.",
+    "Giving an advantage to the wrong person, or with no reason. If the question asks about the workers, \"it saves on wages\" helps the owner instead; give the point, then why it matters to that person.",
+    "Writing that robots never make mistakes. They repeat a task consistently, but a faulty sensor, part or program makes them act wrongly."
+  ],
+  "examTips": [
+    "\"Give\" or \"State\" characteristics of a robot (Paper 1): if the question already names one, such as being programmable, give the other two. Each characteristic earns one mark.",
+    "\"Describe the characteristics\" (Paper 1): write one sentence per characteristic, and tie each to the robot in the question: its frame, a sensor or motor it uses, and the program it follows.",
+    "\"Explain one advantage\" or \"Explain one disadvantage\" (Paper 1, usually 2 marks): give the point, then why it matters in this scenario, for the person the question names.",
+    "Robot questions often go on to ask how its sensors and microprocessor work together: describe the loop from {{lesson:6.1}}, using the values the question gives."
+  ],
+  "readingMinutes": 25
+}

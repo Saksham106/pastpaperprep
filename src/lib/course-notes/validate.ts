@@ -58,7 +58,9 @@ export const VERIFY_KINDS: Record<string, KindSpec> = {
   // Computer science: the printed output of a code block in this lesson (truth: its id; python / java / setup are
   // the question's own extra lines: calls, or the SQL that builds the tables shown), a number in another base, and
   // a Boolean expression or truth-table column.
-  output: { optional: ["python", "java", "setup", "dp", "uses"], on: ["example", "choice", "numeric"] },
+  // Cambridge pseudocode blocks (IGCSE 0478) also take pseudocode (lines after the block), setup (pseudocode before it),
+  // pythonSetup (the same data for the python version) and input (the values INPUT reads, one per line).
+  output: { optional: ["python", "java", "setup", "dp", "uses", "pseudocode", "pythonSetup", "input"], on: ["example", "choice", "numeric"] },
   base: { required: ["base"], optional: ["bits"], on: ANSWER },
   boolean: { optional: ["minimal", "column", "vars"], on: ANSWER },
 };
@@ -119,7 +121,7 @@ export function verifyErrors(verify: Verify | undefined, on: "example" | "choice
     const name = `${kind}.${key}`;
     if (VERIFY_ENUMS[name] && !VERIFY_ENUMS[name].includes(verify[key] as string)) errors.push(`verify ${name} must be one of ${VERIFY_ENUMS[name].join(", ")}`);
     if (VERIFY_BOOLEANS.includes(name) && typeof verify[key] !== "boolean") errors.push(`verify ${name} must be true or false`);
-    if ((key === "unit" || key === "var" || key === "per" || key === "vars" || key === "python" || key === "java" || key === "setup" || key === "direction") && !(typeof verify[key] === "string" && (verify[key] as string).trim())) errors.push(`verify ${name} must be non-empty text`);
+    if ((key === "unit" || key === "var" || key === "per" || key === "vars" || key === "python" || key === "java" || key === "setup" || key === "direction" || key === "pseudocode" || key === "pythonSetup" || key === "input") && !(typeof verify[key] === "string" && (verify[key] as string).trim())) errors.push(`verify ${name} must be non-empty text`);
     if (VERIFY_ARRAYS.includes(name)) {
       const value = verify[key];
       const alternatives = name === "explanation.requires";
@@ -263,14 +265,24 @@ export function validateLesson(lesson: Lesson, ctx: ValidationContext): string[]
     if (verify?.kind !== "output") return;
     const code = codeBlocks.get(verify.truth);
     if (!code) return fail(path, `${id}: verify output truth must be the id of a code block in this lesson (got ${verify.truth})`);
-    if (code.sql !== undefined && ("python" in verify || "java" in verify)) fail(path, `${id}: an SQL code block takes setup (the tables), not python / java calls`);
-    if (code.sql === undefined && "setup" in verify) fail(path, `${id}: setup is for SQL code blocks`);
-    if (code.sql === undefined && ("python" in verify) !== ("java" in verify)) fail(path, `${id}: give the extra lines in both languages (python and java) or in neither`);
+    const pseudoOnly = ["pseudocode", "pythonSetup", "input"].filter((key) => key in verify);
+    if (code.pseudocode !== undefined) {
+      if ("java" in verify) fail(path, `${id}: a pseudocode block takes pseudocode (and python) lines, not java`);
+      if (code.python === undefined && ("python" in verify || "pythonSetup" in verify)) fail(path, `${id}: python / pythonSetup are for a pseudocode block with a python version`);
+      if (code.python !== undefined && ("pseudocode" in verify) !== ("python" in verify)) fail(path, `${id}: give the extra lines in both versions (pseudocode and python) or in neither`);
+      if (code.python !== undefined && ("setup" in verify) !== ("pythonSetup" in verify)) fail(path, `${id}: give the setup in both versions (setup and pythonSetup) or in neither`);
+    } else {
+      if (pseudoOnly.length) fail(path, `${id}: ${pseudoOnly.join(", ")} are for pseudocode blocks`);
+      if (code.sql !== undefined && ("python" in verify || "java" in verify)) fail(path, `${id}: an SQL code block takes setup (the tables), not python / java calls`);
+      if (code.sql === undefined && "setup" in verify) fail(path, `${id}: setup is for SQL code blocks`);
+      if (code.sql === undefined && ("python" in verify) !== ("java" in verify)) fail(path, `${id}: give the extra lines in both languages (python and java) or in neither`);
+    }
     if ("uses" in verify) {
       const uses = (verify as { uses?: unknown }).uses;
-      if (code.sql !== undefined) fail(path, `${id}: uses is for Python/Java blocks; SQL takes setup`);
-      else if (!Array.isArray(uses) || !uses.length || uses.some((ref) => typeof ref !== "string" || ref === verify.truth || !codeBlocks.get(ref) || codeBlocks.get(ref)!.sql !== undefined)) {
-        fail(path, `${id}: verify output uses must list other Python/Java code blocks in this lesson, run first in order (got ${JSON.stringify(uses)})`);
+      const sameKind = (ref: CodeBlock) => (code.pseudocode !== undefined ? ref.pseudocode !== undefined && (ref.python !== undefined) === (code.python !== undefined) : ref.sql === undefined && ref.pseudocode === undefined);
+      if (code.sql !== undefined) fail(path, `${id}: uses is for Python/Java and pseudocode blocks; SQL takes setup`);
+      else if (!Array.isArray(uses) || !uses.length || uses.some((ref) => typeof ref !== "string" || ref === verify.truth || !codeBlocks.get(ref) || !sameKind(codeBlocks.get(ref)!))) {
+        fail(path, `${id}: verify output uses must list other code blocks of the same kind in this lesson (pseudocode with the same versions, or Python/Java), run first in order (got ${JSON.stringify(uses)})`);
       }
     }
   };
@@ -295,9 +307,15 @@ export function validateLesson(lesson: Lesson, ctx: ValidationContext): string[]
       claim(block.id, path);
       const shown = CODE_LANGUAGES.filter((language) => typeof block[language] === "string");
       for (const language of shown) if (!block[language]!.trim()) fail(path, `code ${block.id}: ${language} is empty`);
-      const ok = (shown.length === 2 && shown.includes("python") && shown.includes("java")) || (shown.length === 1 && shown[0] === "sql");
-      if (!ok) fail(path, `code ${block.id} needs python and java together (the exam's two versions), or sql alone (got ${shown.join(", ") || "none"})`);
+      const ok =
+        (shown.length === 2 && shown.includes("python") && shown.includes("java")) ||
+        (shown.length === 1 && (shown[0] === "sql" || shown[0] === "pseudocode")) ||
+        (shown.length === 2 && shown.includes("pseudocode") && shown.includes("python"));
+      if (!ok) fail(path, `code ${block.id} needs python and java together (the exam's two versions), sql alone, or pseudocode alone or with python (got ${shown.join(", ") || "none"})`);
       for (const language of shown) if (/\t/.test(block[language]!)) fail(path, `code ${block.id}: ${language} uses tab characters; indent with spaces`);
+      const unknown = Object.keys(block).filter((key) => !["type", "id", "pseudocode", "python", "java", "sql", "numbered", "caption", "level"].includes(key));
+      if (unknown.length) fail(path, `code ${block.id}: unknown field ${unknown.join(", ")}`);
+      if ("numbered" in block && (block.numbered !== true || block.pseudocode === undefined)) fail(path, `code ${block.id}: numbered is true on a pseudocode block, or left out`);
     }
     if (block.type === "calculator") for (const error of calculatorErrors(block, ctx.calculators ?? AA_CALCULATOR_IDS, ctx.calculatorSnippets)) fail(path, error);
     if (block.type === "formula") {

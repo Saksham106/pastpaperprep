@@ -1,0 +1,782 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.1",
+  "slug": "variables-constants-data-types-input-output",
+  "title": "Variables, constants, data types, input and output",
+  "level": "0478",
+  "topic": 8,
+  "summary": "Programs keep their data in named memory locations: a [[variable|variable]]'s value can be updated during a run, but a [[constant|constant]] keeps the value it was declared with. Each one has a [[data-type|data type]] that sets what kind of value it can hold, and INPUT and OUTPUT move data between the user and these locations. Every Paper 2 program you write starts here.",
+  "goals": [
+    {
+      "text": "Declare a [[variable|variable]] with DECLARE, give it values with ←, and trace how its value changes.",
+      "bullets": [
+        "8.1.1-1"
+      ]
+    },
+    {
+      "text": "Declare a [[constant|constant]] with CONSTANT, and explain why a fixed value should be a constant.",
+      "bullets": [
+        "8.1.1-1"
+      ]
+    },
+    {
+      "text": "Choose the most suitable of the five basic data types for a value, and write its literals correctly.",
+      "bullets": [
+        "8.1.1-2"
+      ]
+    },
+    {
+      "text": "Write INPUT statements with prompts and OUTPUT statements that join text and values, and work out exactly what they print.",
+      "bullets": [
+        "8.1.1-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "variables and constants pseudocode",
+    "data types integer real char string boolean",
+    "declare a variable",
+    "input and output pseudocode",
+    "what is a constant in programming",
+    "choosing data types igcse"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-assignment-times",
+      "prompt": "`Points` holds 9. What does `Points` hold after the statement `Points ← Points * 3` runs?",
+      "hint": "Work out the right-hand side first, using the value `Points` holds now.",
+      "answer": {
+        "value": 27,
+        "tolerance": 0
+      },
+      "explain": "$9 \\times 3 = 27$, and 27 is stored back in `Points`, replacing 9. Revise it in {{lesson:7.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "9*3",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pseudocode-layout",
+      "prompt": "Which statement is written the way Cambridge [[pseudocode|pseudocode]] writes it?",
+      "hint": "Think about the case of the keywords and the symbol used to store a value.",
+      "options": [
+        {
+          "text": "Total ← Total + Price",
+          "correct": true
+        },
+        {
+          "text": "total = total + price",
+          "correct": false
+        },
+        {
+          "text": "Total + Price → Total",
+          "correct": false
+        },
+        {
+          "text": "set Total to Total + Price",
+          "correct": false
+        }
+      ],
+      "explain": "Pseudocode stores a value with ← pointing at the name on the left, and names are written in PascalCase. `=` is how Python assigns, not pseudocode. Revise it in {{lesson:7.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Total ← Total + Price"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "variables",
+      "heading": "Variables, identifiers and assignment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A football scoreboard shows the home team's goals. The number in that box changes every time they score, but the box itself and its label stay put."
+        },
+        {
+          "type": "definition",
+          "term": "variable",
+          "statement": "A named memory location that stores a value which can change while the program is running.",
+          "plain": "A labelled box in memory whose contents can be swapped."
+        },
+        {
+          "type": "text",
+          "text": "Before you use a [[variable|variable]], you declare it: you give its name and the kind of data it will hold. `DECLARE Goals : INTEGER` sets up a location called `Goals` for whole numbers. Data types are the next section."
+        },
+        {
+          "type": "definition",
+          "term": "identifier",
+          "statement": "The name given to a variable, constant, array, procedure or function. A meaningful identifier says what is stored, which makes the program easier to read and maintain.",
+          "plain": "The name you choose for something in your program."
+        },
+        {
+          "type": "text",
+          "text": "Rules for an [[identifier|identifier]] in Cambridge pseudocode. Use PascalCase: words joined, each starting with a capital, as in `HighScore`. Use only letters and digits, start with a capital letter, never a digit, and don't use a keyword such as `OUTPUT`. No spaces and no underscores."
+        },
+        {
+          "type": "text",
+          "text": "Identifiers are not case-sensitive in pseudocode, so `Score` and `SCORE` would be the same variable. Single letters are kept for conventional uses: `i` and `j` for array indexes, `X` and `Y` for coordinates."
+        },
+        {
+          "type": "text",
+          "text": "Assignment. `Goals ← Goals + 1` works out the right-hand side with the value `Goals` holds now, then stores the result in `Goals`. The old value is replaced: a variable holds one value at a time."
+        },
+        {
+          "type": "text",
+          "text": "An assignment stores a value, not a formula. If a later line changes a variable used in the calculation, the stored result does not update by itself."
+        },
+        {
+          "type": "code",
+          "id": "code-seats",
+          "pseudocode": "CONSTANT SeatsPerRow ← 12\nDECLARE Rows : INTEGER\nDECLARE Booked : INTEGER\nDECLARE FreeSeats : INTEGER\nRows ← 5\nBooked ← 17\nFreeSeats ← Rows * SeatsPerRow - Booked\nBooked ← Booked + 4\nOUTPUT \"Free seats: \", FreeSeats\nOUTPUT \"Booked: \", Booked",
+          "python": "SEATS_PER_ROW = 12\nrows = 5\nbooked = 17\nfree_seats = rows * SEATS_PER_ROW - booked\nbooked = booked + 4\nprint(f\"Free seats: {free_seats}\")\nprint(f\"Booked: {booked}\")",
+          "caption": "A cinema screen with 5 rows of 12 seats. Python has no declarations: a variable is created when it is first given a value."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-seats",
+          "question": "Complete a [[trace-table|trace table]] for the algorithm above and state what it outputs. [4]",
+          "steps": [
+            "`SeatsPerRow` is a constant, so it holds 12 throughout and gets no column. The columns are the variables in the order they first change: Rows, Booked, FreeSeats, then OUTPUT.",
+            "`Rows` becomes 5 and `Booked` becomes 17. `FreeSeats` is $5 \\times 12 - 17 = 60 - 17 = 43$.",
+            "`Booked` then becomes $17 + 4 = 21$. Its column is already filled in the first row, so this starts a new row. `FreeSeats` is not worked out again, so it stays 43.",
+            "The two OUTPUT lines print the values held now. The space after each colon is inside the quotes: $\\begin{array}{c|c|c|l} \\text{Rows} & \\text{Booked} & \\text{FreeSeats} & \\text{OUTPUT} \\\\ \\hline 5 & 17 & 43 &  \\\\  & 21 &  & \\text{\"Free seats: 43\"} \\\\  &  &  & \\text{\"Booked: 21\"} \\end{array}$"
+          ],
+          "answer": "It outputs: Free seats: 43 Booked: 21.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-seats"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A stock app tries to swap the counts on two shelves with the code below."
+        },
+        {
+          "type": "code",
+          "id": "code-shelves",
+          "pseudocode": "DECLARE TopShelf : INTEGER\nDECLARE BottomShelf : INTEGER\nTopShelf ← 14\nBottomShelf ← 9\nTopShelf ← BottomShelf\nBottomShelf ← TopShelf\nOUTPUT TopShelf, \" \", BottomShelf",
+          "python": "top_shelf = 14\nbottom_shelf = 9\ntop_shelf = bottom_shelf\nbottom_shelf = top_shelf\nprint(f\"{top_shelf} {bottom_shelf}\")",
+          "caption": "An attempt to swap two values."
+        },
+        {
+          "type": "check",
+          "id": "check-shelves",
+          "prompt": "What does the algorithm above output?",
+          "hint": "Write down what each variable holds after every line, in order.",
+          "options": [
+            {
+              "text": "9 9",
+              "correct": true
+            },
+            {
+              "text": "9 14",
+              "correct": false
+            },
+            {
+              "text": "14 9",
+              "correct": false
+            },
+            {
+              "text": "14 14",
+              "correct": false
+            }
+          ],
+          "explain": "After `TopShelf ← BottomShelf`, both hold 9 and the 14 is lost. `BottomShelf ← TopShelf` then copies 9 back. Answering 9 14 treats the two lines as a swap. A correct swap first copies one value into a third variable, such as `Temp`.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-shelves"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-identifier",
+          "prompt": "A program needs a variable for the number of laps a runner has completed. Which identifier follows the Cambridge pseudocode rules?",
+          "hint": "Test each name against the rules for spaces, symbols and the first letter.",
+          "options": [
+            {
+              "text": "LapsCompleted",
+              "correct": true
+            },
+            {
+              "text": "Laps_Completed",
+              "correct": false
+            },
+            {
+              "text": "Laps Completed",
+              "correct": false
+            },
+            {
+              "text": "lapsCompleted",
+              "correct": false
+            }
+          ],
+          "explain": "`LapsCompleted` is PascalCase letters only. The underscore is not allowed, a space would split it into two names, and `lapsCompleted` starts with a small letter, which is the style of some other languages, not Cambridge pseudocode.",
+          "verify": {
+            "kind": "choice",
+            "truth": "LapsCompleted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "constants",
+      "heading": "Constants",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A cake recipe always uses 200 °C for the oven, whoever bakes it. The number of cakes sold changes all day. A program keeps these two kinds of value apart."
+        },
+        {
+          "type": "definition",
+          "term": "constant",
+          "statement": "A named memory location whose value is given in its declaration and then stays the same for the whole run: the program can't change it.",
+          "plain": "A labelled value that stays the same for the whole run."
+        },
+        {
+          "type": "text",
+          "text": "A [[constant|constant]] is declared with its value: `CONSTANT OvenTemp ← 200`. The value must be a literal, a value written out such as `200` or `\"Closed\"`, never a variable, another constant or a calculation. After that, the program reads it like a variable but never assigns to it."
+        },
+        {
+          "type": "text",
+          "text": "Why use one. The value can't be changed by mistake while the program runs. If it ever needs to change, you edit one line before running the program, not every line that uses it. And a name such as `OvenTemp` reads better than a bare 200."
+        },
+        {
+          "type": "text",
+          "text": "Python has no constants. By habit, programmers write the name in capitals, such as `SEATS_PER_ROW`, to show it shouldn't change, but Python won't stop you changing it."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-points",
+          "question": "A sports-day program keeps each house's score. A win in any event earns the same 10 points. Explain why the points for a win should be stored as a constant and each house's score as a variable. [4]",
+          "steps": [
+            "A house's score changes while the program runs, as points are added after each event, so it needs a variable. (1 mark)",
+            "The points for a win stay the same for the whole run, so they suit a constant. (1 mark)",
+            "A constant can't be changed by accident while the program runs. (1 mark)",
+            "If the organisers change the points for a win, the value is edited in one place only, the CONSTANT line. (1 mark)"
+          ],
+          "answer": "Each house's score changes while the program runs, because points are added after every event, so it is stored in a variable. The points for a win stay the same for the whole run, so they are stored in a constant. A constant can't be changed by accident while the program runs. If the points for a win are changed, the value is edited in one place only, where the constant is declared.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "score changes during the run so variable; points for a win fixed so constant; constant can't be changed by accident; edit in one place",
+            "requires": [
+              [
+                "changes while the program runs"
+              ],
+              [
+                "stay the same"
+              ],
+              [
+                "by accident"
+              ],
+              [
+                "one place"
+              ]
+            ],
+            "forbids": [
+              "constant can change",
+              "variable can't change"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-fee-bug",
+          "pseudocode": "CONSTANT EntryFee ← 5\nDECLARE Visitors : INTEGER\nDECLARE Takings : INTEGER\nVisitors ← 40\nEntryFee ← 4\nTakings ← Visitors * EntryFee\nOUTPUT \"Takings: \", Takings",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-fee-bug",
+          "prompt": "A museum charges a fixed entry fee. A programmer wanted a lower fee on Saturdays and changed the algorithm above. Identify the line with the error.",
+          "hint": "Check each line against the rules for CONSTANT, DECLARE and assignment.",
+          "options": [
+            {
+              "text": "line 5: it gives the constant a new value while the program runs",
+              "correct": true
+            },
+            {
+              "text": "line 1: a constant also needs a DECLARE line with a data type",
+              "correct": false
+            },
+            {
+              "text": "line 1: it should be CONSTANT EntryFee = 5",
+              "correct": false
+            },
+            {
+              "text": "line 4: a variable must get its value on its DECLARE line",
+              "correct": false
+            }
+          ],
+          "explain": "Line 5 assigns a new value to `EntryFee`, which is a constant. Change the literal on line 1 before the program runs, or make the fee a variable. A CONSTANT line needs no DECLARE and uses ←, not =. Line 4 is fine: a declared variable gets its value later.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5: it gives the constant a new value while the program runs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-types",
+      "heading": "The five basic data types",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sign-up form has a box for your age, a box for your name and a tick box for the newsletter. Each box accepts a different kind of answer."
+        },
+        {
+          "type": "definition",
+          "term": "data type",
+          "statement": "The kind of data a variable, constant or field holds. It decides which values can be stored and what can be done with them, such as arithmetic on numbers.",
+          "plain": "What sort of value a box in memory can hold."
+        },
+        {
+          "type": "text",
+          "text": "Every variable has a [[data-type|data type]], given when it is declared. Cambridge pseudocode has five basic ones."
+        },
+        {
+          "type": "text",
+          "text": "An [[integer|integer]] (INTEGER) is a whole number: positive, negative or zero, such as `250`, `0` or `-3`. Use it for counts, scores and ages in whole years."
+        },
+        {
+          "type": "text",
+          "text": "A [[real|real]] number (REAL) can have a fractional part, such as `1.75`. A REAL literal always has a digit on each side of the point, so write `4.0` and `0.5`, never `4.` or `.5`. Dividing with `/` always gives a REAL ({{lesson:8.1.4}})."
+        },
+        {
+          "type": "text",
+          "text": "A [[char|char]] (CHAR) is exactly one character: a letter, digit, symbol or space, written in single quotes, such as `'Q'`, `'7'` or `'#'`. `'7'` is a character, not the number 7."
+        },
+        {
+          "type": "text",
+          "text": "A [[string|string]] (STRING) is a sequence of characters of any length, written in double quotes, such as `\"Year 10\"`. The empty string `\"\"` has no characters at all."
+        },
+        {
+          "type": "text",
+          "text": "A [[boolean|Boolean]] (BOOLEAN) holds TRUE or FALSE only. Use it for a yes/no fact, such as whether a game is over."
+        },
+        {
+          "type": "text",
+          "text": "Digits aren't always numbers. A membership number, a PIN or a phone number is stored as a STRING: you never do arithmetic on it, and a STRING keeps every character exactly as typed."
+        },
+        {
+          "type": "text",
+          "text": "Python. Python's types are `int`, `float`, `str` and `bool`. It has no separate char type: a single character is a `str` of length 1."
+        },
+        {
+          "type": "example",
+          "id": "ex-choose-types",
+          "question": "A school trip app stores these values. State the most appropriate data type for each. (a) `Pupils`, the number of pupils going, for example 38 (b) `CostEach`, the cost per pupil in pounds, for example 24.75 (c) `Group`, the group letter, for example B (d) `PermissionGiven`, whether a parent has signed the form (e) `Destination`, for example Science Museum [5]",
+          "steps": [
+            "(a) A number of pupils is always whole, so `Pupils` is INTEGER. (1 mark)",
+            "(b) A cost in pounds has a fractional part, so `CostEach` is REAL. (1 mark)",
+            "(c) One letter is a single character, so `Group` is CHAR. (1 mark)",
+            "(d) The form is either signed or not, two values only, so `PermissionGiven` is BOOLEAN. (1 mark)",
+            "(e) A place name has many characters, including a space, so `Destination` is STRING. (1 mark)"
+          ],
+          "answer": "Pupils: INTEGER. CostEach: REAL. Group: CHAR. PermissionGiven: BOOLEAN. Destination: STRING.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Pupils INTEGER; CostEach REAL; Group CHAR; PermissionGiven BOOLEAN; Destination STRING",
+            "requires": [
+              [
+                "Pupils: INTEGER"
+              ],
+              [
+                "CostEach: REAL"
+              ],
+              [
+                "Group: CHAR"
+              ],
+              [
+                "PermissionGiven: BOOLEAN"
+              ],
+              [
+                "Destination: STRING"
+              ]
+            ],
+            "forbids": [
+              "Pupils: REAL",
+              "Group: STRING",
+              "CostEach: INTEGER"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-literals",
+          "prompt": "A program contains these three assignments: `Initial ← \"K\"`, `Weight ← 3.0` and `Ready ← TRUE`. Which declarations, in the same order, match the values assigned?",
+          "hint": "Look at how each value is written: the quote marks, the point and the keyword.",
+          "options": [
+            {
+              "text": "STRING, REAL, BOOLEAN",
+              "correct": true
+            },
+            {
+              "text": "CHAR, REAL, BOOLEAN",
+              "correct": false
+            },
+            {
+              "text": "STRING, INTEGER, BOOLEAN",
+              "correct": false
+            },
+            {
+              "text": "STRING, REAL, STRING",
+              "correct": false
+            }
+          ],
+          "explain": "`\"K\"` is in double quotes, so it is a STRING literal even though it is one letter; a CHAR would be `'K'`. `3.0` has a point, so it is REAL, although its value is whole. TRUE without quotes is a Boolean value, not text.",
+          "verify": {
+            "kind": "choice",
+            "truth": "STRING, REAL, BOOLEAN"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A quiz app should output the mean of a player's scores for two rounds. Scores are whole numbers. The algorithm below has one error."
+        },
+        {
+          "type": "code",
+          "id": "code-quiz-bug",
+          "pseudocode": "DECLARE Round1 : INTEGER\nDECLARE Round2 : INTEGER\nDECLARE MeanScore : INTEGER\nOUTPUT \"Round 1 score?\"\nINPUT Round1\nOUTPUT \"Round 2 score?\"\nINPUT Round2\nMeanScore ← (Round1 + Round2) / 2\nOUTPUT \"Mean: \", MeanScore",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-quiz-bug",
+          "prompt": "Identify the line with the error and the correction that makes the algorithm output the mean.",
+          "hint": "Work out line 8 for two scores with an odd total, then check each declaration against that value.",
+          "options": [
+            {
+              "text": "line 3: declare MeanScore as REAL, because / always gives a REAL",
+              "correct": true
+            },
+            {
+              "text": "line 8: use DIV instead of /, so the result fits an INTEGER",
+              "correct": false
+            },
+            {
+              "text": "line 1: declare Round1 as REAL, so the mean can have a fractional part",
+              "correct": false
+            },
+            {
+              "text": "line 3: declare MeanScore as STRING, because it is output with text",
+              "correct": false
+            }
+          ],
+          "explain": "Two whole scores can have an odd total, such as 7 and 10, giving a mean of 8.5, so the variable that stores it must be REAL. DIV makes the types match but gives 8, the wrong mean. Changing `Round1` leaves `MeanScore` unable to hold 8.5. OUTPUT can print a number beside text, so STRING isn't needed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 3: declare MeanScore as REAL, because / always gives a REAL"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-quiz",
+          "pseudocode": "DECLARE Round1 : INTEGER\nDECLARE Round2 : INTEGER\nDECLARE MeanScore : REAL\nOUTPUT \"Round 1 score?\"\nINPUT Round1\nOUTPUT \"Round 2 score?\"\nINPUT Round2\nMeanScore ← (Round1 + Round2) / 2\nOUTPUT \"Mean: \", MeanScore",
+          "python": "print(\"Round 1 score?\")\nround1 = int(input())\nprint(\"Round 2 score?\")\nround2 = int(input())\nmean_score = (round1 + round2) / 2\nprint(f\"Mean: {mean_score}\")",
+          "caption": "The corrected algorithm: only line 3 has changed."
+        },
+        {
+          "type": "check",
+          "id": "check-quiz",
+          "prompt": "A player scores 13 in round 1 and 20 in round 2. Which shows everything the corrected algorithm outputs?",
+          "hint": "Follow the lines in order, working out the brackets on line 8 first.",
+          "options": [
+            {
+              "text": "Round 1 score? Round 2 score? Mean: 16.5",
+              "correct": true
+            },
+            {
+              "text": "Round 1 score? Round 2 score? Mean: 16",
+              "correct": false
+            },
+            {
+              "text": "Round 1 score? Round 2 score? Mean: 23",
+              "correct": false
+            },
+            {
+              "text": "Mean: 16.5",
+              "correct": false
+            }
+          ],
+          "explain": "$(13 + 20) / 2 = 33 / 2 = 16.5$, and `/` gives a REAL even when both scores are whole, so 16 is wrong. Dividing only the 20 by 2 gives $13 + 10 = 23$, which ignores the brackets. Both prompts are printed first.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-quiz",
+            "input": "13\n20"
+          }
+        },
+        {
+          "type": "text",
+          "text": "INPUT stores what the user types as the variable's declared data type. A gym's program declares the locker code like this."
+        },
+        {
+          "type": "code",
+          "id": "code-locker",
+          "pseudocode": "DECLARE LockerCode : INTEGER\nOUTPUT \"Enter your locker code\"\nINPUT LockerCode\nOUTPUT \"Code saved: \", LockerCode",
+          "python": "print(\"Enter your locker code\")\nlocker_code = int(input())\nprint(f\"Code saved: {locker_code}\")",
+          "caption": "Saving a locker code. In Python, `int(input())` turns the typed text into a whole number."
+        },
+        {
+          "type": "check",
+          "id": "check-locker",
+          "prompt": "The user types 0815 into the algorithm above. Which shows everything it outputs?",
+          "hint": "Decide what value an INTEGER variable holds once the typed digits are stored in it.",
+          "options": [
+            {
+              "text": "Enter your locker code Code saved: 815",
+              "correct": true
+            },
+            {
+              "text": "Enter your locker code Code saved: 0815",
+              "correct": false
+            },
+            {
+              "text": "Code saved: 815",
+              "correct": false
+            },
+            {
+              "text": "Enter your locker code Code saved: LockerCode",
+              "correct": false
+            }
+          ],
+          "explain": "As an INTEGER, 0815 is the number 815, so the leading zero is lost. Expecting 0815 forgets the data type; a STRING would keep it. The prompt is output too. `LockerCode` has no quotes, so its value is printed, not its name.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-locker",
+            "input": "0815"
+          }
+        }
+      ]
+    },
+    {
+      "id": "input-output",
+      "heading": "Input and output",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A self-service till asks \"How many bags?\", waits for you to tap a number, then shows what you owe. That is output, input, a calculation and output again."
+        },
+        {
+          "type": "text",
+          "text": "INPUT. `INPUT Friends` waits for the user to type a value, then stores it in the variable `Friends`, replacing what was there. INPUT always names a variable, never a constant or a piece of text."
+        },
+        {
+          "type": "text",
+          "text": "Prompts. Output a message just before each INPUT, so the user knows what to type: `OUTPUT \"Number of friends?\"`. Paper 2 programs are expected to have them."
+        },
+        {
+          "type": "text",
+          "text": "OUTPUT. `OUTPUT` shows values on the screen. Text in quotes is printed as it is; a name without quotes prints the value it holds. Several values separated by commas print one after another on one line, with nothing added between them, so put any spaces inside the quotes."
+        },
+        {
+          "type": "text",
+          "text": "OUTPUT only displays data. It doesn't keep it: storing data in a file is done with WRITEFILE ({{lesson:8.3}})."
+        },
+        {
+          "type": "code",
+          "id": "code-bill",
+          "pseudocode": "DECLARE Bill : REAL\nDECLARE Friends : INTEGER\nDECLARE EachPays : REAL\nOUTPUT \"Bill total?\"\nINPUT Bill\nOUTPUT \"Number of friends?\"\nINPUT Friends\nEachPays ← Bill / Friends\nOUTPUT \"Each of the \", Friends, \" friends pays \", EachPays",
+          "python": "print(\"Bill total?\")\nbill = float(input())\nprint(\"Number of friends?\")\nfriends = int(input())\neach_pays = bill / friends\nprint(f\"Each of the {friends} friends pays {each_pays}\")",
+          "caption": "Splits a restaurant bill equally. Python's `input()` always gives text, so `float()` and `int()` convert it, as the declared types do in pseudocode."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-1-bill-memory",
+          "alt": "Boxes and arrows, left to right. A box Keyboard has two arrows labelled INPUT: one up and right into a box Bill : REAL holding 54, and one down and right into a box Friends : INTEGER holding 4. An arrow labelled read goes from each of these two boxes into a rounded box EachPays ← Bill / Friends. An arrow labelled store goes right from it into a box EachPays : REAL holding 13.5. An arrow labelled OUTPUT goes right from that box into a box Screen.",
+          "caption": "A run of the bill program with 54 and 4 typed. Each named box is a memory location holding one value of its data type."
+        },
+        {
+          "type": "check",
+          "id": "check-bill-output",
+          "prompt": "The user types 45, then 6, into the algorithm above. Which shows everything it outputs?",
+          "hint": "Work through the lines in order, and remember which variables were declared REAL.",
+          "options": [
+            {
+              "text": "Bill total? Number of friends? Each of the 6 friends pays 7.5",
+              "correct": true
+            },
+            {
+              "text": "Bill total? Number of friends? Each of the 6 friends pays 7",
+              "correct": false
+            },
+            {
+              "text": "Bill total? Number of friends? Each of the 6 friends pays 7.50",
+              "correct": false
+            },
+            {
+              "text": "Each of the 6 friends pays 7.5",
+              "correct": false
+            }
+          ],
+          "explain": "`45 / 6` is 7.5, and `EachPays` is REAL, so nothing is cut off: 7 drops the fractional part as if it were INTEGER. A REAL prints as 7.5, not as money with two decimal places. Both prompts are printed before the result.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-bill",
+            "input": "45\n6"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bill-reverse",
+          "prompt": "Another group uses the same algorithm, and its last line of output is `Each of the 3 friends pays 21.5`. What bill total was typed? Give your answer to 1 decimal place.",
+          "hint": "Write down the calculation that gave the last value printed, then work it backwards.",
+          "answer": {
+            "value": 64.5,
+            "tolerance": 0
+          },
+          "explain": "`EachPays ← Bill / Friends`, so `Bill` is `EachPays` × `Friends`: $21.5 \\times 3 = 64.5$. Dividing instead gives about 7.2, the answer to the wrong direction.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "21.5*3",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-write-swim",
+          "question": "A swimming coach needs a program for training sessions. Write the pseudocode to: store the pool length, 25 metres, as a constant; declare each variable with a suitable data type; input the swimmer's name and the number of lengths swum, each with a prompt; calculate the distance swum in metres; output the swimmer's name and the distance with a message. [6]",
+          "steps": [
+            "Declare the constant with its literal value: `CONSTANT PoolLength ← 25`. (1 mark)",
+            "Declare `SwimmerName` as STRING, and `Lengths` and `Distance` as INTEGER, because the lengths are whole and 25 times a whole number is whole. (1 mark)",
+            "Output a prompt, then `INPUT SwimmerName`. (1 mark)",
+            "Output a second prompt, then `INPUT Lengths`. (1 mark)",
+            "Calculate with the constant: `Distance ← Lengths * PoolLength`. (1 mark)",
+            "Output the name and the distance in one OUTPUT, with spaces inside the quotes: `OUTPUT SwimmerName, \" swam \", Distance, \" metres\"`. (1 mark)"
+          ],
+          "answer": "The algorithm declares the constant PoolLength with the value 25 and declares SwimmerName as STRING, Lengths and Distance as INTEGER. It outputs a prompt before each INPUT, calculates Distance as Lengths times PoolLength, and outputs the name and distance with a message. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "constant 25; declarations STRING and INTEGER; prompt before each input; distance = lengths * pool length; output name and distance with message",
+            "requires": [
+              [
+                "constant PoolLength"
+              ],
+              [
+                "STRING"
+              ],
+              [
+                "INTEGER"
+              ],
+              [
+                "prompt before each INPUT"
+              ],
+              [
+                "Lengths times PoolLength"
+              ],
+              [
+                "with a message"
+              ]
+            ],
+            "forbids": [
+              "Lengths plus PoolLength"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-swim",
+          "pseudocode": "CONSTANT PoolLength ← 25\nDECLARE SwimmerName : STRING\nDECLARE Lengths : INTEGER\nDECLARE Distance : INTEGER\nOUTPUT \"Swimmer name?\"\nINPUT SwimmerName\nOUTPUT \"Lengths swum?\"\nINPUT Lengths\nDistance ← Lengths * PoolLength\nOUTPUT SwimmerName, \" swam \", Distance, \" metres\"",
+          "python": "POOL_LENGTH = 25\nprint(\"Swimmer name?\")\nswimmer_name = input()\nprint(\"Lengths swum?\")\nlengths = int(input())\ndistance = lengths * POOL_LENGTH\nprint(f\"{swimmer_name} swam {distance} metres\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-swim",
+          "prompt": "A swimmer types Ines, then 18, into the answer above. Which shows everything it outputs?",
+          "hint": "Follow the program line by line and work out `Distance` before the last OUTPUT.",
+          "options": [
+            {
+              "text": "Swimmer name? Lengths swum? Ines swam 450 metres",
+              "correct": true
+            },
+            {
+              "text": "Swimmer name? Lengths swum? Ines swam 43 metres",
+              "correct": false
+            },
+            {
+              "text": "Swimmer name? Lengths swum? Ines swam 18 metres",
+              "correct": false
+            },
+            {
+              "text": "Ines swam 450 metres",
+              "correct": false
+            }
+          ],
+          "explain": "`Distance` is $18 \\times 25 = 450$. Adding gives 43, and printing `Lengths` instead of `Distance` gives 18. The two prompts are outputs as well, so they come first.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-swim",
+            "input": "Ines\n18"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A variable's value can change while the program runs; a constant's value is set when it is declared and can't change while the program runs. Both are named memory locations: `DECLARE Total : INTEGER` and `CONSTANT MaxSize ← 50`."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The five basic data types: INTEGER (whole number), REAL (a number that may include a fractional part, written with a digit each side of the point, such as `4.0`), CHAR (one character, in single quotes), STRING (any number of characters, in double quotes), BOOLEAN (TRUE or FALSE)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Store digits you never calculate with, such as a phone number or a code with a leading 0, as a STRING, not an INTEGER."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`INPUT Name` stores what the user types in a variable; output a prompt before it. `OUTPUT \"Score: \", Score` prints its items one after another with nothing added between them, so spaces go inside the quotes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pseudocode identifiers are PascalCase, letters and digits only, start with a capital letter, and should say what they store, such as `HighScore`. Only conventional single letters, such as `i` for an index, break these rules."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Expecting a stored result to update by itself. `FreeSeats ← Rows * SeatsPerRow - Booked` stores a value once; if `Booked` changes later, work `FreeSeats` out again.",
+    "Choosing INTEGER for a phone number or a code. A + sign, a space or a leading 0 can't be kept in an INTEGER, and you never calculate with it, so use STRING.",
+    "Writing `OUTPUT \"Total\", Total` and expecting a space. OUTPUT adds nothing between items, so if `Total` holds 42 it prints Total42; write `\"Total \"`.",
+    "Assigning to a constant, or reading into one with INPUT. A constant's value is fixed by its CONSTANT line; use a variable for anything that changes.",
+    "Mixing up the quotes. A CHAR goes in single quotes and a STRING in double quotes, and a REAL literal needs a digit each side of the point: `0.5` and `5.0`, never `.5` or `5.`.",
+    "Saying OUTPUT stores data in a file. OUTPUT only displays it; WRITEFILE stores it in a file."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to describe or explain variables and constants, say that both store data under an identifier, that a variable's value can change while the program runs and a constant's can't, and give an example of each from the scenario.",
+    "For \"State the most appropriate data type\", write one of the five type names. Ask whether the value is whole, has a fractional part, is one character, is text or is TRUE/FALSE.",
+    "In the Paper 2 scenario question, declare every variable with its data type, use a constant for a fixed value the question gives, and output a prompt before each INPUT and a message with each result."
+  ],
+  "readingMinutes": 28
+}

@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "7.5",
+  "slug": "totalling-counting-maximum-minimum-average",
+  "title": "Totalling, counting, maximum, minimum and average",
+  "level": "0478",
+  "topic": 7,
+  "summary": "[[totalling|Totalling]], [[counting|counting]] and finding the maximum, minimum and average are standard methods: short patterns you reuse inside loops. Each one needs a starting value before the loop, an update inside it, and a result used after it. Paper 2 asks you to trace them, correct them and build them into the 15-mark scenario answer.",
+  "goals": [
+    {
+      "text": "Use [[totalling|totalling]] and [[counting|counting]] in a loop, including counting only the values that meet a condition.",
+      "bullets": [
+        "7.5-1",
+        "7.5-2"
+      ]
+    },
+    {
+      "text": "Find the maximum and minimum of a set of values, with a starting value that can't give a wrong result.",
+      "bullets": [
+        "7.5-1"
+      ]
+    },
+    {
+      "text": "Calculate an average from a total and a count once the loop has ended, without dividing by 0.",
+      "bullets": [
+        "7.5-1",
+        "7.5-2"
+      ]
+    },
+    {
+      "text": "End the input with a [[rogue-value|rogue value]] that is never counted or totalled.",
+      "bullets": [
+        "7.5-2"
+      ]
+    },
+    {
+      "text": "Trace, write and correct [[algorithm|algorithms]] that use these methods.",
+      "bullets": [
+        "7.5-1",
+        "7.5-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.1",
+    "7.3",
+    "7.4"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "running total pseudocode",
+    "count and total algorithm",
+    "find largest and smallest number pseudocode",
+    "calculate average pseudocode",
+    "rogue value",
+    "standard methods of solution"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-assign-order",
+      "prompt": "`A ← 8` and `B ← 3` run, then `A ← A * B`, then `B ← A - B`. What does `B` hold at the end?",
+      "hint": "Run the statements in order, and use the value each variable holds at that moment.",
+      "answer": {
+        "value": 21,
+        "tolerance": 0
+      },
+      "explain": "`A ← A * B` makes `A` 24. Then `B ← A - B` uses the new `A`: $24 - 3 = 21$. Using the old `A` gives $8 - 3 = 5$. Revise it in {{lesson:7.4}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "8*3 - 3",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-flowchart-loop",
+      "prompt": "A [[flowchart|flowchart]] sets `N ← 0`, then has a box `N ← N + 2`, then a decision `N >= 7?`. Its No exit loops back up to `N ← N + 2`. How many times does the box `N ← N + 2` run?",
+      "hint": "Follow the arrows, writing down N after each pass and answering the decision each time.",
+      "explain": "N becomes 2, 4, 6, then 8. Only 8 makes `N >= 7?` Yes, so the box runs 4 times. 3 stops at 6, treating it as 7 or more. Revise it in {{lesson:7.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "ceiling(7/2)",
+        "dp": 0
+      },
+      "answer": {
+        "value": 4,
+        "tolerance": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "totalling-counting",
+      "heading": "Totalling and counting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school tuck shop's till adds up the price of each item you buy and shows how many items there are. It is totalling and counting, two of the standard methods Paper 2 expects you to use."
+        },
+        {
+          "type": "definition",
+          "term": "totalling",
+          "statement": "Keeping a running total in a variable: the variable is set to 0 before the loop, and each value is added to it inside the loop, for example `Total ← Total + Price`.",
+          "plain": "Adding each value to a total as you go."
+        },
+        {
+          "type": "definition",
+          "term": "counting",
+          "statement": "Keeping a count in a variable: the variable is set to 0 before the loop, and 1 is added to it each time an item is processed or a condition is met, for example `Count ← Count + 1`.",
+          "plain": "Adding 1 each time something happens."
+        },
+        {
+          "type": "text",
+          "text": "Both follow three steps. Before the loop, set the variable to 0, so it starts empty. Inside the loop, update it once per pass. After the loop, output or use the result once."
+        },
+        {
+          "type": "text",
+          "text": "The difference is what gets added. [[totalling|Totalling]] adds the value itself; [[counting|counting]] adds 1. Put the counting line inside an IF to count only the values that meet a condition."
+        },
+        {
+          "type": "text",
+          "text": "A school library records how many books are borrowed on each of 5 days. This [[pseudocode|pseudocode]] [[algorithm|algorithm]] totals the books and counts the busy days, with 40 books or more."
+        },
+        {
+          "type": "code",
+          "id": "code-library",
+          "pseudocode": "DECLARE Books : INTEGER\nDECLARE TotalBooks : INTEGER\nDECLARE BusyDays : INTEGER\nDECLARE Day : INTEGER\nTotalBooks ← 0\nBusyDays ← 0\nFOR Day ← 1 TO 5\n    INPUT Books\n    TotalBooks ← TotalBooks + Books\n    IF Books >= 40\n      THEN\n        BusyDays ← BusyDays + 1\n    ENDIF\nNEXT Day\nOUTPUT \"Total books: \", TotalBooks\nOUTPUT \"Busy days: \", BusyDays",
+          "python": "total_books = 0\nbusy_days = 0\nfor day in range(1, 6):\n    books = int(input())\n    total_books = total_books + books\n    if books >= 40:\n        busy_days = busy_days + 1\nprint(f\"Total books: {total_books}\")\nprint(f\"Busy days: {busy_days}\")",
+          "caption": "Totalling every value, and counting only the values that pass a test."
+        },
+        {
+          "type": "text",
+          "text": "Python tab. `range(1, 6)` gives 1 to 5. Python's built-in `sum()` is a shortcut for a total, but exam answers write the loop."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-library",
+          "question": "Complete a [[trace-table|trace table]] for the algorithm above with the input data 35, 52, 28, 19, 61, and state what it outputs. [5]",
+          "steps": [
+            "Before the loop, `TotalBooks` and `BusyDays` are set to 0. These values share the first row.",
+            "Each pass inputs `Books` and adds it to `TotalBooks`: 35, then 87, 115, 134 and 195.",
+            "Only 52 and 61 make `Books >= 40` TRUE, so `BusyDays` changes on passes 2 and 5 only, and its other cells stay blank.",
+            "Both OUTPUT lines run once, after `NEXT Day`: $\\begin{array}{c|c|c|c|c} \\text{TotalBooks} & \\text{BusyDays} & \\text{Day} & \\text{Books} & \\text{OUTPUT} \\\\ \\hline 0 & 0 &  &  &  \\\\ 35 &  & 1 & 35 &  \\\\ 87 & 1 & 2 & 52 &  \\\\ 115 &  & 3 & 28 &  \\\\ 134 &  & 4 & 19 &  \\\\ 195 & 2 & 5 & 61 & \\text{\"Total books: 195\"} \\\\  &  &  &  & \\text{\"Busy days: 2\"} \\end{array}$"
+          ],
+          "answer": "It outputs: Total books: 195 Busy days: 2.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-library",
+            "input": "35\n52\n28\n19\n61"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-library-boundary",
+          "prompt": "The same algorithm is run with the input data 39, 40, 12, 75, 44. What does it output?",
+          "hint": "Work through the loop one pass at a time, and test each value against the IF condition exactly as written.",
+          "options": [
+            {
+              "text": "Total books: 210 Busy days: 3",
+              "correct": true
+            },
+            {
+              "text": "Total books: 210 Busy days: 2",
+              "correct": false
+            },
+            {
+              "text": "Total books: 5 Busy days: 3",
+              "correct": false
+            },
+            {
+              "text": "Total books: 210 Busy days: 5",
+              "correct": false
+            }
+          ],
+          "explain": "The total is $39 + 40 + 12 + 75 + 44 = 210$. `Books >= 40` is TRUE for 40, 75 and 44, so 3 days count. Reading >= as > leaves out the 40 and gives 2. Adding 1 to the total instead of `Books` counts the days, giving 5.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-library",
+            "input": "39\n40\n12\n75\n44"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-count-range",
+          "prompt": "A car park program inputs how many whole hours each car stayed. It must count the cars that stayed from 2 to 4 hours inclusive. Which condition should the IF around `Count ← Count + 1` test?",
+          "hint": "Test each option with cars that stayed 1, 2, 3, 4 and 5 hours.",
+          "options": [
+            {
+              "text": "Hours >= 2 AND Hours <= 4",
+              "correct": true
+            },
+            {
+              "text": "Hours > 2 AND Hours < 4",
+              "correct": false
+            },
+            {
+              "text": "Hours >= 2 OR Hours <= 4",
+              "correct": false
+            },
+            {
+              "text": "Hours <= 2 AND Hours >= 4",
+              "correct": false
+            }
+          ],
+          "explain": "Inclusive means 2, 3 and 4 all count, so both ends need the equals sign. With > and <, only 3 counts and cars of exactly 2 or 4 hours are missed. With OR, every car counts, because any number is at least 2 or at most 4. The last condition is never TRUE.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Hours >= 2 AND Hours <= 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "max-min",
+      "heading": "Finding the maximum and minimum",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A reaction-time game shows your fastest and slowest of five goes. To find them, the program remembers the best so far and compares each new time with it."
+        },
+        {
+          "type": "text",
+          "text": "The method. Keep a variable for the largest value so far. Inside the loop, compare each new value with it, and replace it when the new value is larger: `IF Value > Highest`. The smallest works the same way with <. After the loop, the two variables hold the maximum and the minimum."
+        },
+        {
+          "type": "figure",
+          "id": "7-5-fastest-so-far",
+          "alt": "Two rows of five cells. The top row, labelled Time (ms), is numbered 1 to 5 and holds 350, 290, 310, 240 and 260. The bottom row, labelled Fastest so far, holds 350, 290, 290, 240 and 240. In the bottom row the cells at positions 1, 2 and 4 are highlighted: at position 1 the first time sets the fastest so far, and at positions 2 and 4 a smaller time replaces it.",
+          "caption": "Finding the minimum. The first time sets the fastest so far; each later time is compared with it, and it changes only when the new time is smaller."
+        },
+        {
+          "type": "text",
+          "text": "Starting values. The variable needs a value before the first comparison. The safest is the first value input, because it is real data. The other way is a fixed value: start the highest at or below the smallest possible value, and the lowest at or above the largest possible value, so the first real value replaces it or equals it."
+        },
+        {
+          "type": "text",
+          "text": "This algorithm uses the first value: it sets both variables before the loop, and the loop handles goes 2 to 5 (`range(2, 6)` in Python)."
+        },
+        {
+          "type": "code",
+          "id": "code-reaction",
+          "pseudocode": "DECLARE Time : INTEGER\nDECLARE Fastest : INTEGER\nDECLARE Slowest : INTEGER\nDECLARE Attempt : INTEGER\nINPUT Time\nFastest ← Time\nSlowest ← Time\nFOR Attempt ← 2 TO 5\n    INPUT Time\n    IF Time < Fastest\n      THEN\n        Fastest ← Time\n    ENDIF\n    IF Time > Slowest\n      THEN\n        Slowest ← Time\n    ENDIF\nNEXT Attempt\nOUTPUT \"Fastest: \", Fastest, \" ms\"\nOUTPUT \"Slowest: \", Slowest, \" ms\"",
+          "python": "time = int(input())\nfastest = time\nslowest = time\nfor attempt in range(2, 6):\n    time = int(input())\n    if time < fastest:\n        fastest = time\n    if time > slowest:\n        slowest = time\nprint(f\"Fastest: {fastest} ms\")\nprint(f\"Slowest: {slowest} ms\")",
+          "caption": "The fastest (minimum) and slowest (maximum) of five reaction times."
+        },
+        {
+          "type": "example",
+          "id": "ex-trace-reaction",
+          "question": "Complete a trace table for the algorithm above with the input data 320, 285, 410, 300, 265, and state what it outputs. [5]",
+          "steps": [
+            "The first time, 320, is input before the loop and sets both `Fastest` and `Slowest`: it is the fastest and the slowest so far.",
+            "Each pass compares the new time with both. 285 is less than 320, so `Fastest` becomes 285. 410 is more than 320, so `Slowest` becomes 410.",
+            "300 changes neither. 265 is less than 285, so `Fastest` becomes 265: $\\begin{array}{c|c|c|c|c} \\text{Time} & \\text{Fastest} & \\text{Slowest} & \\text{Attempt} & \\text{OUTPUT} \\\\ \\hline 320 & 320 & 320 &  &  \\\\ 285 & 285 &  & 2 &  \\\\ 410 &  & 410 & 3 &  \\\\ 300 &  &  & 4 &  \\\\ 265 & 265 &  & 5 & \\text{\"Fastest: 265 ms\"} \\\\  &  &  &  & \\text{\"Slowest: 410 ms\"} \\end{array}$"
+          ],
+          "answer": "It outputs: Fastest: 265 ms Slowest: 410 ms.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-reaction",
+            "input": "320\n285\n410\n300\n265"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reaction-reverse",
+          "prompt": "The algorithm above outputs Fastest: 240 ms and Slowest: 390 ms. Which five times could have been input?",
+          "hint": "For each option, find the smallest and the largest of all the times the algorithm reads.",
+          "options": [
+            {
+              "text": "310, 240, 275, 390 and 262",
+              "correct": true
+            },
+            {
+              "text": "235, 240, 300, 390 and 280",
+              "correct": false
+            },
+            {
+              "text": "250, 390, 240, 300 and 405",
+              "correct": false
+            }
+          ],
+          "explain": "In 310, 240, 275, 390 and 262 the smallest is 240 and the largest is 390. The first input counts too: in the second option 235 sets `Fastest` before the loop, so 235 is output. The last input is read on the pass where `Attempt` is 5: in the third option 405 becomes `Slowest`.",
+          "verify": {
+            "kind": "choice",
+            "truth": "310, 240, 275, 390 and 262"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Paper 2 often uses fixed starting values instead. This version should find the fastest and slowest of five times, each from 100 to 2000 ms, but it contains one error."
+        },
+        {
+          "type": "code",
+          "id": "code-reaction-bug",
+          "pseudocode": "DECLARE Time : INTEGER\nDECLARE Fastest : INTEGER\nDECLARE Slowest : INTEGER\nDECLARE Attempt : INTEGER\nFastest ← 0\nSlowest ← 0\nFOR Attempt ← 1 TO 5\n    INPUT Time\n    IF Time < Fastest\n      THEN\n        Fastest ← Time\n    ENDIF\n    IF Time > Slowest\n      THEN\n        Slowest ← Time\n    ENDIF\nNEXT Attempt\nOUTPUT \"Fastest: \", Fastest, \" ms\"\nOUTPUT \"Slowest: \", Slowest, \" ms\"",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-reaction-bug",
+          "prompt": "With the input data 430, 275, 510, 360, 295, the algorithm above outputs Fastest: 0 ms and Slowest: 510 ms. Identify the line with the error and its correction.",
+          "hint": "Work out what each variable holds after the first pass, then test each option with the same times.",
+          "options": [
+            {
+              "text": "line 5 should be Fastest ← 2000",
+              "correct": true
+            },
+            {
+              "text": "line 5 should be Fastest ← 100",
+              "correct": false
+            },
+            {
+              "text": "line 6 should be Slowest ← 2000",
+              "correct": false
+            },
+            {
+              "text": "line 9 should be IF Time > Fastest",
+              "correct": false
+            }
+          ],
+          "explain": "No time is below 0, so `Fastest` never changes. Starting it at 2000, the largest possible time, means the first time replaces it or equals it. Starting at 100 fails the same way and outputs 100. `Slowest` starting at 0 is right, because every time is above 0. With > in line 9, `Fastest` would track the largest time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be Fastest ← 2000"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-most-books",
+          "question": "Paper 2 also asks how to change a given algorithm. Describe how the library algorithm at the start of this lesson could be changed to also find and output the largest number of books borrowed on one day. [4]",
+          "steps": [
+            "Declare a new INTEGER variable, `MostBooks`, and set it to 0 before the loop. 0 is safe because no day can have fewer than 0 books borrowed. (1 mark)",
+            "Inside the loop, after `INPUT Books`, compare each day's value with it: `IF Books > MostBooks`. (1 mark)",
+            "When the day's value is larger, replace it: `MostBooks ← Books`. (1 mark)",
+            "After the loop, output it with a message: `OUTPUT \"Most books in one day: \", MostBooks`. (1 mark)"
+          ],
+          "answer": "Declare `MostBooks` and set it to 0 before the loop. Inside the loop, compare each `Books` value with `MostBooks`, and replace `MostBooks` with `Books` when `Books > MostBooks`. After the loop, output `MostBooks` with a message. It earns all 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "declare and set MostBooks to 0 before the loop; inside the loop compare Books > MostBooks; replace MostBooks with Books when larger; output MostBooks with a message after the loop",
+            "requires": [
+              [
+                "MostBooks"
+              ],
+              [
+                "to 0"
+              ],
+              [
+                "before the loop"
+              ],
+              [
+                "Books > MostBooks"
+              ],
+              [
+                "replace"
+              ],
+              [
+                "After the loop"
+              ],
+              [
+                "message"
+              ]
+            ],
+            "forbids": [
+              "Books < MostBooks",
+              "MostBooks + 1",
+              "output it inside the loop"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "average-rogue",
+      "heading": "Averages and rogue values",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A tennis coach types in the speed of each serve in a practice session. Nobody knows in advance how many serves there will be, so the coach types −1 when the session ends."
+        },
+        {
+          "type": "definition",
+          "term": "rogue value",
+          "statement": "A value that can't be real data, entered to mark the end of the input. The algorithm checks for it to stop the loop and doesn't process it, so it isn't counted or totalled. It must lie outside the range of valid data.",
+          "plain": "A stop signal that is never treated as data."
+        },
+        {
+          "type": "text",
+          "text": "Average. The average (mean) is the total divided by the count: `Average ← Total / Count`. Work it out once, after the loop, when the total and the count are complete. `/` always gives a REAL, so use `ROUND(Total / Count, 1)` when a question asks for 1 decimal place."
+        },
+        {
+          "type": "text",
+          "text": "If the [[rogue-value|rogue value]] is entered first, the count is 0, and dividing by 0 stops the program with an error. Test `Count > 0` before you divide."
+        },
+        {
+          "type": "text",
+          "text": "Two loops handle a rogue value. A pre-condition loop inputs before the loop and again at the end of its body ({{lesson:8.1.3}}). A post-condition loop inputs at the start of its body and puts the processing inside `IF Value <> -1`, so the rogue value is skipped."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-serves",
+          "question": "A tennis coach enters serve speeds in whole km/h, and every real speed is greater than 0. Write the pseudocode for an algorithm that uses a post-condition loop to: input speeds until the rogue value −1 is entered; count the serves and total the speeds; find the fastest serve; output the number of serves, the average speed rounded to 1 decimal place and the fastest serve, with messages, or a message if no serves were entered. [6]",
+          "steps": [
+            "Declare the variables, and set `Serves`, `TotalSpeed` and `Fastest` to 0 before the loop. `Fastest` can start at 0 because every real speed is greater than 0. (1 mark)",
+            "Output a prompt, then input `Speed` at the start of a REPEAT loop that ends with `UNTIL Speed = -1`. (1 mark)",
+            "Put the processing inside `IF Speed <> -1`, so the rogue value is never counted or totalled. (1 mark)",
+            "Inside that IF, add 1 to `Serves`, add `Speed` to `TotalSpeed`, and set `Fastest` to `Speed` when `Speed > Fastest`. (1 mark)",
+            "After the loop, test `Serves > 0` and calculate `ROUND(TotalSpeed / Serves, 1)`. (1 mark)",
+            "Output the count, the average and the fastest serve with messages, or else a message that no serves were entered. (1 mark)"
+          ],
+          "answer": "The algorithm sets `Serves`, `TotalSpeed` and `Fastest` to 0 before the loop. Inside REPEAT it inputs a speed and, only if `Speed <> -1`, adds 1 to `Serves`, adds the speed to `TotalSpeed` and replaces `Fastest` when the speed is larger. The loop ends with `UNTIL Speed = -1`. After the loop, if `Serves > 0`, it outputs `Serves`, `ROUND(TotalSpeed / Serves, 1)` and `Fastest` with messages; otherwise it outputs a message. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "initialise count, total and fastest to 0; input inside REPEAT ending UNTIL Speed = -1; process only when Speed <> -1; count, total and compare with Fastest; after the loop test Serves > 0 and ROUND(TotalSpeed / Serves, 1); output with messages",
+            "requires": [
+              [
+                "to 0"
+              ],
+              [
+                "before the loop"
+              ],
+              [
+                "UNTIL Speed = -1"
+              ],
+              [
+                "Speed <> -1"
+              ],
+              [
+                "adds 1 to"
+              ],
+              [
+                "Fastest"
+              ],
+              [
+                "After the loop"
+              ],
+              [
+                "Serves > 0"
+              ],
+              [
+                "ROUND(TotalSpeed / Serves, 1)"
+              ],
+              [
+                "messages"
+              ]
+            ],
+            "forbids": [
+              "inside the loop it outputs",
+              "TotalSpeed + 1"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-serves",
+          "pseudocode": "DECLARE Speed : INTEGER\nDECLARE Serves : INTEGER\nDECLARE TotalSpeed : INTEGER\nDECLARE Fastest : INTEGER\nDECLARE Average : REAL\nServes ← 0\nTotalSpeed ← 0\nFastest ← 0\nOUTPUT \"Enter each serve speed in km/h, then -1 to finish\"\nREPEAT\n    INPUT Speed\n    IF Speed <> -1\n      THEN\n        Serves ← Serves + 1\n        TotalSpeed ← TotalSpeed + Speed\n        IF Speed > Fastest\n          THEN\n            Fastest ← Speed\n        ENDIF\n    ENDIF\nUNTIL Speed = -1\nIF Serves > 0\n  THEN\n    Average ← ROUND(TotalSpeed / Serves, 1)\n    OUTPUT \"Serves: \", Serves\n    OUTPUT \"Average speed: \", Average, \" km/h\"\n    OUTPUT \"Fastest serve: \", Fastest, \" km/h\"\n  ELSE\n    OUTPUT \"No serves entered\"\nENDIF",
+          "python": "serves = 0\ntotal_speed = 0\nfastest = 0\nprint(\"Enter each serve speed in km/h, then -1 to finish\")\nwhile True:\n    speed = int(input())\n    if speed != -1:\n        serves = serves + 1\n        total_speed = total_speed + speed\n        if speed > fastest:\n            fastest = speed\n    if speed == -1:\n        break\nif serves > 0:\n    average = round(total_speed / serves, 1)\n    print(f\"Serves: {serves}\")\n    print(f\"Average speed: {average} km/h\")\n    print(f\"Fastest serve: {fastest} km/h\")\nelse:\n    print(\"No serves entered\")",
+          "caption": "Answer to the example above. Python has no REPEAT, so the Python tab tests at the end of the body with `if …: break`. Python's `round()` rounds a value ending in exactly 5 to the even digit (171.25 gives 171.2), whereas `ROUND` gives 171.3."
+        },
+        {
+          "type": "check",
+          "id": "check-serves-output",
+          "prompt": "The coach types 158, 171, 166, −1, 190 into the answer above. Which shows everything it outputs?",
+          "hint": "Work through the loop one input at a time, and check each value against the IF before it is processed.",
+          "options": [
+            {
+              "text": "Enter each serve speed in km/h, then -1 to finish Serves: 3 Average speed: 165.0 km/h Fastest serve: 171 km/h",
+              "correct": true
+            },
+            {
+              "text": "Enter each serve speed in km/h, then -1 to finish Serves: 4 Average speed: 123.5 km/h Fastest serve: 171 km/h",
+              "correct": false
+            },
+            {
+              "text": "Enter each serve speed in km/h, then -1 to finish Serves: 4 Average speed: 171.3 km/h Fastest serve: 190 km/h",
+              "correct": false
+            }
+          ],
+          "explain": "158, 171 and 166 are processed: 3 serves, a total of 495, and $495 \\div 3 = 165.0$. The −1 is skipped by the IF and ends the loop, so 190 is never read. Counting and adding the −1 gives 4 serves and $494 \\div 4 = 123.5$. Carrying on past it gives $685 \\div 4 = 171.25$, shown as 171.3, with a fastest of 190.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-serves",
+            "input": "158\n171\n166\n-1\n190"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A bakery records how many loaves it sells on each of 6 days. This algorithm should output the mean number sold per day, but it contains one error."
+        },
+        {
+          "type": "code",
+          "id": "code-loaves-bug",
+          "pseudocode": "DECLARE Loaves : INTEGER\nDECLARE Total : INTEGER\nDECLARE Day : INTEGER\nFOR Day ← 1 TO 6\n    Total ← 0\n    INPUT Loaves\n    Total ← Total + Loaves\nNEXT Day\nOUTPUT \"Average: \", Total / 6",
+          "numbered": true,
+          "caption": "An algorithm with one error."
+        },
+        {
+          "type": "check",
+          "id": "check-loaves-bug",
+          "prompt": "With the input data 40, 52, 38, 45, 61, 48, the algorithm above outputs Average: 8.0 instead of about 47.3. Identify the line with the error and its correction.",
+          "hint": "Trace the first two passes and write down what `Total` holds at the end of each.",
+          "options": [
+            {
+              "text": "line 5 should be moved to before line 4",
+              "correct": true
+            },
+            {
+              "text": "line 7 should be Total ← Total + 1",
+              "correct": false
+            },
+            {
+              "text": "line 9 should be moved to before line 8",
+              "correct": false
+            },
+            {
+              "text": "line 9 should divide by Loaves instead of 6",
+              "correct": false
+            }
+          ],
+          "explain": "Line 5 sets `Total` back to 0 on every pass, so after the loop it holds only the last day's 48, and $48 \\div 6 = 8.0$. Before the loop, it starts the running total once: $284 \\div 6 \\approx 47.3$. Adding 1 counts the days instead of totalling the loaves. Moving the OUTPUT into the loop prints six wrong averages.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 5 should be moved to before line 4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Totalling: set the total to 0 before the loop, add each value inside the loop (`Total ← Total + Value`), and use the total after the loop."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Average = total ÷ count, calculated once after the loop. If the count could be 0 (the rogue value entered first), test `Count > 0` before dividing."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Counting: set the count to 0 before the loop and add 1 inside it (`Count ← Count + 1`); put the counting line inside an IF to count only the values that meet a condition."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Maximum and minimum: start the highest and lowest at the first value, or start the highest at or below the smallest possible value and the lowest at or above the largest possible value. Inside the loop, replace the highest when a value is larger, and the lowest when a value is smaller."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A rogue value ends the input. It lies outside the range of valid data, and the algorithm tests for it before processing, so it is never counted or totalled."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing `Total ← Total + 1` when the values should be added. That counts the items instead of totalling them.",
+    "Starting the lowest at 0 when every value is positive, or the highest at 0 when every value is negative. No value ever replaces it, so the starting value is output. Start at the first value instead.",
+    "Calculating or outputting the average inside the loop. It is then worked out and printed on every pass; do it once, after the loop.",
+    "Counting or totalling the rogue value. Test for it before a value is processed.",
+    "Using > for \"40 or more\". A value of exactly 40 is then missed; use >= for \"or more\" and <= for \"or fewer\"."
+  ],
+  "examTips": [
+    "Recent mark schemes for the Paper 2 scenario question list totalling, counting, finding the highest or lowest and calculating an average among the features they credit. Initialise each variable, update it inside the loop, and output the result after the loop with a message.",
+    "When Paper 2 asks you to describe how to change an algorithm to also find the lowest value, give every step: declare a new variable and give it a starting value; inside the loop, compare each value with it and store the value when it is smaller; once the loop ends, output it with a message.",
+    "If a Paper 2 question asks for an average to a number of decimal places, write `ROUND(Total / Count, 1)` (with the places asked for) in the OUTPUT or assignment."
+  ],
+  "readingMinutes": 25
+}

@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "8.1.4",
+  "slug": "operators-and-library-routines",
+  "title": "Operators and library routines",
+  "level": "0478",
+  "topic": 8,
+  "summary": "Operators do the work inside a statement: [[arithmetic-operator|arithmetic operators]] calculate, [[relational-operator|relational operators]] compare and [[logical-operator|logical operators]] join conditions. [[library-routine|Library routines]] such as [[div|DIV]], [[mod|MOD]], ROUND and RANDOM are ready-made. Paper 2 asks you to say what they return, trace them and use them in your own [[pseudocode|pseudocode]].",
+  "goals": [
+    {
+      "text": "Use the arithmetic operators + - * / ^, DIV and MOD, and work out a mixed expression in the right order.",
+      "bullets": [
+        "8.1.4-1"
+      ]
+    },
+    {
+      "text": "Compare values with relational operators and join or reverse conditions with AND, OR and NOT.",
+      "bullets": [
+        "8.1.4-1"
+      ]
+    },
+    {
+      "text": "Explain what the library routines DIV, MOD, ROUND and RANDOM return, including a random whole number in a given range.",
+      "bullets": [
+        "8.1.4-2"
+      ]
+    },
+    {
+      "text": "Trace code that uses operators and routines, and write pseudocode that uses DIV and MOD to solve a problem.",
+      "bullets": [
+        "8.1.4-1",
+        "8.1.4-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "7.4",
+    "8.1.1",
+    "8.1.3"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "div and mod pseudocode",
+    "mod operator remainder",
+    "round and random pseudocode",
+    "random number between two values",
+    "relational operators",
+    "logical operators and or not"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-real-type",
+      "prompt": "A [[variable|variable]] will hold the value 4.75. Which data type should it be declared as?",
+      "hint": "Ask whether the value has a fractional part.",
+      "options": [
+        {
+          "text": "REAL",
+          "correct": true
+        },
+        {
+          "text": "INTEGER",
+          "correct": false
+        },
+        {
+          "text": "CHAR",
+          "correct": false
+        },
+        {
+          "text": "BOOLEAN",
+          "correct": false
+        }
+      ],
+      "explain": "4.75 has a fractional part, so it needs [[real|REAL]]. An [[integer|INTEGER]] holds whole numbers only, a CHAR one character and a [[boolean|BOOLEAN]] only TRUE or FALSE. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "REAL"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-repeat-passes",
+      "prompt": "A REPEAT … UNTIL loop inputs `Number` and ends with `UNTIL Number > 0`. The user types −2, then 0, then 5. How many times does the body of the loop run?",
+      "hint": "The condition is tested after each pass; the loop stops the first time it is TRUE.",
+      "answer": {
+        "value": 3,
+        "tolerance": 0
+      },
+      "explain": "After −2 and after 0, `Number > 0` is FALSE, so the body runs again; after 5 it is TRUE, so the loop stops after its third pass. Answering 2 leaves out the pass that reads 5. Revise it in {{lesson:8.1.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1 + 1 + 1",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "arithmetic",
+      "heading": "Arithmetic operators, DIV and MOD",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "54 students go on a school trip, and each minibus seats 12. How many minibuses are full, and how many students are left over? Ordinary division gives 4.5, which answers neither question."
+        },
+        {
+          "type": "definition",
+          "term": "arithmetic operator",
+          "statement": "An operator that carries out a calculation on numbers and gives a number as its result. In 0478 pseudocode they are + (add), - (subtract), * (multiply), / (divide), ^ (raise to the power of), DIV and MOD.",
+          "plain": "A symbol or word that does a sum."
+        },
+        {
+          "type": "text",
+          "text": "Each [[arithmetic-operator|arithmetic operator]] gives a number. With `A ← 23` and `B ← 4`: `A + B` is 27, `A - B` is 19, `A * B` is 92 and `B ^ 3` is 64, which is $4 \\times 4 \\times 4$. `A / B` is 5.75. The `/` operator always gives a [[real|REAL]], even when the division is exact: `8 / 2` gives 4.0."
+        },
+        {
+          "type": "definition",
+          "term": "DIV",
+          "statement": "Gives the whole-number part (the quotient) of dividing one whole number by another, with the remainder thrown away. It is written `DIV(23, 4)` or `23 DIV 4`, and both give 5.",
+          "plain": "How many whole times one number goes into another."
+        },
+        {
+          "type": "definition",
+          "term": "MOD",
+          "statement": "Gives the remainder left after dividing one whole number by another. It is written `MOD(23, 4)` or `23 MOD 4`, and both give 3.",
+          "plain": "What is left over after sharing out."
+        },
+        {
+          "type": "text",
+          "text": "[[div|DIV]] and [[mod|MOD]] work as a pair: 4 goes into 23 five times ($5 \\times 4 = 20$), with 3 left over. Both work on [[integer|INTEGER]] values. A common use of MOD is testing for even numbers: `MOD(Number, 2) = 0` is TRUE exactly when `Number` is even."
+        },
+        {
+          "type": "text",
+          "text": "Order of working. Brackets come first, then `^`, then `*` and `/`, then `+` and `-`; operators of the same rank work from left to right. So `2 + 3 * 4` is 14, not 20, and `20 - 8 - 2` is 10, not 14. The syllabus gives DIV and MOD no rank, so in a longer expression write them as `DIV(A, B)` and `MOD(A, B)`, or put the infix form in brackets. When an expression mixes operators, add brackets so the order is clear; the syllabus advises it."
+        },
+        {
+          "type": "text",
+          "text": "In Python, DIV is `//`, MOD is `%` and `^` is `**`. Python's own `^` is a different operator, so `2 ^ 3` there does not give 8."
+        },
+        {
+          "type": "code",
+          "id": "code-minibus",
+          "pseudocode": "// Students already holds the number of students on the trip\nCONSTANT Seats ← 12\nDECLARE FullBuses : INTEGER\nDECLARE LeftOver : INTEGER\nFullBuses ← DIV(Students, Seats)\nLeftOver ← MOD(Students, Seats)\nOUTPUT FullBuses, \" full minibuses, \", LeftOver, \" students left\"\nOUTPUT \"Buses as a decimal: \", Students / Seats",
+          "python": "# students already holds the number of students on the trip\nSEATS = 12\nfull_buses = students // SEATS\nleft_over = students % SEATS\nprint(f\"{full_buses} full minibuses, {left_over} students left\")\nprint(f\"Buses as a decimal: {students / SEATS}\")",
+          "caption": "DIV, MOD and / on the same two numbers."
+        },
+        {
+          "type": "example",
+          "id": "ex-minibus",
+          "question": "`Students` holds 54 when the algorithm above starts. State what it outputs. [3]",
+          "steps": [
+            "`DIV(54, 12)`: 12 goes into 54 four whole times ($4 \\times 12 = 48$), so `FullBuses` is 4.",
+            "`MOD(54, 12)`: the remainder is $54 - 48 = 6$, so `LeftOver` is 6.",
+            "The first OUTPUT joins the values and strings with no extra spaces, so the spaces inside the quotes matter: 4 full minibuses, 6 students left.",
+            "`54 / 12` uses `/`, which gives a REAL, so the second line prints Buses as a decimal: 4.5."
+          ],
+          "answer": "It outputs 4 full minibuses, 6 students left, Buses as a decimal: 4.5.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-minibus",
+            "setup": "DECLARE Students : INTEGER\nStudents ← 54",
+            "pythonSetup": "students = 54"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-precedence",
+          "pseudocode": "DECLARE Result : REAL\nResult ← 20 - 12 / 4 ^ 2\nOUTPUT Result",
+          "python": "result = 20 - 12 / 4 ** 2\nprint(result)",
+          "caption": "One statement that mixes four operators."
+        },
+        {
+          "type": "check",
+          "id": "check-precedence",
+          "prompt": "What does this algorithm output?",
+          "hint": "Work out the operators in their order of working, not from left to right.",
+          "options": [
+            {
+              "text": "19.25",
+              "correct": true
+            },
+            {
+              "text": "4",
+              "correct": false
+            },
+            {
+              "text": "0.5",
+              "correct": false
+            },
+            {
+              "text": "11",
+              "correct": false
+            }
+          ],
+          "explain": "`^` comes first: $4^2 = 16$. Then `/`: $12 \\div 16 = 0.75$. Then `-`: $20 - 0.75 = 19.25$. Working left to right gives $(20 - 12) \\div 4 = 2$, then $2^2 = 4$. Doing the subtraction first gives $8 \\div 16 = 0.5$. Doing `/` before `^` gives $20 - 3^2 = 11$.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-precedence"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-divmod",
+          "prompt": "`DIV(N, 6)` returns 7 and `MOD(N, 6)` returns 4. What whole number does `N` hold?",
+          "hint": "Rebuild the number from how many whole sixes it holds and what is left over.",
+          "answer": {
+            "value": 46,
+            "tolerance": 0
+          },
+          "explain": "Seven sixes make 42, and the remainder adds 4: $7 \\times 6 + 4 = 46$. Check: 6 goes into 46 seven times with 4 left. Swapping the roles of the results gives $4 \\times 6 + 7 = 31$, but a remainder of 7 can't happen when dividing by 6.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "7*6 + 4",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "relational-logical",
+      "heading": "Relational and logical operators",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A calendar app must decide whether February has 29 days. That takes several comparisons, joined into one decision."
+        },
+        {
+          "type": "definition",
+          "term": "relational operator",
+          "statement": "An operator that compares two values and gives a [[boolean|BOOLEAN]] result, TRUE or FALSE. In 0478 pseudocode they are =, <, <=, >, >= and <> (not equal to).",
+          "plain": "A symbol that asks a yes-or-no question about two values."
+        },
+        {
+          "type": "text",
+          "text": "With `Age ← 15`: $\\begin{array}{c|l|c} \\text{Operator} & \\text{Meaning} & \\text{Example and result} \\\\ \\hline \\texttt{=} & \\text{equal to} & \\texttt{Age = 15}\\text{ is TRUE} \\\\ \\texttt{<} & \\text{less than} & \\texttt{Age < 15}\\text{ is FALSE} \\\\ \\texttt{<=} & \\text{less than or equal to} & \\texttt{Age <= 15}\\text{ is TRUE} \\\\ \\texttt{>} & \\text{greater than} & \\texttt{Age > 12}\\text{ is TRUE} \\\\ \\texttt{>=} & \\text{greater than or equal to} & \\texttt{Age >= 16}\\text{ is FALSE} \\\\ \\texttt{<>} & \\text{not equal to} & \\texttt{Age <> 15}\\text{ is FALSE} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Every [[relational-operator|relational operator]] gives TRUE or FALSE, so it is used in conditions. Inside a condition, `=` compares: `IF Answer = 12` tests whether `Answer` holds 12. To store a value, pseudocode always uses `←`. Python writes `==` for equal to and `!=` for not equal to."
+        },
+        {
+          "type": "definition",
+          "term": "logical operator",
+          "statement": "An operator that works on BOOLEAN values. AND gives TRUE only when both values are TRUE. OR gives TRUE when at least one value is TRUE. NOT reverses one value: NOT TRUE is FALSE.",
+          "plain": "A word that joins two conditions or flips one."
+        },
+        {
+          "type": "text",
+          "text": "[[logical-operator|Logical operators]] join comparisons. A range needs two comparisons joined by AND: `(Mark >= 0) AND (Mark <= 50)`. Pseudocode can't write `0 <= Mark <= 50`. NOT reverses the condition in the bracket after it, so `NOT (Age >= 18)` is TRUE for anyone under 18."
+        },
+        {
+          "type": "text",
+          "text": "Leap years. A year is a leap year if it divides exactly by 4 but not by 100, or if it divides exactly by 400. \"Divides exactly\" means the remainder is 0, so each part is a MOD and a comparison. Brackets show which comparisons AND joins before OR is applied."
+        },
+        {
+          "type": "code",
+          "id": "code-leap",
+          "pseudocode": "DECLARE Count : INTEGER\nDECLARE Year : INTEGER\nDECLARE IsLeap : BOOLEAN\nFOR Count ← 1 TO 2\n    INPUT Year\n    IsLeap ← ((MOD(Year, 4) = 0) AND (MOD(Year, 100) <> 0)) OR (MOD(Year, 400) = 0)\n    IF IsLeap = TRUE\n      THEN\n        OUTPUT Year, \" is a leap year\"\n      ELSE\n        OUTPUT Year, \" is not a leap year\"\n    ENDIF\nNEXT Count",
+          "python": "for count in range(1, 3):\n    year = int(input())\n    is_leap = (year % 4 == 0 and year % 100 != 0) or year % 400 == 0\n    if is_leap:\n        print(f\"{year} is a leap year\")\n    else:\n        print(f\"{year} is not a leap year\")",
+          "caption": "Decides whether each of two years is a leap year."
+        },
+        {
+          "type": "example",
+          "id": "ex-leap",
+          "question": "The user enters 2028, then 2100. Complete a trace table for the algorithm above and state what it outputs. [4]",
+          "steps": [
+            "2028: `MOD(2028, 4)` is 0, so `MOD(2028, 4) = 0` is TRUE. `MOD(2028, 100)` is 28, so `28 <> 0` is TRUE. TRUE AND TRUE is TRUE, and TRUE OR anything is TRUE, so `IsLeap` is TRUE.",
+            "2100: `MOD(2100, 4)` is 0, so the first comparison is TRUE. `MOD(2100, 100)` is 0, so `0 <> 0` is FALSE, and TRUE AND FALSE is FALSE. `MOD(2100, 400)` is 100, so the last comparison is FALSE too. FALSE OR FALSE is FALSE.",
+            "Columns go in the order the variables first change: `Count`, then `Year`, then `IsLeap`, then OUTPUT. One row per pass: $\\begin{array}{c|c|c|c} \\text{Count} & \\text{Year} & \\text{IsLeap} & \\text{OUTPUT} \\\\ \\hline 1 & 2028 & \\text{TRUE} & \\text{\"2028 is a leap year\"} \\\\ 2 & 2100 & \\text{FALSE} & \\text{\"2100 is not a leap year\"} \\end{array}$"
+          ],
+          "answer": "It outputs 2028 is a leap year, 2100 is not a leap year.",
+          "video": null,
+          "verify": {
+            "kind": "output",
+            "truth": "code-leap",
+            "input": "2028\n2100"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-leap-output",
+          "prompt": "What does the same algorithm output when the user enters 2000, then 2030?",
+          "hint": "Work out each bracket for each year, then apply AND before OR.",
+          "options": [
+            {
+              "text": "2000 is a leap year 2030 is not a leap year",
+              "correct": true
+            },
+            {
+              "text": "2000 is not a leap year 2030 is not a leap year",
+              "correct": false
+            },
+            {
+              "text": "2000 is a leap year 2030 is a leap year",
+              "correct": false
+            }
+          ],
+          "explain": "For 2000, `MOD(2000, 100)` is 0, so the AND part is FALSE, but `MOD(2000, 400)` is 0, so the OR part makes `IsLeap` TRUE. Stopping after the AND part gives \"not a leap year\". `MOD(2030, 4)` is 2, so 2030 fails every part; it is even, but even isn't the test.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-leap",
+            "input": "2000\n2030"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-range-condition",
+          "prompt": "A cinema app accepts a whole-number row from 1 to 18 inclusive. Which condition is TRUE for every row it should accept and FALSE for every other whole number?",
+          "hint": "Test each option with a number just inside and just outside each limit.",
+          "options": [
+            {
+              "text": "(Row > 0) AND (Row < 19)",
+              "correct": true
+            },
+            {
+              "text": "(Row >= 0) AND (Row <= 19)",
+              "correct": false
+            },
+            {
+              "text": "(Row > 1) AND (Row < 18)",
+              "correct": false
+            },
+            {
+              "text": "(Row > 0) OR (Row < 19)",
+              "correct": false
+            }
+          ],
+          "explain": "For whole numbers, `Row > 0` starts at 1 and `Row < 19` stops at 18, so this pair accepts exactly 1 to 18. `(Row >= 0) AND (Row <= 19)` also accepts 0 and 19. `(Row > 1) AND (Row < 18)` rejects rows 1 and 18. With OR, row 25 makes `Row > 0` TRUE, so every number is accepted.",
+          "verify": {
+            "kind": "choice",
+            "truth": "(Row > 0) AND (Row < 19)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-not",
+          "prompt": "A game ends with `IF NOT (Lives > 0)`. Which condition does exactly the same job?",
+          "hint": "Try each option with `Lives` equal to the number in the condition, and with one value either side.",
+          "options": [
+            {
+              "text": "Lives <= 0",
+              "correct": true
+            },
+            {
+              "text": "Lives < 0",
+              "correct": false
+            },
+            {
+              "text": "Lives >= 0",
+              "correct": false
+            },
+            {
+              "text": "Lives <> 0",
+              "correct": false
+            }
+          ],
+          "explain": "With `Lives` at 0, `Lives > 0` is FALSE, so `NOT (Lives > 0)` is TRUE: the game ends. `Lives < 0` is FALSE at 0, so the game would carry on with no lives. The opposite of greater than is less than or equal to.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Lives <= 0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "library-routines",
+      "heading": "Library routines: ROUND, RANDOM, DIV and MOD",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fitness app picks a different number of star jumps each day and shows your pace to 1 decimal place. Neither job needs new code: the language already has routines for both."
+        },
+        {
+          "type": "definition",
+          "term": "library routine",
+          "statement": "A ready-made, tested subroutine supplied with a programming language. A program calls it by name, with any values it needs in brackets, without writing its code.",
+          "plain": "Code someone has already written and tested for you to use."
+        },
+        {
+          "type": "text",
+          "text": "DIV and MOD are [[library-routine|library routines]] as well as operators: `DIV(23, 4)` calls a routine and gets 5 back. The syllabus adds two more, ROUND and RANDOM."
+        },
+        {
+          "type": "text",
+          "text": "ROUND. `ROUND(Value, Places)` returns `Value` rounded to `Places` decimal places. A next digit of 5 or more rounds up: `ROUND(6.847, 2)` is 6.85 and `ROUND(6.847, 0)` is 7. With 0 places the result is a whole number."
+        },
+        {
+          "type": "text",
+          "text": "Python's `round()` does the same job, but it rounds an exact half to the even number: `round(2.5)` gives 2, whereas `ROUND(2.5, 0)` gives 3."
+        },
+        {
+          "type": "code",
+          "id": "code-unit-price",
+          "pseudocode": "// Price (in pounds) and Grams already hold a pack's price and mass\nDECLARE PricePer100 : REAL\nPricePer100 ← ROUND(Price / Grams * 100, 2)\nOUTPUT PricePer100",
+          "python": "# price (in pounds) and grams already hold a pack's price and mass\nprice_per_100 = round(price / grams * 100, 2)\nprint(price_per_100)",
+          "caption": "Works out a shelf label's price per 100 g."
+        },
+        {
+          "type": "check",
+          "id": "check-round",
+          "prompt": "A pack of rice costs 2.39 pounds and weighs 180 g. `Price` holds 2.39 and `Grams` holds 180. What number does the algorithm above output?",
+          "hint": "Work out the calculation inside the brackets first, then round it to the number of places given.",
+          "answer": {
+            "value": 1.33,
+            "tolerance": 0
+          },
+          "explain": "$2.39 \\div 180 \\times 100 = 1.3277\\ldots$ The third decimal place is 7, so 2 places rounds up to 1.33. Cutting off the extra digits instead gives 1.32, which is not rounding.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-unit-price",
+            "setup": "DECLARE Price : REAL\nDECLARE Grams : INTEGER\nPrice ← 2.39\nGrams ← 180",
+            "pythonSetup": "price = 2.39\ngrams = 180"
+          }
+        },
+        {
+          "type": "text",
+          "text": "RANDOM. `RANDOM()` takes no values and returns a random number between 0 and 1 inclusive, such as 0.4271. To get a whole number from `Low` to `High`, multiply by the gap between them, `High - Low`, round to 0 places, then add the lowest value: `ROUND(RANDOM() * (High - Low), 0) + Low`."
+        },
+        {
+          "type": "text",
+          "text": "Each run gives a different number, so you can't trace RANDOM to one output. Questions ask what range of values a statement can give, or which statement gives a required range, instead."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-round-random",
+          "question": "The fitness app uses the library routines ROUND and RANDOM. Explain what each one does, and give an example pseudocode statement for each. The app needs a random whole number of star jumps from 10 to 30. [4]",
+          "steps": [
+            "ROUND gives back its first value rounded to the number of decimal places named by its second value. (1 mark)",
+            "Example: `Pace ← ROUND(7.36, 1)` stores 7.4. (1 mark)",
+            "RANDOM returns a random number between 0 and 1 inclusive. (1 mark)",
+            "Example: `Jumps ← ROUND(RANDOM() * 20, 0) + 10`. `RANDOM() * 20` is from 0 to 20, rounding to 0 places makes it whole, and adding 10 moves it to 10 to 30. (1 mark)"
+          ],
+          "answer": "ROUND gives back its first value rounded to the number of decimal places named by its second value: `Pace ← ROUND(7.36, 1)` stores 7.4. RANDOM returns a random number between 0 and 1 inclusive, so `Jumps ← ROUND(RANDOM() * 20, 0) + 10` stores a whole number in the range 10 to 30. It earns all 4 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ROUND rounds to a number of decimal places, with an example; RANDOM returns a number from 0 to 1 inclusive, with a statement giving 10 to 30",
+            "requires": [
+              [
+                "decimal places"
+              ],
+              [
+                "7.4"
+              ],
+              [
+                "between 0 and 1"
+              ],
+              [
+                "RANDOM() * 20, 0) + 10"
+              ]
+            ],
+            "forbids": [
+              "remainder",
+              "RANDOM() * 30"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-random-range",
+          "prompt": "A quiz app uses `Bonus ← ROUND(RANDOM() * 15, 0) + 5`. Which whole numbers can `Bonus` hold?",
+          "hint": "Find the smallest and largest values `RANDOM()` can return, and follow each one through the statement.",
+          "options": [
+            {
+              "text": "from 5 to 20",
+              "correct": true
+            },
+            {
+              "text": "from 5 to 15",
+              "correct": false
+            },
+            {
+              "text": "from 0 to 20",
+              "correct": false
+            },
+            {
+              "text": "from 5 to 19",
+              "correct": false
+            }
+          ],
+          "explain": "`RANDOM()` can return 0 or 1. Then $0 \\times 15 + 5 = 5$ and $1 \\times 15 + 5 = 20$. Reading 15 as the top value forgets the + 5 shift; 0 to 20 adds the 5 to the top value only. Stopping at 19 treats the range like Python's `range`, which leaves out its end, but RANDOM can return 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "from 5 to 20"
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-spinner-bug",
+          "pseudocode": "DECLARE Spin : INTEGER\nDECLARE Odd : INTEGER\nDECLARE Turn : INTEGER\nOdd ← 0\nFOR Turn ← 1 TO 12\n    Spin ← ROUND(RANDOM() * 8, 0) + 1\n    IF MOD(Spin, 2) = 1\n      THEN\n        Odd ← Odd + 1\n    ENDIF\nNEXT Turn\nOUTPUT Odd, \" odd spins out of 12\"",
+          "numbered": true,
+          "caption": "A spinner game with one error. The line numbers are not part of the code."
+        },
+        {
+          "type": "check",
+          "id": "check-spinner-bug",
+          "prompt": "The algorithm above should spin a spinner numbered 1 to 8 twelve times and count the odd spins. Identify the line with the error and its correction.",
+          "hint": "Follow the smallest and largest values `RANDOM()` can return through line 6, then test line 7 with one odd and one even spin.",
+          "options": [
+            {
+              "text": "line 6 should be Spin ← ROUND(RANDOM() * 7, 0) + 1",
+              "correct": true
+            },
+            {
+              "text": "line 6 should be Spin ← ROUND(RANDOM() * 8, 0)",
+              "correct": false
+            },
+            {
+              "text": "line 7 should be IF DIV(Spin, 2) = 1",
+              "correct": false
+            },
+            {
+              "text": "line 7 should be IF MOD(Spin, 2) = 0",
+              "correct": false
+            }
+          ],
+          "explain": "`RANDOM()` can return 1, so line 6 can give $8 + 1 = 9$, a number the spinner doesn't have. Multiplying by $8 - 1 = 7$ gives 0 to 7, and the + 1 moves it to 1 to 8. Removing the + 1 instead gives 0 to 8, so 0 can appear. Line 7 is right: an odd spin leaves remainder 1, and `DIV(Spin, 2)` is the whole-number part, not the remainder.",
+          "verify": {
+            "kind": "choice",
+            "truth": "line 6 should be Spin ← ROUND(RANDOM() * 7, 0) + 1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Putting it together. DIV gives whole groups and MOD tells you whether anything is left over, so together they round a division up to the next whole number."
+        },
+        {
+          "type": "example",
+          "id": "ex-write-booklet",
+          "question": "A school prints booklets. One sheet of paper, folded in half and printed on both sides, makes 4 pages. Write the pseudocode for an algorithm that: inputs the number of pages, with a prompt, and asks again until it is from 1 to 200; uses DIV and MOD to calculate the number of sheets needed; calculates the number of blank pages left at the end; outputs the number of sheets and the number of blank pages, with messages. [6]",
+          "steps": [
+            "Output a prompt and input `Pages` inside a REPEAT loop ({{lesson:8.1.3}}). (1 mark)",
+            "End the loop with `UNTIL (Pages >= 1) AND (Pages <= 200)`: AND, because both comparisons must be TRUE. (1 mark)",
+            "`Sheets ← DIV(Pages, 4)` counts the sheets that are filled completely. (1 mark)",
+            "`IF MOD(Pages, 4) <> 0` there are pages left over, so add 1 to `Sheets`. (1 mark)",
+            "The sheets hold `Sheets * 4` pages, so `Blank ← Sheets * 4 - Pages`. (1 mark)",
+            "Output `Sheets` and `Blank` with messages, after the calculation. (1 mark)"
+          ],
+          "answer": "The algorithm outputs a prompt and inputs `Pages` in a REPEAT loop that ends `UNTIL (Pages >= 1) AND (Pages <= 200)`. It sets `Sheets` to `DIV(Pages, 4)` and adds 1 when `MOD(Pages, 4) <> 0`. It sets `Blank` to `Sheets * 4 - Pages` and outputs both values with messages. It earns all 6 marks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "prompt and input in a REPEAT loop; UNTIL (Pages >= 1) AND (Pages <= 200); Sheets = DIV(Pages, 4); add 1 when MOD(Pages, 4) <> 0; Blank = Sheets * 4 - Pages; output with messages",
+            "requires": [
+              [
+                "prompt"
+              ],
+              [
+                "(Pages >= 1) AND (Pages <= 200)"
+              ],
+              [
+                "DIV(Pages, 4)"
+              ],
+              [
+                "MOD(Pages, 4) <> 0"
+              ],
+              [
+                "Sheets * 4 - Pages"
+              ],
+              [
+                "messages"
+              ]
+            ],
+            "forbids": [
+              "OR (Pages <= 200)",
+              "Pages / 4"
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "id": "code-booklet",
+          "pseudocode": "DECLARE Pages : INTEGER\nDECLARE Sheets : INTEGER\nDECLARE Blank : INTEGER\nREPEAT\n    OUTPUT \"How many pages?\"\n    INPUT Pages\nUNTIL (Pages >= 1) AND (Pages <= 200)\nSheets ← DIV(Pages, 4)\nIF MOD(Pages, 4) <> 0\n  THEN\n    Sheets ← Sheets + 1\nENDIF\nBlank ← Sheets * 4 - Pages\nOUTPUT \"Sheets needed: \", Sheets\nOUTPUT \"Blank pages: \", Blank",
+          "python": "while True:\n    print(\"How many pages?\")\n    pages = int(input())\n    if pages >= 1 and pages <= 200:\n        break\nsheets = pages // 4\nif pages % 4 != 0:\n    sheets = sheets + 1\nblank = sheets * 4 - pages\nprint(f\"Sheets needed: {sheets}\")\nprint(f\"Blank pages: {blank}\")",
+          "caption": "Answer to the example above."
+        },
+        {
+          "type": "check",
+          "id": "check-booklet-output",
+          "prompt": "The user types 250, then 41 into the answer above. Which shows everything it outputs?",
+          "hint": "Test each input against the UNTIL condition first, then work out the DIV and MOD for the value that is accepted.",
+          "options": [
+            {
+              "text": "How many pages? How many pages? Sheets needed: 11 Blank pages: 3",
+              "correct": true
+            },
+            {
+              "text": "How many pages? How many pages? Sheets needed: 10 Blank pages: 1",
+              "correct": false
+            },
+            {
+              "text": "How many pages? How many pages? Sheets needed: 11 Blank pages: 1",
+              "correct": false
+            },
+            {
+              "text": "How many pages? Sheets needed: 63 Blank pages: 2",
+              "correct": false
+            }
+          ],
+          "explain": "250 fails the UNTIL test, so the prompt shows again. For 41, `DIV(41, 4)` is 10 and `MOD(41, 4)` is 1, so `Sheets` becomes 11 and `Blank` is $44 - 41 = 3$. Outputting the remainder, 1, as the blank pages mixes up pages left over with pages left empty. Accepting 250 gives 63 sheets and 2 blank pages.",
+          "verify": {
+            "kind": "output",
+            "truth": "code-booklet",
+            "input": "250\n41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "For whole numbers A (0 or more) and B (more than 0), `DIV(A, B)` gives the whole number of times B goes into A and `MOD(A, B)` gives the remainder: `DIV(23, 4)` is 5 and `MOD(23, 4)` is 3."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`ROUND(X, n)` rounds X to n decimal places, a next digit of 5 or more rounding up. `RANDOM()` returns a random number from 0 to 1 inclusive, so for whole numbers Low and High, `ROUND(RANDOM() * (High - Low), 0) + Low` gives a whole number from Low to High."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Relational operators (=, <, <=, >, >=, <>) compare two values and give TRUE or FALSE. Logical operators work on TRUE and FALSE: AND is TRUE only when both sides are TRUE, OR when at least one is, and NOT reverses one value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "`/` always gives a REAL (`8 / 2` is 4.0) and `^` raises to a power (`2 ^ 5` is 32). The order of working is brackets, then `^`, then `*` and `/`, then `+` and `-`, with operators of the same rank worked from left to right."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up DIV and MOD. DIV gives how many whole times one number goes into another; MOD gives what is left over. Both are arithmetic operators, even though they are words.",
+    "Expecting `/` to give a whole number. `7 / 2` is 3.5; use `DIV(7, 2)` when you want the whole-number part, 3.",
+    "Writing a range as `0 <= Mark <= 50`, or joining its two comparisons with OR. Write two full comparisons joined by AND: `(Mark >= 0) AND (Mark <= 50)`.",
+    "Rounding to 1 place when a whole number is needed. `ROUND(X, 0)` gives a whole number; `ROUND(X, 1)` keeps one decimal place.",
+    "Getting a random range wrong. Multiply `RANDOM()` by the highest value minus the lowest, not by the highest, then add the lowest after rounding.",
+    "Using `=` to store a value. In pseudocode `=` only compares; assignment is `←`."
+  ],
+  "examTips": [
+    "When Paper 2 asks you to explain the purpose of a library routine, say what it returns and give a pseudocode statement with its result, such as `MOD(23, 4)` returns 3.",
+    "The syllabus calls =, <, <=, >, >= and <> relational operators and AND, OR and NOT logical operators. Paper 2 questions in June and November 2024 labelled AND as Boolean and the comparisons as logical, so use the labels the question prints.",
+    "In the Paper 2 scenario question, use `ROUND(…, 2)` when a result must be given to 2 decimal places, and bracket every expression that mixes operators."
+  ],
+  "readingMinutes": 26
+}

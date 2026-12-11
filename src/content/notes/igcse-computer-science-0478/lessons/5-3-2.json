@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "5.3.2",
+  "slug": "keeping-data-safe",
+  "title": "Keeping data safe",
+  "level": "0478",
+  "topic": 5,
+  "summary": "Each security solution protects data in its own way. [[authentication|Authentication]] and [[access-levels|access levels]] control who gets in and what they can do; [[anti-malware|anti-malware]], updates, [[firewall|firewalls]] and [[proxy-server|proxy servers]] stop harmful software and traffic; careful checks and SSL protect what you send. Paper 1 asks you to pick the right solution for a threat and explain how it works.",
+  "goals": [
+    {
+      "text": "Explain how passwords, [[biometrics|biometrics]] and [[two-step-verification|two-step verification]] check that a user is who they claim to be.",
+      "bullets": [
+        "5.3.2-1"
+      ]
+    },
+    {
+      "text": "Explain how access levels and privacy settings limit who can see or change data.",
+      "bullets": [
+        "5.3.2-1"
+      ]
+    },
+    {
+      "text": "Explain how anti-malware, automatic software updates, firewalls and proxy servers stop [[malware|malware]] and harmful traffic.",
+      "bullets": [
+        "5.3.2-1"
+      ]
+    },
+    {
+      "text": "Explain how checking a message's spelling, tone and links helps you spot [[phishing|phishing]].",
+      "bullets": [
+        "5.3.2-1"
+      ]
+    },
+    {
+      "text": "Describe how SSL sets up a secure connection, and how a user can check that a website uses it.",
+      "bullets": [
+        "5.3.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3",
+    "3.4",
+    "5.1.1",
+    "5.1.2",
+    "5.3.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "how to keep data safe",
+    "firewall vs proxy server",
+    "two-step verification",
+    "biometric authentication",
+    "SSL certificate process",
+    "anti-malware anti-virus anti-spyware"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pharming",
+      "prompt": "Malicious code on Sam's laptop sends him to a fake copy of his music-streaming site, even though he typed the site's real web address. Which threat is this?",
+      "hint": "Compare how each threat gets the user to the fake site.",
+      "options": [
+        {
+          "text": "pharming",
+          "correct": true
+        },
+        {
+          "text": "phishing",
+          "correct": false
+        },
+        {
+          "text": "a brute-force attack",
+          "correct": false
+        },
+        {
+          "text": "a DDoS attack",
+          "correct": false
+        }
+      ],
+      "explain": "[[pharming|Pharming]] uses malicious code to redirect the user; no link is clicked. Phishing relies on the user clicking a link in a fake email. Revise both in {{lesson:5.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "pharming"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-asymmetric-key",
+      "prompt": "Lara wants to send Tom a file that only Tom can read, using [[asymmetric-encryption|asymmetric encryption]]. Which key should she encrypt it with?",
+      "hint": "Think about which key in a pair everyone may have, and which key only its owner holds.",
+      "options": [
+        {
+          "text": "Tom's public key",
+          "correct": true
+        },
+        {
+          "text": "Tom's private key",
+          "correct": false
+        },
+        {
+          "text": "Lara's private key",
+          "correct": false
+        },
+        {
+          "text": "Lara's public key",
+          "correct": false
+        }
+      ],
+      "explain": "Data encrypted with Tom's [[public-key|public key]] can be decrypted only with Tom's [[private-key|private key]], which only Tom holds. Lara never has Tom's private key, and anything encrypted with her own keys isn't locked to Tom. Revise it in {{lesson:2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Tom's public key"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-gets-in",
+      "heading": "Authentication, access levels and privacy settings",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school locker needs the right key, and it opens only your own locker. Data is protected the same way: prove who you are, then reach only what you're allowed to."
+        },
+        {
+          "type": "definition",
+          "term": "authentication",
+          "statement": "Checking that a user is who they claim to be before they are given access to a device, an account or data.",
+          "plain": "Proving it's really you."
+        },
+        {
+          "type": "text",
+          "text": "There are three methods of [[authentication|authentication]] to know."
+        },
+        {
+          "type": "text",
+          "text": "Username and password. The username says who you claim to be, and the password proves it. A strong password is long and mixes letters, numbers and symbols, so a [[brute-force-attack|brute-force attack]] has far more combinations to try. Locking the account after a few wrong attempts stops repeated guessing."
+        },
+        {
+          "type": "definition",
+          "term": "biometrics",
+          "statement": "Authentication that uses a physical characteristic unique to the user, such as a fingerprint, face, iris or voice, which is compared with the one stored when the user set it up.",
+          "plain": "Your body is your password."
+        },
+        {
+          "type": "text",
+          "text": "[[biometrics|Biometrics]] can't be guessed or forgotten. Nothing is typed, so [[spyware|spyware]] that records key presses can't capture them. But a biometric can't be changed if it is ever copied, and a scanner may fail to recognise a cut or wet finger."
+        },
+        {
+          "type": "definition",
+          "term": "two-step verification",
+          "statement": "Authentication that needs two separate steps before access is given, such as a password followed by a one-time code sent to the user's phone or email.",
+          "plain": "A password plus a code that only you receive."
+        },
+        {
+          "type": "text",
+          "text": "The code is different every time and expires after a short time. So an attacker who has stolen a password still can't log in with [[two-step-verification|two-step verification]] switched on: they would also need the code, which goes only to the user, unless they trick the user into handing it over."
+        },
+        {
+          "type": "check",
+          "id": "check-leaked-password",
+          "prompt": "A website's passwords are leaked. Mo used the same password for his school email account, so an attacker in another country types it in correctly. Which solution would still stop the attacker logging in?",
+          "hint": "Ask what each solution checks, and whether the attacker already has it.",
+          "options": [
+            {
+              "text": "a one-time code sent to Mo's phone at each new login",
+              "correct": true
+            },
+            {
+              "text": "locking the account after three wrong password attempts",
+              "correct": false
+            },
+            {
+              "text": "anti-malware software on the school's email server",
+              "correct": false
+            },
+            {
+              "text": "automatic software updates on Mo's own laptop",
+              "correct": false
+            }
+          ],
+          "explain": "The attacker already has the right password, so only a second step sent to Mo stops the login. Locking the account never starts: no wrong password is typed. Anti-malware and updates deal with malicious software, and none was used here.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a one-time code sent to Mo's phone at each new login"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "access levels",
+          "statement": "Giving each user, or group of users, only the permissions their role needs for each set of data, such as no access, read-only, or read and write.",
+          "plain": "You can open only the files your job needs."
+        },
+        {
+          "type": "text",
+          "text": "[[access-levels|Access levels]] are set by role. If one account is hacked, the attacker reaches only what that user could reach. A user with read-only access also can't change or delete data, on purpose or by mistake."
+        },
+        {
+          "type": "example",
+          "id": "ex-vet-access-levels",
+          "question": "A vet practice keeps pet records on its network. Receptionists, vets and the practice manager all use the system. Explain how access levels help keep the records safe. [3]",
+          "steps": [
+            "Each type of user is given different permissions, set by their role.",
+            "Name the permissions: receptionists read-only for medical notes, vets read and write, only the manager can delete.",
+            "A hacked account reaches only that user's data and permissions.",
+            "Read-only users can't change or delete records, by accident or on purpose."
+          ],
+          "answer": "Each type of user is given only the permissions their role needs. For example, receptionists have read-only access to the medical notes, vets have read and write access, and only the practice manager can delete records. So if a receptionist's account is hacked, the attacker can only view the records that account can see, and can't change or delete them. Staff also can't edit or delete records they don't need to, even by accident.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "permissions set by role; named permissions such as read-only and read and write; a hacked account reaches only that user's data; read-only users can't change or delete",
+            "requires": [
+              "permissions",
+              [
+                "read-only",
+                "read only"
+              ],
+              "read and write",
+              [
+                "hacked",
+                "attacker"
+              ],
+              [
+                "can't change or delete",
+                "cannot change or delete"
+              ]
+            ],
+            "forbids": [
+              "access levels stop hackers logging in",
+              "access levels encrypt"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Privacy settings. These controls in an app, website or browser decide who can see your posts and personal details, and what data is shared. A friends-only profile and a hidden location leave less personal data for an attacker to use, for example in [[social-engineering|social engineering]]."
+        },
+        {
+          "type": "check",
+          "id": "check-privacy-settings",
+          "prompt": "Leah's social media profile is public. A stranger reads her school's name and her birthday on it, then uses them to answer the security questions on her email account. Which solution would have stopped the stranger finding these details?",
+          "hint": "Work out how the stranger got the details: by logging in, by malware, or just by looking.",
+          "options": [
+            {
+              "text": "privacy settings that limit her profile to friends",
+              "correct": true
+            },
+            {
+              "text": "two-step verification on her social media account",
+              "correct": false
+            },
+            {
+              "text": "a firewall installed on Leah's phone",
+              "correct": false
+            },
+            {
+              "text": "anti-spyware installed on Leah's phone",
+              "correct": false
+            }
+          ],
+          "explain": "The stranger never logged in or used malware: he read a public profile. Two-step verification protects the login, not who can view her posts. A firewall and anti-spyware on her phone don't control what the app shows to others.",
+          "verify": {
+            "kind": "choice",
+            "truth": "privacy settings that limit her profile to friends"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malware-and-traffic",
+      "heading": "Anti-malware, updates, firewalls and proxy servers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop has a guard at the door and staff who watch for trouble already inside. A computer needs both kinds of protection."
+        },
+        {
+          "type": "definition",
+          "term": "anti-malware",
+          "statement": "Software that scans files and downloads for malware by comparing them with a database of known malware, then quarantines or deletes any it finds. It includes software that finds a [[virus|virus]] (anti-virus) and software that finds spyware (anti-spyware).",
+          "plain": "A search for harmful software already on, or arriving at, the computer."
+        },
+        {
+          "type": "text",
+          "text": "[[anti-malware|Anti-malware]] scans the whole drive on a schedule, and checks each file as it is downloaded or opened. Anti-spyware also stops spyware, such as a keylogger, sending data out."
+        },
+        {
+          "type": "text",
+          "text": "Quarantine moves a file to a safe area where it can't run, until the user deletes or restores it. The database of known malware must be kept up to date, or new malware may not be recognised."
+        },
+        {
+          "type": "text",
+          "text": "Automating software updates. Software makers release updates, called patches, that fix security weaknesses in the [[operating-system|operating system]] and apps. Automatic updates are downloaded and installed soon after they are released, without relying on the user to do it. So hackers and malware have less time to use a known weakness."
+        },
+        {
+          "type": "check",
+          "id": "check-worm-update",
+          "prompt": "A [[worm|worm]] spreads between computers through a known weakness in an old version of an operating system. The maker has already released a fix. Which solution removes the weakness itself from a computer that isn't infected yet?",
+          "hint": "Ask what each solution changes on the computer, and whether that closes the weakness.",
+          "options": [
+            {
+              "text": "automatic updates, which install the maker's fix",
+              "correct": true
+            },
+            {
+              "text": "an anti-malware scan, which deletes the worm's files",
+              "correct": false
+            },
+            {
+              "text": "access levels, which limit what each user can change",
+              "correct": false
+            },
+            {
+              "text": "a firewall, which blocks traffic that breaks its rules",
+              "correct": false
+            }
+          ],
+          "explain": "Only installing the patch closes the weakness. An anti-malware scan deletes a worm that is already there, and a firewall may block some of its traffic, but the weakness stays open for the next attack. Access levels don't change the operating system's code.",
+          "verify": {
+            "kind": "choice",
+            "truth": "automatic updates, which install the maker's fix"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "firewall",
+          "statement": "Hardware or software that sits between a computer or network and the internet, monitors the traffic coming in and going out, compares it with a set of rules (criteria), and blocks any traffic that does not meet them.",
+          "plain": "A guard on the network's door, with a list of rules."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-2-firewall",
+          "alt": "Diagram of a firewall. A box on the left labelled Computer or local network, a box in the middle labelled Firewall: checks each item against the rules, and a cloud on the right labelled Internet. Two-headed arrows join the computer box to the firewall and the firewall to the internet, both labelled traffic in and out. Above the firewall, a box labelled Rules set by the user: blacklist of IP addresses, blocked websites, closed ports has an arrow pointing down into the firewall. Below the firewall, a box labelled Rejected: blocked, never passed on has an arrow pointing down into it from the firewall, labelled fails a rule.",
+          "caption": "Every item of traffic, in either direction, is checked against the user's rules."
+        },
+        {
+          "type": "text",
+          "text": "The user or network manager sets the rules: a blacklist of [[ip-address|IP addresses]] to block, websites to block, or ports to close. Traffic that meets the rules is accepted, and traffic that breaks one is rejected. The firewall can also log what it blocked and warn the user."
+        },
+        {
+          "type": "text",
+          "text": "A [[firewall|firewall]] doesn't remove malware that is already on a computer, and it doesn't encrypt anything. It also can't stop a user typing their details into a fake website that isn't on its blocked list."
+        },
+        {
+          "type": "example",
+          "id": "ex-architects-firewall",
+          "question": "An architects' office wants to stop hackers on the internet reaching its drawings. It also wants to stop staff computers sending files to a file-sharing website. Describe how a firewall could do both. [4]",
+          "steps": [
+            "The office sets the rules: addresses to block and the website to block.",
+            "Incoming and outgoing traffic is examined.",
+            "Each item is compared with the rules.",
+            "Traffic that breaks a rule is blocked; the rest is allowed."
+          ],
+          "answer": "The office sets rules in the firewall, such as a blacklist of IP addresses and the file-sharing website to block. The firewall examines all traffic coming into and going out of the office's network. It compares each item of traffic with the rules. Incoming traffic from a blacklisted address, and outgoing traffic to the file-sharing website, are blocked, while traffic that meets the rules is allowed through.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rules set by the office; incoming and outgoing traffic examined; compared with the rules; traffic that breaks a rule blocked",
+            "requires": [
+              [
+                "sets rules",
+                "rules are set"
+              ],
+              "incoming",
+              [
+                "going out",
+                "outgoing"
+              ],
+              [
+                "compares",
+                "compared"
+              ],
+              "blocked"
+            ],
+            "forbids": [
+              "removes the virus",
+              "firewall encrypts"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-firewall-rules",
+          "prompt": "An after-school coding club's firewall has three rules. 1: block incoming traffic from IP addresses on the blacklist. 2: block outgoing requests to sites on the blocked list. 3: allow everything else. The blacklist holds only 198.51.100.23, and the blocked list holds only a games website. Which traffic does the firewall let through?",
+          "hint": "Decide whether each item is incoming or outgoing, then test it against each rule in turn.",
+          "options": [
+            {
+              "text": "a tutorial web page sent back from a coding website at 203.0.113.8",
+              "correct": true
+            },
+            {
+              "text": "a request from a club laptop to the games website",
+              "correct": false
+            },
+            {
+              "text": "an email attachment arriving from 198.51.100.23",
+              "correct": false
+            }
+          ],
+          "explain": "The tutorial page is incoming from 203.0.113.8, which isn't on the blacklist, so rule 3 allows it. The games-website request is outgoing, and rule 2 blocks it: a firewall checks traffic in both directions. The attachment comes from the blacklisted address, so rule 1 blocks it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a tutorial web page sent back from a coding website at 203.0.113.8"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "proxy server",
+          "statement": "A server that acts as an intermediary between a user's [[web-browser|web browser]] and a [[web-server|web server]]. Requests and pages pass through it, so it can filter traffic, block sites, cache web pages and hide the IP address of the computer behind it.",
+          "plain": "A go-between that every request has to pass through."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-2-proxy-server",
+          "alt": "Diagram of a proxy server between a web browser and a web server. A box on the left labelled Web browser, a box in the middle labelled Proxy server, and a box on the right labelled Web server. A two-headed arrow joins the browser and the proxy server, and another joins the proxy server and the web server; both are labelled requests and pages. Below the proxy server, a box lists what it does: checks every request; blocks listed sites and IP addresses; limits how many requests get through; sends cached pages itself; hides the IP address of the computer behind it. A line joins this box to the proxy server.",
+          "caption": "The browser and the web server never talk directly: everything passes through the proxy."
+        },
+        {
+          "type": "text",
+          "text": "A [[proxy-server|proxy server]] can sit in front of users' computers or in front of a web server. Either way, the computer on the far side sees only the proxy's IP address. So a proxy in front of users hides their IP addresses, and one in front of a web server hides the server's."
+        },
+        {
+          "type": "text",
+          "text": "In front of a web server, a proxy helps against a [[ddos-attack|DDoS attack]]. The flood of requests reaches the proxy first. It blocks requests from flagged addresses and limits how many it passes on, so the web server isn't overloaded. Its cache of popular pages also answers many requests itself, so pages load faster."
+        },
+        {
+          "type": "example",
+          "id": "ex-library-proxy",
+          "question": "A public library's visitor computers send every web request through a proxy server. Explain how the proxy server helps keep the visitors' computers and data safe. [3]",
+          "steps": [
+            "It checks each request and blocks sites on its blocked list.",
+            "It examines pages coming back and stops malicious content.",
+            "Websites see only the proxy's IP address, so the computers' addresses are hidden."
+          ],
+          "answer": "The proxy server checks each request and blocks access to websites on its blocked list, such as known harmful sites. It can examine the pages coming back and stop malicious content before it reaches a visitor's computer. Websites see only the proxy's IP address, so the IP addresses of the library's computers are hidden from attackers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "checks requests and blocks listed sites; stops malicious content coming back; hides the computers' IP addresses",
+            "requires": [
+              [
+                "checks each request",
+                "checks every request"
+              ],
+              "blocks",
+              "malicious content",
+              [
+                "hidden",
+                "hides"
+              ]
+            ],
+            "forbids": [
+              "proxy server encrypts",
+              "removes viruses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proxy-ddos",
+          "prompt": "A cinema's booking website sits behind a proxy server that passes on at most 20 requests per second from any one IP address. During a DDoS attack, 3 bot addresses each send 50 requests per second, and 2 customers each send 2 requests per second. How many requests per second reach the web server? Give the answer as a whole number.",
+          "hint": "Apply the proxy's limit to each address in turn, then add up what gets through.",
+          "answer": {
+            "value": 64,
+            "tolerance": 0
+          },
+          "explain": "Each bot is cut to 20, giving 3 × 20 = 60, and each customer is under the limit, so both 2s pass: 60 + 4 = 64. With no limit, all 154 requests reach the server; applying the 20 to all traffic together gives 20, which would also block customers' requests.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3*20 + 2*2",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-device",
+          "prompt": "All web traffic from a college's computers passes through one device. It refuses every request for a betting website. When a student opens the college's busy timetable page, the device sends back a copy it stored earlier, without asking the timetable site's web server. Which device is it?",
+          "hint": "List the jobs each device can do, then find the one that can do both jobs described.",
+          "options": [
+            {
+              "text": "a proxy server",
+              "correct": true
+            },
+            {
+              "text": "a firewall",
+              "correct": false
+            },
+            {
+              "text": "a router",
+              "correct": false
+            },
+            {
+              "text": "a web server",
+              "correct": false
+            }
+          ],
+          "explain": "Only a proxy server both blocks requests and caches pages, sending a stored copy itself. A firewall is the tempting slip: it can block the betting site by its rules, but it keeps no copies of pages. A router forwards [[packet|packets]] between networks, and a web server holds its own site's pages; neither filters the college's requests.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a proxy server"
+          }
+        }
+      ]
+    },
+    {
+      "id": "messages-links-ssl",
+      "heading": "Checking messages and links, and SSL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A letter that misspells your bank's name and demands a reply within an hour would make you suspicious. Check emails and texts the same way before you click."
+        },
+        {
+          "type": "text",
+          "text": "Checking spelling and tone. [[phishing|Phishing]] messages are often written carelessly and in a rush. Look for spelling mistakes, a general greeting such as \"Dear customer\", and an urgent or threatening tone. A genuine organisation checks its messages and doesn't rush you, so these signs warn you not to click or reply. Check the sender's email address too: it often doesn't match the organisation's real one."
+        },
+        {
+          "type": "text",
+          "text": "Checking the URL attached to a link. The words shown in a link can say anything. Hover over the link, or press and hold it on a phone, to see the real [[url|URL]] before you click. Check that the domain name is exactly the organisation's own, with no extra words or swapped letters."
+        },
+        {
+          "type": "example",
+          "id": "ex-exams-text",
+          "question": "A student gets this email, which claims to come from her school's exams office: \"URGENT!! You're exam entry will be cancelled in 2 hours unles you confirm your details now.\" Explain how checking the spelling and tone of the email helps keep her data safe. [4]",
+          "steps": [
+            "Spelling: \"You're\" should be \"Your\", and \"unles\" should be \"unless\".",
+            "Tone: urgent and threatening, to rush her.",
+            "A genuine office checks its messages and doesn't pressure students, so it is probably phishing.",
+            "So she doesn't click any link in it or send her details, and they can't be stolen."
+          ],
+          "answer": "The email has spelling mistakes: \"You're\" should be \"Your\", and \"unles\" should be \"unless\". Its tone is urgent and threatening, to rush her into acting before she thinks. A genuine exams office checks its messages and wouldn't pressure her like this, so these signs show the email is probably phishing. She then doesn't click any link in it or send her details, so they can't be stolen.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "spelling mistakes; urgent, threatening tone; genuine organisations don't write like this, so probably phishing; she doesn't click or send details",
+            "requires": [
+              "spelling mistakes",
+              [
+                "urgent",
+                "threatening"
+              ],
+              "phishing",
+              [
+                "doesn't click",
+                "does not click"
+              ]
+            ],
+            "forbids": [
+              "proves it is genuine"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-link-url",
+          "prompt": "An email from Brookfield Swimming Club asks members to renew online. The club's website is brookfieldswim.org.uk. Hovering over the link shows https://brookfieldswim.org.uk.account-renew.co/login. Where does the link lead?",
+          "hint": "Find where the domain name ends (at the first single slash), then read the domain name from its right-hand end.",
+          "options": [
+            {
+              "text": "it leads to a site owned by account-renew.co",
+              "correct": true
+            },
+            {
+              "text": "it leads to a site owned by brookfieldswim.org.uk",
+              "correct": false
+            },
+            {
+              "text": "it leads to the club's site, as the URL uses https",
+              "correct": false
+            }
+          ],
+          "explain": "The domain name is brookfieldswim.org.uk.account-renew.co, which belongs to account-renew.co: anyone can put the club's name at its start. Https only shows the connection is encrypted, and a fake site can use it too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it leads to a site owned by account-renew.co"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "secure socket layer (SSL)",
+          "statement": "A security [[protocol|protocol]] that sets up an encrypted connection between two computers, such as a web browser and a web server, after the browser has checked the server's digital certificate. Its newer version is transport layer security (TLS).",
+          "plain": "The lock on the line between your browser and a website."
+        },
+        {
+          "type": "text",
+          "text": "[[ssl|SSL]] sets up the secure connection before any data is sent, in these steps."
+        },
+        {
+          "type": "text",
+          "text": "1. The browser contacts the web server and asks it to identify itself."
+        },
+        {
+          "type": "text",
+          "text": "2. The server sends a copy of its digital certificate (its SSL certificate), which includes the server's [[public-key|public key]]."
+        },
+        {
+          "type": "text",
+          "text": "3. The browser checks the certificate is authentic: issued by a trusted organisation, in date, and for this website's domain name."
+        },
+        {
+          "type": "text",
+          "text": "4. If it is authentic, the browser tells the server, and an encrypted connection is set up using the public key. If it isn't, the browser warns the user and no secure connection is made."
+        },
+        {
+          "type": "text",
+          "text": "5. Data is encrypted before it is sent, so intercepted data can't be understood."
+        },
+        {
+          "type": "figure",
+          "id": "5-3-2-ssl-steps",
+          "alt": "Diagram of how SSL sets up a secure connection. Two dashed frames side by side: Web browser on the left and Web server on the right. Box 1, in the browser frame, says Asks the web server to identify itself. An arrow points down and right to box 2, in the server frame, which says Sends its digital certificate, with its public key. An arrow points down and left to box 3, in the browser frame, which says Checks the certificate is authentic. An arrow points straight down to box 4, in the browser frame, which says If authentic, encrypts data with the server's public key. An arrow points down and right to box 5, in the server frame, which says Decrypts it with its private key.",
+          "caption": "How SSL sets up a secure connection before any page data is sent. In practice the public key is used to agree a shared secret key, which then encrypts the data."
+        },
+        {
+          "type": "text",
+          "text": "A user can check that a site uses SSL: the URL starts https, many browsers show a padlock in the address bar, and clicking the padlock leads to the site's certificate. This shows that the connection is encrypted, not that the site is honest."
+        },
+        {
+          "type": "example",
+          "id": "ex-cycling-ssl",
+          "question": "A cycling club takes membership fees on its website. Describe how SSL sets up a secure connection before a member's card details are sent. [5]",
+          "steps": [
+            "The browser asks the club's web server to identify itself.",
+            "The server sends its digital certificate, with its public key.",
+            "The browser checks the certificate is authentic.",
+            "Only if it is authentic is the encrypted connection set up.",
+            "The card details are encrypted, so intercepted data can't be understood."
+          ],
+          "answer": "The member's browser asks the club's web server to identify itself. The web server sends a copy of its digital certificate, which includes its public key. The browser then checks the certificate is authentic. If it is, the browser tells the server, and an encrypted connection is set up. The card details are then encrypted before they are sent, so if they are intercepted they can't be understood.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "browser asks server to identify itself; server sends digital certificate with public key; browser checks it is authentic; encrypted connection set up only if authentic; data encrypted",
+            "requires": [
+              "identify itself",
+              "digital certificate",
+              "public key",
+              [
+                "authentic",
+                "valid"
+              ],
+              "encrypted"
+            ],
+            "forbids": [
+              "server checks the certificate",
+              "browser sends its certificate"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pharming-warning",
+          "prompt": "Ama types her bookshop's address, https://pageturnbooks.co.uk, into her browser. Malicious code on her laptop redirects her to a fake server, but her browser shows a security warning instead of the page. Why?",
+          "hint": "Follow the SSL steps in order, and ask which one the fake server would fail.",
+          "options": [
+            {
+              "text": "the fake server can't send a valid certificate for the shop's domain name",
+              "correct": true
+            },
+            {
+              "text": "the fake site's URL doesn't start with https, so the browser spots it",
+              "correct": false
+            },
+            {
+              "text": "her firewall recognised the fake server and blocked it",
+              "correct": false
+            },
+            {
+              "text": "the DNS server checked the fake site's certificate and rejected it",
+              "correct": false
+            }
+          ],
+          "explain": "This is [[pharming|pharming]]: the address bar still shows the real https address, so the URL gives nothing away. The browser asks the server for a certificate for pageturnbooks.co.uk, and only the real shop has a valid one, so the check fails and the browser warns her. A firewall filters traffic by its rules and can't spot a copied site, and a DNS server only finds IP addresses; it never checks certificates.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the fake server can't send a valid certificate for the shop's domain name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A firewall monitors traffic in and out, compares it with rules set by the user (such as blacklisted IP addresses or blocked websites), and blocks traffic that breaks them. It doesn't remove malware already on a computer."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "SSL: the browser contacts the web server and asks it to identify itself, the server sends its digital certificate, and the browser checks it is authentic. Only then is an encrypted connection set up. TLS is SSL's newer version."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Authentication checks a user is who they claim to be: a strong password; biometrics, a unique physical characteristic such as a fingerprint; or two-step verification, a second step such as a one-time code sent to the user's phone."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Anti-malware, such as anti-virus or anti-spyware software, compares files with a database of known malware and quarantines or deletes matches; keep the database updated. Automatic updates install security fixes soon after they are released, without waiting for the user."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A proxy server is an intermediary between a web browser and a web server: it filters requests, blocks sites, caches pages and hides the IP address behind it. In front of a web server, it can block or limit a DDoS flood of requests."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Access levels give each user only the permissions their role needs (no access, read-only, read and write). Privacy settings limit who sees a user's personal data. Checking spelling, tone and the real URL behind a link helps spot phishing."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming a solution without saying how it works. \"Use a firewall\" earns only the naming mark; add what it checks, against what, and what it blocks.",
+    "Writing only \"use different access levels\". Name the permissions, such as read-only for one group and read and write for another, and say what that stops.",
+    "Saying a firewall removes viruses. It only checks traffic against its rules; anti-malware finds and removes malware already on a computer.",
+    "Saying the web server checks the browser's certificate. The server sends its own certificate, and the browser checks it is authentic.",
+    "Calling a website secure because it looks professional. Check for https and the padlock; even these show only that the connection is encrypted."
+  ],
+  "examTips": [
+    "\"Explain\" how a solution keeps data safe (Paper 1): name it, say how it works, then what it stops, one point per sentence. Firewall: rules are set; traffic in and out is examined; traffic that breaks a rule is blocked.",
+    "\"Describe\" the SSL process (Paper 1): follow the certificate. The browser contacts the server and asks it to identify itself, the server sends its certificate, the browser checks it is authentic, and only then is the encrypted connection set up.",
+    "\"Identify\" a solution for a named threat (Paper 1): match it to the threat. Brute-force attack: strong passwords, account locking, two-step verification. DDoS: a proxy server or firewall. Spyware: anti-spyware or biometrics. Phishing: check the spelling, tone and real URL."
+  ],
+  "readingMinutes": 31
+}

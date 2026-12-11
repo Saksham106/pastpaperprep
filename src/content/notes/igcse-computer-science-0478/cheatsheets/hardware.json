@@ -1,0 +1,104 @@
+{
+  "lines": [
+    {
+      "text": "'Describe the fetch stage', 'explain how the MAR and MDR are used when a value is fetched from RAM' or 'draw and annotate a diagram of the fetch stage' → follow the address out and the instruction back in, one move per sentence, naming the register or bus each time: the address in the PC is copied to the MAR; the PC is incremented; the MAR's address goes along the address bus to RAM while the CU sends a read signal on the control bus; the instruction or data stored at that address comes back along the data bus into the MDR; in a fetch, the instruction is then copied from the MDR to the CIR. On a diagram, draw the PC, MAR, MDR, CIR and RAM as boxes and label every arrow with what moves along it and on which bus ({{lesson:3.1.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the register' from what it stores, 'give two other registers', 'identify a bus and its purpose' or 'name the component' → match by what is held or carried. Registers: the address of the next instruction → PC; the address of the location being read from or written to → MAR; the instruction or data just read from memory, or data waiting to be written → MDR; the instruction being decoded and executed → CIR (drawn inside the CU); results of ALU calculations → ACC (drawn inside the ALU). Buses: memory addresses, one way from the CPU to memory → address bus; data and instructions, both ways → data bus; signals such as read, write and clock, both ways → control bus. Components: decodes and sends the signals that manage the cycle → CU; sets how many FDE cycles happen each second → clock. RAM, ROM and cache are not registers, and never give a register the question already names ({{lesson:3.1.1}}, {{lesson:3.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe what happens in the decode stage', 'the execute stage' or 'state the purpose of an instruction set' → decode: the instruction is copied from the MDR to the CIR (mark schemes credit this in fetch or decode answers); the CU decodes it using the instruction set, splitting it into the opcode (the operation) and the operand (the data, or the address of the data). Execute: the CU sends control signals to the parts that carry it out; data needed from RAM comes in through the MAR and the MDR; the ALU does any calculation or comparison, and a calculated result is held in the ACC. The instruction set is the list of every machine code command the CPU can process, so machine code made for one CPU family won't run on a CPU with a different instruction set ({{lesson:3.1.1}}, {{lesson:3.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how the number of cores, the cache size or the clock speed affects performance', 'explain the effect of changing the CPU' or 'describe what is meant by a 3 GHz clock speed' → for each factor, write the change, then what it allows, then the effect. More cores → more instructions processed at the same time, but only when there is work to share (a program that splits its work, or several programs at once): a program written for one core uses one core. Larger cache → more frequently used data and instructions kept in fast cache, so the CPU fetches from slower RAM less often. Higher clock speed → more FDE cycles per second for each core, so more instructions processed each second; 3 GHz means 3 billion clock pulses, so 3 billion FDE cycles, per second (IGCSE answers take one cycle per pulse). Write 'can improve', not 'always': the cores spend time sharing out work, and a faster clock heats the CPU, which may then have to slow down ({{lesson:3.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why the device is an embedded system', 'give two characteristics of an embedded system' or 'circle the embedded systems' → use the device in each point: it performs a dedicated function (name that device's one job, such as running a washing machine's wash cycles); it is built into a larger device, with a microprocessor and hardware made for that job; its program is firmware in ROM or flash memory that the user can't easily change. Circle domestic appliances, car systems, security and lighting systems and vending machines. A PC, laptop, smartphone, tablet or web server is a general purpose computer: it performs many different functions and the user can install new software, so it is not an embedded system ({{lesson:3.1.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify two input (output) devices that could be built into' a phone, tablet, watch or kiosk, or 'circle the input devices' → sort each device by which way its data flows: data captured and sent into the computer → input (touch screen, microphone, camera, keyboard or buttons, scanners, sensors); results sent out → output (screen, speaker, printer, projector, actuator); data kept → storage (HDD, SSD, USB flash drive), which is neither. A touch screen is both input and output; an on-screen keyboard is software, not a device. Pick devices that fit the system, and never repeat one the question already names ({{lesson:3.2.1}}, {{lesson:3.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a barcode scanner (QR code scanner, 2D scanner or optical mouse) reads its input' → the reflected-light method, in order: a light source (LED or laser) shines on the surface; dark parts reflect less light than pale parts; a light sensor measures the reflected light; the readings are converted into binary. Then add the device's own step: a barcode gives the item's number, which is looked up in a database for its price; a QR code's three corner squares let it be read at any angle; a 2D scanner moves its light across line by line, one value per pixel; an optical mouse compares many images a second to work out the direction and speed of movement. A 3D scanner works differently: it measures the distance to many points on an object's surface to build a 3D model ({{lesson:3.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a resistive (capacitive, infra-red) touch screen detects a touch' or 'identify the most suitable type and explain your choice' → describe: resistive, pressing pushes the flexible top layer onto the bottom layer and completes a circuit; capacitive, a conductive finger draws charge and changes the electric field, which sensors in the screen measure; infra-red, the touch breaks some beams in a grid of infra-red beams and sensors detect which; every type then calculates the touch's coordinates. To choose, name the type first, then tie one feature to each detail of the scenario: thick gloves or a plain plastic stylus → resistive or infra-red (capacitive needs a conductive touch); several fingers at once → capacitive or infra-red; lowest cost → resistive; a quick response to a light, bare-finger touch and a clear picture → capacitive ({{lesson:3.2.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how a printer, screen or projector produces its output' or 'which printer (projector) suits this user' → one part per sentence. Inkjet: a print head moves side to side spraying droplets of liquid ink through nozzles (thermal bubble or piezoelectric). Laser: a charged drum; a laser changes the charge where the text and images go; toner sticks to that pattern, moves onto the paper and is melted on by a heated fuser. LCD screen: liquid crystals block or let through the backlight's light. DLP projector: lamp light through a spinning colour wheel onto a chip of tiny tilting mirrors, one per pixel. To choose, link a feature to the user with 'so': many pages or the lowest cost per page → laser; a few pages or photos at home → inkjet; carried from place to place → DLP projector (smaller, lighter); colours that must look true → LCD projector ({{lesson:3.2.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the most suitable sensor', 'give two sensors that could detect it' or 'give the data the sensor captures' → name the property that changes in the scenario, then the sensor that measures that property directly: water vapour in the air → humidity, water held in soil or a wall → moisture; how full a container is → level, how much liquid or gas moves along a pipe each second → flow; brightness of visible light → light, body heat or a broken beam → infra-red; a sudden change of speed or direction, or tilt → accelerometer; how near an object is → proximity. For 'two sensors', list every property the event changes (a child in a car seat: weight → pressure, body heat → infra-red). Use the syllabus names, and make each answer different when the question asks ({{lesson:3.2.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain how the sensor and the microprocessor are used to' control or check something → the sensor measures its property and sends readings to the microprocessor continually; an ADC converts analogue readings to digital; the microprocessor compares each reading with a stored value or range; if action is needed it sends a signal to an actuator, which carries it out, otherwise nothing changes; the checking repeats. The sensor never compares, decides or switches anything on, even where the question says it 'detects' ({{lesson:3.2.3}}, {{lesson:6.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why RAM is primary storage and not secondary storage', 'give a characteristic of primary (secondary) storage' or 'tick the example of primary storage' → the deciding test is direct access: primary storage (RAM, ROM, cache) is directly accessed by the CPU; secondary storage (HDD, SSD, USB flash drive, SD card, CD, DVD, Blu-ray) is not, so its data is copied into RAM before the CPU uses it. For RAM add that it holds the programs and data in use now and is volatile. 'Non-volatile' alone never proves a device is secondary storage, because ROM is non-volatile too. Purpose of secondary storage: it is non-volatile, so files, software and the operating system are kept permanently when the power is off ({{lesson:3.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Explain why a computer needs RAM', '…needs ROM', '…needs both' or 'compare RAM and ROM' → give each memory's role, then the property that makes it fit, joined by 'so': ROM is non-volatile, so the start-up instructions (the bootloader) are there at every switch-on and can't be changed by accident; RAM can be read and written, so it holds the programs, including parts of the operating system, and the data in use, which change all the time, and the CPU can't run them straight from secondary storage. Data is only temporary in RAM because RAM is volatile. To compare, name both in every point with 'whereas'; one similarity is that both are primary storage ({{lesson:3.3.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how magnetic (optical, solid-state) storage works', 'give features' or 'give an example of each' → one part per sentence. Magnetic, such as an HDD: spinning platters split into tracks and sectors; an arm moves the read/write head; its electromagnet magnetises tiny areas one of two ways for 1 and 0. Optical, such as a CD, DVD or Blu-ray: a spinning disc with one spiral track; a laser burns pits into a recordable disc; when reading, lands reflect the light back to a sensor and pits scatter it. Solid-state, such as an SSD, SD card or USB flash drive: flash memory using NAND or NOR technology; each transistor has a control gate and a floating gate, and electrons trapped on the floating gate, or none, give 1 or 0; nothing moves. Don't repeat an example the question gives ({{lesson:3.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe differences between' two types of storage, or 'identify the most suitable storage and justify your choice' → for a difference, name both types in the same point with 'whereas': what holds the data (magnetised areas, pits and lands, trapped electrons), what writes and reads it (an electromagnet, a laser, transistors), moving parts or none. To justify a choice, give a feature that is true of that type, then link it to the scenario with 'so': no moving parts, so it survives being dropped, uses little power and reaches data fastest → solid-state for portable devices; lower cost per GiB and many more rewrites than flash → magnetic for large stores rewritten all day; cheap to make per disc and plays in DVD players → optical for handing out copies ({{lesson:3.3.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe how virtual memory is created and used' or 'explain how virtual memory stops the computer crashing' → one step per sentence: the operating system partitions part of secondary storage (an HDD or SSD) as virtual memory, an extension of RAM; when RAM is full, pages not needed at the moment are moved from RAM to virtual memory; this frees RAM for the data needed now, so the computer doesn't crash; a moved page comes back to RAM when it is needed again. In a scenario, say which program's pages move out: the one not in use. If asked about the cost: secondary storage is slower to access than RAM, so heavy use slows the computer, and adding RAM cuts the moves ({{lesson:3.3.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe what is meant by cloud storage' or 'explain the advantages (disadvantages) of cloud storage compared with storing data locally' → define it by where and how: data kept on remote physical servers, usually owned by a third party, and accessed over the internet. Then make each point about both kinds of storage and, for 'explain', add its effect in the scenario. Advantages: access from any device with an internet connection, whereas local data is only on that device; files survive the device being lost, stolen or broken; easy sharing; less storage needed on the device; the provider maintains the hardware. Disadvantages: no access without a stable connection; large files can be slow to upload and download; security and availability depend on the provider ({{lesson:3.3.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the purpose of a NIC' or 'describe the structure (give characteristics) of a MAC address' → NIC: a device needs one to access a network; it gives the wired or wireless connection, sends and receives the data, and holds the MAC address. MAC address: given to the NIC by the manufacturer when it is made; unique, and identifies the device on a network; usually 48 bits, written as 12 hexadecimal digits in six pairs separated by colons or hyphens; the first three pairs are the manufacturer code and the last three the serial code; it stays the same when the device moves to another network. To write part of it in binary, turn each hexadecimal digit into exactly four bits, keeping leading zeros ({{lesson:3.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the characteristics of IPv4 (IPv6)', 'describe two differences', 'tick the valid IPv4 address' or 'describe a dynamic IP address' → one feature per mark: IPv4 is 32 bits, four groups of denary numbers from 0 to 255, separated by full stops; IPv6 is 128 bits, eight groups of four hexadecimal digits, separated by colons, so far more addresses. A valid IPv4 address has exactly four groups, each a denary number from 0 to 255, so a group above 255, a letter, a colon or a fifth group rules an option out. Similarities: both identify a device, are allocated by the network and can be static or dynamic. Dynamic: allocated, usually by the router, each time the device connects, so it can change; static: stays the same, for a server or shared printer. Against a MAC address: the network allocates an IP address, whereas the manufacturer sets the MAC address ({{lesson:3.4}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Describe the role of a router', 'identify the device that assigns IP addresses' or 'draw and annotate a diagram of the role of a router' → the router; give its three roles: it reads the destination IP address in each packet header and forwards the packet to that device on the local network, or on towards it on the internet; it can assign each device that joins a different IP address; it connects the local network to the internet. For a diagram, draw the local devices inside a frame, the router between them and the internet, and two-headed arrows between them, and annotate the router with the three roles. The NIC holds the MAC address; it doesn't assign IP addresses ({{lesson:3.4}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

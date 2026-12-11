@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "10.3",
+  "slug": "logic-from-problem-statements",
+  "title": "Logic from problem statements",
+  "level": "0478",
+  "topic": 10,
+  "summary": "Paper 2 often describes a system in words, such as an alarm or a machine, with a table saying what 0 and 1 mean for each input. You turn those words into a [[logic-expression|logic expression]], a [[truth-table|truth table]] or a [[logic-circuit|logic circuit]]. Each condition becomes an input, and each joining word becomes a gate.",
+  "goals": [
+    {
+      "text": "Turn each condition in a problem statement into an input, or NOT an input, using the table of what 0 and 1 mean.",
+      "bullets": [
+        "10.3-1"
+      ]
+    },
+    {
+      "text": "Translate joining words such as \"but not both\", \"neither … nor\" and \"unless\" into operators, with brackets, to write the [[logic-expression|logic expression]].",
+      "bullets": [
+        "10.3-1"
+      ]
+    },
+    {
+      "text": "Complete the [[truth-table|truth table]] for a problem statement, and work back from a truth table to the rule it shows.",
+      "bullets": [
+        "10.3-1"
+      ]
+    },
+    {
+      "text": "Draw the [[logic-circuit|logic circuit]] for a problem statement, using gates with at most two inputs.",
+      "bullets": [
+        "10.3-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "10.1",
+    "10.2"
+  ],
+  "papers": [
+    "P2"
+  ],
+  "synonyms": [
+    "logic problem statement",
+    "write a logic expression from a description",
+    "truth table from a word problem",
+    "logic circuit from a scenario",
+    "alarm logic circuit question",
+    "boolean logic word problems"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-not-scope",
+      "prompt": "In X = NOT A AND (B OR C), what does the NOT invert?",
+      "hint": "Look at what comes straight after the word NOT.",
+      "options": [
+        {
+          "text": "Input A on its own",
+          "correct": true
+        },
+        {
+          "text": "The bracket (B OR C)",
+          "correct": false
+        },
+        {
+          "text": "All of A AND (B OR C)",
+          "correct": false
+        }
+      ],
+      "explain": "NOT acts only on the input or bracket straight after it, which here is A. To invert the bracket, it would have to be written A AND NOT (B OR C). Revise it in {{lesson:10.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Input A on its own"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-nor-identify",
+      "prompt": "A gate with two inputs outputs 1 only when both of its inputs are 0. Which gate is it?",
+      "hint": "Work out each gate's output for the inputs 0, 0 and for 1, 1.",
+      "options": [
+        {
+          "text": "NOR gate",
+          "correct": true
+        },
+        {
+          "text": "NAND gate",
+          "correct": false
+        },
+        {
+          "text": "AND gate",
+          "correct": false
+        },
+        {
+          "text": "XOR gate",
+          "correct": false
+        }
+      ],
+      "explain": "OR gives 0 only for 0, 0, so NOR (OR inverted) gives 1 only for 0, 0. NAND also gives 1 for 0, 1 and 1, 0. AND gives 1 only for 1, 1, and XOR gives 0 for 0, 0. Revise it in {{lesson:10.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "NOR gate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "words-to-expression",
+      "heading": "From words to a logic expression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A garden sprinkler should come on when the soil is dry and it isn't raining. A designer has that rule in words, and a table saying what each sensor's 0 and 1 mean. To build it, they need a [[logic-expression|logic expression]]."
+        },
+        {
+          "type": "definition",
+          "term": "problem statement",
+          "statement": "A description in words of when a system's output is 1, usually given with a table that says what the values 0 and 1 mean for each input.",
+          "plain": "The rule for a system, written in sentences instead of gates."
+        },
+        {
+          "type": "text",
+          "text": "1. Inputs. For each condition in the sentence, find its input in the table. If the condition is true when the input is 1, write the letter. If it is true when the input is 0, write NOT and the letter."
+        },
+        {
+          "type": "text",
+          "text": "The table decides, not the wording. If T = 1 means a tank is empty, then \"the tank has water\" is NOT T, even though the sentence has no \"not\" in it."
+        },
+        {
+          "type": "text",
+          "text": "2. Joining words. \"and\" and \"both\" give AND. \"or\" and \"either … or …\" give OR, which is also 1 when both are true."
+        },
+        {
+          "type": "text",
+          "text": "\"but not both\", \"exactly one of\" and \"are different\" give XOR. \"neither … nor …\" gives NOR, and \"not both\" gives NAND."
+        },
+        {
+          "type": "text",
+          "text": "\"unless\" and \"but not when\" give AND NOT: \"P unless Q\" is P AND NOT Q."
+        },
+        {
+          "type": "text",
+          "text": "3. Brackets. Keep together the conditions the sentence groups. A comma, \"either\", \"neither\", \"or when\" or a new bullet point starts a new group. 0478 sets no order between AND, OR and XOR, so an expression that mixes them is fully bracketed."
+        },
+        {
+          "type": "example",
+          "id": "ex-sprinkler-expression",
+          "question": "A garden sprinkler W is controlled by three inputs. $\\begin{array}{c|c|l} \\text{Input} & \\text{Value} & \\text{Meaning} \\\\ \\hline S & 1 & \\text{soil is dry} \\\\ S & 0 & \\text{soil is damp} \\\\ R & 1 & \\text{raining} \\\\ R & 0 & \\text{not raining} \\\\ M & 1 & \\text{manual switch on} \\\\ M & 0 & \\text{manual switch off} \\end{array}$ The sprinkler comes on (W = 1) when the soil is dry and it is not raining, or when the manual switch is on. Write the logic expression for W. [2]",
+          "steps": [
+            "\"the soil is dry\": the table gives S = 1 for dry, so this condition is S.",
+            "\"it is not raining\": R = 1 means raining, so not raining is R = 0, written NOT R.",
+            "\"and\" joins those two: (S AND NOT R). The words \"or when\" start a separate condition, so these two stay together in one bracket.",
+            "\"the manual switch is on\" is M = 1, so M. \"or\" joins it to the bracket.",
+            "Check one case against the words: dry soil in the rain with the switch off is S = 1, R = 1, M = 0. S AND NOT R = 0 and M = 0, so W = 0, and the sprinkler stays off."
+          ],
+          "answer": "W = (S AND NOT R) OR M",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(S AND NOT R) OR M"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-kettle-nor",
+          "prompt": "A kettle has inputs P (1 = switch pressed), E (1 = empty) and L (1 = lifted off its base). It heats (K = 1) when the switch is pressed and the kettle is neither empty nor lifted off its base. Which expression is correct?",
+          "hint": "Take the conditions one at a time, then decide which words group together.",
+          "options": [
+            {
+              "text": "K = P AND (E NOR L)",
+              "correct": true
+            },
+            {
+              "text": "K = P AND (E OR L)",
+              "correct": false
+            },
+            {
+              "text": "K = P AND (E NAND L)",
+              "correct": false
+            },
+            {
+              "text": "K = (P AND E) NOR L",
+              "correct": false
+            }
+          ],
+          "explain": "\"neither empty nor lifted\" is 1 only when E = 0 and L = 0: E NOR L, ANDed with P. E OR L drops the \"neither\" and heats an empty kettle. NAND means \"not both\", so it heats when E = 1, L = 0. (P AND E) NOR L gives 1 with nothing pressed.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "P AND (E NOR L)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bus-table-not",
+          "prompt": "A bus has inputs M (1 = moving), D (1 = all doors closed, 0 = a door open) and R (1 = wheelchair ramp out). A beeper sounds (B = 1) when the bus is moving and either a door is open or the ramp is out. Which expression is correct?",
+          "hint": "For each condition, read from the table which value of its input makes it true.",
+          "options": [
+            {
+              "text": "B = M AND (NOT D OR R)",
+              "correct": true
+            },
+            {
+              "text": "B = M AND (D OR R)",
+              "correct": false
+            },
+            {
+              "text": "B = (M AND NOT D) OR R",
+              "correct": false
+            },
+            {
+              "text": "B = M AND (NOT D XOR R)",
+              "correct": false
+            }
+          ],
+          "explain": "A door is open when D = 0, so NOT D; \"and either … or\" brackets the OR after M. D OR R ignores the table and beeps with the doors closed. XOR stays silent when a door is open and the ramp is out. (M AND NOT D) OR R beeps for the ramp on a parked bus.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "M AND (NOT D OR R)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "words-to-truth-table",
+      "heading": "From words to a truth table",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A stairway light is wired to a switch at the top and a switch at the bottom, so either one can change it. The builder wants to know, for every setting, whether the light is on."
+        },
+        {
+          "type": "text",
+          "text": "Write the expression first, then fill a [[truth-table|truth table]] with one working column per gate, as in {{lesson:10.2}}. Then test two or three rows against the words of the statement. A row that disagrees shows a misread condition."
+        },
+        {
+          "type": "text",
+          "text": "Three inputs give 8 rows, counting up in binary from 000 to 111. Keep the inputs in the order the question prints them."
+        },
+        {
+          "type": "example",
+          "id": "ex-landing-light-table",
+          "question": "A stairway light L has three inputs. $\\begin{array}{c|c|l} \\text{Input} & \\text{Value} & \\text{Meaning} \\\\ \\hline T & 1 & \\text{top switch up} \\\\ T & 0 & \\text{top switch down} \\\\ B & 1 & \\text{bottom switch up} \\\\ B & 0 & \\text{bottom switch down} \\\\ D & 1 & \\text{daylight} \\\\ D & 0 & \\text{dark} \\end{array}$ The light is on (L = 1) when the two switches are in different positions and it is dark. Complete the truth table for L, with the inputs in the order T, B, D. [4]",
+          "steps": [
+            "\"the two switches are in different positions\": one is up and the other is down. That is exactly when T XOR B = 1.",
+            "\"it is dark\": the table gives D = 0 for dark, so this condition is NOT D. The words have no \"not\", but the table needs one.",
+            "\"and\" joins them: L = (T XOR B) AND NOT D.",
+            "Fill the working columns, then L is 1 only where both are 1: $\\begin{array}{ccc|c|c|c} T & B & D & T \\text{ XOR } B & \\text{NOT } D & L \\\\ \\hline 0 & 0 & 0 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 1 & 1 & 1 \\\\ 0 & 1 & 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 1 & 1 & 1 \\\\ 1 & 0 & 1 & 1 & 0 & 0 \\\\ 1 & 1 & 0 & 0 & 1 & 0 \\\\ 1 & 1 & 1 & 0 & 0 & 0 \\end{array}$",
+            "Check row 100 against the words: top switch up, bottom switch down, and dark. The switches differ and it is dark, so the light should be on, and L = 1 in that row."
+          ],
+          "answer": "Output column L, rows 000 to 111: $0\\ 0\\ 1\\ 0\\ 1\\ 0\\ 0\\ 0$",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(T XOR B) AND NOT D",
+            "column": true,
+            "vars": "T B D"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-car-wash-column",
+          "prompt": "A car wash has inputs W (1 = car waiting), A (1 = bay 1 busy) and B (1 = bay 2 busy). Its barrier opens (G = 1) when a car is waiting and the two bays are not both busy. Which is column G, rows 000 to 111 (order W, A, B)?",
+          "hint": "Write the expression first, then add a working column for each gate.",
+          "options": [
+            {
+              "text": "$0\\ 0\\ 0\\ 0\\ 1\\ 1\\ 1\\ 0$",
+              "correct": true
+            },
+            {
+              "text": "$0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 0\\ 1$",
+              "correct": false
+            },
+            {
+              "text": "$0\\ 0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 0$",
+              "correct": false
+            },
+            {
+              "text": "$1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0$",
+              "correct": false
+            }
+          ],
+          "explain": "G = W AND (A NAND B): 0 while W = 0, then 1 1 1 0. AND instead of NAND opens only in row 111, when both bays are full. NOR (\"neither busy\") opens only in row 100. Leaving out W also opens rows 000 to 010, with no car.",
+          "verify": {
+            "kind": "boolean",
+            "truth": "W AND (A NAND B)",
+            "column": true,
+            "vars": "W A B"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Working back. Papers also give the truth table and ask what it means. Find the rows where the output is 1, then test each candidate rule on those rows and on the rows where it is 0."
+        },
+        {
+          "type": "check",
+          "id": "check-feeder-reverse",
+          "prompt": "A pet feeder has inputs T (1 = feeding time), B (1 = bowl empty) and M (1 = button pressed), and releases food when F = 1. $\\begin{array}{ccc|c} T & B & M & F \\\\ \\hline 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 1 \\end{array}$ Which rule does this truth table show?",
+          "hint": "Test each rule on every row, including the rows where F = 0.",
+          "options": [
+            {
+              "text": "Released when the bowl is empty and either it is feeding time or the button is pressed",
+              "correct": true
+            },
+            {
+              "text": "Released when the bowl is empty and it is feeding time, or when the button is pressed",
+              "correct": false
+            },
+            {
+              "text": "Released when the bowl is empty and exactly one of feeding time and a button press happens",
+              "correct": false
+            },
+            {
+              "text": "Released when it is feeding time or the button is pressed",
+              "correct": false
+            }
+          ],
+          "explain": "F = 1 in rows 011, 110 and 111: bowl empty, with the button, the time or both. \"Exactly one\" gives 0 in row 111. The second rule feeds a full bowl in row 001. Leaving out the bowl adds rows 001, 100 and 101.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Released when the bowl is empty and either it is feeding time or the button is pressed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-printer-misread",
+          "prompt": "A printer has inputs T (1 = paper in tray), B (1 = black ink low) and C (1 = colour ink low). Its warning light W = 1 when the tray is empty or both inks are low. Sam's column for W, rows 000 to 111 (order T, B, C), is $0\\ 0\\ 0\\ 1\\ 1\\ 1\\ 1\\ 1$. Which mistake did Sam make?",
+          "hint": "Work out the correct column, then the column each mistake would give.",
+          "options": [
+            {
+              "text": "Read the tray input the wrong way round",
+              "correct": true
+            },
+            {
+              "text": "Used OR to join the two ink conditions",
+              "correct": false
+            },
+            {
+              "text": "Used AND to join the tray to the inks",
+              "correct": false
+            },
+            {
+              "text": "Bracketed the tray with the black ink",
+              "correct": false
+            }
+          ],
+          "explain": "Correct: W = NOT T OR (B AND C), giving 1 1 1 1 0 0 0 1. Sam's column has its two halves swapped, so T was read the wrong way round. Each of the other three slips gives 0 in row 100, where Sam has 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Read the tray input the wrong way round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "words-to-circuit",
+      "heading": "From words to a logic circuit",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A bakery oven must keep its door locked while it is dangerously hot, but staff must always be able to get it open in an emergency. The rule is in words, and the [[logic-circuit|logic circuit]] is built from them."
+        },
+        {
+          "type": "text",
+          "text": "Write the expression first, then draw one gate for each operator, from the inputs outwards. Every gate except a [[not-gate|NOT gate]] has exactly two inputs. So when three conditions must all be true, chain two [[and-gate|AND gates]]: join two conditions, then AND the result with the third."
+        },
+        {
+          "type": "example",
+          "id": "ex-oven-lock-circuit",
+          "question": "A bakery oven's door lock has three inputs. $\\begin{array}{c|c|l} \\text{Input} & \\text{Value} & \\text{Meaning} \\\\ \\hline H & 1 & \\text{oven above 250 °C} \\\\ H & 0 & \\text{oven at 250 °C or below} \\\\ S & 1 & \\text{self-clean cycle running} \\\\ S & 0 & \\text{self-clean cycle not running} \\\\ E & 1 & \\text{emergency release pulled} \\\\ E & 0 & \\text{emergency release not pulled} \\end{array}$ The door stays locked (X = 1) when the oven is above 250 °C or the self-clean cycle is running, unless the emergency release is pulled. Draw a logic circuit for this problem. Each gate may have no more than two inputs. [3]",
+          "steps": [
+            "\"the oven is above 250 °C\" is H, and \"the self-clean cycle is running\" is S. \"or\" joins them: (H OR S).",
+            "\"unless the emergency release is pulled\": the lock holds only while E = 0, so AND the bracket with NOT E. X = (H OR S) AND NOT E.",
+            "Gates. H and S go into an [[or-gate|OR gate]]. E goes into a NOT gate. The OR output and the NOT output go into an AND gate, whose output is X.",
+            "Count: three gates, and none has more than two inputs.",
+            "Check one case: H = 1, S = 0, E = 1 (hot oven, release pulled). The OR gives 1, NOT E gives 0, so X = 0 and the door unlocks, as the words say."
+          ],
+          "answer": "Three gates: OR on H and S; NOT on E; AND on the OR and NOT outputs, giving X = (H OR S) AND NOT E",
+          "video": null,
+          "verify": {
+            "kind": "boolean",
+            "truth": "(H OR S) AND NOT E"
+          }
+        },
+        {
+          "type": "figure",
+          "id": "10-3-oven-lock-circuit",
+          "alt": "Logic circuit with inputs H, S and E on the left, from top to bottom, and output X on the right. Each gate is labelled with its name. H and S go into an OR gate. E goes into a NOT gate. The outputs of the OR gate and the NOT gate go into an AND gate, whose output is X.",
+          "caption": "Answer to the example above. In the exam the gates are not labelled: draw each shape carefully."
+        },
+        {
+          "type": "check",
+          "id": "check-hot-tub-circuit",
+          "prompt": "A hot tub heater has inputs W (1 = water at 38 °C or above), L (1 = lid on) and P (1 = pump running). It heats (X = 1) when the water is below 38 °C and the lid is on, unless the pump is off. Which describes its circuit?",
+          "hint": "Write each condition as an input or NOT an input from the table, then build the gates from the expression.",
+          "options": [
+            {
+              "text": "W into a NOT gate; NOT W and L into an AND gate; its output and P into a second AND gate",
+              "correct": true
+            },
+            {
+              "text": "W into a NOT gate; NOT W and L into an AND gate; its output and NOT P into a second AND gate",
+              "correct": false
+            },
+            {
+              "text": "W into a NOT gate; NOT W, L and P all into one AND gate with three inputs",
+              "correct": false
+            },
+            {
+              "text": "W and L into an AND gate; its output and P into a second AND gate",
+              "correct": false
+            }
+          ],
+          "explain": "Below 38 °C is NOT W. \"unless the pump is off\" is AND NOT (NOT P), and the two NOTs cancel: X = (NOT W AND L) AND P. NOT P heats only while the pump is off. A three-input gate breaks the two-input rule; no NOT on W heats hot water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "W into a NOT gate; NOT W and L into an AND gate; its output and P into a second AND gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Problem statement to expression: write a condition as its input if the condition is true when that input is 1, or as NOT and the input if it is true when the input is 0. The input table decides, not the wording."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Joining words: \"and\" → AND; \"or\" and \"either … or …\" → OR; \"but not both\" and \"exactly one\" → XOR; \"neither … nor …\" → NOR; \"not both\" → NAND; \"P unless Q\" → P AND NOT Q."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Bracket each group of conditions the sentence makes. 0478 sets no order between AND, OR and XOR, so an expression that mixes them is fully bracketed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Truth table or circuit from a problem statement: write the expression first, build from it with gates of at most two inputs (NOT has one), then check a few rows against the words."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Copying a condition's letter without checking the input table. If the condition is true when its input is 0, such as \"dark\" when 1 means daylight, it needs NOT.",
+    "Reading \"either … or …\" as XOR. It is OR, which includes both; use XOR only for \"but not both\", \"exactly one\" or \"different\".",
+    "Putting the brackets in the wrong place. \"A, and either B or C\" is A AND (B OR C); \"A and B, or C\" is (A AND B) OR C, which gives 1 whenever C is 1.",
+    "Drawing one gate with three inputs when three conditions must all be true. Use two AND gates: join two conditions, then AND that output with the third.",
+    "Letting a NOT spread too far. In NOT P AND Q only P is inverted; when the words invert a whole condition, put NOT in front of its bracket."
+  ],
+  "examTips": [
+    "When you \"Write\" a logic expression from a Paper 2 problem statement, mark each condition and its joining word on the question first, then test one row of your expression against the words.",
+    "When you \"Complete\" the truth table, use the working space for one column per gate, then check two or three rows against the statement.",
+    "When you \"Draw\" the circuit, write the expression first and draw one gate per operator, each with no more than two inputs (NOT has one)."
+  ],
+  "readingMinutes": 20
+}

@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "4.1.2",
+  "slug": "interrupts",
+  "title": "Interrupts",
+  "level": "0478",
+  "topic": 4,
+  "summary": "An [[interrupt|interrupt]] is a signal that tells the CPU something needs attention, sent by a device or by a running program. If it is more urgent than the current task, the CPU saves the task, runs an [[interrupt-service-routine|interrupt service routine (ISR)]], then carries on where it stopped. Paper 1 asks you to give examples and describe these steps.",
+  "goals": [
+    {
+      "text": "Define an interrupt, and give examples of [[hardware|hardware]] and software interrupts and what generates them.",
+      "bullets": [
+        "4.1.2-1"
+      ]
+    },
+    {
+      "text": "Describe how the CPU handles an interrupt, using priorities, the interrupt queue, the stack and an ISR.",
+      "bullets": [
+        "4.1.2-1"
+      ]
+    },
+    {
+      "text": "Describe what happens as a result of an interrupt, and explain why computers use interrupts.",
+      "bullets": [
+        "4.1.2-1"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.1",
+    "3.3.1",
+    "4.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "what is an interrupt",
+    "hardware and software interrupts",
+    "interrupt service routine",
+    "interrupt handler",
+    "how does the CPU handle an interrupt",
+    "interrupt priority and queue"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-pc-holds",
+      "prompt": "While the CPU runs a program, the [[program-counter|program counter (PC)]] holds 205. What does this number tell the CPU?",
+      "hint": "Recall what the PC is used for at the start of each FDE cycle.",
+      "options": [
+        {
+          "text": "the address of the next instruction to fetch",
+          "correct": true
+        },
+        {
+          "text": "the instruction that is being executed now",
+          "correct": false
+        },
+        {
+          "text": "how many instructions have been run so far",
+          "correct": false
+        },
+        {
+          "text": "the result of the last calculation",
+          "correct": false
+        }
+      ],
+      "explain": "The PC holds the address of the next instruction, and is incremented during each fetch. The instruction being executed is in the CIR, and a result is in the ACC. Revise it in {{lesson:3.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the address of the next instruction to fetch"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-os-role",
+      "prompt": "Which type of software manages memory, files and devices, and lets application programs run?",
+      "hint": "Think about which software every computer needs before any app can run.",
+      "options": [
+        {
+          "text": "the operating system",
+          "correct": true
+        },
+        {
+          "text": "utility software",
+          "correct": false
+        },
+        {
+          "text": "application software",
+          "correct": false
+        },
+        {
+          "text": "a device driver",
+          "correct": false
+        }
+      ],
+      "explain": "The [[operating-system|operating system]] manages the computer's hardware and provides a platform for applications. Utility software does maintenance jobs, and a device driver lets the operating system talk to one device. Revise it in {{lesson:4.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the operating system"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is",
+      "heading": "What an interrupt is",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You are reading a book when your phone buzzes. You mark your page, read the message, then carry on from the same line. A CPU deals with urgent events in much the same way."
+        },
+        {
+          "type": "definition",
+          "term": "interrupt",
+          "statement": "A signal sent to the CPU, by a hardware device or by a program, to show that something needs the processor's attention. The CPU may pause its current task to deal with it.",
+          "plain": "A tap on the CPU's shoulder: something needs dealing with."
+        },
+        {
+          "type": "text",
+          "text": "An [[interrupt|interrupt]] is generated in one of two ways, so there are two types. Exam questions ask for examples of each."
+        },
+        {
+          "type": "text",
+          "text": "Hardware interrupts. A device generates the signal when something happens to it: a key is pressed, the mouse is moved, a touch screen is tapped or a USB memory stick is plugged in. The signal reaches the CPU along the [[control-bus|control bus]]."
+        },
+        {
+          "type": "text",
+          "text": "Software interrupts. A program that is running generates the signal, usually because it has hit an error. Learn two examples: a calculation that tries to divide by zero, and two processes that both try to use one memory location at the same time."
+        },
+        {
+          "type": "mistake",
+          "text": "A software interrupt is not about installing or opening software. Clicking an app's icon is a mouse event, so it generates a hardware interrupt."
+        },
+        {
+          "type": "text",
+          "text": "The [[operating-system|operating system]] handles interrupts. It gives each one a priority, keeps waiting interrupts in a queue, and runs the code that deals with each one."
+        },
+        {
+          "type": "example",
+          "id": "ex-smart-speaker-types",
+          "question": "A smart speaker is playing music. For each event, identify the type of interrupt and what generates it. (a) A user presses the volume-up button on the speaker. (b) The music app works out the average length of the songs in a playlist that has no songs, so it divides by zero. [4]",
+          "steps": [
+            "(a) Type: a hardware interrupt.",
+            "(a) Source: the volume button, a hardware device, when it is pressed.",
+            "(b) Type: a software interrupt.",
+            "(b) Source: the music app, a running program, when it tries to divide by zero."
+          ],
+          "answer": "(a) A hardware interrupt, generated by the volume button, a hardware device, when it is pressed. (b) A software interrupt, generated by the music app, a running program, when it tries to divide by zero.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) hardware interrupt from the volume button; (b) software interrupt from the music app dividing by zero",
+            "requires": [
+              "hardware interrupt",
+              "volume button",
+              "software interrupt",
+              "music app",
+              [
+                "divide by zero",
+                "division by zero"
+              ]
+            ],
+            "forbids": [
+              "(a) A software interrupt",
+              "(b) A hardware interrupt"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-software",
+          "prompt": "A student is working on a laptop. Which of these events generates a software interrupt?",
+          "hint": "For each event, ask where the signal starts: in a device, or in a program that is running.",
+          "options": [
+            {
+              "text": "a key is pressed to save an essay in the word processor",
+              "correct": false
+            },
+            {
+              "text": "a photo editor tries to use memory that a music player is using",
+              "correct": true
+            },
+            {
+              "text": "the webcam is unplugged in the middle of a video call",
+              "correct": false
+            },
+            {
+              "text": "a scanner finishes sending a page to the scanning app",
+              "correct": false
+            }
+          ],
+          "explain": "The photo editor and the music player are running programs, and their clash over one memory location is an error inside them, so the signal is a software interrupt. The key press, the unplugged webcam and the finished scan each start in a device, so they are hardware interrupts, even though a program then deals with them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a photo editor tries to use memory that a music player is using"
+          }
+        }
+      ]
+    },
+    {
+      "id": "handling",
+      "heading": "How an interrupt is handled",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hospital's emergency department sees patients in order of urgency, not in order of arrival. The CPU treats interrupts the same way."
+        },
+        {
+          "type": "definition",
+          "term": "interrupt service routine (ISR)",
+          "statement": "A set of instructions that deals with one kind of interrupt. Each type of interrupt has its own ISR, which the CPU runs when it services that interrupt. It is also called an interrupt handler.",
+          "plain": "The code that deals with an interrupt."
+        },
+        {
+          "type": "text",
+          "text": "Here is everything that happens, from the moment an interrupt is generated."
+        },
+        {
+          "type": "text",
+          "text": "1. The interrupt signal reaches the CPU. The operating system gives it a priority and adds it to the interrupt queue."
+        },
+        {
+          "type": "text",
+          "text": "2. The CPU finishes the [[fetch-decode-execute-cycle|FDE cycle]] it is in the middle of. It never stops part-way through an instruction."
+        },
+        {
+          "type": "text",
+          "text": "3. At the end of every FDE cycle, the CPU looks at the interrupt queue. It compares the priority of each waiting interrupt with the priority of the task it is running."
+        },
+        {
+          "type": "text",
+          "text": "4. If nothing in the queue is more urgent than the task, the CPU starts the task's next FDE cycle. The waiting interrupts stay in the queue."
+        },
+        {
+          "type": "text",
+          "text": "5. If an interrupt has a higher priority, the CPU saves the task's [[register|register]] contents, including the [[program-counter|program counter (PC)]], on the stack. The stack is an area of [[random-access-memory|RAM]] used for this."
+        },
+        {
+          "type": "text",
+          "text": "6. The CPU identifies which device or program sent the interrupt and starts the matching [[interrupt-service-routine|ISR]]: the PC is loaded with the address of the ISR's first instruction. The ISR is then fetched, decoded and executed like any other code."
+        },
+        {
+          "type": "text",
+          "text": "7. When the ISR has finished, the saved register contents are copied back from the stack. The PC again holds the address of the task's next instruction, so the task carries on from where it stopped."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-2-interrupt-check",
+          "alt": "Flowchart. A terminator, Task starts, leads down to a process box: Fetch, decode and execute one instruction of the task. Next comes a decision diamond: Interrupt in the queue with a higher priority than the task? The No exit runs out to the right and back up into the fetch, decode and execute box, so the task carries on. The Yes exit goes down to a process box: Save the task's register contents on the stack. Then a subroutine box: Check the source and run its ISR. Then a process box: Restore the task's register contents from the stack. From that box an arrow runs out to the left and back up into the fetch, decode and execute box, so the task carries on from where it stopped.",
+          "caption": "After every FDE cycle the CPU looks in the interrupt queue. Only an interrupt more urgent than the task makes it save, service and restore."
+        },
+        {
+          "type": "example",
+          "id": "ex-battery-describe",
+          "question": "A student is typing an essay on a laptop when the battery charge falls to 10%. The battery monitor sends an interrupt, and a low-battery warning appears on the screen. Describe how the CPU handles this interrupt. [5]",
+          "steps": [
+            "The operating system assigns the battery interrupt a priority and adds it to the interrupt queue.",
+            "The CPU finishes its current FDE cycle for the word processor, then checks the queue.",
+            "If the battery interrupt has a higher priority than the word processor, the CPU saves the word processor's register contents, including the PC, on the stack.",
+            "The CPU identifies the battery monitor as the source and runs the matching ISR, which displays the warning.",
+            "When the ISR ends, the register contents are restored and the word processor carries on from where it stopped."
+          ],
+          "answer": "The operating system assigns the battery interrupt a priority and adds it to the interrupt queue. The CPU finishes its current FDE cycle for the word processor, then checks the queue. If the battery interrupt has a higher priority than the word processor, the CPU saves the word processor's register contents, including the PC, on the stack. It identifies the battery monitor as the source and runs the matching ISR, which displays the low-battery warning. When the ISR ends, the register contents are restored from the stack, and the word processor carries on from where it stopped.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "priority and queue; finish the current FDE cycle and check the queue; if higher priority save registers including the PC on the stack; identify the source and run the ISR; restore registers and resume",
+            "requires": [
+              "priority",
+              "interrupt queue",
+              "finishes its current FDE cycle",
+              "higher priority than the word processor",
+              "register contents",
+              "stack",
+              [
+                "ISR",
+                "interrupt service routine"
+              ],
+              "restored",
+              "carries on from where it stopped"
+            ],
+            "forbids": [
+              "stops the instruction",
+              "PC holds the next instruction",
+              "restarts the word processor"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-pause",
+          "prompt": "In one computer, a bigger priority number means more urgent. A video app with priority 4 is running. The interrupt queue holds four interrupts, with priorities 2, 6, 5 and 3, and no more arrive. Which of them make the CPU pause the video app?",
+          "hint": "At each end-of-cycle check, compare every waiting priority with the video app's.",
+          "options": [
+            {
+              "text": "the 6 and the 5",
+              "correct": true
+            },
+            {
+              "text": "only the 6",
+              "correct": false
+            },
+            {
+              "text": "all four of them",
+              "correct": false
+            },
+            {
+              "text": "the 2 and the 3",
+              "correct": false
+            }
+          ],
+          "explain": "The 6 and the 5 are both above the video app's 4, so each makes the CPU save the app and run its ISR, the 6 first. \"Only the 6\" forgets that the queue is checked again after every FDE cycle, and 5 is still above 4. The 2 and the 3 are below 4, so they wait in the queue.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the 6 and the 5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stage-from-stack",
+          "prompt": "A spreadsheet app was running. Now the stack holds the spreadsheet's saved register contents, and the PC holds an address inside the keyboard's ISR. Which stage of handling has the CPU reached?",
+          "hint": "Work out which steps put each of these values where it is, and which step would take them away.",
+          "options": [
+            {
+              "text": "the keyboard's ISR is being run",
+              "correct": true
+            },
+            {
+              "text": "the keyboard interrupt is waiting in the queue",
+              "correct": false
+            },
+            {
+              "text": "the spreadsheet's registers have just been restored",
+              "correct": false
+            },
+            {
+              "text": "the CPU is finishing the spreadsheet's FDE cycle",
+              "correct": false
+            }
+          ],
+          "explain": "Saving the registers comes before the ISR, and restoring them comes after it, so the ISR is running now. While the interrupt is still in the queue, the spreadsheet's registers have not been saved and the PC holds the spreadsheet's next address. After a restore, the PC would point into the spreadsheet again.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the keyboard's ISR is being run"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-step",
+          "prompt": "A student describes how the CPU handles a fingerprint reader's interrupt: \"It is given a priority and queued. The CPU finishes its FDE cycle and finds it more urgent than the task. It identifies the source and runs the ISR, then restores the task's registers so the task carries on.\" Which step is missing?",
+          "hint": "Go through the handling steps in order and tick off each one the answer gives.",
+          "options": [
+            {
+              "text": "saving the task's register contents on the stack",
+              "correct": true
+            },
+            {
+              "text": "stopping the task's current instruction straight away",
+              "correct": false
+            },
+            {
+              "text": "removing the lower-priority interrupts from the queue",
+              "correct": false
+            },
+            {
+              "text": "restarting the task from its first instruction",
+              "correct": false
+            }
+          ],
+          "explain": "Registers can only be restored if they were saved on the stack before the ISR ran. The CPU never stops mid-instruction, less urgent interrupts stay queued, and the task resumes rather than restarting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "saving the task's register contents on the stack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": "What happens as a result, and why interrupts matter",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop assistant who walks to the door every minute to look for customers gets little else done. A doorbell lets them work until someone actually arrives."
+        },
+        {
+          "type": "text",
+          "text": "As a result of an interrupt, the event is dealt with. The pressed key's character appears on screen, data from a device is read, or a warning is shown. A software interrupt caused by an error usually ends in an error message, and the program may be closed."
+        },
+        {
+          "type": "text",
+          "text": "Then the paused task carries on from where it stopped. Interrupts with a lower priority than the running task are not lost: they wait in the queue."
+        },
+        {
+          "type": "text",
+          "text": "Why use interrupts? Without them, the CPU would have to keep checking every device, again and again, to see if it needed attention. Most checks would find nothing, so processing time would be wasted, and an urgent event might wait until its device's next check."
+        },
+        {
+          "type": "text",
+          "text": "With interrupts, the CPU runs its tasks until a signal arrives. The queue is checked at the end of every FDE cycle, so an urgent interrupt is dealt with quickly, not at its device's next turn to be checked. Pausing and resuming tasks in this way also helps the operating system manage [[multitasking|multitasking]] ({{lesson:4.1.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-console-explain",
+          "question": "A games console's controller sends an interrupt each time a button is pressed. Explain why the console uses interrupts, instead of its CPU checking the controller again and again for a button press. [3]",
+          "steps": [
+            "Checking the controller again and again would waste processing time, because most checks would find no button pressed.",
+            "With interrupts, the CPU spends that time running the game, and only stops when a button press signal arrives.",
+            "A high-priority press is dealt with as soon as the current FDE cycle ends, so the game responds straight away."
+          ],
+          "answer": "Checking the controller again and again would waste processing time, because most checks would find no button pressed. With interrupts, the CPU spends that time running the game, and only stops when a button press signal arrives. A high-priority press is then dealt with as soon as the current FDE cycle ends, so the game responds straight away.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "repeated checking wastes processing time; CPU runs the game and only stops when a signal arrives; press dealt with at the end of the current FDE cycle so the game responds at once",
+            "requires": [
+              "waste processing time",
+              "running the game",
+              "only stops",
+              "current FDE cycle ends",
+              "responds straight away"
+            ],
+            "forbids": [
+              "checking again and again is faster",
+              "stops in the middle of an instruction"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-after-isr",
+          "prompt": "A smartwatch is counting steps when a message notification interrupt arrives. The CPU has just finished the ISR that showed the notification. The queue now holds one interrupt, with a lower priority than the step counter. What does the CPU do next?",
+          "hint": "Follow the flowchart on from the ISR box, then decide what happens to an interrupt that is less urgent than the task.",
+          "options": [
+            {
+              "text": "restores the step counter's registers and carries on counting",
+              "correct": true
+            },
+            {
+              "text": "runs the waiting interrupt's ISR, then restores the step counter",
+              "correct": false
+            },
+            {
+              "text": "starts the step counter again from its first instruction",
+              "correct": false
+            },
+            {
+              "text": "deletes the waiting interrupt, then carries on counting steps",
+              "correct": false
+            }
+          ],
+          "explain": "The ISR is done, so the saved registers come back from the stack and counting carries on. Running the waiting ISR first treats the queue as first come, first served, but that interrupt is less urgent than the step counter. It isn't deleted either: it stays in the queue. Starting again would lose the count.",
+          "verify": {
+            "kind": "choice",
+            "truth": "restores the step counter's registers and carries on counting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Handling an interrupt: the operating system assigns it a priority and adds it to the interrupt queue. The CPU finishes its current FDE cycle, then checks the queue. If an interrupt has a higher priority than the current task, the CPU saves the task's register contents (including the PC) on the stack, checks the source and runs the matching ISR, then restores the registers so the task carries on from where it stopped."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An interrupt is a signal to the CPU that something needs its attention. Hardware interrupts come from devices, such as a key being pressed or the mouse being moved. Software interrupts come from running programs, such as a division by zero or two processes trying to use one memory location at once."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The operating system handles interrupts: it gives each a priority, keeps the queue and runs the ISRs. An interrupt with a lower priority than the running task is not lost: it waits in the queue."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Why interrupts: without them the CPU would keep checking every device, wasting processing time. With them it runs tasks until a signal arrives, and because the queue is checked after every FDE cycle, an urgent interrupt is dealt with quickly instead of waiting for its device's turn to be checked."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the CPU stops in the middle of an instruction when an interrupt arrives. It finishes its current FDE cycle first, then checks the interrupt queue.",
+    "Calling division by zero a hardware interrupt because the CPU does the dividing. The error comes from a running program, so it is a software interrupt.",
+    "Leaving out the saving step. The task's register contents, including the PC, are saved on the stack before the ISR runs; without that the task could not carry on from where it stopped.",
+    "Saying a lower-priority interrupt is ignored or deleted. It waits in the queue and is dealt with later.",
+    "Saying the interrupt decides which task gets priority. The interrupt only signals that attention is needed; the operating system gives it a priority and handles it."
+  ],
+  "examTips": [
+    "\"Describe\" how an interrupt is handled (Paper 1): write one step per sentence, in order. Priority and queue; finish the current FDE cycle; check for a higher priority; save the registers on the stack; find the source and run the ISR; restore the registers and carry on.",
+    "\"Give\" examples (Paper 1): match the type the question asks for. Hardware: a key pressed, the mouse moved. Software: division by zero, two processes using one memory location. Don't repeat an example the question has already given.",
+    "\"State\" or \"Identify\" the software that handles interrupts: the operating system. Mark schemes accept either name for the ISR: interrupt service routine or interrupt handler.",
+    "\"Explain\" why interrupts are needed: link each cause to its effect. The CPU doesn't keep checking devices, so no processing time is wasted; the queue is checked after every FDE cycle, so an urgent interrupt is dealt with quickly and the computer responds at once."
+  ],
+  "readingMinutes": 21
+}

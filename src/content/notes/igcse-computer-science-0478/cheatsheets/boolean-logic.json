@@ -1,0 +1,94 @@
+{
+  "lines": [
+    {
+      "text": "'Draw one line to link each logic gate to its standard symbol' (one symbol or name is spare) → read each symbol in this order: the body first (a triangle is NOT, a flat back with a round front is AND, a curved back with a pointed front is OR); then a second curved line behind the curved back, which makes XOR; then a small circle at the output tip, which turns the AND shape into NAND and the OR shape into NOR. Link each name to one symbol and leave the spare one unlinked ({{lesson:10.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw the symbol for a NAND, NOR or XOR gate and complete its truth table' → draw the body with two input lines and one output line (NOT alone has one input), add the small circle for NAND and NOR or the second curved line for XOR, and draw it clearly enough that the circle and the line can't be missed. Fill the output for the printed rows 00, 01, 10, 11 one row at a time: AND 0 0 0 1, OR 0 1 1 1, NAND 1 1 1 0, NOR 1 0 0 0, XOR 0 1 1 0; NOT turns 0 into 1 and 1 into 0 ({{lesson:10.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify each logic gate' from a description of when its output is 1 (two inputs) → turn the words into an output column for rows 00, 01, 10, 11, then name the gate that has that column. 'Output 1 only when both inputs are 1' is AND; 'output 1 only when both inputs are 0' is NOR; 'output 1 when the inputs are different' is XOR; 'output 0 only when both inputs are 1' is NAND; 'output 0 only when both inputs are 0' is OR ({{lesson:10.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the gate' from a few test results that don't cover all four rows → for each result, list the gates whose rule gives that output; keep only the gates that fit every result. If two gates still fit, name the untested row where their outputs differ and test that one; a row where they agree decides nothing ({{lesson:10.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Tick to show which gates give an output of 1 for the given inputs', or which statements apply to each gate → take one input pair at a time and apply every gate's rule: inputs 1 and 1 give 1 from AND and OR only; inputs 0 and 0 give 1 from NAND and NOR only; inputs that differ (0 and 1, or 1 and 0) give 1 from OR, NAND and XOR. Tick a statement only if it holds in every row it covers: 'when the inputs are the same, the output is always 0' must hold for both 00 and 11, which only XOR does ({{lesson:10.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Compare the outputs' of two gates → write both output columns for rows 00, 01, 10, 11, then give the rows where they match and, for each row where they differ, what each gate outputs, naming both gates. OR and XOR, for example, match in rows 00, 01 and 10; with both inputs 1, OR outputs 1 whereas XOR outputs 0 ({{lesson:10.1}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw a logic circuit for this logic expression. Each logic gate must have a maximum of two inputs. Do not simplify' → count the operator words (NOT included): that is the number of gates to draw. Find the two-input operator outside every bracket (look just inside a pair of brackets round the whole expression): its gate gives X, unless a NOT stands before a bracket holding everything, which makes that NOT gate last. Draw from the printed inputs outwards, innermost bracket first; a NOT gate inverts only the input or bracket straight after its NOT. Branch an input used twice, with a dot where it splits. Then check each gate's shape and the wires into it against its bracket ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the truth table from the given logic expression' (8 rows, working space) → keep the printed rows, 000 to 111. In the working space write one column for each gate in the order you would build the circuit, NOT gates included, each worked out from columns to its left, then X. Fill a column from the case that decides it: AND is 1 only where both its inputs are 1, OR is 0 only where both are 0, NAND is 0 only where both are 1, NOR is 1 only where both are 0, XOR is 1 where they differ. Then run one row through the expression by hand ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the truth table for the given logic circuit' → give each gate's output a letter (P, Q, …), working from the inputs, or write the circuit's expression first. Follow every branched wire to each gate it feeds, then fill one working column per gate in that order, and X last from the final gate's two inputs ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write the logic expression for the given logic circuit. Do not simplify' → start at the inputs. Name each gate from its shape, small circles and extra curved line included, and write its output as a bracket holding its two inputs, such as (B AND C). A NOT gate on an input puts NOT before that input alone; a NOT gate after another gate puts NOT before that gate's whole bracket. Feed each bracket into the gate it goes to until you reach X = …, then test one row on the circuit and on your expression: they must agree ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write a logic expression' (or 'draw the logic circuit') for a given truth table → list the rows where X = 1. For each one, write a bracket that ANDs all three inputs, with NOT before each input that is 0 in that row; join the brackets with OR. Any other expression with the same 8 outputs is also right. For the circuit, draw from that expression: a NOT gate for each NOT, two AND gates for each three-input bracket, and OR gates to join the brackets ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the incorrect outputs' in a completed truth table → work out the correct X column yourself with working columns, row by row, then compare it with the printed one and give the row number of each output that differs. If you find more or fewer errors than the question states, recheck your working columns ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Identify the single gate that can replace the given circuit', 'Identify the gates used' or 'State a gate not included in the expression' → for the replacement, complete the small circuit's truth table with a working column per gate and name the one gate with the same output column. To name gates, read each shape, circles and extra lines included. For a gate not included, list the operator words in the expression and give one of NOT, AND, OR, NAND, NOR and XOR that isn't there, with its symbol if asked ({{lesson:10.1}}, {{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Write the logic expression for this problem' (a statement with a table of what 0 and 1 mean) → mark each condition and the word joining it. Look each condition up in the table: if it is true when its input is 1, write the letter; if true when the input is 0, write NOT and the letter, even when the words have no 'not' (if F = 1 means 'fuel low', 'enough fuel' is NOT F). Turn each joining word into its operator, bracket each group the sentence makes (a bullet point, 'either', 'neither' or a comma starts one) and fully bracket an expression that mixes AND, OR and XOR. Test one case against the words ({{lesson:10.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Complete the truth table for this problem' → write the expression from the statement first. Keep the input columns in the order the printed truth table gives them, which may differ from the order the statement names them, and fill one working column per gate before the output. Then check two or three rows against the words, especially rows where only one condition fails ({{lesson:10.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw a logic circuit for this problem' (statement, at most three inputs) → write the expression first, then draw one gate per operator from the inputs outwards, without simplifying. Three conditions that must all be true need two AND gates in a chain. 'P unless Q' is P AND NOT Q, with Q read from the table: 'unless the door is closed', when D = 1 means door open, is AND D. No gate has more than two inputs except NOT, which has one ({{lesson:10.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Which rule does this truth table show?' for a system → find the rows where the output is 1 and say what the inputs mean in each, from the table. Test each candidate rule on every row, the 0 rows as well: a rule that also gives 1 in a 0 row is wrong ({{lesson:10.3}})",
+      "tag": "learn",
+      "level": "0478"
+    },
+    {
+      "text": "'Draw the circuit' when the rule is written with = 1, such as (P = 1 AND Q = NOT 1) → rewrite it first: P = 1 is P, Q = NOT 1 is NOT Q, and each gate between the parts keeps its name; then draw from the inputs outwards ({{lesson:10.2}})",
+      "tag": "learn",
+      "level": "0478"
+    }
+  ]
+}

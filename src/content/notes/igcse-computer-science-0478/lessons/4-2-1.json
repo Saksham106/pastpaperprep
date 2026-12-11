@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "4.2.1",
+  "slug": "high-level-and-low-level-languages",
+  "title": "High-level and low-level languages",
+  "level": "0478",
+  "topic": 4,
+  "summary": "A [[high-level-language|high-level language]] uses English-like statements, so it is easy to read and debug, and it can run on different types of CPU once translated. A [[low-level-language|low-level language]] ([[machine-code|machine code]] or [[assembly-language|assembly language]]) is close to what the CPU processes, so it can directly manipulate the hardware. Paper 1 asks you to describe both, weigh them for a task, and name the [[assembler|assembler]].",
+  "goals": [
+    {
+      "text": "Say what a high-level language is and what a low-level language is, with examples of each.",
+      "bullets": [
+        "4.2.1-1"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of each: reading and writing code, debugging, machine independence and direct manipulation of hardware.",
+      "bullets": [
+        "4.2.1-1"
+      ]
+    },
+    {
+      "text": "Choose a high-level or a low-level language for a given task, and justify the choice.",
+      "bullets": [
+        "4.2.1-1"
+      ]
+    },
+    {
+      "text": "Describe assembly language and its [[mnemonic|mnemonics]], and state that an assembler translates it into machine code.",
+      "bullets": [
+        "4.2.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.1",
+    "3.1.2",
+    "4.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "high level vs low level language",
+    "advantages of a high-level language",
+    "low-level language examples",
+    "what is assembly language",
+    "what does an assembler do",
+    "machine independent portable code"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-cpu-form",
+      "prompt": "A CPU can only carry out the commands in its own [[instruction-set|instruction set]]. In which form must a program be when the CPU executes it?",
+      "hint": "Think about what the control unit decodes in each fetch–decode–execute cycle.",
+      "options": [
+        {
+          "text": "machine code: binary instructions",
+          "correct": true
+        },
+        {
+          "text": "English-like statements",
+          "correct": false
+        },
+        {
+          "text": "hexadecimal digits",
+          "correct": false
+        },
+        {
+          "text": "any form, once it is in RAM",
+          "correct": false
+        }
+      ],
+      "explain": "The CU decodes binary instructions from the instruction set, so a program must be in machine code. Hexadecimal is only a shorter way for people to write binary, and RAM holds a program without changing its form. Revise it in {{lesson:3.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "machine code: binary instructions"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-opcode",
+      "prompt": "A made-up CPU has the instruction ADD 37 in its CIR. Which part tells the CPU what operation to carry out?",
+      "hint": "Split the instruction into its two parts and say what each part holds.",
+      "options": [
+        {
+          "text": "ADD, the opcode",
+          "correct": true
+        },
+        {
+          "text": "37, the operand",
+          "correct": false
+        },
+        {
+          "text": "the whole instruction, as one code",
+          "correct": false
+        }
+      ],
+      "explain": "The [[opcode|opcode]] names the operation. The [[operand|operand]], 37, is the data or the address of the data it works on. Revise it in {{lesson:3.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "ADD, the opcode"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "high-and-low",
+      "heading": "What high-level and low-level mean",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can tell a taxi driver \"the station, please\", or you can tell a learner driver every turn, gear change and pedal press. Programming languages work at these two levels too."
+        },
+        {
+          "type": "definition",
+          "term": "high-level language",
+          "statement": "A programming language that uses English-like statements, so programs are easier for people to read, write and debug. It is machine independent, and it has to be converted into machine code before the CPU can execute it.",
+          "plain": "Code written for people, not for one CPU."
+        },
+        {
+          "type": "text",
+          "text": "Python, Java and Visual Basic are [[high-level-language|high-level languages]]. One statement such as a calculation or an IF does a whole step of the task. It is not tied to any one [[cpu|CPU]]'s [[instruction-set|instruction set]]."
+        },
+        {
+          "type": "definition",
+          "term": "low-level language",
+          "statement": "A programming language that is close to the machine code a CPU processes. Machine code and assembly language are low-level languages. Each is written for one type of CPU.",
+          "plain": "Code written for one CPU, step by step."
+        },
+        {
+          "type": "text",
+          "text": "A [[low-level-language|low-level language]] works in the CPU's own small steps: load a value, add, store it back. [[machine-code|Machine code]] is those steps as binary ({{lesson:3.1.2}}). Assembly language writes each step as a short code word instead (section 3 below)."
+        },
+        {
+          "type": "text",
+          "text": "Here is one task in all three forms for a made-up CPU. Address 90 holds a customer's loyalty-card balance and address 91 the points just earned. LDA copies a value from memory into the accumulator, ADD adds a value to it, and STA stores the result back."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l} \\text{Form} & \\text{Add the points to the balance} \\\\ \\hline \\text{High-level (Python)} & \\text{balance = balance + points} \\\\ \\hline \\text{Assembly language} & \\text{LDA 90} \\\\ & \\text{ADD 91} \\\\ & \\text{STA 90} \\\\ \\hline \\text{Machine code} & 0001\\,0101\\,1010 \\\\ & 0011\\,0101\\,1011 \\\\ & 0010\\,0101\\,1010 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "In the machine code, the first four bits are the [[opcode|opcode]] and the last eight are the [[operand|operand]], the address. One high-level statement became three machine code instructions. In assembly language, each line became exactly one."
+        },
+        {
+          "type": "definition",
+          "term": "translator",
+          "statement": "[[software|Software]] that converts program code into machine code that the CPU can execute. The three types are the assembler, the compiler and the interpreter.",
+          "plain": "The program that turns code into something the CPU can run."
+        },
+        {
+          "type": "text",
+          "text": "The CPU can execute only machine code. So high-level code needs a [[translator|translator]]: a [[compiler|compiler]] or an [[interpreter|interpreter]] ({{lesson:4.2.2}}). Assembly language needs an assembler. Machine code needs no translator at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-high-low",
+          "question": "Describe what is meant by the terms high-level language and low-level language. [4]",
+          "steps": [
+            "High-level: it is written in English-like statements that people can read.",
+            "High-level: it is translated into machine code before it runs, and it is machine independent.",
+            "Low-level: it is close to machine code, the binary that the CPU processes.",
+            "Low-level: machine code and assembly language are examples, each written for one type of CPU."
+          ],
+          "answer": "A high-level language uses English-like statements that are easy for people to read and write. A translator has to convert it into machine code before the CPU can execute it, and it is machine independent. A low-level language is one that sits close to the machine code the CPU processes. Machine code and assembly language are low-level languages, and each is written for one type of CPU.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "high-level: English-like, translated into machine code, machine independent; low-level: close to machine code, e.g. machine code and assembly language, one type of CPU",
+            "requires": [
+              "English-like",
+              "into machine code",
+              [
+                "machine independent",
+                "portable"
+              ],
+              "close to the machine code",
+              "assembly language",
+              "one type of CPU"
+            ],
+            "forbids": [
+              "high-level language can directly manipulate",
+              "understood by the computer",
+              "low-level language is machine independent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quiz-tablets",
+          "prompt": "A school's quiz program is written in a high-level language and runs on its laptops. The school buys tablets whose CPU has a different instruction set. What must happen before the quiz runs on a tablet?",
+          "hint": "Decide which form of the program is tied to one instruction set, and which form is not.",
+          "options": [
+            {
+              "text": "the source code is translated into the tablet CPU's machine code",
+              "correct": true
+            },
+            {
+              "text": "the laptops' machine code is copied across and runs unchanged",
+              "correct": false
+            },
+            {
+              "text": "the source code is rewritten in the tablet CPU's assembly language",
+              "correct": false
+            },
+            {
+              "text": "nothing, as the tablet's CPU executes the English-like statements",
+              "correct": false
+            }
+          ],
+          "explain": "High-level source code is machine independent, so it is translated again for the new CPU. The laptops' machine code uses their instruction set, so the tablet's CPU can't decode it. Rewriting in assembly would be needed only for low-level code, and no CPU executes English-like statements.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the source code is translated into the tablet CPU's machine code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Advantages and disadvantages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A flat-pack wardrobe comes with picture instructions anyone can follow. A carpenter who cuts each joint by hand controls every detail, but the job takes far longer. Choosing a programming language is the same trade."
+        },
+        {
+          "type": "text",
+          "text": "The syllabus compares the two kinds on four points. Learn the table: each row can earn marks, for either kind."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{High-level} & \\text{Low-level} \\\\ \\hline \\text{Reading and writing code} & \\text{easier: English-like} & \\text{harder: mnemonics or binary} \\\\ \\text{Debugging} & \\text{easier} & \\text{harder} \\\\ \\text{Machine independence} & \\text{yes: translated for each type of CPU} & \\text{no: written for one type of CPU} \\\\ \\text{Direct manipulation of hardware} & \\text{no} & \\text{yes} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Reading, writing and debugging. English-like statements say what the program does, so a programmer spots a mistake faster. Low-level code is a long list of small steps such as LDA and STA, so finding which step is wrong takes longer."
+        },
+        {
+          "type": "text",
+          "text": "Machine independence. High-level source code can be translated for each type of CPU, so the same program runs on a laptop and a phone. This is also called being portable. Low-level code uses one CPU's instruction set, so it must be rewritten for a CPU with a different one."
+        },
+        {
+          "type": "text",
+          "text": "Direct manipulation of hardware. Low-level code works on the CPU's [[register|registers]] and memory addresses themselves. High-level languages hide these details, so they can't directly manipulate the hardware. Because the programmer chooses every instruction, low-level code can also be written to be memory efficient (use less memory) and to run faster. A translated high-level program may need more memory and run more slowly than a well-written low-level one."
+        },
+        {
+          "type": "text",
+          "text": "That is why low-level code suits small devices such as an [[embedded-system|embedded system]], where memory is tight and the program controls the hardware. Most other software is written in a high-level language, because it is quicker to write and to fix."
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-debug-portable",
+          "question": "Compare high-level and low-level languages for ease of debugging and for machine independence. [4]",
+          "steps": [
+            "Debugging, high-level: easier, because English-like statements make errors easier to spot.",
+            "Debugging, low-level: harder, because every step is a mnemonic or a binary instruction.",
+            "Machine independence, high-level: machine independent, so it can be translated for different types of CPU.",
+            "Machine independence, low-level: machine dependent, so it runs only on the type of CPU it was written for."
+          ],
+          "answer": "High-level code is easier to debug, because its English-like statements make errors easier to spot, whereas low-level code is harder to debug, because every step is a mnemonic or a binary instruction. A high-level program is machine independent, so its source code can be translated to run on different types of CPU, whereas a low-level program is machine dependent and runs only on the type of CPU it was written for.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "high-level easier to debug, low-level harder; high-level machine independent, low-level machine dependent; whereas in each point",
+            "requires": [
+              "easier to debug",
+              "harder to debug",
+              "whereas",
+              "machine independent",
+              [
+                "machine dependent",
+                "only on the type of CPU"
+              ]
+            ],
+            "forbids": [
+              "low-level code is easier to debug",
+              "high-level program is machine dependent",
+              "low-level program is machine independent"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-bike-hire-reasons",
+          "question": "A city's bike-hire company is writing a booking app. It must run on staff laptops and on customers' phones, which have different types of CPU. A team of programmers will update it often. Explain two reasons why the company should use a high-level language. [4]",
+          "steps": [
+            "Reason 1: a high-level language is machine independent.",
+            "So the same source code can be translated for the laptops and for the phones; the app is written once.",
+            "Reason 2: it uses English-like statements, so the code is easier for the team to read and debug.",
+            "So updates are written more quickly, and errors are found and fixed sooner."
+          ],
+          "answer": "A high-level language is machine independent, so the same source code can be translated for the laptops' CPU and for the phones' CPU. This means the team writes the app once, not once for each type of CPU. A high-level language uses English-like statements, so the code is easier for every programmer in the team to read and debug. This means updates are written more quickly, and errors are found and fixed sooner.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "machine independent so one source code translated for laptops and phones, written once; English-like so easier to read and debug, so updates quicker and errors fixed sooner",
+            "requires": [
+              "machine independent",
+              "translated for the laptops",
+              "writes the app once",
+              "English-like",
+              "read and debug",
+              "more quickly"
+            ],
+            "forbids": [
+              "directly manipulate the hardware",
+              "no translation",
+              "runs faster"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-drone-low-level",
+          "question": "The flight controller in a model drone is an embedded system with very little memory. Its program reads the motion sensors and sets each motor's speed through the chip's own registers. Explain one advantage and one disadvantage of writing this program in a low-level language. [4]",
+          "steps": [
+            "Advantage: low-level code can directly manipulate the hardware.",
+            "So the program can write to the registers that set each motor's speed, and it can be written to fit the small memory.",
+            "Disadvantage: low-level code is written for one type of CPU (machine dependent).",
+            "So if the drone moves to a chip with a different CPU, the program must be rewritten."
+          ],
+          "answer": "Advantage: low-level code can directly manipulate the hardware, so the program can write to the registers that set each motor's speed. It can also be written to use very little memory, which suits the small chip. Disadvantage: low-level code is written for one type of CPU, so if the drone moves to a chip with a different type of CPU, the program must be rewritten.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: direct manipulation of hardware, writes motor registers, little memory; disadvantage: one type of CPU, must be rewritten for a different CPU",
+            "requires": [
+              "directly manipulate the hardware",
+              "registers",
+              "little memory",
+              "one type of CPU",
+              "rewritten"
+            ],
+            "forbids": [
+              "machine independent",
+              "easier to debug",
+              "no translator"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-council-system",
+          "prompt": "A council's bin-collection scheduling system will be kept for many years. It will be updated by programmers who did not write it. Which feature of a high-level language helps most with this?",
+          "hint": "For each option, first decide whether it is true of high-level code at all, then which one matters most for the job in the question.",
+          "options": [
+            {
+              "text": "its code is easier for an unfamiliar reader to follow and correct",
+              "correct": true
+            },
+            {
+              "text": "its code can directly manipulate the computer's hardware",
+              "correct": false
+            },
+            {
+              "text": "its code is run by the CPU with no translation at all",
+              "correct": false
+            },
+            {
+              "text": "its code can be written to use less memory and run faster",
+              "correct": false
+            }
+          ],
+          "explain": "Updating someone else's code means following it and finding errors, so English-like statements help most. Direct manipulation of hardware, and less memory and faster running, are low-level strengths. High-level code always needs translating.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its code is easier for an unfamiliar reader to follow and correct"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-proving-cabinet",
+          "prompt": "A bakery's proving cabinet is run by a small chip whose program is written in a high-level language. The translated program needs more memory than an assembly version would, and its code can't read or set the chip's own registers. Which two drawbacks of high-level languages does this show?",
+          "hint": "Sort each phrase into a high-level or a low-level drawback, then keep the ones this program shows.",
+          "options": [
+            {
+              "text": "no direct manipulation of hardware; less memory efficient",
+              "correct": true
+            },
+            {
+              "text": "needs translating; harder to debug",
+              "correct": false
+            },
+            {
+              "text": "machine dependent; no direct manipulation of hardware",
+              "correct": false
+            },
+            {
+              "text": "less memory efficient; harder to debug",
+              "correct": false
+            }
+          ],
+          "explain": "Code that can't reach the chip's registers can't directly manipulate the hardware, and needing more memory than assembly means it is less memory efficient. Harder to debug and machine dependent are low-level drawbacks. Needing translation is a high-level drawback, but harder to debug is not, so that pair is wrong.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no direct manipulation of hardware; less memory efficient"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-project",
+          "prompt": "Four teams describe their next project. Which project is best suited to a low-level language?",
+          "hint": "For each project, ask whether it needs portability, quick writing and easy updates, or control of one chip.",
+          "options": [
+            {
+              "text": "a hearing aid's firmware that sets its amplifier chip's own registers",
+              "correct": true
+            },
+            {
+              "text": "a homework website that pupils open on many kinds of device",
+              "correct": false
+            },
+            {
+              "text": "a timetable app that many programmers will update for years",
+              "correct": false
+            },
+            {
+              "text": "a prototype shop app that must be working in two days' time",
+              "correct": false
+            }
+          ],
+          "explain": "The hearing aid program must manipulate one chip's registers directly, in a small memory, so low-level suits it. The website needs machine independence, the timetable app easy reading and debugging, and the prototype quick writing: all high-level strengths.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a hearing aid's firmware that sets its amplifier chip's own registers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "assembly",
+      "heading": "Assembly language and the assembler",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Chess players record a move as Nf3 instead of \"the knight moves to square f3\". The short code stands for one exact move. Assembly language does the same for CPU instructions."
+        },
+        {
+          "type": "definition",
+          "term": "assembly language",
+          "statement": "A low-level language in which each instruction is written as a mnemonic, usually followed by an operand. Each instruction stands for one machine code instruction, and an assembler must translate the program into machine code before it can run.",
+          "plain": "Machine code written as short code words instead of binary."
+        },
+        {
+          "type": "definition",
+          "term": "mnemonic",
+          "statement": "A short code word in assembly language, such as LDA, ADD or STA, that stands for the opcode of one machine code instruction.",
+          "plain": "A memorable short name for one CPU operation."
+        },
+        {
+          "type": "definition",
+          "term": "assembler",
+          "statement": "A translator that converts a program written in assembly language into machine code. Each assembly instruction becomes one machine code instruction.",
+          "plain": "The translator for assembly language."
+        },
+        {
+          "type": "text",
+          "text": "[[assembly-language|Assembly language]] is low-level: each [[mnemonic|mnemonic]] matches one command in one CPU's instruction set. So it can directly manipulate the hardware, and it is not machine independent. It is still easier to read and write than rows of binary."
+        },
+        {
+          "type": "text",
+          "text": "The CPU can't execute mnemonics. An [[assembler|assembler]] translates each line into one machine code instruction, as in the loyalty-card table above. A compiler or an interpreter is the translator for high-level code, never for assembly language."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-1-translation-routes",
+          "alt": "Flow diagram of how each type of language reaches the CPU. Top row: a box labelled High-level language, English-like statements, has an arrow pointing right to a box labelled Compiler or interpreter. Second row: a box labelled Assembly language, mnemonics, has an arrow pointing right to a box labelled Assembler. An arrow from the Compiler or interpreter box and an arrow from the Assembler box both point right into one box, to the right of both rows, labelled Machine code, binary. An arrow labelled no translator needed points down from the Machine code box to a box labelled CPU executes it.",
+          "caption": "Every route ends in machine code. Assembly language needs an assembler; machine code needs no translator."
+        },
+        {
+          "type": "example",
+          "id": "ex-greenhouse-assembly",
+          "question": "A programmer writes the lines `LDA 74`, `SUB 75` and `STA 76` for the chip that controls a greenhouse fan. (a) Identify the type of language and describe the feature that shows it. [2] (b) Describe how this program is made ready for the CPU to execute. [2]",
+          "steps": [
+            "(a) It is assembly language, a low-level language.",
+            "(a) It uses mnemonics, short codes such as LDA and SUB, each standing for one machine code instruction.",
+            "(b) An assembler translates the program.",
+            "(b) It produces machine code: each line becomes one binary instruction from the CPU's instruction set."
+          ],
+          "answer": "(a) It is assembly language, which is a low-level language. It uses mnemonics, short codes such as LDA and SUB, each standing for one machine code instruction. (b) An assembler translates the program into machine code. Each line becomes one binary instruction from the CPU's instruction set, which the CPU can then execute.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) assembly language, low-level, uses mnemonics; (b) assembler translates into machine code, one instruction per line",
+            "requires": [
+              "assembly language",
+              "low-level",
+              "mnemonics",
+              "assembler translates",
+              "into machine code"
+            ],
+            "forbids": [
+              "compiler translates",
+              "interpreter translates",
+              "high-level language",
+              "executes the mnemonics"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-robot-club",
+          "prompt": "A robotics club's program for a line-following robot is made of lines such as MOV 12 and JMP 40. Which statement about running this program is correct?",
+          "hint": "Work out what type of language the lines are written in, then what that type needs before the CPU can run it.",
+          "options": [
+            {
+              "text": "it needs an assembler to turn it into binary before it runs",
+              "correct": true
+            },
+            {
+              "text": "the CPU runs the mnemonics as they are, with no translation",
+              "correct": false
+            },
+            {
+              "text": "it needs a compiler to turn it into assembly language first",
+              "correct": false
+            },
+            {
+              "text": "it runs unchanged on a robot with any type of CPU",
+              "correct": false
+            }
+          ],
+          "explain": "MOV and JMP are mnemonics, so this is assembly language, and an assembler turns it into machine code. Being low-level doesn't mean the CPU runs it as written: only machine code runs with no translator. A compiler translates high-level code, and assembly is written for one type of CPU.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it needs an assembler to turn it into binary before it runs"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-assembled-count",
+          "prompt": "A programmer writes the same routine twice: as 6 statements in a high-level language, and as 23 lines of assembly language with one instruction on each line. How many machine code instructions does the assembler produce? Give a whole number.",
+          "hint": "Decide which version the assembler translates, then what each of its lines becomes.",
+          "answer": {
+            "value": 23,
+            "tolerance": 0
+          },
+          "explain": "The assembler translates the assembly version, and each assembly instruction becomes one machine code instruction, so 23 lines give 23 instructions. An answer of 6 counts the high-level statements, which a compiler or interpreter translates, and each of those usually becomes several machine code instructions.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "23 * 1",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "High-level language: English-like statements, so easier to read, write and debug; machine independent (portable); must be translated by a compiler or interpreter; can't directly manipulate the hardware."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Low-level language: close to machine code; examples are machine code and assembly language; written for one type of CPU; hard to read, write and debug; can directly manipulate the hardware, and can be written to use less memory and run faster."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Assembly language is low-level and uses mnemonics such as LDA and ADD. An assembler translates it into machine code, one machine code instruction per assembly instruction. Machine code needs no translator."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Choosing: a low-level language when a program must control one chip's hardware directly or fit a small memory; a high-level language when it must run on different types of CPU or be written and debugged quickly."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Defining a low-level language by its benefit (\"it controls the hardware\"). Say what it is: a language close to machine code, such as assembly language or machine code.",
+    "Writing that low-level code \"can communicate with the hardware\". Every program does that once translated; the mark is for \"can directly manipulate the hardware\".",
+    "Listing features such as \"portable\" and \"easy to debug\" when the question says \"explain\". Add what each one does for the program in the question, for example \"so the same code runs on the laptops and the phones\".",
+    "Saying a high-level language is understood by the computer. The CPU executes only machine code, so high-level code must be translated first.",
+    "Naming a compiler or an interpreter as the translator for assembly language. Assembly language needs an assembler; machine code needs no translator."
+  ],
+  "examTips": [
+    "\"Describe what is meant by\" or \"State\" either kind of language (Paper 1): define it first (English-like statements; close to machine code), then add a feature. A benefit on its own doesn't define it.",
+    "\"Explain two differences\" or \"Compare\" (Paper 1): make each point about both kinds, joined by \"whereas\": \"high-level code is machine independent, whereas low-level code runs only on one type of CPU\".",
+    "\"Give reasons why the programmer chose…\" (Paper 1): read the scenario. A small device whose hardware must be controlled points to low-level; many types of device, quick development or easy updates point to high-level."
+  ],
+  "readingMinutes": 25
+}

@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "4.1.1",
+  "slug": "system-software-and-operating-system",
+  "title": "System software and the operating system",
+  "level": "0478",
+  "topic": 4,
+  "summary": "[[software|Software]] is either [[system-software|system software]], which serves the computer, or [[application-software|application software]], which serves you. The [[operating-system|operating system]] is the main system software: it manages files, memory, devices and users, and lets programs share the processor. Before any app can run, [[firmware|firmware]] in ROM must start the computer and load the OS.",
+  "goals": [
+    {
+      "text": "Tell system software apart from application software, and give examples of each, including [[utility-software|utility software]].",
+      "bullets": [
+        "4.1.1-1"
+      ]
+    },
+    {
+      "text": "Name the nine operating system functions the syllabus lists and say what the OS does for each.",
+      "bullets": [
+        "4.1.1-2"
+      ]
+    },
+    {
+      "text": "Describe how the OS manages memory, [[multitasking|multitasking]] and [[peripheral|peripherals]] in a given situation.",
+      "bullets": [
+        "4.1.1-2"
+      ]
+    },
+    {
+      "text": "Explain how the [[hardware|hardware]], the firmware and the operating system are all needed before an application can run.",
+      "bullets": [
+        "4.1.1-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.1",
+    "3.3.1",
+    "3.3.3"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "system software vs application software",
+    "functions of an operating system",
+    "what is firmware",
+    "bootloader",
+    "utility software examples",
+    "device driver"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-ram-volatile",
+      "prompt": "Sam's laptop battery runs out while an unsaved story is open. When it restarts, the unsaved changes are gone. Which storage was holding them?",
+      "hint": "Think about which storage loses its contents when the power goes off.",
+      "options": [
+        {
+          "text": "RAM",
+          "correct": true
+        },
+        {
+          "text": "ROM",
+          "correct": false
+        },
+        {
+          "text": "the SSD",
+          "correct": false
+        }
+      ],
+      "explain": "Programs and data in use are held in RAM, which is volatile, so it loses its contents without power. ROM and the SSD are non-volatile. Revise it in {{lesson:3.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "RAM"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-rom-start",
+      "prompt": "A computer needs some instructions in [[primary-storage|primary storage]] that survive with the power off, ready for the CPU the moment it is switched on. Which storage holds them?",
+      "hint": "It must be primary storage and non-volatile.",
+      "options": [
+        {
+          "text": "ROM",
+          "correct": true
+        },
+        {
+          "text": "RAM",
+          "correct": false
+        },
+        {
+          "text": "the SSD",
+          "correct": false
+        }
+      ],
+      "explain": "ROM is non-volatile primary storage, so its contents are there at switch-on. RAM is empty then, and the SSD is [[secondary-storage|secondary storage]], which the CPU doesn't access directly. Revise it in {{lesson:3.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "ROM"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "software-types",
+      "heading": "System software and application software",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new laptop does a lot before you open a single app: it starts up, shows a desktop and checks itself for viruses. Other programs, such as a game or a photo editor, are there to do jobs for you."
+        },
+        {
+          "type": "text",
+          "text": "[[hardware|Hardware]] is the physical parts of a computer system: the [[cpu|CPU]], memory, storage and devices you can touch. [[software|Software]] is the programs, made of instructions, that run on the hardware and tell it what to do. Software comes in two broad types: [[system-software|system software]] and [[application-software|application software]]."
+        },
+        {
+          "type": "definition",
+          "term": "system software",
+          "statement": "Software that provides the services the computer requires to run and to keep working well. It includes the operating system and utility software.",
+          "plain": "Software that looks after the computer."
+        },
+        {
+          "type": "definition",
+          "term": "application software",
+          "statement": "Software that provides the services the user requires, so that the user can carry out tasks such as writing, calculating, browsing the web or playing a game.",
+          "plain": "Software that does a job for you."
+        },
+        {
+          "type": "text",
+          "text": "The syllabus names two kinds of system software. The [[operating-system|operating system]] runs the whole computer; the next section covers what it does. [[utility-software|Utility software]] carries out one specific job that maintains or protects the computer."
+        },
+        {
+          "type": "definition",
+          "term": "utility software",
+          "statement": "System software that carries out a specific task to maintain, protect or organise the computer, such as scanning for malware, backing up files or compressing files.",
+          "plain": "A small tool that keeps the computer healthy."
+        },
+        {
+          "type": "text",
+          "text": "Utility examples. Anti-virus, which finds and removes [[malware|malware]]; backup, which copies files to another place; file compression; and defragmentation, which moves the parts of each file on a hard disk drive so they sit together."
+        },
+        {
+          "type": "text",
+          "text": "Application examples. A word processor, a spreadsheet, a web browser, a database, a photo or video editor, and a game."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{System software} & \\text{Application software} \\\\ \\hline \\text{Serves} & \\text{the computer} & \\text{the user} \\\\ \\text{Its job} & \\text{runs and maintains the computer} & \\text{carries out the user's tasks} \\\\ \\text{Examples} & \\text{operating system, anti-virus, backup} & \\text{word processor, web browser, game} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-antivirus-type",
+          "question": "Ravi says: \"The anti-virus program on my laptop is application software, because I chose to download and install it myself.\" Explain why Ravi is wrong. [3]",
+          "steps": [
+            "Anti-virus software is utility software, which is one kind of system software.",
+            "It provides a service the computer requires: it protects the computer from malware.",
+            "The type depends on whose needs the software serves, not on who installed it."
+          ],
+          "answer": "Anti-virus software is utility software, which is a type of system software. It provides a service the computer requires: it scans files for malware and quarantines or deletes any it finds. Who installed it does not decide its type; application software is software that provides the services the user requires, such as editing a video.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "utility software, a type of system software; provides a service the computer requires (protects from malware); who installed it does not decide the type, application software serves the user",
+            "requires": [
+              "utility software",
+              "system software",
+              [
+                "service the computer requires",
+                "services the computer requires"
+              ],
+              "malware",
+              [
+                "does not decide",
+                "doesn't decide"
+              ],
+              "services the user requires"
+            ],
+            "forbids": [
+              "anti-virus software is application software",
+              "anti-virus is application software"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-utility-pick",
+          "prompt": "A photographer's laptop has these four programs on it. Which one is utility software?",
+          "hint": "For each program, ask whose needs it serves and what kind of job it does.",
+          "options": [
+            {
+              "text": "a program that compresses old photo folders to free disk space",
+              "correct": true
+            },
+            {
+              "text": "the bootloader that starts the laptop when it is switched on",
+              "correct": false
+            },
+            {
+              "text": "a photo editor that removes red-eye from pictures",
+              "correct": false
+            },
+            {
+              "text": "the operating system that manages the laptop's memory",
+              "correct": false
+            }
+          ],
+          "explain": "Compressing files keeps the computer's storage in order, so it is a utility. The operating system is system software too, but it is not a utility: it runs the whole computer. The [[bootloader|bootloader]] is firmware, and the photo editor does a task for the user.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a program that compresses old photo folders to free disk space"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-till-program",
+          "prompt": "A shop's tills run a program that scans barcodes and adds up each customer's bill. Which type of software is this program, and why?",
+          "hint": "Decide what the program is for, then who benefits from that job.",
+          "options": [
+            {
+              "text": "application software, because it does a task the user needs",
+              "correct": true
+            },
+            {
+              "text": "system software, because the shop cannot trade without it",
+              "correct": false
+            },
+            {
+              "text": "system software, because it controls a barcode scanner",
+              "correct": false
+            },
+            {
+              "text": "application software, because the shop installed it themselves",
+              "correct": false
+            }
+          ],
+          "explain": "Totalling a bill is a task for the user, so the program is application software. How much the shop depends on it doesn't make it system software, and it reaches the scanner through the operating system and the scanner's driver. Who installed it never decides the type.",
+          "verify": {
+            "kind": "choice",
+            "truth": "application software, because it does a task the user needs"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-difference-marks",
+          "prompt": "Four students answer a 2-mark question: describe how system software and application software differ. Which answer earns both marks?",
+          "hint": "Mark each half of each answer on its own, as an examiner would.",
+          "options": [
+            {
+              "text": "System software is an operating system or anti-virus, whereas application software is a spreadsheet or a game.",
+              "correct": false
+            },
+            {
+              "text": "System software keeps the computer and its hardware working, whereas application software lets a person complete their own tasks.",
+              "correct": true
+            },
+            {
+              "text": "System software comes already installed on the computer, whereas the user installs application software.",
+              "correct": false
+            },
+            {
+              "text": "System software keeps the computer and its hardware working, whereas application software is every other program.",
+              "correct": false
+            }
+          ],
+          "explain": "Each mark needs what one type does: system software keeps the computer working, and application software lets the user carry out tasks. The answer ending \"every other program\" earns only the first mark, because it never says what application software does. Examples alone describe neither type, and who installed the software never decides its type, so those two answers score 0.",
+          "verify": {
+            "kind": "choice",
+            "truth": "System software keeps the computer and its hardware working, whereas application software lets a person complete their own tasks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "os-functions",
+      "heading": "What the operating system does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A school office doesn't teach any lessons, but without it nothing runs: rooms are booked, visitors signed in and messages passed on. The operating system plays this part inside a computer."
+        },
+        {
+          "type": "definition",
+          "term": "operating system (OS)",
+          "statement": "System software that manages the computer's hardware and software and provides a platform on which application software can run. It also provides an interface so that the user can control the computer.",
+          "plain": "The program that runs the computer and everything on it."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-1-os-role",
+          "alt": "Block diagram with a box labelled Operating system in the middle. Above it is a box labelled User, joined to the operating system by a two-headed arrow labelled interface. To its left is a box labelled Applications, joined to it by a two-headed arrow labelled requests services. To its right is a box labelled CPU, RAM and storage, joined to it by a two-headed arrow labelled manages. Below it is a box labelled Device drivers, joined to it by a two-headed arrow labelled commands and data. To the right of Device drivers is a box labelled Peripherals, joined to the drivers by a two-headed arrow labelled send and receive data.",
+          "caption": "The OS sits between the user, the applications and the hardware. Applications reach devices through the OS and its drivers."
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 asks you to name the OS's functions and describe what the OS does for each. Learn each name with its verb, such as \"managing memory\", and one or two things the OS does for it."
+        },
+        {
+          "type": "text",
+          "text": "Managing files. The OS lets the user and applications create, open, save, copy, move, rename and delete files. It organises files into folders and keeps track of where each one is stored on [[secondary-storage|secondary storage]]."
+        },
+        {
+          "type": "text",
+          "text": "Handling interrupts. An [[interrupt|interrupt]] is a signal from hardware or software that needs the processor's attention. The OS gives each interrupt a priority and runs the [[interrupt-service-routine|interrupt service routine (ISR)]] that deals with it ({{lesson:4.1.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Providing an interface. The OS lets the user communicate with the computer, for example through windows, icons and menus clicked with a pointer, or through typed commands. It passes the user's actions on and shows the results."
+        },
+        {
+          "type": "text",
+          "text": "Managing peripherals and drivers. A [[peripheral|peripheral]] is a device connected to the computer, such as a printer, keyboard or webcam. The OS installs and updates a [[device-driver|device driver]] for each one, and sends data to and receives data from the peripheral through its driver."
+        },
+        {
+          "type": "text",
+          "text": "A device driver translates between the OS's general commands and the signals one particular device uses. So the OS doesn't need to know how every model of printer works: the driver does."
+        },
+        {
+          "type": "text",
+          "text": "Managing memory. The OS allocates [[random-access-memory|RAM]] to each program or process when it starts, checking there is enough free memory for it, and frees it when it ends. It keeps track of which memory locations are in use and stops two processes using the same location. When RAM is full, it can use [[virtual-memory|virtual memory]] ({{lesson:3.3.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Managing multitasking. [[multitasking|Multitasking]] lets several programs run at what seems to the user to be the same time. The OS shares processor time between the processes, switching between them very quickly. It also shares memory and other resources so they don't interfere."
+        },
+        {
+          "type": "text",
+          "text": "Providing a platform for running applications. Applications run on the OS and use its services, such as saving a file or printing, instead of controlling the hardware themselves. This is why an app is written for a particular OS."
+        },
+        {
+          "type": "text",
+          "text": "Providing system security. The OS can require a password or other login before anyone uses the computer. It controls which users can open or change each file, and installs security updates that fix weaknesses."
+        },
+        {
+          "type": "text",
+          "text": "Managing user accounts. The OS creates a separate account for each user, with a username and password. It keeps each user's files and settings apart, and can give accounts different levels of access, such as an administrator who can install software."
+        },
+        {
+          "type": "example",
+          "id": "ex-multitask-memory",
+          "question": "Mia listens to music in a streaming app while she writes an essay in a word processor. At the same time, her web browser downloads a large file. Describe how the operating system manages memory and multitasking so that all three programs can run. [4]",
+          "steps": [
+            "Managing memory: the OS allocates each program its own area of RAM.",
+            "Managing memory: it stops any program using memory locations that another program is using.",
+            "Managing multitasking: it shares processor time between the programs, switching so quickly that they seem to run at the same time.",
+            "Managing memory: when a program closes, the OS deallocates its memory so the others can use it."
+          ],
+          "answer": "The operating system allocates each program its own area of RAM. It makes sure no program uses memory locations that another program is using. It shares processor time between the three programs, switching between them so quickly that they seem to run at the same time. When one program closes, the OS deallocates its memory so that the others can use it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "allocates each program RAM; stops programs sharing memory locations; shares processor time so they seem to run at the same time; deallocates memory when a program closes",
+            "requires": [
+              "allocates",
+              "memory locations",
+              "processor time",
+              "same time",
+              [
+                "deallocates",
+                "frees"
+              ]
+            ],
+            "forbids": [
+              "in ROM",
+              "the CPU allocates"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-graphics-tablet",
+          "question": "Jonah plugs a new graphics tablet into his computer for the first time. Describe how the operating system manages this peripheral so that Jonah can draw with it in an art application. [3]",
+          "steps": [
+            "The OS installs the device driver for this model of tablet.",
+            "The driver translates between the OS and the signals this tablet uses.",
+            "The OS receives the pen's data from the tablet and sends data, such as settings, back to it."
+          ],
+          "answer": "The OS installs the device driver for this model of tablet. The driver translates between the OS's commands and the signals this tablet uses. The OS receives the pen's position data from the tablet and passes it to the art application, and it sends data, such as new settings, back to the tablet.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "installs the device driver; driver translates between OS and tablet; OS receives data from and sends data to the tablet",
+            "requires": [
+              "device driver",
+              "translates",
+              "receives",
+              [
+                "sends data",
+                "send data"
+              ]
+            ],
+            "forbids": [
+              "the tablet installs the operating system",
+              "bootloader"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-file-location",
+          "prompt": "Leila drags her history essay from the desktop into a folder called Coursework. Which operating system function records where the essay is now kept on the SSD?",
+          "hint": "Separate what Leila did from what the OS has to record afterwards.",
+          "options": [
+            {
+              "text": "managing files",
+              "correct": true
+            },
+            {
+              "text": "managing memory",
+              "correct": false
+            },
+            {
+              "text": "providing an interface",
+              "correct": false
+            },
+            {
+              "text": "managing peripherals and drivers",
+              "correct": false
+            }
+          ],
+          "explain": "Folders and where files are stored on secondary storage belong to managing files. Managing memory looks after RAM, not where files sit on the SSD. Leila used the interface to drag the essay, but the interface doesn't record the file's new location.",
+          "verify": {
+            "kind": "choice",
+            "truth": "managing files"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-family-accounts",
+          "prompt": "A family shares one laptop. Each person signs in with their own username. Each then sees only their own desktop and documents, and only the parent can install new software. Which operating system function is this?",
+          "hint": "Match what the OS is doing here to the function whose job that is.",
+          "options": [
+            {
+              "text": "managing user accounts",
+              "correct": true
+            },
+            {
+              "text": "managing files",
+              "correct": false
+            },
+            {
+              "text": "providing an interface",
+              "correct": false
+            },
+            {
+              "text": "providing a platform for running applications",
+              "correct": false
+            }
+          ],
+          "explain": "Separate accounts, each with its own files, settings and level of access, is managing user accounts. Managing files organises the documents, but it doesn't decide whose they are. The desktop is part of the interface, but here what it shows depends on the account signed in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "managing user accounts"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-other-functions",
+          "prompt": "An exam question says: \"Two functions of an operating system are managing peripherals and managing multitasking. Give two other functions. [2]\" Which answer earns both marks?",
+          "hint": "Check each half of each answer: is it an OS function, and is it one the question hasn't given?",
+          "options": [
+            {
+              "text": "managing memory; managing user accounts",
+              "correct": true
+            },
+            {
+              "text": "managing multitasking; providing an interface",
+              "correct": false
+            },
+            {
+              "text": "managing memory; running the bootloader",
+              "correct": false
+            },
+            {
+              "text": "managing files; word processing",
+              "correct": false
+            }
+          ],
+          "explain": "Managing memory and managing user accounts are both OS functions that the question doesn't give. Managing multitasking earns nothing, because the question already gives it, so that answer scores 1. Running the bootloader is the firmware's job before the OS starts, and word processing is an application.",
+          "verify": {
+            "kind": "choice",
+            "truth": "managing memory; managing user accounts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "heading": "Hardware, firmware and the operating system",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A play can't start until the stage is built and someone switches on the lights. An app is the same: three layers must already be running underneath it."
+        },
+        {
+          "type": "text",
+          "text": "Software always runs on something. Each layer in the figure runs on the layer below it, so the lower layers must start first."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-1-layers",
+          "alt": "Stack of four boxes, one above the other. From the top: Application software, such as a game; Operating system, loaded into RAM; Firmware, the bootloader in ROM; and Hardware, the CPU, memory and devices. An arrow labelled runs on points down from each box to the box below it: from the application software to the operating system, from the operating system to the firmware, and from the firmware to the hardware.",
+          "caption": "Applications run on the operating system, the OS runs on the firmware, and the firmware runs on the hardware."
+        },
+        {
+          "type": "definition",
+          "term": "firmware",
+          "statement": "Software held in non-volatile memory, such as ROM, that controls the hardware directly. It is kept when the power is off, so it is ready as soon as the computer is switched on.",
+          "plain": "Software built into the hardware itself."
+        },
+        {
+          "type": "definition",
+          "term": "bootloader",
+          "statement": "Firmware stored in ROM that runs on the hardware when the computer is switched on, and loads the operating system from secondary storage into RAM.",
+          "plain": "The program that starts the computer."
+        },
+        {
+          "type": "text",
+          "text": "[[firmware|Firmware]] lives in [[read-only-memory|ROM]], so it survives with the power off. The OS is much larger and is updated often, so it is kept on secondary storage and loaded into RAM each time the computer starts."
+        },
+        {
+          "type": "text",
+          "text": "1. The computer is switched on. RAM is empty, because it is volatile. The hardware runs the [[bootloader|bootloader]] from ROM (some mark schemes call it the bootstrap)."
+        },
+        {
+          "type": "text",
+          "text": "2. The bootloader loads the operating system from secondary storage, such as an SSD, into RAM, and starts it."
+        },
+        {
+          "type": "text",
+          "text": "3. The OS now manages the hardware. It runs on the firmware: it could not have started without it."
+        },
+        {
+          "type": "text",
+          "text": "4. The user opens an application. The OS loads it into RAM and runs it, and the application uses the OS's services to reach the hardware."
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that the operating system loads the bootloader. It is the other way round: the bootloader is firmware, it runs first, and it loads the OS."
+        },
+        {
+          "type": "example",
+          "id": "ex-console-start",
+          "question": "Priya switches on her games console and starts a racing game. Explain how the hardware, the firmware and the operating system are each needed for the game to run. [4]",
+          "steps": [
+            "Hardware and firmware: at switch-on, the hardware runs the bootloader, which is firmware stored in ROM.",
+            "Firmware: the bootloader loads the operating system from secondary storage into RAM.",
+            "Operating system: it runs on the firmware and manages the hardware, such as memory and the controller.",
+            "Application: the game runs on the operating system, which gives it memory and processor time."
+          ],
+          "answer": "When the console is switched on, the hardware runs the bootloader, which is firmware stored in ROM. The bootloader loads the operating system from secondary storage into RAM. The operating system runs on the firmware and manages the hardware, such as memory and the controller. The game is application software, so it runs on the operating system, which gives it memory and processor time.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hardware runs the bootloader (firmware in ROM); bootloader loads the OS into RAM; OS runs on the firmware and manages the hardware; game runs on the OS",
+            "requires": [
+              "hardware runs the bootloader",
+              "firmware",
+              "ROM",
+              "loads the operating system",
+              "RAM",
+              "runs on the operating system"
+            ],
+            "forbids": [
+              "operating system loads the bootloader",
+              "bootloader is stored in RAM",
+              "game runs on the firmware"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-no-os-found",
+          "prompt": "A technician fits a brand-new, empty SSD in a laptop. When the laptop is switched on, the screen says \"No operating system found\". Which software displayed this message?",
+          "hint": "Work out which software is able to run on this laptop at that moment.",
+          "options": [
+            {
+              "text": "the bootloader in the laptop's ROM",
+              "correct": true
+            },
+            {
+              "text": "the operating system on the SSD",
+              "correct": false
+            },
+            {
+              "text": "a utility program on the SSD",
+              "correct": false
+            },
+            {
+              "text": "the device driver for the screen",
+              "correct": false
+            }
+          ],
+          "explain": "The SSD is empty, so nothing stored on it can run: not the OS and not a utility. Only the firmware in ROM runs, and the bootloader looked for an OS to load and found none. The OS installs and manages device drivers, so the OS would have to be running first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bootloader in the laptop's ROM"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rom-damaged",
+          "prompt": "A smart TV's ROM chip is damaged, so its firmware can't run. The SSD holding the operating system and the apps is fine. What happens when the TV is switched on?",
+          "hint": "Follow the start-up steps from switch-on and find the first one that can't happen.",
+          "options": [
+            {
+              "text": "the operating system and the apps fail to start",
+              "correct": true
+            },
+            {
+              "text": "the operating system starts, but the apps fail to start",
+              "correct": false
+            },
+            {
+              "text": "the operating system starts and reloads the firmware from the SSD",
+              "correct": false
+            },
+            {
+              "text": "the operating system and the apps start, but their settings are lost",
+              "correct": false
+            }
+          ],
+          "explain": "The bootloader is firmware, so it can't run, and nothing loads the OS from the SSD into RAM. The apps run on the OS, so they can't start either. Thinking the OS still starts treats only the apps as needing the firmware. The OS can't reload the firmware: the bootloader loads the OS, not the reverse. Lost settings confuse ROM with RAM, the memory that loses its contents.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the operating system and the apps fail to start"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "System software provides the services the computer requires, such as the operating system and utility software (anti-virus, backup, compression). Application software provides the services the user requires, such as a word processor, web browser or game."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The syllabus lists nine OS functions: managing memory, managing multitasking, managing files, managing user accounts, managing peripherals and drivers, handling interrupts, providing an interface, providing system security, and providing a platform for running applications."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Managing memory: the OS allocates RAM to each process, frees it when the process ends, and stops two processes using the same memory location."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A device driver translates between the operating system and one particular peripheral, so the OS can send data to it and receive data from it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Layers: an application needs the operating system beneath it; the OS in turn runs on the firmware, and the firmware runs on the hardware. At switch-on, the bootloader (firmware in ROM) loads the OS from secondary storage into RAM."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a web browser, spreadsheet or database system software. Each one does a task for the user, so it is application software.",
+    "Deciding a program's type by who installed it. An anti-virus you download yourself is still utility software, a kind of system software, because it serves the computer.",
+    "Answering a question about firmware with OS jobs such as managing files. Firmware is held in ROM and controls the hardware; the bootloader is firmware that starts the computer and loads the OS.",
+    "Giving a function the question already names. If the question gives managing memory, an answer of \"managing memory\" earns nothing: give different functions.",
+    "Writing one word, such as \"memory\", for a describe question. Say what the OS does: it allocates RAM to each process, frees it, and stops two processes using the same location."
+  ],
+  "examTips": [
+    "\"Describe the difference\" between system and application software (Paper 1): system software provides the services the computer requires, whereas application software provides the services the user requires. If the question asks for examples, name one of each.",
+    "\"Give\" or \"State\" functions of an operating system (Paper 1): write the function's name, such as \"managing multitasking\", and never one the question already gives.",
+    "\"Describe\" one OS function (Paper 1): make one point per mark about what the OS does. For managing peripherals: it installs and updates device drivers, and it sends data to and receives data from the peripheral.",
+    "\"State what is meant by firmware\" (Paper 1): software held in non-volatile memory such as ROM that controls the hardware; the bootloader is firmware that starts the computer. A June 2024 Paper 1 mark scheme accepted the bootloader, the bootstrap or the BIOS as an example of firmware."
+  ],
+  "readingMinutes": 26
+}

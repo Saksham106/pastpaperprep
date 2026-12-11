@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "4.2.2",
+  "slug": "compilers-interpreters-and-ides",
+  "title": "Compilers, interpreters and IDEs",
+  "level": "0478",
+  "topic": 4,
+  "summary": "A program written in a [[high-level-language|high-level language]] must be turned into [[machine-code|machine code]] before the CPU can run it. A [[compiler|compiler]] translates all of it in one go and saves the result as an [[executable-file|executable file]]; an [[interpreter|interpreter]] works through it line by line, running each line as soon as it is translated. Programmers write and test code in an IDE, which puts the editor, [[translator|translators]] and checking tools in one place.",
+  "goals": [
+    {
+      "text": "Describe how a compiler translates a whole program, what an executable file is, and how a compiler reports errors.",
+      "bullets": [
+        "4.2.2-1"
+      ]
+    },
+    {
+      "text": "Describe how an interpreter translates and executes a program line by line, and what happens when it reaches an error.",
+      "bullets": [
+        "4.2.2-1"
+      ]
+    },
+    {
+      "text": "Explain the advantages and disadvantages of each translator, and why an interpreter is used while developing a program and a compiler for the final version.",
+      "bullets": [
+        "4.2.2-2"
+      ]
+    },
+    {
+      "text": "Explain the role of an IDE and how each of its common functions helps a programmer write, run and fix code.",
+      "bullets": [
+        "4.2.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.1.2",
+    "4.2.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "compiler vs interpreter",
+    "difference between a compiler and an interpreter",
+    "what is an executable file",
+    "what is an IDE",
+    "functions of an IDE",
+    "prettyprint auto-completion auto-correction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-needs-translating",
+      "prompt": "Kofi writes a program with English-like statements such as `IF Score > 10`. What must happen before the CPU can execute it?",
+      "hint": "Think about the only kind of instruction a CPU can carry out directly.",
+      "options": [
+        {
+          "text": "it must be translated into machine code",
+          "correct": true
+        },
+        {
+          "text": "it must be translated into assembly language by an assembler",
+          "correct": false
+        },
+        {
+          "text": "nothing, because the CPU can execute English-like statements",
+          "correct": false
+        },
+        {
+          "text": "it must be converted into hexadecimal",
+          "correct": false
+        }
+      ],
+      "explain": "Kofi's program is in a high-level language, and a CPU executes only machine code, so a translator must turn it into machine code. An [[assembler|assembler]] translates [[assembly-language|assembly language]], not high-level code, and hexadecimal is only a shorter way to write binary. Revise it in {{lesson:4.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it must be translated into machine code"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-assembler",
+      "prompt": "A program for a microwave oven is written in assembly language, using [[mnemonic|mnemonics]]. Which translator turns it into machine code?",
+      "hint": "Match the translator to the kind of language it accepts.",
+      "options": [
+        {
+          "text": "an assembler",
+          "correct": true
+        },
+        {
+          "text": "a compiler",
+          "correct": false
+        },
+        {
+          "text": "an interpreter",
+          "correct": false
+        }
+      ],
+      "explain": "Assembly language is turned into machine code by an assembler. Compilers and interpreters translate high-level languages. Revise it in {{lesson:4.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "an assembler"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-they-translate",
+      "heading": "How a compiler and an interpreter work",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A novel can be translated in two ways. A translator can turn the whole book into French before anyone reads it, or read it aloud to a listener, translating one sentence at a time. Program translators work in the same two ways."
+        },
+        {
+          "type": "text",
+          "text": "Both a compiler and an interpreter are translators for a [[high-level-language|high-level language]]. They turn the source code, the program as the programmer typed it, into [[machine-code|machine code]] that the CPU can execute. Assembly language uses a third translator, the assembler ({{lesson:4.2.1}})."
+        },
+        {
+          "type": "definition",
+          "term": "compiler",
+          "statement": "A translator that converts all of a program written in a high-level language into machine code in one go, before any of it runs, and produces an executable file. If it finds errors, it gives an error report for the whole program.",
+          "plain": "Translates everything first, then the program can run."
+        },
+        {
+          "type": "definition",
+          "term": "executable file",
+          "statement": "The machine-code file a compiler produces. It can be run again and again without the source code and without the compiler.",
+          "plain": "The finished, ready-to-run version of a program."
+        },
+        {
+          "type": "text",
+          "text": "A [[compiler|compiler]] checks the whole program while it translates. If it finds errors, such as syntax errors, it lists all the errors it finds together in one error report, usually with their line numbers. No [[executable-file|executable file]] is made, so none of the program runs until every error is fixed."
+        },
+        {
+          "type": "definition",
+          "term": "interpreter",
+          "statement": "A translator that translates and executes a high-level language program one line at a time. It stops when it reaches a line with an error and reports that error. It produces no executable file.",
+          "plain": "Translates a line, runs it, then moves to the next line."
+        },
+        {
+          "type": "text",
+          "text": "An [[interpreter|interpreter]] translates one line and executes it straight away, then moves to the next line. Lines it reached before the error have already run. When it reaches a line with an error, execution stops there and that one error is reported."
+        },
+        {
+          "type": "text",
+          "text": "Because an interpreter makes no executable file, the program must be translated again every time it is run. A line inside a loop is translated again on every pass."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-2-compiler-interpreter",
+          "alt": "Two flow diagrams, one above the other. The top dashed frame is labelled Compiler. In it, an arrow points right from a box labelled Source code (high-level language) to a box labelled Compiler: translates the whole program at once. An arrow labelled no errors points right from the Compiler box to a box labelled Executable file (machine code), and an arrow points right from that box to a box labelled Runs again and again without the compiler. A second arrow, labelled errors found, goes down from the Compiler box and then right into a box labelled Error report listing every error it finds; no executable file. The bottom dashed frame is labelled Interpreter. In it, an arrow points right from a box labelled Source code (high-level language) to a box labelled Interpreter: translates a line, runs it, then goes on to the line after. An arrow labelled line has no error points right from the Interpreter box to a box labelled Output appears as each line runs; no executable file. A second arrow, labelled line with an error, goes down from the Interpreter box and then right into a box labelled Stops at that line and reports its error.",
+          "caption": "A compiler finishes translating before anything runs. An interpreter runs each line as soon as it has translated it, and stops at the first line with an error."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-errors-two-translators",
+          "question": "Ravi writes a program in a high-level language to work out taxi fares. It runs from line 1 to the end in order, with no loops or selection. It has two [[syntax-error|syntax errors]], on line 12 and on line 30. Describe what happens when Ravi translates the program (a) with a compiler and (b) with an interpreter. [6]",
+          "steps": [
+            "(a) The compiler converts the whole program into machine code in one go, before any of it is executed.",
+            "(a) It reports both errors together, on line 12 and on line 30, in an error report for the whole program.",
+            "(a) No executable file is produced, so no part of the program runs until both errors are fixed.",
+            "(b) The interpreter translates and executes the program one line at a time, so lines 1 to 11 run and produce their output.",
+            "(b) It stops when it reaches line 12 and reports the error on that line.",
+            "(b) The error on line 30 is reported only after line 12 is corrected and the program is run again as far as line 30."
+          ],
+          "answer": "(a) The compiler converts the whole program into machine code in one go, before any of it is executed. It reports both errors together, on line 12 and on line 30, in an error report for the whole program. No executable file is produced, so no part of the program runs until both errors are fixed. (b) The interpreter translates and executes the program one line at a time, so lines 1 to 11 run and produce their output. It stops when it reaches line 12 and reports the error on that line. The error on line 30 is reported only after line 12 is corrected and the program is run again as far as line 30.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compiler: whole program at once before executing, error report with both errors, no executable file; interpreter: line by line, lines 1 to 11 run, stops at line 12 and reports it, line 30 found later",
+            "requires": [
+              "whole program into machine code",
+              "before any of it is executed",
+              "reports both errors together",
+              "No executable file is produced",
+              "one line at a time",
+              "lines 1 to 11 run",
+              "stops when it reaches line 12",
+              "only after line 12 is corrected"
+            ],
+            "forbids": [
+              "compiler translates the program one line",
+              "interpreter reports both errors",
+              "interpreter produces an executable file",
+              "compiler stops at line 12"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-translator-report",
+          "prompt": "Amara translates her program. None of it runs. She gets a list of three errors, on lines 5, 14 and 22. Which statement about this is correct?",
+          "hint": "Ask whether any line ran before the errors were reported, and how many errors were reported at once.",
+          "options": [
+            {
+              "text": "a compiler was used, and it translated the whole program before reporting",
+              "correct": true
+            },
+            {
+              "text": "an interpreter was used, and it stopped at line 5",
+              "correct": false
+            },
+            {
+              "text": "a compiler was used, and lines 1 to 4 were executed first",
+              "correct": false
+            },
+            {
+              "text": "an interpreter was used, and it produced an executable file",
+              "correct": false
+            }
+          ],
+          "explain": "Three errors reported together, with nothing run, is a compiler's error report: it translates the whole program first, and with errors it makes no executable file. An interpreter would have run lines 1 to 4 and then stopped at line 5, reporting only that one error. A compiler runs no lines while it translates.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a compiler was used, and it translated the whole program before reporting"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "heading": "Advantages, disadvantages and when to use each",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A chef tries each new dish one spoonful at a time while cooking, but sends out only the finished plate. Programmers use translators the same way: an interpreter while the program is being built, a compiler for the finished version."
+        },
+        {
+          "type": "text",
+          "text": "Interpreter, advantages. It stops at the line with the error, so the programmer can see where it is and correct it straight away. Parts of a program can be run and tested before the whole program is finished."
+        },
+        {
+          "type": "text",
+          "text": "Interpreter, disadvantages. The program runs more slowly, because every line is translated each time it is executed. Every user needs the interpreter and the source code, so the code can be read, copied or changed. An error in a line that is never reached is not found."
+        },
+        {
+          "type": "text",
+          "text": "Compiler, advantages. The executable file runs faster, because it is already machine code. Users can run it without the compiler, and the source code is not handed out, so it is harder to copy or change."
+        },
+        {
+          "type": "text",
+          "text": "Compiler, disadvantages. Nothing runs until the whole program translates without errors, so parts can't be tested as they are written. A long error report can be harder to work through, and the whole program is translated again after every change."
+        },
+        {
+          "type": "example",
+          "id": "ex-theatre-which-stage",
+          "question": "A small company is building ticket-booking software for a local theatre, using a high-level language. The developers will test each part as soon as they write it. The finished program will be installed on the box-office computers. Explain why the developers should use an interpreter while they develop the program and a compiler for the finished program. [6]",
+          "steps": [
+            "Interpreter: it stops at the first error and reports that line, so the developers can find and correct each error straight away.",
+            "Interpreter: after a correction the program can be run again at once, without the whole program being compiled first.",
+            "Interpreter: each part can be tested as soon as it is written, before the whole program is finished.",
+            "Compiler: it produces an executable file, so the box-office computers can run the program without a translator.",
+            "Compiler: the executable file runs faster, because no translating happens while it runs.",
+            "Compiler: the source code is not installed on the box-office computers, so it can't easily be copied or changed."
+          ],
+          "answer": "While developing, the interpreter stops at the first error and reports that line, so the developers can find and correct each error straight away. After a correction, the program can be run again at once, without the whole program being compiled first. Each part can be tested as soon as it is written, before the whole program is finished. For the finished program, the compiler produces an executable file, so the box-office computers can run it without a translator. The executable file runs faster, because no translating happens while it runs. The source code is not installed on the box-office computers, so it can't easily be copied or changed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "interpreter in development: stops at first error and reports line, rerun without compiling, test parts; compiler for final: executable file runs without translator, faster, source code not shared",
+            "requires": [
+              "stops at the first error",
+              [
+                "reports that line",
+                "the line"
+              ],
+              "without the whole program being compiled",
+              "tested as soon as it is written",
+              "executable file",
+              "without a translator",
+              "runs faster",
+              "source code is not installed"
+            ],
+            "forbids": [
+              "interpreter produces an executable file",
+              "compiler stops at the first error",
+              "interpreted program runs faster"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-interpreter-situation",
+          "prompt": "Lena has written 3 of the 8 procedures for a library-loans program and wants to test them now. Which is the best reason to use an interpreter at this stage?",
+          "hint": "Match each option to the translator it is true of.",
+          "options": [
+            {
+              "text": "it makes an executable file of the 3 procedures to test",
+              "correct": false
+            },
+            {
+              "text": "it lets her run the 3 procedures before the other 5 are written",
+              "correct": true
+            },
+            {
+              "text": "it lists the errors in all 3 procedures in one report",
+              "correct": false
+            },
+            {
+              "text": "the 3 procedures run faster while she tests them",
+              "correct": false
+            }
+          ],
+          "explain": "An interpreter works through the code a line at a time, running each line once it is translated, so Lena can run the procedures she has written without the other 5. Making an executable file and listing every error in one report are what a compiler does. Code also runs more slowly through an interpreter, not faster, because each line is translated every time it is executed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it lets her run the 3 procedures before the other 5 are written"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-loop-slower",
+          "prompt": "A 13-line program checks exam scores. 10 lines are executed once each; the other 3 are in a loop and are executed 200 times each. Using this lesson's model, how many line translations does an interpreter make in one run? Give a whole number.",
+          "hint": "Work out how many times each line is executed.",
+          "answer": {
+            "value": 610,
+            "tolerance": 0
+          },
+          "explain": "An interpreter translates a line each time it executes it: $10 + 3 \\times 200 = 610$. A compiler translates the 13 lines once, before the program runs. Answering 600 leaves out the lines outside the loop; 13 is the compiler's figure.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10 + 3*200",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-compiler-in-development",
+          "prompt": "Priya uses a compiler, not an interpreter, while she writes a quiz program. Her teacher asks for one benefit of the compiler to Priya during development. Which answer earns the mark?",
+          "hint": "For each option, decide which translator it describes, and whether it helps while the program is still being written.",
+          "options": [
+            {
+              "text": "its error report lists the errors in the whole program, so they can be fixed together",
+              "correct": true
+            },
+            {
+              "text": "it stops at the first error, so each one can be fixed straight away",
+              "correct": false
+            },
+            {
+              "text": "the source code stays private when the quiz is given to students",
+              "correct": false
+            },
+            {
+              "text": "each section of the quiz can be run before the rest is written",
+              "correct": false
+            }
+          ],
+          "explain": "A compiler checks the whole program and lists every error it finds in one report, so Priya can fix them all in one go, including errors in lines that rarely run. Stopping at the first error and running a section before the rest exists describe an interpreter. Keeping the source code private is true of a compiled program, but it helps when the quiz is handed out, not while Priya is writing it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its error report lists the errors in the whole program, so they can be fixed together"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ide",
+      "heading": "Integrated development environments (IDEs)",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A mechanic's workshop keeps the tools, the ramp and the test equipment in one place. An IDE does the same for a programmer: one program with everything needed to write, translate, run and fix code."
+        },
+        {
+          "type": "definition",
+          "term": "integrated development environment (IDE)",
+          "statement": "Software that provides the tools a programmer needs to write, translate, run, test and debug program code in one place.",
+          "plain": "One program for writing, running and fixing code."
+        },
+        {
+          "type": "text",
+          "text": "An [[ide|IDE]] usually provides these functions. For each one, learn what it does and how it helps the programmer."
+        },
+        {
+          "type": "text",
+          "text": "[[code-editor|Code editor]]. The area where code is typed in and changed, usually with line numbers. It helps because code can be written and amended without a separate program."
+        },
+        {
+          "type": "text",
+          "text": "[[run-time-environment|Run-time environment]]. Lets the program be run and tested inside the IDE, showing its output. It helps because the programmer can see straight away whether the program does what it should."
+        },
+        {
+          "type": "text",
+          "text": "Translators. A built-in compiler, interpreter or both, so code can be translated without leaving the IDE."
+        },
+        {
+          "type": "text",
+          "text": "[[error-diagnostics|Error diagnostics]]. Finds errors and reports them, showing where each one is, for example by highlighting the line or giving its line number. It helps the programmer find and fix errors quickly."
+        },
+        {
+          "type": "text",
+          "text": "[[auto-completion|Auto-completion]]. As the programmer types, it predicts the keyword or identifier they mean and offers to finish it. It saves typing and avoids misspelt names."
+        },
+        {
+          "type": "text",
+          "text": "[[auto-correction|Auto-correction]]. Corrects some common mistakes automatically as code is typed, such as a misspelt keyword. It prevents errors that would otherwise stop the program translating."
+        },
+        {
+          "type": "text",
+          "text": "[[prettyprint|Prettyprint]]. Shows code in a clear layout, using colour for different parts such as keywords, and indentation to show structure. Code is easier to read and check, but it does exactly the same as before."
+        },
+        {
+          "type": "example",
+          "id": "ex-ide-bus-app",
+          "question": "Mei is writing a bus-timetable app in an IDE. Describe three functions of the IDE that would help Mei, and how each one helps her. [6]",
+          "steps": [
+            "Function 1: error diagnostics.",
+            "It highlights each error and gives its line number, so Mei can find and fix errors quickly.",
+            "Function 2: auto-completion.",
+            "It offers to finish keywords and identifiers as she types, so she types less and avoids misspelt names.",
+            "Function 3: run-time environment.",
+            "She can run the app inside the IDE and see its output, so she can test whether it shows the right times."
+          ],
+          "answer": "Error diagnostics highlights each error and gives its line number, so Mei can find and fix errors quickly. Auto-completion offers to finish keywords and identifiers as she types, so she types less and avoids misspelt names. The run-time environment lets her run the app inside the IDE and see its output, so she can test whether it shows the right times.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three named IDE functions, each with how it helps: error diagnostics, auto-completion, run-time environment",
+            "requires": [
+              "Error diagnostics",
+              "line number",
+              "Auto-completion",
+              "finish keywords",
+              "run-time environment",
+              "see its output"
+            ],
+            "forbids": [
+              "prettyprint fixes errors",
+              "auto-correction finds every error"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ide-three-events",
+          "prompt": "In an IDE: (1) typing `WHI` brings up a list offering `WHILE`; (2) `ENDFI` is changed to `ENDIF` without the programmer doing anything; (3) keywords turn blue and loop bodies are indented. Which functions are these?",
+          "hint": "For each event, decide whether the IDE suggested, fixed or reformatted something.",
+          "options": [
+            {
+              "text": "1 auto-completion, 2 auto-correction, 3 prettyprint",
+              "correct": true
+            },
+            {
+              "text": "1 auto-correction, 2 auto-completion, 3 prettyprint",
+              "correct": false
+            },
+            {
+              "text": "1 auto-completion, 2 error diagnostics, 3 prettyprint",
+              "correct": false
+            },
+            {
+              "text": "1 auto-completion, 2 auto-correction, 3 code editor",
+              "correct": false
+            }
+          ],
+          "explain": "Offering to finish `WHI` is auto-completion. Changing `ENDFI` by itself is auto-correction: error diagnostics would only point the mistake out and leave the fixing to the programmer. Colour and indentation are prettyprint; the code editor is just where the code is typed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "1 auto-completion, 2 auto-correction, 3 prettyprint"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ide-red-line",
+          "prompt": "Jonas presses Run. The IDE does not change his code, but it underlines line 14 in red with the message \"Totl not declared\". Which IDE function is doing this?",
+          "hint": "Decide whether the IDE is fixing the code, reformatting it or reporting a problem.",
+          "options": [
+            {
+              "text": "error diagnostics",
+              "correct": true
+            },
+            {
+              "text": "auto-correction",
+              "correct": false
+            },
+            {
+              "text": "prettyprint",
+              "correct": false
+            },
+            {
+              "text": "run-time environment",
+              "correct": false
+            }
+          ],
+          "explain": "Finding an error and showing where it is, without changing the code, is error diagnostics. Auto-correction would have changed the code itself. Prettyprint only changes colour and layout, and the run-time environment runs the program and shows its output.",
+          "verify": {
+            "kind": "choice",
+            "truth": "error diagnostics"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Compiler: translates the whole high-level program into machine code at once, before it is executed, and produces an executable file. If it finds errors (such as syntax errors), it reports every error it finds in the whole program together, and no executable file is produced."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Interpreter: translates and executes a high-level program one line at a time. It stops at the first error it reaches and reports that error. It produces no executable file, so the program is translated again every time it runs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "An interpreter is mostly used while a program is being developed: errors are found and fixed one at a time, and parts can be tested early. A compiler is used for the final program: the executable file runs faster, needs no translator and keeps the source code private."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "IDE functions: code editor (type and change code), run-time environment (run and test the program inside the IDE), translators (compiler, interpreter), error diagnostics (find and locate errors), auto-completion (finish keywords and names), auto-correction (fix common typing mistakes), prettyprint (colour and indentation for readability)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a compiler works through the code line by line. That describes an interpreter; a compiler translates the whole program at once, before any of it runs.",
+    "Saying an interpreter produces an executable file. Only a compiler does; an interpreted program is translated again every time it runs.",
+    "Writing that an interpreter reports every error. It stops at the first error it reaches; errors further on are found only after that one is fixed.",
+    "Giving an interpreter's advantages without saying when it is used. Say it is used while the program is being developed and tested, then give the reason.",
+    "Naming IDE functions without saying how they help. In a describe question, follow each name with what it does for the programmer."
+  ],
+  "examTips": [
+    "\"Describe\" how a compiler or an interpreter works (Paper 1): for a compiler, give the whole code, at once, before executing, the executable file and the error report for the whole code; for an interpreter, give line by line, translate then execute, and stopping at an error.",
+    "\"Explain\" when to use each translator (Paper 1): name the stage (an interpreter during development, a compiler for the final program), then join a reason with \"so\" or \"because\". If a question asks for a compiler's benefits while developing, give the error report for the whole program (all errors fixed together), the executable file that can be tested again without retranslating, and faster execution.",
+    "\"Describe\" IDE functions (Paper 1): name each function, then say how it helps the programmer. A list of names alone can't earn every mark, and extra functions beyond the number asked for earn nothing more.",
+    "\"Identify\" IDE functions from a list (Paper 1): choose only the seven functions in this lesson. Other computing terms, such as MAC address, IP address or machine independence, may appear in the list as distractors."
+  ],
+  "readingMinutes": 24
+}

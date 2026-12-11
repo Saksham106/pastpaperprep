@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "5.1.2",
+  "slug": "web-browsers-finding-a-web-page-and-cookies",
+  "title": "Web browsers, finding a web page and cookies",
+  "level": "0478",
+  "topic": 5,
+  "summary": "A [[web-browser|web browser]] renders HTML so you can see web pages. When you type a URL, the browser asks a DNS server for the [[web-server|web server]]'s IP address, requests the page from that server, and renders the HTML that comes back. Websites also leave [[cookie|cookies]] with your browser so they can remember you, for one visit or for months.",
+  "goals": [
+    {
+      "text": "Explain the main purpose of a web browser and give its functions.",
+      "bullets": [
+        "5.1.2-1"
+      ]
+    },
+    {
+      "text": "Describe, step by step, how a web page is located, retrieved and displayed after a URL is entered, naming the browser, the DNS, the IP address, the web server and HTML.",
+      "bullets": [
+        "5.1.2-2"
+      ]
+    },
+    {
+      "text": "Explain what a cookie is and the jobs websites use cookies for.",
+      "bullets": [
+        "5.1.2-3"
+      ]
+    },
+    {
+      "text": "Tell [[session-cookie|session cookies]] and [[persistent-cookie|persistent cookies]] apart, and choose the right one for a job.",
+      "bullets": [
+        "5.1.2-3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "3.4",
+    "5.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "functions of a web browser",
+    "what happens when you type a URL",
+    "how does DNS work",
+    "session vs persistent cookies",
+    "what is a cookie in computer science",
+    "role of the web server"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-domain-name",
+      "prompt": "In the URL `https://www.lanternmaps.com/trails.html`, which part is the [[domain-name|domain name]]?",
+      "hint": "A URL can hold three parts: the [[protocol|protocol]], the domain name and the page or file name.",
+      "options": [
+        {
+          "text": "www.lanternmaps.com",
+          "correct": true
+        },
+        {
+          "text": "https",
+          "correct": false
+        },
+        {
+          "text": "trails.html",
+          "correct": false
+        },
+        {
+          "text": "https://www.lanternmaps.com",
+          "correct": false
+        }
+      ],
+      "explain": "The domain name names the website: www.lanternmaps.com. https is the protocol and trails.html is the page's file name. Including https:// adds the protocol to the domain name. Revise it in {{lesson:5.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "www.lanternmaps.com"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ip-address",
+      "prompt": "A laptop joins a school network and is given an IP address. What does this address do?",
+      "hint": "Think about how data on a network finds the right device.",
+      "options": [
+        {
+          "text": "identifies the laptop on the network",
+          "correct": true
+        },
+        {
+          "text": "identifies the laptop's network card, set by its manufacturer",
+          "correct": false
+        },
+        {
+          "text": "names the website the laptop is visiting",
+          "correct": false
+        },
+        {
+          "text": "encrypts the data the laptop sends",
+          "correct": false
+        }
+      ],
+      "explain": "An IP address identifies a device on a network, so data can be sent to it. The address set by the manufacturer is the MAC address, and a website is named by its URL. Revise it in {{lesson:3.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "identifies the laptop on the network"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "browser",
+      "heading": "What a web browser does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Sheet music is just marks on paper until a musician plays it. A web page arrives on your device as code, and the [[web-browser|web browser]] is the musician: it turns the code into the page you see."
+        },
+        {
+          "type": "definition",
+          "term": "web browser",
+          "statement": "Software whose main purpose is to render HTML and display web pages. Its functions include an address bar, navigation tools, multiple tabs, bookmarks and favourites, a record of the user's history, and storing cookies.",
+          "plain": "The app you use to look at websites."
+        },
+        {
+          "type": "definition",
+          "term": "hypertext markup language (HTML)",
+          "statement": "The language used to write web pages. Its tags mark out what the page contains, such as headings, paragraphs, links and images, and how it is laid out.",
+          "plain": "The code a web page is written in."
+        },
+        {
+          "type": "text",
+          "text": "A web page arrives as [[html|HTML]]: plain text with tags in angle brackets. For example, `<h2>Opening times</h2>` marks a heading. The browser reads the tags and renders them: it draws the formatted page, with the tags hidden."
+        },
+        {
+          "type": "text",
+          "text": "Rendering HTML is the browser's main purpose. Its other functions help the user find, keep and move between pages."
+        },
+        {
+          "type": "text",
+          "text": "Address bar. Where the user types a URL. It also shows the address of the page that is open."
+        },
+        {
+          "type": "text",
+          "text": "Navigation tools. Back, forward, refresh and home buttons for moving between pages."
+        },
+        {
+          "type": "text",
+          "text": "Multiple tabs. Several web pages open in one window, with one click to switch between them."
+        },
+        {
+          "type": "text",
+          "text": "Bookmarks and favourites. Pages the user chooses to save, for one-click access later. The two words name the same function."
+        },
+        {
+          "type": "text",
+          "text": "History. A record of the pages visited, kept automatically, with when each was visited."
+        },
+        {
+          "type": "text",
+          "text": "Storing cookies. The browser keeps the small files that websites send it (see the cookies section below)."
+        },
+        {
+          "type": "example",
+          "id": "ex-browser-purpose",
+          "question": "Yusuf opens a web page about kite lessons. The web server sends his browser text that includes `<h2>Beginner kites</h2>` and `<img src=\"kite.png\">`. Explain the main purpose of the web browser, using this page as an example. [2]",
+          "steps": [
+            "The browser renders the HTML that the web server sends.",
+            "Rendering turns the tags into the displayed page: Yusuf sees a heading and the kite picture, not the tags."
+          ],
+          "answer": "The main purpose of the web browser is to render the HTML that the web server sends. It turns tags such as the heading tag and the image tag into the web page displayed on Yusuf's screen, so he sees the heading Beginner kites and the kite picture instead of the code.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "renders the HTML sent by the web server; turns the tags into the displayed page (heading and picture, not code)",
+            "requires": [
+              [
+                "render the HTML",
+                "renders the HTML"
+              ],
+              [
+                "displayed",
+                "displays"
+              ]
+            ],
+            "forbids": [
+              "stores the web pages",
+              "finds the IP address"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-browser-functions",
+          "question": "Lena uses a web browser to revise for a history test. (a) She keeps four revision pages open in one window and switches between them. (b) She clicks a link, then wants to go straight back to the page she was on. (c) She wants to find a page she looked at on Monday but did not save. Identify the browser function Lena uses for each. [3]",
+          "steps": [
+            "(a) Several pages open in one window, each a click away, are multiple tabs.",
+            "(b) Moving back to the previous page uses the navigation tools: the back button.",
+            "(c) A page she did not save can still be found in the list of pages visited, which the browser keeps automatically: the history."
+          ],
+          "answer": "(a) Multiple tabs. (b) Navigation tools: the back button. (c) The user history.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) tabs; (b) navigation tools, the back button; (c) history",
+            "requires": [
+              "tabs",
+              [
+                "back button",
+                "navigation tools"
+              ],
+              "history"
+            ],
+            "forbids": [
+              "bookmarks",
+              "favourites"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-render-fail",
+          "prompt": "Ravi opens a recipe page. Instead of the formatted recipe with photos, his screen shows lines of text full of tags in angle brackets, such as `<p>` and `<img>`. Which job of the web browser has not been done?",
+          "hint": "Ask what the tags on the screen show about how far the process got.",
+          "options": [
+            {
+              "text": "rendering the page's HTML",
+              "correct": true
+            },
+            {
+              "text": "sending the domain name to the DNS",
+              "correct": false
+            },
+            {
+              "text": "requesting the page from the web server",
+              "correct": false
+            },
+            {
+              "text": "storing the website's cookies",
+              "correct": false
+            }
+          ],
+          "explain": "The tags are the page's HTML, so the request worked and the page arrived. The browser has shown the code instead of rendering it into the formatted page. The DNS step can't be the problem: without the IP address, no HTML could have arrived at all.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rendering the page's HTML"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-three-functions",
+          "prompt": "An exam question asks for three functions of a web browser, other than providing navigation tools. One mark is given for each different correct function. Which answer earns all three marks?",
+          "hint": "Test each item: is it the browser's job, and is it different from the other two?",
+          "options": [
+            {
+              "text": "multiple tabs; recording history; storing cookies",
+              "correct": true
+            },
+            {
+              "text": "storing bookmarks; storing favourites; multiple tabs",
+              "correct": false
+            },
+            {
+              "text": "storing the web pages; multiple tabs; recording history",
+              "correct": false
+            },
+            {
+              "text": "finding the IP address; multiple tabs; storing cookies",
+              "correct": false
+            }
+          ],
+          "explain": "Tabs, history and cookies are three different browser functions. Bookmarks and favourites are one function with two names, so that answer earns two marks. The web pages are stored on the web server, and the DNS finds the IP address.",
+          "verify": {
+            "kind": "choice",
+            "truth": "multiple tabs; recording history; storing cookies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "find-page",
+      "heading": "Finding a web page from its URL",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You call a friend by tapping their name, but the phone network needs their number. Finding a web page works the same way: you type a name, and the computer needs a number."
+        },
+        {
+          "type": "text",
+          "text": "You type a [[url|URL]] such as `https://www.cloudatlas.org/rain.html`. The part `www.cloudatlas.org` is the [[domain-name|domain name]] ({{lesson:5.1.1}}). But data on the [[internet|internet]] is sent to an [[ip-address|IP address]], a number that identifies a device on a network ({{lesson:3.4}})."
+        },
+        {
+          "type": "definition",
+          "term": "domain name server (DNS)",
+          "statement": "A server that stores a database of domain names and their matching IP addresses. When it receives a domain name, it searches for the matching IP address and sends it back to the web browser. If it does not hold that domain name, it passes the request on to another DNS server.",
+          "plain": "The internet's contacts list: names in, numbers out."
+        },
+        {
+          "type": "definition",
+          "term": "web server",
+          "statement": "A server that stores the files of a website, such as its web pages written in HTML. When it receives a request for a page, it sends that page back to the web browser that asked for it.",
+          "plain": "The computer a website is kept on."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-2-find-page",
+          "alt": "Diagram of how a web page is located, retrieved and displayed. On the left, a dashed frame labelled Web browser holds three boxes, one above another. Top box: 1. URL typed in the address bar. Middle box: 5. sends a request to that IP address. Bottom box: 7. renders the HTML and displays the page. On the right are two boxes. Top right: DNS server, 3. searches its table of domain names and IP addresses; if not found, asks another DNS server. Bottom right: Web server, 6. finds the page and sends it back. An arrow labelled 2. domain name points right from the top browser box to the DNS server. An arrow labelled 4. IP address of the web server points down and left from the DNS server to the middle browser box. An arrow labelled request for the page points down and right from the middle browser box to the web server. An arrow labelled HTML and other files points left from the web server to the bottom browser box.",
+          "caption": "Three players: the web browser asks, the DNS server gives the address, the web server gives the page."
+        },
+        {
+          "type": "text",
+          "text": "1. The user types the URL into the browser's address bar."
+        },
+        {
+          "type": "text",
+          "text": "2. The browser takes the domain name out of the URL and sends it to a [[dns|DNS]] server. Mark schemes often word this as \"the URL is sent to the DNS\"."
+        },
+        {
+          "type": "text",
+          "text": "3. The DNS server searches its database for the domain name. If it doesn't hold it, the request is passed on to another DNS server, and so on until one does. If no DNS server holds it, the browser reports that the site can't be found."
+        },
+        {
+          "type": "text",
+          "text": "4. The DNS server returns the matching IP address of the [[web-server|web server]] to the browser."
+        },
+        {
+          "type": "text",
+          "text": "5. The browser uses that IP address to send the web server a request for the page, using [[http|HTTP]] or HTTPS."
+        },
+        {
+          "type": "text",
+          "text": "6. The web server finds the page and sends its HTML, with files such as images, back to the browser."
+        },
+        {
+          "type": "text",
+          "text": "7. The browser renders the HTML, and the web page is displayed."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-locate",
+          "question": "Amara types `https://www.harbourkites.net/lessons.html` into the address bar of her browser. Describe how the web page is found, retrieved and displayed on her laptop. [6]",
+          "steps": [
+            "The web browser sends the domain name, www.harbourkites.net, to a DNS server.",
+            "The DNS server searches its database for the matching IP address. If it doesn't hold the domain name, it passes the request on to another DNS server.",
+            "The DNS server returns the web server's IP address to the web browser.",
+            "The web browser uses that IP address to send the web server a request for lessons.html.",
+            "The web server sends the page's HTML back to Amara's browser.",
+            "The browser renders the HTML, so the page is displayed."
+          ],
+          "answer": "The web browser sends the domain name, www.harbourkites.net, to a DNS server. The DNS server searches its database for the matching IP address, and if it doesn't hold the domain name it passes the request on to another DNS server. The DNS server returns the web server's IP address to the web browser. The web browser uses that IP address to send the web server a request for lessons.html. The web server sends the page's HTML back to Amara's browser. The browser renders the HTML, so the page is displayed on her laptop.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "domain name sent to DNS; DNS searches for matching IP (passes on if not found); IP returned to browser; request sent to web server at that IP; web server sends HTML back; browser renders HTML",
+            "requires": [
+              "domain name",
+              "DNS server",
+              "another DNS server",
+              "returns the web server's IP address",
+              "request",
+              "sends the page's HTML back",
+              "renders the HTML"
+            ],
+            "forbids": [
+              "MAC address",
+              "the DNS sends the page",
+              "the ISP stores"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-step",
+          "prompt": "A student describes how a web page is found: \"The browser sends the domain name to a DNS server. The DNS server returns the matching IP address. The web server sends the page's HTML. The browser renders it.\" Which step is missing?",
+          "hint": "Walk through the answer one message at a time and ask, for each, what caused it to be sent.",
+          "options": [
+            {
+              "text": "the browser sending a page request to the web server",
+              "correct": true
+            },
+            {
+              "text": "the browser sending the IP address back to the DNS server",
+              "correct": false
+            },
+            {
+              "text": "the DNS server sending the page's HTML to the browser",
+              "correct": false
+            },
+            {
+              "text": "the web server sending its IP address to the browser",
+              "correct": false
+            }
+          ],
+          "explain": "The web server sends the page only because the browser asks for it, at the IP address the DNS returned. The DNS server never sends the page, and the browser already has the web server's IP address.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the browser sending a page request to the web server"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-where-stopped",
+          "prompt": "Mia types a URL, but her browser reports that the site can't be reached. No request ever arrives at the web server. Her friend, on the same network but using a different DNS server, types the same URL and the page loads. Which part of the process failed for Mia?",
+          "hint": "Use what the friend's test proves about each part of the process.",
+          "options": [
+            {
+              "text": "her DNS server could not return the web server's IP address",
+              "correct": true
+            },
+            {
+              "text": "the web server could not find the page's file",
+              "correct": false
+            },
+            {
+              "text": "her browser could not render the page's HTML",
+              "correct": false
+            },
+            {
+              "text": "the network could not carry data to the web server",
+              "correct": false
+            }
+          ],
+          "explain": "The friend's page loads over the same network from the same web server, so the network and the server both work. The only difference is the DNS server. Without an IP address, Mia's browser has nowhere to send its request. Rendering can't be the fault: no HTML ever came back to render.",
+          "verify": {
+            "kind": "choice",
+            "truth": "her DNS server could not return the web server's IP address"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "heading": "Cookies: session and persistent",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A café stamps your loyalty card and hands it back. On your next visit you show the card, and the café knows how many drinks you have bought. A cookie works like that card: the website writes it, your browser keeps it, and the browser shows it to the website again."
+        },
+        {
+          "type": "definition",
+          "term": "cookie",
+          "statement": "A small text file that a website's web server sends to the web browser, which stores it on the user's device. It holds data about the user and their browsing, and the browser sends it back to the same website with later requests.",
+          "plain": "A note a website leaves with your browser so it can remember you."
+        },
+        {
+          "type": "text",
+          "text": "Because a [[cookie|cookie]] comes back with each request, a website can remember things from page to page and from visit to visit. Websites use cookies for jobs like these."
+        },
+        {
+          "type": "text",
+          "text": "Saving personal details. A name or delivery address, so forms fill themselves in."
+        },
+        {
+          "type": "text",
+          "text": "Tracking user preferences. The language, the colour theme or the kinds of product viewed, so pages and adverts can be tailored to the user."
+        },
+        {
+          "type": "text",
+          "text": "Holding items in an online shopping cart. The items stay in the cart while the user moves from page to page."
+        },
+        {
+          "type": "text",
+          "text": "Storing login details. The user stays logged in and doesn't have to type them again."
+        },
+        {
+          "type": "text",
+          "text": "A cookie is a text file, not a program, so it can't run or damage files. The concern is privacy: cookies can record browsing habits without the user seeing what is stored."
+        },
+        {
+          "type": "example",
+          "id": "ex-cookie-uses",
+          "question": "Tidy Tails, a dog-grooming salon, has a booking website. When a returning customer opens the booking page, their name, phone number and dog's name are already filled in, and the page appears in the language they picked last time. Explain what is meant by a cookie, and how cookies let the website do these two things. [4]",
+          "steps": [
+            "A cookie is a small text file that the web server sends to the web browser, which stores it on the customer's device.",
+            "On each later visit, the browser sends the cookie back to the website with its requests.",
+            "Saving personal details: a cookie holds the name, phone number and dog's name, so the website fills in the booking form.",
+            "Tracking user preferences: a cookie holds the language the customer chose, so the website shows the page in that language."
+          ],
+          "answer": "A cookie is a small text file that the web server sends to the web browser, which stores it on the customer's device. On each later visit, the browser sends the cookie back to the website with its requests. A cookie saves personal details: it holds the customer's name, phone number and dog's name, so the website fills in the booking form. A cookie also tracks user preferences: it holds the language the customer chose, so the website shows the page in that language.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "small text file sent by the web server and stored by the browser on the device; sent back with later requests; saves personal details to fill in the form; tracks user preferences (language)",
+            "requires": [
+              "small text file",
+              [
+                "sends the cookie back",
+                "sends it back"
+              ],
+              "personal details",
+              [
+                "user preferences",
+                "preferences"
+              ]
+            ],
+            "forbids": [
+              "program",
+              "virus",
+              "stored on the web server"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "session cookie",
+          "statement": "A cookie that is stored only in the device's memory (RAM), not in secondary storage, and is deleted when the web browser is closed.",
+          "plain": "It lasts for one visit."
+        },
+        {
+          "type": "definition",
+          "term": "persistent cookie",
+          "statement": "A cookie that is saved in the device's secondary storage and stays after the web browser is closed, until it reaches its expiry date or the user deletes it.",
+          "plain": "It remembers you next time."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Session cookie} & \\text{Persistent cookie} \\\\ \\hline \\text{Stored in} & \\text{memory (RAM)} & \\text{secondary storage} \\\\ \\text{Deleted} & \\text{when the browser is closed} & \\text{at its expiry date, or by the user} \\\\ \\text{Good for} & \\text{data needed during one visit} & \\text{data needed on later visits} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "To choose, ask one question: does the website need this data after the browser has closed? If not, a [[session-cookie|session cookie]] is enough, and it leaves nothing behind on the device. If it does, it needs a [[persistent-cookie|persistent cookie]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-cinema-cookies",
+          "question": "A cinema's booking website uses cookies for two jobs. Job 1: hold the seats a user has picked while they move from the seat map to the payment page. Job 2: remember the user's favourite cinema, so it is chosen automatically when they visit again next month. For each job, state the type of cookie the website should use and explain why. [4]",
+          "steps": [
+            "Job 1 needs a session cookie.",
+            "The seats are only needed during this visit, and a session cookie is deleted once the browser is closed.",
+            "Job 2 needs a persistent cookie.",
+            "A persistent cookie is saved in secondary storage, so it is still there next month, unless it has passed its expiry date or the user has deleted it."
+          ],
+          "answer": "Job 1 should use a session cookie. The seats only need to be held during this visit, and a session cookie is deleted once the browser is closed. Job 2 should use a persistent cookie. It is saved in secondary storage, so the favourite cinema is still remembered next month, unless the cookie has passed its expiry date or the user has deleted it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "job 1 session cookie, only needed this visit, deleted when browser closed; job 2 persistent cookie, in secondary storage, kept until expiry or deletion",
+            "requires": [
+              "Job 1 should use a session cookie",
+              "Job 2 should use a persistent cookie",
+              [
+                "deleted once the browser is closed",
+                "deleted when the browser is closed"
+              ],
+              "secondary storage",
+              [
+                "expires",
+                "expiry"
+              ]
+            ],
+            "forbids": [
+              "Job 1 should use a persistent cookie",
+              "Job 2 should use a session cookie"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-basket-greeting",
+          "prompt": "Omar adds a scarf to his basket on a clothes website, then closes his browser. When he reopens the browser and goes back to the site, his basket is empty, but the page still greets him by his first name. What does this show about the website's cookies?",
+          "hint": "For each piece of data, ask whether it survived the browser being closed.",
+          "options": [
+            {
+              "text": "the basket was in a session cookie and the name in a persistent cookie",
+              "correct": true
+            },
+            {
+              "text": "the basket was in a persistent cookie and the name in a session cookie",
+              "correct": false
+            },
+            {
+              "text": "the basket and the name were both in session cookies",
+              "correct": false
+            },
+            {
+              "text": "the basket and the name were both in persistent cookies",
+              "correct": false
+            }
+          ],
+          "explain": "The basket was lost when the browser closed, which is what happens to a session cookie. The name survived, so it was in a persistent cookie in secondary storage. The swapped option would have kept the scarf and forgotten the name: the opposite of what Omar saw.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the basket was in a session cookie and the name in a persistent cookie"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cookie-expiry",
+          "prompt": "A puzzle website sets a persistent cookie to remember a user's best score. The cookie's expiry date is 30 days after it is set. The user closes the browser on day 2, deletes nothing, and returns to the site on day 40. What has happened to the cookie?",
+          "hint": "List the two things that can remove a persistent cookie, then check each against the days given.",
+          "options": [
+            {
+              "text": "it has been deleted, because it reached its expiry date",
+              "correct": true
+            },
+            {
+              "text": "it is still stored, because persistent cookies are never deleted",
+              "correct": false
+            },
+            {
+              "text": "it was deleted on day 2, when the browser was closed",
+              "correct": false
+            },
+            {
+              "text": "it is still stored, because only the user can delete it",
+              "correct": false
+            }
+          ],
+          "explain": "Day 40 is 10 days past the expiry date on day 30, so the cookie has gone and the best score is forgotten. Closing the browser on day 2 removes only session cookies. A persistent cookie is not kept for ever: it lasts only until its expiry date or until the user removes it, whichever comes first.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it has been deleted, because it reached its expiry date"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Finding a web page: the browser takes the domain name out of the URL and sends it to a DNS server; the DNS looks up the matching IP address (asking another DNS server if it doesn't hold it) and returns it to the browser; the browser requests the page from the web server at that IP address; the web server sends back the page's HTML; the browser renders the HTML to display the page."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Session cookie: stored in memory (RAM) and deleted when the browser is closed, for data needed during one visit. Persistent cookie: saved in secondary storage and kept after the browser closes, until its expiry date or until the user deletes it, for data needed on later visits."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Web browser: its main purpose is to render HTML and display web pages. Its functions include an address bar, navigation tools, multiple tabs, bookmarks and favourites (one function), the user's history and storing cookies."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Cookie: a small text file sent by a web server and stored by the web browser, then sent back to the same website with later requests. Uses: saving personal details, tracking user preferences, holding shopping-cart items and storing login details."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the DNS sends back a MAC address. It sends back the web server's IP address; a MAC address is set by a device's manufacturer and is not used to find the web server.",
+    "Saying that the DNS or the internet service provider (ISP) stores the web pages. The pages are stored on a web server; the DNS only matches domain names to IP addresses.",
+    "Swapping the two cookie types. A session cookie is deleted as soon as the browser is closed, whereas a persistent cookie stays in secondary storage until its expiry date or until it is deleted.",
+    "Giving bookmarks and favourites as two different browser functions. They are one function with two names, so pick a different second function, such as tabs or history.",
+    "Calling a cookie a program or a virus that can damage files. It is a small text file; the real concern is the privacy of the data it records."
+  ],
+  "examTips": [
+    "\"Describe\" how a web page is found (Paper 1): write one step per sentence, in order, and say who sends what to whom: domain name to the DNS, IP address back to the browser, request to the web server, HTML back to the browser, then the browser renders it.",
+    "\"Draw and annotate a diagram\" of the same process (Paper 1): draw a box each for the web browser, the DNS server and the web server, and label every arrow with what it carries. Annotate the DNS box with its search, including passing the request to another DNS server.",
+    "\"Explain the difference\" between session and persistent cookies (Paper 1): name both types in each point, joined by \"whereas\": where each is stored, and when each is deleted.",
+    "\"Explain the purpose\" of a web browser (Paper 1): say that it renders HTML to display web pages. A list of functions such as tabs and history answers \"Give functions\", not the purpose."
+  ],
+  "readingMinutes": 28
+}

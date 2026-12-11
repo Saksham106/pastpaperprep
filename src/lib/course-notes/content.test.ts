@@ -37,7 +37,8 @@ describe("course registry", () => {
       const { base, extension, labels } = course.levels;
       expect(base, course.slug).not.toBe(extension);
       expect(labels.base && labels.extension && labels.extensionOnly, course.slug).toBeTruthy();
-      expect(Object.keys(course.banks).sort(), course.slug).toEqual([labels.base, labels.extension].sort());
+      // A single-tier course (0606) labels both views the same, so it has one bank.
+      expect(Object.keys(course.banks).sort(), course.slug).toEqual([...new Set([labels.base, labels.extension])].sort());
       for (const entry of course.items.items) expect([base, extension], `${course.slug} ${entry.item}`).toContain(entry.level);
       for (const topic of course.topics) expect(course.items.items.some((entry) => entry.topic === topic.n), `${course.slug} topic ${topic.n}`).toBe(true);
     }

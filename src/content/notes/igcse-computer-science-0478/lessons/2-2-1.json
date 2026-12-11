@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "edition": "igcse-computer-science-0478-2026",
+  "item": "2.2.1",
+  "slug": "parity-checks-checksums-and-echo-checks",
+  "title": "Parity checks, checksums and echo checks",
+  "level": "0478",
+  "topic": 2,
+  "summary": "Data can be damaged on its way from one device to another. A [[parity-check|parity check]], a [[checksum|checksum]] and an [[echo-check|echo check]] each let the computers find out whether what arrived matches what was sent, so damaged data can be sent again. Paper 1 asks you to work out [[parity-bit|parity bits]], find the faulty [[byte|byte]] and describe each method step by step.",
+  "goals": [
+    {
+      "text": "Explain why data is checked for errors after transmission, and how interference causes data loss, data gain and data change.",
+      "bullets": [
+        "2.2.1-1"
+      ]
+    },
+    {
+      "text": "Work out the parity bit for a byte with odd or even parity, and decide whether a received byte has an error.",
+      "bullets": [
+        "2.2.1-2"
+      ]
+    },
+    {
+      "text": "Use a [[parity-byte|parity byte]] in a [[parity-block-check|parity block check]] to locate and correct an error.",
+      "bullets": [
+        "2.2.1-2"
+      ]
+    },
+    {
+      "text": "Describe how a checksum and an echo check detect errors, and give a weakness of each.",
+      "bullets": [
+        "2.2.1-2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1.1",
+    "1.1.4",
+    "1.2.1",
+    "2.1.1"
+  ],
+  "papers": [
+    "P1"
+  ],
+  "synonyms": [
+    "parity check odd even",
+    "parity bit",
+    "parity byte and parity block check",
+    "checksum",
+    "echo check",
+    "error detection after transmission"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-binary-90",
+      "prompt": "Convert the [[binary|binary]] number $0101\\,1010$ to denary.",
+      "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 above the [[bit|bits]], then add the ones under each 1.",
+      "answer": {
+        "value": 90,
+        "tolerance": 0
+      },
+      "explain": "$64 + 16 + 8 + 2 = 90$. Revise it in {{lesson:1.1.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "64 + 16 + 8 + 2",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-trailer",
+      "prompt": "A file is sent across a network in [[packet|packets]]. Which part of each packet usually holds the data used to check that packet for errors?",
+      "hint": "Think about the three parts of a packet and what each one is for.",
+      "options": [
+        {
+          "text": "the trailer",
+          "correct": true
+        },
+        {
+          "text": "the header",
+          "correct": false
+        },
+        {
+          "text": "the payload",
+          "correct": false
+        }
+      ],
+      "explain": "The trailer marks the end of the packet and holds error-checking data. The header holds addresses and the packet number; the payload is the data. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the trailer"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "errors-parity",
+      "heading": "Why errors happen, and parity checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You read a long phone number to a friend in a noisy café. Some digits get misheard, one gets missed and an extra one creeps in. Data sent between devices suffers in the same way."
+        },
+        {
+          "type": "text",
+          "text": "Each [[bit|bit]] travels as an electrical signal in a cable, or as radio waves or light. Interference from other cables, motors or radio signals can distort a signal, so the receiver reads it wrongly."
+        },
+        {
+          "type": "text",
+          "text": "This causes three kinds of error. Data loss: some bits never arrive. Data gain: extra bits arrive that were never sent. Data change: a bit arrives flipped, a 0 as a 1 or a 1 as a 0."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-1-error-types",
+          "alt": "Four rows of cells, one above the other. The top row, labelled sent, reads 0, 1, 1, 0, 1, 0, 0, 1. The second row, labelled data change, reads 0, 1, 1, 0, 0, 0, 0, 1, with its fifth cell highlighted because that bit has changed from 1 to 0. The third row, labelled data loss, has only seven cells, 0, 1, 1, 0, 0, 0, 1, because the fifth bit is missing. The bottom row, labelled data gain, has nine cells, 0, 1, 1, 0, 1, 1, 0, 0, 1, with its fifth cell highlighted because it is an extra bit.",
+          "caption": "The same byte after a data change, a data loss and a data gain."
+        },
+        {
+          "type": "text",
+          "text": "The receiver can't tell from the data alone that it is wrong, and wrong data could mean a changed payment or a file that won't open. So devices check data after transmission and ask for faulty data to be sent again, for example with an [[automatic-repeat-query|automatic repeat query (ARQ)]] ({{lesson:2.2.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-pump-cable-errors",
+          "question": "A weather station sends its readings along a cable that runs beside the power cables of a water pump. Explain how errors can occur in the readings during transmission. [3]",
+          "steps": [
+            "The power cables cause interference.",
+            "Interference distorts the signal, so bits are read wrongly.",
+            "Bits can be lost, gained or changed."
+          ],
+          "answer": "The power cables cause electrical interference with the signals in the data cable. The interference distorts the signal, so the receiver reads some bits wrongly. As a result, bits of the readings can be lost, extra bits can be gained, or bits can be changed from 0 to 1 or from 1 to 0.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "interference from the power cables distorts the signal; bits lost, gained or changed",
+            "requires": [
+              "interference",
+              [
+                "lost",
+                "loss"
+              ],
+              [
+                "gained",
+                "gain"
+              ],
+              [
+                "changed",
+                "change"
+              ]
+            ],
+            "forbids": [
+              "hacker",
+              "virus",
+              "malware"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nine-bits",
+          "prompt": "A thermostat sends the byte $1001\\,1101$ to a boiler. The boiler's chip receives $1001\\,1101\\,1$. What kind of error has occurred?",
+          "hint": "Count the bits that arrived and compare them with the bits sent.",
+          "options": [
+            {
+              "text": "data gain",
+              "correct": true
+            },
+            {
+              "text": "data loss",
+              "correct": false
+            },
+            {
+              "text": "data change",
+              "correct": false
+            },
+            {
+              "text": "no error, as the first eight bits match",
+              "correct": false
+            }
+          ],
+          "explain": "Nine bits arrived but eight were sent, so a bit was gained. None was missing and none of the first eight flipped. Matching first bits don't make it error-free: the boiler reads nine bits, not the byte sent.",
+          "verify": {
+            "kind": "choice",
+            "truth": "data gain"
+          }
+        },
+        {
+          "type": "text",
+          "text": "A teacher counts pupils back onto a coach. If the count should be even but comes out odd, someone is missing. A [[parity-check|parity check]] counts the 1s in a [[byte|byte]] in the same way."
+        },
+        {
+          "type": "definition",
+          "term": "parity check",
+          "statement": "An error-detection method in which the sender and the receiver agree to use odd parity or even parity. Each byte gets a parity bit, chosen to make its count of 1s odd (odd parity) or even (even parity). The receiver counts the 1s in each byte it receives: a byte with the wrong parity has an error.",
+          "plain": "Count the 1s: the wrong kind of total means a bit has changed."
+        },
+        {
+          "type": "definition",
+          "term": "parity bit",
+          "statement": "One extra bit added to a byte, often as the most significant bit, and set to 0 or 1 to make the count of 1s in the whole byte, parity bit included, match the agreed parity.",
+          "plain": "The bit that makes the count of 1s come out odd or even."
+        },
+        {
+          "type": "text",
+          "text": "A 7-bit [[ascii|ASCII]] code ({{lesson:1.2.1}}) leaves one bit of a byte free, so the [[parity-bit|parity bit]] often goes in the [[most-significant-bit|most significant bit (MSB)]]. Count the 1s in the seven data bits. For even parity, an even count gets parity bit 0 and an odd count gets 1; odd parity is the other way round."
+        },
+        {
+          "type": "example",
+          "id": "ex-letter-s-odd",
+          "question": "A keypad sends the 7-bit ASCII code for the letter S, $101\\,0011$, to a door lock. The two devices use odd parity, and the parity bit is the most significant bit. Write the byte that is sent. [1]",
+          "steps": [
+            "Count the 1s in the data bits $101\\,0011$: there are four.",
+            "Four is even, and odd parity needs an odd total, so the parity bit is 1.",
+            "Put the parity bit in front: $1$ then $101\\,0011$.",
+            "Check: $1101\\,0011$ has five 1s, an odd number."
+          ],
+          "answer": "Byte sent $= 1101\\,0011_2$",
+          "video": null,
+          "verify": {
+            "kind": "base",
+            "truth": "128 + 64 + 16 + 2 + 1",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-even-faulty-byte",
+          "prompt": "A games controller sends bytes to a console with even parity, using the most significant bit as the parity bit. Which received byte shows that an error has occurred?",
+          "hint": "Count the 1s in all eight bits of each byte, then decide whether each total is odd or even.",
+          "options": [
+            {
+              "text": "$0111\\,0011_2$",
+              "correct": true
+            },
+            {
+              "text": "$1010\\,0101_2$",
+              "correct": false
+            },
+            {
+              "text": "$1100\\,0000_2$",
+              "correct": false
+            },
+            {
+              "text": "$0000\\,0000_2$",
+              "correct": false
+            }
+          ],
+          "explain": "$0111\\,0011$ has five 1s, an odd number, so it breaks even parity. $1010\\,0101$ has four 1s: leaving out the parity bit gives three, which wrongly looks odd. $1100\\,0000$ has two 1s, and $0000\\,0000$ has none; zero is an even number.",
+          "verify": {
+            "kind": "base",
+            "truth": "64 + 32 + 16 + 2 + 1",
+            "base": 2,
+            "bits": 8
+          }
+        },
+        {
+          "type": "text",
+          "text": "A parity check has a blind spot. If an even number of bits in one byte change, such as two bits swapping places, the parity is still right and the error is not detected."
+        },
+        {
+          "type": "check",
+          "id": "check-swapped-bits",
+          "prompt": "A tablet sends $1010\\,0111$ to a speaker with odd parity. Interference changes it, and the speaker receives $1001\\,0111$. Does the parity check detect the error?",
+          "hint": "Count the 1s in the byte the speaker receives. The speaker has only that byte to check.",
+          "options": [
+            {
+              "text": "no, as the received byte still has five 1s",
+              "correct": true
+            },
+            {
+              "text": "yes, as the received byte has four 1s",
+              "correct": false
+            },
+            {
+              "text": "yes, as two bits differ from the byte sent",
+              "correct": false
+            },
+            {
+              "text": "no, as parity checks find only lost bits",
+              "correct": false
+            }
+          ],
+          "explain": "Bits 3 and 4 have swapped, so the received byte still has five 1s, an odd number, and passes. The speaker never sees the byte sent, so it can't compare bits. Miscounting four 1s gives the wrong yes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no, as the received byte still has five 1s"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-received-parity-bit",
+          "prompt": "A system uses odd parity, with the parity bit as the MSB. One byte arrives with the seven data bits $101\\,1010$, exactly as they were sent, but the receiver reports an error in that byte. What parity bit arrived?",
+          "hint": "Work out the parity bit that was sent, then think about what must have happened to it.",
+          "options": [
+            {
+              "text": "0, which makes four 1s in all",
+              "correct": true
+            },
+            {
+              "text": "1, which makes five 1s in all",
+              "correct": false
+            },
+            {
+              "text": "4, the number of 1s in the data",
+              "correct": false
+            }
+          ],
+          "explain": "The data bits hold four 1s, so the sender's parity bit was 1. The byte failed, so the parity bit itself must have flipped to 0, giving four 1s. Answering 1 gives the bit that was sent; a parity bit is never a count.",
+          "verify": {
+            "kind": "choice",
+            "truth": "0, which makes four 1s in all"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-parity",
+          "prompt": "Four bytes arrive without error. Each was sent with its own parity, with the parity bit as the MSB. Which list gives the parity used for bytes 1 to 4? Byte 1: $0100\\,0011$. Byte 2: $1101\\,0010$. Byte 3: $0001\\,1011$. Byte 4: $1000\\,0110$.",
+          "hint": "Count the 1s in all eight bits of each byte. A correctly received byte still has the parity it was sent with.",
+          "options": [
+            {
+              "text": "odd, even, even, odd",
+              "correct": true
+            },
+            {
+              "text": "odd, odd, even, even",
+              "correct": false
+            },
+            {
+              "text": "even, odd, even, odd",
+              "correct": false
+            },
+            {
+              "text": "even, odd, odd, even",
+              "correct": false
+            }
+          ],
+          "explain": "Bytes 2 and 3 hold four 1s each, so even; bytes 1 and 4 hold three, so odd. Leaving out the parity bit gives odd, odd, even, even. A parity bit of 1 doesn't mean odd parity: bytes 2 and 4 both start with 1.",
+          "verify": {
+            "kind": "choice",
+            "truth": "odd, even, even, odd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parity-block",
+      "heading": "Parity bytes and parity block checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a crossword, a wrong letter sits where a failing across answer meets a failing down answer. A parity block check finds a wrong bit the same way."
+        },
+        {
+          "type": "definition",
+          "term": "parity byte",
+          "statement": "An extra byte sent after a block of bytes. Each of its bits is the parity bit for one column of the block: the bits in the same position in every byte.",
+          "plain": "A parity bit for every column, collected into one byte."
+        },
+        {
+          "type": "definition",
+          "term": "parity block check",
+          "statement": "A parity check on every byte (row) of a block, using each byte's parity bit, and on every column, using the parity byte. If one bit has changed, the byte and the column that both fail cross at that bit, so the receiver can locate it and correct it.",
+          "plain": "The failing row and the failing column point to the wrong bit."
+        },
+        {
+          "type": "text",
+          "text": "A [[parity-bit|parity bit]] says that a byte is wrong, but not which bit. A [[parity-block-check|parity block check]] adds a [[parity-byte|parity byte]] to check the columns too. Flipping the located bit corrects the data without sending it again."
+        },
+        {
+          "type": "example",
+          "id": "ex-locate-even-block",
+          "question": "A block of four bytes and a parity byte arrives, using even parity. Column 1 holds each byte's parity bit. One bit has an error. Identify the byte and the column of the wrong bit, explain how you found it, and give the corrected byte. [4] $\\begin{array}{l|c|c|c|c|c|c|c|c}\\text{Column} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\text{Byte 1} & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 0 \\\\ \\text{Byte 2} & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 \\\\ \\text{Byte 3} & 0 & 1 & 1 & 0 & 1 & 1 & 0 & 1 \\\\ \\text{Byte 4} & 1 & 0 & 0 & 1 & 0 & 1 & 1 & 0 \\\\ \\text{Parity byte} & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1\\end{array}$",
+          "steps": [
+            "Count the 1s in each row: byte 1 has 4, byte 2 has 4, byte 3 has 5, byte 4 has 4 and the parity byte has 2. Only byte 3 is odd, so byte 3 fails.",
+            "Count the 1s down each column: columns 1 to 8 hold 2, 2, 2, 2, 3, 4, 2, 2. Only column 5 is odd, so column 5 fails.",
+            "The failing row and column cross at byte 3, column 5, where the bit is 1.",
+            "Flip that bit to 0: byte 3 becomes $0110\\,0101$, which has four 1s."
+          ],
+          "answer": "The wrong bit is in byte 3, column 5. Byte 3 has five 1s, an odd number, so it breaks even parity. Column 5 also has an odd number of 1s, three, so it fails too, and the wrong bit is where byte 3 and column 5 cross. Flipping that bit from 1 to 0 gives the corrected byte, 0110 0101.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "byte 3 has an odd number of 1s; column 5 has an odd number of 1s; they cross at the wrong bit; corrected byte 0110 0101",
+            "requires": [
+              "byte 3",
+              "column 5",
+              "odd number",
+              "cross",
+              "0110 0101"
+            ],
+            "forbids": [
+              "column 6",
+              "byte 4"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-2-1-parity-block",
+          "alt": "Six rows of eight cells, lined up in columns. The top row, labelled column, numbers the columns 1 to 8 from the left. Below it, byte 1 reads 0, 1, 0, 0, 1, 1, 1, 0. Byte 2 reads 1, 0, 1, 1, 1, 0, 0, 0. Byte 3 reads 0, 1, 1, 0, 1, 1, 0, 1, and all of its cells are highlighted. Byte 4 reads 1, 0, 0, 1, 0, 1, 1, 0. The parity byte reads 0, 0, 0, 0, 0, 1, 0, 1. In column 5, the cell of every byte and of the parity byte is highlighted too, so the highlighted row and column cross at byte 3, column 5, which holds 1.",
+          "caption": "The example's block: byte 3 and column 5 both fail, and they cross at the wrong bit."
+        },
+        {
+          "type": "check",
+          "id": "check-odd-block",
+          "prompt": "This block uses odd parity, with each byte's parity bit in column 1. One bit has an error. Where is it? $\\begin{array}{l|c|c|c|c|c|c|c|c}\\text{Column} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ \\hline \\text{Byte 1} & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 0 \\\\ \\text{Byte 2} & 1 & 1 & 0 & 1 & 1 & 1 & 0 & 0 \\\\ \\text{Byte 3} & 0 & 1 & 0 & 0 & 1 & 1 & 0 & 1 \\\\ \\text{Parity byte} & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0\\end{array}$",
+          "hint": "Count the 1s along every row, then down every column, and look for where the failures cross.",
+          "options": [
+            {
+              "text": "byte 3, column 2",
+              "correct": true
+            },
+            {
+              "text": "byte 2, column 3",
+              "correct": false
+            },
+            {
+              "text": "byte 3, column 1",
+              "correct": false
+            },
+            {
+              "text": "parity byte, column 2",
+              "correct": false
+            }
+          ],
+          "explain": "Byte 3 has four 1s and column 2 has two, so both fail odd parity and cross at byte 3, column 2. Byte 2 has five 1s and passes, so swapping the numbers is wrong. Column 1 and the parity byte both pass.",
+          "verify": {
+            "kind": "choice",
+            "truth": "byte 3, column 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "checksum-echo",
+      "heading": "Checksums and echo checks",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A shop counts its cash at closing time and writes the total on the bag. The bank counts the bag again. If the two totals differ, something went wrong on the way."
+        },
+        {
+          "type": "definition",
+          "term": "checksum",
+          "statement": "A value calculated from a block of data, using an agreed algorithm, before the data is sent. It is sent with the data. The receiver calculates the value again from the data it received, using the same algorithm, and compares the two: a mismatch means an error has occurred, and the data is sent again.",
+          "plain": "A total worked out before and after sending: different totals mean an error."
+        },
+        {
+          "type": "text",
+          "text": "A [[checksum|checksum]] can travel in the [[packet-trailer|packet trailer]]. The syllabus doesn't fix the algorithm. A simple one: add the denary values of the bytes, and while the total is 256 or more, subtract 256, so the checksum fits in one byte."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-checksum-update",
+          "question": "A games console downloads an update in blocks of data. A checksum is used to check each block for errors after transmission. Describe how the checksum is used. [5]",
+          "steps": [
+            "The server calculates a checksum with an algorithm before sending.",
+            "The checksum is sent with the block.",
+            "The console recalculates it with the same algorithm.",
+            "The console compares the two checksums.",
+            "Different checksums mean an error: the block is requested again."
+          ],
+          "answer": "Before the block is sent, the server calculates a checksum from the data using an algorithm. The checksum is sent to the console with the block. The console recalculates a checksum from the block it received, using the same algorithm. It compares the recalculated checksum with the checksum that was sent. If they match, no error is detected; a mismatch shows an error, so the console asks for the block to be sent again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "calculated from the data with an algorithm before sending; sent with the data; recalculated with the same algorithm; compared; different means error and the block is resent",
+            "requires": [
+              [
+                "calculates a checksum",
+                "calculated"
+              ],
+              "sent to the console with the block",
+              [
+                "recalculates",
+                "calculates again"
+              ],
+              "same algorithm",
+              "compares",
+              [
+                "sent again",
+                "resent"
+              ]
+            ],
+            "forbids": [
+              "check digit",
+              "corrects the error"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-checksum-value",
+          "prompt": "A sensor sends three bytes with the denary values 150, 88 and 47. The checksum is the sum of the values, with 256 subtracted while the total is 256 or more. What checksum is sent? Give a whole number.",
+          "hint": "Add the three values first, then apply the rule about 256.",
+          "answer": {
+            "value": 29,
+            "tolerance": 0
+          },
+          "explain": "$150 + 88 + 47 = 285$, and $285 - 256 = 29$. Stopping at 285 leaves a value that is too big for one byte.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "150 + 88 + 47 - 256",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-checksum-miss",
+          "prompt": "With the same checksum rule, a block with the values 60, 25 and 110 is sent with its checksum. Interference changes some values. Which received block would the checksum not detect as an error?",
+          "hint": "Work out the checksum the receiver would calculate for each block, and compare it with the one sent.",
+          "options": [
+            {
+              "text": "values 62, 23 and 110",
+              "correct": true
+            },
+            {
+              "text": "values 62, 25 and 110",
+              "correct": false
+            },
+            {
+              "text": "values 60, 27 and 112",
+              "correct": false
+            },
+            {
+              "text": "values 61, 25 and 108",
+              "correct": false
+            }
+          ],
+          "explain": "The checksum sent is $60 + 25 + 110 = 195$. For 62, 23 and 110 the receiver also gets 195: one value rose by 2 and another fell by 2, so the errors cancel. The other blocks give 197, 199 and 194, which don't match. Two changed values cancel only when the changes add up to zero, unlike 61, 25 and 108.",
+          "verify": {
+            "kind": "choice",
+            "truth": "values 62, 23 and 110"
+          }
+        },
+        {
+          "type": "text",
+          "text": "An [[echo-check|echo check]] needs no calculation. The data itself makes a round trip."
+        },
+        {
+          "type": "definition",
+          "term": "echo check",
+          "statement": "An error-detection method in which the receiver sends a copy of the data it received back to the sender. The sender compares the returned copy with the data it originally sent: any difference means an error has occurred, so the data is sent again.",
+          "plain": "Send it, get it read back, and compare."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-1-echo-check",
+          "alt": "Diagram with a dashed frame labelled Sender, holding two boxes: Original data at the top and, below it, Compare the two copies: different means an error, so send again. To the right, outside the frame, is a box labelled Receiver. An arrow labelled 1. data sent points right from Original data to Receiver. An arrow labelled 2. copy sent back points down and left from Receiver to the Compare box. An arrow labelled original kept points down from Original data to the Compare box.",
+          "caption": "In an echo check the sender, not the receiver, does the comparing."
+        },
+        {
+          "type": "text",
+          "text": "An echo check sends all the data twice, which takes longer. And if the copies differ, the sender can't tell whether the error happened on the way there or on the way back."
+        },
+        {
+          "type": "example",
+          "id": "ex-echo-heart-monitor",
+          "question": "A heart monitor sends readings to a computer at the nurses' station, which uses an echo check. Describe how the echo check finds errors, and explain why it may make correct readings be sent again. [5]",
+          "steps": [
+            "The receiver sends a copy back to the monitor.",
+            "The monitor compares it with the original.",
+            "Different means an error: the readings are sent again.",
+            "The direction of the error is unknown.",
+            "A copy damaged on the way back makes correct readings be resent."
+          ],
+          "answer": "The nurses' station sends a copy of the readings it received back to the monitor. The monitor compares the copy with the readings it originally sent. Any difference means there is an error, so the monitor sends the readings again. The echo check can't show in which direction the error happened. If the copy was damaged on the way back, correct readings are still sent again.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "receiver sends a copy back; sender compares with original; difference means error and resend; can't tell which direction the error happened, so correct data may be resent",
+            "requires": [
+              "copy",
+              "back to the monitor",
+              "compares",
+              "originally sent",
+              [
+                "sends the readings again",
+                "sent again"
+              ],
+              "direction",
+              "on the way back"
+            ],
+            "forbids": [
+              "nurses' station compares",
+              "corrects the error"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-echo-printer",
+          "prompt": "A laptop sends $0100\\,1110$ to a printer, using an echo check. The printer receives $0100\\,1110$, but the copy reaches the laptop as $0100\\,1010$. What happens next?",
+          "hint": "Decide which device does the comparing, and what that device can see.",
+          "options": [
+            {
+              "text": "the laptop finds a mismatch and sends the data again",
+              "correct": true
+            },
+            {
+              "text": "the printer finds a mismatch and asks for the data again",
+              "correct": false
+            },
+            {
+              "text": "the laptop finds no error, as the printer received it correctly",
+              "correct": false
+            },
+            {
+              "text": "the laptop flips the changed bit back and carries on",
+              "correct": false
+            }
+          ],
+          "explain": "The laptop compares the copy with what it sent, sees a difference and sends the data again, though the printer's data was correct. The printer compares nothing in an echo check. The laptop can't know the printer's data was right, and it can't tell which copy is wrong, so nothing is flipped back.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the laptop finds a mismatch and sends the data again"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parity check: a parity bit (0 or 1) makes the number of 1s in each byte match the agreed odd or even parity; the receiver counts the 1s, and a byte with the wrong parity has an error. If two bits (or any even number of bits) in one byte change, it misses the error."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Parity block check: each byte has a parity bit and a parity byte gives the parity of each column; if one bit has changed, the failing byte and failing column cross at that bit, so it can be located and corrected."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Checksum: a value is calculated from the data with an algorithm and sent with it; the receiver recalculates it with the same algorithm and compares; different values mean an error, and the data is sent again."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Echo check: the receiver sends a copy of the data back; the sender compares it with the original; a difference means an error and the data is sent again, but the error may have happened on the way back."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "During transmission, interference can distort the signal and cause data loss, data gain or data change, so data is checked and faulty data is sent again."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing the number of 1s as the parity bit. The parity bit is a single 0 or 1.",
+    "Using even parity when the question says odd, or the other way round. Read which parity is agreed before you count.",
+    "Giving a [[check-digit|check digit]] for errors after transmission. A check digit checks data on entry ({{lesson:2.2.2}}).",
+    "Saying the receiver compares in an echo check. The receiver only sends a copy back; the sender compares.",
+    "Saying a parity check, checksum or echo check corrects the error. They only detect it, and the data is sent again. A parity block check is the exception: it locates one wrong bit so it can be flipped back."
+  ],
+  "examTips": [
+    "\"Describe\" a checksum or an echo check (Paper 1): one step per sentence, in order. Say who calculates or sends what, who compares, and that the data is sent again if they differ.",
+    "\"Give\" or \"Complete\" parity bits (Paper 1): one 0 or 1 per byte, making the total number of 1s odd or even as the question states.",
+    "\"Identify\" the faulty byte and \"Explain\" (Paper 1): state its number of 1s and why that breaks the agreed parity. For a parity block, name the byte and the column that fail.",
+    "\"Give\" other error detection methods (Paper 1): name ones the question hasn't already given. A check digit doesn't count here: it checks data as it is typed or scanned in."
+  ],
+  "readingMinutes": 26
+}
