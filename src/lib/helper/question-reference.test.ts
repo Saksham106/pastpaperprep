@@ -81,6 +81,12 @@ describe("the question on screen", () => {
     expect(pointsAtOpenQuestion("would this get the mark?")).toBe(true);
     expect(pointsAtOpenQuestion("what about part b?")).toBe(true);
     expect(pointsAtOpenQuestion("explain the photoelectric effect")).toBe(false);
+    for (const text of ["what does the graph show us", "explain the graph please", "Explain", "explain.", "I don't get it", "i dont understand this", "how do i solve this", "how to send u qt", "how do I send you the question"]) {
+      expect(pointsAtOpenQuestion(text), text).toBe(true);
+    }
+    for (const text of ["explain moles", "help with my exam timetable", "what does albedo mean", "draw a graph of y = x^2"]) {
+      expect(pointsAtOpenQuestion(text), text).toBe(false);
+    }
     expect(pointsAtOpenQuestion("how much does a plan cost?")).toBe(false);
   });
 
