@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { loadBrowserSupabase } from "@/lib/supabase/browser-lazy";
-import { setSessionHint } from "@/lib/supabase/auth-cookie";
+import { documentHasSupabaseAuthCookie, setSessionHint, subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
 
 export function SessionAwareSiteHeader({ pastPapers = false, paperBoards = [], notes = false }: { pastPapers?: boolean; paperBoards?: readonly string[]; notes?: boolean }) {
-  const [authenticated, setAuthenticated] = useState(false);
+  // Right after hydration the session cookie decides the header, so a signed-in student never sees (and taps) "Log in"
+  // while the auth client is still loading (ux-review 2026-12-10: 23 signed-in sessions a week went through /login that
+  // way). The server render and hydration stay signed out; the auth client's answer then confirms or corrects it.
+  const cookieSession = useSyncExternalStore(subscribeToSessionChanges, () => documentHasSupabaseAuthCookie(document.cookie), () => false);
+  const [confirmed, setAuthenticated] = useState<boolean | null>(null);
+  const authenticated = confirmed ?? cookieSession;
 
   useEffect(() => {
     let active = true;
