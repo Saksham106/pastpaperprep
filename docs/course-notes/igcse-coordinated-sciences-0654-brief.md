@@ -9,7 +9,7 @@ This brief covers one lesson per leaf section of Cambridge IGCSE Co-ordinated Sc
 **Read first (once per run, not once per item):**
 - `docs/course-notes/aa-style-guide.md` §2–4, §9, §13, §16 and §19 (voice, lesson shape, blocks, glossary, mistakes, figures, the "don't" list), and §6–7 for the example and check block format only: their counts (examples per section, calculator and Paper 2 examples) are IB rules; this brief's counts win. Skip §1, §5, §8, §10–12, §14–15, §17–18.
 - **Your science's conventions:** `R/conventions/biology.md`, `chemistry.md` or `physics.md` (notation, data and accuracy, answers, and the classic-error list, extracted from the reviewed single-science brief); PS lessons read `R/conventions/practical.md`. Don't read the full single-science briefs.
-- **`docs/course-notes/review-errata.md` rules 1 and 25–79** (2–24 are IB, maths or gate-internal rules). Build to them from the start; the verifier checks every rule that applies. The ones that bite IGCSE courses most: 1 and 32 (standalone lines keep their conditions), 25 and 27 (tier on standalone lines and recalled values), 44, 45–67 (practice quality).
+- **`docs/course-notes/review-errata.md` rules 1, 25–72 and 77–94** (2–24 are IB, maths or gate-internal rules). Build to them from the start; the verifier checks every rule that applies. The ones that bite IGCSE courses most: 1 and 32 (standalone lines keep their conditions), 25 and 27 (tier on standalone lines and recalled values), 44, 45–67 (practice quality).
 
 ## Inputs
 
@@ -127,7 +127,7 @@ JUDGEMENT CALLS: <scope and tier choices, source-lesson errors found, anything u
 
 ## Verifier
 
-Read the lesson blind, against the pack, `review-errata.md` (1, 25–79), this brief and `R/conventions/<science>.md` (its Verifier section's accuracy checks and **classic-error list** apply in full). Work out every answer yourself.
+Read the lesson blind, against the pack, `review-errata.md` (1, 25–72, 77–94), this brief and `R/conventions/<science>.md` (its Verifier section's accuracy checks and **classic-error list** apply in full). Work out every answer yourself.
 
 1. **Accuracy.** Every statement, step, answer, option, equation, unit, figure label and explanation is correct science at IGCSE level. Each `verify.truth` is computed from the question's data and matches the question text exactly.
 2. **General statements.** For every definition, rule, process description, test result, cheat-sheet fact, takeaway and exam tip, look for a counterexample or an unstated condition (errata 1). Use the source brief's classic-error list for your science.
