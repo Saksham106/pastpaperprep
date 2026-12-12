@@ -4,7 +4,7 @@ import { useState, useTransition, type CSSProperties, type ReactNode } from "rea
 import { useRouter } from "next/navigation";
 import {
   ArrowCounterClockwise, ArrowSquareOut, CaretDown, ChatCircleDots, Check, Copy, CrownSimple, Gift, GraduationCap,
-  Medal, PencilSimple, RedditLogo, TiktokLogo, UsersThree,
+  Lightbulb, Medal, PencilSimple, RedditLogo, TiktokLogo, UsersThree,
 } from "@phosphor-icons/react/dist/ssr";
 import {
   AMBASSADOR_FRIEND_DISCOUNT, AMBASSADOR_LEVELS, AMBASSADOR_LIMITS, AMBASSADOR_MONTHLY_MINIMUM, AMBASSADOR_POINTS, EVENT_LABELS,
@@ -106,6 +106,10 @@ export function AmbassadorHub({ hub, subjects }: { hub: Hub; subjects: string[] 
 
       <div className={s.grid}>
         <div className={s.missions}>
+          <div className={s.missionsHead}>
+            <h2 className={s.subhead}>Ways to earn</h2>
+            <p>Just ideas. Anything that spreads the word counts.</p>
+          </div>
           <Mission id="friends" icon={<UsersThree weight="bold" />} tone="friends" title="Bring friends"
             hint="Share your link with classmates" points={`Up to +${P.friendBought}`}>
             <FriendsMission hub={hub} tips={items("friends")} />
@@ -121,6 +125,10 @@ export function AmbassadorHub({ hub, subjects }: { hub: Hub; subjects: string[] 
           <Mission id="feedback" icon={<ChatCircleDots weight="bold" />} tone="feedback" title="Feedback"
             hint="Tell us what to fix or build" points={`Up to +${P.ideaShipped}`}>
             <FeedbackMission tips={items("feedback")} />
+          </Mission>
+          <Mission id="own" icon={<Lightbulb weight="bold" />} tone="own" title="Your own idea"
+            hint="Anything else that gets the word out" points="Bonus">
+            <OwnIdeaMission />
           </Mission>
         </div>
 
@@ -526,6 +534,28 @@ function FeedbackMission({ tips }: { tips: HubItem[] }) {
   );
 }
 
+/** The missions are examples: anything else that spreads the word, described in a line, earns a bonus. */
+function OwnIdeaMission() {
+  const [note, setNote] = useState("");
+  const [link, setLink] = useState("");
+  const { pending, result, run } = useHubAction();
+  return (
+    <>
+      <p className={s.goal}>The missions above are just examples. Got another idea? Go for it, then tell us what you did and we’ll reward it.</p>
+      <form className={s.feedback} onSubmit={(event) => { event.preventDefault(); run(() => sendAmbassadorClaim({ activity: "other", note, link }), (next) => { if (next.ok) { setNote(""); setLink(""); } }); }}>
+        <label className={s.srOnly} htmlFor="hub-own">What you did</label>
+        <textarea id="hub-own" rows={3} maxLength={500} required placeholder="What did you do? e.g. put up posters in the library" value={note} onChange={(event) => setNote(event.target.value)} />
+        <div className={s.inline}>
+          <label className={s.srOnly} htmlFor="hub-own-link">Link (optional)</label>
+          <input id="hub-own-link" type="url" inputMode="url" placeholder="Link or photo (optional)" value={link} onChange={(event) => setLink(event.target.value)} />
+          <button type="submit" className="button primary" disabled={pending || !note.trim()}>Send</button>
+        </div>
+        {result ? <p className={result.ok ? s.okText : s.error} role="status">{result.message}</p> : null}
+      </form>
+    </>
+  );
+}
+
 /* ---------------- side column ---------------- */
 
 function LinkCard({ hub }: { hub: Hub }) {
@@ -600,7 +630,7 @@ function RecentPoints({ hub }: { hub: Hub }) {
   );
 }
 
-const POINT_ROWS: [string, number][] = [
+const POINT_ROWS: [string, number | string][] = [
   ["Friend practises 10 questions", P.friendPractised],
   ["Friend buys a plan", P.friendBought],
   [`Reddit reply (${AMBASSADOR_LIMITS.redditRepliesPerMonth} a month)`, P.redditReply],
@@ -610,6 +640,7 @@ const POINT_ROWS: [string, number][] = [
   ["Idea we ship", P.ideaShipped],
   ["Teacher signs up", P.teacherCall],
   ["School partnership", P.schoolPartnership],
+  ["Your own idea", "Bonus"],
 ];
 
 function PointsTable() {

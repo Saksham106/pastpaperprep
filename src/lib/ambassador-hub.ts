@@ -53,7 +53,7 @@ export function subjectPicksEarned(level: AmbassadorLevelId): number {
 }
 
 export type AmbassadorSection = "friends" | "social" | "school" | "feedback";
-export type AmbassadorActivity = "reddit_reply" | "reddit_post" | "social_post" | "feedback" | "teacher_intro" | "school_partnership" | "subject_pick";
+export type AmbassadorActivity = "reddit_reply" | "reddit_post" | "social_post" | "feedback" | "teacher_intro" | "school_partnership" | "subject_pick" | "other";
 export type ClaimStatus = "pending" | "approved" | "declined";
 
 /** What each thing is worth. The hub shows these; the team awards ledger points to match. */
@@ -96,7 +96,7 @@ const str = (value: unknown) => (typeof value === "string" ? value : null);
 const num = (value: unknown) => (typeof value === "number" && Number.isFinite(value) ? value : typeof value === "string" && /^-?\d+$/.test(value) ? Number(value) : 0);
 const ITEM_SECTIONS = new Set(["friends", "reddit", "social", "school", "feedback"]);
 const ITEM_KINDS = new Set(["thread", "post_idea", "tip", "community"]);
-const ACTIVITIES = new Set<AmbassadorActivity>(["reddit_reply", "reddit_post", "social_post", "feedback", "teacher_intro", "school_partnership", "subject_pick"]);
+const ACTIVITIES = new Set<AmbassadorActivity>(["reddit_reply", "reddit_post", "social_post", "feedback", "teacher_intro", "school_partnership", "subject_pick", "other"]);
 const STATUSES = new Set<ClaimStatus>(["pending", "approved", "declined"]);
 const safeUrl = (value: unknown) => { const url = str(value); return url && /^https:\/\//.test(url) ? url : null; };
 
@@ -141,7 +141,7 @@ export const EVENT_LABELS: Record<string, string> = {
   teacher_call: "Teacher signed up",
   school_partnership: "School partnership",
   check_in: "Monthly check-in",
-  bonus: "Bonus",
+  bonus: "Bonus for your idea",
   correction: "Correction",
 };
 
@@ -172,6 +172,7 @@ export const CLAIM_MESSAGES: Record<string, string> = {
   too_many: "You have a lot waiting for review. We'll catch up soon.",
   invalid: "Check the link starts with https:// and try again.",
   link_needed: "Paste the link to your post.",
+  note_needed: "Tell us what you did.",
   not_ambassador: "Only ambassadors can log activities.",
 };
 

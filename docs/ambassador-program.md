@@ -134,6 +134,7 @@ Levels are cumulative: Starter (0, one free subject), Bronze (10, +1 subject), S
 | Feedback we act on / idea we ship | 2 / 5 | Claim, reviewed |
 | Teacher who signs up (we give them a free account for their subjects) | 10 | Claim, reviewed |
 | School partnership signed | 100 | Ledger row |
+| Your own idea (anything else that spreads the word; migration `20261211100000`) | You decide; recorded as `bonus` | Claim, reviewed |
 | Monthly check-in | 1 | Ledger row |
 
 Referral counts are **counts only** (signed up, practising, bought). Nothing in the hub names a referred friend.

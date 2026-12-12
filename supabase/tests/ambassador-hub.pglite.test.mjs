@@ -28,6 +28,7 @@ async function setup() {
   `);
   await db.exec(await readFile(new URL('../migrations/20261201000000_ambassador_applications.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../migrations/20261211000000_ambassador_hub.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../migrations/20261211100000_ambassador_other_claims.sql', import.meta.url), 'utf8'));
   await db.exec(`
     insert into public.ambassador_applications (user_id, full_name, school, country, board, year_group, final_exams_year, pitch, guardian_ok, status, reviewed_at)
     values ('${amb}', 'Maya Example', 'Example School', 'India', 'a_level', 'Y12', 2028, 'I run the maths club at my school.', true, 'accepted', now()),
@@ -134,6 +135,23 @@ test('claims: ambassadors send and withdraw; the team approves into the ledger',
     assert.equal(h.points_month, 101);
     assert.equal(h.claims[0].status, 'approved');
     assert.equal(await one(db, 'select public.withdraw_ambassador_claim($1)', [again]), false, 'reviewed claims stay');
+  } finally { await db.close(); }
+});
+
+test('own-idea claims need a description and pay out as a bonus', async () => {
+  const db = await setup();
+  try {
+    await as(db, 'authenticated', amb);
+    assert.equal(await one(db, "select public.submit_ambassador_claim('other', null, null, null)"), 'invalid');
+    assert.equal(await one(db, "select public.submit_ambassador_claim('other', null, 'https://example.com/poster', 'Put up posters in the library')"), 'sent');
+    assert.equal(await one(db, "select public.submit_ambassador_claim('other', null, null, 'Talked about it in assembly')"), 'sent', 'several ideas can wait at once');
+    const [latest] = (await hub(db)).claims;
+    assert.equal(latest.activity, 'other');
+    await db.exec('reset role');
+    assert.equal(await one(db, 'select public.review_ambassador_claim($1, true, 5)', [latest.id]), 'approved');
+    assert.equal(await one(db, 'select activity from public.ambassador_points where claim_id = $1', [latest.id]), 'bonus');
+    await as(db, 'authenticated', amb);
+    assert.equal((await hub(db)).points_total, 5);
   } finally { await db.close(); }
 });
 

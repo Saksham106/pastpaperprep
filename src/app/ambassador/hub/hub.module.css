@@ -7,6 +7,7 @@
   --tone-social: #d4461a; --tone-social-soft: #fde8df;
   --tone-school: var(--gold); --tone-school-soft: var(--gold-soft);
   --tone-feedback: var(--success); --tone-feedback-soft: var(--success-soft);
+  --tone-own: #7a4cc2; --tone-own-soft: #efe7fb;
   width: min(1080px, 100%); margin: 0 auto; padding: 36px 32px 72px;
 }
 :global(:root[data-theme="dark"]) .page {
@@ -14,6 +15,7 @@
   --silver: #b9c0cd; --silver-soft: #2a2d33;
   --gold: #e7c45c; --gold-soft: #3a3118;
   --tone-social: #ff9a72; --tone-social-soft: #3d2419;
+  --tone-own: #c4a5f5; --tone-own-soft: #2f2640;
 }
 
 .eyebrow { margin: 0; color: var(--muted); font: 500 .72rem/1.4 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
@@ -85,6 +87,10 @@
 .mission[data-tone="social"] { --tone: var(--tone-social); --tone-soft: var(--tone-social-soft); }
 .mission[data-tone="school"] { --tone: var(--tone-school); --tone-soft: var(--tone-school-soft); }
 .mission[data-tone="feedback"] { --tone: var(--tone-feedback); --tone-soft: var(--tone-feedback-soft); }
+.mission[data-tone="own"] { --tone: var(--tone-own); --tone-soft: var(--tone-own-soft); }
+.missionsHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.missionsHead .subhead { margin: 0; }
+.missionsHead p { margin: 0; color: var(--muted); font-size: .86rem; }
 .missionRow { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 20px; cursor: pointer; list-style: none; }
 .missionRow::-webkit-details-marker { display: none; }
 .missionRow:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }

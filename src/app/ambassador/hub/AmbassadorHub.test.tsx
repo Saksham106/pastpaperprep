@@ -165,6 +165,18 @@ describe("AmbassadorHub", () => {
     expect(writeText).toHaveBeenCalledWith("Try this: my link");
   });
 
+  it("missions are just ideas: an own idea is sent with what they did", async () => {
+    const user = userEvent.setup();
+    sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    expect(screen.getByText(/Anything that spreads the word counts/)).toBeInTheDocument();
+    await user.click(screen.getByText("Your own idea", { selector: "b" }));
+    const own = screen.getByText("Your own idea", { selector: "b" }).closest("details")!;
+    await user.type(within(own).getByLabelText("What you did"), "Posters in the library");
+    await user.click(within(own).getByRole("button", { name: "Send" }));
+    expect(sendAmbassadorClaim).toHaveBeenCalledWith({ activity: "other", note: "Posters in the library", link: "" });
+  });
+
   it("claims a short code", async () => {
     const user = userEvent.setup();
     saveAmbassadorCode.mockResolvedValue({ ok: true, message: "Saved.", code: "samx" });

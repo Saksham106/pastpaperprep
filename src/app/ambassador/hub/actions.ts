@@ -8,7 +8,7 @@ export type HubActionResult = { ok: boolean; message: string };
 
 const SIGNED_OUT: HubActionResult = { ok: false, message: "Your session has ended. Sign in again." };
 const FAILED: HubActionResult = { ok: false, message: "That didn't go through. Try again." };
-const ACTIVITIES: readonly AmbassadorActivity[] = ["reddit_reply", "reddit_post", "social_post", "feedback", "teacher_intro", "school_partnership", "subject_pick"];
+const ACTIVITIES: readonly AmbassadorActivity[] = ["reddit_reply", "reddit_post", "social_post", "feedback", "teacher_intro", "school_partnership", "subject_pick", "other"];
 
 async function signedIn() {
   const supabase = await createClient();
@@ -21,6 +21,7 @@ export async function sendAmbassadorClaim(input: { activity: string; itemId?: st
   if (!ACTIVITIES.includes(input.activity as AmbassadorActivity)) return { ok: false, message: CLAIM_MESSAGES.invalid };
   const link = input.link?.trim() || null;
   if (!link && LINKED_ACTIVITIES.includes(input.activity as AmbassadorActivity)) return { ok: false, message: CLAIM_MESSAGES.link_needed };
+  if (input.activity === "other" && !input.note?.trim()) return { ok: false, message: CLAIM_MESSAGES.note_needed };
   const supabase = await signedIn();
   if (!supabase) return SIGNED_OUT;
   const { data, error } = await supabase.rpc("submit_ambassador_claim", {
