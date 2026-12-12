@@ -300,11 +300,22 @@ describe("QuestionExplorer", () => {
     });
     expect(new Set(signerBody.requests.map((request) => request.questionId))).toEqual(new Set(renderedAssetIds));
 
-    const expectedReturnPath = `${window.location.pathname}${window.location.search}`;
-    const signup = screen.getByRole("link", { name: "Create free account" });
-    const signin = screen.getByRole("link", { name: "Sign in" });
-    expect(new URL(signup.getAttribute("href")!, "https://pastpaperprep.com").searchParams.get("next")).toBe(expectedReturnPath);
-    expect(new URL(signin.getAttribute("href")!, "https://pastpaperprep.com").searchParams.get("next")).toBe(expectedReturnPath);
+    // The gate's links (the in-list account card has its own) return to the next free question, keeping the filters.
+    const gate = container.querySelector<HTMLElement>(".free-question-gate-copy")!;
+    const signup = within(gate).getByRole("link", { name: "Create free account" });
+    const signin = within(gate).getByRole("link", { name: "Sign in" });
+    const listedIds = [...container.querySelectorAll("article[data-question-id]")].map((node) => node.getAttribute("data-question-id"));
+    const signupNext = new URL(signup.getAttribute("href")!, "https://pastpaperprep.com").searchParams.get("next")!;
+    expect(new URL(signin.getAttribute("href")!, "https://pastpaperprep.com").searchParams.get("next")).toBe(signupNext);
+    const returned = new URL(signupNext, "https://pastpaperprep.com");
+    expect(returned.pathname).toBe(window.location.pathname);
+    const focus = returned.searchParams.get("focus")!;
+    expect(listedIds).not.toContain(focus);
+    expect(questions.map((question) => question.id)).toContain(focus);
+    const expected = new URLSearchParams(window.location.search);
+    expected.set("free", "1");
+    expected.set("focus", focus);
+    expect(returned.search).toBe(`?${expected}`);
   });
 
   it("asks signed-out visitors to sign in when they save a question or open saved questions", async () => {

@@ -1,10 +1,10 @@
 // Which in-feed cards a free reader sees, and in what order. Pure, so the rotation is tested apart from the page.
 import type { UpgradePlacement } from "@/lib/upgrade-copy";
 
-export type FeedCardKind = "sale" | "depth" | "new_papers" | "teaser" | "pdf" | "timeline" | "notes" | "pepper";
+export type FeedCardKind = "sale" | "depth" | "new_papers" | "teaser" | "pdf" | "timeline" | "notes" | "pepper" | "signup";
 
-/** Each card reports views and clicks under its own placement. */
-export const FEED_CARD_PLACEMENT: Record<FeedCardKind, UpgradePlacement> = {
+/** Each upgrade or value card reports views and clicks under its own placement (the signup card reports signup_prompt_*). */
+export const FEED_CARD_PLACEMENT: Record<Exclude<FeedCardKind, "signup">, UpgradePlacement> = {
   sale: "feed_sale", depth: "feed_depth", new_papers: "feed_new_papers", teaser: "feed_teaser",
   pdf: "feed_pdf", timeline: "feed_timeline", notes: "feed_notes", pepper: "feed_pepper",
 };
@@ -29,6 +29,21 @@ export function feedCardOrder(available: Partial<Record<FeedCardKind, boolean>>,
     else { order.push(value.shift()!); run = 0; }
   }
   return order;
+}
+
+/**
+ * Guests (no account) also get the free-account card: second in the order, then after every two other cards, so a
+ * guest sees it before the 20-question gate without it crowding out the plan cards. Never for signed-in readers.
+ */
+export function withSignupCards(order: readonly FeedCardKind[]): FeedCardKind[] {
+  if (!order.length) return ["signup"];
+  const withSignup: FeedCardKind[] = [order[0]];
+  order.slice(1).forEach((kind, index) => {
+    if (index % 2 === 0) withSignup.push("signup");
+    withSignup.push(kind);
+  });
+  if (order.length === 1) withSignup.push("signup");
+  return withSignup;
 }
 
 /** The card for feed slot `slot` (0, 1, 2 …) and which round of the order it is in, cycling when a long list outlasts it. */
