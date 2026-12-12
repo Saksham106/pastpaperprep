@@ -248,6 +248,16 @@ test('validate.mjs infers the expected bank and question from a file\'s location
  assert.match(run().stdout,/bank ib-hl != ib-physics-hl/);
  writeFileSync(join(dir,id+'.json'),JSON.stringify({...doc,bank:'ib-physics-hl'}));
  assert.match(run().stdout,/"failed":0/);
+ // CBSE and A Level folders are checked the same way (a mismatched bank or question used to exit 0).
+ for (const [bank,qid] of [['cbse-12-chemistry','cbse12c-2023-m-121-q32'],['a-level-maths-9709','9709-2024-s-p1-v1-q1']]) {
+  const d=join(root,bank);mkdirSync(d);
+  const f=join(d,qid+'.json');
+  const v=(file)=>spawnSync(process.execPath,[join(import.meta.dirname,'validate.mjs'),file],{encoding:'utf8'}).stdout;
+  writeFileSync(f,JSON.stringify({...doc,bank:'cbse-12-physics',questionId:qid}));
+  assert.match(v(f),new RegExp(`bank cbse-12-physics != ${bank}`));
+  writeFileSync(f,JSON.stringify({...doc,bank,questionId:'other-question'}));
+  assert.match(v(f),new RegExp(`questionId other-question != ${qid}`));
+ }
 });
 test('next.mjs plans near-shippable work first and stays within the agent budget', async () => {
  const { planJobs } = await import('./next.mjs');

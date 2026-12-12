@@ -143,7 +143,7 @@ function main() {
       const parts = file.split("/");
       const name = parts.at(-1) ?? "";
       const dir = parts.at(-2) ?? "";
-      const bankDir = /^(ib|igcse)[a-z0-9-]*$/.test(dir);
+      const bankDir = /^(ib|igcse|a-level|cbse)[a-z0-9-]*$/.test(dir);
       return { file, expected: bankDir && name.endsWith(".json") ? { bank: dir, questionId: name.slice(0, -5) } : {} };
     });
   }
