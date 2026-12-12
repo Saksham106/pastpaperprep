@@ -453,7 +453,7 @@ describe("POST /api/stripe/webhook", () => {
     expect(response.status).toBe(200);
     expect(rpc).toHaveBeenCalledWith("apply_stripe_subscription_event", expect.objectContaining({
       p_status: "active",
-      p_expires_at: new Date((1_799_000_000 + 14 * 24 * 60 * 60) * 1000).toISOString(),
+      p_expires_at: new Date((1_799_000_000 + 7 * 24 * 60 * 60) * 1000).toISOString(),
     }));
   });
 
