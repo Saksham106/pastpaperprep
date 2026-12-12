@@ -243,6 +243,30 @@ describe("explanation rendering", () => {
     expect(parseExplanation({ ...withdrawn, parts: [{ ...withdrawn.parts[0], withdrawn: false }] }, doc.bank, doc.questionId)).toBeNull();
   });
 
+  it("accepts CBSE value-point codes and an internal-choice OR part that adds nothing to the total", () => {
+    const cbse = { schemaVersion: 1, bank: "cbse-12-physics", questionId: "q", totalMarks: 3, parts: [
+      { label: "a", marks: 1, approach: "x", steps: [{ text: "x", marks: ["½"] }, { text: "y", marks: ["½"] }], answer: "x" },
+      { label: "c", marks: 2, approach: "x", steps: [{ text: "x", marks: ["1½"] }, { text: "y", marks: ["½"] }], answer: "x" },
+      { label: "c", marks: 2, or: true, approach: "x", steps: [{ text: "x", marks: ["2"] }], answer: "x" },
+    ] };
+    expect(parseExplanation(cbse, "cbse-12-physics", "q")).not.toBeNull();
+    // The alternative must follow its part, carry the same marks, and cannot stand alone.
+    expect(parseExplanation({ ...cbse, parts: [cbse.parts[0], cbse.parts[2]] }, "cbse-12-physics", "q")).toBeNull();
+    expect(parseExplanation({ ...cbse, parts: [...cbse.parts.slice(0, 2), { ...cbse.parts[2], marks: 1 }] }, "cbse-12-physics", "q")).toBeNull();
+    // Without the OR flag a repeated label is still a duplicate, and its marks would break the total.
+    expect(parseExplanation({ ...cbse, parts: [...cbse.parts.slice(0, 2), { ...cbse.parts[2], or: undefined }] }, "cbse-12-physics", "q")).toBeNull();
+  });
+
+  it("accepts half-mark part totals but keeps the question total whole", () => {
+    const half = { schemaVersion: 1, bank: "cbse-12-biology", questionId: "q", totalMarks: 2, parts: [
+      { label: "i", marks: 0.5, approach: "x", steps: [{ text: "x", marks: ["½"] }], answer: "x" },
+      { label: "ii", marks: 1.5, approach: "x", steps: [{ text: "x", marks: ["1½"] }], answer: "x" },
+    ] };
+    expect(parseExplanation(half, "cbse-12-biology", "q")).not.toBeNull();
+    expect(parseExplanation({ ...half, totalMarks: 2.5, parts: [...half.parts, { ...half.parts[0], label: "iii" }] }, "cbse-12-biology", "q")).toBeNull();
+    expect(parseExplanation({ ...half, parts: [{ ...half.parts[0], marks: 0.25 }, half.parts[1]] }, "cbse-12-biology", "q")).toBeNull();
+  });
+
   it("formats part labels like the paper", () => {
     expect(formatPartLabel("a")).toBe("(a)");
     expect(formatPartLabel("b(iii)")).toBe("(b)(iii)");

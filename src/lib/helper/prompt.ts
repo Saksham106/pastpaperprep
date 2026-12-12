@@ -30,7 +30,8 @@ function explanationText(explanation: Explanation): string {
   const lines = [`Worked solution (PastPaperPrep, checked against the mark scheme; total ${explanation.totalMarks} marks):`];
   for (const part of explanation.parts) {
     if (part.withdrawn) continue;
-    lines.push(`\nPart ${part.label || "(whole question)"} [${part.marks} marks]`, `Approach: ${part.approach}`);
+    const name = part.label || "(whole question)";
+    lines.push(`\n${part.or ? `OR alternative to part ${name} (the student answers one of them)` : `Part ${name}`} [${part.marks} marks]`, `Approach: ${part.approach}`);
     part.steps.forEach((step, index) => {
       const extras = [step.math ? `$$${step.math}$$` : "", step.code ? `Code:\n${step.code}` : ""].filter(Boolean).join("\n");
       lines.push(`${index + 1}. ${step.text}${extras ? `\n${extras}` : ""}${step.marks.length ? ` [${step.marks.join(", ")}]` : ""}`);

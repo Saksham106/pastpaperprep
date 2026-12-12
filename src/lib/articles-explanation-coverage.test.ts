@@ -29,10 +29,7 @@ export const PARTIAL_EXPLANATION_BANKS: Readonly<Record<string, string>> = {
   // The six CBSE banks launch without explanations (2026-11-28, same launch-first rule); explanations come after launch.
   "cbse-10-maths": "CBSE Class 10 Maths launches without explanations (2026-11-28).",
   "cbse-10-science": "CBSE Class 10 Science launches without explanations (2026-11-28).",
-  "cbse-12-physics": "CBSE Class 12 Physics launches without explanations (2026-11-28).",
-  "cbse-12-chemistry": "CBSE Class 12 Chemistry launches without explanations (2026-11-28).",
   "cbse-12-maths": "CBSE Class 12 Maths launches without explanations (2026-11-28).",
-  "cbse-12-biology": "CBSE Class 12 Biology launches without explanations (2026-11-28).",
   // Wave 2 (2026-11-29), the same launch-first rule.
   "cbse-12-economics": "CBSE Class 12 Economics launches without explanations (2026-11-29).",
   "cbse-12-accountancy": "CBSE Class 12 Accountancy launches without explanations (2026-11-29).",
