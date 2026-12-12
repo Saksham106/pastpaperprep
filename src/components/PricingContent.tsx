@@ -28,7 +28,9 @@ import { QualificationTabs } from "@/components/QualificationTabs";
 import { PricingBankFocus, secondSubjectOptions } from "@/components/PricingBankFocus";
 import { TestimonialGrid } from "@/components/Testimonial";
 import { PRICING_TESTIMONIALS } from "@/lib/testimonials";
-import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleLiveInBrowser, annualSaleTierForBankCount, formatSaleCents } from "@/lib/annual-sale";
+import { ANNUAL_SALE, ANNUAL_SALE_MAX_PERCENT, annualSaleCents, annualSaleLiveInBrowser, annualSaleTierForBankCount, formatSaleCents } from "@/lib/annual-sale";
+import { AMBASSADOR_FRIEND_DISCOUNT } from "@/lib/ambassador-hub";
+import { friendOfferText, type FriendOffer } from "@/lib/friend-offer";
 import { AnnualSaleHeadline, AnnualSalePrice } from "@/components/AnnualSalePrice";
 import { MobilePlanBar } from "@/components/MobilePlanBar";
 import { PlanEngraving } from "@/components/PlanEngraving";
@@ -77,15 +79,27 @@ function formatCents(cents: number | null): string {
   return cents === null ? formatPrice(0) : formatPrice(cents);
 }
 
+/** Monthly plans for an ambassador's friend: struck monthly price and the discounted first month. */
+function FriendMonthlyHeadline({ monthlyCents, percentOff, live }: { monthlyCents: number; percentOff: number; live?: boolean }) {
+  return <>
+    <p className="plan-sale-tag">{percentOff}% off</p>
+    <div className="plan-price plan-price-sale">
+      <s className="plan-price-was" aria-label={`was ${formatSaleCents(monthlyCents)}`}>{formatSaleCents(monthlyCents)}</s>
+      <strong aria-live={live ? "polite" : undefined}><PriceFigure value={formatSaleCents(annualSaleCents(monthlyCents, percentOff))} /></strong><span>first month</span>
+    </div>
+  </>;
+}
+
 function BankTable({ banks }: { banks: readonly Bank[] }) {
   return <div className="pricing-bank-table-wrap"><table className="pricing-bank-table" aria-label="Question bank coverage"><thead><tr><th scope="col">Question bank</th><th scope="col">Questions</th><th scope="col">Papers</th><th scope="col">Coverage</th><th scope="col"><span className="sr-only">Preview</span></th></tr></thead><tbody>{banks.map((bank) => { const tone = courseToneForBank(bank); const free = hasFreeTier(bank.slug); return <tr className={`course-tone-${tone}`} data-pricing-bank={bank.slug} data-has-free-tier={free ? "true" : undefined} key={bank.slug}><th scope="row"><div className="pricing-bank-name"><CourseIcon tone={tone} /><div><span>{bank.qualification}</span><strong>{bank.shortName}</strong></div></div></th><td data-label="Questions">{bank.questionCount.toLocaleString("en-US")}</td><td data-label="Papers">{bank.paperCount}</td><td data-label="Coverage">{bank.years}</td><td className="pricing-bank-preview">{free ? <Link href={bankEntryHref(bank.slug)} aria-label={`Preview ${bank.shortName}`}>Preview</Link> : <span className="pricing-bank-no-preview" aria-hidden="true">-</span>}</td></tr>; })}</tbody></table></div>;
 }
 
-export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames = [], currentPlanProductIds = [], complimentaryAccess = false, manualAccess = false, previewOnly = false, previewStacked = false, addOnIntent = false, ownedBankIds = [], initialInterval = "monthly", initialPassSelected = false, initialPassSessionId, initialPassTier, examPassUntil = null, examPassBankIds, initialProductId, initialBankIds, availableBanks = getCatalogRuntimeBanks(), source, checkoutStatus, updated, staticFallback = false, parentPay = false }: { authenticated: boolean; hasPaidAccess: boolean; currentPlanNames?: string[]; currentPlanProductIds?: readonly ProductId[]; complimentaryAccess?: boolean; manualAccess?: boolean; previewOnly?: boolean; previewStacked?: boolean; addOnIntent?: boolean; ownedBankIds?: readonly BankSlug[]; initialInterval?: BillingInterval; initialPassSelected?: boolean; initialPassSessionId?: string; initialPassTier?: "all"; examPassUntil?: string | null; /** Banks in a current bank-by-bank exam pass: enables "Add to your pass". */ examPassBankIds?: readonly BankSlug[]; initialProductId?: ProductId; initialBankIds?: readonly BankSlug[]; availableBanks?: readonly Bank[]; source?: UpgradePlacement; checkoutStatus?: "cancelled"; updated?: { date: string; label: string }; /** The CDN's signed-out HTML, replaced in the browser before it is interactive. */ staticFallback?: boolean; /** Show "Ask a parent to pay" under each card (first purchases only). */ parentPay?: boolean }) {
+export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames = [], currentPlanProductIds = [], complimentaryAccess = false, manualAccess = false, previewOnly = false, previewStacked = false, addOnIntent = false, ownedBankIds = [], initialInterval = "monthly", initialPassSelected = false, initialPassSessionId, initialPassTier, examPassUntil = null, examPassBankIds, initialProductId, initialBankIds, availableBanks = getCatalogRuntimeBanks(), source, checkoutStatus, updated, staticFallback = false, parentPay = false, friendDiscount }: { authenticated: boolean; hasPaidAccess: boolean; currentPlanNames?: string[]; currentPlanProductIds?: readonly ProductId[]; complimentaryAccess?: boolean; manualAccess?: boolean; previewOnly?: boolean; previewStacked?: boolean; addOnIntent?: boolean; ownedBankIds?: readonly BankSlug[]; initialInterval?: BillingInterval; initialPassSelected?: boolean; initialPassSessionId?: string; initialPassTier?: "all"; examPassUntil?: string | null; /** Banks in a current bank-by-bank exam pass: enables "Add to your pass". */ examPassBankIds?: readonly BankSlug[]; initialProductId?: ProductId; initialBankIds?: readonly BankSlug[]; availableBanks?: readonly Bank[]; source?: UpgradePlacement; checkoutStatus?: "cancelled"; updated?: { date: string; label: string }; /** The CDN's signed-out HTML, replaced in the browser before it is interactive. */ staticFallback?: boolean; /** Show "Ask a parent to pay" under each card (first purchases only). */ parentPay?: boolean; /** An ambassador's friend: the first-payment discount checkout applies (display only). */ friendDiscount?: FriendOffer }) {
   const [interval, setInterval] = useState<BillingInterval>(initialInterval);
   const [passSelected, setPassSelected] = useState(initialPassSelected ?? false);
   const annualSaleLive = useAnnualSaleLive();
   const annualSaleShown = annualSaleLive && interval === "annual" && !passSelected;
+  const friendOfferShown = Boolean(friendDiscount) && !hasPaidAccess && !passSelected && !previewOnly;
   // Client navigation (e.g. the "add another subject" chips) changes these props without
   // remounting. When the URL intent changes, re-adopt its billing choice; manual edits
   // stand across unrelated rerenders.
@@ -207,6 +221,10 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     const saleAnnualCents = saleShown ? isBuilder ? builderAnnualTotalCents ?? PRICING_MODEL.builder.baseAnnualCents : plan.mode === "all" ? PRICING_MODEL.allAccess.annualCents : PRICING_MODEL.oneBank.annualCents : null;
     const builderSalePercentRange = `${ANNUAL_SALE.tiers.builderSmall.percentOff}–${ANNUAL_SALE.tiers.builderLarge.percentOff}`;
     const salePercent = ANNUAL_SALE.tiers[isBuilder ? annualSaleTierForBankCount(Math.max(2, builderQuantity)) : plan.mode === "all" ? "all" : "single"].percentOff;
+    // An ambassador's friend: their first payment is discounted at checkout (never stacked with a sale).
+    const friendPercent = friendOfferShown && friendDiscount?.[interval] && saleAnnualCents === null ? AMBASSADOR_FRIEND_DISCOUNT[interval] : null;
+    const friendFrom = isBuilder && builderQuantity < 2;
+    const friendCents = friendPercent === null ? null : priceForBankCount(interval, plan.mode === "all" ? PRICING_MODEL.allAccess.minBanks : isBuilder ? Math.max(2, builderQuantity) : 1);
 
     const current = hasPaidAccess && currentPlanMode === plan.mode;
     const currentAllAccess = ownsAllAccess || !addOnBanks.length;
@@ -222,10 +240,19 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
           </div>
           {current ? <span className="pricing-badge pricing-badge-current">{plan.mode === "single" && individualBankSubscriptions > 1 ? "Your subscriptions" : "Your access"}</span> : plan.popular ? <span className="pricing-badge">Most popular</span> : null}
         </div>
-        {saleAnnualCents !== null
+        {friendPercent !== null && friendCents !== null
+          ? interval === "annual"
+            ? <AnnualSaleHeadline annualCents={friendCents} percentOff={friendPercent} live={isBuilder} />
+            : <FriendMonthlyHeadline monthlyCents={friendCents} percentOff={friendPercent} live={isBuilder} />
+          : saleAnnualCents !== null
           ? <AnnualSaleHeadline annualCents={saleAnnualCents} percentOff={salePercent} live={isBuilder} tagPercent={builderSaleFrom ? builderSalePercentRange : undefined} />
           : <div className="plan-price"><strong aria-live={isBuilder ? "polite" : undefined}><PriceFigure value={headlinePrice} /></strong><span>/ month</span></div>}
-        {!hasPaidAccess && interval === "annual" ? saleShown
+        {friendPercent !== null && friendCents !== null
+          ? interval === "annual"
+            ? <AnnualSalePrice annualCents={friendCents} percentOff={friendPercent} from={friendFrom} />
+            : <p className="plan-billing-note plan-sale-note">{friendFrom ? "From " : null}<strong>{formatSaleCents(annualSaleCents(friendCents, friendPercent))}</strong> for your first month <span className="plan-sale-renews">then {formatSaleCents(friendCents)}/mo</span></p>
+          : null}
+        {friendPercent === null && !hasPaidAccess && interval === "annual" ? saleShown
           ? <AnnualSalePrice annualCents={saleAnnualCents} percentOff={salePercent} from={builderSaleFrom} />
           : <p className="plan-billing-note">{billingNote}</p> : null}
         {!hasPaidAccess && interval === "monthly" && !passSelected ? (() => {
@@ -322,6 +349,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         <div className="pricing-toggle-sticky">
           {billingToggle}
         </div>
+        {friendDiscount && !hasPaidAccess && !previewOnly ? <p className="pricing-friend-offer" role="status"><strong>Friend invite:</strong> {friendOfferText(friendDiscount)}, applied at checkout.</p> : null}
         {passSelected ? <div className="pricing-toggle-anchor" data-selected-mode="pass">{passOffer}</div> : null}
 
         {authenticated && !hasPaidAccess ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading"><div><span className="eyebrow">Account</span><h2 id="current-plan-heading">Your current access</h2></div><div className="pricing-current-plan-details"><strong>Free</strong><span>Choose a plan below to unlock every available question.</span></div></section> : null}
