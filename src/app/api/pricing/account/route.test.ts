@@ -6,7 +6,9 @@ const mocks = vi.hoisted(() => ({
   getClaims: vi.fn(),
   fetchAccessEntitlements: vi.fn(),
   captureServerException: vi.fn(),
+  adminRpc: vi.fn(),
 }));
+vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ rpc: mocks.adminRpc }) }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: mocks.createClient }));
 vi.mock("@/lib/custom-bundle-access", () => ({ fetchAccessEntitlements: mocks.fetchAccessEntitlements }));
 vi.mock("@/lib/server-error-tracking", () => ({ captureServerException: mocks.captureServerException }));
@@ -104,5 +106,28 @@ describe("GET /api/pricing/account", () => {
     const failure = { code: "PGRST303", message: "JWT expired" };
     mocks.fetchAccessEntitlements.mockResolvedValue({ rows: [], error: failure });
     await expect(GET(request(SESSION_COOKIE))).rejects.toEqual(failure);
+  });
+
+  describe("friend discount", () => {
+    beforeEach(() => {
+      process.env.STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID = "coupon_m";
+      process.env.STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID = "coupon_a";
+    });
+
+    it("tells an eligible signed-in friend which discounts checkout applies", async () => {
+      mocks.adminRpc.mockResolvedValue({ data: true, error: null });
+      const body = await (await GET(request(`${SESSION_COOKIE}; ppp_referral=signed`))).json();
+      expect(mocks.adminRpc).toHaveBeenCalledWith("ambassador_friend_discount_eligible", { p_user_id: "owner" });
+      expect(body.friendDiscount).toEqual({ monthly: true, annual: true });
+    });
+
+    it("skips the check without an invite cookie, and hides it when not eligible or unreachable", async () => {
+      expect((await (await GET(request(SESSION_COOKIE))).json()).friendDiscount).toBeUndefined();
+      expect(mocks.adminRpc).not.toHaveBeenCalled();
+      mocks.adminRpc.mockResolvedValue({ data: false, error: null });
+      expect((await (await GET(request(`${SESSION_COOKIE}; ppp_referral=signed`))).json()).friendDiscount).toBeUndefined();
+      mocks.adminRpc.mockRejectedValue(new Error("down"));
+      expect((await (await GET(request(`${SESSION_COOKIE}; ppp_referral=signed`))).json()).friendDiscount).toBeUndefined();
+    });
   });
 });

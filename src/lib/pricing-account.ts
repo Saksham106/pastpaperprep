@@ -17,6 +17,8 @@ export type PricingAccount = {
   examPassBankIds?: BankSlug[];
   /** "Ask a parent to pay" is switched on (PARENT_PAY_LINK_ENABLED); display only. */
   parentPay?: boolean;
+  /** Friend discount checkout would apply (an ambassador referred this buyer, no earlier purchase); display only. */
+  friendDiscount?: { monthly: boolean; annual: boolean };
 };
 
 export const SIGNED_OUT_PRICING_ACCOUNT: PricingAccount = {
@@ -72,6 +74,12 @@ const PRODUCT_ID = /^[a-z0-9_]{1,64}$/;
 const BANK_ID = /^[a-z0-9-]{1,64}$/;
 
 /** Validates the account API's JSON before the page trusts it for display. */
+function isFriendDiscount(value: unknown): value is { monthly: boolean; annual: boolean } {
+  if (typeof value !== "object" || value === null) return false;
+  const { monthly, annual } = value as Record<string, unknown>;
+  return typeof monthly === "boolean" && typeof annual === "boolean" && (monthly || annual);
+}
+
 export function parsePricingAccount(value: unknown): PricingAccount | null {
   if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
   const body = value as Record<string, unknown>;
@@ -97,5 +105,6 @@ export function parsePricingAccount(value: unknown): PricingAccount | null {
     examPassUntil,
     ...(examPassBankIds?.length ? { examPassBankIds: examPassBankIds as BankSlug[] } : {}),
     ...(body.parentPay === true ? { parentPay: true } : {}),
+    ...(isFriendDiscount(body.friendDiscount) ? { friendDiscount: { monthly: body.friendDiscount.monthly, annual: body.friendDiscount.annual } } : {}),
   };
 }
