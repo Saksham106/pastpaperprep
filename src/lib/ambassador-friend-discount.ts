@@ -7,9 +7,22 @@ import { AMBASSADOR_FRIEND_DISCOUNT } from "@/lib/ambassador-hub";
  *
  * Eligibility is the database's call (`ambassador_friend_discount_eligible`): the buyer was referred by an accepted
  * ambassador and has never had a Stripe purchase. The coupon is read back and must be exactly the advertised percentage,
- * once. Unlike the annual sale, any problem falls back to the normal checkout (with the promotion-code box):
- * no price was shown for this discount, so a missing one must never block a purchase.
+ * once. A coupon that's missing or doesn't match is a setup problem: checkout continues at full price (with the
+ * promotion-code box). An answer we couldn't get (database or Stripe unreachable) throws instead, so the route returns
+ * a retryable error rather than expiring a friend's open discounted session for a full-price one.
  */
+export class AmbassadorFriendDiscountUnavailableError extends Error {
+  constructor() { super("Ambassador friend discount could not be checked"); this.name = "AmbassadorFriendDiscountUnavailableError"; }
+}
+
+/** Which intervals have a friend coupon configured, so the hub only promises what checkout can give. */
+export function ambassadorFriendDiscountIntervals(environment: Record<string, string | undefined>) {
+  return {
+    monthly: Boolean(environment[AMBASSADOR_FRIEND_COUPON_ENV.monthly]?.trim()),
+    annual: Boolean(environment[AMBASSADOR_FRIEND_COUPON_ENV.annual]?.trim()),
+  };
+}
+
 export const AMBASSADOR_FRIEND_COUPON_ENV = {
   monthly: "STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID",
   annual: "STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID",
@@ -24,9 +37,10 @@ export async function resolveAmbassadorFriendCoupon(stripe: CouponReader, admin:
   if (interval !== "monthly" && interval !== "annual") return null;
   const couponId = environment[AMBASSADOR_FRIEND_COUPON_ENV[interval]]?.trim();
   if (!couponId) return null;
+  const { data, error } = await (admin as EligibilityReader).rpc("ambassador_friend_discount_eligible", { p_user_id: userId });
+  if (error) throw new AmbassadorFriendDiscountUnavailableError();
+  if (data !== true) return null;
   try {
-    const { data, error } = await (admin as EligibilityReader).rpc("ambassador_friend_discount_eligible", { p_user_id: userId });
-    if (error || data !== true) return null;
     const coupon = await stripe.coupons.retrieve(couponId, {}, { timeout: 10_000 });
     if (coupon.valid !== true || coupon.percent_off !== AMBASSADOR_FRIEND_DISCOUNT[interval] || coupon.duration !== "once" || coupon.amount_off != null) {
       console.error("Ambassador friend coupon does not match; checkout continues without it", {
@@ -36,7 +50,11 @@ export async function resolveAmbassadorFriendCoupon(stripe: CouponReader, admin:
     }
     return coupon.id;
   } catch (error) {
-    console.error("Ambassador friend coupon unavailable; checkout continues without it", { error: error instanceof Error ? error.name : "unknown" });
-    return null;
+    if ((error as { code?: unknown } | null)?.code === "resource_missing") {
+      console.error("Ambassador friend coupon not found; checkout continues without it", { interval });
+      return null;
+    }
+    console.error("Ambassador friend coupon could not be read", { error: error instanceof Error ? error.name : "unknown" });
+    throw new AmbassadorFriendDiscountUnavailableError();
   }
 }

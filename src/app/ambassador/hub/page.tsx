@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAvailableBanks } from "@/lib/banks";
 import { parseAmbassadorHub } from "@/lib/ambassador-hub";
+import { ambassadorFriendDiscountIntervals } from "@/lib/ambassador-friend-discount";
 import { PRIVATE_ROBOTS } from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 import { AmbassadorHub } from "./AmbassadorHub";
@@ -35,5 +36,5 @@ export default async function AmbassadorHubPage() {
   }
 
   const subjects = getAvailableBanks().map((bank) => bank.shortName);
-  return <AmbassadorHub hub={hub} subjects={[...new Set(subjects)]} />;
+  return <AmbassadorHub hub={hub} subjects={[...new Set(subjects)]} discount={ambassadorFriendDiscountIntervals(process.env)} />;
 }

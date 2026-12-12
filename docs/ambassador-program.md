@@ -153,8 +153,15 @@ update public.ambassador_hub_items set active = false where section = 'reddit' a
 
 Ambassadors press **Done** on a mission, or send a link, a teacher intro or feedback. Each one becomes a pending row in `public.ambassador_claims`.
 
+The last two columns count what's already approved for that ambassador and activity this week and this month, so the
+limits (15 Reddit replies a month, 2 Reddit posts and 4 TikTok/Instagram posts a week) are easy to keep:
+
 ```sql
-select c.id, a.full_name, c.activity, c.link, c.note, c.created_at
+select c.id, a.full_name, c.activity, c.link, c.note, c.created_at,
+  (select count(*) from public.ambassador_claims d where d.user_id = c.user_id and d.activity = c.activity
+     and d.status = 'approved' and d.reviewed_at >= date_trunc('week', now())) as approved_this_week,
+  (select count(*) from public.ambassador_claims d where d.user_id = c.user_id and d.activity = c.activity
+     and d.status = 'approved' and d.reviewed_at >= date_trunc('month', now())) as approved_this_month
 from public.ambassador_claims c join public.ambassador_applications a using (user_id)
 where c.status = 'pending' order by c.created_at;
 
@@ -175,4 +182,4 @@ values ('<user id>', 'school_partnership', 100, '<school>');
 
 Ambassadors can pick a short code (`/invite/maya`). It resolves to their normal customer referral code, so attribution and rewards work as before. The code stops working if their application is no longer `accepted`. Codes can't clash with tutor partner codes or reserved words.
 
-A friend referred by an accepted ambassador gets **50% off their first month** on a monthly plan, or **20% off their first year** on an annual plan. It's a percentage so a bigger plan never gets a smaller discount. It is never stacked with a sale and covers subscription checkout only (not the exam pass or parent pay). Each interval is on only when its variable is set to a live coupon with `duration=once`: `STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID` (`percent_off=50`) and `STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID` (`percent_off=20`). Creating the coupons and setting the variables need the owner's approval. If the coupon doesn't match, checkout carries on at full price with the promotion-code box.
+A friend referred by an accepted ambassador gets **50% off their first month** on a monthly plan, or **20% off their first year** on an annual plan. It's a percentage so a bigger plan never gets a smaller discount. It is never stacked with a sale and covers subscription checkout only (not the exam pass or parent pay). Each interval is on only when its variable is set to a live coupon with `duration=once`: `STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID` (`percent_off=50`) and `STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID` (`percent_off=20`). Creating the coupons and setting the variables need the owner's approval. If a coupon is missing or doesn't match, checkout carries on at full price with the promotion-code box. If the database or Stripe can't answer, checkout returns a retryable error instead, so an open discounted session is never swapped for a full-price one. The hub only mentions an interval's discount once its variable is set. "First purchase" and the +10 purchase points read `stripe_first_purchases` (migration `20261212000000`), written once by a trigger when a Stripe entitlement first goes live, so renewals can't reset points and a past customer never looks new.

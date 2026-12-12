@@ -22,13 +22,14 @@ async function setup() {
     create table public.customer_referral_links (user_id uuid primary key, code text not null unique);
     create table public.customer_referral_attributions (user_id uuid primary key, referrer_user_id uuid not null, source_code text);
     create table public.attempts (user_id uuid, bank_slug text, question_id text, created_at timestamptz not null default now());
-    create table public.entitlements (user_id uuid, product_id text, status text, source text, starts_at timestamptz, updated_at timestamptz default now());
+    create table public.entitlements (user_id uuid, product_id text, status text, source text, starts_at timestamptz, updated_at timestamptz default now(), created_at timestamptz not null default now());
     insert into auth.users values ('${amb}'), ('${pending}') ${friends.map((id) => `, ('${id}')`).join('')};
     insert into public.referral_partners values ('tutorjo', true);
   `);
   await db.exec(await readFile(new URL('../migrations/20261201000000_ambassador_applications.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../migrations/20261211000000_ambassador_hub.sql', import.meta.url), 'utf8'));
   await db.exec(await readFile(new URL('../migrations/20261211100000_ambassador_other_claims.sql', import.meta.url), 'utf8'));
+  await db.exec(await readFile(new URL('../migrations/20261212000000_ambassador_durable_purchases.sql', import.meta.url), 'utf8'));
   await db.exec(`
     insert into public.ambassador_applications (user_id, full_name, school, country, board, year_group, final_exams_year, pitch, guardian_ok, status, reviewed_at)
     values ('${amb}', 'Maya Example', 'Example School', 'India', 'a_level', 'Y12', 2028, 'I run the maths club at my school.', true, 'accepted', now()),
@@ -80,6 +81,9 @@ test('referral points: 10 different questions = 1, a purchase kept past 14 days 
         ('${friends[2]}', 'bank_igcse', 'active', 'stripe', now() - interval '20 days', now()),
         ('${friends[3]}', 'bank_igcse', 'active', 'stripe', now() - interval '3 days', now()),
         ('${friends[0]}', 'bundle_all', 'active', 'manual', now() - interval '30 days', now());
+      -- The trigger records each first purchase as it happens; date them as if it had.
+      update public.stripe_first_purchases set first_paid_at = now() - interval '20 days' where user_id = '${friends[2]}';
+      update public.stripe_first_purchases set first_paid_at = now() - interval '3 days' where user_id = '${friends[3]}';
     `);
     await as(db, 'authenticated', amb);
     const h = await hub(db);
@@ -87,11 +91,20 @@ test('referral points: 10 different questions = 1, a purchase kept past 14 days 
     assert.deepEqual(h.recent.map((e) => [e.kind, e.points]).sort(), [['friend_bought', 10], ['friend_practised', 1]]);
     assert.ok(!JSON.stringify(h).includes(friends[0]), 'no friend ids in the hub');
 
-    // A purchase refunded (revoked) within the refund window earns nothing.
+    // A renewal rewrites starts_at; a cancellation after the refund window revokes the row. Neither takes points back.
     await db.exec('reset role');
-    await db.exec(`update public.entitlements set status = 'revoked', updated_at = starts_at + interval '2 days' where user_id = '${friends[2]}'`);
+    await db.exec(`update public.entitlements set starts_at = now(), updated_at = now() where user_id = '${friends[2]}'`);
+    await db.exec(`update public.entitlements set status = 'revoked', updated_at = now() where user_id = '${friends[2]}'`);
     await as(db, 'authenticated', amb);
-    assert.equal((await hub(db)).points_total, 1);
+    assert.equal((await hub(db)).points_total, 11, 'renewal and later cancellation keep earned points');
+
+    // A purchase refunded (revoked) inside the refund window earns nothing, even when the row is touched later.
+    await db.exec('reset role');
+    await db.exec(`update public.entitlements set status = 'revoked', updated_at = now() where user_id = '${friends[3]}'`);
+    await db.exec(`update public.stripe_first_purchases set first_paid_at = now() - interval '30 days', lost_at = now() - interval '28 days' where user_id = '${friends[3]}'`);
+    await db.exec(`update public.entitlements set status = 'revoked', updated_at = now() + interval '1 day' where user_id = '${friends[3]}'`);
+    await as(db, 'authenticated', amb);
+    assert.equal((await hub(db)).points_total, 11, 'a refunded purchase never turns into points');
   } finally { await db.close(); }
 });
 
@@ -199,6 +212,13 @@ test('friend discount: first purchase by a friend of an accepted ambassador only
     assert.equal(await eligible(friends[1]), false, 'referrer not accepted');
     assert.equal(await eligible(friends[2]), false, 'bought before');
     assert.equal(await eligible(friends[3]), false, 'not referred');
+    // A past subscriber whose Stripe row was replaced by a manual grant still isn't a first-time buyer.
+    await db.exec('reset role');
+    await db.exec(`insert into public.customer_referral_attributions values ('${friends[3]}', '${amb}', '${AMB_CODE}')`);
+    await db.exec(`insert into public.entitlements values ('${friends[3]}', 'bank_igcse', 'active', 'stripe', now() - interval '60 days', now())`);
+    await db.exec(`update public.entitlements set source = 'manual' where user_id = '${friends[3]}'`);
+    await as(db, 'service_role');
+    assert.equal(await eligible(friends[3]), false, 'bought before, row since replaced');
     await as(db, 'authenticated', friends[0]);
     await assert.rejects(db.query('select public.ambassador_friend_discount_eligible($1)', [friends[0]]), /permission denied/);
   } finally { await db.close(); }

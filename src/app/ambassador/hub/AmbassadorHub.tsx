@@ -28,10 +28,21 @@ function useCopy() {
   return { copied, copy };
 }
 
-/** A ready-made message: the pen turns it into a text box so they can make it their own, then copy. */
-function EditableCopy({ id, initial, copyLabel, pre, disabled }: { id: string; initial: string; copyLabel: string; pre?: boolean; disabled?: boolean }) {
+/** Which friend discounts checkout can actually give (a coupon is configured for that interval). */
+export type FriendDiscount = { monthly: boolean; annual: boolean };
+
+/**
+ * A ready-made message: the pen turns it into a text box so they can make it their own, then copy. When the text it
+ * was made from changes (a new short code), an untouched message follows it and an edited one gets the new link.
+ */
+function EditableCopy({ id, initial, link, copyLabel, pre, disabled }: { id: string; initial: string; link?: string | null; copyLabel: string; pre?: boolean; disabled?: boolean }) {
   const [text, setText] = useState(initial);
   const [editing, setEditing] = useState(false);
+  const [source, setSource] = useState({ initial, link });
+  if (source.initial !== initial || source.link !== link) {
+    setSource({ initial, link });
+    setText((current) => (current === source.initial ? initial : source.link && link ? current.split(source.link).join(link) : current));
+  }
   const { copied, copy } = useCopy();
   return (
     <div className={s.quote}>
@@ -88,7 +99,7 @@ function useHubAction() {
   return { pending, result, run };
 }
 
-export function AmbassadorHub({ hub, subjects }: { hub: Hub; subjects: string[] }) {
+export function AmbassadorHub({ hub, subjects, discount }: { hub: Hub; subjects: string[]; discount: FriendDiscount }) {
   const progress = ambassadorProgress(hub.pointsTotal);
   const firstName = hub.name.trim().split(/\s+/)[0] || "Ambassador";
   const live = new Map(hub.claims.filter((claim) => claim.itemId && claim.status !== "declined").map((claim) => [claim.itemId as string, claim]));
@@ -112,7 +123,7 @@ export function AmbassadorHub({ hub, subjects }: { hub: Hub; subjects: string[] 
           </div>
           <Mission id="friends" icon={<UsersThree weight="bold" />} tone="friends" title="Bring friends"
             hint="Share your link with classmates" points={`Up to +${P.friendBought}`}>
-            <FriendsMission hub={hub} tips={items("friends")} />
+            <FriendsMission hub={hub} tips={items("friends")} discount={discount} />
           </Mission>
           <Mission id="social" icon={<RedditLogo weight="bold" />} tone="social" title="Social media"
             hint="Reddit, TikTok and Instagram" points={`Up to +${P.socialPost}`}>
@@ -133,7 +144,7 @@ export function AmbassadorHub({ hub, subjects }: { hub: Hub; subjects: string[] 
         </div>
 
         <aside className={s.side}>
-          <LinkCard hub={hub} />
+          <LinkCard hub={hub} discount={discount} />
           <RecentPoints hub={hub} />
           <PointsTable />
         </aside>
@@ -266,19 +277,31 @@ function Rewards({ rows }: { rows: { points: ReactNode; label: string; note?: st
   );
 }
 
-function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
+/** The friend perk in words, only for the intervals checkout can discount. */
+function perkText(discount: FriendDiscount): { lead: string; also?: string } | null {
+  const month = `${AMBASSADOR_FRIEND_DISCOUNT.monthly}% off a first month`;
+  const year = `${AMBASSADOR_FRIEND_DISCOUNT.annual}% off a first year`;
+  if (discount.monthly && discount.annual) return { lead: month, also: year };
+  if (discount.monthly) return { lead: month };
+  if (discount.annual) return { lead: year };
+  return null;
+}
+
+function FriendsMission({ hub, tips, discount }: { hub: Hub; tips: HubItem[]; discount: FriendDiscount }) {
   const code = hub.vanityCode ?? hub.linkCode;
   const url = code ? inviteUrl(SITE, code) : null;
-  const message = `I use PastPaperPrep for past-paper practice by topic, with answers for every question. Use my link for ${AMBASSADOR_FRIEND_DISCOUNT.monthly}% off your first month (or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% off a year): ${url ?? SITE}`;
+  const perk = perkText(discount);
+  const offer = perk ? ` Use my link for ${perk.lead}${perk.also ? ` (or ${perk.also})` : ""}:` : " Here’s my link:";
+  const message = `I use PastPaperPrep for past-paper practice by topic, with answers for every question.${offer} ${url ?? SITE}`;
   return (
     <>
       <Rewards rows={[
         { points: `+${P.friendPractised}`, label: "A friend practises 10 questions" },
         { points: `+${P.friendBought}`, label: "A friend buys a plan" },
-        { points: <Gift weight="bold" aria-label="Their perk" />, label: `They save ${AMBASSADOR_FRIEND_DISCOUNT.monthly}% on a first month`, note: `or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% on a first year` },
+        ...(perk ? [{ points: <Gift weight="bold" aria-label="Their perk" />, label: `They get ${perk.lead}`, note: perk.also ? `or ${perk.also}` : undefined }] : []),
       ]} />
       <h3 className={s.subhead}>Message to send</h3>
-      <EditableCopy id="message" initial={message} copyLabel="Copy message" disabled={!url} />
+      <EditableCopy id="message" initial={message} link={url} copyLabel="Copy message" disabled={!url} />
       <Tips tips={tips} />
     </>
   );
@@ -558,7 +581,7 @@ function OwnIdeaMission() {
 
 /* ---------------- side column ---------------- */
 
-function LinkCard({ hub }: { hub: Hub }) {
+function LinkCard({ hub, discount }: { hub: Hub; discount: FriendDiscount }) {
   const code = hub.vanityCode ?? hub.linkCode;
   const url = code ? inviteUrl(SITE, code) : null;
   const { copied, copy } = useCopy();
@@ -603,15 +626,17 @@ function LinkCard({ hub }: { hub: Hub }) {
         <div><dt>Practising</dt><dd>{hub.practising}</dd></div>
         <div><dt>Bought</dt><dd>{hub.bought}</dd></div>
       </dl>
-      <div className={s.gift}>
-        <Gift weight="bold" aria-hidden="true" />
-        <p>
-          <b>Your friends save</b>
-          <span><b>{AMBASSADOR_FRIEND_DISCOUNT.monthly}%</b> off a first month</span>
-          <span><b>{AMBASSADOR_FRIEND_DISCOUNT.annual}%</b> off a first year</span>
-          <small>Automatic with your link</small>
-        </p>
-      </div>
+      {discount.monthly || discount.annual ? (
+        <div className={s.gift}>
+          <Gift weight="bold" aria-hidden="true" />
+          <p>
+            <b>Your friends save</b>
+            {discount.monthly ? <span><b>{AMBASSADOR_FRIEND_DISCOUNT.monthly}%</b> off a first month</span> : null}
+            {discount.annual ? <span><b>{AMBASSADOR_FRIEND_DISCOUNT.annual}%</b> off a first year</span> : null}
+            <small>Automatic with your link</small>
+          </p>
+        </div>
+      ) : null}
     </section>
   );
 }

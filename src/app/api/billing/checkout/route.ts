@@ -9,7 +9,7 @@ import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { startCheckout } from "@/lib/stripe-checkout";
 import { ANNUAL_SALE } from "@/lib/annual-sale";
 import { AnnualSaleUnavailableError, annualSaleSessionExpiry, resolveAnnualSaleCoupon } from "@/lib/annual-sale-checkout";
-import { resolveAmbassadorFriendCoupon } from "@/lib/ambassador-friend-discount";
+import { AmbassadorFriendDiscountUnavailableError, resolveAmbassadorFriendCoupon } from "@/lib/ambassador-friend-discount";
 import { LAPSED_SUBSCRIPTION_STATUSES, type CheckoutErrorCode } from "@/lib/checkout-errors";
 import { getBillingPlan, getStripeConfig, isStripeBillingEnabled } from "@/lib/stripe-config";
 import { readEditableCurrentPlan } from "@/lib/account-plan-target";
@@ -127,7 +127,7 @@ async function handlePOST(request: Request) {
     // Annual plans only, inside the sale window, with a coupon that matches the sale config.
     const saleNow = Date.now();
     const saleCouponId = await resolveAnnualSaleCoupon(stripe, plan.interval, plan.productId, "quantity" in plan ? plan.quantity : undefined, saleNow, process.env);
-    // A friend an ambassador referred: a fixed amount off their first payment. Never stacked with the sale.
+    // A friend an ambassador referred: a percentage off their first payment. Never stacked with the sale.
     const friendCouponId = saleCouponId ? null : await resolveAmbassadorFriendCoupon(stripe, admin, user.id, plan.interval, process.env);
     const claimCustomerId = async (customerId: string) => {
       const { data: canonicalCustomerId, error } = await admin.rpc("claim_stripe_customer", {
@@ -364,6 +364,9 @@ async function handlePOST(request: Request) {
         p_intent_id: reservation.intentId,
       });
       if (releaseError) console.error("Stripe checkout reservation release failed", safeBillingError(releaseError));
+    }
+    if (error instanceof AmbassadorFriendDiscountUnavailableError) {
+      return NextResponse.json({ error: "Your friend discount couldn’t be checked. Try again in a moment.", code: "CHECKOUT_UNAVAILABLE" }, { status: 503 });
     }
     if (error instanceof AnnualSaleUnavailableError) {
       return NextResponse.json({ error: "The sale price is not available right now", code: "SALE_UNAVAILABLE" }, { status: 503 });

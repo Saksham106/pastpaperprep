@@ -23,7 +23,6 @@ export const AMBASSADOR_MONTHLY_MINIMUM = 3;
  * it comes off a whole year, and is still the bigger saving in dollars.
  */
 export const AMBASSADOR_FRIEND_DISCOUNT = { monthly: 50, annual: 20 } as const;
-export const AMBASSADOR_FRIEND_DISCOUNT_TEXT = `${AMBASSADOR_FRIEND_DISCOUNT.monthly}% off their first month, or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% off a year`;
 
 export type AmbassadorProgress = {
   level: AmbassadorLevel;

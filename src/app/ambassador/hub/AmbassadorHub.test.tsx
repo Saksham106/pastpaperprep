@@ -10,6 +10,8 @@ vi.mock("./actions", () => ({ sendAmbassadorClaim, withdrawAmbassadorClaim, save
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 import { AmbassadorHub } from "./AmbassadorHub";
 
+const both = { monthly: true, annual: true };
+
 const base: Hub = {
   name: "Sam Example", country: "India", board: "a_level", linkCode: "c_0123456789abcdef01234567", vanityCode: null,
   signedUp: 9, practising: 4, bought: 1, pointsTotal: 14, pointsMonth: 6,
@@ -25,7 +27,7 @@ describe("AmbassadorHub", () => {
   beforeEach(() => { sendAmbassadorClaim.mockReset(); withdrawAmbassadorClaim.mockReset(); saveAmbassadorCode.mockReset(); refresh.mockReset(); });
 
   it("shows the level, points, distance to the next level and the ladder", () => {
-    render(<AmbassadorHub hub={base} subjects={["Mathematics 9709"]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={["Mathematics 9709"]} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sam, you’re Bronze");
     expect(screen.getByText("11").closest("p")).toHaveTextContent("11 to Silver");
     const steps = screen.getAllByRole("listitem").filter((item) => item.getAttribute("data-level"));
@@ -36,7 +38,7 @@ describe("AmbassadorHub", () => {
   });
 
   it("shows referral counts only, the link and the friend discount", () => {
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     expect(screen.getByText("c_0123456789abcdef01234567").closest("[title]")).toHaveAttribute("title", "https://pastpaperprep.com/invite/c_0123456789abcdef01234567");
     const counts = screen.getByText("Signed up").closest("dl")!;
     expect(counts).toHaveTextContent("Signed up9");
@@ -49,7 +51,7 @@ describe("AmbassadorHub", () => {
 
   it("missions are compact rows that expand; social media has Reddit and TikTok & Instagram", async () => {
     const user = userEvent.setup();
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     const social = screen.getByText("Social media").closest("details")!;
     expect(social).not.toHaveAttribute("open");
     await user.click(screen.getByText("Social media"));
@@ -65,7 +67,7 @@ describe("AmbassadorHub", () => {
     const user = userEvent.setup();
     sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
     withdrawAmbassadorClaim.mockResolvedValue({ ok: true, message: "Undone." });
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     await user.click(screen.getByText("Social media"));
     const first = screen.getByText("How do you revise stats?").closest("li")!;
     await user.click(within(first).getByRole("button", { name: "Done" }));
@@ -83,7 +85,7 @@ describe("AmbassadorHub", () => {
   it("asks which subject to add once a level unlocks one", async () => {
     const user = userEvent.setup();
     sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
-    render(<AmbassadorHub hub={base} subjects={["Mathematics 9709", "Physics 9702"]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={["Mathematics 9709", "Physics 9702"]} />);
     const pick = screen.getByLabelText(/Pick one/);
     await user.selectOptions(pick, "Physics 9702");
     await user.click(within(pick.closest("form")!).getByRole("button", { name: "Send" }));
@@ -91,10 +93,10 @@ describe("AmbassadorHub", () => {
   });
 
   it("no subject prompt at Starter, and a pending pick reads as on its way", () => {
-    const { unmount } = render(<AmbassadorHub hub={{ ...base, pointsTotal: 3 }} subjects={["Mathematics 9709"]} />);
+    const { unmount } = render(<AmbassadorHub discount={both} hub={{ ...base, pointsTotal: 3 }} subjects={["Mathematics 9709"]} />);
     expect(screen.queryByLabelText(/Pick one/)).toBeNull();
     unmount();
-    render(<AmbassadorHub hub={{ ...base, claims: [{ id: 9, activity: "subject_pick", itemId: null, note: "Physics 9702", status: "pending", createdAt: "" }] }} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={{ ...base, claims: [{ id: 9, activity: "subject_pick", itemId: null, note: "Physics 9702", status: "pending", createdAt: "" }] }} subjects={[]} />);
     expect(screen.getByText("Adding Physics 9702.")).toBeInTheDocument();
   });
 
@@ -102,7 +104,7 @@ describe("AmbassadorHub", () => {
     const user = userEvent.setup();
     const opened = vi.fn();
     window.addEventListener("pastpaperprep:pepper-open", opened);
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     await user.click(screen.getByText("Social media"));
     const first = screen.getByText("How do you revise stats?").closest("li")!;
     await user.click(within(first).getByRole("button", { name: /Draft/ }));
@@ -119,7 +121,7 @@ describe("AmbassadorHub", () => {
       ...Array.from({ length: 5 }, (_, n) => thread(n, "alpha")),
       ...Array.from({ length: 3 }, (_, n) => thread(n, "beta")),
     ];
-    render(<AmbassadorHub hub={{ ...base, items, claims: [] }} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={{ ...base, items, claims: [] }} subjects={[]} />);
     await user.click(screen.getByText("Social media"));
     const social = screen.getByText("Social media").closest("details")!;
     expect(within(social).getAllByText(/ thread \d$/)).toHaveLength(6);
@@ -134,7 +136,7 @@ describe("AmbassadorHub", () => {
 
   it("a social claim needs the link to the post", async () => {
     const user = userEvent.setup();
-    render(<AmbassadorHub hub={{ ...base, claims: [] }} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={{ ...base, claims: [] }} subjects={[]} />);
     await user.click(screen.getByText("Social media"));
     const first = screen.getByText("How do you revise stats?").closest("li")!;
     await user.click(within(first).getByRole("button", { name: "Done" }));
@@ -144,7 +146,7 @@ describe("AmbassadorHub", () => {
   });
 
   it("level rewards show in our own tooltip, not the browser's", () => {
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     const gold = screen.getAllByRole("listitem").find((item) => item.getAttribute("data-level") === "gold")!;
     expect(gold).not.toHaveAttribute("title");
     expect(gold).toHaveAccessibleDescription(/internship programme/);
@@ -154,7 +156,7 @@ describe("AmbassadorHub", () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     await user.click(screen.getByText("Bring friends"));
     const friends = screen.getByText("Bring friends").closest("details")!;
     await user.click(within(friends).getByRole("button", { name: "Edit" }));
@@ -168,7 +170,7 @@ describe("AmbassadorHub", () => {
   it("missions are just ideas: an own idea is sent with what they did", async () => {
     const user = userEvent.setup();
     sendAmbassadorClaim.mockResolvedValue({ ok: true, message: "Sent." });
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     expect(screen.getByText(/Anything that spreads the word counts/)).toBeInTheDocument();
     await user.click(screen.getByText("Your own idea", { selector: "b" }));
     const own = screen.getByText("Your own idea", { selector: "b" }).closest("details")!;
@@ -177,10 +179,36 @@ describe("AmbassadorHub", () => {
     expect(sendAmbassadorClaim).toHaveBeenCalledWith({ activity: "other", note: "Posters in the library", link: "" });
   });
 
+  it("promises only the friend discounts checkout can give", () => {
+    const { unmount } = render(<AmbassadorHub discount={{ monthly: false, annual: false }} hub={base} subjects={[]} />);
+    expect(screen.queryByText("Your friends save")).toBeNull();
+    expect(screen.queryByText(/% off/)).toBeNull();
+    unmount();
+    render(<AmbassadorHub discount={{ monthly: true, annual: false }} hub={base} subjects={[]} />);
+    expect(screen.getByText("Your friends save").closest("p")).not.toHaveTextContent("first year");
+    expect(screen.getAllByText(/50% off a first month/).length).toBeGreaterThan(0);
+  });
+
+  it("a new short code updates the message to copy, keeping their edits", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const { rerender } = render(<AmbassadorHub discount={both} hub={{ ...base, vanityCode: "oldcode" }} subjects={[]} />);
+    await user.click(screen.getByText("Bring friends"));
+    const friends = screen.getByText("Bring friends").closest("details")!;
+    await user.click(within(friends).getByRole("button", { name: "Edit" }));
+    const box = within(friends).getByLabelText("Edit before copying");
+    await user.clear(box);
+    await user.type(box, "Join me: https://pastpaperprep.com/invite/oldcode");
+    rerender(<AmbassadorHub discount={both} hub={{ ...base, vanityCode: "newcode" }} subjects={[]} />);
+    await user.click(within(friends).getByRole("button", { name: "Copy message" }));
+    expect(writeText).toHaveBeenLastCalledWith("Join me: https://pastpaperprep.com/invite/newcode");
+  });
+
   it("claims a short code", async () => {
     const user = userEvent.setup();
     saveAmbassadorCode.mockResolvedValue({ ok: true, message: "Saved.", code: "samx" });
-    render(<AmbassadorHub hub={base} subjects={[]} />);
+    render(<AmbassadorHub discount={both} hub={base} subjects={[]} />);
     await user.click(screen.getByRole("button", { name: "Pick a short code" }));
     await user.type(screen.getByLabelText("Your code"), "samx");
     await user.click(screen.getByRole("button", { name: "Save" }));

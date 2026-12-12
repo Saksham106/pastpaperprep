@@ -1303,5 +1303,16 @@ describe("POST /api/billing/checkout", () => {
       expect(createdSession()).not.toHaveProperty("discounts");
       expect(createdSession().allow_promotion_codes).toBe(true);
     });
+
+    it("asks to retry when the coupon can't be read, without expiring or replacing a discounted session", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      couponsRetrieve.mockRejectedValue(Object.assign(new Error("timeout"), { type: "StripeConnectionError" }));
+      const response = await checkout({ interval: "monthly", productId: "bank_ib_hl" });
+
+      expect(response.status).toBe(503);
+      expect(sessionsExpire).not.toHaveBeenCalled();
+      expect(sessionsCreate).not.toHaveBeenCalled();
+      expect(adminRpc).toHaveBeenCalledWith("release_billing_checkout", expect.anything());
+    });
   });
 });
