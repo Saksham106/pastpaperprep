@@ -63,7 +63,8 @@ describe.each([
     expect(html).toContain("Try again");
     expect(html).not.toMatch(/Checkout|Finishing your plan|Normal (?:dashboard|billing|builder)|unpaid|Upgrade|student@example.com/);
     expect(mocks.query).toHaveBeenCalledTimes(3);
-    expect(mocks.rpc).toHaveBeenCalledTimes(3);
+    // The entitlement read's retries only (the dashboard also asks once whether this is an ambassador).
+    expect(mocks.rpc.mock.calls.filter(([name]) => name !== "my_ambassador_application_status")).toHaveLength(3);
     expect(mocks.capture).toHaveBeenCalledExactlyOnceWith(expect.any(Error), {
       route: `/${route}`, route_type: "render", stage: "entitlement",
       storage_provider: "supabase", error_code: "PGRST303", user_id: "owner",

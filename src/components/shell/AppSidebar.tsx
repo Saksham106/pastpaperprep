@@ -2,7 +2,7 @@
 
 import { IntentPrefetchLink } from "@/components/IntentPrefetchLink";
 import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
-import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Notebook, SidebarSimple, SignOut, Stack, Target } from "@phosphor-icons/react/dist/ssr";
+import { BookOpenText, ChartLineUp, CreditCard, Files, Gear, House, Medal, Notebook, SidebarSimple, SignOut, Stack, Target } from "@phosphor-icons/react/dist/ssr";
 import { signOut } from "@/app/auth/actions";
 import { CourseIcon } from "@/components/CourseIcon";
 import { PAGE_NAVIGATION } from "@/components/PageTransition";
@@ -19,8 +19,11 @@ export type ShellLinks = { papersHref: string; notes: boolean; pastPapers: boole
 
 type Item = { place: ShellPlace; label: string; href: string; icon: ReactNode };
 
-/** The four places, then the student's own things. New features go inside these, never as a new item (see the spec). */
-export function shellItems({ papersHref, notes, pastPapers }: ShellLinks): { places: Item[]; yours: Item[] } {
+/**
+ * The four places, then the student's own things. New features go inside these, never as a new item (see the spec).
+ * The one exception is Ambassador, shown only to accepted ambassadors (the owner's call, 2026-12-11).
+ */
+export function shellItems({ papersHref, notes, pastPapers }: ShellLinks, ambassador = false): { places: Item[]; yours: Item[] } {
   return {
     places: [
       { place: "home", label: "Dashboard", href: "/dashboard", icon: <House weight="bold" /> },
@@ -31,6 +34,7 @@ export function shellItems({ papersHref, notes, pastPapers }: ShellLinks): { pla
     yours: [
       { place: "progress", label: "Progress", href: "/progress", icon: <ChartLineUp weight="bold" /> },
       { place: "worksheets", label: "My worksheets", href: "/worksheets", icon: <Stack weight="bold" /> },
+      ...(ambassador ? [{ place: "ambassador" as const, label: "Ambassador", href: "/ambassador/hub", icon: <Medal weight="bold" /> }] : []),
     ],
   };
 }
@@ -40,7 +44,7 @@ export function AppSidebar({ pathname, workspace, links, state }: { pathname: st
   const rail = preference === "rail" || (preference === null && workspace);
   const place = currentPlace(pathname);
   const bank = currentBank(pathname);
-  const { places, yours } = shellItems(links);
+  const { places, yours } = shellItems(links, state?.ambassador === true);
   const upgrade = shellUpgrade(state);
   const navId = useId();
   const toggle = () => saveSidebarPreference(rail ? "full" : "rail");

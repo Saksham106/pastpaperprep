@@ -82,6 +82,16 @@ describe("PepperPanel from the floating button (no question)", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it("sends a Draft with Pepper message once, as soon as the account is known", async () => {
+    fetchMock.mockResolvedValue(ndjson([{ type: "text", text: "Here's a draft." }, { type: "done" }]));
+    const ask = { id: 1, text: "Draft a Reddit reply to this thread: “Best way to revise?”" };
+    const { rerender } = render(<PepperPanel onClose={() => {}} ask={ask} />);
+    expect(await screen.findByText("Here's a draft.")).toBeInTheDocument();
+    rerender(<PepperPanel onClose={() => {}} ask={ask} />);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages.at(-1)).toEqual({ role: "user", text: ask.text });
+  });
+
   it("lets signed-out visitors ask about the site, with no counter in the chat", async () => {
     auth.user = null;
     fetchMock.mockResolvedValueOnce(ndjson([

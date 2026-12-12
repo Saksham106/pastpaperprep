@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const PERKS = [
-  { title: "Free All Access", body: "Every bank and every exam year, free while you’re an ambassador.", Icon: Books, tone: "math" },
+  { title: "Free subjects, up to All Access", body: "Start with your main subject free, then earn more as you level up.", Icon: Books, tone: "math" },
   { title: "Something real for your CV", body: "The title, a certificate and a signed reference letter.", Icon: Certificate, tone: "biology" },
   { title: "Early access", body: "Try new features first and talk to the team directly.", Icon: Lightning, tone: "physics" },
   { title: "A path to our internship program", body: "Top ambassadors can apply in their last two years of school.", Icon: Briefcase, tone: "economics" },
@@ -23,12 +23,12 @@ const PERKS = [
 const STEPS = [
   { title: "Apply", body: "A few quick questions about you and your school." },
   { title: "We review", body: "Applications are read as they come in. Two spots per school." },
-  { title: "Start", body: "Free All Access and your referral link once you’re in." },
+  { title: "Start", body: "Your free subject, your own link and your ambassador hub." },
 ];
 
 const STATUS_COPY: Record<AmbassadorStatus, { title: string; body: string }> = {
   pending: { title: "Application received", body: "We review applications as they come in and will email you with our decision." },
-  accepted: { title: "You’re an ambassador", body: "Check your email for your next steps." },
+  accepted: { title: "You’re an ambassador", body: "Your points, missions and link are in your hub." },
   declined: { title: "Thanks for applying", body: "Your school already has its ambassadors. If a place opens up, we’ll let you know." },
 };
 
@@ -90,6 +90,7 @@ export default async function AmbassadorPage() {
             <div className={s.signIn} role="status">
               <h3>{STATUS_COPY[status].title}</h3>
               <p>{STATUS_COPY[status].body}</p>
+              {status === "accepted" ? <p className={s.signInActions}><Link className="button primary" href="/ambassador/hub">Open your hub</Link></p> : null}
             </div>
           ) : (
             <AmbassadorApplicationForm examYears={ambassadorExamYears()} />

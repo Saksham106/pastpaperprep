@@ -3,13 +3,13 @@ import { currentBank, currentPlace, isAppPage, isWorkspacePage } from "@/lib/app
 
 describe("app shell routes", () => {
   it("keeps the public top bar on marketing pages", () => {
-    for (const path of ["/", "/pricing", "/articles/igcse-maths", "/igcse", "/ib", "/login", "/about", "/grade-calculator", "/dashboards", "/bankstatement", null, undefined, ""]) {
+    for (const path of ["/", "/pricing", "/articles/igcse-maths", "/igcse", "/ib", "/login", "/about", "/grade-calculator", "/ambassador", "/dashboards", "/bankstatement", null, undefined, ""]) {
       expect(isAppPage(path)).toBe(false);
     }
   });
 
   it("gives the sidebar to app pages", () => {
-    for (const path of ["/dashboard", "/practice", "/banks/igcse", "/past-papers", "/past-papers/igcse/m24-p22", "/predicted-papers", "/revision-notes/ib-hl", "/worksheets", "/worksheets/build", "/progress", "/account", "/account/security", "/subscription/success"]) {
+    for (const path of ["/dashboard", "/practice", "/banks/igcse", "/past-papers", "/past-papers/igcse/m24-p22", "/predicted-papers", "/revision-notes/ib-hl", "/worksheets", "/worksheets/build", "/progress", "/ambassador/hub", "/account", "/account/security", "/subscription/success"]) {
       expect(isAppPage(path)).toBe(true);
     }
   });
@@ -34,6 +34,8 @@ describe("app shell routes", () => {
     expect(currentPlace("/revision-notes")).toBe("notes");
     expect(currentPlace("/progress")).toBe("progress");
     expect(currentPlace("/worksheets/build")).toBe("worksheets");
+    expect(currentPlace("/ambassador/hub")).toBe("ambassador");
+    expect(currentPlace("/ambassador")).toBeNull();
     expect(currentPlace("/account/security")).toBe("account");
     expect(currentPlace("/pricing")).toBeNull();
   });

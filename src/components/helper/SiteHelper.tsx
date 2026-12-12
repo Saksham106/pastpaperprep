@@ -7,7 +7,7 @@ import { HelperFace } from "@/components/helper/HelperFace";
 import { usePepperLayout } from "@/components/helper/usePepperLayout";
 import { useSheetPresence } from "@/components/helper/useSheetPresence";
 import { HELPER_NAME, helperConfigured } from "@/lib/helper/config";
-import { PEPPER_OPEN_EVENT, siteHelperHidden, type PepperOpenDetail, type PepperQuestion } from "@/lib/helper/site-config";
+import { PEPPER_OPEN_EVENT, siteHelperHidden, type PepperAsk, type PepperOpenDetail, type PepperQuestion } from "@/lib/helper/site-config";
 import { helperPageKind } from "@/lib/helper/site-paths";
 import { trackProductEvent } from "@/lib/product-analytics";
 import styles from "./helper.module.css";
@@ -27,6 +27,7 @@ export function SiteHelper() {
   const sheet = useSheetPresence();
   const { hide, show } = sheet;
   const [question, setQuestion] = useState<PepperQuestion | null>(null);
+  const [ask, setAsk] = useState<PepperAsk | null>(null);
   const layout = usePepperLayout();
   const [expanded, setExpanded] = useState(false);
   // Full screen from a question: a copy of its card (with its mark scheme if revealed), taken when expanding.
@@ -45,7 +46,9 @@ export function SiteHelper() {
       const detail = (event as CustomEvent<PepperOpenDetail>).detail;
       const next = detail?.question ?? null;
       const thread = next ? `${next.bank}:${next.questionId}` : "";
-      if (stateRef.current.open && stateRef.current.thread === thread) { returnFocus.current = true; hide(); return; }
+      const message = !next && detail?.ask?.trim() ? detail.ask.trim() : null;
+      if (!message && stateRef.current.open && stateRef.current.thread === thread) { returnFocus.current = true; hide(); return; }
+      if (message) setAsk({ id: Date.now(), text: message });
       openerRef.current = detail?.opener ?? null;
       setQuestion(next);
       setExpanded(false);
@@ -127,6 +130,7 @@ export function SiteHelper() {
       expanded={expanded}
       onExpandedChange={changeExpanded}
       beside={beside}
+      ask={question ? null : ask}
       closing={sheet.closing}
       onExited={sheet.exited}
       onClose={() => { returnFocus.current = true; setExpanded(false); hide(); }}

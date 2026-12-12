@@ -22,7 +22,7 @@ import { HELPER_CHIP_PROMPTS, HELPER_CHIPS, HELPER_GUIDE_PROMPT, HELPER_MAX_TEXT
 import { parseMarkLine } from "@/lib/helper/marking";
 import { HELPER_OPENED_NOTE } from "@/lib/helper/pepper-prompt";
 import { recentQuestionFor, visibleQuestionIds } from "@/lib/helper/recent-question";
-import { BANK_OPEN_EVENT, HELPER_CONTINUE_TEXT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail } from "@/lib/helper/site-config";
+import { BANK_OPEN_EVENT, HELPER_CONTINUE_TEXT, HELPER_GUEST_STARTERS, HELPER_SITE_STARTERS, type BankOpenDetail, type PepperAsk } from "@/lib/helper/site-config";
 import { HELPER_STREAM_CUT_OFF, streamPepper } from "@/lib/helper/site-events";
 import { helperPageContext, helperPageKind } from "@/lib/helper/site-paths";
 import { helperSourcesNote, type HelperSource } from "@/lib/helper/web-search";
@@ -122,9 +122,11 @@ export type PepperPanelProps = {
   onExpandedChange?: (expanded: boolean) => void;
   /** Full screen from a question: that question's card, shown beside the chat (a copy taken when expanding). */
   beside?: HTMLElement | null;
+  /** Sent once as the student's message when it arrives (site chat only). */
+  ask?: PepperAsk | null;
 };
 
-export function PepperPanel({ question, variant = "sheet", onClose, onNavigated, closing = false, onExited, layout = "overlay", expanded = false, onExpandedChange, beside = null }: PepperPanelProps) {
+export function PepperPanel({ question, variant = "sheet", onClose, onNavigated, closing = false, onExited, layout = "overlay", expanded = false, onExpandedChange, beside = null, ask = null }: PepperPanelProps) {
   const thread = question ? questionThread(question.bank, question.questionId) : siteThread;
   const analytics = question ? { surface: "question", bank: question.bank, freePreview: question.freePreview } : { surface: "site" };
   const [identity, setIdentity] = useState<Identity>({ status: "loading" });
@@ -447,6 +449,15 @@ export function PepperPanel({ question, variant = "sheet", onClose, onNavigated,
       }
     }
   };
+
+  // A "Draft with Pepper" button: send its message once the account is known and nothing else is running.
+  const askedRef = useRef(0);
+  useEffect(() => {
+    if (!ask || question || askedRef.current === ask.id || identity.status === "loading" || !canChat || busy) return;
+    askedRef.current = ask.id;
+    void send("chat", ask.text, null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- send is recreated every render; ask.id guards repeats
+  }, [ask, question, identity.status, canChat, busy]);
 
   const choosePhoto = (mode: HelperMode | null) => {
     if (guest) {
