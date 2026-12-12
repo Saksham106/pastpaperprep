@@ -31,3 +31,13 @@ describe("SourceCropImage with an on-screen trim", () => {
     expect(container.querySelector(".source-trimmed")).toBeNull();
   });
 });
+
+describe("trimmed questions in the zoom (stylesheet)", () => {
+  // jsdom computes no layout, so read the rule that lets the zoom sheet, not the card's 900px cap, set the width.
+  it("lifts the card's 900px cap inside the zoom sheet", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(`${process.cwd()}/src/app/globals.css`, "utf8");
+    expect(css).toMatch(/\.source-trimmed \{[^}]*max-width: 900px/);
+    expect(css).toMatch(/\.question-zoom-sheet \.source-trimmed \{ max-width: none; \}/);
+  });
+});

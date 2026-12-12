@@ -31,6 +31,20 @@ describe("bank search matching", () => {
     expect(matchesPaper({ paper: 2, component: "22" }, parseSearchQuery("p22")!)).toBe(true);
   });
 
+  it("keeps a CBSE set code as one exact code, not three numbers", () => {
+    expect(parseSearchQuery("55/1/1")).toEqual({ words: [], paper: { setCode: "55/1/1" } });
+    expect(parseSearchQuery("55/2 capacitance")).toEqual({ words: ["capacitance"], paper: { setCode: "55/2" } });
+    expect(matchesPaper({ paper: 1, component: "55/1/1" }, parseSearchQuery("55/1/1")!)).toBe(true);
+    expect(matchesPaper({ paper: 1, component: "55/1/2" }, parseSearchQuery("55/1/1")!)).toBe(false);
+    expect(matchesPaper({ paper: 1, component: "55/1/11" }, parseSearchQuery("55/1/1")!)).toBe(false);
+    expect(matchesPaper({ paper: 1, component: "55/2/3" }, parseSearchQuery("55/2")!)).toBe(true);
+    expect(matchesPaper({ paper: 1, component: "55/21/1" }, parseSearchQuery("55/2")!)).toBe(false);
+    // A Cambridge code keeps its component; p22 and p1b still work.
+    expect(parseSearchQuery("0620/22")).toEqual({ words: [], paper: { component: "22" } });
+    expect(parseSearchQuery("p22")).toEqual({ words: [], paper: { component: "22" } });
+    expect(parseSearchQuery("p1b")).toEqual({ words: [], paper: { component: "p1b" } });
+  });
+
   it("ignores queries with nothing to match on", () => {
     expect(parseSearchQuery("questions")).toBeNull();
     expect(parseSearchQuery("  ")).toBeNull();

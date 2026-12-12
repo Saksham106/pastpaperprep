@@ -52,7 +52,7 @@ export function PeriodicTableButton({ variant = "inline", source }: { variant?: 
 
   return <>
     <button ref={button} type="button" className={`periodic-button is-${variant}`} aria-expanded={open} aria-controls="periodic-dock" onClick={open ? close : show}>
-      <Atom aria-hidden="true" weight="bold" /> Periodic Table
+      <Atom aria-hidden="true" weight="bold" /> <span className="periodic-label">Periodic Table</span>
     </button>
     {open && createPortal(<section id="periodic-dock" ref={dock} className="periodic-dock" role="dialog" aria-modal="false" aria-label="The Periodic Table of Elements" tabIndex={-1}>
       <header className="periodic-dock-head">

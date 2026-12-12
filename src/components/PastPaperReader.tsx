@@ -17,7 +17,8 @@ const documentTitle = (paper: PaperReaderConfig, kind: PaperDocumentKind) => kin
 const downloadSuffix = (paper: PaperReaderConfig, kind: PaperDocumentKind) => kind === "question" ? "qp" : kind === "markscheme" ? "ms" : (paper.insertLabel ?? "insert").toLowerCase().replace(/ /g, "-");
 /** Zoom is relative to the fit width (at most 820 px): half of it up to 3×, in steps of 1.25×. */
 export const PAPER_ZOOM = { min: 0.5, max: 3, step: 1.25 } as const;
-export const clampPaperZoom = (scale: number) => Math.min(PAPER_ZOOM.max, Math.max(PAPER_ZOOM.min, Math.abs(scale - 1) < 0.04 ? 1 : scale));
+/** Snapping to fit width suits the buttons and keys; a trackpad or pinch moves in small steps and must not snap back. */
+export const clampPaperZoom = (scale: number, snap = true) => Math.min(PAPER_ZOOM.max, Math.max(PAPER_ZOOM.min, snap && Math.abs(scale - 1) < 0.04 ? 1 : scale));
 /** The page width at zoom 1: the stage less the page's padding, never above 820 px, on an 8 px grid. */
 export const paperFitWidth = (stageWidth: number) => Math.max(100, Math.round(Math.min(stageWidth - 32, 820) / 8) * 8);
 /** True at most once per 1.5 s (and records the time), so a pinch or wheel burst sends one zoom event. */
@@ -84,6 +85,7 @@ function PastPaperReaderSession({ paper, kind: controlledKind, onKindChange, ana
   // Where the middle of the stage was before a zoom, as shares of the content, so zooming keeps it in place.
   const zoomAnchor = useRef<{ x: number; y: number } | null>(null);
   const pinch = useRef<{ spread: number; scale: number } | null>(null);
+  const liveScale = useRef(1);
   const lastZoomEvent = useRef(0);
   const [positions, setPositions] = useState({ question: 1, markscheme: 1, insert: 1 });
   const [editing, setEditing] = useState({ kind, page: 1, value: "1" });
@@ -99,8 +101,10 @@ function PastPaperReaderSession({ paper, kind: controlledKind, onKindChange, ana
     capture?.();
   }
   function zoomTo(next: number, via: "button" | "key" | "wheel" | "pinch" | "double_click") {
-    const target = clampPaperZoom(next);
-    if (target === scale) return;
+    const target = clampPaperZoom(next, via !== "wheel" && via !== "pinch");
+    // Many wheel or pinch events arrive before the next render: each builds on the last one, not on a stale state.
+    if (target === liveScale.current) return;
+    liveScale.current = target;
     const stage = stageRef.current;
     if (stage && stage.scrollWidth && stage.scrollHeight) {
       zoomAnchor.current = { x: (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth, y: (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight };
@@ -197,12 +201,12 @@ function PastPaperReaderSession({ paper, kind: controlledKind, onKindChange, ana
   const onWheel = useEffectEvent((event: WheelEvent) => {
     if (!event.ctrlKey) return;
     event.preventDefault();
-    zoomTo(scale * Math.exp(-event.deltaY / 200), "wheel");
+    zoomTo(liveScale.current * Math.exp(-event.deltaY / 200), "wheel");
   });
   const onTouch = useEffectEvent((event: TouchEvent) => {
     if (event.touches.length !== 2) { pinch.current = null; return; }
     event.preventDefault();
-    if (!pinch.current || event.type === "touchstart") { pinch.current = { spread: spread(event.touches), scale }; return; }
+    if (!pinch.current || event.type === "touchstart") { pinch.current = { spread: spread(event.touches), scale: liveScale.current }; return; }
     zoomTo(pinch.current.scale * (spread(event.touches) / pinch.current.spread), "pinch");
   });
   useEffect(() => {

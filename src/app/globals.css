@@ -744,6 +744,8 @@ main { min-height: 72vh; }
 .answer-panel img { width: auto; max-width: min(100%, 900px); height: auto; margin: 0 auto; background: #fefefe; border: 1px solid var(--line); border-radius: 6px; }
 /* A multiple-choice crop shown without its blank tail and page footer (src/lib/question-trims.ts). */
 .source-trimmed { width: 100%; max-width: 900px; overflow: hidden; margin: 0 auto; background: #fefefe; }
+/* In the zoom the sheet sets the width: a trimmed question grows with it like any other (2026-12-12 review). */
+.question-zoom-sheet .source-trimmed { max-width: none; }
 .question-images .source-trimmed img, .paper-preview-images .source-trimmed img, .question-zoom-sheet .source-trimmed img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border: 0; border-radius: 0; }
 .source-tail-clipped { width: 100%; max-width: 900px; overflow: hidden; margin: 0 auto; background: #fefefe; border: 1px solid var(--line); border-radius: 6px; }
 .question-images .source-tail-clipped img, .paper-preview-images .source-tail-clipped img { display: block; width: 100%; max-width: none; height: auto; margin: 0; border: 0; border-radius: 0; }

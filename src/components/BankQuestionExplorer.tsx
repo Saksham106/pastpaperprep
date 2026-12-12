@@ -15,7 +15,7 @@ type BankExplorerData = NonNullable<Awaited<ReturnType<typeof loadBankExplorer>>
 
 /** The public question-bank explorer, shared by bank, topic, and paper routes. */
 export function BankQuestionExplorer({ slug, explorer, routePreset, fullPaperHrefs, notesLinks, notesCard }: { slug: BankSlug; explorer: BankExplorerData; routePreset?: ExplorerSearchParams; fullPaperHrefs?: Record<string, string>; notesLinks?: Record<string, { href: string; label: string }>; notesCard?: NotesCard }) {
-  const { localPreview, initialState, initialQuestions, initialAssets, initialTeasers } = explorer;
+  const { localPreview, initialState, initialQuestions, initialAssets, initialTeasers, memberFirstScreenIds } = explorer;
   // Question images come from signed Storage/R2 URLs; open those connections while JS loads.
   for (const origin of assetOriginsForBank(slug)) preconnect(origin);
   // Free questions get their image links from this static index. Fetching it while the scripts
@@ -32,6 +32,7 @@ export function BankQuestionExplorer({ slug, explorer, routePreset, fullPaperHre
       initialState={initialState}
       initialTeasers={initialTeasers}
       initialAssets={initialAssets}
+      memberFirstScreenIds={memberFirstScreenIds}
       bootstrapUrl={localPreview ? undefined : `/api/banks/bootstrap?bank=${encodeURIComponent(slug)}`}
       hydrateFromLocation
       routePreset={routePreset}

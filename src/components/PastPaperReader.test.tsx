@@ -238,6 +238,15 @@ describe("PastPaperReader", () => {
     await waitFor(() => expect(page().width).toBe(125));
     expect(screen.queryByRole("combobox", { name: "PDF zoom" })).not.toBeInTheDocument();
   });
+  it("follows a trackpad pinch made of many small steps instead of snapping back to fit", async () => {
+    render(<PastPaperReader />);
+    const page = () => screen.getByRole("img", { name: /Question paper, page 1/ }) as HTMLCanvasElement;
+    await waitFor(() => expect(page().width).toBe(100));
+    const stage = screen.getByRole("tabpanel");
+    for (let i = 0; i < 24; i += 1) fireEvent.wheel(stage, { deltaY: -6, ctrlKey: true });
+    await waitFor(() => expect(page().width).toBeGreaterThan(190));
+    expect(screen.getByRole("button", { name: /reset to fit width/ }).textContent).not.toBe("100%");
+  });
   it("recovers from a failed PDF fetch with an explicit retry", async () => {
     vi.mocked(fetch).mockRejectedValueOnce(new Error("offline"));
     render(<PastPaperReader />);

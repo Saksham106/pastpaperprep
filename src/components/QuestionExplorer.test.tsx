@@ -1650,24 +1650,42 @@ describe("QuestionExplorer asset loading", () => {
     expect(fetchMock.mock.calls.filter(([input]) => String(input).startsWith("/api/banks/bootstrap"))).toHaveLength(1);
   });
 
-  it("on the default view, signs a member's first screen inside the bootstrap instead of a second request", async () => {
+  it("on a cold default view, signs the server's first screen inside the bootstrap and never again after the index lands", async () => {
     window.history.replaceState({}, "", "/banks/ib-sl");
     document.cookie = "sb-test-auth-token=x; path=/";
+    const all = loadBankQuestions("ib-sl");
+    const free = all.filter((question) => freeIds.has(question.id)).slice(0, 24);
+    // The page HTML a guest gets: free questions only, so the page itself can't know a member's first paid rows.
+    const initial = prepareQuestionsForDelivery(free, []);
+    const firstPaid = all.filter((question) => !freeIds.has(question.id)).slice(0, 6).map((question) => question.id);
+    const index = { version: 1, bank: "ib-sl", questions: [...all.filter((question) => !freeIds.has(question.id)).slice(0, 30), ...free].map(toPublicQuestionMetadata) };
     let firstScreen: string | null = null;
-    const fetchMock = assetFetch(() => Promise.resolve(new Response(JSON.stringify({
-      access: member, studyState: { savedIds: [], attemptedIds: [] },
-      firstAssets: { expiresIn: 3600, assets: [{ questionId: paidQuestion.id, kind: "question", urls: [`https://assets.example/first-${paidQuestion.id}.webp`] }] },
-    }), { status: 200 })));
-    const tracked = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      if (String(input).startsWith("/api/banks/bootstrap")) firstScreen = new Headers(init?.headers).get("x-ppp-first-screen");
-      return fetchMock(input, init);
-    });
-    vi.stubGlobal("fetch", tracked);
-    render(<QuestionExplorer questions={[paidQuestion]} bankSlug="ib-sl" access={anonymous} initialState={fullBank} bootstrapUrl="/api/banks/bootstrap?bank=ib-sl" hydrateFromLocation />);
+    const signed: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.startsWith("/api/banks/bootstrap")) {
+        firstScreen = new Headers(init?.headers).get("x-ppp-first-screen");
+        return new Response(JSON.stringify({ access: member, studyState: { savedIds: [], attemptedIds: [] },
+          firstAssets: { expiresIn: 3600, assets: firstPaid.map((questionId) => ({ questionId, kind: "question", urls: [`https://assets.example/first-${questionId}.webp`] })) } }), { status: 200 });
+      }
+      if (url.startsWith("/bank-index/")) return new Response(JSON.stringify(index), { status: 200 });
+      if (url.startsWith("/api/assets/free?")) {
+        const params = new URL(url, "https://pastpaperprep.com").searchParams;
+        return new Response(JSON.stringify({ expiresIn: 3600, maxAge: 900, asset: { questionId: params.get("id"), kind: params.get("kind"), urls: [`https://assets.example/free-${params.get("id")}.webp`] } }), { status: 200 });
+      }
+      if (url === "/api/assets/sign") {
+        const body = JSON.parse(String(init?.body)) as { requests: Array<{ questionId: string; kind: string }> };
+        signed.push(...body.requests.map((request) => request.questionId));
+        return new Response(JSON.stringify({ expiresIn: 3600, assets: body.requests.map((request) => ({ ...request, urls: [`https://assets.example/paid-${request.questionId}.webp`] })) }), { status: 200 });
+      }
+      return new Response("{}", { status: 404 });
+    }));
+    render(<QuestionExplorer questions={initial} bankSlug="ib-sl" indexUrl="/bank-index/ib-sl.v1.json" access={anonymous} initialState={{ search: "", sort: "paper", filters: {}, freeOnly: true, savedOnly: false, courseRoute: "all", visible: 24 }} bootstrapUrl="/api/banks/bootstrap?bank=ib-sl" memberFirstScreenIds={firstPaid} hydrateFromLocation />);
 
-    await waitFor(() => expect(screen.getByRole("img", { name: /original question/i })).toHaveAttribute("src", expect.stringContaining(`first-${paidQuestion.id}`)));
-    expect(firstScreen).toBe(paidQuestion.id);
-    expect(signBodies(fetchMock)).toHaveLength(0);
+    await waitFor(() => expect(firstScreen).toBe(firstPaid.join(",")));
+    await waitFor(() => expect(signed.length).toBeGreaterThan(0));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(signed.filter((id) => firstPaid.includes(id))).toEqual([]);
   });
 
   it("signs paid questions from this tab's cached access without waiting for bootstrap", async () => {

@@ -71,3 +71,10 @@
   .canvasSlot { padding: 10px 8px; }
   .viewer.focused { inset: 8px; width: calc(100% - 16px); height: calc(100dvh - 16px); padding: 10px; }
 }
+/* Narrow phones (360 px): the timer, zoom, View and Download keep one row. */
+@media (max-width: 400px) {
+  .toolbar { gap: 4px; }
+  .zoom { gap: 0; }
+  .zoom button { min-width: 32px; }
+  .zoom .zoomLevel { min-width: 42px; padding: 0 2px; }
+}

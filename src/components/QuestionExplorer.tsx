@@ -320,6 +320,7 @@ function SessionQuestionExplorer({
   initialAssets = [],
   studyState = EMPTY_STUDY_STATE,
   bootstrapUrl,
+  memberFirstScreenIds,
   hydrateFromLocation = false,
   routePreset,
   fullPaperHrefs,
@@ -340,6 +341,9 @@ access: ExplorerAccess;
   initialAssets?: readonly FirstScreenFreeAsset[];
   studyState?: ExplorerStudyState;
   bootstrapUrl?: string;
+  /** The paid questions a member sees first on this view (server ordering before the free-only filter): signed
+   *  inside the bootstrap request on a first visit, so their images don't wait for a second round trip. */
+  memberFirstScreenIds?: readonly string[];
   hydrateFromLocation?: boolean;
   /** Filters a topic or paper route implies, e.g. `{ topic: "Algebra and graphs" }`. */
   routePreset?: ExplorerSearchParams;
@@ -655,9 +659,6 @@ access: ExplorerAccess;
   }, [bankSlug, catalogQuestions, listFilters, indexLoaded, partialTopics, listSearch, searchResult, sort, effectiveFreeOnly, savedOnly, savedIds, unseenOnly, seenAtLoad, studyKnown, retryOnly, results, retryAtLoad]);
   const { matched: matching, shown: filtered } = useMemo(() => listFor(effectiveCourseRoute), [listFor, effectiveCourseRoute]);
   const savedWorksheetView = Boolean(worksheetId) && !addingQuestions;
-  // A member's first questions (the list before the free-only filter), signed inside the bootstrap request.
-  const firstScreenSignIds = useEffectEvent(() => matching.slice(0, FIRST_SCREEN_SIGN_LIMIT)
-    .filter((question) => !isPreviewQuestion(question.bankSlug, question.id)).map((question) => question.id));
   // A chapter no question is mainly about (Accountancy's "Use of Spreadsheet in Business Applications" is only ever a
   // secondary topic) lists nothing by main topic: offer the questions that partly cover it instead of a bare empty list.
   const partialTopicFallback = useMemo(() => {
@@ -1017,7 +1018,7 @@ access: ExplorerAccess;
     // First visit in this tab (nothing cached) on the bank's default view: the bootstrap also signs the first screen
     // of paid questions, so a member's images don't wait for a second request after it (and the page makes one call
     // fewer). With URL filters the first screen isn't known yet, so those pages sign as usual.
-    const sign = !cached && !localPreview && !window.location.search ? firstScreenSignIds() : [];
+    const sign = !cached && !localPreview && !window.location.search ? (memberFirstScreenIds ?? []).slice(0, FIRST_SCREEN_SIGN_LIMIT) : [];
     const signRequests = sign.map((questionId) => ({ questionId, kind: "question" as const }));
     fetch(bootstrapUrl, { cache: "no-store", credentials: "same-origin", ...(sign.length ? { headers: { [FIRST_SCREEN_HEADER]: sign.join(",") } } : {}) })
       .then(async (response) => {

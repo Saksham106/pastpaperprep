@@ -10,7 +10,8 @@
 /** Words that carry no topic meaning in a search for questions. */
 const STOP_WORDS = new Set(["a", "an", "and", "the", "of", "on", "in", "for", "to", "with", "about", "or", "&", "question", "questions", "q", "qs", "qn", "problem", "problems", "topic", "topics", "practice", "practise", "past"]);
 
-export type PaperIntent = { paper?: number; component?: string };
+/** setCode: a slash-delimited set code ("55/1/1", CBSE), matched against the question's component, "55/1" as a prefix. */
+export type PaperIntent = { paper?: number; component?: string; setCode?: string };
 export type SearchQuery = { words: string[]; paper?: PaperIntent };
 
 /** Lower case, dashes / underscores / slashes as spaces, single spaces. */
@@ -23,9 +24,18 @@ export function normalizeSearchText(text: string): string {
  * "p2" (paper 2), "p1b" / "paper 1b" (IB component P1B) or "paper 22" / "p22" (a Cambridge component).
  */
 export function parseSearchQuery(query: string): SearchQuery | null {
-  let text = normalizeSearchText(query).trim();
+  let raw = query.toLocaleLowerCase();
   let paper: PaperIntent | undefined;
-  const named = /(?:^|\s)(?:paper|p)\s?(\d{1,2})([ab])?(?=\s|$)/.exec(text);
+  // A set code ("55/1/1") is one token: split at the slashes it would match unrelated numbers anywhere (2026-12-12
+  // review: "55/1/1" went from 101 to 1,271 CBSE Physics matches). A Cambridge "0620/22" keeps just its component.
+  const setCode = /(?:^|\s)(\d{1,4}(?:\/\d{1,3}){1,3})(?=\s|$)/.exec(raw);
+  if (setCode) {
+    const parts = setCode[1].split("/");
+    paper = parts[0].length === 4 ? { component: parts[1] } : { setCode: setCode[1] };
+    raw = `${raw.slice(0, setCode.index)} ${raw.slice(setCode.index + setCode[0].length)}`;
+  }
+  let text = normalizeSearchText(raw).trim();
+  const named = paper ? null : /(?:^|\s)(?:paper|p)\s?(\d{1,2})([ab])?(?=\s|$)/.exec(text);
   if (named) {
     const [, digits, part] = named;
     paper = part ? { component: `p${digits}${part}` } : digits.length === 2 ? { component: digits } : { paper: Number(digits) };
@@ -51,6 +61,10 @@ export function matchesPaper(question: { paper?: number | string | null; compone
   const intent = query.paper;
   if (!intent) return true;
   if (intent.paper !== undefined) return Number(question.paper) === intent.paper;
+  if (intent.setCode) {
+    const code = (question.component ?? "").toLocaleLowerCase();
+    return code === intent.setCode || code.startsWith(`${intent.setCode}/`);
+  }
   const component = (question.component ?? "").toLocaleLowerCase();
   return component === intent.component || component === intent.component?.replace(/^p/, "");
 }
