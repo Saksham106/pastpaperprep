@@ -29,3 +29,10 @@
 
 .reference { display: flex; }
 .dock :global(.periodic-button) { min-height: 40px; color: #fff; background: transparent; border-color: rgb(255 255 255 / .28); }
+/* Narrow phones (360 px): the dock fits the screen; reference buttons keep their icon, their name is read out only. */
+@media (max-width: 400px) {
+  .dock { max-width: calc(100vw - 16px); gap: 4px; padding: 5px; }
+  .dockSwitch button { padding: 0 10px; }
+  .dockMark { padding: 0 12px; }
+  .dock :global(.periodic-label) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

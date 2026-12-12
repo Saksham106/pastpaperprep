@@ -20,6 +20,7 @@ vi.mock("@/components/helper/mermaid", () => ({ renderMermaid: async () => "<svg
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 // A plain anchor, like the AA snapshot test: navigation is observed through the click it receives.
 vi.mock("next/link", () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,
 }));
 vi.mock("@/lib/supabase/browser", () => ({

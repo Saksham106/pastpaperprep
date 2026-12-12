@@ -33,6 +33,7 @@ export type PublicQuestionMetadata = {
   markschemeImageCount: number;
   /** Pixel [width, height] of each question image (null where unknown), so its placeholder has the image's shape. */
   imageSizes?: Array<[number, number] | null>;
+  imageTrims?: Array<number | null>;
   /** Shared case study (IB Business Management): the leading question images that every question of one case repeats. */
   stimulusId?: string;
   stimulusImageCount?: number;
@@ -82,6 +83,8 @@ export function toPublicQuestionMetadata(question: UnifiedQuestion): PublicQuest
     markschemeImageCount: question.markschemeImageCount,
     ...(Array.isArray(question.imageSizes) && question.imageSizes.length === question.questionImageCount && question.imageSizes.some(Boolean)
       ? { imageSizes: question.imageSizes.map((size) => size && [size[0], size[1]] as [number, number]) } : {}),
+    ...(Array.isArray(question.imageTrims) && question.imageTrims.length === question.questionImageCount && question.imageTrims.some(Boolean)
+      ? { imageTrims: question.imageTrims.map((height) => height ?? null) } : {}),
     ...(question.stimulusId && question.stimulusImageCount ? { stimulusId: question.stimulusId, stimulusImageCount: question.stimulusImageCount, ...(question.stimulusKey ? { stimulusKey: question.stimulusKey } : {}) } : {}),
     ...(question.hasExplanation ? { hasExplanation: true as const } : {}),
     ...(question.syllabusRoute === "both" && resolveCourseRoute(question.bankSlug, question.paper, undefined, question.primaryTopic) !== "both" ? { syllabusRoute: "both" as const } : {}),
@@ -97,11 +100,16 @@ export function createPublicBankIndex(
   bank: BankSlug,
   questions: readonly UnifiedQuestion[],
   imageSizes?: (questionId: string) => Array<[number, number] | null> | undefined,
+  imageTrims?: (questionId: string, sizes: Array<[number, number] | null> | undefined) => Array<number | null> | undefined,
 ): PublicBankIndex {
   return {
     version: PUBLIC_BANK_INDEX_VERSION,
     bank,
-    questions: questions.map((question) => toPublicQuestionMetadata(imageSizes ? { ...question, imageSizes: imageSizes(question.id) } : question)),
+    questions: questions.map((question) => {
+      const sizes = imageSizes ? imageSizes(question.id) : question.imageSizes;
+      const trims = imageTrims?.(question.id, sizes);
+      return toPublicQuestionMetadata({ ...question, ...(imageSizes ? { imageSizes: sizes } : {}), ...(trims ? { imageTrims: trims } : {}) });
+    }),
   };
 }
 

@@ -16,7 +16,7 @@ export function FormulaListButton({ bank, year, years, variant = "inline", sourc
   const lists = years ? formulaListsForYears(bank, years) : [formulaListFor(bank, year)].filter((list) => list !== undefined);
   if (!lists.length) return null;
   const links = lists.map((list) => <a key={list.code} className={`periodic-button${lists.length === 1 ? ` is-${variant}` : ""}`} href={list.url} target="_blank" rel="noopener noreferrer" onClick={() => trackProductEvent("formula_list_open", { source, list: list.code })}>
-    <MathOperations aria-hidden="true" weight="bold" /> {list.label}
+    <MathOperations aria-hidden="true" weight="bold" /> <span className="periodic-label">{list.label}</span>
   </a>);
   if (lists.length === 1) return links[0];
   return <div className={`formula-list-links is-${variant}`} role="group" aria-label="Reference sheets by exam year">{links}</div>;

@@ -3,9 +3,10 @@ import { hasBankAccess, isPreviewQuestion, type AccessEntitlement } from "@/lib/
 import { isLocalEconomicsBank, type BankSlug } from "@/lib/banks";
 import type { UnifiedQuestion } from "@/lib/questions";
 import { buildSearchCorpus, type SearchCorpusRow } from "@/lib/question-search-corpus-build";
+import { matchesAllWords, matchesPaper, normalizeSearchText, parseSearchQuery } from "@/lib/search-match";
 
 export type { SearchCorpusRow };
-type SearchRow = SearchCorpusRow & { preview: boolean };
+type SearchRow = SearchCorpusRow & { preview: boolean; fullWords: string; publicWords: string };
 
 // The loader owns immutable normalized corpora. Key by that exact array, not bank
 // name (runtime modes may differ). Weak keys retain no superseded corpus; no user
@@ -14,7 +15,7 @@ const preparedCorpora = new WeakMap<readonly UnifiedQuestion[], readonly SearchR
 const preparedRows = new WeakMap<readonly SearchCorpusRow[], readonly SearchRow[]>();
 
 function withPreview(rows: readonly SearchCorpusRow[]): SearchRow[] {
-  return rows.map(row => ({ ...row, preview: isPreviewQuestion(row.bankSlug, row.id) }));
+  return rows.map(row => ({ ...row, preview: isPreviewQuestion(row.bankSlug, row.id), fullWords: normalizeSearchText(row.fullText), publicWords: normalizeSearchText(row.publicText) }));
 }
 
 function prepareSearch(questions: readonly UnifiedQuestion[]): readonly SearchRow[] {
@@ -64,22 +65,22 @@ function matchIds(
   now: Date,
   allowLocalPreview: boolean,
 ): string[] {
-  const normalizedQuery = query.trim().toLocaleLowerCase();
-  if (!normalizedQuery) return [];
+  const parsed = parseSearchQuery(query);
+  if (!parsed) return [];
 
   // Question and answer access currently have identical preview/bank predicates.
   // Resolve bank access once per request, never across users or expiry boundaries.
   const bankAccess = new Map<BankSlug, boolean>();
-  const ids: string[] = [];
+  const readable: Array<{ question: SearchRow; text: string }> = [];
   for (const question of rows) {
+    if (!matchesPaper(question, parsed)) continue;
     let allowed = bankAccess.get(question.bankSlug);
     if (allowed === undefined) {
       allowed = (allowLocalPreview && isLocalEconomicsBank(question.bankSlug)) ||
         hasBankAccess(question.bankSlug, entitlements, now);
       bankAccess.set(question.bankSlug, allowed);
     }
-    const text = allowed || question.preview ? question.fullText : question.publicText;
-    if (text.includes(normalizedQuery)) ids.push(question.id);
+    readable.push({ question, text: allowed || question.preview ? question.fullWords : question.publicWords });
   }
-  return ids;
+  return readable.filter(({ text }) => matchesAllWords(text, parsed)).map(({ question }) => question.id);
 }

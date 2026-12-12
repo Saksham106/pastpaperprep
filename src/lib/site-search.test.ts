@@ -112,3 +112,21 @@ describe("site search", () => {
     expect(searchSite(index, papers, "zzzz")).toEqual({ intent: "none", papers: [], subjects: [], topics: [] });
   });
 });
+
+describe("matchTopics: words in any order", () => {
+  const topic = (label: string, count: number) => ({ label, href: `/t/${count}`, count, bank: "igcse" }) as never;
+  const topics = [topic("The mole and the Avogadro constant", 40), topic("Averages: mean, median and mode", 30), topic("Median of grouped data", 20), topic("Mean speed", 10)];
+
+  it("finds a topic from a plural or reordered words", () => {
+    expect(matchTopics(topics, "moles").map((t: { label: string }) => t.label)).toEqual(["The mole and the Avogadro constant"]);
+    expect(matchTopics(topics, "mode median").map((t: { label: string }) => t.label)).toEqual(["Averages: mean, median and mode"]);
+  });
+
+  it("offers the closest topics when no label has every word", () => {
+    expect(matchTopics(topics, "mean median range").map((t: { label: string }) => t.label)).toEqual(["Averages: mean, median and mode", "Median of grouped data", "Mean speed"]);
+  });
+
+  it("keeps exact phrase matches first", () => {
+    expect(matchTopics(topics, "median of")[0]).toMatchObject({ label: "Median of grouped data" });
+  });
+});

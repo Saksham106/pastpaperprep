@@ -110,6 +110,7 @@ Page-speed data (Web Vitals: LCP, INP, CLS, FCP, TTFB) comes from the anonymous 
 | `home_search` | landing-page search box (Enter or a result) | `found`, `kind` (paper, topic, topics, papers, none), `intent`, `query` |
 | `past_paper_open` | free paper page | `bank`, `paper` |
 | `past_paper_timer_start` | paper timer | `bank` |
+| `past_paper_zoom` | paper reader zoom: − / % / + buttons, +/−/0 keys, ctrl+wheel (trackpad pinch), two-finger pinch, double-click on a page (2× and back). At most one per 1.5 s, so a pinch counts once | `bank`, `via` (`button`, `key`, `wheel`, `pinch`, `double_click`), `percent` (new zoom, 100 = fit width) |
 | `past_paper_mark_open` | "Mark this paper" / "Mark it" | `bank` |
 | `past_paper_report_view` | "See where your marks went" | `bank`, `complete` |
 | `past_paper_practice_click` | the report's one practice button | `bank` |

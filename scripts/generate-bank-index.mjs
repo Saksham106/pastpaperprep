@@ -454,6 +454,25 @@ const isSize = (value) => Array.isArray(value) && value.length === 2 && value.ev
  * Each question image's pixel size, so a card's loading placeholder has the image's shape. Same
  * decoding as questionShapes in src/lib/image-sizes.ts; left out unless it covers every image.
  */
+/** src/data/question-trims/<bank>.json from scripts/generate-question-trims.mts; null when the bank has none. */
+export async function readQuestionTrims(bank) {
+  return readFile(join(root, "src", "data", "question-trims", `${bank}.json`), "utf8")
+    .then((text) => JSON.parse(text), (error) => { if (error.code === "ENOENT") return null; throw error; });
+}
+
+/**
+ * The visible height of a multiple-choice question's last image when its blank tail is trimmed on screen. Same rule
+ * as questionTrims in src/lib/question-trims.ts: only when the pinned pixel size equals the question's image size.
+ */
+export function withImageTrims(question, trims) {
+  const entry = trims && Object.hasOwn(trims.questions, question.id) ? trims.questions[question.id] : null;
+  if (!Array.isArray(entry) || !Array.isArray(question.imageSizes)) return question;
+  const [index, width, height, visible] = entry;
+  const size = question.imageSizes[index];
+  if (!size || size[0] !== width || size[1] !== height || !Number.isSafeInteger(visible) || visible <= 0 || visible >= height) return question;
+  return { ...question, imageTrims: question.imageSizes.map((_, i) => (i === index ? visible : null)) };
+}
+
 export function withImageSizes(question, shapes) {
   const values = shapes && Object.hasOwn(shapes.questions, question.id) ? shapes.questions[question.id] : null;
   if (!Array.isArray(values) || values.length !== question.questionImageCount) return question;
@@ -478,11 +497,12 @@ export async function generateBankIndexes() {
     const rawBank = JSON.parse(await readFile(join(root, "src", "data", directory, `${bank}.json`), "utf8"));
     const rawQuestions = rawBank.questions;
     const shapes = await readQuestionShapes(bank);
+    const trims = await readQuestionTrims(bank);
     const questions = rawQuestions.map((raw) => metadataFromRaw(raw, {
       bank,
       normalizedProduction: directory === "production",
       localEconomics: bank === "ib-economics-hl" || bank === "ib-economics-sl",
-    })).sort(sortQuestions).map((question) => withImageSizes(question, shapes));
+    })).sort(sortQuestions).map((question) => withImageTrims(withImageSizes(question, shapes), trims));
     const payload = { version, bank, questions };
     const serialized = `${JSON.stringify(payload)}\n`;
     assertSafe(serialized, rawQuestions);

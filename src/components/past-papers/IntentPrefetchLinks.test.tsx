@@ -12,7 +12,7 @@ import type { WholePaperDetail } from '@/lib/whole-paper-types';
 import { IGCSE_PAPERS } from './fixtures';
 
 // Inspect the framework boundary; real Next Link is exercised separately.
-vi.mock('next/link', () => ({ default: ({ prefetch, ...props }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) => <a {...props} data-prefetch={String(prefetch)} /> }));
+vi.mock('next/link', () => ({ useLinkStatus: () => ({ pending: false }), default: ({ prefetch, ...props }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) => <a {...props} data-prefetch={String(prefetch)} /> }));
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('./PaperWorkspace', () => ({ PaperWorkspace: ({ children }: { children: import('react').ReactNode }) => <div>{children}</div> }));

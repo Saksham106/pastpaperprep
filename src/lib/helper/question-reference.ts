@@ -199,7 +199,9 @@ export function withAnswer(ref: QuestionReference, field: AskField, answer: stri
 }
 
 /** Short words that point at the question the student has open, when they don't name it. */
-const THIS_QUESTION = /\b(?:this|that|the same)\s+(?:question|q|one|part|problem|mark ?scheme)\b|\bpart\s*\(?[a-h]\)?(?:\s*\(?(?:i{1,3}|iv|v)\)?)?(?=[\s?.,!]|$)|\b(?:can|could|would|will) i (?:say|write|put|get|use)\b|\bwould (?:this|that|it|my answer) (?:get|score|earn|be)\b|\bhow many marks\b/i;
+// Also "the graph" / "this diagram", a bare "explain" or "I don't get it", and "how do I send you the question":
+// site chats on bank pages that asked these got "I can't see the question" (ux-review 2026-12-10).
+const THIS_QUESTION = /\b(?:this|that|the same)\s+(?:question|q|one|part|problem|mark ?scheme)\b|\bpart\s*\(?[a-h]\)?(?:\s*\(?(?:i{1,3}|iv|v)\)?)?(?=[\s?.,!]|$)|\b(?:can|could|would|will) i (?:say|write|put|get|use)\b|\bwould (?:this|that|it|my answer) (?:get|score|earn|be)\b|\bhow many marks\b|\b(?:this|that|the)\s+(?:graph|diagram|figure|table|picture|image|data|qt|qn)\b|^\s*(?:pls\s+|please\s+)?(?:explain|help|help me|hint|i\s+don'?t\s+(?:get|understand)(?:\s+(?:it|this))?|how\s+do\s+(?:i|you)\s+(?:do|solve|start)\s+(?:it|this))\W*$|\bsend\s+(?:you|u)\s+(?:the\s+|a\s+|my\s+)?(?:q|qt|qn|question|problem)\b/i;
 
 export function pointsAtOpenQuestion(text: string): boolean {
   return THIS_QUESTION.test(text);

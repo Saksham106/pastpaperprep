@@ -129,6 +129,46 @@ function assertCurrentScope(isCurrent: () => boolean): void {
   if (!isCurrent()) throw new DOMException("Asset request scope expired", "AbortError");
 }
 
+/**
+ * A sign response's links for exactly `batch` (from POST /api/assets/sign, or the first screen the bank bootstrap
+ * signed), keyed like signedAssetKey. Throws on anything malformed, missing or extra.
+ */
+export function parseSignedAssets(payload: Record<string, unknown> | null, batch: readonly AssetRequest[], localPreview = false): Map<string, SignedAsset> {
+  if (
+    !payload ||
+    typeof payload.expiresIn !== "number" ||
+    payload.expiresIn <= 0 ||
+    !Array.isArray(payload.assets) ||
+    payload.assets.length !== batch.length ||
+    !payload.assets.every((asset) => validAsset(asset, localPreview))
+  ) {
+    throw new Error("Invalid signed asset response");
+  }
+  const expiresAt = Date.now() + Math.max(payload.expiresIn - 30, 1) * 1000;
+  const expected = new Set(batch.map((request) => signedAssetKey(request.questionId, request.kind)));
+  const signed = new Map<string, SignedAsset>();
+  for (const asset of payload.assets as Array<AssetRequest & Omit<SignedAsset, "expiresAt" | keyof AssetRequest>>) {
+    const key = signedAssetKey(asset.questionId, asset.kind);
+    if (!expected.delete(key) || signed.has(key)) throw new Error("Invalid signed asset response");
+    signed.set(key, { ...asset, expiresAt });
+  }
+  if (expected.size) throw new Error("Invalid signed asset response");
+  return signed;
+}
+
+/** Questions the page will show first for a member, signed in this response so their images don't wait on a second request. */
+export const FIRST_SCREEN_SIGN_LIMIT = 6;
+
+/** Request header carrying those ids to the bank bootstrap (a header keeps the bootstrap URL itself unchanged). */
+export const FIRST_SCREEN_HEADER = "x-ppp-first-screen";
+
+/** "id1,id2": at most FIRST_SCREEN_SIGN_LIMIT plausible question ids; anything else is ignored. */
+export function firstScreenIds(value: string | null): string[] {
+  if (!value) return [];
+  const ids = value.split(",").map((id) => id.trim()).filter((id) => /^[A-Za-z0-9_.:-]{1,160}$/.test(id));
+  return [...new Set(ids)].slice(0, FIRST_SCREEN_SIGN_LIMIT);
+}
+
 export type SignedAssetBatches = { assets: Map<string, SignedAsset>; failedKeys: string[]; error?: Error };
 
 /**
@@ -161,25 +201,7 @@ export async function signAssetBatches(
       throw new Error(message);
     }
 
-    if (
-      !payload ||
-      typeof payload.expiresIn !== "number" ||
-      payload.expiresIn <= 0 ||
-      !Array.isArray(payload.assets) ||
-      payload.assets.length !== batch.length ||
-      !payload.assets.every((asset) => validAsset(asset, localPreview))
-    ) {
-      throw new Error("Invalid signed asset response");
-    }
-    const expiresAt = Date.now() + Math.max(payload.expiresIn - 30, 1) * 1000;
-    const expected = new Set(batch.map((request) => signedAssetKey(request.questionId, request.kind)));
-    const signed = new Map<string, SignedAsset>();
-    for (const asset of payload.assets as Array<AssetRequest & Omit<SignedAsset, "expiresAt" | keyof AssetRequest>>) {
-      const key = signedAssetKey(asset.questionId, asset.kind);
-      if (!expected.delete(key) || signed.has(key)) throw new Error("Invalid signed asset response");
-      signed.set(key, { ...asset, expiresAt });
-    }
-    if (expected.size) throw new Error("Invalid signed asset response");
+    const signed = parseSignedAssets(payload, batch, localPreview);
     onBatch?.(signed);
     return signed;
   };

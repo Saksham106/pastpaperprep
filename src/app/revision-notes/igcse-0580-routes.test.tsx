@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 vi.mock("next/link", () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ href, children, ...rest }: { href: string; children: ReactNode; prefetch?: unknown }) => {
     delete rest.prefetch;
     return <a href={href} {...rest}>{children}</a>;

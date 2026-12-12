@@ -6,9 +6,11 @@ import { SourceCropImage } from "@/components/SourceCropImage";
 import type { BankSlug } from "@/lib/banks";
 import { isImageSize, type ImageSize } from "@/lib/image-sizes";
 import type { VisibleImageCrop } from "@/lib/reviewed-blank-tails";
+import { trimmedSize } from "@/lib/question-trims";
 
 /** An empty `src` is a page still being signed again (its link failed): a blank box of the same size. */
-export type ZoomImage = { src: string; alt: string; size?: ImageSize | null; crop?: VisibleImageCrop | null };
+/** visibleHeight: a multiple-choice crop shown without its blank tail (src/lib/question-trims.ts). */
+export type ZoomImage = { src: string; alt: string; size?: ImageSize | null; crop?: VisibleImageCrop | null; visibleHeight?: number | null };
 
 /** Never more than this many times the size the question has on the page: scans blur past it. */
 export const ZOOM_MAX_OF_PAGE = 3;
@@ -63,7 +65,7 @@ export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWid
   const scroller = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
   const [scale, setScale] = useState(1);
-  const fit = fitWidth(images.map((image) => image.size), viewport, pageWidth);
+  const fit = fitWidth(images.map((image) => trimmedSize(image.size, image.visibleHeight)), viewport, pageWidth);
   const limits = zoomLimits(fit, pageWidth);
   const width = Math.round(fit * scale);
   const percent = Math.round((width / (pageWidth > 0 ? pageWidth : fit)) * 100);
@@ -151,8 +153,8 @@ export function QuestionImageZoom({ images, bankSlug, questionId, label, pageWid
         onClick={(event) => { if (pressedBackdrop.current && event.target === event.currentTarget) close(); }}>
         <div className="question-zoom-sheet" style={{ width }}>
           {images.map((image, index) => image.src
-            ? <SourceCropImage key={image.src} bankSlug={bankSlug} questionId={questionId} src={image.src} alt={image.alt} crop={image.crop} size={image.size} />
-            : <span key={`loading-${index}`} className="question-zoom-loading" role="img" aria-label={`${image.alt}, loading`} style={{ aspectRatio: image.size ? `${image.size[0]} / ${image.size[1]}` : "1 / 0.7" }} />)}
+            ? <SourceCropImage key={image.src} bankSlug={bankSlug} questionId={questionId} src={image.src} alt={image.alt} crop={image.crop} size={image.size} visibleHeight={image.visibleHeight} />
+            : <span key={`loading-${index}`} className="question-zoom-loading" role="img" aria-label={`${image.alt}, loading`} style={{ aspectRatio: image.size ? `${image.size[0]} / ${trimmedSize(image.size, image.visibleHeight)![1]}` : "1 / 0.7" }} />)}
         </div>
       </div>
       <button type="button" className="question-zoom-close" aria-label="Close" onClick={close}><X weight="bold" aria-hidden="true" /></button>

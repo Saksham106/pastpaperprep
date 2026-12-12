@@ -196,6 +196,8 @@ export function parsePaperQuery(input: string): PaperQuery {
   if (slash) return { code: slash[1], component: slash[2], paper: slash[2][0], session: ({ f: 'feb-march', m: 'may-june', o: 'oct-nov' } as const)[slash[3][0] as 'f' | 'm' | 'o'], year: 2000 + Number(slash[4]) };
   const file = /\b(\d{4})_([msw])(\d{2})_(?:qp|ms)_(\d{2})\b/.exec(q);
   if (file) return { code: file[1], session: SESSION_LETTER[file[2] as 'm' | 's' | 'w'], year: 2000 + Number(file[3]), component: file[4], paper: file[4][0] };
+  // "9700_" or "0620_s24": an underscore glued to a code is a separator, not part of a word.
+  q = q.replace(/_/g, ' ');
   const out: PaperQuery = {};
   // Students paste the same slash-form session names printed in the matrix.
   q = q.replace(/\b(feb(?:ruary)?)\s*\/\s*(mar(?:ch)?)\b/g, '$1 $2')

@@ -5,7 +5,7 @@ import type Link from "next/link";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // Expose the prefetch decision at the framework boundary, as IntentPrefetchLink.test.tsx does.
-vi.mock("next/link", () => ({ default: ({ prefetch, transitionTypes: _t, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) => <a {...props} data-prefetch={String(prefetch)} /> }));
+vi.mock("next/link", () => ({ useLinkStatus: () => ({ pending: false }), default: ({ prefetch, transitionTypes: _t, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) => <a {...props} data-prefetch={String(prefetch)} /> }));
 import { CourseCards, type CourseGroup } from "./CourseCards";
 import { RECENT_BANKS_KEY } from "@/lib/recent-banks";
 

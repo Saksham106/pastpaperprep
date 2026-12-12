@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Expose the prefetch decision at the framework boundary; real Next Link is covered by
 // IntentPrefetchLink.native.test.tsx.
-vi.mock("next/link", () => ({ default: ({ prefetch, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string; transitionTypes?: unknown }) => { const { transitionTypes, ...anchor } = props; void transitionTypes; return <a {...anchor} data-prefetch={String(prefetch)} />; } }));
+vi.mock("next/link", () => ({ useLinkStatus: () => ({ pending: false }), default: ({ prefetch, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string; transitionTypes?: unknown }) => { const { transitionTypes, ...anchor } = props; void transitionTypes; return <a {...anchor} data-prefetch={String(prefetch)} />; } }));
 vi.mock("@/lib/product-analytics", async (importOriginal) => ({ ...(await importOriginal<object>()), trackProductEvent: vi.fn() }));
 
 import { QuestionExplorer } from "@/components/QuestionExplorer";

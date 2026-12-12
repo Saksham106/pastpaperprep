@@ -6,9 +6,11 @@ import { filterQuestions } from "@/lib/question-filter";
 import { getQuestionRichDetails } from "@/lib/question-delivery";
 import { mergeQuestionRichDetails, publicMetadataToQuestion, toPublicQuestionMetadata } from "@/lib/question-index";
 import { loadQuestionImageShapes } from "@/lib/question-image-shapes";
+import { loadQuestionTrims } from "@/lib/question-trims-server";
 import { loadBankQuestions } from "@/lib/question-loader";
 import { FEED_TEASER_LIMIT, feedTeaserPool, type FeedTeaser } from "@/lib/upgrade-copy";
 import { freeQuestionAssetsForFirstScreen } from "@/lib/free-public-assets";
+import { FIRST_SCREEN_SIGN_LIMIT } from "@/lib/signed-assets";
 
 /** Cards on a first screen: their free images ship in the HTML (the rest come from the index). */
 const FIRST_SCREEN_IMAGE_QUESTIONS = 3;
@@ -42,10 +44,12 @@ export async function loadBankExplorer(slug: BankSlug, routePreset: ExplorerSear
   const sourceById = new Map(allQuestions.map((question) => [question.id, question]));
   // The same image sizes the public bank index carries, so first-page placeholders hold each image's shape.
   const shapesOf = await loadQuestionImageShapes(slug);
+  const trimsOf = await loadQuestionTrims(slug);
   const initialQuestions = initialMatches.slice(0, EXPLORER_PAGE_SIZE).map((question) => {
     const sourceQuestion = sourceById.get(question.id);
     const imageSizes = shapesOf(question.id);
-    const sized = imageSizes?.length === question.questionImageCount ? { ...question, imageSizes } : question;
+    const imageTrims = imageSizes?.length === question.questionImageCount ? trimsOf(question.id, imageSizes) : undefined;
+    const sized = imageSizes?.length === question.questionImageCount ? { ...question, imageSizes, ...(imageTrims ? { imageTrims } : {}) } : question;
     return sourceQuestion
       ? mergeQuestionRichDetails(sized, getQuestionRichDetails(sourceQuestion, [], new Date(), localPreview))
       : sized;
@@ -63,5 +67,12 @@ export async function loadBankExplorer(slug: BankSlug, routePreset: ExplorerSear
       .slice(0, FEED_TEASER_LIMIT)
       .map(({ id, year, session, paper, number, marks, primaryTopic }): FeedTeaser => ({ id, year, session, paper, number, marks, primaryTopic }))
     : [];
-  return { localPreview, initialState, initialQuestions, initialAssets, initialTeasers, routeMatches };
+  // A member's first screen on this view: the same ordering without the free-only filter (guests' HTML only lists free
+  // questions, so the page can't know these until the full index arrives). The paid ones are signed inside the bootstrap.
+  const memberFirstScreenIds = localPreview ? [] : routeMatches
+    .filter((question) => matchesCourseRoute(question.syllabusRoute, initialState.courseRoute))
+    .slice(0, FIRST_SCREEN_SIGN_LIMIT)
+    .filter((question) => !isPreviewQuestion(slug, question.id))
+    .map((question) => question.id);
+  return { localPreview, initialState, initialQuestions, initialAssets, initialTeasers, routeMatches, memberFirstScreenIds };
 }

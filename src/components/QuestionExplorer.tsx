@@ -44,7 +44,7 @@ import { TopicRing } from "@/components/TopicRing";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
 import type { AssetRequest } from "@/lib/asset-access";
 import type { BankSlug } from "@/lib/banks";
-import { FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
+import { FIRST_SCREEN_HEADER, FIRST_SCREEN_SIGN_LIMIT, FREE_PUBLIC_ASSET_LIFETIME_MS, fetchFreeAssets, parseSignedAssets, fetchPdfAssets, fetchSignedAssets, PdfSignError, pdfFailureReason, isSignedAssetFresh, signAssetBatches, lapsedSignedAssetExpiry, preferSignedFreeAssets, resetFreeAssetRecovery, signedAssetKey, type SignedAsset } from "@/lib/signed-assets";
 import type { FirstScreenFreeAsset } from "@/lib/free-public-assets";
 import { useListScrollAnchor } from "@/components/useListScrollAnchor";
 import { buildPaperPath } from "@/lib/worksheet-build-links";
@@ -77,6 +77,7 @@ import { McqAnswerView } from "@/components/McqAnswerView";
 import { AssetPlaceholder, MarkSchemeImage, SourceCropImage } from "@/components/SourceCropImage";
 import { QuestionImageZoom } from "@/components/QuestionImageZoom";
 import { visiblePlaceholderSize } from "@/lib/reviewed-blank-tails";
+import { trimmedSize } from "@/lib/question-trims";
 import { QuestionReport } from "@/components/QuestionReport";
 import { fullPaperQuestionHref } from "@/lib/paper-question-links";
 import { rememberRecentBank } from "@/lib/recent-banks";
@@ -322,6 +323,7 @@ function SessionQuestionExplorer({
   initialAssets = [],
   studyState = EMPTY_STUDY_STATE,
   bootstrapUrl,
+  memberFirstScreenIds,
   hydrateFromLocation = false,
   routePreset,
   fullPaperHrefs,
@@ -342,6 +344,9 @@ access: ExplorerAccess;
   initialAssets?: readonly FirstScreenFreeAsset[];
   studyState?: ExplorerStudyState;
   bootstrapUrl?: string;
+  /** The paid questions a member sees first on this view (server ordering before the free-only filter): signed
+   *  inside the bootstrap request on a first visit, so their images don't wait for a second round trip. */
+  memberFirstScreenIds?: readonly string[];
   hydrateFromLocation?: boolean;
   /** Filters a topic or paper route implies, e.g. `{ topic: "Algebra and graphs" }`. */
   routePreset?: ExplorerSearchParams;
@@ -793,6 +798,12 @@ access: ExplorerAccess;
     trackProductEvent("study_signin_prompt", { bank: bank ?? "unknown", reason: prompt.reason });
   };
   // Upgrade nudges: only for people without this bank, on the normal bank view.
+  // Years with free questions, tagged for students without this bank (guests and free accounts) so they can pick a
+  // year that has questions (question_list_empty, 2026-12-10: a paid year was the commonest free-only dead end).
+  const showFreeYearTags = Boolean(bank) && bankHasFreeTier && !provisional && !bootstrapPending && !resolvedAccess.bankAccess && !worksheetId && !sharedSetView;
+  const freeYearTags = useMemo(() => showFreeYearTags
+    ? new Set(catalogQuestions.filter((question) => isPreviewQuestion(question.bankSlug, question.id)).map((question) => String(question.year)))
+    : undefined, [showFreeYearTags, catalogQuestions]);
   const nudgesActive = Boolean(bank) && !provisional && !resolvedAccess.bankAccess && hasFreeTier(bank as BankSlug) && !worksheetId && !sharedSetView;
   const nudgeBank = bank ?? "unknown";
   // Free-account prompts: guests only (no account). Signed-in free readers get the plan cards instead.
@@ -1018,6 +1029,19 @@ access: ExplorerAccess;
     return () => cancelAnimationFrame(frame);
   }, [focusId, shownQuestions]);
 
+  const applySignedAssets = (assets: Map<string, SignedAsset>, owner: string | null) => {
+    if (!scopeIsCurrent() || !assets.size) return;
+    if (bank && owner) rememberAssets(owner, bank, assets);
+    setSignedAssets((current) => new Map([...current, ...assets]));
+    const detailsById = new Map([...assets.values()].flatMap((asset) => asset.details ? [[asset.questionId, asset.details] as const] : []));
+    if (detailsById.size) {
+      setCatalogQuestions((current) => current.map((question) => {
+        const details = detailsById.get(question.id);
+        return details ? mergeQuestionRichDetails(question, details) : question;
+      }));
+    }
+  };
+
   useEffect(() => {
     if (!bootstrapUrl) return;
     let cancelled = false;
@@ -1045,10 +1069,15 @@ access: ExplorerAccess;
         setBootstrapPending(false);
       });
     }
-    fetch(bootstrapUrl, { cache: "no-store", credentials: "same-origin" })
+    // First visit in this tab (nothing cached) on the bank's default view: the bootstrap also signs the first screen
+    // of paid questions, so a member's images don't wait for a second request after it (and the page makes one call
+    // fewer). With URL filters the first screen isn't known yet, so those pages sign as usual.
+    const sign = !cached && !localPreview && !window.location.search ? (memberFirstScreenIds ?? []).slice(0, FIRST_SCREEN_SIGN_LIMIT) : [];
+    const signRequests = sign.map((questionId) => ({ questionId, kind: "question" as const }));
+    fetch(bootstrapUrl, { cache: "no-store", credentials: "same-origin", ...(sign.length ? { headers: { [FIRST_SCREEN_HEADER]: sign.join(",") } } : {}) })
       .then(async (response) => {
         if (!response.ok) throw new Error("Member state unavailable");
-        return response.json() as Promise<{ access: ExplorerAccess; exportMarker?: string; studyState: ExplorerStudyState; studyStateUnavailable?: boolean }>;
+        return response.json() as Promise<{ access: ExplorerAccess; exportMarker?: string; studyState: ExplorerStudyState; studyStateUnavailable?: boolean; firstAssets?: Record<string, unknown> }>;
       })
       .then((payload) => {
         if (cancelled || !scopeIsCurrent()) return;
@@ -1078,6 +1107,10 @@ access: ExplorerAccess;
           setStudyError("Saved and attempted question state could not load. Your bank access is unaffected.");
         }
         if (payload.access.bankAccess) setFreeOnly(false);
+        if (signRequests.length && payload.firstAssets) {
+          try { applySignedAssets(parseSignedAssets(payload.firstAssets, signRequests), owner); }
+          catch { /* malformed: the page signs these as usual */ }
+        }
       })
       .catch(() => {
         if (cancelled || !scopeIsCurrent()) return;
@@ -1091,7 +1124,9 @@ access: ExplorerAccess;
         if (!cancelled && scopeIsCurrent()) setBootstrapPending(false);
       });
     return () => { cancelled = true; };
-  // studyAttempt re-runs the member read when the student retries a failed practised list.
+  // studyAttempt re-runs the member read when the student retries a failed practised list. applySignedAssets only
+  // calls setters and scope checks, and localPreview is fixed for the page: neither should re-run the member read.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bank, bootstrapUrl, scopeIsCurrent, studyAttempt]);
 
   useEffect(() => {
@@ -1303,19 +1338,6 @@ access: ExplorerAccess;
     const nextUrl = `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`;
     window.history.replaceState(window.history.state, "", nextUrl);
   }, [bootstrapPending, effectiveCourseRoute, effectiveFreeOnly, filters, locationHydrated, partialTopics, resolvedAccess.bankAccess, routePreset, savedOnly, unseenOnly, retryOnly, search, sharedSetView, sort, topicPage, visible, worksheetId, worksheetMode, bank]);
-
-  const applySignedAssets = (assets: Map<string, SignedAsset>, owner: string | null) => {
-    if (!scopeIsCurrent() || !assets.size) return;
-    if (bank && owner) rememberAssets(owner, bank, assets);
-    setSignedAssets((current) => new Map([...current, ...assets]));
-    const detailsById = new Map([...assets.values()].flatMap((asset) => asset.details ? [[asset.questionId, asset.details] as const] : []));
-    if (detailsById.size) {
-      setCatalogQuestions((current) => current.map((question) => {
-        const details = detailsById.get(question.id);
-        return details ? mergeQuestionRichDetails(question, details) : question;
-      }));
-    }
-  };
 
   /**
    * Signs what isn't signed yet: links this session already holds are reused (no request, no
@@ -2122,7 +2144,7 @@ access: ExplorerAccess;
           {earlierAllEmpty && <p className="filter-note">{earlierRenamed ? `Older subtopic names${earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked. The same skills are in the subtopics above.` : `Earlier-syllabus subtopics${earlierYears ? ` (${earlierYears} papers)` : ""} are hidden for the years you picked.`}</p>}
           {!filters.topics?.length && subtopicGroups.all.length > 0 && <button className="text-button subtopic-more" type="button" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide subtopics" : "Show all subtopics"}</button>}
           {!cleanMaths && !!filters.topics?.length && hasOtherSubtopics && <button className="text-button subtopic-more" aria-expanded={showAllSubtopics} onClick={() => setShowAllSubtopics((show) => !show)}>{showAllSubtopics ? "Hide other subtopics" : "Show other subtopics"}</button>}
-          <FilterGroup label="Years" filterKey="years" values={options.years} selected={filters.years ?? []} onToggle={toggle} />
+          <FilterGroup label="Years" filterKey="years" values={options.years} selected={filters.years ?? []} onToggle={toggle} free={freeYearTags} />
           {/* A one-paper CBSE subject has nothing to filter by paper. */}
           {!hidePaperFilter && !(board === "cbse" && options.papers.length <= 1) && <FilterGroup label="Papers" filterKey="papers" values={options.papers} selected={filters.papers ?? []} onToggle={toggle} />}
           <button className="more-filters-button" type="button" aria-expanded={showMoreFilters} onClick={() => setShowMoreFilters((show) => !show)}><Funnel aria-hidden="true" /> {showMoreFilters ? "Fewer filters" : "More filters"}</button>
@@ -2236,13 +2258,13 @@ access: ExplorerAccess;
   );
 }
 
-function FilterGroup({ label, caption, note, hint, filterKey, values, selected, onToggle, bank, progress, empty, emptyNote }: { label: string; /** Small text after the heading, e.g. "2017–2020 papers". */ caption?: string; /** One line under the heading. */ note?: string; /** A line under one value, e.g. the current names of an earlier-syllabus subtopic. */ hint?: (value: string) => ReactNode; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string; /** Practised / total per value (topics, signed in). */ progress?: Readonly<Record<string, TopicProgress>>; /** Values no question matches under the other filters: greyed out and not pickable unless already picked. */ empty?: ReadonlySet<string>; emptyNote?: string }) {
+function FilterGroup({ label, caption, note, hint, filterKey, values, selected, onToggle, bank, progress, empty, emptyNote, free }: { label: string; /** Small text after the heading, e.g. "2017–2020 papers". */ caption?: string; /** One line under the heading. */ note?: string; /** A line under one value, e.g. the current names of an earlier-syllabus subtopic. */ hint?: (value: string) => ReactNode; filterKey: MultiKey; values: string[]; selected: string[]; onToggle: (key: MultiKey, value: string) => void; bank?: string; /** Practised / total per value (topics, signed in). */ progress?: Readonly<Record<string, TopicProgress>>; /** Values no question matches under the other filters: greyed out and not pickable unless already picked. */ empty?: ReadonlySet<string>; emptyNote?: string; /** Values with free questions: a small "Free" tag (only passed to students without this bank). */ free?: ReadonlySet<string> }) {
   const progressId = useId();
   if (!values.length) return null;
   const headingId = label === "Earlier syllabus" ? `filter-${filterKey}-earlier` : `filter-${filterKey}`;
   const noteId = `${headingId}-empty-note`;
   const hasEmpty = Boolean(empty && values.some((value) => empty.has(value)));
-  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}{caption && <span className="filter-caption"> · {caption}</span>}</h3>{note && <p className="filter-group-note">{note}</p>}<div className="filter-options">{values.map((value, index) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); const row = progress?.[value]; const ringId = row && row.done > 0 && row.total > 0 ? `${progressId}-${index}` : undefined; const isEmpty = Boolean(empty?.has(value)); const checked = selected.includes(value); return <Fragment key={value}><label className={isEmpty ? "is-empty" : undefined}><input aria-label={`${label}: ${publicLabel}`} aria-describedby={[ringId, isEmpty && emptyNote ? noteId : undefined].filter(Boolean).join(" ") || undefined} type="checkbox" checked={checked} disabled={isEmpty && !checked} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{row && ringId && <TopicRing done={row.done} total={row.total} id={ringId} />}</label>{(() => { const line = hint?.(value); return line ? <p key={`${value}-hint`} className="filter-hint">{line}</p> : null; })()}</Fragment>; })}</div>{hasEmpty && emptyNote && <p className="filter-note" id={noteId}>{emptyNote}</p>}</div>;
+  return <div className="filter-group" role="group" aria-labelledby={headingId}><h3 id={headingId}>{label}{caption && <span className="filter-caption"> · {caption}</span>}</h3>{note && <p className="filter-group-note">{note}</p>}<div className="filter-options">{values.map((value, index) => { const publicLabel = formatPublicLabel(bank === "igcse" || bank === "igcse-additional" ? formatMathsPickerLabel(bank, value) : value); const row = progress?.[value]; const ringId = row && row.done > 0 && row.total > 0 ? `${progressId}-${index}` : undefined; const isEmpty = Boolean(empty?.has(value)); const checked = selected.includes(value); return <Fragment key={value}><label className={isEmpty ? "is-empty" : undefined}><input aria-label={`${label}: ${publicLabel}`} aria-describedby={[ringId, isEmpty && emptyNote ? noteId : undefined].filter(Boolean).join(" ") || undefined} type="checkbox" checked={checked} disabled={isEmpty && !checked} onChange={() => onToggle(filterKey, value)} /><span>{publicLabel}</span>{free?.has(value) && <span className="filter-free-tag">Free</span>}{row && ringId && <TopicRing done={row.done} total={row.total} id={ringId} />}</label>{(() => { const line = hint?.(value); return line ? <p key={`${value}-hint`} className="filter-hint">{line}</p> : null; })()}</Fragment>; })}</div>{hasEmpty && emptyNote && <p className="filter-note" id={noteId}>{emptyNote}</p>}</div>;
 }
 
 /** "a", "a and b", "a, b and c". */
@@ -2466,7 +2488,7 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         // Each page is one child of the images box (a crop may wrap its img), so the tapped page opens in view.
         const page = [...event.currentTarget.children].findIndex((child) => child.contains(target));
         openZoom("image", Math.max(0, page));
-      }}>{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={question.imageSizes?.[index + 1]} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
+      }}>{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} visibleHeight={question.imageTrims?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={trimmedSize(visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0]), question.imageTrims?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={trimmedSize(question.imageSizes?.[index + 1], question.imageTrims?.[index + 1])} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
       <div className="question-actions">
         <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && !answerOpen && <span className="muted" role="alert">{answerError}</span>}{explanationError && !explanationOpen && <span className="muted" role="alert">{explanationError}</span>}</div>
         <div className="source-links"><ResultBadge result={result} attempted={attempted} />{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
@@ -2481,8 +2503,8 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
       {/* Stays open while a failed or expired link is signed again: blank pages, then the new images at the same zoom. */}
       {zoom ? <QuestionImageZoom bankSlug={question.bankSlug} questionId={question.id} label={`Question ${question.number}, enlarged`} pageWidth={zoom.pageWidth} startPage={zoom.startPage} onClose={() => setZoom(null)}
         images={questionAsset
-          ? questionAsset.urls.map((src, index) => ({ src, crop: questionAsset.displayCrops?.[index], size: questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index], alt: `Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}` }))
-          : Array.from({ length: Math.max(1, question.questionImageCount) }, (_, index) => ({ src: "", size: question.imageSizes?.[index], alt: `Original question ${question.number}${question.questionImageCount > 1 ? ` page ${index + 1}` : ""}` }))} /> : null}
+          ? questionAsset.urls.map((src, index) => ({ src, crop: questionAsset.displayCrops?.[index], size: questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index], visibleHeight: question.imageTrims?.[index], alt: `Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}` }))
+          : Array.from({ length: Math.max(1, question.questionImageCount) }, (_, index) => ({ src: "", size: question.imageSizes?.[index], visibleHeight: question.imageTrims?.[index], alt: `Original question ${question.number}${question.questionImageCount > 1 ? ` page ${index + 1}` : ""}` }))} /> : null}
     </article>
   );
 }

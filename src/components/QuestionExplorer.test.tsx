@@ -1249,6 +1249,20 @@ describe("QuestionExplorer", () => {
     expect(screen.getByRole("button", { name: /more filters/i })).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("tags the free years for students without the bank, and never for members", () => {
+    const all = loadBankQuestions("ib-sl");
+    const preview = all.find((question) => question.id === PREVIEW_QUESTION_IDS["ib-sl"][0])!;
+    const locked = all.find((question) => question.year !== preview.year && !PREVIEW_QUESTION_IDS["ib-sl"].includes(question.id))!;
+    const guestView = render(<QuestionExplorer questions={prepareQuestionsForDelivery([preview, locked], [])} bankSlug="ib-sl" access={{ authenticated: false, bankAccess: false, canExportPdf: false }} />);
+    const years = within(screen.getByRole("group", { name: "Years" }));
+    expect(years.getByRole("checkbox", { name: `Years: ${preview.year}` }).closest("label")).toHaveTextContent("Free");
+    expect(years.getByRole("checkbox", { name: `Years: ${locked.year}` }).closest("label")).not.toHaveTextContent("Free");
+    guestView.unmount();
+
+    render(<QuestionExplorer questions={prepareQuestionsForDelivery([preview, locked], [{ productId: "bank_ib_sl", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null }])} bankSlug="ib-sl" access={fullAccess} />);
+    expect(within(screen.getByRole("group", { name: "Years" })).queryByText("Free")).not.toBeInTheDocument();
+  });
+
   it("collapses subtopics until a topic is chosen but keeps selected ones visible", () => {
     const questions = prepareQuestionsForDelivery(loadBankQuestions("igcse").slice(0, 200), [{ productId: "bank_igcse", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null }]);
     render(<QuestionExplorer questions={questions} bankSlug="igcse" access={fullAccess} />);
@@ -1645,6 +1659,44 @@ describe("QuestionExplorer asset loading", () => {
     expect(screen.getByRole("img", { name: /original question/i })).toHaveAttribute("src", expect.stringContaining(`paid-${paidQuestion.id}-question`));
     expect(signBodies(fetchMock)).toHaveLength(signs);
     expect(fetchMock.mock.calls.filter(([input]) => String(input).startsWith("/api/banks/bootstrap"))).toHaveLength(1);
+  });
+
+  it("on a cold default view, signs the server's first screen inside the bootstrap and never again after the index lands", async () => {
+    window.history.replaceState({}, "", "/banks/ib-sl");
+    document.cookie = "sb-test-auth-token=x; path=/";
+    const all = loadBankQuestions("ib-sl");
+    const free = all.filter((question) => freeIds.has(question.id)).slice(0, 24);
+    // The page HTML a guest gets: free questions only, so the page itself can't know a member's first paid rows.
+    const initial = prepareQuestionsForDelivery(free, []);
+    const firstPaid = all.filter((question) => !freeIds.has(question.id)).slice(0, 6).map((question) => question.id);
+    const index = { version: 1, bank: "ib-sl", questions: [...all.filter((question) => !freeIds.has(question.id)).slice(0, 30), ...free].map(toPublicQuestionMetadata) };
+    let firstScreen: string | null = null;
+    const signed: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.startsWith("/api/banks/bootstrap")) {
+        firstScreen = new Headers(init?.headers).get("x-ppp-first-screen");
+        return new Response(JSON.stringify({ access: member, studyState: { savedIds: [], attemptedIds: [] },
+          firstAssets: { expiresIn: 3600, assets: firstPaid.map((questionId) => ({ questionId, kind: "question", urls: [`https://assets.example/first-${questionId}.webp`] })) } }), { status: 200 });
+      }
+      if (url.startsWith("/bank-index/")) return new Response(JSON.stringify(index), { status: 200 });
+      if (url.startsWith("/api/assets/free?")) {
+        const params = new URL(url, "https://pastpaperprep.com").searchParams;
+        return new Response(JSON.stringify({ expiresIn: 3600, maxAge: 900, asset: { questionId: params.get("id"), kind: params.get("kind"), urls: [`https://assets.example/free-${params.get("id")}.webp`] } }), { status: 200 });
+      }
+      if (url === "/api/assets/sign") {
+        const body = JSON.parse(String(init?.body)) as { requests: Array<{ questionId: string; kind: string }> };
+        signed.push(...body.requests.map((request) => request.questionId));
+        return new Response(JSON.stringify({ expiresIn: 3600, assets: body.requests.map((request) => ({ ...request, urls: [`https://assets.example/paid-${request.questionId}.webp`] })) }), { status: 200 });
+      }
+      return new Response("{}", { status: 404 });
+    }));
+    render(<QuestionExplorer questions={initial} bankSlug="ib-sl" indexUrl="/bank-index/ib-sl.v1.json" access={anonymous} initialState={{ search: "", sort: "paper", filters: {}, freeOnly: true, savedOnly: false, courseRoute: "all", visible: 24 }} bootstrapUrl="/api/banks/bootstrap?bank=ib-sl" memberFirstScreenIds={firstPaid} hydrateFromLocation />);
+
+    await waitFor(() => expect(firstScreen).toBe(firstPaid.join(",")));
+    await waitFor(() => expect(signed.length).toBeGreaterThan(0));
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(signed.filter((id) => firstPaid.includes(id))).toEqual([]);
   });
 
   it("signs paid questions from this tab's cached access without waiting for bootstrap", async () => {
