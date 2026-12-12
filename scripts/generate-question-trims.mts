@@ -163,7 +163,9 @@ for (const bank of Object.keys(LOCAL_FOLDERS) as BankSlug[]) {
     const known = sizeOf(paths[last]);
     if (!known || known[0] !== info.width || known[1] !== info.height) { counts.sizeMismatch += 1; return; }
     counts.measured += 1;
-    const trim = planBlankTailTrim(new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength), info.width, info.height, pxPerMm, { dropFooter: true });
+    // CBSE pages carry no "© UCLES / Turn over" footer, so a lone last line there is question text (an Assertion-Reason
+    // "Reason (R)" line was caught by the 2026-12-11 audit): only blank space is trimmed for those banks.
+    const trim = planBlankTailTrim(new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength), info.width, info.height, pxPerMm, { dropFooter: !bank.startsWith("cbse-") });
     if (!trim) return;
     counts.trimmed += 1;
     trims[question.id] = [last, info.width, info.height, trim.keepHeightPx, sha256(bytes).slice(0, 16)];
