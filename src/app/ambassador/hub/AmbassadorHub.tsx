@@ -28,6 +28,31 @@ function useCopy() {
   return { copied, copy };
 }
 
+/** A ready-made message: the pen turns it into a text box so they can make it their own, then copy. */
+function EditableCopy({ id, initial, copyLabel, pre, disabled }: { id: string; initial: string; copyLabel: string; pre?: boolean; disabled?: boolean }) {
+  const [text, setText] = useState(initial);
+  const [editing, setEditing] = useState(false);
+  const { copied, copy } = useCopy();
+  return (
+    <div className={s.quote}>
+      {editing ? (
+        <>
+          <label className={s.srOnly} htmlFor={`edit-${id}`}>Edit before copying</label>
+          <textarea id={`edit-${id}`} className={s.quoteEdit} rows={pre ? 10 : 4} value={text} onChange={(event) => setText(event.target.value)} autoFocus />
+        </>
+      ) : <p className={pre ? s.pre : undefined}>{text}</p>}
+      <div className={s.quoteActions}>
+        <button type="button" className="button secondary" onClick={() => copy(id, text)} disabled={disabled || !text.trim()}>
+          {copied === id ? <Check weight="bold" /> : <Copy weight="bold" />}{copied === id ? "Copied" : copyLabel}
+        </button>
+        <button type="button" className={s.ghost} aria-pressed={editing} onClick={() => setEditing((value) => !value)}>
+          {editing ? <Check weight="bold" aria-hidden="true" /> : <PencilSimple weight="bold" aria-hidden="true" />}{editing ? "Done" : "Edit"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** Opens Pepper and sends it a drafting request (it knows the hub's rules for ambassador posts). */
 function askPepper(ask: string, opener: HTMLElement) {
   window.dispatchEvent(new CustomEvent<PepperOpenDetail>(PEPPER_OPEN_EVENT, { detail: { question: null, opener, ask } }));
@@ -237,7 +262,6 @@ function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
   const code = hub.vanityCode ?? hub.linkCode;
   const url = code ? inviteUrl(SITE, code) : null;
   const message = `I use PastPaperPrep for past-paper practice by topic, with answers for every question. Use my link for ${AMBASSADOR_FRIEND_DISCOUNT.monthly}% off your first month (or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% off a year): ${url ?? SITE}`;
-  const { copied, copy } = useCopy();
   return (
     <>
       <Rewards rows={[
@@ -246,12 +270,7 @@ function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
         { points: <Gift weight="bold" aria-label="Their perk" />, label: `They save ${AMBASSADOR_FRIEND_DISCOUNT.monthly}% on a first month`, note: `or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% on a first year` },
       ]} />
       <h3 className={s.subhead}>Message to send</h3>
-      <div className={s.quote}>
-        <p>{message}</p>
-        <button type="button" className="button secondary" onClick={() => copy("message", message)} disabled={!url}>
-          {copied === "message" ? <Check weight="bold" /> : <Copy weight="bold" />}{copied === "message" ? "Copied" : "Copy message"}
-        </button>
-      </div>
+      <EditableCopy id="message" initial={message} copyLabel="Copy message" disabled={!url} />
       <Tips tips={tips} />
     </>
   );
@@ -318,7 +337,8 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
         </div>
       ) : (
         <div role="tabpanel" id="social-panel-short" aria-labelledby="social-tab-short" className={s.panel}>
-          <p className={s.lead}>Start a study-tips account (any name, anonymous is fine) or use your own. Post tips and mention PastPaperPrep along the way.</p>
+          <p className={s.lead}>Start a new account or use your own. Any way you can think of to get the word out works.</p>
+          <p className={s.hintLine}>Seen working: study-tip accounts, day-in-the-life posts, random accounts. Slideshows, photos, videos, or your own ideas.</p>
           <Rewards rows={[{ points: `+${P.socialPost}`, label: "Each post", note: `up to ${AMBASSADOR_LIMITS.socialPostsPerWeek} a week` }]} />
           <div className={s.sectionHead}>
             <h3 className={s.subhead}>Ideas</h3>
@@ -445,15 +465,14 @@ function LogOther({ activity, label }: { activity: AmbassadorActivity; label: st
 
 const INTRO_EMAIL = `Hi [teacher's name],
 
-I've been using PastPaperPrep to revise: real past-paper questions sorted by topic, with mark schemes and worked answers. I'm one of their student ambassadors, and they'd love to give every student at our school an account.
+I've been revising with PastPaperPrep: real past-paper questions sorted by topic, with mark schemes and worked answers. They give teachers a free account for the subjects they teach, and I think it would really help our class.
 
-Could I introduce you? Their team is at hello@pastpaperprep.com, or you can see what they offer schools at https://pastpaperprep.com/teachers.
+Would you like to try it? Just tell me which subjects you teach and I'll get your account set up.
 
 Thanks,
 [your name]`;
 
 function SchoolMission({ tips, claims }: { tips: HubItem[]; claims: HubClaim[] }) {
-  const { copied, copy } = useCopy();
   const [note, setNote] = useState("");
   const { pending, result, run } = useHubAction();
   const intro = claims.find((claim) => claim.activity === "teacher_intro" && claim.status !== "declined");
@@ -461,29 +480,24 @@ function SchoolMission({ tips, claims }: { tips: HubItem[]; claims: HubClaim[] }
     <>
       <p className={s.goal}>Get every student at your school on PastPaperPrep. You introduce us, we do the rest.</p>
       <Rewards rows={[
-        { points: `+${P.teacherCall}`, label: "A teacher has a call with us" },
+        { points: `+${P.teacherCall}`, label: "A teacher signs up", note: "they get a free account for their subjects" },
         { points: `+${P.schoolPartnership}`, label: "Your school signs up", note: "Gold on its own" },
       ]} />
       <ol className={s.howTo}>
-        <li><b>Find the right teacher:</b> your exams coordinator or a head of department.</li>
-        <li><b>Send them the email below</b> and copy in hello@pastpaperprep.com.</li>
-        <li><b>That’s it.</b> We take it from there.</li>
+        <li><b>Find a teacher</b> who teaches one of your subjects.</li>
+        <li><b>Send them the email below.</b> Edit it as you like.</li>
+        <li><b>Send us their email or the subjects they teach</b> (several is fine). We set up their free account.</li>
       </ol>
       <h3 className={s.subhead}>Email to send</h3>
-      <div className={s.quote}>
-        <p className={s.pre}>{INTRO_EMAIL}</p>
-        <button type="button" className="button secondary" onClick={() => copy("intro", INTRO_EMAIL)}>
-          {copied === "intro" ? <Check weight="bold" /> : <Copy weight="bold" />}{copied === "intro" ? "Copied" : "Copy email"}
-        </button>
-      </div>
+      <EditableCopy id="intro" initial={INTRO_EMAIL} copyLabel="Copy email" pre />
       <Tips tips={tips} />
       {intro ? (
-        <p className={s.okText}>{intro.status === "approved" ? "Your teacher intro is counted. Thank you!" : "Intro sent. We’ll take it from here."}</p>
+        <p className={s.okText}>{intro.status === "approved" ? "Your teacher is set up and counted. Thank you!" : "Sent. We’ll set up their free account."}</p>
       ) : (
         <form className={s.logOther} onSubmit={(event) => { event.preventDefault(); run(() => sendAmbassadorClaim({ activity: "teacher_intro", note })); }}>
-          <label htmlFor="hub-teacher">Introduced a teacher? Tell us who (their role is enough).</label>
+          <label htmlFor="hub-teacher">Teacher’s email or the subjects they teach</label>
           <div className={s.inline}>
-            <input id="hub-teacher" type="text" maxLength={300} required placeholder="e.g. IB coordinator, emailed on Monday" value={note} onChange={(event) => setNote(event.target.value)} />
+            <input id="hub-teacher" type="text" maxLength={300} required placeholder="e.g. teacher@school.org, IB Chemistry HL" value={note} onChange={(event) => setNote(event.target.value)} />
             <button type="submit" className="button secondary" disabled={pending || !note.trim()}>Send</button>
           </div>
           {result && !result.ok ? <p className={s.error} role="alert">{result.message}</p> : null}
@@ -590,11 +604,11 @@ const POINT_ROWS: [string, number][] = [
   ["Friend practises 10 questions", P.friendPractised],
   ["Friend buys a plan", P.friendBought],
   [`Reddit reply (${AMBASSADOR_LIMITS.redditRepliesPerMonth} a month)`, P.redditReply],
-  ["Reddit post (1 a week)", P.redditPost],
+  [`Reddit post (${AMBASSADOR_LIMITS.redditPostsPerWeek} a week)`, P.redditPost],
   [`TikTok or Instagram post (${AMBASSADOR_LIMITS.socialPostsPerWeek} a week)`, P.socialPost],
   ["Feedback we act on", P.feedback],
   ["Idea we ship", P.ideaShipped],
-  ["Teacher call", P.teacherCall],
+  ["Teacher signs up", P.teacherCall],
   ["School partnership", P.schoolPartnership],
 ];
 

@@ -57,7 +57,7 @@ describe("AmbassadorHub", () => {
     expect(within(social).getByRole("tab", { name: "Reddit" })).toHaveAttribute("aria-selected", "true");
     expect(within(social).getByText("How do you revise stats?")).toBeInTheDocument();
     await user.click(within(social).getByRole("tab", { name: "TikTok & Instagram" }));
-    expect(within(social).getByText(/anonymous is fine/)).toBeInTheDocument();
+    expect(within(social).getByText(/Start a new account or use your own/)).toBeInTheDocument();
     expect(screen.getByText("Partner with your school")).toBeInTheDocument();
   });
 
@@ -148,6 +148,21 @@ describe("AmbassadorHub", () => {
     const gold = screen.getAllByRole("listitem").find((item) => item.getAttribute("data-level") === "gold")!;
     expect(gold).not.toHaveAttribute("title");
     expect(gold).toHaveAccessibleDescription(/internship programme/);
+  });
+
+  it("the friend message can be edited before copying", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    await user.click(screen.getByText("Bring friends"));
+    const friends = screen.getByText("Bring friends").closest("details")!;
+    await user.click(within(friends).getByRole("button", { name: "Edit" }));
+    const box = within(friends).getByLabelText("Edit before copying");
+    await user.clear(box);
+    await user.type(box, "Try this: my link");
+    await user.click(within(friends).getByRole("button", { name: "Copy message" }));
+    expect(writeText).toHaveBeenCalledWith("Try this: my link");
   });
 
   it("claims a short code", async () => {

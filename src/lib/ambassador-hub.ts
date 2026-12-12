@@ -70,7 +70,7 @@ export const AMBASSADOR_POINTS = {
   checkIn: 1,
 } as const;
 
-export const AMBASSADOR_LIMITS = { redditRepliesPerMonth: 8, redditPostsPerWeek: 1, socialPostsPerWeek: 4 } as const;
+export const AMBASSADOR_LIMITS = { redditRepliesPerMonth: 15, redditPostsPerWeek: 2, socialPostsPerWeek: 4 } as const;
 
 export type HubItem = { id: string; section: "friends" | "reddit" | "social" | "school" | "feedback"; kind: "thread" | "post_idea" | "tip" | "community"; title: string; body: string | null; url: string | null };
 export type HubClaim = { id: number; activity: AmbassadorActivity; itemId: string | null; note: string | null; status: ClaimStatus; createdAt: string };
@@ -138,7 +138,7 @@ export const EVENT_LABELS: Record<string, string> = {
   social_post: "Social post",
   feedback: "Feedback we acted on",
   idea_shipped: "Your idea shipped",
-  teacher_call: "Teacher call",
+  teacher_call: "Teacher signed up",
   school_partnership: "School partnership",
   check_in: "Monthly check-in",
   bonus: "Bonus",

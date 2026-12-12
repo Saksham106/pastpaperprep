@@ -129,10 +129,10 @@ Levels are cumulative: Starter (0, one free subject), Bronze (10, +1 subject), S
 |---|---|---|
 | Referred friend practises 10 different questions | 1 | Automatic |
 | Referred friend buys a plan and keeps it past 14 days | 10 | Automatic |
-| Reddit reply | 1 (max 8 a month) | Claim, reviewed |
-| Reddit, TikTok or Instagram post | 2 (Reddit: one a week; TikTok/Instagram: max 4 a week) | Claim, reviewed |
+| Reddit reply | 1 (max 15 a month) | Claim, reviewed |
+| Reddit, TikTok or Instagram post | 2 (Reddit: max 2 a week; TikTok/Instagram: max 4 a week) | Claim, reviewed |
 | Feedback we act on / idea we ship | 2 / 5 | Claim, reviewed |
-| Teacher intro that leads to a call | 10 | Claim, reviewed |
+| Teacher who signs up (we give them a free account for their subjects) | 10 | Claim, reviewed |
 | School partnership signed | 100 | Ledger row |
 | Monthly check-in | 1 | Ledger row |
 
