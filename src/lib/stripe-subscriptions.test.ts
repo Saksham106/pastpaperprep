@@ -186,13 +186,13 @@ describe("Stripe subscription event normalization", () => {
     expect(buildSubscriptionSync(unpaid, allowedPrice)).toEqual(expect.objectContaining({ status: "revoked", expiresAt: null }));
   });
 
-  it("keeps access for a 14-day grace window while Stripe retries a failed renewal", () => {
+  it("keeps access for a 7-day grace window while Stripe retries a failed renewal", () => {
     const pastDue = event();
     pastDue.data.object.status = "past_due";
     expect(buildSubscriptionSync(pastDue, allowedPrice)).toEqual(expect.objectContaining({
       status: "active",
       startsAt: new Date(1_799_000_000 * 1000).toISOString(),
-      expiresAt: new Date((1_799_000_000 + 14 * 24 * 60 * 60) * 1000).toISOString(),
+      expiresAt: new Date((1_799_000_000 + 7 * 24 * 60 * 60) * 1000).toISOString(),
     }));
   });
 

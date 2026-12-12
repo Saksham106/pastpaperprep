@@ -28,7 +28,7 @@ describe("findPaymentFailedNotice", () => {
       invoiceId: "in_1",
       amountCents: 1000,
       currency: "usd",
-      accessEndsAt: new Date((START + 14 * DAY) * 1000).toISOString(),
+      accessEndsAt: new Date((START + 7 * DAY) * 1000).toISOString(),
       accessEnded: false,
       nextRetryAt: new Date((START + 5 * DAY) * 1000).toISOString(),
       payUrl: "https://invoice.stripe.com/i/acct_1/test_abc",
@@ -38,12 +38,12 @@ describe("findPaymentFailedNotice", () => {
   });
 
   it("caps the grace at the period end, like the webhook", () => {
-    const short = sub({ items: { data: [{ current_period_start: START, current_period_end: START + 10 * DAY }] } });
-    expect(findPaymentFailedNotice([short], ctx)?.accessEndsAt).toBe(new Date((START + 10 * DAY) * 1000).toISOString());
+    const short = sub({ items: { data: [{ current_period_start: START, current_period_end: START + 5 * DAY }] } });
+    expect(findPaymentFailedNotice([short], ctx)?.accessEndsAt).toBe(new Date((START + 5 * DAY) * 1000).toISOString());
   });
 
   it("marks access as ended once the grace has passed or Stripe stopped retrying", () => {
-    const late = findPaymentFailedNotice([sub()], { ...ctx, nowSeconds: START + 15 * DAY });
+    const late = findPaymentFailedNotice([sub()], { ...ctx, nowSeconds: START + 8 * DAY });
     expect(late).toMatchObject({ accessEnded: true, accessEndsAt: null, nextRetryAt: null });
     expect(findPaymentFailedNotice([sub({ status: "unpaid" }, { next_payment_attempt: null })], ctx)).toMatchObject({ accessEnded: true, accessEndsAt: null });
   });

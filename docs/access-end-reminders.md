@@ -87,3 +87,23 @@ This is a service message about the student's own subscription with no offer, so
 6. Set `ACCESS_END_REMINDER_MODE=send` and redeploy. Check the first run in Vercel's Schedules history and the `subscription_end_reminders` rows.
 
 To stop: set the mode to `off`, or disable the schedule (`vercel schedules disable access-end-reminders`).
+
+## Failed renewals: "Your access pauses soon"
+
+A failed renewal keeps access for **7 days** (`PAST_DUE_GRACE_SECONDS`, was 14 until 2026-12-11) while Stripe keeps retrying for 3 weeks. If a later retry or a manual payment succeeds, the webhook makes the plan active again and access comes straight back. Every webhook sync uses the grace in force at that moment, so plans that failed before a grace change keep the expiry they were given until their next subscription event.
+
+One email goes out per failed renewal, up to 2 days before the grace runs out (not in the last 12 hours):
+- Subject: "Your PastPaperPrep access pauses on December 18".
+- Body: the amount and plan, the failure reason in plain words (from the same allowlist as the in-app notice, left out if Stripe gives none), the pause date, "same card or a different one", one **Pay now** button (Stripe's hosted invoice page, or `/account/subscription` without one), and "we'll keep trying your card automatically; once it's paid, access comes straight back".
+- Skipped: paused plans and scheduled plan changes (no plain grace date), bills paid or no longer failing (checked from the customer's fresh list, then once more right before claiming), Lifetime or complimentary All Access, unconfirmed emails, Stripe owner mismatch.
+
+How it runs:
+- `schedules.payment-reminders` calls `GET /api/cron/payment-reminders` at 09:47 and 15:47 UTC with the same `CRON_SECRET`.
+- `PAYMENT_REMINDER_MODE`: `off` (default), `dry_run`, `send`. `?dry_run=1` always lists only. Sending needs `RESEND_API_KEY` and `ACCESS_END_REMINDER_FROM` (shared with the access-end email). It does not need the plan editor.
+- It shares `subscription_end_reminders` and its claim/finish functions (no new migration). Rows are keyed by (subscription, grace end); a grace end is always before the period end (`graceEndOf` skips the rest), so they never collide with access-end rows. Idempotency key: `payment-reminder/<sub>/<grace end>`. Outcomes, retries and reconciliation work as above. Safety cap: 25 per run.
+- Logs: one `cron_run` line per call with `job` = `payment_reminders`.
+
+Launch: set `PAYMENT_REMINDER_MODE=dry_run` (owner approval), deploy, run the dry run below, then `send` and redeploy.
+```bash
+curl -s -H "Authorization: Bearer $CRON_SECRET" "https://pastpaperprep.com/api/cron/payment-reminders?dry_run=1" | jq
+```
