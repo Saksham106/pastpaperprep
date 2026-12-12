@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { signBankAssetRequests } from "@/lib/asset-signing-server";
+import { FIRST_SCREEN_HEADER, firstScreenIds } from "@/lib/signed-assets";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { NextRequest, NextResponse } from "next/server";
 import { canExportPdf, hasBankAccess, type AccessEntitlement } from "@/lib/access";
@@ -16,7 +18,7 @@ const PRIVATE_RESPONSE_INIT = {
   headers: { "Cache-Control": "private, no-store, max-age=0" },
 } as const;
 
-function payload(bank: BankSlug, authenticated = false, entitlements: readonly AccessEntitlement[] = [], savedIds: string[] = [], attemptedIds: string[] = [], userId?: string, studyStateUnavailable = false, results: Record<string, QuestionResult> | null = null) {
+function payload(bank: BankSlug, authenticated = false, entitlements: readonly AccessEntitlement[] = [], savedIds: string[] = [], attemptedIds: string[] = [], userId?: string, studyStateUnavailable = false, results: Record<string, QuestionResult> | null = null, firstAssets?: { expiresIn: number; assets: unknown[] }) {
   return {
     access: {
       authenticated,
@@ -31,6 +33,9 @@ function payload(bank: BankSlug, authenticated = false, entitlements: readonly A
     // explorer then hides grading and the retry filter rather than showing a broken control).
     studyState: { savedIds, attemptedIds, results },
     ...(studyStateUnavailable ? { studyStateUnavailable: true } : {}),
+    // The first screen's question images, signed like POST /api/assets/sign (same checks and allowance). Absent when
+    // nothing was asked for, the reader doesn't have the bank, or signing failed: the page then signs as usual.
+    ...(firstAssets ? { firstAssets } : {}),
   };
 }
 
@@ -52,17 +57,29 @@ async function handleGET(request: NextRequest) {
   const userId = typeof claimsData?.claims?.sub === "string" ? claimsData.claims.sub : null;
   if (!userId) return NextResponse.json(payload(bank), PRIVATE_RESPONSE_INIT);
 
+  const signIds = firstScreenIds(request.headers.get(FIRST_SCREEN_HEADER));
+  const entitlementRead = fetchPracticeAccess(supabase, userId);
+  // Signing needs only the entitlements, so it runs alongside the study-state reads.
+  const firstAssetsRead = signIds.length
+    ? entitlementRead.then(async (result) => {
+      const rows = result.rows as AccessEntitlement[];
+      if (result.error || !hasBankAccess(bank, rows)) return undefined;
+      const signed = await signBankAssetRequests({ supabase, userId, entitlements: rows, bank, rawRequests: signIds.map((questionId) => ({ questionId, kind: "question" as const })) });
+      return signed.ok ? signed.body : undefined;
+    }).catch(() => undefined)
+    : Promise.resolve(undefined);
   const [
     entitlementResult,
     { data: savedRows, error: savedError },
     { data: attemptRows, error: attemptError },
     results,
   ] = await Promise.all([
-    fetchPracticeAccess(supabase, userId),
+    entitlementRead,
     supabase.from("saved_questions").select("question_id").eq("user_id", userId).eq("bank_slug", bank),
     supabase.from("attempts").select("question_id").eq("user_id", userId).eq("bank_slug", bank),
     loadBankResults(supabase, userId, bank),
   ]);
+  const firstAssets = await firstAssetsRead;
   if (entitlementResult.error) {
     return NextResponse.json({ error: "Could not verify access" }, { status: 503, ...PRIVATE_RESPONSE_INIT });
   }
@@ -77,6 +94,7 @@ async function handleGET(request: NextRequest) {
     userId,
     Boolean(savedError || attemptError),
     results,
+    firstAssets,
   ), PRIVATE_RESPONSE_INIT);
 }
 

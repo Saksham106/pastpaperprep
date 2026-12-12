@@ -29,6 +29,7 @@ import { loadSiteData, type SiteData } from "@/lib/helper/site-tools";
 import { currentQuestionId } from "@/lib/question-id-aliases";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { createClient } from "@/lib/supabase/server";
+import { ambassadorHelperNote } from "@/lib/helper/ambassador-note";
 
 // One endpoint for Pepper on every surface: the floating button (no question) and a question's Ask Pepper button (that
 // question attached). Same prompt, tools, allowance and stream either way.
@@ -233,6 +234,8 @@ async function handlePOST(request: Request) {
     guestLeft = allowance.left;
     note = guestNote(allowance.left);
   }
+  // The ambassador hub only: lets an accepted ambassador draft posts about us (one status read, on that page alone).
+  const ambassadorNote = userId && !question ? await ambassadorHelperNote(parsed.page, supabase) : null;
   const giveBack = () => charge.kind === "account" ? releaseHelperCredits(charge.userId, charge.charge) : releaseHelperGuest(charge.keys, charge.charge);
 
   // Only a charged message downloads crops, so a student who is out of credits never costs a storage read.
@@ -295,7 +298,7 @@ async function handlePOST(request: Request) {
           api: anthropic().beta.messages,
           model: userId ? process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL : process.env.HELPER_GUEST_MODEL?.trim() || process.env.HELPER_MODEL?.trim() || DEFAULT_MODEL,
           data,
-          messages: buildPepperMessages(parsed, context, named ? [note, NAMED_NOTE] : [note]),
+          messages: buildPepperMessages(parsed, context, [note, ...(named ? [NAMED_NOTE] : []), ...(ambassadorNote ? [ambassadorNote] : [])]),
           send: (event) => {
             if (event.type === "text") { sentText = true; conversation.output += event.text; replyText += event.text; }
             if (event.type === "navigate") conversation.output += `\n${HELPER_OPENED_NOTE(event.label, event.path)}`;

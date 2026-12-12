@@ -2,7 +2,7 @@ import { safeFailureCode } from "@/lib/safe-failure-code";
 import { serverLog, type LogAttributes } from "@/lib/server-logs";
 
 /** Outcomes that mean a person who should have been handled wasn't. Any of them makes the run an error. */
-const FAILURE_OUTCOMES = new Set(["lookup_failed", "send_failed", "send_outcome_unknown", "recipient_changed"]);
+const FAILURE_OUTCOMES = new Set(["lookup_failed", "send_failed", "send_outcome_unknown", "recipient_changed", "payload_changed"]);
 
 /** Setup problems that stop a run before it looks at anyone. Fixed strings only: nothing from an error. */
 export type CronPreflightReason = "billing_unavailable" | "undo_unavailable" | "email_not_configured";

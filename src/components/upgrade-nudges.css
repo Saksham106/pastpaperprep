@@ -62,3 +62,23 @@
   .upgrade-card.is-value, .upgrade-card.is-sale { padding: 15px 14px; }
   .upgrade-sale-ends { position: static; display: inline-block; margin-bottom: 8px; }
 }
+
+/* Free-account prompts for guests (no account): the list card and the bar after a few answer checks. */
+.upgrade-card.is-signup { --course-accent: var(--cobalt); }
+.upgrade-signin { color: var(--cobalt-strong); font-weight: 700; font-size: .92rem; }
+.guest-signup-bar { position: sticky; bottom: 12px; z-index: 5; margin: 4px 0 0; padding: 10px 10px 10px 16px; display: flex; align-items: center; gap: 12px 16px; color: var(--ink); background: var(--surface-raised); border: 1px solid color-mix(in srgb, var(--cobalt) 35%, var(--line)); border-radius: 12px; box-shadow: 0 10px 28px rgb(15 20 40 / .16); }
+.guest-signup-bar p { flex: 1; min-width: 0; margin: 0; font-size: .92rem; color: var(--ink-soft); }
+.guest-signup-bar p strong { color: var(--ink); }
+.guest-signup-bar-actions { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.guest-signup-bar-actions .button { min-height: 40px; white-space: nowrap; }
+.guest-signup-bar-close { flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+.guest-signup-bar-close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.guest-signup-bar-actions { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  /* The text sits above the actions; the actions wrap on very narrow screens instead of spilling out. */
+  .guest-signup-bar { padding: 10px 6px 10px 12px; flex-wrap: wrap; }
+  .guest-signup-bar p { flex-basis: calc(100% - 48px); font-size: .86rem; }
+  .guest-signup-bar p span { display: none; }
+  .guest-signup-bar-actions { flex: 1 1 100%; gap: 8px 14px; }
+  .guest-signup-bar-close { position: absolute; top: 4px; right: 4px; }
+}

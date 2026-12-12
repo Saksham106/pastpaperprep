@@ -19,7 +19,13 @@ function subjectsFor(subjects: readonly FinderSubject[], q: string): Option[] {
   const query = parsePaperQuery(q);
   const text = q.trim().toLowerCase();
   const paperDetails = Object.keys(query).some(key => key !== 'code');
-  return subjects.filter(s => s.name.toLowerCase().includes(text) || s.code === query.code).slice(0, 6).map(s =>
+  // Every word in any order, against the name and the page slug, so "ai sl" finds Math AI SL and "chem hl" Chemistry HL.
+  const words = text.replace(/[-_/]+/g, ' ').split(' ').filter(Boolean);
+  const matches = (s: FinderSubject) => {
+    const haystack = `${s.name} ${s.href}`.toLowerCase().replace(/[-_/]+/g, ' ');
+    return s.name.toLowerCase().includes(text) || (words.length > 0 && words.every(word => haystack.includes(word)));
+  };
+  return subjects.filter(s => matches(s) || s.code === query.code).slice(0, 6).map(s =>
     s.code === query.code && paperDetails ? { href: `${s.href}?q=${encodeURIComponent(q.trim())}`, label: s.name, detail: `Find ${q.trim()}` } : { href: s.href, label: s.name });
 }
 

@@ -57,7 +57,7 @@ describe("bank page upgrade nudges", () => {
     expect(track).toHaveBeenCalledWith("upgrade_prompt_view", { bank: "igcse", placement: "top_note" });
   });
 
-  it("rotates the feed: a teaser after the 3rd question, then the worksheet card, then the timeline", async () => {
+  it("rotates the feed: a teaser after the 3rd question, then the free-account card (guests), the worksheet card and the timeline", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2031-03-01T00:00:00Z")); // no paper is this year's, so no "just added" card
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
@@ -65,12 +65,15 @@ describe("bank page upgrade nudges", () => {
     expect(children.slice(0, 3).every((node) => node.matches("article.question-card"))).toBe(true);
     expect(children[3]).toHaveClass("is-teaser");
     expect(children.slice(4, 9).every((node) => node.matches("article.question-card"))).toBe(true);
-    expect(children[9]).toHaveAttribute("aria-label", "Upgrade: printable worksheets");
-    expect(children[15]).toHaveAttribute("aria-label", "Upgrade: exam years");
+    await waitFor(() => expect(children[9] ?? listChildren()[9]).toBeDefined());
+    const settled = listChildren();
+    expect(settled[9]).toHaveAttribute("aria-label", "Free account");
+    expect(settled[15]).toHaveAttribute("aria-label", "Upgrade: printable worksheets");
+    expect(settled[21]).toHaveAttribute("aria-label", "Upgrade: exam years");
     const newestPaidYear = Math.max(...paidQuestions.slice(0, 30).map((question) => question.year));
     expect(children[3].querySelector(".question-meta")).toHaveTextContent(String(newestPaidYear));
     expect(within(children[3] as HTMLElement).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_teaser");
-    expect(within(children[15] as HTMLElement).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_timeline");
+    expect(within(settled[21] as HTMLElement).getByRole("link")).toHaveAttribute("href", "/pricing?product=bank_igcse&from=feed_timeline");
     await waitFor(() => expect(signRequests.length).toBeGreaterThan(0));
     const paidIds = new Set(paidQuestions.map((question) => question.id));
     expect(signRequests.flat().some((id) => paidIds.has(id))).toBe(false);
@@ -109,7 +112,7 @@ describe("bank page upgrade nudges", () => {
     expect(children.indexOf(asides[0])).toBe(3);
     expect(asides.some((node) => node.classList.contains("is-teaser"))).toBe(false);
     const labels = asides.map((node) => node.getAttribute("aria-label"));
-    expect(labels.slice(0, 2)).toEqual(["Upgrade: printable worksheets", "Upgrade: exam years"]);
+    expect(labels.slice(0, 3)).toEqual(["Upgrade: printable worksheets", "Free account", "Upgrade: exam years"]);
     expect(labels.every((label, i) => i === 0 || label !== labels[i - 1])).toBe(true);
   });
 
@@ -268,10 +271,13 @@ describe("bank page upgrade nudges", () => {
     expect(screen.queryByText("10 practised. Nice.")).not.toBeInTheDocument();
   });
 
-  it("labels each in-feed card for screen readers", () => {
+  it("labels each in-feed card for screen readers", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2031-03-01T00:00:00Z")); // no "just added" card, so the timeline fits before the guest gate
     render(<QuestionExplorer questions={mixed()} bankSlug="igcse" access={anonymous} initialState={state(true)} />);
     expect(screen.getAllByRole("complementary", { name: "Upgrade: newest paper" })[0]).toHaveClass("is-teaser");
-    expect(screen.getAllByRole("complementary", { name: "Upgrade: exam years" })[0]).toHaveClass("is-timeline");
+    expect((await screen.findAllByRole("complementary", { name: "Free account" }))[0]).toHaveClass("is-signup");
+    expect((await screen.findAllByRole("complementary", { name: "Upgrade: exam years" }))[0]).toHaveClass("is-timeline");
   });
 
   it("shows the practice milestone under the answer that reached ten and announces it", async () => {

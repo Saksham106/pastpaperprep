@@ -1,4 +1,5 @@
 import { matchPapers, parsePaperQuery, type PaperQuery } from "@/lib/past-paper-catalog";
+import { matchesAllWords, normalizeSearchText, parseSearchQuery } from "@/lib/search-match";
 import type { QualificationId } from "@/lib/qualifications";
 import type { WholePaperSummary } from "@/lib/whole-paper-types";
 
@@ -85,13 +86,26 @@ export function matchSubjects(subjects: readonly SearchSubject[], query: string,
   return subjects.filter(subject => wanted.every(word => subject.terms.some(term => term.startsWith(word))));
 }
 
-/** Topics whose label starts with, then contains, the query; biggest first within each. */
+/**
+ * Topics whose label starts with, then contains, the query; then labels with every word of it in any order ("moles"
+ * finds "The mole and the Avogadro constant"); then, only when nothing matched yet, labels with the most of its words
+ * ("mean median mode"). Biggest first within each group.
+ */
 export function matchTopics(topics: readonly SearchTopic[], query: string, limit = 6): SearchTopic[] {
   const text = query.trim().toLowerCase();
   if (text.length < 3) return [];
-  const starts = topics.filter(t => t.label.toLowerCase().startsWith(text));
-  const contains = topics.filter(t => !t.label.toLowerCase().startsWith(text) && t.label.toLowerCase().includes(text));
-  return [...starts.sort((a, b) => b.count - a.count), ...contains.sort((a, b) => b.count - a.count)].slice(0, limit);
+  const bySize = (a: SearchTopic, b: SearchTopic) => b.count - a.count;
+  const starts = topics.filter(t => t.label.toLowerCase().startsWith(text)).sort(bySize);
+  const contains = topics.filter(t => !t.label.toLowerCase().startsWith(text) && t.label.toLowerCase().includes(text)).sort(bySize);
+  const phrase = new Set([...starts, ...contains]);
+  const parsed = parseSearchQuery(text);
+  const words = parsed && !parsed.paper ? parsed : null;
+  const allWords = words ? topics.filter(t => !phrase.has(t) && matchesAllWords(normalizeSearchText(t.label), words)).sort(bySize) : [];
+  const found = [...starts, ...contains, ...allWords];
+  if (found.length || !words || words.words.length < 2) return found.slice(0, limit);
+  const hits = (t: SearchTopic) => words.words.filter(word => matchesAllWords(normalizeSearchText(t.label), { words: [word] })).length;
+  return topics.map(t => ({ t, n: hits(t) })).filter(({ n }) => n > 0)
+    .sort((a, b) => b.n - a.n || bySize(a.t, b.t)).map(({ t }) => t).slice(0, limit);
 }
 
 /** A query names a paper when it has a paper code, or a year/session/paper detail on top of a subject. */

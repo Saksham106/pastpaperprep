@@ -222,13 +222,30 @@ describe("PastPaperReader", () => {
     await waitFor(() => expect(screen.getByRole("img", { name: /Question paper, page 1/ })).toBeInTheDocument());
     expect(fetch).toHaveBeenCalledTimes(1);
   });
-  it("switches between fit-width and actual-size PDF rendering", async () => {
+  it("zooms the paper in and out from the toolbar and redraws it at the new width", async () => {
     render(<PastPaperReader />);
-    await waitFor(() => expect(screen.getByRole("img", { name: /Question paper, page 1/ })).toBeInTheDocument());
-    fireEvent.change(screen.getByRole("combobox", { name: "PDF zoom" }), { target: { value: "actual" } });
-    await waitFor(() => expect(parseFloat(screen.getByRole("img", { name: /Question paper, page 1/ }).style.width)).toBeGreaterThan(790));
-    fireEvent.change(screen.getByRole("combobox", { name: "PDF zoom" }), { target: { value: "fit" } });
-    await waitFor(() => expect(parseFloat(screen.getByRole("img", { name: /Question paper, page 1/ }).style.width)).toBeCloseTo(100));
+    const page = () => screen.getByRole("img", { name: /Question paper, page 1/ }) as HTMLCanvasElement;
+    await waitFor(() => expect(page()).toBeInTheDocument());
+    expect(page().width).toBe(100);
+    expect(screen.getByRole("button", { name: /reset to fit width/ })).toHaveTextContent("100%");
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+    await waitFor(() => expect(page().width).toBe(156));
+    expect(screen.getByRole("button", { name: /reset to fit width/ })).toHaveTextContent("156%");
+    fireEvent.click(screen.getByRole("button", { name: /reset to fit width/ }));
+    await waitFor(() => expect(page().width).toBe(100));
+    fireEvent.keyDown(screen.getByRole("tabpanel"), { key: "+" });
+    await waitFor(() => expect(page().width).toBe(125));
+    expect(screen.queryByRole("combobox", { name: "PDF zoom" })).not.toBeInTheDocument();
+  });
+  it("follows a trackpad pinch made of many small steps instead of snapping back to fit", async () => {
+    render(<PastPaperReader />);
+    const page = () => screen.getByRole("img", { name: /Question paper, page 1/ }) as HTMLCanvasElement;
+    await waitFor(() => expect(page().width).toBe(100));
+    const stage = screen.getByRole("tabpanel");
+    for (let i = 0; i < 24; i += 1) fireEvent.wheel(stage, { deltaY: -6, ctrlKey: true });
+    await waitFor(() => expect(page().width).toBeGreaterThan(190));
+    expect(screen.getByRole("button", { name: /reset to fit width/ }).textContent).not.toBe("100%");
   });
   it("recovers from a failed PDF fetch with an explicit retry", async () => {
     vi.mocked(fetch).mockRejectedValueOnce(new Error("offline"));
@@ -332,5 +349,15 @@ describe("PastPaperReader", () => {
     expect(screen.getByRole("combobox", { name: "Reading mode" }).closest("details")).not.toBeNull();
     expect(screen.getByRole("link", { name: "Download question paper PDF" })).toHaveAttribute("download");
     expect(screen.getByRole("link", { name: "Download question paper PDF" })).toHaveAttribute("rel", "nofollow");
+  });
+});
+
+describe("canvasRatio", () => {
+  it("keeps sharp pages at normal sizes and stays under iOS's canvas limit when zoomed", async () => {
+    const { canvasRatio } = await import("./PastPaperPdfPage");
+    expect(canvasRatio(820, 1160, 2)).toBe(2);
+    expect(canvasRatio(820, 1160, 3)).toBe(2);
+    const ratio = canvasRatio(2460, 3480, 2);
+    expect(2460 * ratio * 3480 * ratio).toBeLessThanOrEqual(16_000_000 + 1);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AccessEntitlement } from "@/lib/access";
 import type { Bank, BankSlug } from "@/lib/banks";
-import { displayName, isShellState, pickSubjects, recentBanks, shellStateFor } from "@/lib/shell-subjects";
+import { displayName, isAmbassador, isShellState, pickSubjects, recentBanks, shellStateFor } from "@/lib/shell-subjects";
 
 const bank = (slug: string, shortName: string, subject: string) => ({ slug, shortName, subject }) as unknown as Bank;
 const available = [
@@ -101,5 +101,23 @@ describe("displayName and isShellState", () => {
     // State cached before the offer existed (with the old allAccess flag) reads afresh.
     expect(isShellState({ subjects: [], plan: "paid", allAccess: false, name: null })).toBe(false);
     expect(isShellState(null)).toBe(false);
+    expect(isShellState({ subjects: [], plan: "free", offer: "upgrade", name: null, ambassador: true })).toBe(true);
+    expect(isShellState({ subjects: [], plan: "free", offer: "upgrade", name: null, ambassador: "yes" })).toBe(false);
+  });
+});
+
+describe("ambassador flag", () => {
+  const rpc = (answer: { data: unknown; error: unknown } | Error) => ({ rpc: async () => { if (answer instanceof Error) throw answer; return answer; } });
+  it("is true only for an accepted application; any failure is false", async () => {
+    expect(await isAmbassador(rpc({ data: "accepted", error: null }))).toBe(true);
+    for (const answer of [{ data: "pending", error: null }, { data: null, error: null }, { data: "accepted", error: { message: "x" } }, new Error("down")]) {
+      expect(await isAmbassador(rpc(answer))).toBe(false);
+    }
+  });
+
+  it("appears in the shell state only for ambassadors", () => {
+    const common = { recent: [], entitlements: [], available: [], name: null, planEditable: false, pepper: false };
+    expect(shellStateFor({ ...common, ambassador: true }).ambassador).toBe(true);
+    expect(shellStateFor(common)).not.toHaveProperty("ambassador");
   });
 });

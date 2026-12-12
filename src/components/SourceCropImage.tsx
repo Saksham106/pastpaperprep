@@ -38,7 +38,7 @@ export function MarkSchemeImage({ src, alt, size, onError }: { src: string; alt:
 }
 
 /** Clips only a signed, reviewed furniture tail; never changes the image width. */
-export function SourceCropImage({ src, alt, crop, size, bankSlug, questionId, onError, priority = false }: {
+export function SourceCropImage({ src, alt, crop, size, visibleHeight, bankSlug, questionId, onError, priority = false }: {
   src: string;
   alt: string;
   bankSlug: BankSlug;
@@ -46,6 +46,8 @@ export function SourceCropImage({ src, alt, crop, size, bankSlug, questionId, on
   crop?: VisibleImageCrop | null;
   /** Real pixel [width, height] from the asset response, so the image holds its final box before it loads. */
   size?: ImageSize | null;
+  /** A multiple-choice crop's on-screen height without its blank tail (src/lib/question-trims.ts). */
+  visibleHeight?: number | null;
   onError?: ReactEventHandler<HTMLImageElement>;
   /** The first question image on the page: fetch it before anything else below the fold. */
   priority?: boolean;
@@ -54,6 +56,9 @@ export function SourceCropImage({ src, alt, crop, size, bankSlug, questionId, on
   const loading = { loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : "auto", ...(priority ? { onLoad: reportFirstQuestionImage(bankSlug, src, verified) } : {}) } as const;
   if (!crop || !verified) {
     const [width, height] = questionImageBox(size);
+    if (visibleHeight && isImageSize(size) && visibleHeight > 0 && visibleHeight < height) {
+      return <TrimmedImage key={`${src}:${visibleHeight}`} src={src} alt={alt} width={width} height={height} visibleHeight={visibleHeight} onError={onError} loading={loading} />;
+    }
     return <Image unoptimized width={width} height={height} src={src} alt={alt} onError={onError} {...loading} />;
   }
   return <VerifiedCrop key={`${src}:${crop.imageSha256}`} src={src} alt={alt} crop={crop} onError={onError} loading={loading} />;
@@ -77,6 +82,23 @@ function reportFirstQuestionImage(bank: BankSlug, src: string, verifiedCrop: boo
 }
 
 type ImageLoading = { loading: "eager" | "lazy"; fetchPriority: "high" | "auto"; onLoad?: () => void };
+
+/**
+ * Shows the image down to `visibleHeight` only, in a box of that shape from the start (no shift when it loads). If the
+ * image that arrives isn't exactly the measured size (replaced since the trim was measured), it shows whole.
+ */
+function TrimmedImage({ src, alt, width, height, visibleHeight, onError, loading }: { src: string; alt: string; width: number; height: number; visibleHeight: number; onError?: ReactEventHandler<HTMLImageElement>; loading: ImageLoading }) {
+  const [whole, setWhole] = useState(false);
+  if (whole) return <Image unoptimized width={width} height={height} src={src} alt={alt} onError={onError} {...loading} />;
+  return <div className="source-trimmed" style={{ aspectRatio: `${width} / ${visibleHeight}` }}>
+    <Image unoptimized width={width} height={height} src={src} alt={alt} onError={onError} {...loading}
+      onLoad={(event) => {
+        const image = event.currentTarget;
+        if (image.naturalWidth !== width || image.naturalHeight !== height) setWhole(true);
+        loading.onLoad?.();
+      }} />
+  </div>;
+}
 
 function VerifiedCrop({ src, alt, crop, onError, loading }: { src: string; alt: string; crop: VisibleImageCrop; onError?: ReactEventHandler<HTMLImageElement>; loading: ImageLoading }) {
   const [verifiedUrl, setVerifiedUrl] = useState<string | null>(null);

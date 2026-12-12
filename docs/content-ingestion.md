@@ -428,6 +428,18 @@ It reads each WebP header only (first 30 bytes), never decodes or changes an ima
 
 `../ppp-ingestion-toolkit` already records `width` and `height` for every crop it renders (`ppp_ingest/steps/segment.py`). It could write `src/data/image-sizes/<bank>.json` for a new bank directly.
 
+### 8c. Trim multiple-choice tails on screen
+
+A multiple-choice crop runs to the bottom of its exam page, so the last question on a page carries blank space and often the "© UCLES … / Turn over" footer. `src/data/question-trims/<bank>.json` records, per question, how much of the last image to show; cards and the zoom draw only that part, and the stored image never changes. Re-run after 8b whenever a bank, a year or a crop repair is added:
+
+```bash
+# Same release gates as 8b (it reads generated/asset-manifest and public/bank-index).
+npx tsx scripts/generate-question-trims.mts           # or --bank <slug>
+npm run generate:bank-index                           # picks the trims up (prebuild does this too)
+```
+
+It uses the PDF export's rule (`planBlankTailTrim` in `src/lib/pdf-trim.ts`): only blank rows and a lone footer band at the very bottom go. Only byte-identical images are measured: free-year crops downloaded from `free.pastpaperprep.com`, paid crops from the sibling folders whose SHA-256 equals the one the upload manifests or logs recorded. Anything unverifiable stays untrimmed. Each entry pins the image's pixel size; the server drops a trim whose size no longer matches `image-sizes`, and the page shows the whole image if the loaded one differs. Audit before committing: see docs/audits/2026-12-11-question-trims/ (every hidden strip read by text recognition, 1% compared by eye). It caught CBSE lines that look like footers, so CBSE banks trim blank space only. Read-only: nothing is uploaded, replaced or deleted.
+
 ### 9. Verify the commercial application
 
 Run the application gates:

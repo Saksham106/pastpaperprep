@@ -39,7 +39,8 @@ export type SubscriptionSync = {
   expiresAt: string | null;
 };
 
-export const PAST_DUE_GRACE_SECONDS = 14 * 24 * 60 * 60;
+/** Access a failed renewal keeps while unpaid. Stripe keeps retrying for 3 weeks; a later payment restores access. */
+export const PAST_DUE_GRACE_SECONDS = 7 * 24 * 60 * 60;
 
 function record(value: unknown, message: string): ObjectRecord {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(message);

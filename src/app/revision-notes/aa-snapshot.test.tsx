@@ -11,6 +11,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
 // next/link needs a mounted app router to server-render; a plain anchor keeps href and attributes.
 vi.mock("next/link", () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ href, children, ...rest }: { href: string; children: ReactNode; prefetch?: unknown }) => {
     delete rest.prefetch;
     return <a href={href} {...rest}>{children}</a>;

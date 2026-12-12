@@ -65,6 +65,27 @@ describe("SiteFrame", () => {
     expect(screen.getAllByRole("link", { name: /^Upgrade/ })[0]).toHaveAttribute("href", "/pricing?from=sidebar");
   });
 
+  it("shows Ambassador under Yours only to accepted ambassadors", async () => {
+    document.documentElement.dataset.session = "1";
+    usePathname.mockReturnValue("/ambassador/hub");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ ...state, ambassador: true }), { status: 200 })));
+    const { unmount } = render(page);
+    const nav = screen.getByRole("navigation", { name: "App" });
+    const item = await within(nav).findByRole("link", { name: "Ambassador" });
+    expect(item).toHaveAttribute("href", "/ambassador/hub");
+    expect(item).toHaveAttribute("aria-current", "page");
+    unmount();
+
+    resetShellStateForTests();
+    window.sessionStorage.clear();
+    usePathname.mockReturnValue("/dashboard");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(state), { status: 200 })));
+    render(page);
+    const plain = screen.getByRole("navigation", { name: "App" });
+    await within(plain).findByRole("link", { name: "Mathematics 0580" });
+    expect(within(plain).queryByRole("link", { name: "Ambassador" })).toBeNull();
+  });
+
   it("starts as the rail on a bank page and remembers the student's choice", () => {
     document.documentElement.dataset.session = "1";
     const { container } = render(page);

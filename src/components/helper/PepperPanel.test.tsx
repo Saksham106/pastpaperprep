@@ -20,6 +20,7 @@ vi.mock("@/components/helper/mermaid", () => ({ renderMermaid: async () => "<svg
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track, browserGuestAnalyticsId: guestAnalyticsId }));
 // A plain anchor, like the AA snapshot test: navigation is observed through the click it receives.
 vi.mock("next/link", () => ({
+  useLinkStatus: () => ({ pending: false }),
   default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,
 }));
 vi.mock("@/lib/supabase/browser", () => ({
@@ -80,6 +81,16 @@ describe("PepperPanel from the floating button (no question)", () => {
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  it("sends a Draft with Pepper message once, as soon as the account is known", async () => {
+    fetchMock.mockResolvedValue(ndjson([{ type: "text", text: "Here's a draft." }, { type: "done" }]));
+    const ask = { id: 1, text: "Draft a Reddit reply to this thread: “Best way to revise?”" };
+    const { rerender } = render(<PepperPanel onClose={() => {}} ask={ask} />);
+    expect(await screen.findByText("Here's a draft.")).toBeInTheDocument();
+    rerender(<PepperPanel onClose={() => {}} ask={ask} />);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string).messages.at(-1)).toEqual({ role: "user", text: ask.text });
+  });
 
   it("lets signed-out visitors ask about the site, with no counter in the chat", async () => {
     auth.user = null;

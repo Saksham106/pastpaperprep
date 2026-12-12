@@ -18,6 +18,9 @@ const couponsRetrieve = vi.fn();
 const adminRpc = vi.fn();
 let billingEnabled = true;
 
+/** `ambassador_friend_discount_eligible` answer (the friend-discount tests flip it). */
+let friendEligible = false;
+
 function mockAdminRpc(
   customerId: string | null = null,
   reservationGranted = true,
@@ -43,6 +46,7 @@ function mockAdminRpc(
       return { data: claimedCustomerId ?? args?.p_customer_id, error: null };
     }
     if (functionName === "get_stripe_customer_id") return { data: customerId, error: null };
+    if (functionName === "ambassador_friend_discount_eligible") return { data: friendEligible, error: null };
     return { data: null, error: new Error("Unexpected billing RPC") };
   });
 }
@@ -1248,6 +1252,67 @@ describe("POST /api/billing/checkout", () => {
       await expect(response.json()).resolves.toEqual({ url: "https://checkout.stripe.com/session" });
       expect(sessionsExpire).toHaveBeenCalledWith("cs_full_price");
       expect(createdSession().discounts).toEqual([{ coupon: "bf-40" }]);
+    });
+  });
+
+  describe("ambassador friend discount", () => {
+    const user = { id: "150a3d0e-4c34-45cc-9748-68252f0fb8f1", email: "student@example.com" };
+    const friendCoupons = { monthly: { id: "amb-m", valid: true, percent_off: 50, amount_off: null, duration: "once" }, annual: { id: "amb-y", valid: true, percent_off: 20, amount_off: null, duration: "once" } };
+    const checkout = (body: Record<string, unknown>) => POST(new Request("https://pastpaperprep.com/api/billing/checkout", { method: "POST", body: JSON.stringify(body) }));
+    const createdSession = () => sessionsCreate.mock.calls[0]?.[0] as Record<string, unknown>;
+
+    beforeEach(() => {
+      vi.stubEnv("STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID", "amb-m");
+      vi.stubEnv("STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID", "amb-y");
+      friendEligible = true;
+      getUser.mockResolvedValue({ data: { user } });
+      mockAdminRpc("cus_existing");
+      sessionsCreate.mockResolvedValue({ url: "https://checkout.stripe.com/session" });
+      couponsRetrieve.mockImplementation(async (id: string) => (id === "amb-y" ? friendCoupons.annual : friendCoupons.monthly));
+    });
+    afterEach(() => { friendEligible = false; });
+
+    it.each([["monthly", "amb-m"], ["annual", "amb-y"]])("takes the %s percentage off a referred friend's first payment", async (interval, coupon) => {
+      const response = await checkout({ interval, productId: "bank_ib_hl" });
+
+      expect(response.status).toBe(200);
+      expect(adminRpc).toHaveBeenCalledWith("ambassador_friend_discount_eligible", { p_user_id: user.id });
+      const session = createdSession();
+      expect(session.discounts).toEqual([{ coupon }]);
+      expect(session).not.toHaveProperty("allow_promotion_codes");
+      expect(session.metadata).toMatchObject({ ambassador_friend: "1" });
+    });
+
+    it("keeps the normal checkout for everyone else", async () => {
+      friendEligible = false;
+      const response = await checkout({ interval: "monthly", productId: "bank_ib_hl" });
+
+      expect(response.status).toBe(200);
+      expect(couponsRetrieve).not.toHaveBeenCalled();
+      expect(createdSession()).not.toHaveProperty("discounts");
+      expect(createdSession().allow_promotion_codes).toBe(true);
+      expect(createdSession().metadata).not.toHaveProperty("ambassador_friend");
+    });
+
+    it("never blocks a purchase when the coupon is wrong or missing", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      couponsRetrieve.mockResolvedValue({ ...friendCoupons.monthly, percent_off: 100 });
+      const response = await checkout({ interval: "monthly", productId: "bank_ib_hl" });
+
+      expect(response.status).toBe(200);
+      expect(createdSession()).not.toHaveProperty("discounts");
+      expect(createdSession().allow_promotion_codes).toBe(true);
+    });
+
+    it("asks to retry when the coupon can't be read, without expiring or replacing a discounted session", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      couponsRetrieve.mockRejectedValue(Object.assign(new Error("timeout"), { type: "StripeConnectionError" }));
+      const response = await checkout({ interval: "monthly", productId: "bank_ib_hl" });
+
+      expect(response.status).toBe(503);
+      expect(sessionsExpire).not.toHaveBeenCalled();
+      expect(sessionsCreate).not.toHaveBeenCalled();
+      expect(adminRpc).toHaveBeenCalledWith("release_billing_checkout", expect.anything());
     });
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { depthHeadline, feedCardAt, feedCardOrder } from "@/lib/feed-cards";
+import { depthHeadline, feedCardAt, feedCardOrder, withSignupCards } from "@/lib/feed-cards";
 
 describe("depthHeadline", () => {
   it("rounds a plan's share to a whole multiple from 1.5× up, never below 2×", () => {
@@ -42,5 +42,14 @@ describe("feedCardOrder", () => {
     expect(feedCardAt(order, 0)).toEqual({ kind: "depth", round: 0 });
     expect(feedCardAt(order, 4)).toEqual({ kind: "pdf", round: 1 });
     expect(feedCardAt([], 0)).toBeNull();
+  });
+
+  it("gives guests the free-account card second, then after every two other cards", () => {
+    expect(withSignupCards(["teaser", "sale", "notes", "new_papers", "pepper"]))
+      .toEqual(["teaser", "signup", "sale", "notes", "signup", "new_papers", "pepper"]);
+    expect(withSignupCards(["pdf"])).toEqual(["pdf", "signup"]);
+    expect(withSignupCards([])).toEqual(["signup"]);
+    // A guest sees at most four slots before the 20-question gate: the second is always the account card.
+    expect(feedCardAt(withSignupCards(["teaser", "pdf", "timeline", "notes"]), 1)).toEqual({ kind: "signup", round: 0 });
   });
 });

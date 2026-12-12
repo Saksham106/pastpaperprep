@@ -4,7 +4,7 @@
  * SESSION_HINT_SCRIPT). Everything not listed here keeps the public top bar for everyone, signed in or not.
  */
 
-export type ShellPlace = "home" | "practice" | "papers" | "notes" | "progress" | "worksheets" | "account";
+export type ShellPlace = "home" | "practice" | "papers" | "notes" | "progress" | "worksheets" | "ambassador" | "account";
 
 const APP_PREFIXES = [
   "/dashboard",
@@ -15,6 +15,7 @@ const APP_PREFIXES = [
   "/revision-notes",
   "/worksheets",
   "/progress",
+  "/ambassador/hub",
   "/account",
   "/subscription",
 ] as const;
@@ -48,6 +49,7 @@ export function currentPlace(pathname: string | null | undefined): ShellPlace | 
   if (under(pathname, "/revision-notes")) return "notes";
   if (under(pathname, "/progress")) return "progress";
   if (under(pathname, "/worksheets")) return "worksheets";
+  if (under(pathname, "/ambassador/hub")) return "ambassador";
   if (under(pathname, "/account") || under(pathname, "/subscription")) return "account";
   return null;
 }

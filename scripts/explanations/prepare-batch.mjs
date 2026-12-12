@@ -66,6 +66,10 @@ export const BANKS = {
   "ib-computer-science-sl": { data: "src/data/production/ib-computer-science-sl.json", calculator: calculator("ib-computer-science-sl"), r2Prefix: "ib-computer-science-sl/releases/full391-v1-302f6c9461e6/" },
   "ib-business-management-hl": { data: "src/data/production/ib-business-management-hl.json", calculator: calculator("ib-business-management-hl"), r2Prefix: "ib-business-management-hl/releases/full260-v1-4ff98d61200c/" },
   "ib-business-management-sl": { data: "src/data/production/ib-business-management-sl.json", calculator: calculator("ib-business-management-sl"), r2Prefix: "ib-business-management-sl/releases/full218-v1-ada0f6fad25c/" },
+  // CBSE Class 12 sciences: images live under their private release prefix (src/lib/private-runtime-mapping.ts).
+  "cbse-12-physics": { data: "src/data/production/cbse-12-physics.json", calculator: calculator("cbse-12-physics"), r2Prefix: "cbse-12-physics/releases/full1624-v1-d2e3683c8e1d/" },
+  "cbse-12-chemistry": { data: "src/data/production/cbse-12-chemistry.json", calculator: calculator("cbse-12-chemistry"), r2Prefix: "cbse-12-chemistry/releases/full1844-v1-f34054df3005/" },
+  "cbse-12-biology": { data: "src/data/production/cbse-12-biology.json", calculator: calculator("cbse-12-biology"), r2Prefix: "cbse-12-biology/releases/full1805-v1-0ba3847d4293/" },
   "a-level-maths-9709": { data: "src/data/production/a-level-maths-9709.json", calculator: calculator("a-level-maths-9709"), r2Prefix: "a-level-maths-9709/releases/full2118-v1-191db74b1cb4/" },
 };
 const r2Cache = (bank) => join(researchRoot, "_r2src", bank);

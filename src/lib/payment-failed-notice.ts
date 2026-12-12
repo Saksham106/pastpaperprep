@@ -1,4 +1,5 @@
 import { PAST_DUE_GRACE_SECONDS } from "@/lib/stripe-subscriptions";
+import { isPauseRelevant } from "@/lib/subscription-pause";
 
 /** What the browser needs to show the failed-renewal notice. Nothing here identifies the customer. */
 export type PaymentFailedNotice = {
@@ -189,66 +190,85 @@ export function findPaymentFailedNotice(
   return findFailedRenewal(subscriptions, context)?.notice ?? null;
 }
 
+/**
+ * When in-app access ends for a past-due subscription, mirroring the webhook's grace (buildSubscriptionSync):
+ * no plain grace while an app-owned pause touches the period (isPauseRelevant, even after Stripe cleared
+ * `pause_collection`), while `pause_collection` is set, or with a scheduled plan change (an unpaid scheduled
+ * target gets none). Null then, or when the shape is unexpected.
+ */
+export function pastDueGraceEnd(subscription: SubscriptionLike): number | null {
+  if (subscription.status !== "past_due" || subscription.pause_collection || subscription.schedule != null) return null;
+  const items = subscription.items?.data;
+  const item = Array.isArray(items) && items.length === 1 ? items[0] : null;
+  const periodStart = unixSeconds(item?.current_period_start);
+  const periodEnd = unixSeconds(item?.current_period_end);
+  if (!periodStart || !periodEnd) return null;
+  if (isPauseRelevant(false, (subscription.metadata ?? {}) as Record<string, string>, periodStart)) return null;
+  return Math.min(periodStart + PAST_DUE_GRACE_SECONDS, periodEnd);
+}
+
+/**
+ * One subscription's failed bill, judged on its own: its latest invoice must be open, owned and attempted.
+ * `renewal` says whether that bill is the cycle renewal (`subscription_cycle`) rather than a proration.
+ */
+export function evaluateFailedRenewal(
+  subscription: SubscriptionLike,
+  { customerId, userId, nowSeconds }: { customerId: string; userId: string; nowSeconds: number },
+): (FailedRenewal & { renewal: boolean; created: number }) | null {
+  if (!LAPSED.has(subscription.status) || !ownedBy(subscription, customerId, userId)) return null;
+
+  const invoice = subscription.latest_invoice as InvoiceLike | null | undefined;
+  if (!invoice || typeof invoice !== "object" || typeof invoice.id !== "string") return null;
+  if (invoice.status !== "open" || customerIdOf(invoice.customer) !== customerId) return null;
+  const amount = invoice.amount_remaining;
+  if (typeof amount !== "number" || !Number.isSafeInteger(amount) || amount <= 0) return null;
+  if (typeof invoice.currency !== "string" || !/^[a-z]{3}$/.test(invoice.currency)) return null;
+  // A renewal that has not been attempted yet has not failed.
+  if (typeof invoice.attempt_count !== "number" || invoice.attempt_count < 1) return null;
+
+  // Stripe stopped retrying: the webhook revokes an `unpaid` subscription.
+  let accessEnded = subscription.status === "unpaid";
+  const graceEnd = pastDueGraceEnd(subscription);
+  const accessEndsAt = graceEnd ? iso(graceEnd) : null;
+  if (graceEnd && graceEnd <= nowSeconds) accessEnded = true;
+  const retry = unixSeconds(invoice.next_payment_attempt);
+  // Stripe retries with the subscription's saved method first; Checkout always sets one on our subscriptions.
+  // An invoice that names another card would be charged with that one instead, so then no retry.
+  const savedMethod = customerIdOf(subscription.default_payment_method);
+  const invoiceMethod = customerIdOf(invoice.default_payment_method);
+  const paymentMethodId = savedMethod && (!invoiceMethod || invoiceMethod === savedMethod) ? savedMethod : null;
+  const hasSavedMethod = paymentMethodId !== null;
+
+  return {
+    renewal: invoice.billing_reason === "subscription_cycle",
+    created: unixSeconds(invoice.created) ?? 0,
+    subscriptionId: subscription.id,
+    hasSavedMethod,
+    paymentMethodId,
+    notice: {
+      invoiceId: invoice.id,
+      amountCents: amount,
+      currency: invoice.currency,
+      accessEndsAt: accessEnded ? null : accessEndsAt,
+      accessEnded,
+      nextRetryAt: retry && retry > nowSeconds ? iso(retry) : null,
+      payUrl: trustedHostedInvoiceUrl(invoice.hosted_invoice_url),
+      // The reason needs another Stripe read (readPaymentFailureReason); the route fills it in.
+      reason: null,
+      canRetry: retryAllowed(null, hasSavedMethod),
+    },
+  };
+}
+
 /** Same pick as findPaymentFailedNotice, with the subscription it belongs to. */
 export function findFailedRenewal(
   subscriptions: readonly SubscriptionLike[],
-  { customerId, userId, nowSeconds }: { customerId: string; userId: string; nowSeconds: number },
+  context: { customerId: string; userId: string; nowSeconds: number },
 ): FailedRenewal | null {
-  const candidates: Candidate[] = [];
-  for (const subscription of subscriptions) {
-    if (!LAPSED.has(subscription.status) || !ownedBy(subscription, customerId, userId)) continue;
-
-    const invoice = subscription.latest_invoice as InvoiceLike | null | undefined;
-    if (!invoice || typeof invoice !== "object" || typeof invoice.id !== "string") continue;
-    if (invoice.status !== "open" || customerIdOf(invoice.customer) !== customerId) continue;
-    const amount = invoice.amount_remaining;
-    if (typeof amount !== "number" || !Number.isSafeInteger(amount) || amount <= 0) continue;
-    if (typeof invoice.currency !== "string" || !/^[a-z]{3}$/.test(invoice.currency)) continue;
-    // A renewal that has not been attempted yet has not failed.
-    if (typeof invoice.attempt_count !== "number" || invoice.attempt_count < 1) continue;
-
-    let accessEndsAt: string | null = null;
-    // Stripe stopped retrying: the webhook revokes an `unpaid` subscription.
-    let accessEnded = subscription.status === "unpaid";
-    const items = subscription.items?.data;
-    const item = Array.isArray(items) && items.length === 1 ? items[0] : null;
-    const periodStart = unixSeconds(item?.current_period_start);
-    const periodEnd = unixSeconds(item?.current_period_end);
-    // Mirrors the webhook's past-due grace (buildSubscriptionSync). A pause or a scheduled plan change
-    // can change what the webhook grants (an unpaid scheduled target gets no grace), so no date then.
-    if (subscription.status === "past_due" && !subscription.pause_collection && subscription.schedule == null && periodStart && periodEnd) {
-      const graceEnd = Math.min(periodStart + PAST_DUE_GRACE_SECONDS, periodEnd);
-      accessEndsAt = iso(graceEnd);
-      if (graceEnd <= nowSeconds) accessEnded = true;
-    }
-    const retry = unixSeconds(invoice.next_payment_attempt);
-    // Stripe retries with the subscription's saved method first; Checkout always sets one on our subscriptions.
-    // An invoice that names another card would be charged with that one instead, so then no retry.
-    const savedMethod = customerIdOf(subscription.default_payment_method);
-    const invoiceMethod = customerIdOf(invoice.default_payment_method);
-    const paymentMethodId = savedMethod && (!invoiceMethod || invoiceMethod === savedMethod) ? savedMethod : null;
-    const hasSavedMethod = paymentMethodId !== null;
-
-    candidates.push({
-      renewal: invoice.billing_reason === "subscription_cycle",
-      created: unixSeconds(invoice.created) ?? 0,
-      subscriptionId: subscription.id,
-      hasSavedMethod,
-      paymentMethodId,
-      notice: {
-        invoiceId: invoice.id,
-        amountCents: amount,
-        currency: invoice.currency,
-        accessEndsAt: accessEnded ? null : accessEndsAt,
-        accessEnded,
-        nextRetryAt: retry && retry > nowSeconds ? iso(retry) : null,
-        payUrl: trustedHostedInvoiceUrl(invoice.hosted_invoice_url),
-        // The reason needs another Stripe read (readPaymentFailureReason); the route fills it in.
-        reason: null,
-        canRetry: retryAllowed(null, hasSavedMethod),
-      },
-    });
-  }
+  const candidates: Candidate[] = subscriptions.flatMap((subscription) => {
+    const candidate = evaluateFailedRenewal(subscription, context);
+    return candidate ? [candidate] : [];
+  });
   candidates.sort((a, b) =>
     Number(b.renewal) - Number(a.renewal) ||
     Number(Boolean(b.notice.payUrl)) - Number(Boolean(a.notice.payUrl)) ||

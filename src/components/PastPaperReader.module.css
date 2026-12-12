@@ -21,6 +21,12 @@
 .pagination input { width: 44px; height: 36px; padding: 0; text-align: center; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; font: inherit; appearance: textfield; -moz-appearance: textfield; }
 .pagination input::-webkit-inner-spin-button, .pagination input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .iconButton[hidden] { display: none; }
+.zoom { display: flex; align-items: center; gap: 2px; }
+.zoom button { height: 36px; min-width: 36px; display: inline-grid; place-items: center; padding: 0; color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: 9px; transition: background-color 150ms ease, color 150ms ease; }
+.zoom button svg { width: 16px; height: 16px; }
+.zoom button:hover:not(:disabled) { color: var(--ink); background: var(--surface); }
+.zoom .zoomLevel { min-width: 52px; padding: 0 6px; border-color: transparent; font: 600 .8rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.reader .zoom .zoomLevel:disabled { opacity: 1; cursor: default; }
 .view { position: relative; }
 .view summary { height: 36px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 9px; cursor: pointer; list-style: none; font-weight: 650; font-size: .82rem; }
 .view summary::-webkit-details-marker { display: none; }
@@ -35,11 +41,10 @@
 .focused .stage { flex: 1; height: auto; min-height: 180px; margin: 0; }
 .focused > :not(.stage) { flex-shrink: 0; }
 .pageArea { position: relative; min-height: 380px; }
-.canvasSlot { width: 100%; padding: 18px 16px; }
-.canvasSlot canvas { display: block; margin: 0 auto; background: white; border-radius: 2px; border: 1px solid var(--line); }
-.pageStack { width: 100%; padding: 4px 0; }
-.actualStack { min-width: 826px; }
-.scrollPage { position: relative; width: min(100%, 852px); margin: 0 auto 4px; aspect-ratio: 595 / 842; min-height: 0; }
+.canvasSlot { max-width: none; margin: 0 auto; padding: 18px 16px; }
+.canvasSlot canvas { display: block; width: 100%; height: auto; margin: 0 auto; background: white; border-radius: 2px; border: 1px solid var(--line); }
+.pageStack { width: max-content; min-width: 100%; padding: 4px 0; }
+.scrollPage { position: relative; margin: 0 auto 4px; aspect-ratio: 595 / 842; min-height: 0; }
 .scrollPage .pageArea { position: absolute; inset: 0; min-height: 0; }
 .pagePlaceholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .76rem; }
 .skeleton { min-height: 380px; display: grid; place-items: center; color: var(--muted); font-size: .84rem; }
@@ -65,4 +70,11 @@
   .stage { height: 72dvh; min-height: 360px; }
   .canvasSlot { padding: 10px 8px; }
   .viewer.focused { inset: 8px; width: calc(100% - 16px); height: calc(100dvh - 16px); padding: 10px; }
+}
+/* Narrow phones (360 px): the timer, zoom, View and Download keep one row. */
+@media (max-width: 400px) {
+  .toolbar { gap: 4px; }
+  .zoom { gap: 0; }
+  .zoom button { min-width: 32px; }
+  .zoom .zoomLevel { min-width: 42px; padding: 0 2px; }
 }

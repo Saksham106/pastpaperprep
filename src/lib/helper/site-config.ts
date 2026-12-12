@@ -55,7 +55,10 @@ export type PepperQuestion = { bank: string; questionId: string; label: string; 
 
 /** Opens the one Pepper (mounted in the root layout): with a question from its Ask Pepper button, or the site chat. */
 export const PEPPER_OPEN_EVENT = "pastpaperprep:pepper-open";
-export type PepperOpenDetail = { question: PepperQuestion | null; opener?: HTMLElement | null };
+/** ask: a message to send straight away in the site chat (the ambassador hub's "Draft with Pepper"). */
+export type PepperOpenDetail = { question: PepperQuestion | null; opener?: HTMLElement | null; ask?: string };
+/** A message the panel sends once on arrival; a new id sends again. */
+export type PepperAsk = { id: number; text: string };
 
 /**
  * Pepper opening another view of the bank page the student is on (a link to the page we're on doesn't remount it). The
