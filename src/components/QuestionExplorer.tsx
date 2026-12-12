@@ -36,7 +36,7 @@ import { BANK_CATALOG } from "@/lib/catalog";
 import { bankYearFacts, feedTeaserPool, upgradeHref, yearRangeLabel, UPGRADE_PRICE_LABEL, UPGRADE_PRICE_MONTH, type FeedTeaser, type UpgradePlacement } from "@/lib/upgrade-copy";
 
 import { filterQuestions, routeZones } from "@/lib/question-filter";
-import { EXPLORER_PAGE_SIZE, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
+import { EXPLORER_PAGE_SIZE, MAX_SHARED_PAGES, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
 import { encodeSharedSet, parseSharedSet } from "@/lib/shared-question-set";
 import { currentQuestionIds } from "@/lib/question-id-aliases";
 import { topicProgress, type TopicProgress } from "@/lib/practice-progress";
@@ -755,21 +755,27 @@ access: ExplorerAccess;
   const returnPath = hydrated ? `${window.location.pathname}${window.location.search}` : "/";
   // Signing up from a bank prompt brings the student back to the question they'd reached (`focus`, plus the page of
   // the list it sits on), not the top of the list.
-  const returnPathAt = (questionId: string | undefined, base?: URLSearchParams) => {
+  // `freeList`: return into the free-only view of the same filters (the 20-question gate), so a mixed free and paid
+  // list doesn't have to open hundreds of paid rows to reach the next free question.
+  const returnPathAt = (questionId: string | undefined, base?: URLSearchParams, options: { freeList?: boolean } = {}) => {
     if (!hydrated) return "/";
     const params = new URLSearchParams(base ?? window.location.search);
     params.delete("focus");
-    if (questionId) {
+    params.delete("page");
+    if (options.freeList) params.set("free", "1");
+    const list = options.freeList ? resultQuestions.filter((question) => isPreviewQuestion(question.bankSlug, question.id)) : resultQuestions;
+    const index = questionId ? list.findIndex((question) => question.id === questionId) : -1;
+    const page = Math.ceil((index + 1) / EXPLORER_PAGE_SIZE);
+    // A question the list can't reach by link (not in it, or past the last linkable page) gets no focus.
+    if (questionId && index >= 0 && page <= MAX_SHARED_PAGES) {
       params.set("focus", questionId);
-      const index = resultQuestions.findIndex((question) => question.id === questionId);
-      const page = index < 0 ? 1 : Math.ceil((index + 1) / EXPLORER_PAGE_SIZE);
-      if (page > 1) params.set("page", String(page)); else params.delete("page");
+      if (page > 1) params.set("page", String(page));
     }
     const query = params.toString();
     return `${window.location.pathname}${query ? `?${query}` : ""}`;
   };
-  const authHrefsAt = (questionId: string | undefined) => {
-    const next = encodeURIComponent(returnPathAt(questionId));
+  const authHrefsAt = (questionId: string | undefined, options: { freeList?: boolean } = {}) => {
+    const next = encodeURIComponent(returnPathAt(questionId, undefined, options));
     return { signupHref: `/login?mode=sign-up&next=${next}`, signinHref: `/login?next=${next}` };
   };
   const promptReturnPath = (() => {
@@ -880,7 +886,8 @@ access: ExplorerAccess;
   };
   const [milestoneQuestionId, setMilestoneQuestionId] = useState("");
   // A guest's answer checks this visit (per bank). From the third, a small free-account bar returns them to the
-  // latest question they checked. Closing it keeps it closed for the visit, on every bank.
+  // latest question they checked. Closing it keeps it closed for the visit, on every bank. If a filter change takes
+  // that question off the list, the bar hides until the next answer check, so its link never points at a missing question.
   const [signupBarQuestionId, setSignupBarQuestionId] = useState("");
   const recordGuestReveal = (questionId: string) => {
     if (!guestPrompts) return;
@@ -2164,7 +2171,7 @@ access: ExplorerAccess;
                 if (asset.details) setCatalogQuestions((current) => current.map((item) => item.id === question.id ? mergeQuestionRichDetails(item, asset.details!) : item));
               }} selected={selectedIds.has(question.id)} selectable={!savedWorksheetView && !sharedSetView} onSelect={() => toggleQuestion(question.id)} saved={savedIds.has(question.id)} attempted={attemptedIds.has(question.id)} result={results?.[question.id]} grading={gradingIds.has(question.id)} onGrade={results || !resolvedAccess.authenticated ? (grade) => void gradeQuestion(question.id, grade) : undefined} onToggleSaved={() => { if (bootstrapPending) return; if (resolvedAccess.authenticated) void toggleSaved(question.id); else openSigninPrompt({ reason: "save", questionId: question.id }); }} onAttempt={() => recordAttempt(question.id)} onReveal={() => recordReveal(question.id)} locked={nudgesActive ? { title: `${question.year} paper · on any plan`, body: indexLoaded ? `Unlock ${paidCount.toLocaleString("en-US")} more ${bankShortName} questions with mark schemes and PDFs.` : `Unlock every ${bankShortName} question with mark schemes and PDFs.`, href: upgradeLink("locked_card"), onClick: () => trackUpgrade("click", nudgeBank, "locked_card") } : undefined} />{nudgesActive && milestoneQuestionId === question.id && <PracticeMilestone bank={nudgeBank} facts={yearFacts} href={upgradeLink("practice_milestone")} onDismiss={() => setMilestoneQuestionId("")} />}{renderFeedSlot(index + 1, index === shownQuestions.length - 1)}</Fragment>;
             })}
-            {guestPrompts && signupBarQuestionId && !signinPrompt && <GuestSignupBar bank={nudgeBank} bankName={bankShortName} bankFreeCount={bankFreeCount} {...authHrefsAt(signupBarQuestionId)} onDismiss={dismissSignupBar} />}
+            {guestPrompts && signupBarQuestionId && shownQuestions.some((question) => question.id === signupBarQuestionId) && !signinPrompt && <GuestSignupBar bank={nudgeBank} bankName={bankShortName} bankFreeCount={bankFreeCount} {...authHrefsAt(signupBarQuestionId)} onDismiss={dismissSignupBar} />}
           </div>
           {!savedWorksheetView && !sharedSetView && filtered.length === 0 && (otherTierFallback
             ? <div className="empty-state">{otherTierFallback.narrowed || !effectiveFreeOnly
@@ -2189,7 +2196,7 @@ access: ExplorerAccess;
                     <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button></div></div>
                   : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
                   {(search || activeCount > 0) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}</div>)}
-          {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} {...authHrefsAt(gateResumeId)} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
+          {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} {...authHrefsAt(gateResumeId, { freeList: true })} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>
       </div>

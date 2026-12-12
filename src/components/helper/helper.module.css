@@ -494,7 +494,8 @@
   z-index: 55;
   right: max(20px, env(safe-area-inset-right));
   /* Above the signed-in phone tab bar (app-shell.css sets --app-tabbar there). */
-  bottom: calc(var(--app-tabbar, 0px) + max(20px, env(safe-area-inset-bottom)));
+  /* --bottom-bar-space: a bar stuck to the bottom of the page (the guest sign-up bar) lifts the button above it. */
+  bottom: calc(var(--app-tabbar, 0px) + var(--bottom-bar-space, 0px) + max(20px, env(safe-area-inset-bottom)));
   display: inline-flex;
   align-items: center;
   gap: 8px;

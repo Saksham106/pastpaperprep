@@ -73,10 +73,12 @@
 .guest-signup-bar-actions .button { min-height: 40px; white-space: nowrap; }
 .guest-signup-bar-close { flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
 .guest-signup-bar-close:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.guest-signup-bar-actions { flex-wrap: wrap; }
 @media (max-width: 640px) {
-  /* Room on the right for the floating Pepper button; the text wraps above the actions. */
-  .guest-signup-bar { margin-right: 64px; padding: 10px 6px 10px 12px; flex-wrap: wrap; position: sticky; }
+  /* The text sits above the actions; the actions wrap on very narrow screens instead of spilling out. */
+  .guest-signup-bar { padding: 10px 6px 10px 12px; flex-wrap: wrap; }
   .guest-signup-bar p { flex-basis: calc(100% - 48px); font-size: .86rem; }
   .guest-signup-bar p span { display: none; }
+  .guest-signup-bar-actions { flex: 1 1 100%; gap: 8px 14px; }
   .guest-signup-bar-close { position: absolute; top: 4px; right: 4px; }
 }

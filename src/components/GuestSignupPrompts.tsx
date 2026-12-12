@@ -43,6 +43,30 @@ function useSignupPromptView(bank: string, placement: SignupPromptPlacement, sen
   }, [bank, placement, sentViews, key]);
 }
 
+/**
+ * While the bar is on the page, `--bottom-bar-space` on the root holds its height plus its gap, and the floating Pepper
+ * button (helper.module.css) rises by that much, so it never covers the bar's buttons at any width.
+ */
+function useBottomBarSpace() {
+  const observerRef = useRef<ResizeObserver | null>(null);
+  useEffect(() => () => {
+    observerRef.current?.disconnect();
+    document.documentElement.style.removeProperty("--bottom-bar-space");
+  }, []);
+  return useCallback((node: HTMLElement | null) => {
+    observerRef.current?.disconnect();
+    observerRef.current = null;
+    const root = document.documentElement;
+    if (!node) { root.style.removeProperty("--bottom-bar-space"); return; }
+    const update = () => root.style.setProperty("--bottom-bar-space", `${Math.ceil(node.getBoundingClientRect().height) + 12}px`);
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    observerRef.current = observer;
+  }, []);
+}
+
 /** "1,204 more free Physics 0625 questions": what a free account adds over the guest's 20. Null until the index is in. */
 export function moreFreeQuestionsLine(bankFreeCount: number | undefined, bankName: string): string | null {
   if (!bankFreeCount) return null;
@@ -76,9 +100,11 @@ export function FeedSignupCard({ bank, bankName, bankFreeCount, signupHref, sign
 /** Small bar that sticks to the bottom of the question list after a guest's third answer check. Closes for the visit. */
 export function GuestSignupBar({ bank, bankName, bankFreeCount, signupHref, signinHref, onDismiss }: PromptLinks & { bankName: string; bankFreeCount?: number; onDismiss: () => void }) {
   const viewRef = useSignupPromptView(bank, "reveal_bar");
+  const spaceRef = useBottomBarSpace();
   const more = moreFreeQuestionsLine(bankFreeCount, bankName);
+  const ref = useCallback((node: HTMLDivElement | null) => { viewRef(node); spaceRef(node); }, [viewRef, spaceRef]);
   return (
-    <div ref={viewRef} className="guest-signup-bar" role="region" aria-label="Free account">
+    <div ref={ref} className="guest-signup-bar" role="region" aria-label="Free account">
       <p><strong>Keep track of what you got right.</strong> <span>{more ? `A free account saves your results and adds ${more}.` : "A free account saves your results and opens every free question."}</span></p>
       <div className="guest-signup-bar-actions">
         <Link prefetch={false} className="button primary" href={signupHref} onClick={() => trackSignupPrompt("click", bank, "reveal_bar", "sign_up")}>Create free account</Link>

@@ -3,7 +3,8 @@ import { parseRouteSelection, routeConfigFor, type CourseRouteSelection } from "
 import { AA_BANK_SLUGS, isAaItemId } from "@/lib/aa-item-ids";
 
 export const EXPLORER_PAGE_SIZE = 24;
-const MAX_SHARED_PAGES = 10;
+/** A `page` link opens at most this many pages of a list. */
+export const MAX_SHARED_PAGES = 10;
 const SORTS = new Set<QuestionSort>(["paper", "topic", "marks-desc", "marks-asc"]);
 
 export type ExplorerFilterKey = "topics" | "subtopics" | "granularLabels" | "officialCodeRefs" | "officialItems" | "retrievalFacets" | "years" | "papers" | "sessions" | "subjects" | "zones" | "courseEras" | "options" | "components" | "calculator";

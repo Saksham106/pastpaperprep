@@ -16,6 +16,7 @@ const state = { search: "", sort: "paper" as const, filters: {}, freeOnly: true,
 
 const bank = loadBankQuestions("igcse");
 const freeQuestions = bank.filter((question) => isPreviewQuestion("igcse", question.id));
+const paidQuestions = bank.filter((question) => !isPreviewQuestion("igcse", question.id));
 const answered = freeQuestions.filter((question) => question.markschemeImageCount > 0 || question.solution);
 const nextParam = (href: string | null) => new URLSearchParams(new URL(decodeURIComponent(new URL(href!, "https://x.test").searchParams.get("next")!), "https://x.test").search);
 
@@ -100,5 +101,32 @@ describe("free-account prompts for guests", () => {
     const params = nextParam(within(dialog).getByRole("link", { name: "Create free account" }).getAttribute("href"));
     expect(params.get("focus")).toBe(saveButtons[1].closest("article")!.getAttribute("data-question-id"));
     expect(params.get("save")).toBe(params.get("focus"));
+  });
+
+  it("returns a guest from the gate in a mixed free and paid list to the free list, not a deep paid page", async () => {
+    window.history.replaceState({}, "", "/banks/igcse?free=0");
+    const questions = prepareQuestionsForDelivery([...paidQuestions.slice(0, 300), ...freeQuestions.slice(0, 30)], []);
+    render(<QuestionExplorer questions={questions} bankSlug="igcse" access={guest} initialState={{ ...state, freeOnly: false }} hydrateFromLocation />);
+    const gateLink = (await screen.findAllByRole("link", { name: "Create free account" })).find((link) => link.closest(".free-question-gate-copy"))!;
+    const params = nextParam(gateLink.getAttribute("href"));
+    expect(params.get("free")).toBe("1");
+    expect(params.get("page")).toBeNull(); // the 21st free question is on the free list's first page
+    expect(freeQuestions.slice(0, 30).map((question) => question.id)).toContain(params.get("focus"));
+  });
+
+  it("hides the bar when a filter takes its question off the list, and brings it back on the next check", async () => {
+    const third = answered[2];
+    const others = answered.filter((question) => question.year !== third.year).slice(0, 6);
+    const questions = prepareQuestionsForDelivery([...answered.slice(0, 3), ...others], []);
+    render(<QuestionExplorer questions={questions} bankSlug="igcse" access={guest} initialState={state} />);
+    await revealAnswers(3);
+    await screen.findByRole("region", { name: "Free account" });
+    fireEvent.click(screen.getByRole("checkbox", { name: `Years: ${others[0].year}` }));
+    await waitFor(() => expect(document.querySelector(`[data-question-id="${CSS.escape(third.id)}"]`)).toBeNull());
+    expect(screen.queryByRole("region", { name: "Free account" })).toBeNull();
+    const [next] = screen.getAllByRole("button", { name: "Show answer" });
+    fireEvent.click(next);
+    const bar = await screen.findByRole("region", { name: "Free account" });
+    expect(nextParam(within(bar).getByRole("link", { name: "Create free account" }).getAttribute("href")).get("focus")).toBe(next.closest("article")!.getAttribute("data-question-id"));
   });
 });
