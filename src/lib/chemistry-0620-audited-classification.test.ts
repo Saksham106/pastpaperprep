@@ -119,6 +119,8 @@ describe("Chemistry 0620 audited base classification production overlay", () => 
       delete row.hasExplanation;
       // So are image sizes, a layout hint for card placeholders (src/data/image-shapes).
       delete (row as { imageSizes?: unknown }).imageSizes;
+      // So are on-screen tail trims, another layout hint (src/data/question-trims).
+      delete (row as { imageTrims?: unknown }).imageTrims;
       // So is the multiple-choice flag, a print hint for worksheet PDFs derived from component and marks (src/lib/mcq-papers.mjs).
       delete (row as { multipleChoice?: unknown }).multipleChoice;
       if (printedMarks.has(row.id)) row.marks = printedMarks.get(row.id);
