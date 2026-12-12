@@ -161,7 +161,7 @@ select public.review_ambassador_claim(<id>, true, <points>);   -- approve: write
 select public.review_ambassador_claim(<id>, false);            -- decline
 ```
 
-Check the link and the disclosure before approving. A `subject_pick` claim (a Bronze or Silver reward) is approved without points. Grant the subject with the guarded grant above (`source_reference = 'ambassador'`), then approve the claim.
+Check the link before approving (Reddit and TikTok/Instagram claims always have one). A `subject_pick` claim (a Bronze or Silver reward) is approved without points. Grant the subject with the guarded grant above (`source_reference = 'ambassador'`), then approve the claim.
 
 Points with no claim (a school partnership, a check-in, a correction):
 

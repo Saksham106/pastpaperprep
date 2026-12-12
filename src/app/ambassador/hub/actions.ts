@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { CLAIM_CODE_MESSAGES, CLAIM_MESSAGES, normaliseVanityCode, vanityCodeProblem, type AmbassadorActivity } from "@/lib/ambassador-hub";
+import { CLAIM_CODE_MESSAGES, CLAIM_MESSAGES, LINKED_ACTIVITIES, normaliseVanityCode, vanityCodeProblem, type AmbassadorActivity } from "@/lib/ambassador-hub";
 import { createClient } from "@/lib/supabase/server";
 
 export type HubActionResult = { ok: boolean; message: string };
@@ -19,9 +19,10 @@ async function signedIn() {
 /** "I did this": a claim the team reviews. The database takes the account from the JWT and checks the ambassador. */
 export async function sendAmbassadorClaim(input: { activity: string; itemId?: string | null; link?: string | null; note?: string | null }): Promise<HubActionResult> {
   if (!ACTIVITIES.includes(input.activity as AmbassadorActivity)) return { ok: false, message: CLAIM_MESSAGES.invalid };
+  const link = input.link?.trim() || null;
+  if (!link && LINKED_ACTIVITIES.includes(input.activity as AmbassadorActivity)) return { ok: false, message: CLAIM_MESSAGES.link_needed };
   const supabase = await signedIn();
   if (!supabase) return SIGNED_OUT;
-  const link = input.link?.trim() || null;
   const { data, error } = await supabase.rpc("submit_ambassador_claim", {
     p_activity: input.activity,
     p_item_id: input.itemId ?? null,

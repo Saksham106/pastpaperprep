@@ -4,10 +4,10 @@ import { useState, useTransition, type CSSProperties, type ReactNode } from "rea
 import { useRouter } from "next/navigation";
 import {
   ArrowCounterClockwise, ArrowSquareOut, CaretDown, ChatCircleDots, Check, Copy, CrownSimple, Gift, GraduationCap,
-  InstagramLogo, Medal, PencilSimple, RedditLogo, TiktokLogo, UsersThree,
+  Medal, PencilSimple, RedditLogo, TiktokLogo, UsersThree,
 } from "@phosphor-icons/react/dist/ssr";
 import {
-  AMBASSADOR_FRIEND_DISCOUNT, AMBASSADOR_FRIEND_DISCOUNT_TEXT, AMBASSADOR_LEVELS, AMBASSADOR_LIMITS, AMBASSADOR_MONTHLY_MINIMUM, AMBASSADOR_POINTS, EVENT_LABELS,
+  AMBASSADOR_FRIEND_DISCOUNT, AMBASSADOR_LEVELS, AMBASSADOR_LIMITS, AMBASSADOR_MONTHLY_MINIMUM, AMBASSADOR_POINTS, EVENT_LABELS,
   ambassadorProgress, inviteUrl, subjectPicksEarned,
   type AmbassadorActivity, type AmbassadorHub as Hub, type AmbassadorLevelId, type HubClaim, type HubItem,
 } from "@/lib/ambassador-hub";
@@ -42,7 +42,7 @@ function PepperButton({ ask, label = "Draft" }: { ask: string; label?: string })
 }
 
 function pepperAsk(item: HubItem): string | null {
-  if (item.kind === "thread") return `Draft a Reddit reply to this thread${item.body ? ` (${item.body})` : ""}: “${item.title}”`;
+  if (item.kind === "thread") return `Draft a short Reddit reply to this thread${item.body ? ` in ${item.body}` : ""}: “${item.title}”`;
   if (item.kind !== "post_idea") return null;
   return item.section === "social"
     ? `Write a TikTok or Instagram slideshow (slides and caption) for: “${item.title}”${item.body ? `. Outline: ${item.body}` : ""}`
@@ -122,8 +122,9 @@ function Ladder({ points, month }: { points: number; month: number }) {
         <p className={s.toNext}>
           {progress.next ? <><b>{progress.toNext}</b> to {progress.next.name}</> : <b>Gold reached</b>}
         </p>
-        <p className={s.month} data-short={short ? "" : undefined} title={`${AMBASSADOR_MONTHLY_MINIMUM} points a month keep your subjects`}>
+        <p className={`${s.month} ${s.hasTip}`} data-short={short ? "" : undefined} tabIndex={0} aria-describedby="hub-month-tip">
           {short ? <><b>{month}</b> of {AMBASSADOR_MONTHLY_MINIMUM} this month</> : <><b>{month}</b> this month</>}
+          <span id="hub-month-tip" role="tooltip" className={s.tip} data-side="below">{AMBASSADOR_MONTHLY_MINIMUM} points a month keep your subjects</span>
         </p>
       </div>
 
@@ -136,8 +137,9 @@ function Ladder({ points, month }: { points: number; month: number }) {
         {AMBASSADOR_LEVELS.map((level, index) => {
           const state = index < reachedIndex ? "done" : index === reachedIndex ? "now" : "ahead";
           return (
-            <li key={level.id} className={s.step} data-state={state} data-level={level.id} title={level.detail}
-              aria-current={state === "now" ? "step" : undefined}>
+            <li key={level.id} className={`${s.step} ${s.hasTip}`} data-state={state} data-level={level.id} tabIndex={0}
+              aria-describedby={`hub-level-${level.id}`} aria-current={state === "now" ? "step" : undefined}>
+              <span id={`hub-level-${level.id}`} role="tooltip" className={s.tip}>{level.detail}</span>
               <span className={s.dot} aria-hidden="true">
                 {state === "done" ? <Check weight="bold" /> : level.id === "gold" ? <CrownSimple weight="fill" /> : <Medal weight="fill" />}
               </span>
@@ -217,6 +219,20 @@ function Tips({ tips }: { tips: HubItem[] }) {
   );
 }
 
+/** Points (or a perk) on the left, what earns them on the right: one row each. */
+function Rewards({ rows }: { rows: { points: ReactNode; label: string; note?: string }[] }) {
+  return (
+    <ul className={s.rewards}>
+      {rows.map((row) => (
+        <li key={row.label}>
+          <span className={s.rewardPts}>{row.points}</span>
+          <span className={s.rewardLabel}>{row.label}{row.note ? <small>{row.note}</small> : null}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
   const code = hub.vanityCode ?? hub.linkCode;
   const url = code ? inviteUrl(SITE, code) : null;
@@ -224,7 +240,12 @@ function FriendsMission({ hub, tips }: { hub: Hub; tips: HubItem[] }) {
   const { copied, copy } = useCopy();
   return (
     <>
-      <p className={s.lead}><b>+{P.friendPractised}</b> when a friend practises 10 questions. <b>+{P.friendBought}</b> when they buy. They get {AMBASSADOR_FRIEND_DISCOUNT_TEXT}.</p>
+      <Rewards rows={[
+        { points: `+${P.friendPractised}`, label: "A friend practises 10 questions" },
+        { points: `+${P.friendBought}`, label: "A friend buys a plan" },
+        { points: <Gift weight="bold" aria-label="Their perk" />, label: `They save ${AMBASSADOR_FRIEND_DISCOUNT.monthly}% on a first month`, note: `or ${AMBASSADOR_FRIEND_DISCOUNT.annual}% on a first year` },
+      ]} />
+      <h3 className={s.subhead}>Message to send</h3>
       <div className={s.quote}>
         <p>{message}</p>
         <button type="button" className="button secondary" onClick={() => copy("message", message)} disabled={!url}>
@@ -251,6 +272,7 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
   const socialTips = items("social").filter((item) => item.kind !== "post_idea");
   return (
     <>
+      <p className={s.goal}>We want more students to know about PastPaperPrep and how much it helps. Spread the word and we’ll reward you.</p>
       <div className={s.tabs} role="tablist" aria-label="Social media">
         {SOCIAL_TABS.map((option) => (
           <button key={option.id} type="button" role="tab" id={`social-tab-${option.id}`} aria-controls={`social-panel-${option.id}`}
@@ -262,9 +284,28 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
 
       {tab === "reddit" ? (
         <div role="tabpanel" id="social-panel-reddit" aria-labelledby="social-tab-reddit" className={s.panel}>
-          <p className={s.lead}>Help first, mention us second, and say you’re a PastPaperPrep ambassador. <b>+{P.redditReply}</b> a reply, <b>+{P.redditPost}</b> a post.</p>
-          <PepperButton label="Write anything with Pepper" ask="Help me write a Reddit post or reply as a PastPaperPrep ambassador." />
-          <h3 className={s.subhead}>Threads to reply in</h3>
+          <p className={s.lead}>Post in study subreddits or reply to students asking for help, and talk about PastPaperPrep.</p>
+          <Rewards rows={[
+            { points: `+${P.redditReply}`, label: "Each reply", note: `up to ${AMBASSADOR_LIMITS.redditRepliesPerMonth} a month` },
+            { points: `+${P.redditPost}`, label: "Each post", note: `up to ${AMBASSADOR_LIMITS.redditPostsPerWeek} a week` },
+          ]} />
+          {communities.length ? (
+            <>
+              <h3 className={s.subhead}>Subreddits</h3>
+              <ul className={s.subs}>
+                {communities.map((item) => (
+                  <li key={item.id}>
+                    {item.url ? <a className={s.chip} href={item.url} target="_blank" rel="noopener noreferrer">{item.title}<ArrowSquareOut weight="bold" aria-hidden="true" /></a> : <span className={s.chip}>{item.title}</span>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          <div className={s.sectionHead}>
+            <h3 className={s.subhead}>Threads to reply to</h3>
+            <PepperButton label="Write anything with Pepper" ask="Help me write a Reddit post or reply about PastPaperPrep." />
+          </div>
+          <p className={s.hintLine}>We keep these fresh. Tap Draft and Pepper writes a first reply for you to edit.</p>
           {threads.length ? <Threads threads={threads} communities={communities} live={live} /> : <p className={s.empty}>New threads every week. Check back soon.</p>}
           {redditIdeas.length ? (
             <>
@@ -273,19 +314,19 @@ function SocialMission({ items, live }: { items: (section: HubItem["section"], k
             </>
           ) : null}
           <Tips tips={redditTips} />
-          <LogOther activity="reddit_post" label="Posted something else on Reddit?" />
+          <LogOther activity="reddit_post" label="Posted somewhere else on Reddit?" />
         </div>
       ) : (
         <div role="tabpanel" id="social-panel-short" aria-labelledby="social-tab-short" className={s.panel}>
-          <p className={s.lead}>Any account works. Slideshows are easiest. Put “PastPaperPrep ambassador” in the caption. <b>+{P.socialPost}</b> a post.</p>
-          <PepperButton label="Plan a post with Pepper" ask="Help me plan a TikTok or Instagram slideshow as a PastPaperPrep ambassador." />
-          <p className={s.platforms} aria-hidden="true"><TiktokLogo weight="bold" /><InstagramLogo weight="bold" /></p>
+          <p className={s.lead}>Start a study-tips account (any name, anonymous is fine) or use your own. Post tips and mention PastPaperPrep along the way.</p>
+          <Rewards rows={[{ points: `+${P.socialPost}`, label: "Each post", note: `up to ${AMBASSADOR_LIMITS.socialPostsPerWeek} a week` }]} />
+          <div className={s.sectionHead}>
+            <h3 className={s.subhead}>Ideas</h3>
+            <PepperButton label="Plan a post with Pepper" ask="Help me plan a TikTok or Instagram slideshow that gives students real value and mentions PastPaperPrep." />
+          </div>
           {socialIdeas.length ? (
-            <>
-              <h3 className={s.subhead}>Ideas</h3>
-              <ul className={s.items}>{socialIdeas.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="social_post" askLink />)}</ul>
-            </>
-          ) : null}
+            <ul className={s.items}>{socialIdeas.map((item) => <ItemRow key={item.id} item={item} claim={live.get(item.id)} activity="social_post" askLink />)}</ul>
+          ) : <p className={s.empty}>Ideas coming soon. Pepper can plan one now.</p>}
           <Tips tips={socialTips} />
           <LogOther activity="social_post" label="Posted on TikTok or Instagram?" />
         </div>
@@ -307,12 +348,14 @@ function Threads({ threads, communities, live }: { threads: HubItem[]; communiti
   return (
     <>
       {withThreads.length > 1 ? (
-        <div className={s.chips} role="group" aria-label="Filter by community">
-          <button type="button" className={s.chip} aria-pressed={!picked} onClick={() => pick(null)}>All</button>
-          {withThreads.map((item) => (
-            <button key={item.id} type="button" className={s.chip} aria-pressed={picked?.id === item.id} onClick={() => pick(item.title)}>{item.title}</button>
-          ))}
-        </div>
+        <span className={s.select}>
+          <label className={s.srOnly} htmlFor="hub-thread-filter">Subreddit</label>
+          <select id="hub-thread-filter" value={picked?.title ?? ""} onChange={(event) => pick(event.target.value || null)}>
+            <option value="">All subreddits ({threads.length})</option>
+            {withThreads.map((item) => <option key={item.id} value={item.title}>{item.title} ({threads.filter((thread) => thread.body === item.title).length})</option>)}
+          </select>
+          <CaretDown weight="bold" aria-hidden="true" />
+        </span>
       ) : null}
       {picked ? (
         <p className={s.communityNote}>
@@ -351,9 +394,9 @@ function ItemRow({ item, claim, activity, askLink }: { item: HubItem; claim?: Hu
       </div>
       {asking && !claim ? (
         <form className={s.inline} onSubmit={(event) => { event.preventDefault(); send(); }}>
-          <label className={s.srOnly} htmlFor={`link-${item.id}`}>Link to your post (optional)</label>
-          <input id={`link-${item.id}`} type="url" inputMode="url" placeholder="Link to your post (optional)" value={link} onChange={(event) => setLink(event.target.value)} />
-          <button type="submit" className="button primary" disabled={pending}>Send</button>
+          <label className={s.srOnly} htmlFor={`link-${item.id}`}>Link to your post</label>
+          <input id={`link-${item.id}`} type="url" inputMode="url" required autoFocus placeholder="Link to your post" value={link} onChange={(event) => setLink(event.target.value)} />
+          <button type="submit" className="button primary" disabled={pending || !link.trim()}>Send</button>
           <button type="button" className={s.ghost} onClick={() => setAsking(false)}>Cancel</button>
         </form>
       ) : null}
@@ -416,12 +459,17 @@ function SchoolMission({ tips, claims }: { tips: HubItem[]; claims: HubClaim[] }
   const intro = claims.find((claim) => claim.activity === "teacher_intro" && claim.status !== "declined");
   return (
     <>
-      <p className={s.lead}>Every student at your school gets an account. <b>+{P.schoolPartnership}</b>, enough for Gold on its own. You introduce us; we do the rest.</p>
+      <p className={s.goal}>Get every student at your school on PastPaperPrep. You introduce us, we do the rest.</p>
+      <Rewards rows={[
+        { points: `+${P.teacherCall}`, label: "A teacher has a call with us" },
+        { points: `+${P.schoolPartnership}`, label: "Your school signs up", note: "Gold on its own" },
+      ]} />
       <ol className={s.howTo}>
-        <li><b>Find the right person.</b> Your exams or IB/Cambridge coordinator, a head of department, or the librarian.</li>
-        <li><b>Tell them in a sentence</b> why it helps you, and send our teachers page.</li>
-        <li><b>Introduce us by email</b> and copy in hello@pastpaperprep.com. A call with a teacher is worth <b>+{P.teacherCall}</b>.</li>
+        <li><b>Find the right teacher:</b> your exams coordinator or a head of department.</li>
+        <li><b>Send them the email below</b> and copy in hello@pastpaperprep.com.</li>
+        <li><b>That’s it.</b> We take it from there.</li>
       </ol>
+      <h3 className={s.subhead}>Email to send</h3>
       <div className={s.quote}>
         <p className={s.pre}>{INTRO_EMAIL}</p>
         <button type="button" className="button secondary" onClick={() => copy("intro", INTRO_EMAIL)}>

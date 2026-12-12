@@ -171,8 +171,12 @@ export const CLAIM_MESSAGES: Record<string, string> = {
   already_sent: "Already sent.",
   too_many: "You have a lot waiting for review. We'll catch up soon.",
   invalid: "Check the link starts with https:// and try again.",
+  link_needed: "Paste the link to your post.",
   not_ambassador: "Only ambassadors can log activities.",
 };
+
+/** Activities that count only with a link to the post. */
+export const LINKED_ACTIVITIES: readonly AmbassadorActivity[] = ["reddit_reply", "reddit_post", "social_post"];
 
 /** The invite link for a code (vanity or canonical). */
 export function inviteUrl(origin: string, code: string): string {

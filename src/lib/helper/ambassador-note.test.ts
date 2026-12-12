@@ -19,7 +19,8 @@ describe("Pepper's ambassador note", () => {
     for (const reader of [db("pending"), db(null), db("accepted", { message: "x" })]) expect(await ambassadorHelperNote("/ambassador/hub", reader)).toBeNull();
   });
 
-  it("keeps disclosure in every draft", () => {
-    expect(AMBASSADOR_HELPER_NOTE).toMatch(/PastPaperPrep ambassador here/);
+  it("asks for short, human drafts the student edits", () => {
+    expect(AMBASSADOR_HELPER_NOTE).toMatch(/two to four sentences/);
+    expect(AMBASSADOR_HELPER_NOTE).toMatch(/starting point to edit/);
   });
 });

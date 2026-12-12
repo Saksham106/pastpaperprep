@@ -57,7 +57,7 @@ describe("AmbassadorHub", () => {
     expect(within(social).getByRole("tab", { name: "Reddit" })).toHaveAttribute("aria-selected", "true");
     expect(within(social).getByText("How do you revise stats?")).toBeInTheDocument();
     await user.click(within(social).getByRole("tab", { name: "TikTok & Instagram" }));
-    expect(within(social).getByText(/Slideshows are easiest/)).toBeInTheDocument();
+    expect(within(social).getByText(/anonymous is fine/)).toBeInTheDocument();
     expect(screen.getByText("Partner with your school")).toBeInTheDocument();
   });
 
@@ -69,7 +69,7 @@ describe("AmbassadorHub", () => {
     await user.click(screen.getByText("Social media"));
     const first = screen.getByText("How do you revise stats?").closest("li")!;
     await user.click(within(first).getByRole("button", { name: "Done" }));
-    await user.type(within(first).getByPlaceholderText("Link to your post (optional)"), "https://reddit.com/x");
+    await user.type(within(first).getByPlaceholderText("Link to your post"), "https://reddit.com/x");
     await user.click(within(first).getByRole("button", { name: "Send" }));
     expect(sendAmbassadorClaim).toHaveBeenCalledWith({ activity: "reddit_reply", itemId: "t1", link: "https://reddit.com/x" });
     expect(refresh).toHaveBeenCalled();
@@ -125,11 +125,29 @@ describe("AmbassadorHub", () => {
     expect(within(social).getAllByText(/ thread \d$/)).toHaveLength(6);
     await user.click(within(social).getByRole("button", { name: "Show more (2)" }));
     expect(within(social).getAllByText(/ thread \d$/)).toHaveLength(8);
-    await user.click(within(social).getByRole("button", { name: "r/beta" }));
-    expect(within(social).getByRole("button", { name: "r/beta" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(social).getByRole("link", { name: "r/alpha" })).toHaveAttribute("href", "https://www.reddit.com/r/alpha/");
+    await user.selectOptions(within(social).getByLabelText("Subreddit"), "r/beta");
     expect(within(social).getAllByText(/ thread \d$/).map((el) => el.textContent)).toEqual(["beta thread 0", "beta thread 1", "beta thread 2"]);
     expect(within(social).getByText("Strict on promotion.")).toBeInTheDocument();
     expect(within(social).queryByRole("button", { name: /Show more/ })).toBeNull();
+  });
+
+  it("a social claim needs the link to the post", async () => {
+    const user = userEvent.setup();
+    render(<AmbassadorHub hub={{ ...base, claims: [] }} subjects={[]} />);
+    await user.click(screen.getByText("Social media"));
+    const first = screen.getByText("How do you revise stats?").closest("li")!;
+    await user.click(within(first).getByRole("button", { name: "Done" }));
+    expect(within(first).getByRole("button", { name: "Send" })).toBeDisabled();
+    await user.type(within(first).getByPlaceholderText("Link to your post"), "https://reddit.com/x");
+    expect(within(first).getByRole("button", { name: "Send" })).toBeEnabled();
+  });
+
+  it("level rewards show in our own tooltip, not the browser's", () => {
+    render(<AmbassadorHub hub={base} subjects={[]} />);
+    const gold = screen.getAllByRole("listitem").find((item) => item.getAttribute("data-level") === "gold")!;
+    expect(gold).not.toHaveAttribute("title");
+    expect(gold).toHaveAccessibleDescription(/internship programme/);
   });
 
   it("claims a short code", async () => {

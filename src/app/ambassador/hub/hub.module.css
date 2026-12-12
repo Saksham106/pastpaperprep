@@ -109,7 +109,6 @@
 .tab[aria-selected="true"] { color: var(--ink); background: var(--surface-raised); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
 .tab:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
 .panel { display: grid; gap: 14px; }
-.platforms { display: none; }
 
 .items { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 12px 14px; }
@@ -163,16 +162,44 @@
 .tips li { display: grid; gap: 2px; padding-left: 12px; border-left: 2px solid var(--line); }
 .tips b { font-weight: 600; font-size: .9rem; }
 .tips span { color: var(--muted); font-size: .84rem; line-height: 1.45; white-space: pre-line; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.chip { padding: 6px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font: 600 .82rem/1 var(--font-body); text-decoration: none; cursor: pointer; }
-.chip[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; font: 600 .82rem/1 var(--font-body); text-decoration: none; }
+.chip svg { width: 11px; height: 11px; color: var(--muted); }
 .chip:hover { border-color: var(--line-strong); }
 .communityNote { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--muted); font-size: .84rem; }
 .communityNote a { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }
 .communityNote svg { width: 12px; height: 12px; }
 .more { justify-self: start; padding: 6px 0; color: var(--cobalt); background: none; border: 0; font: 650 .86rem/1.2 var(--font-body); cursor: pointer; }
 .more:hover { text-decoration: underline; }
-.chip:hover { border-color: var(--line-strong); }
+
+/* Reward rows: the points (or perk) in a fixed pill, then what earns them. */
+.goal { margin: 6px 0 0; color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.rewards { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.rewards li { display: flex; align-items: center; gap: 14px; padding: 11px 14px; }
+.rewards li + li { border-top: 1px solid var(--line); }
+.rewardPts { flex: 0 0 auto; min-width: 48px; display: inline-grid; place-items: center; padding: 5px 8px; color: var(--success); background: var(--success-soft); border-radius: 99px; font: 700 .86rem/1.1 var(--font-body); }
+.rewardPts svg { width: 16px; height: 16px; }
+.rewardLabel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; color: var(--ink); font-size: .92rem; font-weight: 600; }
+.rewardLabel small { color: var(--muted); font-size: .82rem; font-weight: 500; }
+.sectionHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 4px; }
+.sectionHead .subhead { margin: 0; }
+.hintLine { margin: -6px 0 0; color: var(--muted); font-size: .86rem; }
+
+/* Our own tooltip (not the browser's): shows on hover and keyboard focus. */
+.hasTip { position: relative; cursor: default; }
+.hasTip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; border-radius: 10px; }
+.tip {
+  position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px);
+  width: max-content; max-width: 220px; padding: 7px 10px; color: var(--accent-contrast); background: var(--ink); border-radius: 9px;
+  font: 500 .8rem/1.35 var(--font-body); text-align: center; text-transform: none; letter-spacing: 0;
+  opacity: 0; pointer-events: none; transition: opacity 120ms ease, transform 120ms ease;
+}
+.tip::after { content: ""; position: absolute; left: 50%; top: 100%; border: 6px solid transparent; border-top-color: var(--ink); transform: translateX(-50%); }
+.tip[data-side="below"] { top: calc(100% + 8px); bottom: auto; left: auto; right: 0; transform: translateY(-4px); }
+.tip[data-side="below"]::after { top: auto; bottom: 100%; left: auto; right: 18px; transform: none; border-top-color: transparent; border-bottom-color: var(--ink); }
+.hasTip:hover .tip, .hasTip:focus-visible .tip { opacity: 1; transform: translate(-50%, 0); }
+.hasTip:hover .tip[data-side="below"], .hasTip:focus-visible .tip[data-side="below"] { transform: none; }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 
 .feedback { display: grid; gap: 10px; }
 .feedback textarea { width: 100%; padding: 10px 12px; color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line-strong); border-radius: 10px; font: inherit; font-size: .92rem; resize: vertical; }
@@ -255,3 +282,4 @@
   .tab svg { display: none; }
   .reward { align-items: flex-start; }
 }
+.panel > .select { justify-self: start; }
