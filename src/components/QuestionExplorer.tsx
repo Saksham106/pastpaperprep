@@ -69,7 +69,8 @@ import { Testimonial } from "@/components/Testimonial";
 import { PDF_TESTIMONIAL, testimonialForBank } from "@/lib/testimonials";
 import { qualificationIdOfSlug } from "@/lib/qualifications";
 import { FeedDepthCard, FeedNewPapersCard, FeedNotesCard, FeedPdfCard, FeedPepperCard, FeedSaleCard, FeedTeaserCard, FeedTimelineCard, PracticeMilestone, trackUpgrade, useUpgradeView } from "@/components/UpgradeNudges";
-import { depthHeadline, feedCardAt, feedCardOrder, type FeedCardKind } from "@/lib/feed-cards";
+import { depthHeadline, feedCardAt, feedCardOrder, withSignupCards, type FeedCardKind } from "@/lib/feed-cards";
+import { FeedSignupCard, GuestSignupBar } from "@/components/GuestSignupPrompts";
 import { useAnnualSaleLive } from "@/components/useAnnualSaleLive";
 import { WorksheetEditCard } from "@/components/WorksheetEditCard";
 import { McqAnswerView } from "@/components/McqAnswerView";
@@ -247,6 +248,8 @@ const cacheOwner = (): string | null => sessionLifecycleOwner(document.cookie);
 /** Private caches follow the exact login cookie; null means don't reuse anything. */
 const privateCacheOwner = (): string | null => sessionFingerprint(document.cookie);
 const serverHasNoAuthCookie = () => false;
+const GUEST_REVEALS_BEFORE_SIGNUP_BAR = 3;
+const SIGNUP_BAR_DISMISSED_KEY = "ppp:signup-bar-dismissed";
 const anonymousAccess: ExplorerAccess = { authenticated: false, bankAccess: false, canExportPdf: false };
 const dailyDownloadLimitMessage = "Daily download limit reached. Try again tomorrow.";
 /** Preserve only approved guidance, never private storage or upstream error details. */
@@ -750,15 +753,32 @@ access: ExplorerAccess;
   const setViewPending = (sharedSetView && !sharedError && ((Boolean(indexUrl) && !indexLoaded) || bootstrapPending))
     || (savedWorksheetView && !worksheetLoadFailed && (!worksheetReady || bootstrapPending));
   const returnPath = hydrated ? `${window.location.pathname}${window.location.search}` : "/";
-  const signupHref = `/login?mode=sign-up&next=${encodeURIComponent(returnPath)}`;
-  const signinHref = `/login?next=${encodeURIComponent(returnPath)}`;
+  // Signing up from a bank prompt brings the student back to the question they'd reached (`focus`, plus the page of
+  // the list it sits on), not the top of the list.
+  const returnPathAt = (questionId: string | undefined, base?: URLSearchParams) => {
+    if (!hydrated) return "/";
+    const params = new URLSearchParams(base ?? window.location.search);
+    params.delete("focus");
+    if (questionId) {
+      params.set("focus", questionId);
+      const index = resultQuestions.findIndex((question) => question.id === questionId);
+      const page = index < 0 ? 1 : Math.ceil((index + 1) / EXPLORER_PAGE_SIZE);
+      if (page > 1) params.set("page", String(page)); else params.delete("page");
+    }
+    const query = params.toString();
+    return `${window.location.pathname}${query ? `?${query}` : ""}`;
+  };
+  const authHrefsAt = (questionId: string | undefined) => {
+    const next = encodeURIComponent(returnPathAt(questionId));
+    return { signupHref: `/login?mode=sign-up&next=${next}`, signinHref: `/login?next=${next}` };
+  };
   const promptReturnPath = (() => {
     if (!signinPrompt || !hydrated) return returnPath;
     const params = new URLSearchParams(window.location.search);
     if (signinPrompt.reason === "save") params.set("save", signinPrompt.questionId);
     else if (signinPrompt.reason === "grade") params.set("grade", `${signinPrompt.grade}:${signinPrompt.questionId}`);
     else params.set("saved", "1");
-    return `${window.location.pathname}?${params}`;
+    return returnPathAt(signinPrompt.reason === "saved-filter" ? undefined : signinPrompt.questionId, params);
   })();
   const openSigninPrompt = (prompt: NonNullable<typeof signinPrompt>) => {
     // One modal at a time: Filters closes first, so it releases its scroll lock and Escape before the prompt takes them.
@@ -769,6 +789,10 @@ access: ExplorerAccess;
   // Upgrade nudges: only for people without this bank, on the normal bank view.
   const nudgesActive = Boolean(bank) && !provisional && !resolvedAccess.bankAccess && hasFreeTier(bank as BankSlug) && !worksheetId && !sharedSetView;
   const nudgeBank = bank ?? "unknown";
+  // Free-account prompts: guests only (no account). Signed-in free readers get the plan cards instead.
+  const guestPrompts = nudgesActive && accessResolved && !resolvedAccess.authenticated;
+  // After the 20-question gate a new account carries on at the next free question.
+  const gateResumeId = freeGate.active ? resultQuestions.filter((question) => isPreviewQuestion(question.bankSlug, question.id))[freeGate.visibleCount]?.id ?? shownQuestions.at(-1)?.id : undefined;
   const yearFacts = useMemo(() => bank ? bankYearFacts(bank) : null, [bank]);
   const upgradeLink = (placement: UpgradePlacement) => bank ? upgradeHref(bank, placement) : upgradeHref("", placement);
   const bankShortName = BANK_CATALOG.find((entry) => entry.slug === bank)?.shortName ?? "bank";
@@ -824,11 +848,12 @@ access: ExplorerAccess;
     // The page's own first-paint teaser leads, keyed on the page's filters rather than the index, so the card under
     // question 3 never changes when the index arrives. It counts toward the two-upgrade cadence.
     const pinned = showsInitialResults && initialTeasers.length ? "teaser" : undefined;
-    return feedCardOrder({
+    const order = feedCardOrder({
       sale: saleLive, depth: Boolean(feedFacts?.headline), new_papers: Boolean(feedFacts?.newest), teaser: teaserPool.length > 0,
       pdf: true, timeline: Boolean(yearFacts), notes: Boolean(notesCard) && !topicNotes, pepper: Boolean(bank) && helperEnabledForBank(bank!),
     }, pinned);
-  }, [feedNudges, saleLive, feedFacts, teaserPool.length, yearFacts, notesCard, topicNotes, bank, initialTeasers.length, showsInitialResults]);
+    return guestPrompts ? withSignupCards(order) : order;
+  }, [feedNudges, saleLive, feedFacts, teaserPool.length, yearFacts, notesCard, topicNotes, bank, initialTeasers.length, showsInitialResults, guestPrompts]);
   const renderFeedSlot = (position: number, isLast: boolean) => {
     if (!feedNudges) return null;
     const slot = position === 3 ? 0 : position > 3 && (position - 3) % 5 === 0 ? (position - 3) / 5 : -1;
@@ -849,11 +874,33 @@ access: ExplorerAccess;
       case "notes": return notesCard ? <FeedNotesCard {...common} courseName={notesCard.courseName} lessons={notesCard.lessons.length} href={notesCard.courseHref} tone={notesTone} /> : null;
       case "pepper": return <FeedPepperCard {...common} tone={notesTone} />;
       case "sale": return <FeedSaleCard {...common} shortName={bankShortName} href={`${upgradeLink("feed_sale")}&interval=annual`} />;
+      // Carries on from the question under the card.
+      case "signup": return guestPrompts ? <FeedSignupCard {...common} bankName={bankShortName} bankFreeCount={bankFreeCount} {...authHrefsAt(shownQuestions[position]?.id ?? shownQuestions[position - 1]?.id)} /> : null;
     }
   };
   const [milestoneQuestionId, setMilestoneQuestionId] = useState("");
+  // A guest's answer checks this visit (per bank). From the third, a small free-account bar returns them to the
+  // latest question they checked. Closing it keeps it closed for the visit, on every bank.
+  const [signupBarQuestionId, setSignupBarQuestionId] = useState("");
+  const recordGuestReveal = (questionId: string) => {
+    if (!guestPrompts) return;
+    try {
+      if (window.sessionStorage.getItem(SIGNUP_BAR_DISMISSED_KEY)) return;
+      const key = `ppp:guest-reveals:${nudgeBank}`;
+      const revealed = new Set<string>(JSON.parse(window.sessionStorage.getItem(key) ?? "[]"));
+      revealed.add(questionId);
+      window.sessionStorage.setItem(key, JSON.stringify([...revealed]));
+      if (revealed.size >= GUEST_REVEALS_BEFORE_SIGNUP_BAR) setSignupBarQuestionId(questionId);
+    } catch { /* storage unavailable: no bar */ }
+  };
+  const dismissSignupBar = () => {
+    setSignupBarQuestionId("");
+    try { window.sessionStorage.setItem(SIGNUP_BAR_DISMISSED_KEY, "1"); } catch { /* closes for this page only */ }
+  };
   const recordReveal = (questionId: string) => {
-    if (!scopeIsCurrent() || !nudgesActive) return;
+    if (!scopeIsCurrent()) return;
+    recordGuestReveal(questionId);
+    if (!nudgesActive) return;
     try {
       const revealedKey = `ppp:revealed:${nudgeBank}`;
       const shownKey = `ppp:milestone-shown:${nudgeBank}`;
@@ -2117,6 +2164,7 @@ access: ExplorerAccess;
                 if (asset.details) setCatalogQuestions((current) => current.map((item) => item.id === question.id ? mergeQuestionRichDetails(item, asset.details!) : item));
               }} selected={selectedIds.has(question.id)} selectable={!savedWorksheetView && !sharedSetView} onSelect={() => toggleQuestion(question.id)} saved={savedIds.has(question.id)} attempted={attemptedIds.has(question.id)} result={results?.[question.id]} grading={gradingIds.has(question.id)} onGrade={results || !resolvedAccess.authenticated ? (grade) => void gradeQuestion(question.id, grade) : undefined} onToggleSaved={() => { if (bootstrapPending) return; if (resolvedAccess.authenticated) void toggleSaved(question.id); else openSigninPrompt({ reason: "save", questionId: question.id }); }} onAttempt={() => recordAttempt(question.id)} onReveal={() => recordReveal(question.id)} locked={nudgesActive ? { title: `${question.year} paper · on any plan`, body: indexLoaded ? `Unlock ${paidCount.toLocaleString("en-US")} more ${bankShortName} questions with mark schemes and PDFs.` : `Unlock every ${bankShortName} question with mark schemes and PDFs.`, href: upgradeLink("locked_card"), onClick: () => trackUpgrade("click", nudgeBank, "locked_card") } : undefined} />{nudgesActive && milestoneQuestionId === question.id && <PracticeMilestone bank={nudgeBank} facts={yearFacts} href={upgradeLink("practice_milestone")} onDismiss={() => setMilestoneQuestionId("")} />}{renderFeedSlot(index + 1, index === shownQuestions.length - 1)}</Fragment>;
             })}
+            {guestPrompts && signupBarQuestionId && !signinPrompt && <GuestSignupBar bank={nudgeBank} bankName={bankShortName} bankFreeCount={bankFreeCount} {...authHrefsAt(signupBarQuestionId)} onDismiss={dismissSignupBar} />}
           </div>
           {!savedWorksheetView && !sharedSetView && filtered.length === 0 && (otherTierFallback
             ? <div className="empty-state">{otherTierFallback.narrowed || !effectiveFreeOnly
@@ -2141,7 +2189,7 @@ access: ExplorerAccess;
                     <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button></div></div>
                   : <div className="empty-state"><strong>No questions match that combination.</strong><span>Clear a filter and try again.</span>
                   {(search || activeCount > 0) && <button type="button" className="text-button" onClick={clearFilters}>Clear filters</button>}</div>)}
-          {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} signupHref={signupHref} signinHref={signinHref} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
+          {!savedWorksheetView && !sharedError && !missingSharedCount && freeGate.active && bankSlug && <FreeQuestionSignupGate bankSlug={bankSlug} sentViews={sentUpgradeViews} bankFreeCount={bankFreeCount} bankName={bankShortName} remainingCount={freeGate.remainingCount} {...authHrefsAt(gateResumeId)} plansHref={upgradeLink("signup_gate")} plansLine={yearFacts ? `Want ${yearFacts.newerPaidLabel} too? Plans start at ${UPGRADE_PRICE_MONTH}.` : `Want every year? Plans start at ${UPGRADE_PRICE_MONTH}.`} />}
           {!savedWorksheetView && !sharedSetView && !freeGate.active && visible < filtered.length && <button className="load-more" onPointerEnter={prefetchNextPage} onFocus={prefetchNextPage} onTouchStart={prefetchNextPage} onClick={() => { setVisible((count) => count + EXPLORER_PAGE_SIZE); trackProductEvent("question_list_more", { bank: bank ?? "unknown", shown: Math.min(visible + EXPLORER_PAGE_SIZE, filtered.length) }); }}>Show 24 more questions</button>}
         </div>
       </div>
