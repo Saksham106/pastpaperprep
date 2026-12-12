@@ -94,13 +94,19 @@ A failed renewal keeps access for **7 days** (`PAST_DUE_GRACE_SECONDS`, was 14 u
 
 One email goes out per failed renewal, up to 2 days before the grace runs out (not in the last 12 hours):
 - Subject: "Your PastPaperPrep access pauses on December 18".
-- Body: the amount and plan, the failure reason in plain words (from the same allowlist as the in-app notice, left out if Stripe gives none), the pause date, "same card or a different one", one **Pay now** button (Stripe's hosted invoice page, or `/account/subscription` without one), and "we'll keep trying your card automatically; once it's paid, access comes straight back".
-- Skipped: paused plans and scheduled plan changes (no plain grace date), bills paid or no longer failing (checked from the customer's fresh list, then once more right before claiming), Lifetime or complimentary All Access, unconfirmed emails, Stripe owner mismatch.
+- Body: the amount and plan, the failure reason in plain words (same allowlist as the in-app notice, left out if Stripe gives none), the pause date, what to do (same or different card; a different card when the saved one can't work; confirm with the bank for 3D Secure), one **Pay now** button (Stripe's hosted invoice page, or `/account/subscription` without one), and "once it's paid, access comes straight back". The automatic retry and its date are mentioned only when Stripe has one scheduled before the pause and it could work (the in-app notice's `canRetry` rule).
+- Everything in the email comes from the final read just before claiming (amount, invoice link, reason, retry date).
+- Judged per subscription: its own latest invoice must be the open, attempted `subscription_cycle` renewal (a failed plan-change charge doesn't count; another plan's newer bill doesn't hide it).
+- Skipped:
+  - paused plans, an app pause window still covering the period (`isPauseRelevant`, as the webhook), and scheduled plan changes (no plain grace date)
+  - bills paid or no longer failing (fresh list, then once more right before claiming)
+  - `cutoff_mismatch`: the account's stored Stripe entitlement for the plan's product doesn't end exactly at the quoted date (a cut-off written under the old 14-day grace, or access already revoked)
+  - Lifetime or complimentary All Access, unconfirmed emails, Stripe owner mismatch
 
 How it runs:
 - `schedules.payment-reminders` calls `GET /api/cron/payment-reminders` at 09:47 and 15:47 UTC with the same `CRON_SECRET`.
 - `PAYMENT_REMINDER_MODE`: `off` (default), `dry_run`, `send`. `?dry_run=1` always lists only. Sending needs `RESEND_API_KEY` and `ACCESS_END_REMINDER_FROM` (shared with the access-end email). It does not need the plan editor.
-- It shares `subscription_end_reminders` and its claim/finish functions (no new migration). Rows are keyed by (subscription, grace end); a grace end is always before the period end (`graceEndOf` skips the rest), so they never collide with access-end rows. Idempotency key: `payment-reminder/<sub>/<grace end>`. Outcomes, retries and reconciliation work as above. Safety cap: 25 per run.
+- It shares `subscription_end_reminders` and its claim/finish functions (no new migration). Rows are keyed by (subscription, grace end); a grace end is always before the period end (`graceEndOf` skips the rest), so they never collide with access-end rows. Idempotency key: `payment-reminder/<sub>/<invoice>/<grace end>`. Outcomes, retries and reconciliation work as above, plus `payload_changed`: a retry whose frozen first attempt no longer matches the bill (new invoice, partial payment, new reason) is not sent and stays `claimed` for a person. Safety cap: 25 per run.
 - Logs: one `cron_run` line per call with `job` = `payment_reminders`.
 
 Launch: set `PAYMENT_REMINDER_MODE=dry_run` (owner approval), deploy, run the dry run below, then `send` and redeploy.

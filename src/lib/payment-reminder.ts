@@ -1,6 +1,5 @@
 import { planLabel, reminderDate, reminderPlan } from "@/lib/access-end-reminder";
-import type { FailedRenewal, PaymentFailureReason } from "@/lib/payment-failed-notice";
-import { PAST_DUE_GRACE_SECONDS } from "@/lib/stripe-subscriptions";
+import { pastDueGraceEnd, type FailedRenewal, type PaymentFailureReason, type SubscriptionLike } from "@/lib/payment-failed-notice";
 
 /**
  * "Your access pauses soon": one email for a failed renewal, shortly before the past-due grace runs out.
@@ -15,31 +14,15 @@ export const PAYMENT_REMINDER_MIN_LEAD_SECONDS = 12 * 3600;
 /** Fallback when Stripe gives no hosted invoice page: the account page shows the notice with its pay buttons. */
 export const PAYMENT_REMINDER_FALLBACK_PATH = "/account/subscription";
 
-type ScannedSubscription = {
-  status: string;
-  pause_collection?: unknown;
-  schedule?: unknown;
-  items?: { data?: { current_period_start?: unknown; current_period_end?: unknown }[] };
-};
-
-function unixSeconds(value: unknown): number | null {
-  return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
-}
-
 /**
- * Where the grace runs out for a past-due subscription, as the webhook computes it, or null when the
- * webhook wouldn't grant a plain grace (a pause or scheduled change) or the shape is unexpected.
- * A grace that reaches the period end is skipped too: it would share a row key with the access-end reminder.
+ * Where the grace runs out for a past-due subscription, by the webhook's own rule (pastDueGraceEnd, which
+ * gives none while a pause touches the period or a plan change is scheduled). A grace that reaches the period
+ * end is skipped too: it would share a row key with the access-end reminder.
  */
-export function graceEndOf(subscription: ScannedSubscription): number | null {
-  if (subscription.status !== "past_due" || subscription.pause_collection || subscription.schedule != null) return null;
-  const items = subscription.items?.data;
-  if (!Array.isArray(items) || items.length !== 1) return null;
-  const start = unixSeconds(items[0].current_period_start);
-  const end = unixSeconds(items[0].current_period_end);
-  if (!start || !end) return null;
-  const graceEnd = start + PAST_DUE_GRACE_SECONDS;
-  return graceEnd < end ? graceEnd : null;
+export function graceEndOf(subscription: SubscriptionLike): number | null {
+  const graceEnd = pastDueGraceEnd(subscription);
+  const periodEnd = subscription.items?.data?.[0]?.current_period_end;
+  return graceEnd !== null && typeof periodEnd === "number" && graceEnd < periodEnd ? graceEnd : null;
 }
 
 /** Is a grace end inside the reminder window? */
@@ -77,8 +60,19 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] as string);
 }
 
+/** Reasons where charging the saved card again can't work: the student has to act on the payment page. */
+const NEW_CARD_REASONS = new Set<PaymentFailureReason>(["expired_card", "incorrect_details", "card_unusable"]);
+
+/** What the student should do, matched to why it failed (the same split as the in-app notice). */
+function actionLine(reason: PaymentFailureReason | null): string {
+  if (reason === "authentication_required") return "Open the payment page to confirm it with your bank, or use a different card.";
+  if (reason && NEW_CARD_REASONS.has(reason)) return "Your saved card can't be charged again, so please pay with a different card.";
+  return "You can pay with the same card or a different one.";
+}
+
 /**
- * Short, no guilt, one action: the reason, the date, pay (with this card or another), and that we keep retrying.
+ * Short, no guilt, one action: the reason, the date and how to pay. It mentions Stripe's automatic retry only
+ * when one is scheduled and could work (`canRetry`, as the in-app notice decides), with its date.
  * A transactional message about the student's own bill: no offer, so no marketing consent or unsubscribe link.
  */
 export function buildPaymentReminderEmail(input: {
@@ -87,6 +81,10 @@ export function buildPaymentReminderEmail(input: {
   currency: string;
   reason: PaymentFailureReason | null;
   graceEnd: number;
+  /** Stripe's next automatic attempt (unix seconds), or null when none is scheduled. */
+  nextRetryAt: number | null;
+  /** Retrying the saved card could succeed (retryAllowed: a saved card, and a reason that isn't the card itself). */
+  canRetry: boolean;
   payUrl: string | null;
   siteUrl: string;
 }) {
@@ -97,16 +95,19 @@ export function buildPaymentReminderEmail(input: {
   const accountUrl = new URL("/account/subscription", input.siteUrl).href;
   const subject = `Your PastPaperPrep access pauses on ${date}`;
   const failed = `We couldn't take the ${amount ? `${amount} ` : ""}payment for your ${plan} plan.${input.reason ? ` ${REASON_LINE[input.reason]}` : ""}`;
-  const pauses = `Your access pauses on ${date} unless it's paid. You can pay with the same card or a different one.`;
-  const retry = "We'll also keep trying your card automatically. Once it's paid, your access comes straight back.";
+  const pauses = `Your access pauses on ${date} unless it's paid. ${actionLine(input.reason)}`;
+  const retry = input.canRetry && input.nextRetryAt && input.nextRetryAt < input.graceEnd
+    ? `We'll also try your card again on ${reminderDate(input.nextRetryAt)}. `
+    : "";
+  const after = `${retry}Once it's paid, your access comes straight back.`;
   const footer = `You're getting this because of your PastPaperPrep subscription. Manage it at ${accountUrl}. Questions: hello@pastpaperprep.com`;
-  const text = `${failed}\n\n${pauses}\n\nPay now: ${payUrl}\n\n${retry}\n\n--\n${footer}\n`;
+  const text = `${failed}\n\n${pauses}\n\nPay now: ${payUrl}\n\n${after}\n\n--\n${footer}\n`;
   const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#faf8f5;font-family:Georgia,'Times New Roman',serif;color:#1f1d1a">
 <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:12px;padding:28px">
 <p style="margin:0 0 16px;font-size:17px;line-height:1.5">${escapeHtml(failed)}</p>
-<p style="margin:0 0 20px;font-size:17px;line-height:1.5">Your access pauses on <strong>${escapeHtml(date)}</strong> unless it&#39;s paid. You can pay with the same card or a different one.</p>
+<p style="margin:0 0 20px;font-size:17px;line-height:1.5">${escapeHtml(pauses)}</p>
 <p style="margin:0 0 20px"><a href="${escapeHtml(payUrl)}" style="display:inline-block;background:#1f1d1a;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:8px;font-family:Arial,sans-serif;font-size:15px">Pay now</a></p>
-<p style="margin:0;font-size:14px;line-height:1.5;color:#55524c">${escapeHtml(retry)}</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#55524c">${escapeHtml(after)}</p>
 </div>
 <p style="max-width:480px;margin:16px auto 0;font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#7a766f">You&#39;re getting this because of your PastPaperPrep subscription. <a href="${escapeHtml(accountUrl)}" style="color:#7a766f">Manage it</a>. Questions: hello@pastpaperprep.com</p>
 </body></html>`;
