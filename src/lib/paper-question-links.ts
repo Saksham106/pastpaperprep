@@ -1,4 +1,5 @@
 import { paperHref } from './past-paper-catalog';
+import { GENERIC_STATUS_TOPIC, isMainTopicInList, topicPracticeHref } from './paper-marking-report';
 import type { WholePaperDetail, WholePaperSummary } from './whole-paper-types';
 
 /** Links between bank questions and the full papers they came from.
@@ -49,4 +50,19 @@ export function paperTopicSummary(questions: readonly PaperQuestion[]): PaperTop
     byTopic.set(topic, numbers);
   }
   return [...byTopic].map(([topic, numbers]) => ({ topic, numbers })).sort((a, b) => b.numbers.length - a.numbers.length);
+}
+
+/** The explorer route for a paper's own tier: Core and Extended papers name theirs; Shared, IB and the rest name none. */
+export function paperTierRoute(route: WholePaperSummary['route']): 'core' | 'extended' | undefined {
+  return route === 'Core' ? 'core' : route === 'Extended' ? 'extended' : undefined;
+}
+
+/** Practice link for a topic of this paper. Keeps the paper's tier, and lists secondary-topic matches when any question
+ * the paper cites for the topic is filed under it only as a secondary (the default depth would drop that question).
+ * `freeTopics`: only the self-marking report passes it, to open the free preview for a topic that has a free question;
+ * any other topic links to the full list, which unlocks nothing. */
+export function paperTopicHref(bankSlug: string, topic: string, questions: readonly PaperQuestion[], options: { route?: WholePaperSummary['route']; freeTopics?: { main: ReadonlySet<string>; any: ReadonlySet<string> } } = {}): string {
+  const cited = questions.filter(q => q.topics.includes(topic));
+  const partial = !GENERIC_STATUS_TOPIC.test(topic) && cited.some(q => !isMainTopicInList(q.topics, topic));
+  return topicPracticeHref(topic, bankSlug, { route: paperTierRoute(options.route ?? null), partial, free: (partial ? options.freeTopics?.any : options.freeTopics?.main)?.has(topic) ?? false });
 }

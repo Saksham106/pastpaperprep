@@ -7,9 +7,34 @@ import type { KeyErratum } from './mcq-key-errata';
  * question lost-mark totals to topic labels. Full marks are counter-evidence. */
 export const TOPIC_REVIEW_POLICY = 'net-loss-evidence/repeated-loss/mean-question-loss-v1';
 
-export function topicPracticeHref(topic: string, bankSlug = 'igcse-chemistry-0620'): string {
-  const params = serializeExplorerState(parseExplorerState({ topic, free: '1' }));
-  return `/banks/${encodeURIComponent(bankSlug)}?${params}`;
+/** Archive status buckets that group questions by syllabus status, not by content: never a topic to revise.
+ * Exact labels only; a named chapter that ends "(earlier syllabus)" is a real topic and stays. */
+export const GENERIC_STATUS_TOPIC = /^(?:earlier syllabus(?: topics| content)?|questions needing section review|section not yet verified|current syllabus section not yet mapped)$/i;
+
+/** Whether the explorer's default "main topic only" depth lists a question under this topic. Mirrors isMainTopic
+ * (question-filter.ts) for an archive list, which is the primary topic first and then the secondaries: an older-syllabus
+ * row filed under a status label also counts under its first real secondary. */
+export function isMainTopicInList(topics: readonly string[], topic: string): boolean {
+  const main = [topics[0]];
+  if (topics[0] !== undefined && STATUS_LABEL.test(topics[0])) {
+    const own = topics.slice(1).find(t => !STATUS_LABEL.test(t));
+    if (own) main.push(own);
+  }
+  return main.includes(topic);
+}
+const STATUS_LABEL = /earlier syllabus|needing section review/i;
+
+export type PracticeLinkOptions = { route?: string; partial?: boolean; free?: boolean };
+
+/** `route`: the paper's own tier ("core" / "extended"), so a Core paper never opens on the Extended default.
+ * `partial`: list secondary-topic matches too, for a topic the paper cites only as a secondary.
+ * `free`: false when the topic has no free question, so the link never opens an empty list (default true). */
+export function topicPracticeHref(topic: string, bankSlug = 'igcse-chemistry-0620', options: PracticeLinkOptions = {}): string {
+  const { route, partial = false, free = true } = options;
+  // Without a paper tier the link names none, so the student's saved tier applies.
+  const bank = route ? bankSlug : undefined;
+  const state = parseExplorerState({ topic, ...(route ? { route } : {}), ...(partial ? { partial: '1' } : {}), ...(free ? { free: '1' } : {}) }, { bank });
+  return `/banks/${encodeURIComponent(bankSlug)}?${serializeExplorerState(state, { bank })}`;
 }
 
 function compareReview(a: TopicReview, b: TopicReview): number {
@@ -23,7 +48,7 @@ function compareReview(a: TopicReview, b: TopicReview): number {
  * `keyNote`: the official key is disputed (CBSE, owner 2026-11-27), so the question is shown with this note and never
  * self-marked: it takes no marks and leaves the score, which is out of the remaining marks.
  */
-export type MarkingManifest = { maxMarks: number; questions: readonly { id: string; number: number; maxMarks: number; topics: readonly string[]; erratum?: KeyErratum; keyNote?: string }[] };
+export type MarkingManifest = { maxMarks: number; /** Practice link per topic, built on the server from the bank's data (route, depth and free set). */ topicHrefs?: Readonly<Record<string, string>>; questions: readonly { id: string; number: number; maxMarks: number; topics: readonly string[]; erratum?: KeyErratum; keyNote?: string }[] };
 export type QuestionMarks = Record<string, number | null>;
 export type QuestionEvidence = { questionId: string; number: number; earned: number; maxMarks: number };
 export type TopicReview = { topic: string; lostEvidence: QuestionEvidence[]; fullMarkEvidence: QuestionEvidence[]; exposureCount: number };
@@ -57,6 +82,7 @@ export function createPaperMarkingReport(paper: MarkingManifest, marks: Question
     markedMaximum += question.maxMarks;
     const evidence = { questionId: question.id, number: question.number, earned, maxMarks: question.maxMarks };
     for (const topic of new Set(question.topics)) {
+      if (GENERIC_STATUS_TOPIC.test(topic)) continue;
       const bucket = topics.get(topic) ?? { topic, lostEvidence: [], fullMarkEvidence: [], exposureCount: 0 };
       bucket.exposureCount++;
       (earned < question.maxMarks ? bucket.lostEvidence : bucket.fullMarkEvidence).push(evidence);

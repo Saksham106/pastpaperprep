@@ -108,6 +108,23 @@ export function matchTopics(topics: readonly SearchTopic[], query: string, limit
     .sort((a, b) => b.n - a.n || bySize(a.t, b.t)).map(({ t }) => t).slice(0, limit);
 }
 
+/**
+ * Splits a query into the subject it names and the topic words left over. The banks that cover the most query words
+ * win ("ib physics hl waves" -> IB Physics HL, rest "waves"); words no winning bank answers to are the topic words.
+ */
+export function resolveSubjectScope(subjects: readonly SearchSubject[], query: string, option?: string): { banks: SearchSubject[]; rest: string } | null {
+  const skip = optionWords(option);
+  const wanted = words(query).filter(word => !PAPERISH.test(word) && !STOPWORDS.has(word) && !skip.has(word));
+  const covers = (s: SearchSubject, word: string) => s.terms.some(term => term.startsWith(word));
+  let best = 0;
+  const scored = subjects.map(s => ({ s, n: wanted.filter(word => covers(s, word)).length }));
+  for (const { n } of scored) best = Math.max(best, n);
+  if (!best) return null;
+  const banks = scored.filter(({ n }) => n === best).map(({ s }) => s);
+  const rest = wanted.filter(word => !banks.some(s => covers(s, word)));
+  return { banks, rest: rest.join(" ") };
+}
+
 /** A query names a paper when it has a paper code, or a year/session/paper detail on top of a subject. */
 function paperQuery(query: string): PaperQuery | null {
   const parsed = parsePaperQuery(query.replace(/\btz\s+(\d)\b/gi, "tz$1"));
@@ -136,10 +153,24 @@ export function searchSite(index: SearchIndex, papers: SearchPapers | null, quer
       paperHits = matchPapers(pool, parsed, 5) as unknown as SearchPaper[];
     }
   }
-  const topics = parsed ? [] : matchTopics(index.topics, text);
+  // A named subject scopes the topic words: in-bank topics first, other banks' topics only as a weaker tail.
+  const scope = parsed || subjects.length ? null : resolveSubjectScope(index.subjects, text);
+  const scoped = scope && scope.rest ? scope : null;
+  let topics: SearchTopic[] = [];
+  let inBank = false;
+  if (!parsed) {
+    if (scoped) {
+      const banks = new Set(scoped.banks.map(s => s.bank));
+      const local = matchTopics(index.topics.filter(t => banks.has(t.bank)), scoped.rest);
+      inBank = local.length > 0;
+      const rest = matchTopics(index.topics.filter(t => !banks.has(t.bank)), scoped.rest, 3);
+      topics = [...local, ...rest].slice(0, 6);
+    } else topics = matchTopics(index.topics, text);
+  }
   const codeSubjects = parsed?.code ? index.subjects.filter(s => s.terms.includes(parsed.code!)) : [];
-  const subjectHits = [...new Map([...codeSubjects, ...subjects].map(s => [s.bank, s])).values()].slice(0, 5);
-  const intent = paperHits.length ? "paper" : topics.length && !subjectHits.length ? "topic" : subjectHits.length ? "subject" : topics.length ? "topic" : "none";
+  const scopedSubjects = scoped ? scoped.banks : [];
+  const subjectHits = [...new Map([...codeSubjects, ...subjects, ...scopedSubjects].map(s => [s.bank, s])).values()].slice(0, 5);
+  const intent = paperHits.length ? "paper" : scoped ? (inBank ? "topic" : "subject") : topics.length && !subjectHits.length ? "topic" : subjectHits.length ? "subject" : topics.length ? "topic" : "none";
   return { intent, papers: paperHits, subjects: subjectHits, topics };
 }
 

@@ -839,14 +839,17 @@ describe("QuestionExplorer", () => {
     await waitFor(() => expect(screen.getByText("Shared question set")).toBeInTheDocument());
     expect(screen.getByText("2 questions")).toBeInTheDocument();
     expect(document.querySelectorAll(".question-list > .question-card")).toHaveLength(2);
-    expect(within(document.querySelectorAll(".question-list > .question-card")[0] as HTMLElement).getByRole("button", { name: "Show answer" })).toBeInTheDocument();
+    // The set's own order is kept: the locked question stays first, marked in place.
+    const cards = [...document.querySelectorAll<HTMLElement>(".question-list > .question-card")];
+    expect(cards.map((card) => card.dataset.questionId)).toEqual([locked.id, free.id]);
+    expect(within(cards[1]).getByRole("button", { name: "Show answer" })).toBeInTheDocument();
     expect(screen.getByText("Paid plan required")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Show answer" })).toBeInTheDocument();
     await waitFor(() => expect(fetch).toHaveBeenCalled());
     const signedRequests = vi.mocked(fetch).mock.calls.filter(([url]) => String(url) === "/api/assets/sign")
       .flatMap(([, init]) => (JSON.parse(String(init?.body)).requests as Array<{ questionId: string }>));
     expect(signedRequests.some((request) => request.questionId === locked.id)).toBe(false);
-    expect(document.querySelectorAll(".question-list > .question-card:nth-child(2) img")).toHaveLength(0);
+    expect(document.querySelectorAll(".question-list > .question-card:nth-child(1) img")).toHaveLength(0);
     expect(new URLSearchParams(window.location.search).get("set")).toBe(`${locked.id},${free.id}`);
   });
 

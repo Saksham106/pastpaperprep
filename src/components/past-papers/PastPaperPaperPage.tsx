@@ -7,8 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import type { PaperReaderConfig } from '@/lib/paper-reader-config';
 import { chipLabel, paperHref, paperName, paperNumberSlug, paperOption, qualificationOfBank, sessionRank, shortSession, subjectSlugForBank } from '@/lib/past-paper-catalog';
 import type { PaperView } from '@/lib/past-paper-pages';
-import { archiveQuestions, paperTopicSummary, questionPages, type PaperTopic } from '@/lib/paper-question-links';
-import { topicFilterHref } from '@/lib/search-landing';
+import { archiveQuestions, paperTopicHref, paperTopicSummary, questionPages, type PaperTopic } from '@/lib/paper-question-links';
 import { breadcrumbJsonLd, formatDuration, paperCodes, paperCopy, paperCourseTitle, paperJsonLd, subjectSearchName } from '@/lib/past-paper-seo';
 import type { WholePaperSummary } from '@/lib/whole-paper-types';
 import ExplanationPanel from '@/components/ExplanationPanel';
@@ -39,9 +38,9 @@ function ChipRow({ label, papers, current, text }: { label: string; papers: Whol
   return <nav aria-label={label} className={styles.chipRow}><h3>{label}</h3><div className={styles.pill}>{papers.map(p => <IntentPrefetchLink key={p.id} href={paperHref(p)} aria-current={p.id === current ? 'page' : undefined}>{text(p)}</IntentPrefetchLink>)}</div></nav>;
 }
 
-function TopicButton({ bank, topic }: { bank: string; topic: PaperTopic }) {
+function TopicButton({ href, topic }: { href: string; topic: PaperTopic }) {
   const questions = topic.numbers.map(n => `Q${n}`).join(', ');
-  return <IntentPrefetchLink className={styles.topic} href={topicFilterHref(bank, topic.topic)} title={`Practise ${topic.topic} (${questions} in this paper)`}>{topic.topic}<ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>;
+  return <IntentPrefetchLink className={styles.topic} href={href} title={`Practise ${topic.topic} (${questions} in this paper)`}>{topic.topic}<ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>;
 }
 
 const percent = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
@@ -73,6 +72,8 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
   const topics = practice ? paperTopicSummary(questions) : [];
   const RAIL_TOPICS = 4;
   const p = detail.summary;
+  // The paper's own tier, and secondary-topic depth where a cited question is filed under the topic only as a secondary.
+  const topicHref = (topic: string, freeTopics?: { main: ReadonlySet<string>; any: ReadonlySet<string> }) => paperTopicHref(bank.slug, topic, questions, { route: p.route, freeTopics });
   const subject = subjectSlugForBank(bank.slug);
   const name = subjectSearchName(bank);
   const insertLabel = detail.documents.insert?.label;
@@ -91,7 +92,10 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
   const facts = [p.route === 'Core' || p.route === 'Extended' ? p.route : null, p.durationMinutes !== null ? formatDuration(p.durationMinutes) : null, p.maxMarks !== null ? `${p.maxMarks} marks` : null, isCambridge(p) && /^\d$/.test(p.variant) ? `Variant ${p.variant}` : tz].filter((fact): fact is string => !!fact);
   const codes = paperCodes(bank, p);
   const reader: PaperReaderConfig = { id: p.id, title: copy.h1, subject: p.subject, syllabusCode: p.syllabusCode, qualification: p.qualification, sessionLabel: `${p.session} ${p.year}`, component: p.paper, paperName: label, variant: p.variant, durationMinutes: p.durationMinutes, maxMarks: p.maxMarks, sources: detail.sources, ...(insertLabel && detail.sources.insert ? { insertLabel } : {}), bankSlug: bank.slug, reportAvailable: p.reportAvailable, questionPages: questionPages(questions) };
-  const marking = p.reportAvailable && p.maxMarks !== null ? { id: p.id, version: detail.version, bankSlug: bank.slug, title: copy.h1, maxMarks: p.maxMarks, questions: detail.documents?.markscheme ? withKeyErrata(bank.slug, p.id, detail.documents.markscheme.sha256, detail.questions) : detail.questions } : null;
+  const reportTopics = [...new Set(detail.questions.flatMap(q => q.topics))];
+  const freeSet = view.freeTopics ? { main: new Set(view.freeTopics.main), any: new Set(view.freeTopics.any) } : { main: new Set(reportTopics), any: new Set(reportTopics) };
+  const topicHrefs = Object.fromEntries(reportTopics.map(topic => [topic, topicHref(topic, freeSet)]));
+  const marking = p.reportAvailable && p.maxMarks !== null ? { id: p.id, version: detail.version, bankSlug: bank.slug, title: copy.h1, maxMarks: p.maxMarks, topicHrefs, questions: detail.documents?.markscheme ? withKeyErrata(bank.slug, p.id, detail.documents.markscheme.sha256, detail.questions) : detail.questions } : null;
   const paperNumber = p.paper.toUpperCase();
   const threshold = p.qualification === 'Cambridge IGCSE' ? paperThreshold(subject, p) : null;
   const worked = view.workedAnswers ?? [];
@@ -125,7 +129,7 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
       {practice && <section className={styles.box} aria-labelledby="rail-practice">
         <div>
           <h3 id="rail-practice">Practise these topics</h3>
-          {topics.length > 0 && <div className={styles.topicList}>{topics.slice(0, RAIL_TOPICS).map(t => <TopicButton key={t.topic} bank={bank.slug} topic={t} />)}</div>}
+          {topics.length > 0 && <div className={styles.topicList}>{topics.slice(0, RAIL_TOPICS).map(t => <TopicButton key={t.topic} href={topicHref(t.topic)} topic={t} />)}</div>}
         </div>
         <div className={styles.more}>
           {topics.length > RAIL_TOPICS && <a href="#paper-questions">All {topics.length} topics <ArrowDown aria-hidden="true" weight="bold" /></a>}
@@ -142,11 +146,11 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
       <h2 id="paper-questions">{topics.length ? 'Practise by topic' : 'What\u2019s in this paper'}</h2>
       {topics.length > 0 && <>
         <p>Pick a topic for more questions like it.</p>
-        <div className={styles.topicList}>{topics.map(t => <TopicButton key={t.topic} bank={bank.slug} topic={t} />)}</div>
+        <div className={styles.topicList}>{topics.map(t => <TopicButton key={t.topic} href={topicHref(t.topic)} topic={t} />)}</div>
         <h3>Question by question</h3>
       </>}
       <p className={styles.count}>{view.complete ? `${questions.length} questions${p.maxMarks !== null ? ` · ${p.maxMarks} marks` : ''}` : p.questionCount > questions.length ? `${questions.length} of ${p.questionCount} questions listed` : `${questions.length} questions listed`}</p>
-      <ol aria-label="Questions in this paper">{questions.map(q => <li key={q.id}><b>Q{q.number}</b><span>{q.topics.map((topic, i) => <span key={topic}>{i > 0 && ', '}{practice ? <IntentPrefetchLink href={topicFilterHref(bank.slug, topic)}>{topic}</IntentPrefetchLink> : topic}</span>)}</span>{q.marks !== null && <em>{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</em>}</li>)}</ol>
+      <ol aria-label="Questions in this paper">{questions.map(q => <li key={q.id}><b>Q{q.number}</b><span>{q.topics.map((topic, i) => <span key={topic}>{i > 0 && ', '}{practice ? <IntentPrefetchLink href={topicHref(topic)}>{topic}</IntentPrefetchLink> : topic}</span>)}</span>{q.marks !== null && <em>{q.marks} {q.marks === 1 ? 'mark' : 'marks'}</em>}</li>)}</ol>
     </section>}
     {worked.length > 0 && <section className={`${styles.questions} ${styles.worked}`} aria-labelledby="worked-answers">
       <h2 id="worked-answers">{view.preview ? 'Worked answers: free preview' : 'Worked answers'}</h2>

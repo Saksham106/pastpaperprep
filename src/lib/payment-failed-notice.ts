@@ -1,4 +1,4 @@
-import { PAST_DUE_GRACE_SECONDS } from "@/lib/stripe-subscriptions";
+import { pastDueGraceSeconds } from "@/lib/stripe-subscriptions";
 import { isPauseRelevant } from "@/lib/subscription-pause";
 
 /** What the browser needs to show the failed-renewal notice. Nothing here identifies the customer. */
@@ -204,7 +204,7 @@ export function pastDueGraceEnd(subscription: SubscriptionLike): number | null {
   const periodEnd = unixSeconds(item?.current_period_end);
   if (!periodStart || !periodEnd) return null;
   if (isPauseRelevant(false, (subscription.metadata ?? {}) as Record<string, string>, periodStart)) return null;
-  return Math.min(periodStart + PAST_DUE_GRACE_SECONDS, periodEnd);
+  return Math.min(periodStart + pastDueGraceSeconds(periodStart), periodEnd);
 }
 
 /**

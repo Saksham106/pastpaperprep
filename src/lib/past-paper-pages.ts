@@ -15,6 +15,8 @@ import { paperIndexing, type PaperIndexing } from './past-paper-indexing';
 import { archiveBanks } from './past-paper-boards';
 import { demandPage, previewExplanations } from './paper-previews';
 import { completeInventory } from './past-paper-insights';
+import { isPreviewQuestion } from './access';
+import { isMainTopic } from './question-filter';
 import reprintAliases from '@/data/reprint-question-aliases.json';
 
 /** Resolves public /past-papers URLs for pages, static params and the sitemap.
@@ -31,7 +33,7 @@ export type PaperNumberView = { kind: 'paperNumber'; bank: CatalogBank; paper: s
 export type WorkedAnswer = { number: number; marks: number | null; topics: readonly string[]; explanation: Explanation };
 /** `complete`: `questions` is the whole paper (completeInventory), so whole-paper shares can be stated. */
 /** `preview`: the worked answers are a free preview of a paid paper (demand-listed), not a free year's full set. */
-export type PaperView = { kind: 'paper'; bank: CatalogBank; detail: WholePaperDetail; all: WholePaperSummary[]; practice: boolean; questions?: PaperQuestion[]; complete?: boolean; workedAnswers?: WorkedAnswer[]; preview?: boolean; indexing?: PaperIndexing };
+export type PaperView = { kind: 'paper'; bank: CatalogBank; detail: WholePaperDetail; all: WholePaperSummary[]; practice: boolean; questions?: PaperQuestion[]; complete?: boolean; freeTopics?: FreeTopics; workedAnswers?: WorkedAnswer[]; preview?: boolean; indexing?: PaperIndexing };
 export type ListView = SubjectView | YearView | PaperNumberView;
 
 async function availableBanks(): Promise<{ bank: CatalogBank; papers: WholePaperSummary[] }[]> {
@@ -73,7 +75,33 @@ export async function resolveEntry(slug: string, entry: string): Promise<YearVie
   const free = paperWorkedAnswers(bank.slug, questions);
   const preview = free.length ? [] : paperPreviewAnswers(bank.slug, detail.summary.id, questions);
   const workedAnswers = free.length ? free : preview;
-  return { kind: 'paper', bank, detail, all, practice, questions, complete: completeInventory(detail.summary, questions), workedAnswers, preview: preview.length > 0, indexing: indexingFor(bank.slug, detail.summary, free, preview) };
+  return { kind: 'paper', bank, detail, all, practice, questions, complete: completeInventory(detail.summary, questions), freeTopics: freeTopics(bank.slug), workedAnswers, preview: preview.length > 0, indexing: indexingFor(bank.slug, detail.summary, free, preview) };
+}
+
+/** Topics with at least one free question in the bank, by the explorer's depth: `main` lists a question under its main
+ * topic (isMainTopic), `any` under every label (partial matches). Undefined when the bank index is unavailable, which
+ * keeps the free link. Computed once per bank: thousands of paper pages share it at build. */
+export type FreeTopics = { main: string[]; any: string[] };
+const FREE_TOPICS = new Map<BankSlug, FreeTopics | undefined>();
+export function freeTopics(slug: BankSlug): FreeTopics | undefined {
+  if (FREE_TOPICS.has(slug)) return FREE_TOPICS.get(slug);
+  const index = bankIndexQuestions(slug);
+  let result: FreeTopics | undefined;
+  if (index.length) {
+    const main = new Set<string>();
+    const any = new Set<string>();
+    for (const q of index) {
+      if (!isPreviewQuestion(slug, q.id)) continue;
+      const question = { bankSlug: slug, primaryTopic: q.primaryTopic, secondaryTopics: q.secondaryTopics ?? [], subtopics: [] };
+      for (const topic of [q.primaryTopic, ...(q.secondaryTopics ?? [])]) {
+        any.add(topic);
+        if (isMainTopic(question, topic)) main.add(topic);
+      }
+    }
+    result = { main: [...main], any: [...any] };
+  }
+  FREE_TOPICS.set(slug, result);
+  return result;
 }
 
 /** Each paper's questions when they are the whole paper (completeInventory), else empty: for topic tables. */
