@@ -41,6 +41,18 @@ export type SubscriptionSync = {
 
 /** Access a failed renewal keeps while unpaid. Stripe keeps retrying for 3 weeks; a later payment restores access. */
 export const PAST_DUE_GRACE_SECONDS = 7 * 24 * 60 * 60;
+/** The grace before release #678 went live. Renewals that started before then were written with it. */
+export const LEGACY_PAST_DUE_GRACE_SECONDS = 14 * 24 * 60 * 60;
+/** When the 7-day grace went live in production (2026-12-12 12:22:24 UTC). */
+export const SEVEN_DAY_GRACE_FROM_UNIX = Date.UTC(2026, 11, 12, 12, 22, 24) / 1000;
+
+/**
+ * Grace for a renewal that started at `periodStartUnix`. Renewals from before the 7-day release keep the
+ * 14 days their access was already written with, so a later webhook or the banner never moves their cut-off earlier.
+ */
+export function pastDueGraceSeconds(periodStartUnix: number): number {
+  return periodStartUnix < SEVEN_DAY_GRACE_FROM_UNIX ? LEGACY_PAST_DUE_GRACE_SECONDS : PAST_DUE_GRACE_SECONDS;
+}
 
 function record(value: unknown, message: string): ObjectRecord {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(message);
@@ -157,7 +169,7 @@ export function buildSubscriptionSync(
   if (inGrace) {
     const periodStart = item.current_period_start as number;
     const periodEnd = unixDate(item.current_period_end);
-    const graceEnd = unixDate(periodStart + PAST_DUE_GRACE_SECONDS);
+    const graceEnd = unixDate(periodStart + pastDueGraceSeconds(periodStart));
     expiresAt = graceEnd < periodEnd ? graceEnd : periodEnd;
   }
 

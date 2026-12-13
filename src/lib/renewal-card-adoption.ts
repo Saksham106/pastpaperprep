@@ -56,15 +56,21 @@ export async function adoptRenewalPaymentMethod(stripe: AdoptionStripe, invoice:
   if (status !== "succeeded" || idOf(customer) !== customerId || !paymentMethodId) return "skipped";
 
   const subscription = await stripe.subscriptions.retrieve(subscriptionId, {}, OPTIONS);
-  if (idOf(subscription.customer) !== customerId || !LIVE_STATUSES.has(subscription.status)) return "skipped";
-  if (idOf(subscription.latest_invoice) !== invoiceId) return "skipped";
-  const currentMethod = idOf(subscription.default_payment_method);
-  if (currentMethod === paymentMethodId) return "same";
-  if (!currentMethod || !(await failedOnInvoice(stripe, payments, invoiceId, currentMethod))) return "skipped";
+  const verdict = judge(subscription, { customerId, invoiceId, paymentMethodId });
+  if (verdict !== "candidate") return verdict;
 
   const method = await stripe.paymentMethods.retrieve(paymentMethodId, {}, OPTIONS);
   // Not saved to this customer (a one-off payment): Stripe couldn't charge it next month anyway.
   if (idOf(method.customer) !== customerId || !REUSABLE.has(method.type)) return "skipped";
+  const failedMethods = await failedOnInvoice(stripe, payments, invoiceId);
+  if (!failedMethods.has(idOf(subscription.default_payment_method) ?? "")) return "skipped";
+
+  // Read the subscription again right before writing: a card the student set while the reads above ran
+  // is their latest choice and must win, not this recovery.
+  const latest = await stripe.subscriptions.retrieve(subscriptionId, {}, OPTIONS);
+  const latestVerdict = judge(latest, { customerId, invoiceId, paymentMethodId });
+  if (latestVerdict !== "candidate") return latestVerdict;
+  if (idOf(latest.default_payment_method) !== idOf(subscription.default_payment_method)) return "skipped";
 
   await stripe.subscriptions.update(subscriptionId, { default_payment_method: paymentMethodId }, {
     ...OPTIONS, idempotencyKey: `pastpaperprep-adopt-renewal-card-${invoiceId}`,
@@ -72,8 +78,20 @@ export async function adoptRenewalPaymentMethod(stripe: AdoptionStripe, invoice:
   return "adopted";
 }
 
-/** Whether this card was declined on one of this invoice's payments. */
-async function failedOnInvoice(stripe: AdoptionStripe, payments: { invoice?: unknown; payment?: { type?: unknown; payment_intent?: unknown } }[], invoiceId: string, paymentMethodId: string) {
+type SubscriptionRead = Awaited<ReturnType<AdoptionStripe["subscriptions"]["retrieve"]>>;
+
+/** Whether this subscription may still take the paying card: live, same customer, this invoice still its latest. */
+function judge(subscription: SubscriptionRead, { customerId, invoiceId, paymentMethodId }: { customerId: string; invoiceId: string; paymentMethodId: string }): AdoptionResult | "candidate" {
+  if (idOf(subscription.customer) !== customerId || !LIVE_STATUSES.has(subscription.status)) return "skipped";
+  if (idOf(subscription.latest_invoice) !== invoiceId) return "skipped";
+  const currentMethod = idOf(subscription.default_payment_method);
+  if (currentMethod === paymentMethodId) return "same";
+  return currentMethod ? "candidate" : "skipped";
+}
+
+/** The cards declined on this invoice's payments. */
+async function failedOnInvoice(stripe: AdoptionStripe, payments: { invoice?: unknown; payment?: { type?: unknown; payment_intent?: unknown } }[], invoiceId: string) {
+  const failed = new Set<string>();
   const intents = new Set(payments
     .filter((payment) => idOf(payment?.invoice) === invoiceId && payment.payment?.type === "payment_intent")
     .map((payment) => idOf(payment.payment?.payment_intent))
@@ -81,7 +99,10 @@ async function failedOnInvoice(stripe: AdoptionStripe, payments: { invoice?: unk
   for (const intent of [...intents].slice(0, 3)) {
     const { data } = await stripe.charges.list({ payment_intent: intent, limit: 20 }, OPTIONS);
     const charges = (Array.isArray(data) ? data : []) as { status?: unknown; payment_method?: unknown }[];
-    if (charges.some((charge) => charge?.status === "failed" && idOf(charge.payment_method) === paymentMethodId)) return true;
+    for (const charge of charges) {
+      const id = charge?.status === "failed" ? idOf(charge.payment_method) : null;
+      if (id) failed.add(id);
+    }
   }
-  return false;
+  return failed;
 }

@@ -36,7 +36,7 @@ describe('PastPaperPaperPage', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(2);
     expect(within(list).getAllByRole('listitem')[1]).toHaveTextContent('Q2Algebra and graphs, Coordinate geometry4 marks');
     expect(within(list).getByText('4 marks')).toBeInTheDocument();
-    expect(within(list).getByRole('link', { name: 'Coordinate geometry' })).toHaveAttribute('href', '/banks/igcse?topic=Coordinate%20geometry');
+    expect(within(list).getByRole('link', { name: 'Coordinate geometry' })).toHaveAttribute('href', '/banks/igcse?route=extended&topic=Coordinate+geometry&partial=1');
   });
 
   it('lists a held paper\'s questions from the bank, without marking or page jumps', () => {
@@ -44,7 +44,7 @@ describe('PastPaperPaperPage', () => {
     render(<PastPaperPaperPage view={{ kind: 'paper', bank, detail: held, all: siblings, practice: true, questions: [{ id: '0580-2024-june-42-q1', number: 1, marks: null, topics: ['Number'] }] }} />);
     expect(screen.getByTestId('workspace')).toHaveAttribute('data-marking', 'no');
     const list = screen.getByRole('list', { name: 'Questions in this paper' });
-    expect(within(list).getByRole('link', { name: 'Number' })).toHaveAttribute('href', '/banks/igcse?topic=Number');
+    expect(within(list).getByRole('link', { name: 'Number' })).toHaveAttribute('href', '/banks/igcse?route=extended&topic=Number');
     expect(within(list).queryByText(/mark/)).not.toBeInTheDocument();
   });
 

@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SEARCH_INDEX_VERSION, looksLikePaper, matchTopics, searchSite, subjectTerms, type SearchIndex, type SearchPaper, type SearchPapers, type SearchSubject } from "@/lib/site-search";
 
@@ -128,5 +129,49 @@ describe("matchTopics: words in any order", () => {
 
   it("keeps exact phrase matches first", () => {
     expect(matchTopics(topics, "median of")[0]).toMatchObject({ label: "Median of grouped data" });
+  });
+});
+
+describe("site search: subject first, topic words inside it", () => {
+  const sub = (bank: string, name: string, extra: string[]) => subject(bank, name, extra, 0);
+  const subjects = [
+    sub("ib-business-hl", "IB Business Management HL", ["IB Diploma"]),
+    sub("ib-physics-hl", "IB Physics HL", ["IB Diploma"]),
+    sub("ib-chemistry-hl", "IB Chemistry HL", ["IB Diploma"]),
+    sub("ib-hl", "IB Math AA HL", ["Mathematics Analysis and Approaches", "Higher Level", "IB Diploma"]),
+  ];
+  const topic = (bank: string, label: string, count: number) => ({ bank, label, parent: null, href: `/banks/${bank}/${label.toLowerCase().replace(/\W+/g, "-")}`, count });
+  const idx: SearchIndex = {
+    version: SEARCH_INDEX_VERSION, subjects,
+    topics: [
+      topic("ib-business-hl", "Contribution", 900), topic("ib-physics-hl", "Waves", 50),
+      topic("ib-chemistry-hl", "Kinetics", 40), topic("ib-hl", "Differentiation", 30),
+    ],
+  };
+  const first = (query: string) => {
+    const r = searchSite(idx, null, query);
+    return r.intent === "topic" ? r.topics[0]?.href : r.subjects[0]?.practiceHref;
+  };
+
+  it("opens the named subject's topic first", () => {
+    expect(first("IB maths AA HL differentiation")).toBe("/banks/ib-hl/differentiation");
+    expect(first("IB Physics HL waves")).toBe("/banks/ib-physics-hl/waves");
+    expect(first("IB Chemistry HL Kinetics")).toBe("/banks/ib-chemistry-hl/kinetics");
+  });
+
+  it("prefers the subject over another bank's topic when the bank has no such topic", () => {
+    const r = searchSite(idx, null, "IB Physics HL contribution");
+    expect(r.intent).toBe("subject");
+    expect(r.subjects[0].bank).toBe("ib-physics-hl");
+  });
+
+  it("finds a topic from the real search index by subject name plus topic label", () => {
+    const file = "public/search/index.json";
+    if (!existsSync(file)) return;
+    const real = JSON.parse(readFileSync(file, "utf8")) as SearchIndex;
+    const cases = real.topics.filter(t => !t.parent).map(t => ({ t, s: real.subjects.find(s => s.bank === t.bank)! })).filter(c => c.s);
+    if (!cases.length) return;
+    const hits = cases.filter(({ t, s }) => searchSite(real, null, `${s.name} ${t.label}`).topics[0]?.href === t.href).length;
+    expect(hits / cases.length).toBeGreaterThan(0.95);
   });
 });

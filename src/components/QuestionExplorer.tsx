@@ -215,6 +215,13 @@ function unique(questions: UnifiedQuestion[], value: (question: UnifiedQuestion)
   return [...new Set(questions.flatMap((question) => value(question)).filter(Boolean))].sort((a, b) => collator.compare(a, b));
 }
 
+/** One-shot intents from a sign-in return (`save`, `grade`): used once, never kept on the address, or a refresh repeats them. */
+function withoutOneShotParams(params: URLSearchParams) {
+  params.delete("save");
+  params.delete("grade");
+  return params;
+}
+
 export type ExplorerAccess = { authenticated: boolean; bankAccess: boolean; canExportPdf: boolean };
 /** results: the latest "Did you get it right?" / Pepper result per question; null when it couldn't be read. */
 export type ExplorerStudyState = { savedIds: string[]; attemptedIds: string[]; results?: Record<string, QuestionResult> | null };
@@ -682,11 +689,8 @@ access: ExplorerAccess;
   const sharedSetQuestions = useMemo(() => {
     if (!sharedIds || (indexUrl && !indexLoaded) || indexError || bootstrapPending) return [];
     const byId = new Map(catalogQuestions.map((question) => [question.id, question]));
-    const ordered = sharedIds.flatMap((id) => { const question = byId.get(id); return question ? [question] : []; });
-    return [
-      ...ordered.filter((question) => isPreviewQuestion(question.bankSlug, question.id)),
-      ...ordered.filter((question) => !isPreviewQuestion(question.bankSlug, question.id)),
-    ];
+    // The set's own order for everyone; locked questions are marked in place by the card, never moved.
+    return sharedIds.flatMap((id) => { const question = byId.get(id); return question ? [question] : []; });
   }, [sharedIds, indexUrl, indexLoaded, indexError, bootstrapPending, catalogQuestions]);
   const missingSharedCount = sharedIds && (!indexUrl || indexLoaded) && !indexError ? sharedIds.length - sharedSetQuestions.length : 0;
   const savedSetQuestions = useMemo(() => {
@@ -1332,7 +1336,7 @@ access: ExplorerAccess;
 
   useEffect(() => {
     if (!locationHydrated || bootstrapPending) return;
-    const query = sharedSetView ? new URLSearchParams(window.location.search) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, retryOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
+    const query = sharedSetView ? withoutOneShotParams(new URLSearchParams(window.location.search)) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, retryOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
     const params = routePreset && !sharedSetView && !worksheetId ? stripRoutePreset(preserveClearedRoutePreset(new URLSearchParams(query), routePreset), routePreset) : new URLSearchParams(query);
     if (worksheetId) { params.set("worksheet", worksheetId); if (worksheetMode === "edit") params.set("mode", "edit"); }
     const nextUrl = `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`;
@@ -1662,6 +1666,7 @@ access: ExplorerAccess;
     setFreeOnly(false);
     setSavedOnly(false);
     setUnseenOnly(false);
+    setRetryOnly(false);
     setPartialTopics(topicPage);
     // A paper tab is the student's paper, not a filter: Clear filters keeps it.
     if (!routeConfig?.remember) setCourseRoute("all");
@@ -1861,11 +1866,13 @@ access: ExplorerAccess;
     setAttemptedIds((current) => new Set(current).add(questionId));
   });
 
-  const gradeQuestion = async (questionId: string, grade: Grade) => {
+  const gradeQuestion = async (questionId: string, grade: Grade, { idempotent = false }: { idempotent?: boolean } = {}) => {
     if (!scopeIsCurrent() || !bank) return;
     if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "grade", questionId, grade }); return; }
     if (gradingIds.has(questionId)) return;
     const previous = results?.[questionId];
+    // A grade carried back from sign-in sets, never toggles: the account may already hold it.
+    if (idempotent && previous?.grade === grade) return;
     if (previous?.grade === grade) {
       // Tapping your own pick again takes it back; a Pepper mark stays (it's shown as Pepper's).
       if (previous.source === "self") void clearGrade(questionId, previous);
@@ -1927,7 +1934,7 @@ access: ExplorerAccess;
     const pending = pendingGradeRef.current;
     if (!pending || !results || !resolvedAccess.authenticated) return;
     pendingGradeRef.current = null;
-    void gradeQuestion(pending.questionId, pending.grade);
+    void gradeQuestion(pending.questionId, pending.grade, { idempotent: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, when the signed-in results first load
   }, [results, resolvedAccess.authenticated]);
 
