@@ -74,6 +74,21 @@ export const RELEASE_BANKS = {
     candidateSeal: 'blanked-v1',
     originalCandidateRuntimeSha256: '8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578',
   },
+  // IB ESS: 380 HL + 326 SL rows (May 2019 to May 2026). A record printed in two time zones is one row; a resource-booklet
+  // page is stored once under stimuli/<booklet_id>/ and a markband set once under markbands/<markband_id>/. Prefixes carry
+  // the row count and the first 12 hex of the candidate seal.
+  'ib-ess-hl': {
+    prefix: 'ib-ess-hl/releases/full380-v1-bd4a8e382231',
+    sourceRootEnv: 'PASTPAPERPREP_IB_ESS_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: 'bd4a8e382231295b7046b39c472b9010f3504ada89d7671315296544677ba7fb',
+  },
+  'ib-ess-sl': {
+    prefix: 'ib-ess-sl/releases/full326-v1-2324bc911b7e',
+    sourceRootEnv: 'PASTPAPERPREP_IB_ESS_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: '2324bc911b7eb81296b1adf42363afa2cca87f655ed0fc3c3b1ebefa6450395e',
+  },
   // Cambridge International A Level Mathematics 9709 rides the same lane: 2,118 rows, crops from one segmentation lane.
   // The prefix is named for the first candidate (191db74b...); crop revision v2 adds .v2.webp keys beside the byte-identical
   // verified crops under it: 23 on 2026-11-15 (masked maths glyphs), 1 on 2026-11-21 (2026-s-12 Q2's clipped axis labels).
@@ -350,6 +365,13 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   }
   // IB Business Management: own crops are assets/<paper>/questions|markschemes/<file>; a shared case study is
   // assets/stimuli/<stimulus_id>/<file> and a shared markband set assets/<paper>/markbands/<file> (key markbands/<markband_id>/<file>).
+  // IB ESS: own crops are assets/<question_id>/<file> (key questions|markschemes/<question_id>/<file>); a resource-booklet
+  // page is assets/stimuli/<booklet_id>/<file> and a markband set assets/markbands/<markband_id>/<file>.
+  if (bank === 'ib-ess-hl' || bank === 'ib-ess-sl') {
+    if (kind === 'stimuli' || kind === 'markbands') return `data/segmentation/full/assets/${kind}/${paper}/${file}`;
+    if (kind === 'questions' || kind === 'markschemes') return `data/segmentation/full/assets/${paper}/${file}`;
+    throw new Error(`Unsupported IB ESS asset kind: ${reference}`);
+  }
   if (bank === 'ib-business-management-hl' || bank === 'ib-business-management-sl') {
     if (kind === 'stimuli') return `data/segmentation/full/assets/stimuli/${paper}/${file}`;
     if (kind === 'markbands') return `data/segmentation/full/assets/${paper.replace(/-markbands$/, '')}/markbands/${file}`;

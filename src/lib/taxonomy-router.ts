@@ -5,6 +5,7 @@ import economicsTaxonomy from "@/data/igcse-economics-0455-taxonomy.json";
 import computerScienceTaxonomy from "@/data/igcse-computer-science-0478-taxonomy.json";
 import ibComputerScienceTaxonomy from "@/data/ib-computer-science-taxonomy.json";
 import ibBusinessManagementTaxonomy from "@/data/ib-business-management-taxonomy.json";
+import ibEssTaxonomy from "@/data/ib-ess-taxonomy.json";
 import { ECONOMICS_0455_TOPICS, ECONOMICS_0455_SECTIONS, ECONOMICS_0455_EARLIER } from "@/lib/igcse-0455-official.mjs";
 import { OFFICIAL_0606_TOPICS, EARLIER_0606_TOPIC, EARLIER_0606_SUBTOPICS } from "@/lib/igcse-0606-official.mjs";
 import numbered0606 from "@/data/igcse-0606-numbered-subtopics.json";
@@ -144,6 +145,21 @@ function ibBusinessManagementTopics(bank: string): { label: string; sections: st
     .filter((topic) => topic.sections.length > 0);
 }
 
+/**
+ * IB ESS HL and SL share one tree: the current guide's topics (first assessment 2026, with the HL lenses), then the 2017
+ * guide's topics for 2019-2025 questions with no clean current home. A bank's picker shows only the topics and sections
+ * that carry at least one of its questions, so SL hides the HL lenses.
+ */
+function isIbEssBank(bank: string | undefined): boolean {
+  return bank === "ib-ess-hl" || bank === "ib-ess-sl";
+}
+
+function ibEssTopics(bank: string): { label: string; sections: string[] }[] {
+  return ibEssTaxonomy.topics
+    .map((topic) => ({ label: topic.label, sections: topic.sections.filter((section) => section.banks.includes(bank)).map((section) => section.label) }))
+    .filter((topic) => topic.sections.length > 0);
+}
+
 function isReleaseBank(bank: string | undefined): bank is "igcse-biology-0610" | "igcse-economics-0455" | "igcse-coordinated-sciences-0654" {
   return bank === "igcse-biology-0610" || bank === "igcse-economics-0455" || bank === "igcse-coordinated-sciences-0654";
 }
@@ -168,6 +184,7 @@ export function getControlledSubtopics(bankSlug: string, topic: string): readonl
   if (isComputerScienceBank(bankSlug)) return COMPUTER_SCIENCE_GROUPS[topic] ?? [];
   if (isIbComputerScienceBank(bankSlug)) return ibComputerScienceTopics(bankSlug).find((entry) => entry.label === topic)?.sections ?? [];
   if (isIbBusinessManagementBank(bankSlug)) return ibBusinessManagementTopics(bankSlug).find((entry) => entry.label === topic)?.sections ?? [];
+  if (isIbEssBank(bankSlug)) return ibEssTopics(bankSlug).find((entry) => entry.label === topic)?.sections ?? [];
   if (isCoordinatedBank(bankSlug)) return topic === COORDINATED_0654_EARLIER_TOPIC ? [COORDINATED_0654_EARLIER] : COORDINATED_GROUPS[topic] ?? (COORDINATED_TOPIC_ORDER.includes(topic) ? [topic] : []);
   return getLegacyControlledSubtopics(bankSlug, topic);
 }
@@ -201,6 +218,7 @@ export function getTopicOptions(questions: UnifiedQuestion[]): string[] {
   if (isComputerScienceBank(bank)) return [...COMPUTER_SCIENCE_TOPIC_ORDER];
   if (isIbComputerScienceBank(bank)) return ibComputerScienceTopics(bank!).map((topic) => topic.label);
   if (isIbBusinessManagementBank(bank)) return ibBusinessManagementTopics(bank!).map((topic) => topic.label);
+  if (isIbEssBank(bank)) return ibEssTopics(bank!).map((topic) => topic.label);
   // 9709: syllabus order. The explorer passes only the selected paper's questions, so a paper tab lists that paper's sections.
   // 9702: topics 1-25 in syllabus order, then the named earlier-syllabus topics (2020-2021 papers) at the end.
   if (bank === A_LEVEL_PHYSICS_9702) {
@@ -372,8 +390,8 @@ function baseSubtopicGroups(
     const relevantSet = new Set(relevant);
     return { all, relevant, other: all.filter((label) => !relevantSet.has(label)), selectedOutsideContext: selectedSubtopics.filter((label) => available.has(label) && !relevantSet.has(label)) };
   }
-  if (isIbComputerScienceBank(bank) || isIbBusinessManagementBank(bank)) {
-    const topics = isIbBusinessManagementBank(bank) ? ibBusinessManagementTopics(bank!) : ibComputerScienceTopics(bank!);
+  if (isIbComputerScienceBank(bank) || isIbBusinessManagementBank(bank) || isIbEssBank(bank)) {
+    const topics = isIbBusinessManagementBank(bank) ? ibBusinessManagementTopics(bank!) : isIbEssBank(bank) ? ibEssTopics(bank!) : ibComputerScienceTopics(bank!);
     const all = topics.flatMap((topic) => topic.sections);
     const available = new Set(all);
     const relevant = selectedTopics.length
