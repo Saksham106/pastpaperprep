@@ -24,8 +24,8 @@ export function pdfSessionLabel(bankSlug: BankSlug, session: string): string {
 
 /** Where a question came from, e.g. "2024 May/June · Paper 22 · Q5". */
 export function pdfSourceLabel(question: Pick<PdfLabelQuestion, "bankSlug" | "year" | "session" | "paper" | "component" | "zone" | "id" | "number">): string {
-  // IB Business Management papers run in several time zones with different questions, so the zone is part of the citation (TZ0 is not shown).
-  if (question.bankSlug === "ib-business-management-hl" || question.bankSlug === "ib-business-management-sl") {
+  // IB Business Management and IB Psychology papers run in several time zones with different questions, so the zone is part of the citation (TZ0 is not shown).
+  if (question.bankSlug === "ib-business-management-hl" || question.bankSlug === "ib-business-management-sl" || question.bankSlug === "ib-psychology-hl" || question.bankSlug === "ib-psychology-sl") {
     const zone = /^TZ[1-3]$/.exec(question.zone ?? "")?.[0];
     return [`${question.year} ${question.session}`, `Paper ${question.paper}`, zone, `Q${question.number}`].filter(Boolean).join(" · ");
   }
