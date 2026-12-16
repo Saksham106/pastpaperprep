@@ -8,10 +8,11 @@ import chemistryOtherTargets from "../../scripts/data/0620-other-retrieval-targe
 import biologySecondaryTargets from "../../scripts/data/0610-extension-material-secondaries.json";
 import physicsTaxonomy from "@/data/igcse-physics-0625-official-taxonomy.json";
 import coordinatedTaxonomy from "@/data/igcse-coordinated-sciences-0654-taxonomy.json";
-// "IGCSE" here names the shared gated release machinery; it also holds the IB Computer Science and IB Business Management banks.
+// "IGCSE" here names the shared gated release machinery; it also holds the IB Computer Science, IB Business Management and IB Psychology banks.
 import computerScienceTaxonomy from "@/data/igcse-computer-science-0478-taxonomy.json";
 import ibComputerScienceTaxonomy from "@/data/ib-computer-science-taxonomy.json";
 import ibBusinessManagementTaxonomy from "@/data/ib-business-management-taxonomy.json";
+import ibPsychologyTaxonomy from "@/data/ib-psychology-taxonomy.json";
 import aLevelMaths9709Taxonomy from "@/data/a-level-maths-9709-taxonomy.json";
 import aLevelPhysics9702Taxonomy from "@/data/a-level-physics-9702-taxonomy.json";
 import aLevelChemistry9701Taxonomy from "@/data/a-level-chemistry-9701-taxonomy.json";
@@ -188,6 +189,8 @@ export const IGCSE_RUNTIME_COUNTS = {
   "ib-computer-science-sl": [391, 32],
   "ib-business-management-hl": [260, 49],
   "ib-business-management-sl": [218, 41],
+  "ib-psychology-hl": [402, 55],
+  "ib-psychology-sl": [372, 45],
   "a-level-maths-9709": [2118, 256],
   "a-level-physics-9702": [2627, 132],
   "a-level-chemistry-9701": [2220, 123],
@@ -216,6 +219,8 @@ const ARTIFACT_FILES: Record<IGCSEReleaseBankSlug, string> = {
   "ib-computer-science-sl": join(process.cwd(), "src/data/production/ib-computer-science-sl.json"),
   "ib-business-management-hl": join(process.cwd(), "src/data/production/ib-business-management-hl.json"),
   "ib-business-management-sl": join(process.cwd(), "src/data/production/ib-business-management-sl.json"),
+  "ib-psychology-hl": join(process.cwd(), "src/data/production/ib-psychology-hl.json"),
+  "ib-psychology-sl": join(process.cwd(), "src/data/production/ib-psychology-sl.json"),
   "a-level-maths-9709": join(process.cwd(), "src/data/production/a-level-maths-9709.json"),
   "a-level-physics-9702": join(process.cwd(), "src/data/production/a-level-physics-9702.json"),
   "a-level-chemistry-9701": join(process.cwd(), "src/data/production/a-level-chemistry-9701.json"),
@@ -244,6 +249,8 @@ const RUNTIME_TAXONOMIES: Record<IGCSEReleaseBankSlug, unknown> = {
   "ib-computer-science-sl": ibComputerScienceTaxonomy,
   "ib-business-management-hl": ibBusinessManagementTaxonomy,
   "ib-business-management-sl": ibBusinessManagementTaxonomy,
+  "ib-psychology-hl": ibPsychologyTaxonomy,
+  "ib-psychology-sl": ibPsychologyTaxonomy,
   "a-level-maths-9709": aLevelMaths9709Taxonomy,
   "a-level-physics-9702": aLevelPhysics9702Taxonomy,
   "a-level-chemistry-9701": aLevelChemistry9701Taxonomy,
@@ -272,6 +279,8 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
   "ib-business-management-hl": "80144c77f2d9c2c26e45c03ebc7788b30420d82dcc726f33d3a3702cc5d277fe",
   "ib-business-management-sl": "8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578",
+  "ib-psychology-hl": "60957793d0d1b09547d2a776ce158769490d3227790928606ef855b4c8fc490b",
+  "ib-psychology-sl": "7ffe49ad08c4f2523fdb6f8be2bbf1238546e27e51976105384b802b10ca7cd1",
   "a-level-maths-9709": "5cdeebc4a0d84f9878f6204b8b6d318a5b91fe7c216c46187a34383b1757c3fa",
   "a-level-physics-9702": "625c919f2ca5373a21be622a07c2c420656d5df2eda3e3f5b13bd82120874099",
   "a-level-chemistry-9701": "1c9b6408fce87d5ccdbdf15e3f141ca70b58b70b1093b54bf22e130a64a7c9e4",
@@ -300,6 +309,8 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
   "ib-business-management-hl": "80144c77f2d9c2c26e45c03ebc7788b30420d82dcc726f33d3a3702cc5d277fe",
   "ib-business-management-sl": "8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578",
+  "ib-psychology-hl": "60957793d0d1b09547d2a776ce158769490d3227790928606ef855b4c8fc490b",
+  "ib-psychology-sl": "7ffe49ad08c4f2523fdb6f8be2bbf1238546e27e51976105384b802b10ca7cd1",
   "a-level-maths-9709": "5cdeebc4a0d84f9878f6204b8b6d318a5b91fe7c216c46187a34383b1757c3fa",
   "a-level-physics-9702": "625c919f2ca5373a21be622a07c2c420656d5df2eda3e3f5b13bd82120874099",
   "a-level-chemistry-9701": "1c9b6408fce87d5ccdbdf15e3f141ca70b58b70b1093b54bf22e130a64a7c9e4",
