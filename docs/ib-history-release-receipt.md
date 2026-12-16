@@ -76,10 +76,13 @@ Finalized content seals (`finalizedContentSha256`):
 - Image sizes: all 8,065 HL and 2,389 SL crops are sized. The free ones were read from the bucket and cross-checked against the local copies.
 
 ## Billing migration (NOT applied)
-- File: `supabase/migrations/20261216000000_ib_history_release.sql` (SHA-256 `b71badf325f707523f630703822445545b924d29155a7363f11931fa4b8fb0bd`).
-- It adds `bank_ib_history_hl` / `bank_ib_history_sl` and the `ib-history-hl` / `ib-history-sl` slugs to the same nine product and bank lists as the Business Management release. It copies the latest definitions of each:
-  - from `20261205000000_exam_pass.sql`: `products_known_id`, `confirm_addon_billing_checkout` and `confirm_billing_checkout`;
-  - from `20261129000000_cbse_commerce_banks.sql`: the other six.
-- It inserts both products and copies the three generic `bank_igcse` price rows for each. It creates or changes no Stripe object.
+- File: `supabase/migrations/20261216010000_ib_history_release.sql` (SHA-256 `be790eb79fe2d45d52c59e8e7284f88035a5b4c0ab2fbbcab0e208c571959142`).
+  - Its version comes after IB Psychology's `20261216000000_ib_psychology_release.sql` (PR #681); two migrations can't share a version.
+- It copies every object from its latest definition, Psychology's migration, and adds `bank_ib_history_hl` / `bank_ib_history_sl` and `ib-history-hl` / `ib-history-sl` straight after IB Psychology SL in all ten lists:
+  - products_known_id, confirm_addon_billing_checkout, confirm_billing_checkout, is_valid_custom_bank_ids;
+  - saved_questions_bank, attempts_bank, stripe_subscriptions_product, stripe_price_catalog_product_id_check;
+  - apply_stripe_subscription_event, practice_results_bank.
+- The Psychology ids stay in every list. So applying the two migrations in version order is safe, and applying this one alone is harmless: the Psychology ids are only allowed values, and their products are inserted by Psychology's own migration.
+  - Apply them in version order. If Psychology's were applied after this one, it would drop History from the lists.
+- It inserts only the two History products, and copies the three generic `bank_igcse` price rows for each. It creates or changes no Stripe object.
 - Apply it before the merge deploys. Without it, production's database does not know the two History products, so a History purchase could not be recorded as an entitlement.
-- If the IB Psychology migration is applied first, this file must be re-copied from it, so that each migration's lists carry both subjects.
