@@ -74,6 +74,20 @@ export const RELEASE_BANKS = {
     candidateSeal: 'blanked-v1',
     originalCandidateRuntimeSha256: '8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578',
   },
+  // IB History: 3,703 HL + 931 SL rows (May 2017 to May 2026). P1 source booklets are stored once per bank under stimuli/<stimulus_id>/ and
+  // each paper's markbands once under markbands/<markband_id>/. Prefixes carry the row count and the first 12 hex of the candidate seal.
+  'ib-history-hl': {
+    prefix: 'ib-history-hl/releases/full3703-v1-bfcc6d1a5733',
+    sourceRootEnv: 'PASTPAPERPREP_IB_HISTORY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: 'bfcc6d1a5733f15db4f00014bdb8f96d773f9b3a00c7321ebe210fbac6f186aa',
+  },
+  'ib-history-sl': {
+    prefix: 'ib-history-sl/releases/full931-v1-5a9c8a9d1540',
+    sourceRootEnv: 'PASTPAPERPREP_IB_HISTORY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: '5a9c8a9d1540688fecad4d07c0848b5918725a0e6f99165029c804b8bc7111f9',
+  },
   // Cambridge International A Level Mathematics 9709 rides the same lane: 2,118 rows, crops from one segmentation lane.
   // The prefix is named for the first candidate (191db74b...); crop revision v2 adds .v2.webp keys beside the byte-identical
   // verified crops under it: 23 on 2026-11-15 (masked maths glyphs), 1 on 2026-11-21 (2026-s-12 Q2's clipped axis labels).
@@ -350,7 +364,8 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   }
   // IB Business Management: own crops are assets/<paper>/questions|markschemes/<file>; a shared case study is
   // assets/stimuli/<stimulus_id>/<file> and a shared markband set assets/<paper>/markbands/<file> (key markbands/<markband_id>/<file>).
-  if (bank === 'ib-business-management-hl' || bank === 'ib-business-management-sl') {
+  // IB History uses the same layout: P1 source booklets under stimuli/, each paper's markbands under markbands/.
+  if (bank === 'ib-business-management-hl' || bank === 'ib-business-management-sl' || bank === 'ib-history-hl' || bank === 'ib-history-sl') {
     if (kind === 'stimuli') return `data/segmentation/full/assets/stimuli/${paper}/${file}`;
     if (kind === 'markbands') return `data/segmentation/full/assets/${paper.replace(/-markbands$/, '')}/markbands/${file}`;
     return `data/segmentation/full/assets/${paper}/${kind}/${file}`;

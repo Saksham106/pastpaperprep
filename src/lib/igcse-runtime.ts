@@ -12,6 +12,7 @@ import coordinatedTaxonomy from "@/data/igcse-coordinated-sciences-0654-taxonomy
 import computerScienceTaxonomy from "@/data/igcse-computer-science-0478-taxonomy.json";
 import ibComputerScienceTaxonomy from "@/data/ib-computer-science-taxonomy.json";
 import ibBusinessManagementTaxonomy from "@/data/ib-business-management-taxonomy.json";
+import ibHistoryTaxonomy from "@/data/ib-history-taxonomy.json";
 import aLevelMaths9709Taxonomy from "@/data/a-level-maths-9709-taxonomy.json";
 import aLevelPhysics9702Taxonomy from "@/data/a-level-physics-9702-taxonomy.json";
 import aLevelChemistry9701Taxonomy from "@/data/a-level-chemistry-9701-taxonomy.json";
@@ -188,6 +189,8 @@ export const IGCSE_RUNTIME_COUNTS = {
   "ib-computer-science-sl": [391, 32],
   "ib-business-management-hl": [260, 49],
   "ib-business-management-sl": [218, 41],
+  "ib-history-hl": [3703, 138],
+  "ib-history-sl": [931, 49],
   "a-level-maths-9709": [2118, 256],
   "a-level-physics-9702": [2627, 132],
   "a-level-chemistry-9701": [2220, 123],
@@ -216,6 +219,8 @@ const ARTIFACT_FILES: Record<IGCSEReleaseBankSlug, string> = {
   "ib-computer-science-sl": join(process.cwd(), "src/data/production/ib-computer-science-sl.json"),
   "ib-business-management-hl": join(process.cwd(), "src/data/production/ib-business-management-hl.json"),
   "ib-business-management-sl": join(process.cwd(), "src/data/production/ib-business-management-sl.json"),
+  "ib-history-hl": join(process.cwd(), "src/data/production/ib-history-hl.json"),
+  "ib-history-sl": join(process.cwd(), "src/data/production/ib-history-sl.json"),
   "a-level-maths-9709": join(process.cwd(), "src/data/production/a-level-maths-9709.json"),
   "a-level-physics-9702": join(process.cwd(), "src/data/production/a-level-physics-9702.json"),
   "a-level-chemistry-9701": join(process.cwd(), "src/data/production/a-level-chemistry-9701.json"),
@@ -244,6 +249,8 @@ const RUNTIME_TAXONOMIES: Record<IGCSEReleaseBankSlug, unknown> = {
   "ib-computer-science-sl": ibComputerScienceTaxonomy,
   "ib-business-management-hl": ibBusinessManagementTaxonomy,
   "ib-business-management-sl": ibBusinessManagementTaxonomy,
+  "ib-history-hl": ibHistoryTaxonomy,
+  "ib-history-sl": ibHistoryTaxonomy,
   "a-level-maths-9709": aLevelMaths9709Taxonomy,
   "a-level-physics-9702": aLevelPhysics9702Taxonomy,
   "a-level-chemistry-9701": aLevelChemistry9701Taxonomy,
@@ -272,6 +279,8 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
   "ib-business-management-hl": "80144c77f2d9c2c26e45c03ebc7788b30420d82dcc726f33d3a3702cc5d277fe",
   "ib-business-management-sl": "8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578",
+  "ib-history-hl": "bfcc6d1a5733f15db4f00014bdb8f96d773f9b3a00c7321ebe210fbac6f186aa",
+  "ib-history-sl": "5a9c8a9d1540688fecad4d07c0848b5918725a0e6f99165029c804b8bc7111f9",
   "a-level-maths-9709": "5cdeebc4a0d84f9878f6204b8b6d318a5b91fe7c216c46187a34383b1757c3fa",
   "a-level-physics-9702": "625c919f2ca5373a21be622a07c2c420656d5df2eda3e3f5b13bd82120874099",
   "a-level-chemistry-9701": "1c9b6408fce87d5ccdbdf15e3f141ca70b58b70b1093b54bf22e130a64a7c9e4",
@@ -300,6 +309,8 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "ib-computer-science-sl": "371c697e5018afb350ace1b276f26ee2eab953c95ebf32cde4f6767426d3d0a9",
   "ib-business-management-hl": "80144c77f2d9c2c26e45c03ebc7788b30420d82dcc726f33d3a3702cc5d277fe",
   "ib-business-management-sl": "8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578",
+  "ib-history-hl": "bfcc6d1a5733f15db4f00014bdb8f96d773f9b3a00c7321ebe210fbac6f186aa",
+  "ib-history-sl": "5a9c8a9d1540688fecad4d07c0848b5918725a0e6f99165029c804b8bc7111f9",
   "a-level-maths-9709": "5cdeebc4a0d84f9878f6204b8b6d318a5b91fe7c216c46187a34383b1757c3fa",
   "a-level-physics-9702": "625c919f2ca5373a21be622a07c2c420656d5df2eda3e3f5b13bd82120874099",
   "a-level-chemistry-9701": "1c9b6408fce87d5ccdbdf15e3f141ca70b58b70b1093b54bf22e130a64a7c9e4",

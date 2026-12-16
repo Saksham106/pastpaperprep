@@ -67,7 +67,8 @@ describe("bank search", () => {
     expect(matches("igcse cs")).toEqual(["igcse-computer-science-0478"]);
     expect(matches("coordinated")).toEqual(["igcse-coordinated-sciences-0654"]);
     expect(matches("  ")).toHaveLength(allBanks.length);
-    expect(matches("history")).toEqual([]);
+    expect(matches("history")).toEqual(["ib-history-hl", "ib-history-sl"]);
+    expect(matches("geography")).toEqual([]);
   });
 
   it("matches words from their start, not from the middle", () => {
