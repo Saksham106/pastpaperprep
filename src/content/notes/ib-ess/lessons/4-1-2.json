@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.1.2",
+  "slug": "water-properties-ocean-carbon-stratification-and-upwelling",
+  "title": "Water properties, ocean carbon, stratification and upwelling",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Hydrogen bonds give water the properties life relies on, such as [[cohesion|cohesion]] and floating ice. The oceans absorb carbon dioxide, short term as dissolved gas and long term as seabed sediment, but the [[sink|sink]] may weaken. Warm water floats on cold, so lakes and seas form layers that [[upwelling|upwelling]] and the ocean conveyor belt mix.",
+  "goals": [
+    {
+      "text": "Explain how hydrogen bonding gives water properties that sustain life, and apply them to new cases.",
+      "bullets": [
+        "4.1.7"
+      ]
+    },
+    {
+      "text": "Distinguish short-term and long-term ocean carbon storage, and say why the sink could saturate.",
+      "bullets": [
+        "4.1.8",
+        "4.1.9"
+      ]
+    },
+    {
+      "text": "Read a temperature profile of a layered lake or sea, and explain why ice forms at the surface.",
+      "bullets": [
+        "4.1.10",
+        "4.1.11"
+      ]
+    },
+    {
+      "text": "Explain why a warmer, fresher surface strengthens [[stratification|stratification]], and choose a statistical test for ocean data.",
+      "bullets": [
+        "4.1.12"
+      ]
+    },
+    {
+      "text": "Explain how upwelling and the North Atlantic conveyor belt move nutrients and heat.",
+      "bullets": [
+        "4.1.13",
+        "4.1.14"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3.1",
+    "2.4.2",
+    "4.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "properties of water cohesion adhesion",
+    "ocean carbon sink saturation",
+    "thermocline and stratification",
+    "why ice floats densest at 4 °C",
+    "upwelling and nutrients",
+    "thermohaline circulation ocean conveyor belt"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-thaw-source",
+      "prompt": "Frozen tundra soil has stored carbon for thousands of years. Now that it is thawing, it releases more carbon each year than the plants on it take in. Which term describes the soil now?",
+      "hint": "Compare what goes in with what comes out, not the size of the store.",
+      "options": [
+        {
+          "text": "a carbon source",
+          "correct": true
+        },
+        {
+          "text": "a carbon sink",
+          "correct": false
+        },
+        {
+          "text": "a carbon flow",
+          "correct": false
+        }
+      ],
+      "explain": "Releasing more than it takes in makes it a source, however large its store. A sink does the reverse; a flow is the movement itself. Revise it in {{lesson:2.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a carbon source"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-dew-heat",
+      "prompt": "On a cold night, water vapour condenses as dew on grass. What happens to energy as dew forms?",
+      "hint": "Think about what turning liquid into vapour needs, then reverse it.",
+      "options": [
+        {
+          "text": "heat is released to the surroundings",
+          "correct": true
+        },
+        {
+          "text": "heat is taken in from the surroundings",
+          "correct": false
+        },
+        {
+          "text": "the state changes with no energy change",
+          "correct": false
+        }
+      ],
+      "explain": "Turning liquid into vapour takes in heat; condensing gives the same heat back to the grass and air. Revise it in {{lesson:4.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "heat is released to the surroundings"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "properties",
+      "heading": "Why water sustains life",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a clear upland lake in summer: pondweed grows 3 m down, pond skaters stand on the surface, and fish breathe dissolved oxygen. Each depends on a property of water."
+        },
+        {
+          "type": "text",
+          "text": "A water molecule is polar: its oxygen end is slightly negative and its hydrogen ends slightly positive. Neighbouring molecules attract, forming hydrogen bonds, which explain most of water's unusual properties."
+        },
+        {
+          "type": "definition",
+          "term": "cohesion",
+          "statement": "The attraction between water molecules, caused by hydrogen bonding between them.",
+          "plain": "Water sticks to water."
+        },
+        {
+          "type": "definition",
+          "term": "adhesion",
+          "statement": "The attraction between water molecules and other substances, such as soil particles or the walls of plant vessels.",
+          "plain": "Water sticks to other things."
+        },
+        {
+          "type": "text",
+          "text": "Cohesion gives water surface tension, so pond skaters can stand on it, and it holds water in unbroken columns in plant stems. Adhesion lets water creep up narrow spaces (capillary action), such as soil pores and xylem."
+        },
+        {
+          "type": "text",
+          "text": "Water dissolves ions and polar substances, so nutrients and wastes travel in solution in sap, blood and rivers. It is transparent, so light reaches pondweed and phytoplankton below the surface."
+        },
+        {
+          "type": "definition",
+          "term": "specific heat capacity",
+          "statement": "The energy needed to raise the temperature of 1 kg of a substance by 1 °C.",
+          "plain": "How much energy warming something takes."
+        },
+        {
+          "type": "text",
+          "text": "Water's is high, because energy goes into breaking hydrogen bonds before the molecules speed up. So lakes and seas warm and cool slowly, keeping aquatic habitats steady and moderating coastal climates."
+        },
+        {
+          "type": "text",
+          "text": "Fresh water is densest at about 4 °C, and ice is less dense, so ice floats. Gases dissolve better in cold water and under high pressure, so cold water holds more dissolved oxygen and carbon dioxide."
+        },
+        {
+          "type": "example",
+          "id": "ex-tall-tree",
+          "question": "Outline how three properties of water allow mineral ions from the soil to reach the leaves at the top of a tall tree. [3]",
+          "steps": [
+            "Name each property and what it does on the way up: one marking point each."
+          ],
+          "answer": "Water is a solvent, so mineral ions such as nitrate dissolve in soil water and are carried up the xylem in solution. Cohesion from hydrogen bonding keeps the water in an unbroken column, so transpiration from the leaves pulls the whole column up. Adhesion of water to the xylem walls helps the column climb the narrow vessels and stops it breaking.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "solvent carries dissolved ions; cohesion (hydrogen bonding) keeps an unbroken column pulled up by transpiration; adhesion to xylem walls helps it climb",
+            "requires": [
+              "solvent",
+              "dissolve",
+              "cohesion",
+              "hydrogen bonding",
+              "unbroken column",
+              "transpiration",
+              "adhesion",
+              "xylem walls"
+            ],
+            "forbids": [
+              "water is pumped up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trout-heatwave",
+          "prompt": "Rainbow trout in an invented fish farm pond during a heatwave: $\\begin{array}{lccc} \\text{Week} & 1 & 2 & 3 \\\\ \\hline \\text{Water temperature (°C)} & 14 & 19 & 25 \\\\ \\text{Dissolved oxygen (mg dm}^{-3}) & 9.6 & 8.4 & 5.9 \\\\ \\text{Trout found dead} & 0 & 2 & 41 \\end{array}$ Which property of water best explains the rise in deaths?",
+          "hint": "Look at what changed alongside the temperature, then match it to a property.",
+          "options": [
+            {
+              "text": "oxygen dissolves poorly in warm water",
+              "correct": true
+            },
+            {
+              "text": "water warms slowly and stores heat",
+              "correct": false
+            },
+            {
+              "text": "cohesion stops air mixing into the water",
+              "correct": false
+            }
+          ],
+          "explain": "As the water warmed from 14 °C to 25 °C, dissolved oxygen fell from 9.6 to 5.9 $\\text{mg dm}^{-3}$, too little for many trout. Slow warming is specific heat capacity, which did not cause the deaths, and surface tension does not stop oxygen dissolving.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen dissolves poorly in warm water"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocean-carbon",
+      "heading": "The ocean carbon sink",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Not all the carbon dioxide people release stays in the air. The ocean is a carbon sink: it takes in more than it gives out ({{lesson:2.3.1}}). Moving carbon away from the air is [[carbon-sequestration|carbon sequestration]]."
+        },
+        {
+          "type": "text",
+          "text": "1. Cold-water route. In polar seas, cold surface water absorbs carbon dioxide, then sinks because it is dense, carrying the dissolved $\\ce{CO2}$ to the deep ocean for hundreds of years."
+        },
+        {
+          "type": "text",
+          "text": "2. Living route. Phytoplankton take up dissolved $\\ce{CO2}$ in photosynthesis. Dead plankton, shells and faeces sink; most are decomposed on the way down, releasing $\\ce{CO2}$ into deep water, and a little reaches the seabed."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-2-ocean-carbon",
+          "alt": "Systems diagram of the ocean carbon sink. Storages: the atmosphere (carbon dioxide) at the top; the surface ocean (dissolved carbon dioxide) and marine organisms (plankton, animals) in the middle row; the deep ocean (dissolved carbon dioxide) and seabed sediments (carbonates, organic matter) below them; rock and fossil fuels (limestone, oil, gas) at the bottom right. Inorganic stores are blue, organisms green, and the sediment and rock stores, which hold both kinds, brown. Transfers, drawn solid: dissolving from the atmosphere to the surface ocean and release back; sinking cold water from the surface to the deep ocean and upwelling back; settling remains from organisms to seabed sediments. Transformations, drawn dashed: photosynthesis from the surface ocean to organisms and respiration back; decomposition from organisms into the deep ocean; burial over millions of years from sediments to rock and fossil fuels; and an input to the atmosphere from burning fossil fuels. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "The ocean carbon sink. Blue: inorganic carbon stores; green: living organisms; brown: sediment and rock stores that hold both."
+        },
+        {
+          "type": "text",
+          "text": "Short term, most absorbed carbon stays as dissolved $\\ce{CO2}$. It forms carbonic acid and lowers the pH of seawater: [[ocean-acidification|ocean acidification]] ({{lesson:2.3.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Long term, carbon in organisms becomes biomass that sinks and builds seabed sediments: carbonates from shells and skeletons, and organic matter left part-decomposed because the cold, low-oxygen seabed slows decomposers."
+        },
+        {
+          "type": "text",
+          "text": "Buried for millions of years, carbonate layers become limestone and chalk: the White Cliffs of Dover are chalk built from the carbonate plates of tiny algae in Cretaceous seas. Organic-rich layers can become oil and gas."
+        },
+        {
+          "type": "text",
+          "text": "Can the sink keep going? Dissolved $\\ce{CO2}$ reacts with carbonate ions in seawater, so as these run low, each extra tonne dissolves less readily. Warmer water holds less gas, and stronger layering slows the sinking that carries carbon down. Near saturation, more $\\ce{CO2}$ stays in the air and warms the climate: a positive feedback."
+        },
+        {
+          "type": "example",
+          "id": "ex-carbon-timescales",
+          "question": "Distinguish between the short-term and the long-term storage of carbon dioxide absorbed by the oceans. [4]",
+          "steps": [
+            "Pair each short-term point with a long-term one, so the difference is clear point by point."
+          ],
+          "answer": "In the short term the carbon stays as dissolved carbon dioxide, whereas in the long term it becomes biomass through photosynthesis and shell building. Dissolved carbon dioxide forms carbonic acid and causes ocean acidification, while biomass removes carbon from the water. Dead remains sink and build seabed sediments of carbonates and part-decomposed organic matter. Buried for millions of years, these can become limestone or fossil fuels, storing carbon far longer than dissolved carbon dioxide.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "short term: dissolved CO2, causing acidification; long term: biomass that sinks to seabed sediments (carbonates, part-decomposed organic matter) that over millions of years can become limestone or fossil fuels",
+            "requires": [
+              "short term",
+              "dissolved",
+              "acidification",
+              "long term",
+              "biomass",
+              "seabed",
+              "part-decomposed",
+              "millions of years",
+              "fossil fuels"
+            ],
+            "forbids": [
+              "acid rain"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flow-type",
+          "prompt": "Which of these flows in a polar sea is a transfer rather than a transformation?",
+          "hint": "Ask whether the substance changes its state or chemical form, or only its place.",
+          "options": [
+            {
+              "text": "a current carrying dissolved CO₂ towards the pole",
+              "correct": true
+            },
+            {
+              "text": "a clam building its shell from dissolved carbonate",
+              "correct": false
+            },
+            {
+              "text": "seawater freezing into sea ice",
+              "correct": false
+            },
+            {
+              "text": "bacteria breaking down dead plankton",
+              "correct": false
+            }
+          ],
+          "explain": "The current moves dissolved $\\ce{CO2}$ without changing it: a transfer. Shell building turns dissolved carbonate into solid calcium carbonate, freezing changes state, and decomposition turns organic carbon into $\\ce{CO2}$: all transformations.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a current carrying dissolved CO₂ towards the pole"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stratification",
+      "heading": "Layers, ice and a more stratified ocean",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Dive into a deep lake in July: a few strokes down, warm water turns cold. You have crossed the [[thermocline|thermocline]]."
+        },
+        {
+          "type": "text",
+          "text": "Sun-warmed surface water is less dense, so it floats, and the density difference resists mixing all summer. This happens in deep lakes, coastal waters, enclosed seas and the open ocean."
+        },
+        {
+          "type": "definition",
+          "term": "stratification",
+          "statement": "The layering of a lake or sea into layers of different density that resist mixing, with less dense water on top. Usually the top layer is warmer; in the sea, fresher water also floats on saltier water.",
+          "plain": "Light water floats on heavy water."
+        },
+        {
+          "type": "definition",
+          "term": "thermocline",
+          "statement": "The transition layer between the warm, mixed surface layer and the cold deep water, in which temperature falls rapidly with depth.",
+          "plain": "The zone where the water turns cold fast."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-2-lake-layers",
+          "alt": "Cross-section of an invented lake, 40 m deep, in summer. Depth in metres runs down the left axis and temperature in degrees Celsius along the top axis, marked from 0 to 25. Three layers: the mixed surface layer from 0 to 8 m (warm, lit, mixed by wind), the thermocline from 8 to 16 m (temperature falls fast) and the deep cold layer from 16 to 40 m (cold, dark, little mixing). A temperature line runs from 22 °C at the surface to 21 °C at 8 m, falls steeply to 9 °C at 16 m, then more slowly to 6 °C at 25 m and 5 °C at 40 m.",
+          "caption": "Summer in Lake Morven, an invented lake. The thermocline is where the temperature line is steepest."
+        },
+        {
+          "type": "text",
+          "text": "The lit, wind-stirred mixed layer gains oxygen from photosynthesis and the air, and its phytoplankton use up nutrients such as nitrate. Below, decomposition of sinking dead matter releases nutrients but uses oxygen that the layering stops being replaced."
+        },
+        {
+          "type": "text",
+          "text": "In the Black Sea, fresher river water floats on saltier water, and most of the deep water has no oxygen."
+        },
+        {
+          "type": "example",
+          "id": "ex-lake-profile",
+          "question": "Water samples from Lake Morven (see the figure) gave: $\\begin{array}{lccc} \\text{Depth (m)} & 2 & 20 & 35 \\\\ \\hline \\text{Dissolved oxygen (mg dm}^{-3}) & 8.6 & 3.1 & 0.8 \\\\ \\text{Nitrate (mg dm}^{-3}) & 0.2 & 1.6 & 2.3 \\end{array}$ Using the figure and the table, describe how conditions change with depth and explain the differences. [4]",
+          "steps": [
+            "Describe with values and units from both sources, then give a cause for each trend."
+          ],
+          "answer": "Temperature falls from about 22 °C at the surface to about 5 °C at 40 m, most steeply in the thermocline between 8 m and 16 m. Dissolved oxygen falls from 8.6 to 0.8 $\\text{mg dm}^{-3}$, while nitrate rises from 0.2 to 2.3 $\\text{mg dm}^{-3}$. Oxygen is high near the surface from photosynthesis and the air, but stratification stops it mixing down, and decomposers use it up below. Nitrate is low at the surface because phytoplankton absorb it, and high below where dead matter is decomposed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temperature 22 to 5 °C with steepest fall 8–16 m; oxygen 8.6 to 0.8 mg dm-3 (photosynthesis, air; decomposers use it, layering stops resupply); nitrate 0.2 to 2.3 mg dm-3 (phytoplankton absorb at surface; decomposition below)",
+            "requires": [
+              "22",
+              "thermocline",
+              "8.6",
+              "0.8",
+              "0.2",
+              "2.3",
+              "photosynthesis",
+              "stratification",
+              "decomposers",
+              "phytoplankton absorb"
+            ],
+            "forbids": [
+              "warm water sinks"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-temp-12m",
+          "prompt": "Use the figure to estimate the water temperature at a depth of 12 m in Lake Morven. Give your answer to the nearest °C.",
+          "hint": "Find 12 m on the depth axis, go across to the temperature line, then read up to the temperature axis.",
+          "answer": {
+            "value": 15,
+            "tolerance": 1
+          },
+          "explain": "At 12 m the line is at about 15 °C; answers from 14 °C to 16 °C are accepted. Reading 21 °C or 9 °C uses the top or bottom of the thermocline instead.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "21+(9-21)*(12-8)/(16-8)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Winter turns this round. Fresh water is densest at about 4 °C, so in autumn the surface cools and sinks until the lake is near 4 °C. Colder water is then lighter, so it stays on top and freezes. Floating ice insulates the liquid water below, where fish survive the winter."
+        },
+        {
+          "type": "check",
+          "id": "check-winter-profile",
+          "prompt": "In January an invented lake 25 m deep is covered by 30 cm of ice. Which temperatures are most likely just under the ice and at the lake bed?",
+          "hint": "Ask where water at its densest temperature ends up.",
+          "options": [
+            {
+              "text": "about 0 °C under the ice, about 4 °C at the bed",
+              "correct": true
+            },
+            {
+              "text": "about 4 °C under the ice, about 0 °C at the bed",
+              "correct": false
+            },
+            {
+              "text": "about 0 °C under the ice and at the bed",
+              "correct": false
+            }
+          ],
+          "explain": "Water at about 4 °C is densest, so it sinks to the bed, and lighter water near 0 °C lies under the ice. Cooling water sinks only while it is above 4 °C, and the ice stops the whole lake cooling to 0 °C.",
+          "verify": {
+            "kind": "choice",
+            "truth": "about 0 °C under the ice, about 4 °C at the bed"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Warming is strengthening ocean stratification. The surface heats faster than deep water, and melting ice and heavier rain freshen it, as meltwater has around Antarctica; both make surface water lighter. The changes are largest in the top 200 m."
+        },
+        {
+          "type": "example",
+          "id": "ex-stratification-effects",
+          "question": "Explain how stronger stratification of the upper ocean could affect marine ecosystems and the ocean's uptake of carbon dioxide. [7]",
+          "steps": [
+            "Chain: why layering strengthens, less mixing, then three consequences (nutrients, oxygen, carbon); one marking point per link."
+          ],
+          "answer": "Warming heats surface water more than deep water, and meltwater lowers its salinity, so the surface layer becomes less dense. The larger density difference strengthens the thermocline, so less mixing takes place between the layers. Fewer nutrients, such as nitrate and phosphate, reach the sunlit surface from deep water. Phytoplankton growth becomes limited by nutrients, so primary productivity falls. Less energy then passes along the food chain, so zooplankton, fish and seabirds may decline. Less oxygen is mixed down while decomposers keep using it, so low-oxygen zones spread and fish die or leave. Less surface water and fewer plankton sink, so less carbon is sequestered in the deep ocean, leaving more carbon dioxide in the air: a positive feedback on warming.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "warmer, fresher surface less dense; stronger thermocline, less mixing; fewer nutrients up, lower primary productivity and food chain effects; less oxygen down, low-oxygen zones; less carbon sequestered, weaker sink, positive feedback",
+            "requires": [
+              "less dense",
+              "less mixing",
+              "nutrients",
+              "primary productivity",
+              "food chain",
+              "oxygen",
+              "sequestered",
+              "positive feedback"
+            ],
+            "forbids": [
+              "warm water sinks",
+              "energy is recycled"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "To test such changes, take data from a database such as NOAA's World Ocean Database. To see whether two variables are related, such as salinity and distance from a glacier, use a scatter graph and Spearman's rank. To see whether two sets of readings differ, use a t-test."
+        },
+        {
+          "type": "check",
+          "id": "check-test-choice",
+          "prompt": "A student extracts dissolved oxygen readings at 150 m from one ocean station: 40 from 1975–1985 and 40 from 2010–2020. Does oxygen differ between the two periods? Which statistical test fits?",
+          "hint": "Decide whether she is comparing two groups or looking for a relationship between two variables.",
+          "options": [
+            {
+              "text": "a t-test",
+              "correct": true
+            },
+            {
+              "text": "Spearman's rank correlation",
+              "correct": false
+            },
+            {
+              "text": "a chi-squared test",
+              "correct": false
+            }
+          ],
+          "explain": "She compares one variable between two groups, so a t-test fits. Spearman's rank tests whether two variables vary together; chi-squared needs counts in categories.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a t-test"
+          }
+        }
+      ]
+    },
+    {
+      "id": "circulation",
+      "heading": "Upwelling and the ocean conveyor belt",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Off Namibia, winds push surface water away from the shore and cold water rises to replace it. This Benguela upwelling turns the sea green with plankton and supports large sardine, anchovy and hake fisheries."
+        },
+        {
+          "type": "text",
+          "text": "Upwelling ({{lesson:2.4.2}}) lifts cold water from below the thermocline back into the light. It is rich in nutrients released by decomposition, so phytoplankton grow fast and primary productivity rises."
+        },
+        {
+          "type": "check",
+          "id": "check-coast-chlorophyll",
+          "prompt": "A buoy off an invented coast records a change of wind in spring: $\\begin{array}{lccc} \\text{Day} & 1 & 4 & 7 \\\\ \\hline \\text{Wind} & \\text{onshore} & \\text{offshore} & \\text{offshore} \\\\ \\text{Surface temperature (°C)} & 16 & 12 & 11 \\\\ \\text{Surface nitrate (mg dm}^{-3}) & 0.1 & 0.9 & 0.6 \\\\ \\text{Chlorophyll, a measure of phytoplankton (mg m}^{-3}) & 0.4 & 0.8 & 3.5 \\end{array}$ Which best explains the rise in chlorophyll by day 7?",
+          "hint": "Put the changes in order: which rows changed first, and which followed?",
+          "options": [
+            {
+              "text": "nutrients from rising deep water fed the plankton",
+              "correct": true
+            },
+            {
+              "text": "cooler water let more sunlight reach the plankton",
+              "correct": false
+            },
+            {
+              "text": "cold water holds more dissolved oxygen for plankton",
+              "correct": false
+            },
+            {
+              "text": "offshore winds blew plankton in from the open sea",
+              "correct": false
+            }
+          ],
+          "explain": "The offshore wind moved surface water away and cold deep water rose: temperature fell from 16 to 11 °C and nitrate rose from 0.1 to 0.9 $\\text{mg dm}^{-3}$. Phytoplankton then used the nitrate (down to 0.6) and multiplied. Sunlight was there before the wind changed, and the May 2026 Paper 2 mark scheme gave no credit for linking upwelling to light without nutrients. Offshore winds carry plankton away, not in.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nutrients from rising deep water fed the plankton"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lakes have a seasonal version: in spring and autumn a temperate lake's surface and deep water reach the same temperature, so wind mixes the whole lake (turnover) and lifts nutrients. ENSO varies upwelling off Peru ({{lesson:2.4.2}})."
+        },
+        {
+          "type": "check",
+          "id": "check-lake-nitrate",
+          "prompt": "An invented temperate lake with no farms or towns in its catchment: $\\begin{array}{lccc} \\text{Date} & \\text{1 Mar} & \\text{1 Apr} & \\text{1 May} \\\\ \\hline \\text{Ice cover} & \\text{yes} & \\text{no} & \\text{no} \\\\ \\text{Surface temperature (°C)} & 0.5 & 4 & 10 \\\\ \\text{Temperature at 30 m (°C)} & 4 & 4 & 5 \\\\ \\text{Surface nitrate (mg dm}^{-3}) & 1.0 & 2.1 & 1.1 \\end{array}$ Which best explains the rise in surface nitrate from 1 March to 1 April?",
+          "hint": "Compare the surface and deep temperatures on each date, and think about what that does to mixing.",
+          "options": [
+            {
+              "text": "the lake mixed from top to bottom",
+              "correct": true
+            },
+            {
+              "text": "phytoplankton released it as they grew",
+              "correct": false
+            },
+            {
+              "text": "cold water dissolved more of it",
+              "correct": false
+            },
+            {
+              "text": "a thermocline trapped it at the surface",
+              "correct": false
+            }
+          ],
+          "explain": "On 1 April surface and deep water were both 4 °C, so with no density difference wind mixed the whole lake and brought nutrient-rich deep water up. Phytoplankton take nitrate up rather than release it, and by 1 May a thermocline was forming as nitrate fell again.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the lake mixed from top to bottom"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "thermohaline circulation",
+          "statement": "A global system of ocean currents driven by differences in seawater density, which come from differences in temperature and salinity. It carries heat around the world, so it affects climate.",
+          "plain": "The ocean conveyor belt."
+        },
+        {
+          "type": "text",
+          "text": "1. Wind-driven currents such as the Gulf Stream carry warm surface water towards the North Atlantic. 2. [[evaporation|Evaporation]] removes water but leaves the salt, so it gets saltier. 3. In the far north it releases heat, helping keep north-west Europe mild in winter. 4. Now cold and salty, it is dense enough to sink, and flows back south at depth."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-2-conveyor",
+          "alt": "Schematic cross-section of the North Atlantic, not to scale, with the equator on the left and the North Atlantic at about 60° N on the right. A warm surface current (Gulf Stream) flows north along the top. Above the sea surface, arrows show evaporation leaving saltier water and heat released to the air, and an arrow brings meltwater and river water into the far north. On the right, cold, salty, dense water sinks. A cold deep current flows back south along the bottom. On the left, an arrow shows the water rising again in other oceans.",
+          "caption": "The North Atlantic part of the ocean conveyor belt (schematic)."
+        },
+        {
+          "type": "text",
+          "text": "Rivers and melting ice, including Greenland's, add fresh, low-density water. If the surface freshens enough, less water sinks and the conveyor slows, carrying less heat north; climate models project it will weaken this century."
+        },
+        {
+          "type": "check",
+          "id": "check-outflow-sinks",
+          "prompt": "An invented enclosed sea in a hot, dry region loses more water by evaporation than its rivers bring in. Where its outflow meets the open ocean: $\\begin{array}{lcc} & \\text{Outflow} & \\text{Ocean water} \\\\ \\hline \\text{Temperature (°C)} & 14 & 9 \\\\ \\text{Salinity (g kg}^{-1}) & 38 & 35 \\end{array}$ The warmer outflow sinks beneath the ocean water. Which explains this?",
+          "hint": "List what each column does to density, and decide which effect must win.",
+          "options": [
+            {
+              "text": "its extra salt makes it denser",
+              "correct": true
+            },
+            {
+              "text": "warm water is denser than cold water",
+              "correct": false
+            },
+            {
+              "text": "river inflow has made it heavier",
+              "correct": false
+            }
+          ],
+          "explain": "Warmth makes the outflow less dense, so something must outweigh it: evaporation has left it $38 - 35 = 3$ g per kg saltier, enough to make it denser overall. Warm water is less dense than cold, and river water is fresh.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its extra salt makes it denser"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: can the ocean sink keep up?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For: it costs nothing, it has grown with emissions, and the deep ocean holds far more carbon than the air."
+        },
+        {
+          "type": "text",
+          "text": "Against: every tonne absorbed acidifies the water, uptake slows as carbonate ions run low and the water warms and stratifies, and stronger winds can bring up carbon-rich deep water."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the time scale (mixing to depth takes centuries; emissions arrive within years), how fast emissions rise and the ocean warms, and the region."
+        },
+        {
+          "type": "text",
+          "text": "A technocentric view might enlarge the sink by adding iron to iron-poor seas to make plankton bloom. An ecocentric view would cut emissions instead, since marine life pays for every tonne absorbed. An anthropocentric view weighs fisheries and jobs against the cost of cuts."
+        },
+        {
+          "type": "text",
+          "text": "Law lens. In 2008 the parties to the London Convention and London Protocol, the treaties on dumping at sea, agreed to allow ocean fertilization only for legitimate scientific research."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-ocean-sink",
+          "question": "To what extent does the evidence show that the ocean carbon sink is approaching saturation? [9]",
+          "steps": [
+            "Plan. Definitions: carbon sink; saturation (each extra tonne is taken up less readily). Claim: global uptake kept pace with emissions (31%, 1994–2007). Counterclaim: the Southern Ocean sink weakened (1981–2004). Judgement: not yet globally, as that weakening reversed by 2012, but it depends on emission rates, warming and stratification.",
+            "Claim (with example). A sink nearing saturation would take a falling share of emissions. Repeat ocean surveys show no such fall yet: Gruber and colleagues (2019) found the ocean gained about 34 billion tonnes of carbon from human emissions between 1994 and 2007, around 31% of all emissions then. Uptake rose in step with atmospheric $\\ce{CO2}$, as expected for a sink that is not full.",
+            "Counterclaim (with example). Le Quéré and colleagues (2007) estimated that the Southern Ocean sink weakened from 1981 to 2004, compared with the rise expected from atmospheric $\\ce{CO2}$. They linked it to stronger winds driven by human activity, which increased upwelling of carbon-rich deep water that released $\\ce{CO2}$. The chemistry also points that way: as carbonate ions run low, each extra tonne dissolves less readily, and warmer, more stratified water absorbs less."
+          ],
+          "answer": "Conclusion (judgement). The evidence does not yet show the sink approaching saturation globally. Uptake kept pace with emissions from 1994 to 2007, and the Southern Ocean weakening stopped around 2002 and had regained its expected strength by 2012, so it tracked changing winds rather than a full sink. Whether saturation comes depends on how fast emissions rise, how much the ocean warms and stratifies, and the time scale, since mixing to depth takes centuries. Boosting the sink with iron is restricted under the London Protocol, so cutting emissions remains essential.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: not yet globally; uptake kept pace 1994–2007 and the Southern Ocean weakening reversed by 2012; depends on emission rate, warming, stratification and time scale; fertilization restricted by the London Protocol, so cut emissions",
+            "requires": [
+              "Conclusion",
+              "not yet",
+              "depends on",
+              "stratifies",
+              "time scale",
+              "London Protocol",
+              "cutting emissions"
+            ],
+            "forbids": [
+              "has saturated",
+              "will never saturate",
+              "absorbs all"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge, terminology, dated examples with figures, balanced claim and counterclaim, an HL law lens, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-iron-counterclaim",
+          "prompt": "An invented company plans to spread iron over a patch of the Southern Ocean, where lack of iron limits plankton, so that a bloom draws down carbon dioxide. Which statement is a counterclaim?",
+          "hint": "Follow the carbon: where must it end up for the plan to work?",
+          "options": [
+            {
+              "text": "grazers eat most new plankton and respire it near the surface",
+              "correct": true
+            },
+            {
+              "text": "the surface water there is rich in nitrate and phosphate",
+              "correct": false
+            },
+            {
+              "text": "cold water there sinks and carries carbon to the deep ocean",
+              "correct": false
+            },
+            {
+              "text": "phytoplankton take up dissolved CO₂ in photosynthesis",
+              "correct": false
+            }
+          ],
+          "explain": "The plan works only if the new plankton's carbon sinks to the deep ocean; respired near the surface, it returns to dissolved $\\ce{CO2}$ that can reach the air. The other three support the plan.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grazers eat most new plankton and respire it near the surface"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hydrogen bonds between polar water molecules cause cohesion (water to water) and adhesion (water to other substances). Water is also a solvent, transparent and slow to change temperature (high specific heat capacity); fresh water is densest at about 4 °C, and ice is less dense, so it floats; cold water holds more dissolved gas."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ocean carbon: short term as dissolved $\\ce{CO2}$ (causes acidification); long term as biomass that sinks into seabed carbonates and part-decomposed organic matter, which over millions of years can become limestone or fossil fuels. The sink may saturate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stratification: layers of different density that resist mixing, usually warm over cold, with the thermocline between (where temperature falls fastest with depth). In summer the surface layer has more light and oxygen, the deep layer more nutrients."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Warming and fresher surface water from melting ice strengthen ocean stratification, most in the top 200 m: fewer nutrients reach the surface, less oxygen reaches the deep, and less $\\ce{CO2}$ is carried down."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Upwelling: where wind moves surface water away, cold, nutrient-rich deep water rises and productivity increases. Many deep temperate lakes mix fully in spring and autumn, when surface and deep water reach the same temperature."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Thermohaline circulation: warm Gulf Stream water gets saltier by evaporation, cools, sinks in the North Atlantic and returns south at depth, carrying heat. Fresh water from rivers and melting ice lowers density and slows sinking."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming a property without its effect. The May 2025 Paper 2 mark scheme did not credit cohesion, adhesion or hydrogen bonds alone: link each to an effect on life.",
+    "Saying a lake freezes from the bottom because cold water sinks. Below about 4 °C, colder fresh water is less dense, so it stays on top and ice forms there.",
+    "Saying the ocean locks carbon dioxide away for good. Dissolved $\\ce{CO2}$ can return to the air when deep water upwells or the surface warms; only buried sediments hold carbon for millions of years."
+  ],
+  "examTips": [
+    "\"Distinguish\": contrast point by point, short term (dissolved $\\ce{CO2}$, acidification) against long term (biomass, sediments, fossil fuels).",
+    "Specific heat capacity: give cause and effect. The May 2026 Paper 2 mark scheme credited hydrogen bonds taking much energy to break, so temperature changes slowly and body temperatures stay steady.",
+    "Profiles and trends: quote values with units at two or more points and say where change is steepest. November 2025 Paper 1 mark schemes refused \"positive correlation\" alone."
+  ],
+  "readingMinutes": 30
+}

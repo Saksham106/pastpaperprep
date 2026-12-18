@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "1.3.2",
+  "slug": "sustainability-indicators-footprints-and-biocapacity",
+  "title": "Sustainability indicators, footprints and biocapacity",
+  "level": "SL",
+  "topic": 1,
+  "summary": "You can't judge [[sustainability|sustainability]] by feel: you measure it with [[sustainability-indicator|indicators]] such as a wildlife index, a pollution level or a footprint. The key test compares a population's [[ecological-footprint|ecological footprint]] with the [[biocapacity|biocapacity]] available to it: a footprint bigger than the biocapacity means the population is living unsustainably. Volunteers doing [[citizen-science|citizen science]] collect much of the data behind these measures.",
+  "goals": [
+    {
+      "text": "Use a named indicator, such as the Living Planet Index, and calculate percentage changes in indicator data.",
+      "bullets": [
+        "1.3.12"
+      ]
+    },
+    {
+      "text": "State what ecological, carbon and [[water-footprint|water footprints]] measure, with their units, and compare footprint data on a graph.",
+      "bullets": [
+        "1.3.13",
+        "1.3.14"
+      ]
+    },
+    {
+      "text": "Compare a population's footprint with its biocapacity, in total or per person, to judge whether it is sustainable.",
+      "bullets": [
+        "1.3.13",
+        "1.3.15"
+      ]
+    },
+    {
+      "text": "Explain how volunteers' data help monitor resource use, both locally and in global research.",
+      "bullets": [
+        "1.3.16"
+      ]
+    },
+    {
+      "text": "Evaluate whether governments or individuals can do more to shrink a country's footprint.",
+      "bullets": [
+        "1.3.13",
+        "1.3.14"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "ecological footprint vs biocapacity",
+    "ecological deficit and reserve",
+    "carbon footprint CO2 equivalent",
+    "water footprint",
+    "citizen science ESS",
+    "sustainability indicators examples"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shrine-pillar",
+      "prompt": "A reservoir for a new hydroelectric dam would flood an invented valley, including a shrine where the villagers have held festivals for centuries. Which pillar of sustainability does losing the shrine and its festivals harm most directly?",
+      "hint": "Ask what the shrine gives the community, rather than what the reservoir gives the country.",
+      "options": [
+        {
+          "text": "social",
+          "correct": true
+        },
+        {
+          "text": "economic",
+          "correct": false
+        },
+        {
+          "text": "environmental",
+          "correct": false
+        }
+      ],
+      "explain": "The social pillar includes the survival of a community's culture, beliefs and spiritual practices. The dam's electricity is an economic gain; the flooded land is an environmental cost, but the shrine is a cultural loss. Revise it in {{lesson:1.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "social"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-coastal-plan",
+      "prompt": "Which plan for an invented coastal town best fits the idea of sustainable development?",
+      "hint": "Test each plan against today's needs and the needs of later residents.",
+      "options": [
+        {
+          "text": "A wind farm whose jobs go to local people and whose income funds the school",
+          "correct": true
+        },
+        {
+          "text": "A coal export port expected to double local incomes for twenty years",
+          "correct": false
+        },
+        {
+          "text": "A strict reserve closing the harbour where the town's fishers land their catch",
+          "correct": false
+        },
+        {
+          "text": "A large resort taking all its water from the town's only freshwater spring",
+          "correct": false
+        }
+      ],
+      "explain": "The wind farm meets present needs (jobs, schooling) without using up what future residents will need. The port's gains end after twenty years and add to climate change, the reserve ignores the fishers' needs, and the resort drains the spring everyone depends on. Revise it in {{lesson:1.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "A wind farm whose jobs go to local people and whose income funds the school"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "indicators",
+      "heading": "Sustainability indicators and the Living Planet Index",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A council says its river is \"healthier than ever\". How would you test that? You need a number you can measure the same way every year, such as dissolved oxygen or the count of a sensitive insect."
+        },
+        {
+          "type": "definition",
+          "term": "sustainability indicator",
+          "statement": "A quantitative measure, repeated over time, that shows whether a system is moving towards or away from sustainability, such as a biodiversity index, a pollution level, a population growth rate, a climate measure or a carbon or material footprint.",
+          "plain": "A number you track to see whether things are getting more or less sustainable."
+        },
+        {
+          "type": "text",
+          "text": "Indicators work at every scale. Locally, a reserve counts one bird species. Nationally, a country tracks its ecological footprint. Globally, scientists track the atmospheric $\\ce{CO2}$ concentration or the average trend of the world's wildlife."
+        },
+        {
+          "type": "text",
+          "text": "An indicator only means something as a change, so you need percentage change. Use percentage of a total when you want one part's share."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\dfrac{\\text{new value} - \\text{old value}}{\\text{old value}} \\times 100 \\qquad \\text{percentage of total} = \\dfrac{\\text{part}}{\\text{total}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "A named indicator: the Living Planet Index (LPI). The Zoological Society of London runs it with WWF. It combines thousands of monitored populations of mammals, birds, reptiles, amphibians and fish into one average trend since 1970."
+        },
+        {
+          "type": "example",
+          "id": "ex-lpi-outline",
+          "question": "Outline how the Living Planet Index is used to assess sustainability. [3]",
+          "steps": [
+            "Three marks: say what the index measures, give its result with a figure, then say what that result shows about sustainability."
+          ],
+          "answer": "The Living Planet Index combines population trends of thousands of monitored vertebrate species into one average, compared with 1970. Its 2024 report found an average decline of 73% between 1970 and 2020. Wildlife populations shrinking faster than they recover show that biodiversity, part of Earth's natural capital, is being used unsustainably, and each new report shows whether that trend is being reversed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "combines monitored vertebrate population trends into one average since 1970; 73% average decline 1970-2020; shows biodiversity lost faster than it recovers, so unsustainable; repeated reports track change",
+            "requires": [
+              "monitored",
+              "1970",
+              "73%",
+              [
+                "faster than they recover",
+                "faster than it recovers"
+              ],
+              "unsustainably",
+              [
+                "each new report",
+                "repeated"
+              ]
+            ],
+            "forbids": [
+              "73% of species"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that the LPI shows \"73% of species have died out\". It is an average fall in the size of monitored populations, not a count of extinctions."
+        },
+        {
+          "type": "check",
+          "id": "check-curlew-change",
+          "prompt": "An invented upland reserve uses its number of breeding curlew pairs as an indicator: $\\begin{array}{lccc} \\text{Year} & 2004 & 2014 & 2024 \\\\ \\hline \\text{Breeding pairs} & 236 & 171 & 127 \\end{array}$ Calculate the percentage change from 2004 to 2024, to 1 decimal place, with its sign.",
+          "hint": "Use the percentage-change formula with the right years as old and new.",
+          "answer": {
+            "value": -46.2,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{127 - 236}{236} \\times 100 \\approx -46.2\\%$. Dividing by the new value, $127$, gives $-85.8\\%$; starting from 2014 gives $-25.7\\%$. A fall of almost half suggests the moorland is not being managed sustainably for curlews.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(127-236)/236*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "footprints",
+      "heading": "Ecological, carbon and water footprints",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An online footprint calculator asks what you eat, how you travel, how your home is heated and what you buy. It turns your answers into one number: the area of the planet your lifestyle needs."
+        },
+        {
+          "type": "definition",
+          "term": "ecological footprint",
+          "statement": "The area of biologically productive land and water needed to provide, sustainably, all the resources a population consumes at its current rate and to absorb all the wastes it produces at its current rate. It is given in global hectares (gha), as a total or per person.",
+          "plain": "How much of the planet your way of life takes up."
+        },
+        {
+          "type": "text",
+          "text": "A global hectare is a hectare of world-average productivity, so cropland, grazing land, forest, fishing grounds and built-up land can be added fairly. The largest part for most rich countries is the forest area needed to absorb the $\\ce{CO2}$ from burning fossil fuels."
+        },
+        {
+          "type": "text",
+          "text": "Two narrower footprints focus on one pressure each. You don't need to know how they are calculated."
+        },
+        {
+          "type": "definition",
+          "term": "carbon footprint",
+          "statement": "The total amount of greenhouse gases released by the activities of a person, organisation, product or population over a stated time, in tonnes of carbon dioxide equivalent.",
+          "plain": "All the warming gases your activities release, added up."
+        },
+        {
+          "type": "text",
+          "text": "[[carbon-dioxide-equivalent|Carbon dioxide equivalent]] ($\\ce{CO2}$e) lets different [[greenhouse-gas|greenhouse gases]] be added: each gas is converted to the mass of $\\ce{CO2}$ that would cause the same warming. A [[water-footprint|water footprint]] is the volume of freshwater used, directly and to make the goods consumed, in cubic metres per year. Per kilogram, beef has a water footprint many times that of cereals."
+        },
+        {
+          "type": "text",
+          "text": "Comparing footprints. A bar chart compares people, products or countries; a line graph shows a change over time. Put every bar on the same unit and basis (per person or total)."
+        },
+        {
+          "type": "example",
+          "id": "ex-household-carbon",
+          "question": "An invented household's year, with emission factors in kg $\\ce{CO2}$e: $\\begin{array}{lcc} \\text{Activity} & \\text{Amount} & \\text{Factor} \\\\ \\hline \\text{Electricity} & 3600 \\text{ kWh} & 0.21 \\text{ per kWh} \\\\ \\text{Gas heating} & 9500 \\text{ kWh} & 0.18 \\text{ per kWh} \\\\ \\text{Car} & 11\\,000 \\text{ km} & 0.16 \\text{ per km} \\\\ \\text{Flights} & - & 1900 \\text{ in total} \\end{array}$ Calculate the household's carbon footprint in tonnes of $\\ce{CO2}$e, to 1 decimal place. [2]",
+          "steps": [
+            "Multiply each amount by its factor: electricity $3600 \\times 0.21 = 756$ kg, gas $9500 \\times 0.18 = 1710$ kg, car $11\\,000 \\times 0.16 = 1760$ kg.",
+            "Add the flights: $756 + 1710 + 1760 + 1900 = 6126$ kg.",
+            "Convert to tonnes: $6126 \\div 1000 = 6.126$, so about $6.1$ tonnes $\\ce{CO2}$e.",
+            "The largest source is flights: $\\frac{1900}{6126} \\times 100 \\approx 31.0\\%$ of the total. That tells the household where a change would cut most."
+          ],
+          "answer": "$\\text{footprint} \\approx 6.1 \\text{ tonnes}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(3600*0.21+9500*0.18+11000*0.16+1900)/1000",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-earths-result",
+          "prompt": "A student's footprint calculator says: \"If everyone lived like you, we would need 2.4 Earths.\" What does this result show?",
+          "hint": "Recall what an ecological footprint measures, and compare it with what one Earth provides.",
+          "options": [
+            {
+              "text": "If everyone copied this lifestyle, it would need over twice Earth's biocapacity",
+              "correct": true
+            },
+            {
+              "text": "This person emits over twice the world's average carbon footprint",
+              "correct": false
+            },
+            {
+              "text": "Earth could support over twice as many people living like this",
+              "correct": false
+            },
+            {
+              "text": "This person uses over twice their fair share of freshwater",
+              "correct": false
+            }
+          ],
+          "explain": "The result is an ecological footprint, an area: this lifestyle, copied by everyone, needs 2.4 times what Earth's land and sea can renew. It is not a carbon or water footprint, and it means Earth could support fewer such people, not more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "If everyone copied this lifestyle, it would need over twice Earth's biocapacity"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Judging the ecological footprint as a measure. Strengths: one number anyone can grasp, calculated the same way for every country, so places and years can be compared and overshoot spotted; it counts what a population consumes wherever it was produced. Limits: it only counts pressures that can be turned into an area of productive land. Fossil fuels count through the forest needed to absorb their $\\ce{CO2}$, but toxic pollutants, freshwater use, minerals and the state of biodiversity have no area, so they are left out. It is also a national average that hides who consumes most, and it rests on estimated yields."
+        },
+        {
+          "type": "check",
+          "id": "check-footprint-blind-spot",
+          "prompt": "An invented country recalculates its ecological footprint after a year of four changes. Which change would NOT show up in the new footprint?",
+          "hint": "For each change, ask whether it can be turned into an area of productive land or sea.",
+          "options": [
+            {
+              "text": "Mercury from new gold mines poisoning its rivers",
+              "correct": true
+            },
+            {
+              "text": "A rise in the beef it imports from abroad",
+              "correct": false
+            },
+            {
+              "text": "More coal burned in its power stations",
+              "correct": false
+            },
+            {
+              "text": "More timber cut to make its own furniture",
+              "correct": false
+            }
+          ],
+          "explain": "Mercury pollution has no area equivalent, so the footprint misses it: a real limit of the measure, and why other indicators are needed too. Imported beef counts because the footprint measures consumption wherever it was produced (the grazing land abroad). Coal counts through the forest area needed to absorb its $\\ce{CO2}$, and timber as forest land.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Mercury from new gold mines poisoning its rivers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biocapacity",
+      "heading": "Biocapacity: is the footprint too big?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A footprint alone says little. Four gha per person is fine in a country rich in forest and farmland, and unsustainable on a crowded island. You need to compare it with what the land and sea can supply."
+        },
+        {
+          "type": "definition",
+          "term": "biocapacity",
+          "statement": "The capacity of a biologically productive area to keep supplying renewable resources and to absorb the wastes from their use, in global hectares. A population whose ecological footprint exceeds the biocapacity available to it is living unsustainably.",
+          "plain": "How much the land and sea can renew each year."
+        },
+        {
+          "type": "text",
+          "text": "Footprint bigger than biocapacity: an ecological deficit, also called overshoot. The population uses resources faster than they regrow, or makes wastes faster than they are absorbed. Footprint smaller: an ecological reserve."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ecological deficit} = \\text{EF} - \\text{BC} \\qquad \\text{times biocapacity used} = \\dfrac{\\text{EF}}{\\text{BC}} \\qquad \\text{per person} = \\dfrac{\\text{total}}{\\text{population}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Here EF is the ecological footprint and BC the biocapacity, both total or both per person. Biocapacity per person falls when population grows on the same land, or when land is degraded. Better yields from irrigation or fertiliser can raise it."
+        },
+        {
+          "type": "example",
+          "id": "ex-corvania-deficit",
+          "question": "In 2020 an invented country had 12.5 million people, a total ecological footprint of 41.25 million gha and a total biocapacity of 23.75 million gha. Calculate its ecological deficit per person, to 1 decimal place. [2]",
+          "steps": [
+            "Put both on a per-person basis: footprint $41.25 \\div 12.5 = 3.3$ gha, biocapacity $23.75 \\div 12.5 = 1.9$ gha.",
+            "Subtract: $3.3 - 1.9 = 1.4$ gha per person.",
+            "Check with totals: $(41.25 - 23.75) \\div 12.5 = 1.4$.",
+            "Judge it: $\\frac{41.25}{23.75} \\approx 1.7$, so the country uses about 1.7 times its own biocapacity. It is unsustainable unless it imports resources or sends its wastes elsewhere."
+          ],
+          "answer": "$\\text{deficit} \\approx 1.4 \\text{ gha per person}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(41.25-23.75)/12.5",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-people-supported",
+          "prompt": "An invented country has a total biocapacity of 54.6 million gha. Its 15.6 million people have an ecological footprint of 4.2 gha per person. How many people could its biocapacity support at this footprint per person without a deficit? Give your answer in millions, to 3 significant figures.",
+          "hint": "Each person needs a fixed area; ask how many of those areas fit into the total.",
+          "options": [
+            {
+              "text": "$\\text{people} \\approx 13.0 \\text{ million}$",
+              "correct": true
+            },
+            {
+              "text": "$\\text{people} \\approx 229 \\text{ million}$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{people} \\approx 3.50 \\text{ million}$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{people} \\approx 0.0769 \\text{ million}$",
+              "correct": false
+            }
+          ],
+          "explain": "$54.6 \\div 4.2 = 13.0$ million people, fewer than the 15.6 million who live there, so the country is in deficit. $54.6 \\div 15.6 = 3.50$ is the biocapacity per person in gha, not a number of people; $229$ comes from multiplying.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "54.6/4.2",
+            "sf": 3
+          }
+        },
+        {
+          "type": "figure",
+          "id": "1-3-2-footprint-biocapacity",
+          "alt": "Line graph for an invented country, 1970 to 2020. The x-axis is the year; the y-axis is global hectares per person, from 0 to 5. Biocapacity per person falls: 4.8 in 1970, 4.1 in 1980, 3.5 in 1990, 3.0 in 2000, 2.6 in 2010 and 2.3 in 2020. Ecological footprint per person rises to a peak in 2010, then dips slightly: 2.2 in 1970, 2.6 in 1980, 3.0 in 1990, 3.4 in 2000, 3.6 in 2010 and 3.5 in 2020. The two lines cross in about 1996. A dotted vertical line marks the crossing. The shaded area before it is labelled ecological reserve; the unshaded area after it is labelled ecological deficit.",
+          "caption": "Invented data: footprint and biocapacity per person for one country."
+        },
+        {
+          "type": "example",
+          "id": "ex-graph-describe",
+          "question": "Using the figure, describe the changes in biocapacity and ecological footprint per person from 1970 to 2020, and outline what they show about the country's sustainability. [4]",
+          "steps": [
+            "Describe each line with values and units: start, end, and any peak.",
+            "Then say where the lines cross and what the gap means. A likely reason (not asked for here): population growth shared the same land among more people, while each person consumed more."
+          ],
+          "answer": "Biocapacity per person fell steadily, from 4.8 gha in 1970 to 2.3 gha in 2020, less than half its starting value. The ecological footprint per person rose from 2.2 gha in 1970 to a peak of 3.6 gha in 2010, then dipped slightly to 3.5 gha in 2020. The lines crossed in about 1996, so the country moved from an ecological reserve to an ecological deficit. Since then each person has used more productive area than the country's own land and water can supply, which is unsustainable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "BC per person 4.8 to 2.3 gha; EF per person 2.2 to peak 3.6 (2010), 3.5 in 2020; crossed about 1996, reserve to deficit; unsustainable",
+            "requires": [
+              "4.8",
+              "2.3",
+              "2.2",
+              "3.6",
+              "1996",
+              "ecological deficit",
+              "unsustainable"
+            ],
+            "forbids": [
+              "footprint fell steadily"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-1990-reserve",
+          "prompt": "Use the figure. In 1990 the invented country had 6.4 million people. Calculate its total ecological reserve in 1990, in million gha, to 1 decimal place.",
+          "hint": "Read both lines at 1990, find the gap per person, then scale it up to the population.",
+          "answer": {
+            "value": 3.2,
+            "tolerance": 0
+          },
+          "explain": "In 1990 biocapacity was 3.5 gha and the footprint 3.0 gha per person, a reserve of $0.5$ gha each. $0.5 \\times 6.4 = 3.2$ million gha. Multiplying the biocapacity alone by the population gives $22.4$, the total biocapacity, not the reserve.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(3.5-3.0)*6.4",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-deficit-persist",
+          "question": "Explain how a country can keep an ecological footprint larger than its biocapacity for many years, and why this is still unsustainable. [7]",
+          "steps": [
+            "Seven points: what a deficit means, three ways it is covered, then three reasons it can't last."
+          ],
+          "answer": "An ecological deficit means the population needs more productive area than its own land and water provide. It can import food, timber and other goods, using biocapacity in other countries. Its carbon dioxide and other wastes can be absorbed by oceans and forests elsewhere or build up in the atmosphere. It can also harvest fish, timber or groundwater faster than they renew, living on its natural capital instead of its natural income. This is unsustainable because running down stocks shrinks the natural income left for future generations. Imports depend on other countries keeping a reserve, which fails once the whole world overshoots Earth's biocapacity. Wastes that build up, such as greenhouse gases, damage ecosystems and can lower biocapacity further, widening the deficit.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "deficit = more area needed than available; covered by imports (others' biocapacity), wastes absorbed elsewhere or accumulating, harvesting stocks beyond natural income; unsustainable: stocks fall for future generations, imports need others' reserves, wastes lower biocapacity",
+            "requires": [
+              "ecological deficit",
+              "import",
+              [
+                "absorbed",
+                "build up"
+              ],
+              "natural income",
+              "future generations",
+              "reserve",
+              "lower biocapacity"
+            ],
+            "forbids": [
+              "footprint is the amount of waste"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "citizen-science",
+      "heading": "Citizen science: volunteers as monitors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No agency can afford staff in every garden, pond and park. Volunteers can be there."
+        },
+        {
+          "type": "definition",
+          "term": "citizen science",
+          "statement": "Scientific research in which members of the public, usually volunteers, collect or analyse data, often following methods set by professional scientists.",
+          "plain": "Ordinary people doing real data collection for science."
+        },
+        {
+          "type": "text",
+          "text": "Local use. The RSPB's Big Garden Birdwatch, run in the UK since 1979, asks people to count garden birds for one hour. The counts show which local species are declining, which guides conservation in towns."
+        },
+        {
+          "type": "text",
+          "text": "Global use. Records from the Christmas Bird Count, run in North America since 1900, have been pooled to show many birds' winter ranges moving north as winters warm. Local data become evidence for climate change research."
+        },
+        {
+          "type": "text",
+          "text": "Strengths: many sites, long runs of data, low cost, local knowledge, and volunteers who learn to care. Limitations: identification errors, uneven effort, and sites chosen for convenience rather than at random. Standard methods and expert checks reduce these."
+        },
+        {
+          "type": "check",
+          "id": "check-goldfinch-effort",
+          "prompt": "A citizen-science garden count in an invented city: $\\begin{array}{lcc} \\text{Year} & 2015 & 2025 \\\\ \\hline \\text{Gardens taking part} & 1200 & 2000 \\\\ \\text{Goldfinches counted} & 5400 & 7200 \\end{array}$ Calculate the percentage change in the mean number of goldfinches counted per garden, to 1 decimal place, with its sign.",
+          "hint": "Allow for the change in effort before you calculate the percentage change.",
+          "answer": {
+            "value": -20,
+            "tolerance": 0
+          },
+          "explain": "Mean per garden: $5400 \\div 1200 = 4.5$ and $7200 \\div 2000 = 3.6$. $\\frac{3.6 - 4.5}{4.5} \\times 100 = -20.0\\%$. Using the raw totals gives $+33.3\\%$, a rise that only reflects more volunteers.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((7200/2000)-(5400/1200))/(5400/1200)*100",
+            "dp": 1,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: governments or individuals?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For governments: they set the systems everyone uses, such as power grids, building rules, public transport and taxes. One decision changes the footprint of millions, including people who never think about it."
+        },
+        {
+          "type": "text",
+          "text": "For individuals: much of a footprint is consumption, such as food, travel and goods. Laws rarely dictate diets, and a policy lasts only while voters support it."
+        },
+        {
+          "type": "text",
+          "text": "It depends on which part of the footprint is targeted, the time frame (a grid takes decades to rebuild; a diet can change in a week), enforcement, and the values of voters."
+        },
+        {
+          "type": "text",
+          "text": "A more [[technocentric|technocentric]] view expects governments and firms to cut footprints through technology, such as clean power, with little change in lifestyle. A more [[anthropocentric|anthropocentric]] view favours regulation, taxes and public involvement. A more [[ecocentric|ecocentric]] view asks individuals and communities to consume less. Most people mix these [[environmental-value-system|environmental value systems]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-gov-individual",
+          "question": "To what extent do governments, rather than individuals, have the greater power to reduce a country's ecological footprint? [9]",
+          "steps": [
+            "Plan. Definitions: ecological and carbon footprints; government versus individual action. Claim: governments change whole systems at once (UK coal phase-out, 2012–2024). Counterclaim: diet and buying are personal choices (UK meat eating fell about 17%, 2008–2019). Judgement: governments for energy, individuals for consumption, because it depends on which part of the footprint.",
+            "Claim (with example). Governments control the systems every household depends on. In 2012 coal generated about 40% of the UK's electricity. After a 2015 government announcement that coal plants would close, coal power fell to zero: the last plant, Ratcliffe-on-Soar, closed on 30 September 2024, making the UK the first G7 country to end coal power. Every household's carbon footprint fell, whatever its members chose.",
+            "Counterclaim (with example). Much of a footprint comes from what people eat and buy, which laws rarely dictate. Between 2008 and 2019, average meat eating in the UK fell from about 104 g to 86 g per person per day, roughly 17%, with no law requiring it. Meat needs far more land and water per kilogram than plant foods, so these choices shrank ecological and water footprints. Policies also survive only with voters' support."
+          ],
+          "answer": "Conclusion (judgement). Governments have the greater power over the largest, infrastructure-based parts of a footprint, such as energy, and act at a scale no individual can. Individuals have more power over diet and consumption, and their values decide which policies last. So it depends on which part of the footprint is targeted and on the time frame; the biggest cuts come when both act together.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "governments have greater power over infrastructure parts such as energy (UK coal); individuals over diet and consumption (UK meat); depends on which part of the footprint and the time frame",
+            "requires": [
+              "Conclusion",
+              "greater power",
+              "depends on",
+              "which part of the footprint",
+              "time frame"
+            ],
+            "forbids": [
+              "individuals have no power"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, correct terminology, specific dated examples, a balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-congestion-counterclaim",
+          "prompt": "An invented city brought in a congestion charge for cars in 2021. A report judges: \"The charge, not residents' own choices, cut the city's transport carbon footprint.\" Which statement is a counterclaim to this judgement?",
+          "hint": "A counterclaim weakens the judgement; ask which evidence points to a cause other than the charge.",
+          "options": [
+            {
+              "text": "Car trips had fallen by a fifth in the two years before the charge began",
+              "correct": true
+            },
+            {
+              "text": "Traffic fell sharply in the month the charge began and stayed lower",
+              "correct": false
+            },
+            {
+              "text": "Income from the charge paid for new bus routes into the centre",
+              "correct": false
+            },
+            {
+              "text": "Residents who now drive less are spending less money on fuel",
+              "correct": false
+            }
+          ],
+          "explain": "If car use was already falling before the charge, residents' own choices were cutting the footprint, which weakens the judgement. Traffic falling as the charge began, and buses funded by it, support the judgement. Lower fuel spending is a result of driving less, not evidence about its cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Car trips had fallen by a fifth in the two years before the charge began"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{percentage change} = \\dfrac{\\text{new value} - \\text{old value}}{\\text{old value}} \\times 100 \\qquad \\text{percentage of total} = \\dfrac{\\text{part}}{\\text{total}} \\times 100",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{ecological deficit} = \\text{EF} - \\text{BC} \\qquad \\text{times biocapacity used} = \\dfrac{\\text{EF}}{\\text{BC}} \\qquad \\text{per person} = \\dfrac{\\text{total}}{\\text{population}}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ecological footprint (EF) greater than biocapacity (BC): ecological deficit, unsustainable. EF smaller than BC: ecological reserve. Compare both as totals or both per person."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Units: ecological footprint and biocapacity in global hectares (gha); carbon footprint in tonnes of $\\ce{CO2}$ equivalent; water footprint in cubic metres per year."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: EF and BC per person against time. Label both axes (year; gha per person), both lines, where they cross, and the reserve and deficit periods."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Citizen science: volunteers collect data at many sites over long periods; useful locally and in global research such as climate change, but needs standard methods, checked identifications and allowance for effort."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing an ecological footprint in tonnes, or as \"the waste a population makes\". It is an area of productive land and water, in global hectares; only carbon footprints are in tonnes of $\\ce{CO2}$e.",
+    "Comparing a total footprint with biocapacity per person, or the reverse. Divide totals by the population first, so both are on the same basis.",
+    "Giving a negative number when asked for the difference between footprint and biocapacity. The November 2025 Paper 1 mark scheme refused negative answers: subtract the smaller from the larger and say which is bigger.",
+    "Comparing raw citizen-science totals across years when the number of volunteers changed. Divide by the effort (gardens, hours or observers) first.",
+    "Taking a fall in biocapacity per person as proof the land is degraded. It also falls when the same land is shared among more people, so say which cause the data support."
+  ],
+  "examTips": [
+    "\"Calculate\" from a footprint graph: read both lines at the same year, show the subtraction, and give the unit (gha per person) even when the mark scheme doesn't require it.",
+    "\"Explain\" how a change affects a footprint: the May 2024 Paper 2 mark schemes credited a point only when it said how the ecological footprint changed, so name the direction (raises or lowers the EF) every time.",
+    "\"Suggest\" advantages of citizen science: tie each one to the case, such as many sites across a city, years of records or local knowledge, not a general \"more data\"."
+  ],
+  "readingMinutes": 29
+}

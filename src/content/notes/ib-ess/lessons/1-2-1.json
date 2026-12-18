@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "1.2.1",
+  "slug": "systems-storages-flows-and-models",
+  "title": "Systems, storages, flows and models",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A [[system|system]] is a set of parts that interact and work together as a whole. You describe it by its [[storage|storages]] (boxes) and [[flow|flows]] (arrows), and every flow either moves energy or matter (a [[transfer|transfer]]) or changes it (a [[transformation|transformation]]). [[model|Models]] simplify systems so you can predict change, but each simplification costs some accuracy.",
+  "goals": [
+    {
+      "text": "Describe an ecosystem or a society as a [[system|system]] of storages and flows, and draw it as a systems diagram.",
+      "bullets": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.3"
+      ]
+    },
+    {
+      "text": "Sort flows into transfers and transformations, and decide whether a system is open or closed.",
+      "bullets": [
+        "1.2.4",
+        "1.2.5"
+      ]
+    },
+    {
+      "text": "Describe the Earth as one system of spheres, from the [[biosphere|biosphere]] to the anthroposphere, outline the [[gaia-hypothesis|Gaia hypothesis]], and apply systems thinking at every scale.",
+      "bullets": [
+        "1.2.6",
+        "1.2.7"
+      ]
+    },
+    {
+      "text": "Explain what models are for, why simplifying them costs accuracy, and judge how far a model can be trusted.",
+      "bullets": [
+        "1.2.13",
+        "1.2.14"
+      ]
+    }
+  ],
+  "prerequisites": [],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "systems diagram storages and flows",
+    "transfer vs transformation",
+    "open and closed systems",
+    "Gaia hypothesis",
+    "Biosphere 2",
+    "limitations of environmental models"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-window-droplets",
+      "prompt": "On a cold morning, water vapour in a room forms tiny droplets on the window. What change of state is this?",
+      "hint": "Decide which state the vapour is in, and which state the droplets are in.",
+      "options": [
+        {
+          "text": "gas to liquid",
+          "correct": true
+        },
+        {
+          "text": "liquid to gas",
+          "correct": false
+        },
+        {
+          "text": "solid to liquid",
+          "correct": false
+        }
+      ],
+      "explain": "Water vapour is a gas; cooled by the glass, it condenses into liquid droplets. Liquid to gas is the reverse change, evaporation.",
+      "verify": {
+        "kind": "choice",
+        "truth": "gas to liquid"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-matter-energy",
+      "prompt": "Which of these is a form of matter rather than a form of energy?",
+      "hint": "Ask which one has mass and takes up space.",
+      "options": [
+        {
+          "text": "smoke from a fire",
+          "correct": true
+        },
+        {
+          "text": "heat from a fire",
+          "correct": false
+        },
+        {
+          "text": "light from a fire",
+          "correct": false
+        },
+        {
+          "text": "sound of a fire",
+          "correct": false
+        }
+      ],
+      "explain": "Smoke is made of particles of soot and gas, so it has mass: it is matter. Heat, light and sound are forms of energy, which have no mass of their own.",
+      "verify": {
+        "kind": "choice",
+        "truth": "smoke from a fire"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "systems",
+      "heading": "Systems, storages and flows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture an invented school vegetable garden. Sunlight and rain arrive, crops grow, weeds go onto the compost heap and compost goes back into the soil. Change one part and the others change too."
+        },
+        {
+          "type": "definition",
+          "term": "system",
+          "statement": "A set of components that interact with or depend on each other, organized so that together they work as a functional whole.",
+          "plain": "Parts that only make full sense together."
+        },
+        {
+          "type": "text",
+          "text": "Every system has [[storage|storages]] and [[flow|flows]]. A storage holds energy or matter: the crops' biomass, the compost, the water and minerals in the soil."
+        },
+        {
+          "type": "definition",
+          "term": "flow",
+          "statement": "A process that moves energy or matter into, out of or between storages. A flow that crosses the system's boundary inwards is an input; one that crosses it outwards is an output.",
+          "plain": "Something happening, not something held."
+        },
+        {
+          "type": "text",
+          "text": "Looking at the whole garden at once is a [[systems-approach|systems approach]]: you follow how the parts affect each other. Studying one part at a time is called reductionist. Only the systems view shows knock-on effects, such as each harvest slowly draining minerals from the soil."
+        },
+        {
+          "type": "text",
+          "text": "The approach works for societies too. A city's food supply has storages (warehouses, shops, home fridges) and flows (deliveries in, waste out). A blocked road in one place soon empties shelves elsewhere."
+        },
+        {
+          "type": "text",
+          "text": "In a systems diagram, draw each storage as a labelled box and each flow as a labelled arrow pointing the way the energy or matter moves. A boundary round the system shows where inputs and outputs cross it. Boxes and arrows can be drawn in proportion to the size of each storage or flow."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-1-garden-system",
+          "alt": "Systems diagram of an invented school vegetable garden inside a dashed system boundary. Three storages: garden plants, crops and weeds (living, green) at the top centre; dead plant matter in the compost heap (non-living, brown) at the lower left; soil water and minerals (non-living, brown) at the lower right. Inputs: sunlight enters the garden plants through photosynthesis, a transformation drawn dashed; rain enters the soil, a transfer. Outputs: heat released by respiration leaves the garden plants, a transformation; transpiration leaves the garden plants as water vapour, a transformation; the harvest leaves the garden plants, a transfer; leaching carries minerals out of the soil, a transfer. Internal flows: weeds and leaves move from the garden plants to the compost heap, a transfer; decomposition turns the compost into soil minerals, a transformation; uptake by roots moves water and minerals from the soil into the garden plants, a transfer. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "An invented school garden as a system. Green: the living storage; brown: non-living storages."
+        },
+        {
+          "type": "example",
+          "id": "ex-snail-tank-diagram",
+          "question": "A student sets up a lab model ecosystem: a glass tank of pond water with pondweed and water snails on gravel, lit by a lamp. The snails eat the pondweed, and dead matter collects on the gravel, where bacteria break it down. Water slowly evaporates, so the student tops it up each week. List the storages, inputs, outputs and internal flows you would draw in a systems diagram, giving the direction of each flow. [4]",
+          "steps": [
+            "Find what holds matter or energy (boxes), then the processes that move it (arrows), then ask which arrows cross the edge of the tank."
+          ],
+          "answer": "Storages: pondweed, snails, dead matter on the gravel, and the water with its dissolved minerals. Inputs: light from the lamp into the pondweed, and top-up water into the tank. Outputs: heat released by respiration, and water vapour lost by evaporation. Internal flows: feeding from pondweed to snails, death from pondweed and snails to dead matter, decomposition from dead matter to dissolved minerals, and uptake of minerals from the water into the pondweed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "storages pondweed, snails, dead matter, water/minerals; inputs light and top-up water; outputs heat and water vapour; internal flows feeding, death, decomposition, uptake, each with direction",
+            "requires": [
+              "Storages",
+              "Inputs",
+              "light from the lamp",
+              "top-up water",
+              "Outputs",
+              "heat",
+              "water vapour",
+              "feeding from pondweed to snails",
+              "decomposition from dead matter",
+              "uptake of minerals"
+            ],
+            "forbids": [
+              "from snails to pondweed",
+              "heat into the pondweed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-garden-burn",
+          "prompt": "Using the garden figure: the school starts burning its weeds and old leaves instead of composting them. Which storage shrinks first?",
+          "hint": "Find the storage whose input arrow is cut, then ask what still flows out of it.",
+          "options": [
+            {
+              "text": "the compost heap",
+              "correct": true
+            },
+            {
+              "text": "the soil minerals",
+              "correct": false
+            },
+            {
+              "text": "the garden plants",
+              "correct": false
+            }
+          ],
+          "explain": "Burning removes the compost heap's only input, while decomposition keeps draining it, so it shrinks first. The soil minerals fall only later, once less compost reaches them, and the garden plants later still: the effect passes along the flows with a delay.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the compost heap"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fen-arrow-widths",
+          "prompt": "Water data for an invented spring-fed fen: $\\begin{array}{lc} \\text{Spring water flowing in} & 120 \\text{ m}^3\\text{ per day} \\\\ \\text{Rain falling on the fen} & 15 \\text{ m}^3\\text{ per day} \\\\ \\text{Evaporation} & 30 \\text{ m}^3\\text{ per day} \\\\ \\text{Stream flowing out} & 105 \\text{ m}^3\\text{ per day} \\\\ \\text{Water held in the fen} & 9000 \\text{ m}^3 \\end{array}$ A student draws its systems diagram with each arrow's width in proportion to its flow. Which drawing of the widest arrow is correct?",
+          "hint": "Size each arrow from the table, then point it the way the water moves.",
+          "options": [
+            {
+              "text": "spring water, pointing into the fen",
+              "correct": true
+            },
+            {
+              "text": "spring water, pointing out of the fen",
+              "correct": false
+            },
+            {
+              "text": "stream outflow, pointing out of the fen",
+              "correct": false
+            },
+            {
+              "text": "the water held, pointing into the fen",
+              "correct": false
+            }
+          ],
+          "explain": "The spring brings in 120 cubic metres a day, the largest flow, so its arrow is widest and points into the fen. Pointing it outwards reverses the flow; the outflow, 105, is smaller. The 9,000 cubic metres held is a storage, drawn as the biggest box, not an arrow.",
+          "verify": {
+            "kind": "choice",
+            "truth": "spring water, pointing into the fen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flows",
+      "heading": "Transfers, transformations, open and closed systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look again at the garden. Rain soaking into the soil only moves water. Photosynthesis turns light energy into chemical energy stored in sugars. These are the two kinds of flow."
+        },
+        {
+          "type": "definition",
+          "term": "transfer",
+          "statement": "A flow in which energy or matter changes location but not its nature: the same substance, in the same state or energy form, ends up somewhere else.",
+          "plain": "It only moves."
+        },
+        {
+          "type": "definition",
+          "term": "transformation",
+          "statement": "A flow in which energy or matter changes its chemical nature, its state or its form of energy.",
+          "plain": "It becomes something different."
+        },
+        {
+          "type": "text",
+          "text": "Test each flow with one question: is it the same stuff afterwards? Rain infiltrating the soil and the harvest being carried away are [[transfer|transfers]]. Photosynthesis, decomposition and transpiration are [[transformation|transformations]]. A flow that moves matter and also changes its state, like evaporation, counts as a transformation."
+        },
+        {
+          "type": "example",
+          "id": "ex-waste-flows",
+          "question": "An invented city's waste system has four flows: (a) lorries carry rubbish to a landfill site; (b) an incinerator burns rubbish, releasing heat and gases; (c) bacteria in the landfill turn food waste into methane; (d) rainwater seeping through the landfill carries dissolved chemicals into the groundwater. Identify each flow as a transfer or a transformation, with a reason. [4]",
+          "steps": [
+            "For each flow, ask whether the matter or energy is the same substance in the same state and form afterwards."
+          ],
+          "answer": "Flow (a) is a transfer: the rubbish changes location but not its nature. Flow (b) is a transformation: burning changes the chemical nature of the rubbish and turns chemical energy into heat. Flow (c) is a transformation: the bacteria make a new substance, methane, from the food waste. Flow (d) is a transfer: the dissolved chemicals move into the groundwater unchanged.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) transfer, location; (b) transformation, chemical change and chemical energy to heat; (c) transformation, new substance methane; (d) transfer, moved unchanged",
+            "requires": [
+              "Flow (a) is a transfer",
+              "Flow (b) is a transformation",
+              "Flow (c) is a transformation",
+              "Flow (d) is a transfer",
+              "location",
+              "chemical energy into heat",
+              "new substance"
+            ],
+            "forbids": [
+              "Flow (a) is a transformation",
+              "Flow (b) is a transfer",
+              "Flow (c) is a transfer",
+              "Flow (d) is a transformation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-valley-transfer",
+          "prompt": "Which of these flows in a mountain valley is a transfer?",
+          "hint": "For each flow, ask whether the matter is the same substance in the same state afterwards.",
+          "options": [
+            {
+              "text": "a river carrying sand to the sea",
+              "correct": true
+            },
+            {
+              "text": "glacier ice melting into water",
+              "correct": false
+            },
+            {
+              "text": "lava cooling into solid rock",
+              "correct": false
+            },
+            {
+              "text": "rain dissolving limestone",
+              "correct": false
+            }
+          ],
+          "explain": "Sand carried downstream is still solid sand, only somewhere else. Melting ice and cooling lava both change state, and dissolving limestone is a chemical change, so those three are transformations, even though the ice and rain also move.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a river carrying sand to the sea"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Now look at the boundary. The garden gains sunlight and rain, and loses heat, water vapour, crops and leached minerals: energy and matter both cross it."
+        },
+        {
+          "type": "definition",
+          "term": "open system",
+          "statement": "A system that exchanges both energy and matter with its surroundings across its boundary.",
+          "plain": "Energy and matter both get in and out."
+        },
+        {
+          "type": "definition",
+          "term": "closed system",
+          "statement": "A system that exchanges energy, but not matter, with its surroundings across its boundary.",
+          "plain": "Energy crosses the boundary; matter stays inside."
+        },
+        {
+          "type": "text",
+          "text": "Almost every real system is an [[open-system|open system]]: a forest, a lake, a city, the garden. Only Earth's global geochemical cycles come close to a [[closed-system|closed system]]. Earth receives sunlight and gives out heat, but gains only a little dust from space and loses only traces of gas, tiny next to its stores."
+        },
+        {
+          "type": "text",
+          "text": "Biosphere 2 in Oracle, Arizona, was built as a closed system: sealed glass halls holding model ecosystems, including a rainforest and an ocean. Sunlight entered and heat was removed, but air, water and food were meant to cycle inside, with eight people living sealed in it from 1991 to 1993."
+        },
+        {
+          "type": "check",
+          "id": "check-bottle-garden-open",
+          "prompt": "A sealed glass bottle garden holds moss, soil and air, and sits on a sunny windowsill. Which change would make it an open system?",
+          "hint": "For each change, ask what crosses the boundary: energy, matter or nothing.",
+          "options": [
+            {
+              "text": "a crack lets water vapour escape",
+              "correct": true
+            },
+            {
+              "text": "a lamp shines on it at night",
+              "correct": false
+            },
+            {
+              "text": "it is moved to a colder room",
+              "correct": false
+            },
+            {
+              "text": "its moss grows to fill the bottle",
+              "correct": false
+            }
+          ],
+          "explain": "Water vapour is matter, so once it escapes, matter crosses the boundary and the system is open. Lamplight and heat lost to a cold room are energy, which a closed system already exchanges. Moss growing is a change inside the boundary.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a crack lets water vapour escape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "earth-system",
+      "heading": "Earth as one system, at every scale",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rainwater collects in the cupped leaves of a single bromeliad high in a rainforest tree. The little pool holds algae, insect larvae and sometimes tadpoles. That pool is a small system inside a large one, the rainforest, which in turn exchanges water and gases with the whole [[atmosphere|atmosphere]]."
+        },
+        {
+          "type": "text",
+          "text": "The same tools work at every scale. A bromeliad's inputs include rain and falling leaves; a rainforest's include rain brought by winds from the ocean. At the global scale, atmospheric circulation moves heat from the equator towards the poles."
+        },
+        {
+          "type": "text",
+          "text": "Earth itself is one [[earth-system|Earth system]] of six interacting spheres: the [[biosphere|biosphere]] (all living things), the hydrosphere (water), the cryosphere (ice and snow), the geosphere (rocks and minerals), the [[atmosphere|atmosphere]] (the layer of gases round the planet) and the anthroposphere (the parts humans have made or changed, such as cities and farms)."
+        },
+        {
+          "type": "text",
+          "text": "Each sphere is a storage, and flows link them. Evaporation moves water from the hydrosphere into the atmosphere. Plants take carbon from the atmosphere into the biosphere. Farms and cities reshape all the others."
+        },
+        {
+          "type": "text",
+          "text": "James Lovelock's [[gaia-hypothesis|Gaia hypothesis]], proposed in the 1970s and developed with Lynn Margulis, models the whole Earth as one self-regulating system. Living things and their surroundings are linked by feedback loops that keep the atmosphere's composition and temperature within limits that suit life."
+        },
+        {
+          "type": "text",
+          "text": "Lovelock's evidence was the air itself. Earth's atmosphere holds oxygen and methane together, gases that react with each other, so living things must keep resupplying both. Mars and Venus, with no known life, have atmospheres of mostly carbon dioxide. Daisyworld, in {{lesson:1.2.2}}, shows how such feedback could work."
+        },
+        {
+          "type": "example",
+          "id": "ex-pinatubo-spheres",
+          "question": "Mount Pinatubo in the Philippines erupted violently in June 1991. Explain how the eruption affected several of the Earth's spheres, and why this shows that the Earth is a single integrated system. [7]",
+          "steps": [
+            "Follow the matter and energy from sphere to sphere, one developed point per link, then finish with what the chain shows."
+          ],
+          "answer": "The eruption was a flow of matter out of the geosphere: ash and gases, including sulfur dioxide, were transferred high into the atmosphere, up to the stratosphere. There the sulfur dioxide was transformed into a haze of tiny sulfuric acid droplets, which spread round the world over the following year. The droplets reflected part of the incoming sunlight back to space, so less energy reached the surface. Global average temperature fell by a few tenths of a degree Celsius, so one mountain changed the whole climate system. Ash fell on the biosphere around the volcano, burying forests and crops. For years afterwards, heavy rain from the hydrosphere washed loose ash down valleys as lahars, volcanic mudflows that buried homes, roads and farmland in the anthroposphere. Because each change travelled through flows between spheres, a disturbance to one storage spread to the others, so the Earth behaves as one integrated system, not as separate parts.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "geosphere to atmosphere transfer; SO2 transformed to sulfuric acid droplets; reflect sunlight; global cooling of a few tenths of a degree; ash on biosphere; lahars from rain hit anthroposphere; flows between spheres show one integrated system",
+            "requires": [
+              "geosphere",
+              "atmosphere",
+              "transformed",
+              "sulfuric acid",
+              "reflected",
+              "few tenths of a degree",
+              "biosphere",
+              "hydrosphere",
+              "anthroposphere",
+              "lahars",
+              "integrated system"
+            ],
+            "forbids": [
+              "ozone hole caused the cooling",
+              "the eruption warmed"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glacier-spheres",
+          "prompt": "A warm summer melts more of a mountain glacier. The extra meltwater swells a river, which floods a riverside town. Through which spheres does this chain pass, in order?",
+          "hint": "Match each storage in the chain to its sphere, in the order the change travels.",
+          "options": [
+            {
+              "text": "cryosphere, hydrosphere, anthroposphere",
+              "correct": true
+            },
+            {
+              "text": "hydrosphere, cryosphere, anthroposphere",
+              "correct": false
+            },
+            {
+              "text": "cryosphere, atmosphere, anthroposphere",
+              "correct": false
+            },
+            {
+              "text": "geosphere, hydrosphere, biosphere",
+              "correct": false
+            }
+          ],
+          "explain": "Glacier ice is in the cryosphere, the swollen river in the hydrosphere and the town in the anthroposphere. Swapping the first two reverses the chain; river water is liquid, not part of the atmosphere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cryosphere, hydrosphere, anthroposphere"
+          }
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "heading": "Models and their limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before a town builds a flood wall, engineers run a computer simulation of its river: rainfall goes in, water levels come out. Nobody can flood the real town to test the wall, so a model stands in for reality."
+        },
+        {
+          "type": "definition",
+          "term": "model",
+          "statement": "A simplified version of reality that helps explain how a system works and forecast how it will respond to change.",
+          "plain": "A stand-in for the real thing, simpler on purpose."
+        },
+        {
+          "type": "text",
+          "text": "A [[model|model]] can be a diagram (like the garden figure), a graph, an equation, a computer simulation, a physical set-up such as the snail tank, or a description in words. The course uses all of these."
+        },
+        {
+          "type": "text",
+          "text": "Every model leaves things out. Simplifying means approximating, so a model is less accurate than reality and its forecasts rest on assumptions. Change the assumptions and the results can change a lot."
+        },
+        {
+          "type": "text",
+          "text": "A lab model ecosystem such as the snail tank has few species, small storages and no migration, weather or seasons. It responds faster and more simply than a real pond, so its results only approximate a natural ecosystem."
+        },
+        {
+          "type": "text",
+          "text": "Climate projections differ because models assume different future emissions and represent processes such as cloud formation differently. Population projections differ because they assume different future birth and death rates. Small differences in assumptions grow the further ahead a model looks."
+        },
+        {
+          "type": "example",
+          "id": "ex-veloria-projections",
+          "question": "Three projections for the population of the invented country of Veloria, in millions: $\\begin{array}{lccc} \\text{Year} & \\text{Low} & \\text{Medium} & \\text{High} \\\\ \\hline 2025 & 42 & 42 & 42 \\\\ 2050 & 47 & 53 & 59 \\\\ 2100 & 39 & 61 & 88 \\end{array}$ Each variant assumes a different future fertility rate. Describe the differences between the projections, and explain why they arise. [4]",
+          "steps": [
+            "Describe with values first: where the projections start, how far apart they are later, and any change of direction. Then explain the pattern."
+          ],
+          "answer": "All three projections start at 42 million in 2025. By 2050 they range from 47 to 59 million, a gap of 12 million, and by 2100 from 39 to 88 million, a gap of 49 million; the low projection falls after 2050 while the high one keeps rising. Each model assumes a different fertility rate, and the gap widens over time because each extra generation of births adds parents for the next, so small differences compound. Each projection simplifies the population to a few assumed rates, so uncertainty grows the further ahead it looks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "start 42 million; 2050 range 47-59 (gap 12); 2100 range 39-88 (gap 49); low falls after 2050; different fertility assumptions compound over time, so the spread widens",
+            "requires": [
+              "42",
+              "47",
+              "59",
+              "39",
+              "88",
+              "fertility",
+              "widens",
+              "compound"
+            ],
+            "forbids": [
+              "the projections agree",
+              "gap narrows"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reservoir-models",
+          "prompt": "Two invented models forecast how far a town's reservoir will fall in a hot, dry summer. Model A includes rainfall, river inflow and the town's water use. Model B includes the same flows plus evaporation from the water surface. Which outcome is most likely?",
+          "hint": "List the outputs each model includes, then ask what leaving one out does to the forecast loss.",
+          "options": [
+            {
+              "text": "it falls further than Model A forecasts",
+              "correct": true
+            },
+            {
+              "text": "it falls less than Model A forecasts",
+              "correct": false
+            },
+            {
+              "text": "it falls exactly as far as Model B forecasts",
+              "correct": false
+            },
+            {
+              "text": "both models forecast the same fall",
+              "correct": false
+            }
+          ],
+          "explain": "Evaporation is an output of water, and it is largest in hot weather. Model A leaves it out, so it underestimates the loss and the real reservoir falls further. Model B is closer but still simplified, so it will not be exact; evaporation is a transformation, but the vapour still leaves the reservoir.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it falls further than Model A forecasts"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: how far can a model be trusted?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Section B (c) questions have asked how useful a systems concept is for understanding sustainability (May 2025). Weigh what models do well against what they miss."
+        },
+        {
+          "type": "text",
+          "text": "For. A model makes a complex system visible and lets you test changes that would be too slow, costly or dangerous to try for real, such as a flood before a wall is built."
+        },
+        {
+          "type": "text",
+          "text": "Against. A model is only as good as its assumptions. Leave out a flow that controls the response, as Model A did, and the forecast misleads; projections also spread wider further ahead."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the purpose (the direction of a change or an exact number), the time frame, and whether the model has been tested against real data."
+        },
+        {
+          "type": "text",
+          "text": "Values shape trust in models. A [[technocentric|technocentric]] view trusts models and technology to manage systems precisely. An [[ecocentric|ecocentric]] view stresses what models leave out and favours caution. An [[anthropocentric|anthropocentric]] view uses models to manage resources for people, weighing costs and benefits. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-detail-essay",
+          "question": "To what extent is a more detailed model always a more useful one? [9]",
+          "steps": [
+            "Plan. Definitions: model, simplification. Claim: missing detail can make a model fail (Biosphere 2, 1991–1993). Counterclaim: a very simple model can still predict well (Manabe's 1967 climate model). Judgement: detail helps only where it captures what controls the response, because usefulness depends on purpose and testing.",
+            "Claim (with example). A model simplifies reality, so leaving out detail costs accuracy. Biosphere 2 in Arizona was a sealed model of Earth's life-support systems. Its oxygen fell from 20.9% to 14.5% in 16 months, because respiration outpaced photosynthesis and exposed concrete absorbed carbon dioxide. Its designers had not foreseen these flows, and oxygen had to be pumped in during 1993. A more detailed design would have been more useful.",
+            "Counterclaim (with example). More detail is not always better. In 1967 Syukuro Manabe built a climate model that treated the whole atmosphere as a single vertical column. It still showed that more carbon dioxide warms the surface but cools the stratosphere, a pattern today's far more detailed models keep, and the work helped earn him the 2021 Nobel Prize in Physics. Extra detail adds cost, run time and assumptions that can each be wrong."
+          ],
+          "answer": "Conclusion (judgement). A more detailed model is not always more useful. Detail helps when it captures the storages and flows that control the response, as Biosphere 2's unforeseen flows show, but a simple model can be enough to show the direction of change. Usefulness depends on the purpose, the time frame and whether the model has been tested against real data.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: not always; detail helps only when it captures the controlling storages and flows; depends on purpose, time frame and testing against real data",
+            "requires": [
+              "Conclusion",
+              "not always",
+              "depends on",
+              [
+                "purpose",
+                "tested against real data"
+              ]
+            ],
+            "forbids": [
+              "models are always accurate"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and understanding, terminology, specific dated examples, a balanced claim and counterclaim, and a judgement that says what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-tarra-counterclaim",
+          "prompt": "A student evaluates the claim \"A simple model with two storages, adult fish and young fish, is good enough to set the catch limit for the invented Lake Tarra.\" $\\begin{array}{c|l} \\text{Statement} & \\text{Evidence} \\\\ \\hline \\text{P} & \\text{For ten years its forecast catch was within 5\\% of the real catch.} \\\\ \\text{Q} & \\text{An invasive mussel now filters out the plankton young fish eat; the model has no plankton.} \\\\ \\text{R} & \\text{It runs in seconds, so managers can test many catch limits.} \\\\ \\text{S} & \\text{The lake is 12 km long and up to 40 m deep.} \\end{array}$ Which statement is a counterclaim?",
+          "hint": "A counterclaim is evidence that argues against the claim.",
+          "options": [
+            {
+              "text": "statement Q",
+              "correct": true
+            },
+            {
+              "text": "statement P",
+              "correct": false
+            },
+            {
+              "text": "statement R",
+              "correct": false
+            },
+            {
+              "text": "statement S",
+              "correct": false
+            }
+          ],
+          "explain": "Q shows the model now leaves out a flow that controls how many young fish survive, so its forecast may mislead. P (tested against real data) and R (cheap to test changes) support the claim. S only describes the lake, so it argues neither way.",
+          "verify": {
+            "kind": "choice",
+            "truth": "statement Q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transfer: a flow that changes the location of energy or matter but not its nature (infiltration, harvest, feeding). Transformation: a flow that changes its chemical nature, state or energy form (photosynthesis, evaporation, decomposition)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Open system: exchanges energy and matter across its boundary (almost every system, such as a lake or a city). Closed system: exchanges energy but not matter (global geochemical cycles approximately; Biosphere 2 was built as one)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: systems diagram. Draw storages as labelled boxes and flows as labelled arrows in the direction of flow, inside a boundary that inputs and outputs cross; box and arrow size may show magnitude."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Earth is one system of six interacting spheres: biosphere, hydrosphere, cryosphere, geosphere, atmosphere and anthroposphere. The Gaia hypothesis models it as self-regulating through feedback."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A model is a simplified representation of a system. Simplifying costs accuracy, so a model's forecasts depend on its assumptions and usually spread more the further ahead they look."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming a material as a flow, such as \"water\" or \"nutrients\". A flow is a process: name what happens, such as infiltration or uptake by roots, and give the arrow a direction.",
+    "Writing that a closed system exchanges nothing. It still exchanges energy, such as sunlight in and heat out; only matter stays inside.",
+    "Calling feeding a transformation because food is later digested. In a systems diagram, one organism eating another is a transfer of biomass; digestion and respiration inside the eater are separate transformations.",
+    "Drawing an input or output arrow that stops inside the boundary. An input or output must cross the boundary; otherwise the diagram shows an internal flow.",
+    "Quoting a model's output as fact. Write \"the model projects…\" and name the assumption it rests on."
+  ],
+  "examTips": [
+    "\"Identify one transfer and one transformation\": give exactly one of each, named as a process. The November 2025 Paper 1 and May 2026 Paper 2 mark schemes marked only the first answer in each category.",
+    "\"Draw\" or \"construct\" a systems diagram: label every box and every arrow, show inputs and outputs crossing a boundary, and add a key if you separate transfers from transformations.",
+    "\"Outline\" why a system is open or closed: say what crosses the boundary (energy, matter or both), with one example of each."
+  ],
+  "readingMinutes": 29
+}

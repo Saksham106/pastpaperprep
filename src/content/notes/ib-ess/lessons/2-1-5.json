@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.1.5",
+  "slug": "classification-fundamental-and-realized-niches-and-life-cycles",
+  "title": "Classification, fundamental and realized niches, and life cycles",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "A [[clade|clade]] groups one common ancestor with all its descendants, so it shows real evolutionary relationships that the traditional ranks sometimes miss. A [[species|species]]' [[fundamental-niche|fundamental niche]] is everywhere it could live; competition narrows this to its [[realized-niche|realized niche]]. Life cycles run from fast-breeding [[r-strategist|r-strategists]] to slow-breeding [[k-strategist|K-strategists]], and a species' relatives, [[niche|niche]] and life cycle show how hard human impacts such as climate change will hit it.",
+  "goals": [
+    {
+      "text": "Read a cladogram, say whether a group is a clade, and outline why clades classify better than looks alone.",
+      "bullets": [
+        "2.1.26"
+      ]
+    },
+    {
+      "text": "Outline why the traditional ranks from kingdom to species do not always match how lineages branched.",
+      "bullets": [
+        "2.1.27"
+      ]
+    },
+    {
+      "text": "Tell a fundamental niche from a realized niche, using Connell's barnacles and field data.",
+      "bullets": [
+        "2.1.28"
+      ]
+    },
+    {
+      "text": "Compare the life cycles of r- and K-strategists and the habitats and successional stages each suits.",
+      "bullets": [
+        "2.1.29"
+      ]
+    },
+    {
+      "text": "Explain how climate change breaks the timing between linked life cycles, and use classification, niche and life cycle to judge which species are most at risk.",
+      "bullets": [
+        "2.1.30"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.1",
+    "2.1.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "fundamental vs realized niche",
+    "Connell barnacle experiment",
+    "r and K strategists",
+    "clades and cladograms",
+    "problems with traditional classification",
+    "climate change and life cycle timing"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-corvid-genus",
+      "prompt": "Four European birds: raven (Corvus corax), carrion crow (Corvus corone), magpie (Pica pica) and jay (Garrulus glandarius). Which two belong to the same genus?",
+      "hint": "The genus is the first word of the scientific name.",
+      "options": [
+        {
+          "text": "raven and carrion crow",
+          "correct": true
+        },
+        {
+          "text": "magpie and jay",
+          "correct": false
+        },
+        {
+          "text": "raven and magpie",
+          "correct": false
+        },
+        {
+          "text": "carrion crow and jay",
+          "correct": false
+        }
+      ],
+      "explain": "Both start with Corvus, so they share a genus. Magpies and jays belong to the same family as crows, but each has a genus of its own, so any pair with one of them is wrong. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "raven and carrion crow"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-perch-plateau",
+      "prompt": "Perch in an invented lake stayed between 900 and 1100 for 20 years. Then the amount of food in the lake doubled and stayed high. What is most likely to happen to the perch?",
+      "hint": "Ask what set the old level in the first place.",
+      "options": [
+        {
+          "text": "they increase, then level off at a larger size",
+          "correct": true
+        },
+        {
+          "text": "they stay near 1000, as the limit is fixed",
+          "correct": false
+        },
+        {
+          "text": "they increase exponentially and never level off",
+          "correct": false
+        }
+      ],
+      "explain": "The old level was set by the scarcest resource, so more food raises the limit until another resource, such as space or oxygen, holds the perch back. Revise it in {{lesson:2.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "they increase, then level off at a larger size"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "classification",
+      "heading": "Clades and the traditional hierarchy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In a museum laid out by the traditional ranks, whales hang in a hall of their own. Hippos stand next door with pigs, camels and cows. Yet DNA shows that hippos are the closest living relatives of whales."
+        },
+        {
+          "type": "definition",
+          "term": "taxonomic hierarchy",
+          "statement": "The traditional system of nested ranks for classifying organisms. From the smallest group up: species, genus, family, order, class, phylum, kingdom.",
+          "plain": "Nested boxes, from the biggest group down to the species."
+        },
+        {
+          "type": "text",
+          "text": "The ranks were set up from visible features, before evolution was understood. So they do not always match how lineages branched."
+        },
+        {
+          "type": "text",
+          "text": "1. Divergence. A lineage that changed a lot, as whales did in water, gets a rank of its own, so the ranks hide its closest relatives."
+        },
+        {
+          "type": "text",
+          "text": "2. Convergence. Unrelated groups with similar lives evolve similar features: dolphins and sharks are both streamlined, with fins. Grouping by looks would join a mammal and a fish."
+        },
+        {
+          "type": "text",
+          "text": "3. Unequal ranks. No rule makes two orders equal in age or amount of change, so whether a group counts as a genus, family or order is partly a judgement."
+        },
+        {
+          "type": "definition",
+          "term": "clade",
+          "statement": "A group of organisms made up of one common ancestor and all of its descendants, living and extinct.",
+          "plain": "One whole branch of the tree of life, cut off at its base."
+        },
+        {
+          "type": "text",
+          "text": "A cladogram draws clades as a branching tree, built mostly from DNA and protein sequences. Each branch point is a common ancestor. The nearer the tips two species join, the more recently they shared one."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-5-hoofed-cladogram",
+          "alt": "Cladogram of six living mammals, with the tips along the top in this order: horse, camel, pig, cow, hippo, whale. Branch points, each marking a common ancestor, run down to a single root at the bottom left. Hippo and whale join first, at the branch point nearest the tips, labelled as the common ancestor of hippos and whales. Cow joins that pair next, then pig, then camel, and horse joins last, nearest the root. A dashed bracket above camel, pig, cow and hippo is labelled traditional order: even-toed hoofed mammals; a separate dashed bracket above the whale is labelled order: whales.",
+          "caption": "Six hoofed mammals and whales: each branch point is a common ancestor. The dashed brackets show the traditional orders."
+        },
+        {
+          "type": "text",
+          "text": "Hippo and whale join first, so they share the most recent common ancestor. The traditional even-toed order stops short of that branch: it leaves the whales out, so it is not a clade. Biologists now place whales among the even-toed hoofed mammals."
+        },
+        {
+          "type": "text",
+          "text": "Clades have three advantages. They show real ancestry, not just likeness. They can be tested and updated as new DNA evidence arrives. And they predict: close relatives tend to share inherited features, such as a chemical or a weakness to a disease."
+        },
+        {
+          "type": "example",
+          "id": "ex-bird-reptile-clade",
+          "question": "Crocodiles share a more recent common ancestor with birds than with lizards and snakes. Outline why this is a difficulty for the traditional class of reptiles, and one advantage of classifying these animals by clades instead. [4]",
+          "steps": [
+            "Test the reptile class against the definition: does it hold every descendant of its common ancestor?",
+            "Then give one advantage of clades, tied to this case."
+          ],
+          "answer": "The traditional hierarchy puts birds in a class of their own, because feathers and flight look so different from scaly reptiles. But the common ancestor of lizards and crocodiles is also an ancestor of birds, so the class of reptiles leaves out some of that ancestor's descendants. It is therefore not a clade, and the ranks do not match the pattern of divergence. A clade that places birds beside crocodiles shows their true ancestry and predicts shared traits: both build nests and care for their young.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "birds given own class from visible features; reptile class leaves out descendants (birds) so not a clade; clade shows true ancestry and predicts shared traits such as nesting and parental care",
+            "requires": [
+              [
+                "feathers",
+                "visible features"
+              ],
+              "leaves out",
+              "not a clade",
+              "descendants",
+              "predicts",
+              [
+                "nests",
+                "care for their young"
+              ]
+            ],
+            "forbids": [
+              "birds evolved from crocodiles"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cladogram-clade",
+          "prompt": "Using the cladogram, which group of animals forms a clade?",
+          "hint": "A clade holds one branch point and every tip that comes from it.",
+          "options": [
+            {
+              "text": "cow, hippo and whale",
+              "correct": true
+            },
+            {
+              "text": "camel, pig, cow and hippo",
+              "correct": false
+            },
+            {
+              "text": "pig, cow and hippo",
+              "correct": false
+            },
+            {
+              "text": "horse, camel and pig",
+              "correct": false
+            }
+          ],
+          "explain": "Cow, hippo and whale come from one branch point, and no other tip does. Camel, pig, cow and hippo is the traditional order: it leaves out the whale, a descendant of the same ancestor. Pig, cow and hippo leave out the whale too, and horse, camel and pig leave out three tips.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cow, hippo and whale"
+          }
+        }
+      ]
+    },
+    {
+      "id": "niches",
+      "heading": "Fundamental and realized niches",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the rocky shores of the Isle of Cumbrae, Scotland, Joseph Connell studied two barnacles in the 1950s. Small Chthamalus stellatus covered the upper shore; larger Semibalanus balanoides (then called Balanus) covered the middle and lower shore. Why did each stop where it did?"
+        },
+        {
+          "type": "text",
+          "text": "A species' niche is everything it needs and does ({{lesson:2.1.1}}). At HL you split it in two."
+        },
+        {
+          "type": "definition",
+          "term": "fundamental niche",
+          "statement": "The whole range of conditions and resources a species could use to survive and breed if it met no [[limiting-factor|limiting factors]], such as competitors, predators or disease.",
+          "plain": "Everywhere it could live if left alone."
+        },
+        {
+          "type": "definition",
+          "term": "realized niche",
+          "statement": "The conditions and resources a species actually uses, set by its adaptations and narrowed by other species, especially competitors. It lies within the fundamental niche: smaller where other species limit it, the same where none do.",
+          "plain": "Where it actually lives once rivals are around."
+        },
+        {
+          "type": "text",
+          "text": "Connell's experiments showed the difference. Chthamalus larvae settled on the middle shore too, but fast-growing Semibalanus smothered, undercut or crushed them. Where he removed Semibalanus from the rock, Chthamalus survived on the middle shore."
+        },
+        {
+          "type": "text",
+          "text": "So competition shrinks the realized niche of Chthamalus to the upper shore, though its fundamental niche includes the middle shore. Semibalanus failed high on the shore even without Chthamalus: it dries out when the tide is out too long, an abiotic limit."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-5-barnacle-niches",
+          "alt": "Diagram of a rocky shore from the high-tide mark at the top to the low-tide mark at the bottom, divided into upper, middle and lower shore. For Chthamalus, the small barnacle, a dashed outline bar shows its fundamental niche running from the high-tide mark down through the upper and middle shore, and a filled bar beside it shows its realized niche covering the upper shore only; a note beside the middle shore says it is excluded there by competition. For Semibalanus, the larger barnacle, the dashed fundamental niche bar and the filled realized niche bar both run from the top of the middle shore to the low-tide mark; a note above them says its upper limit is set by drying out. A key shows dashed outline for fundamental niche and filled for realized niche.",
+          "caption": "Connell's barnacles, simplified: competition narrows the realized niche of Chthamalus; drying out sets the upper limit of Semibalanus."
+        },
+        {
+          "type": "text",
+          "text": "The other classic case is the anoles. On small islands in Florida, invasive brown anoles (Anolis sagrei) took over the low perches. Native green anoles (Anolis carolinensis) moved higher, and within about 20 generations had evolved larger toe pads for gripping up there."
+        },
+        {
+          "type": "example",
+          "id": "ex-flatworm-temperature",
+          "question": "An invented survey recorded two flatworm species, A and B, in streams of different water temperature. $\\begin{array}{lcccccc} \\text{Water temperature (}^{\\circ}\\text{C)} & 8 & 10 & 12 & 14 & 16 & 18 \\\\ \\hline \\text{A, streams without B} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{no} \\\\ \\text{A, streams with B} & \\text{yes} & \\text{yes} & \\text{no} & \\text{no} & \\text{no} & \\text{no} \\\\ \\text{B, streams with A} & \\text{no} & \\text{no} & \\text{yes} & \\text{yes} & \\text{yes} & \\text{yes} \\end{array}$ Using the data, state the fundamental and realized niche of species A in terms of temperature, and explain the difference. [4]",
+          "steps": [
+            "Fundamental niche: the range A uses with no competitor (the row without B). Realized niche: the range A uses when B is present.",
+            "Where A is missing only when B is there, B is the cause; where A is missing even alone, an abiotic limit is."
+          ],
+          "answer": "The fundamental niche of A is 8 to 16 °C, where it lives when B is absent. Its realized niche is only 8 to 10 °C when B is present. Between 12 and 16 °C, B outcompetes A for food or space, so competition narrows the realized niche of A. At 18 °C, A is absent even without B, so that limit is set by its tolerance of temperature, an abiotic factor.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fundamental 8-16 °C (without B); realized 8-10 °C (with B); B outcompetes A at 12-16 °C; absent at 18 °C even alone, so an abiotic temperature limit",
+            "requires": [
+              "8 to 16",
+              "8 to 10",
+              [
+                "outcompetes",
+                "competition"
+              ],
+              "18",
+              "abiotic"
+            ],
+            "forbids": [
+              "fundamental niche of A is 8 to 10"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-moss-plots",
+          "prompt": "In an invented trial, a moss grown alone survives on soils from pH 4.0 to pH 7.0. In the wild, where a taller rival moss grows, it is found only from pH 4.0 to pH 5.0. The rival is cleared from two plots: plot 1 has soil of pH 6.0, plot 2 of pH 8.0. Where is the moss most likely to spread?",
+          "hint": "Compare each plot's pH with the range the moss can survive when it is alone.",
+          "options": [
+            {
+              "text": "the pH 6.0 plot",
+              "correct": true
+            },
+            {
+              "text": "both plots",
+              "correct": false
+            },
+            {
+              "text": "neither plot",
+              "correct": false
+            }
+          ],
+          "explain": "pH 6.0 lies inside the range the moss survives alone (4.0 to 7.0), so it can spread there once the rival is gone; pH 8.0 lies outside it. \"Both plots\" treats competition as the only limit; \"neither\" treats the range seen in the wild as fixed.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the pH 6.0 plot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "life-cycles",
+      "heading": "r- and K-strategists",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A flood leaves a bare gravel bank, and within weeks it is green with annual weeds. In an old oak wood nearby, the trees live for centuries and owls raise a few chicks a year."
+        },
+        {
+          "type": "text",
+          "text": "Life cycles differ in number of offspring, care for each, age at maturity and lifespan. The two extremes are named from population models: r for the maximum rate of increase, $K$ for [[carrying-capacity|carrying capacity]]."
+        },
+        {
+          "type": "definition",
+          "term": "r-strategist",
+          "statement": "A species whose life cycle favours a fast rate of increase: it matures early, lives briefly and produces many small offspring with little parental care, so few of them survive. It colonizes new or disturbed habitats and uses short-lived resources.",
+          "plain": "Breed early, breed many, move on."
+        },
+        {
+          "type": "definition",
+          "term": "K-strategist",
+          "statement": "A species whose life cycle favours survival in stable communities near carrying capacity: it matures late, lives long and produces few large offspring with much parental care, so each has a high chance of survival.",
+          "plain": "Few young, well cared for, in a settled place."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lll} & \\text{r-strategist} & \\text{K-strategist} \\\\ \\hline \\text{Offspring} & \\text{many, small} & \\text{few, large} \\\\ \\text{Parental care} & \\text{little or none} & \\text{much} \\\\ \\text{Age at first breeding} & \\text{early} & \\text{late} \\\\ \\text{Lifespan} & \\text{short} & \\text{long} \\\\ \\text{Population pattern} & \\text{boom and bust} & \\text{steady, near } K \\\\ \\text{Habitat} & \\text{new, disturbed, unstable} & \\text{stable, mature} \\\\ \\text{Successional stage} & \\text{pioneer} & \\text{climax} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Why each pays off. In a new or short-lived habitat, the first to arrive and breed wins, so many small, well-dispersed offspring do best. In a crowded, stable community, one large offspring that can outcompete rivals is worth more than many weak ones."
+        },
+        {
+          "type": "text",
+          "text": "The two are ends of a spectrum, and the labels are relative: a mouse is an r-strategist beside a whale but a K-strategist beside an aphid. How the strategies shift through succession is in {{lesson:2.5.2}}."
+        },
+        {
+          "type": "example",
+          "id": "ex-ploughed-weeds",
+          "question": "An invented arable field is ploughed every spring and harvested every autumn. Explain why most weeds that thrive in it are r-strategists rather than K-strategists. [3]",
+          "steps": [
+            "How long does any patch of soil stay undisturbed?",
+            "Match that to the life-cycle traits that pay off, then say why the opposite strategy fails."
+          ],
+          "answer": "Ploughing and harvest clear the field every year, so the habitat is unstable and each patch of bare soil lasts only months. r-strategists mature quickly and set many small seeds within one season, before the next ploughing, so they recolonize the bare ground at once. K-strategists such as trees take years to mature, so they are destroyed before they can reproduce.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "habitat cleared yearly so unstable; r-strategists mature quickly and set many seeds before next ploughing; K-strategists take years to mature and are destroyed first",
+            "requires": [
+              "unstable",
+              "mature quickly",
+              "many small seeds",
+              "before",
+              "years to mature"
+            ],
+            "forbids": [
+              "K-strategists produce many"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-drained-reservoir",
+          "prompt": "An invented reservoir is drained for repairs, leaving bare mud from May to September. Four plants grow nearby. $\\begin{array}{lcccc} & \\text{W} & \\text{X} & \\text{Y} & \\text{Z} \\\\ \\hline \\text{Seeds per plant per year} & 15000 & 20000 & 40 & 300 \\\\ \\text{Age at first seeding} & \\text{6 weeks} & \\text{8 years} & \\text{20 years} & \\text{10 weeks} \\\\ \\text{Mass of one seed (mg)} & 0.1 & 0.2 & 3000 & 5 \\\\ \\text{Lifespan} & \\text{1 year} & \\text{60 years} & \\text{200 years} & \\text{3 years} \\end{array}$ Which plant is likely to build the largest population on the mud before the reservoir refills?",
+          "hint": "Read two rows together: how many seeds each plant makes, and how soon a new plant can seed again.",
+          "options": [
+            {
+              "text": "plant W",
+              "correct": true
+            },
+            {
+              "text": "plant X",
+              "correct": false
+            },
+            {
+              "text": "plant Z",
+              "correct": false
+            },
+            {
+              "text": "plant Y",
+              "correct": false
+            }
+          ],
+          "explain": "W makes 15,000 seeds, and new plants seed after 6 weeks, so its numbers multiply within one summer. X makes more seeds, but its plants need 8 years to seed. Z breeds in time but makes only 300 seeds; Y is a K-strategist on every row.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plant W"
+          }
+        }
+      ]
+    },
+    {
+      "id": "human-impacts",
+      "heading": "Life cycles under human pressure",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In oak woods each spring, winter moth caterpillars feed on young oak leaves for two or three weeks, and great tits (Parus major) feed those caterpillars to their chicks. Three life cycles are tied to one another and to the seasons."
+        },
+        {
+          "type": "text",
+          "text": "Each species times its life cycle by cues. Many plants and insects develop faster when it is warm, so temperature sets their timing. Many birds start breeding partly in response to day length, which climate change does not alter."
+        },
+        {
+          "type": "text",
+          "text": "Human greenhouse gas emissions are warming springs. Species cued by temperature shift earlier; species cued by day length shift less. Life cycles that used to line up drift apart, and the species that depends on the other loses out."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-5-timing-mismatch",
+          "alt": "Line graph of invented data for a woodland bird and its caterpillar prey, 1990 to 2020. The x-axis is year, from 1990 to 2020; the y-axis is day of the year, where day 1 is 1 January, from 130 to 160. The caterpillar peak (solid line with markers) moves earlier, from day 152 in 1990 through day 147 in 2000 and day 142 in 2010 to day 137 in 2020. The chicks' peak food demand (dashed line with markers) moves only from day 153 in 1990 through day 152 in 2000 and day 151 in 2010 to day 150 in 2020, so the two lines move apart.",
+          "caption": "Invented data: warming pulls the caterpillar peak earlier, faster than the birds' breeding moves."
+        },
+        {
+          "type": "text",
+          "text": "Three things show how hard an impact will hit a species. Classification. Close relatives share inherited weak spots, so a threat to one species warns of risk to its whole clade."
+        },
+        {
+          "type": "text",
+          "text": "Niche. A species with a narrow niche, such as one food plant, one temperature range or one small island, has nowhere to go when that condition changes. A generalist can switch."
+        },
+        {
+          "type": "text",
+          "text": "Life cycle. A K-strategist replaces losses slowly, so hunting, bycatch or a run of bad breeding years take decades to repair. An r-strategist rebounds fast, but only if its habitat and its timing survive."
+        },
+        {
+          "type": "example",
+          "id": "ex-climate-life-cycles",
+          "question": "Using a named example, explain how climate change can disrupt life cycles that are synchronised between species. [7]",
+          "steps": [
+            "Plan seven points: the cues, the link, the human cause, which species shifts, which lags, the effect on the population, the knock-on effect.",
+            "Name a real case and keep each point to one sentence."
+          ],
+          "answer": "Many species time stages of their life cycle, such as leaf opening, hatching or breeding, by seasonal cues such as temperature or day length. In oak woods in the Netherlands, great tits raise their chicks when winter moth caterpillars, which feed on young oak leaves, are most plentiful, so the three life cycles are synchronised. Greenhouse gas emissions from human activity enhance the greenhouse effect, making springs warmer. Oak buds and caterpillars develop faster in warmth, so the caterpillar peak comes earlier. A 1998 study of great tits in the Hoge Veluwe found that their egg laying had not moved earlier to keep pace. Chicks then hatch after the caterpillar peak, so parents find less food and fewer chicks survive. The disruption spreads through the food web: sparrowhawks have fewer young tits to catch, and plants that flower before their pollinators emerge set less seed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cues (temperature, day length); great tit, caterpillar and oak synchronised; enhanced greenhouse effect warms springs; caterpillar peak earlier; tits' laying did not keep pace; less food, fewer chicks survive; knock-on effects in the food web",
+            "requires": [
+              "temperature",
+              "day length",
+              [
+                "synchronised",
+                "synchronized"
+              ],
+              "enhance",
+              "earlier",
+              "great tits",
+              "less food",
+              "food web"
+            ],
+            "forbids": [
+              "ozone",
+              "global warming is caused by the ozone hole"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-timing-gap",
+          "prompt": "Read from the graph: how many days before the chicks' peak food demand did the caterpillar peak come in 2020? Give your answer to the nearest day.",
+          "hint": "Read both lines at 2020 on the day-of-year axis, then subtract.",
+          "answer": {
+            "value": 13,
+            "tolerance": 2
+          },
+          "explain": "In 2020 the chicks' peak demand is on day 150 and the caterpillar peak on day 137: $150 - 137 = 13$ days. Answers from 11 to 15 are accepted for reading error. Reading 1990 instead gives only 1 day.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "150-137",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cue-mismatch",
+          "prompt": "Springs in an invented valley are getting warmer. $\\begin{array}{lllll} \\text{Consumer} & \\text{Cue for its breeding} & \\text{Its young's food} & \\text{Cue for that food} & \\text{Young per year} \\\\ \\hline \\text{bee B} & \\text{temperature} & \\text{pollen of one flower} & \\text{day length} & 20 \\\\ \\text{frog F} & \\text{temperature} & \\text{algae} & \\text{temperature} & 1500 \\\\ \\text{mole M} & \\text{day length} & \\text{earthworms, all year} & \\text{none} & 4 \\\\ \\text{owl O} & \\text{day length} & \\text{voles, all year} & \\text{none} & 2 \\end{array}$ Which consumer is most likely to raise fewer young as the warming goes on?",
+          "hint": "For each consumer, ask whether it and its young's food would shift by the same amount.",
+          "options": [
+            {
+              "text": "bee B",
+              "correct": true
+            },
+            {
+              "text": "frog F",
+              "correct": false
+            },
+            {
+              "text": "owl O",
+              "correct": false
+            },
+            {
+              "text": "mole M",
+              "correct": false
+            }
+          ],
+          "explain": "Warmth brings the bee out earlier each year, but its flower opens by day length on the same date, so more bees emerge before there is pollen. The frog and its algae both follow temperature, so they shift together. The mole and owl feed young on food found all year, so timing matters little; the owl's two young make it slow to recover from losses, but warming causes no mismatch here.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bee B"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: which species are most at risk?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Conservation budgets are small, so planners ask which species human impacts put most at risk."
+        },
+        {
+          "type": "text",
+          "text": "Life cycle as a guide. For: slow breeders recover slowly from direct killing (see the blue whale below). Against: a fast breeder still dies out when its whole niche goes."
+        },
+        {
+          "type": "text",
+          "text": "Classification as a guide. For: a species with no close living relatives carries features found nowhere else. The tuatara of New Zealand is the last of its order, and ZSL's EDGE of Existence programme ranks species by such distinctiveness and by threat. Against: a common species with many relatives may hold up a whole food web."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the type of impact (direct killing, habitat loss or climate), how narrow the niche is, the size of the range and the time scale."
+        },
+        {
+          "type": "text",
+          "text": "Values differ too. An ecocentric view gives every species intrinsic value. An anthropocentric view favours species whose services people rely on, such as pollinators. A technocentric view trusts captive breeding, seed banks and moving species to cooler sites."
+        },
+        {
+          "type": "check",
+          "id": "check-distinct-counterclaim",
+          "prompt": "An invented wildlife trust says: \"We should spend our budget first on the species on our list with the fewest close living relatives.\" Which statement is a counterclaim to this?",
+          "hint": "A counterclaim gives a reason to put a different species first.",
+          "options": [
+            {
+              "text": "a widespread bee with many relatives pollinates most of the crops and wild flowers nearby",
+              "correct": true
+            },
+            {
+              "text": "a frog with no close relatives makes a skin chemical found in no other species",
+              "correct": false
+            },
+            {
+              "text": "DNA cladograms now show which species have the fewest close living relatives",
+              "correct": false
+            },
+            {
+              "text": "losing the last member of an old branch removes millions of years of evolution",
+              "correct": false
+            }
+          ],
+          "explain": "The bee matters for its role, not its ancestry, so the trust's rule would rank it low despite the harm its loss would do. The frog and the old branch support the trust; the cladograms only show the rule can be applied.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a widespread bee with many relatives pollinates most of the crops and wild flowers nearby"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-k-vulnerable",
+          "question": "To what extent are K-strategists more vulnerable to human impacts than r-strategists? [9]",
+          "steps": [
+            "Plan. Definitions: r-strategist, K-strategist, niche. Claim: K-strategists recover slowly from direct killing (blue whale). Counterclaim: fast breeders still die out when their niche goes (Bramble Cay melomys). Judgement: to a large extent for direct killing; it depends on the type of impact and niche breadth.",
+            "Claim (with example). K-strategists mature late and raise few young, so they replace losses slowly. Blue whale females first breed at about 10 years and calve every two to three years. Whalers killed about 350,000 in the Antarctic in the first half of the 20th century. Through a legal lens, the International Whaling Commission banned all blue whale hunting in 1966, yet the IUCN still listed the species as Endangered in 2018: law stopped the killing but could not speed recovery.",
+            "Counterclaim (with example). Fast breeding does not save a species whose whole niche is lost. The Bramble Cay melomys, a rodent breeding far faster than any whale, lived only on about 2 hectares of vegetation on one coral cay in the northern Great Barrier Reef. Rising seas and storm surges stripped its plants. Last seen in 2009, it was declared extinct by Australia in 2019, probably the first mammal extinction caused by human-driven climate change."
+          ],
+          "answer": "Conclusion (judgement). K-strategists are more vulnerable to a large extent when the impact is direct killing, because their slow life cycles turn losses into decades of decline. When humans destroy or shift a species' niche, niche breadth and range size matter more than breeding rate. So the answer depends on the type of impact and on how narrow the species' niche is.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent for direct killing (slow recovery); niche breadth and range matter more for niche loss; depends on type of impact and niche breadth",
+            "requires": [
+              "Conclusion",
+              "large extent",
+              "depends on",
+              "type of impact",
+              "niche"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, an HL legal lens, balanced claim and counterclaim, and a supported conclusion."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fundamental niche: the full range of conditions and resources a species could use with no limiting factors. Realized niche: the part it actually uses, narrowed by competitors and other species; it equals the fundamental niche only where nothing limits it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Clade: one common ancestor and all its descendants. A traditional rank is a clade only if it leaves no descendant out: reptiles without birds are not one."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: cladogram. Label every tip; each branch point is a common ancestor, and tips that join nearer the tips share a more recent ancestor."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "r-strategists: many small offspring, little care, early breeding, short lives; pioneers of new or disturbed habitats. K-strategists: few large, well-cared-for offspring, late breeding, long lives; stable climax communities. Most species sit between."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "As springs warm, species cued by temperature shift their life cycles earlier while species cued by day length shift less, so food peaks and breeding drift apart."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying a competitor changes the fundamental niche. The fundamental niche comes from the species' own tolerances; competitors shrink only the realized niche inside it.",
+    "Calling a group a clade because its members look alike. Similar features can evolve separately in unrelated groups; check that the group holds a common ancestor and every descendant.",
+    "Treating r and K as two boxes. They are ends of a spectrum and the labels are relative, so compare named traits with values, such as offspring per year and age at first breeding.",
+    "Writing that climate change \"affects the life cycle\" with no chain. Name the warming, the cue, which species shifts, which does not, and what that does to food and survival."
+  ],
+  "examTips": [
+    "\"Explain\" how a niche changes: define both niches first. The May 2026 HL Paper 2 mark scheme gave a marking point for contrasting the fundamental and realized niche.",
+    "\"Identify\" a feature that shows a species is an r- or K-strategist: quote one trait with its value from the data, such as seeds per plant or age at first breeding.",
+    "\"Outline\" how climate change may affect a species: write a chain from warming, to the change in timing or food, to the effect on the population."
+  ],
+  "readingMinutes": 29
+}

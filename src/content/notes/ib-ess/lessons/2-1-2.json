@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.1.2",
+  "slug": "population-growth-and-carrying-capacity",
+  "title": "Population growth and carrying capacity",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Every environment can support only so many individuals of a species: its [[carrying-capacity|carrying capacity]], set by [[competition|competition]] for the scarcest resources. [[density-dependent-factor|Density-dependent factors]] such as competition, [[predation|predation]] and disease regulate a [[population|population]] around that limit by [[negative-feedback|negative feedback]], giving an [[s-curve|S-curve]]; with no limits a population grows on a [[j-curve|J-curve]] and may boom and bust. Humans have removed many of their [[limiting-factor|limiting factors]], so their carrying capacity is hard to pin down.",
+  "goals": [
+    {
+      "text": "Define carrying capacity and name biotic and abiotic resources that set it.",
+      "bullets": [
+        "2.1.10"
+      ]
+    },
+    {
+      "text": "Explain how density-dependent factors regulate a population by negative feedback, and how [[density-independent-factor|density-independent factors]] differ.",
+      "bullets": [
+        "2.1.11"
+      ]
+    },
+    {
+      "text": "Describe J-curves, S-curves and boom-and-bust growth in numbers and in growth rate.",
+      "bullets": [
+        "2.1.12"
+      ]
+    },
+    {
+      "text": "Explain how humans have removed limiting factors, and why human carrying capacity is so hard to estimate.",
+      "bullets": [
+        "2.1.13",
+        "2.1.14"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.2",
+    "2.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "carrying capacity",
+    "J curve and S curve",
+    "density dependent and density independent factors",
+    "boom and bust population",
+    "St Matthew Island reindeer",
+    "human carrying capacity"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-windthrow-feedback",
+      "prompt": "A storm blows down a few trees in a dense forest, opening a gap. Wind now reaches the trees at the edge of the gap, so more of them blow down and the gap widens. What kind of feedback is this?",
+      "hint": "Ask whether the response makes the first change bigger or reverses it.",
+      "options": [
+        {
+          "text": "positive feedback",
+          "correct": true
+        },
+        {
+          "text": "negative feedback",
+          "correct": false
+        },
+        {
+          "text": "a steady-state equilibrium",
+          "correct": false
+        }
+      ],
+      "explain": "Each tree that falls lets in more wind, which brings down more trees: the change amplifies itself, so it is positive feedback. Negative feedback would close the gap again, for example as young trees grow up into it. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "positive feedback"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-grouse-ticks",
+      "prompt": "On a heather moor, sheep ticks attach to red grouse chicks and feed on their blood for a few days, weakening them but usually not killing them. What kind of interaction is this?",
+      "hint": "Ask who gains, who is harmed, and whether the harmed one is killed and eaten.",
+      "options": [
+        {
+          "text": "parasitism",
+          "correct": true
+        },
+        {
+          "text": "predation",
+          "correct": false
+        },
+        {
+          "text": "mutualism",
+          "correct": false
+        }
+      ],
+      "explain": "The tick gains food and the grouse is harmed without being killed and eaten, so this is parasitism. Predation kills the prey; in mutualism both species gain. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "parasitism"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "carrying-capacity",
+      "heading": "Carrying capacity and limiting factors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Think of white storks (Ciconia ciconia) in an invented river valley. Each pair needs a nest site on a tall pole, roof or tree, and wet meadows full of frogs and insects to feed its chicks. However fast the storks breed, the valley can hold only so many pairs."
+        },
+        {
+          "type": "definition",
+          "term": "carrying capacity",
+          "statement": "The largest population of one species that a given environment can support in the long term, set by competition for the limited resources available. It changes when those resources change.",
+          "plain": "How many the place can feed and house for the long term."
+        },
+        {
+          "type": "text",
+          "text": "Carrying capacity is written $K$. It belongs to one species in one environment: the same valley has a different $K$ for frogs."
+        },
+        {
+          "type": "definition",
+          "term": "limiting factor",
+          "statement": "A biotic or [[abiotic-factor|abiotic factor]] that restricts the growth, abundance or distribution of a population when it is in short supply or at an unfavourable level.",
+          "plain": "The thing that runs out first, or the condition that holds the population back."
+        },
+        {
+          "type": "text",
+          "text": "Resources that can limit a population include abiotic ones, such as water, space, nest or burrow sites, light, and nutrients like nitrate for plants. Biotic ones include food plants, prey, pollinators and hosts. Interactions with other species, such as predators and competitors, also lower $K$."
+        },
+        {
+          "type": "text",
+          "text": "As numbers rise, individuals compete for each resource. The scarcest resource sets $K$ first. Increase it and $K$ rises, but only until another resource becomes the scarcest."
+        },
+        {
+          "type": "text",
+          "text": "So $K$ is not fixed. A drought year shrinks the storks' meadows and lowers $K$; new nest poles raise it, if food allows."
+        },
+        {
+          "type": "check",
+          "id": "check-stork-platforms",
+          "prompt": "A survey of the invented valley estimates how many stork pairs each resource could support: $\\begin{array}{lc} \\text{Resource} & \\text{Pairs it could support} \\\\ \\hline \\text{nest sites} & 9 \\\\ \\text{food in wet meadows} & 15 \\\\ \\text{undisturbed feeding areas} & 21 \\end{array}$ A trust then puts up 10 new nest poles. Using this simple model, what is the new carrying capacity, in pairs?",
+          "hint": "Work out what each resource can support after the change, then find which one now runs out first.",
+          "options": [
+            {
+              "text": "$15$",
+              "correct": true
+            },
+            {
+              "text": "$19$",
+              "correct": false
+            },
+            {
+              "text": "$9$",
+              "correct": false
+            },
+            {
+              "text": "$21$",
+              "correct": false
+            }
+          ],
+          "explain": "Nest sites rise to $9 + 10 = 19$ pairs, but food supports only 15, so food is now the limiting factor and $K = 15$ pairs. Answering 19 forgets that another resource takes over; 9 ignores the new poles; 21 takes the most plentiful resource instead of the scarcest.",
+          "verify": {
+            "kind": "exact",
+            "truth": "Min(9+10, 15, 21)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "regulation",
+      "heading": "Density-dependent regulation and negative feedback",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Treat a population as a system. Births and immigration are its inputs; deaths and emigration are its outputs. It grows while inputs exceed outputs and stays steady when they balance."
+        },
+        {
+          "type": "definition",
+          "term": "density-dependent factor",
+          "statement": "A factor whose effect on a population grows stronger as population density rises, such as competition for resources, predation or disease. These factors tend to regulate a population around its carrying capacity by negative feedback.",
+          "plain": "Something that hits a crowded population harder than a sparse one."
+        },
+        {
+          "type": "text",
+          "text": "Above $K$, each individual gets less food, water or space, so fewer young are born and more individuals die. Predators find dense prey more easily and may switch to it, so a larger share is eaten."
+        },
+        {
+          "type": "text",
+          "text": "Pathogens and parasites pass more easily between crowded individuals, so disease spreads faster. Each effect raises the death rate or lowers the birth rate, and numbers fall back towards $K$."
+        },
+        {
+          "type": "text",
+          "text": "Below $K$, the same pressures ease, so the population rises again. This is [[negative-feedback|negative feedback]]: the change produces a response that reverses it, holding the population near an equilibrium."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-2-density-loop",
+          "alt": "Negative feedback loop regulating a population, with three boxes in a ring joined by arrows running clockwise. Population density, plus sign, to competition, predation and disease: a denser population faces more of each. Competition, predation and disease, plus sign, to death rate: more of them raise the death rate. Death rate, minus sign, back to population density: a higher death rate lowers the density. A marker in the middle reads negative feedback.",
+          "caption": "Density-dependent factors form a negative feedback loop: one minus link makes the loop stabilising."
+        },
+        {
+          "type": "definition",
+          "term": "density-independent factor",
+          "statement": "A factor whose effect on a population does not depend on population density, such as a frost, flood, drought or fire. It can change population size greatly but does not regulate it.",
+          "plain": "Something that strikes whether the population is crowded or not."
+        },
+        {
+          "type": "text",
+          "text": "A density-independent event has no feedback: it does not get weaker as numbers fall, so it cannot hold a population near $K$. To tell the two apart from data, compare the percentage killed at different densities, not the number."
+        },
+        {
+          "type": "example",
+          "id": "ex-cricket-deaths",
+          "question": "In an invented study, field crickets were counted in four grassland plots over one winter. $\\begin{array}{lcccc} \\text{Density (crickets per m}^2) & 10 & 20 & 40 & 80 \\\\ \\hline \\text{Killed by frost} & 3 & 6 & 12 & 24 \\\\ \\text{Killed by a fungal disease} & 1 & 4 & 14 & 44 \\end{array}$ Deaths are per m². Using the data, identify which cause of death is density-dependent, and explain how it could regulate the cricket population. [4]",
+          "steps": [
+            "Turn each count into a percentage of the density: frost killed $\\tfrac{3}{10}$, $\\tfrac{6}{20}$, $\\tfrac{12}{40}$ and $\\tfrac{24}{80}$, which is 30% every time.",
+            "The disease killed $\\tfrac{1}{10} = 10\\%$, $\\tfrac{4}{20} = 20\\%$, $\\tfrac{14}{40} = 35\\%$ and $\\tfrac{44}{80} = 55\\%$.",
+            "A share that rises with density marks the density-dependent factor; a constant share does not."
+          ],
+          "answer": "The fungal disease is density-dependent: the percentage it killed rose from 10% at 10 crickets per m² to 55% at 80 crickets per m². Frost killed 30% at every density, so it is density-independent. In crowded plots crickets meet more often, so the fungus spreads faster and kills a larger share. The disease therefore raises the death rate most when numbers are high, a negative feedback that pulls the population back towards carrying capacity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "disease is density-dependent (10% to 55%), frost density-independent (30% throughout); spreads faster when crowded; negative feedback towards carrying capacity",
+            "requires": [
+              "density-dependent",
+              "10%",
+              "55%",
+              "30%",
+              [
+                "spreads faster",
+                "spread faster"
+              ],
+              "negative feedback",
+              "carrying capacity"
+            ],
+            "forbids": [
+              "frost is density-dependent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gull-factor",
+          "prompt": "Herring gulls nest packed together on an invented sea cliff. Which event would act as a density-dependent factor on this colony?",
+          "hint": "For each event, ask whether the share of gulls affected would be bigger if the colony were more crowded.",
+          "options": [
+            {
+              "text": "a bird flu virus passing between neighbouring nests",
+              "correct": true
+            },
+            {
+              "text": "a summer storm washing a third of the nests off the ledges",
+              "correct": false
+            },
+            {
+              "text": "a cold spring delaying egg-laying across the colony",
+              "correct": false
+            },
+            {
+              "text": "an oil spill coating gulls that feed offshore",
+              "correct": false
+            }
+          ],
+          "explain": "A virus passed by contact spreads faster the closer the nests are, so it takes a larger share in a crowded colony. The storm takes about a third however many nests there are, so it is density-independent even though it kills many gulls.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a bird flu virus passing between neighbouring nests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-curves",
+      "heading": "J-curves, S-curves and boom and bust",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Put a few individuals into a new, empty habitat and watch the numbers. What happens next depends on when limiting factors start to act."
+        },
+        {
+          "type": "definition",
+          "term": "J-curve",
+          "statement": "A population growth curve showing exponential growth: numbers increase by a constant proportion in each time interval because no limiting factors act. In nature it cannot continue and often ends in a sudden crash.",
+          "plain": "Faster and faster growth, with nothing holding it back."
+        },
+        {
+          "type": "definition",
+          "term": "S-curve",
+          "statement": "A population growth curve that starts slowly, rises exponentially, then slows and levels off at the carrying capacity as density-dependent limiting factors begin to act.",
+          "plain": "Growth that speeds up, slows down, then levels off."
+        },
+        {
+          "type": "text",
+          "text": "The S-curve has four phases. 1. Lag: few individuals are breeding, and they may not yet know the new habitat, so numbers rise slowly."
+        },
+        {
+          "type": "text",
+          "text": "2. Exponential growth: resources are plentiful, births far exceed deaths, and more adults make more young, a positive feedback. 3. Transitional phase: competition, predation and disease increase, so growth slows."
+        },
+        {
+          "type": "text",
+          "text": "4. Plateau: births plus immigration balance deaths plus emigration. Numbers fluctuate around $K$, held there by negative feedback."
+        },
+        {
+          "type": "text",
+          "text": "Read the curve in two ways. Its height is the number of individuals; its steepness is the growth rate, in individuals per year. Growth is fastest about halfway to $K$, where the curve is steepest, and falls to zero at the plateau, where numbers are largest."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-2-growth-curves",
+          "alt": "Line graph of two invented model populations, each starting with 9 individuals. The x-axis is time in years, from 0 to 20; the y-axis is population size, from 0 to 600. The J-curve (dashed line) rises slowly, then ever more steeply, and leaves the top of the graph at about 8.4 years. The S-curve (solid line) rises slowly, then steeply, then levels off at a dashed horizontal line at 500 marked carrying capacity (K). The S-curve reaches 250, half of K, at 8 years, where it is steepest.",
+          "caption": "Two model populations with the same start: the J-curve meets no limiting factors; the S-curve levels off at $K$."
+        },
+        {
+          "type": "check",
+          "id": "check-fastest-growth",
+          "prompt": "Using the figure, estimate the time at which the S-curve population is growing fastest. Give your answer to the nearest year.",
+          "hint": "Find where the curve is steepest, using what you know about where that happens, then read across to the time axis.",
+          "answer": {
+            "value": 8,
+            "tolerance": 1
+          },
+          "explain": "Growth is fastest at about half of $K$: $500 \\div 2 = 250$ individuals, which the S-curve reaches at about 8 years. Answers from 7 to 9 years are accepted. Choosing the plateau confuses the largest population with the fastest growth.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "log((500-9)/9)/(1/2)",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "A J-curve in nature usually ends in boom and bust. The population overshoots $K$, damages its own resources, and crashes. The classic case is St Matthew Island, a remote island in the Bering Sea, Alaska, with no wolves."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lc} \\text{Year} & \\text{Reindeer on St Matthew Island} \\\\ \\hline 1944 & 29 \\text{ (introduced)} \\\\ 1963 & \\text{about } 6000 \\\\ 1966 & 42 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-reindeer-boom-bust",
+          "question": "Explain why the reindeer population on St Matthew Island boomed and then crashed, rather than levelling off at its carrying capacity. [7]",
+          "steps": [
+            "Plan seven developed points: the starting conditions, the J-curve, the overshoot, the time lag, the falling carrying capacity, the trigger, and why no escape was possible.",
+            "Use the dates and numbers in the table as evidence."
+          ],
+          "answer": "In 1944, 29 reindeer were released on an island with no predators and thick mats of lichen, their main winter food, so almost no limiting factors acted. With plenty of food, births far exceeded deaths and more adults produced more young, so numbers grew exponentially on a J-curve. By 1963 there were about 6000 reindeer, far more than the lichen could sustain, so the population had overshot its carrying capacity. Lichen grows back very slowly, so competition for food took effect only after a long time lag, too late to slow growth gradually. Heavy grazing destroyed the lichen mats, so the carrying capacity itself fell. A very severe winter in 1963–64, a density-independent factor, then struck animals that were already short of food, and most starved. On an island the reindeer could not emigrate, so by 1966 only 42 were left.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no predators and abundant lichen; exponential J-curve; overshoot of carrying capacity (about 6000); time lag as lichen regrows slowly; carrying capacity fell; severe winter 1963-64; no emigration, 42 by 1966",
+            "requires": [
+              "no predators",
+              [
+                "exponential",
+                "exponentially"
+              ],
+              "overshot",
+              "carrying capacity",
+              "time lag",
+              "lichen",
+              "winter",
+              "emigrate",
+              "42"
+            ],
+            "forbids": [
+              "predators caused the crash"
+            ]
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you link these growth patterns to r- and K-strategists and to succession.",
+          "lesson": "2.5.2"
+        }
+      ]
+    },
+    {
+      "id": "humans",
+      "heading": "Human populations and carrying capacity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For most of history, human numbers grew slowly. Disease, hunger, cold and predators kept death rates high. Over the last two centuries people have removed or weakened many of these limiting factors."
+        },
+        {
+          "type": "text",
+          "text": "Natural predators: wolves, bears and big cats were hunted out of most farmed land. Removing top predators also changes ecosystems, letting grazers such as deer multiply and overgraze."
+        },
+        {
+          "type": "text",
+          "text": "Technological advances: vaccines, antibiotics and clean water cut deaths from disease. Fertilizers, irrigation and new crop varieties raised food supply. Fossil-fuel energy powers heating, transport and farm machinery."
+        },
+        {
+          "type": "text",
+          "text": "Degradation of the environment is the cost. Soil erosion, overfishing, falling groundwater and pollution damage the resources that support people and other species, so they can lower carrying capacity for both."
+        },
+        {
+          "type": "example",
+          "id": "ex-world-population",
+          "question": "The table shows the years in which world population reached four milestones. $\\begin{array}{lcccc} \\text{World population (billions)} & 1 & 2 & 4 & 8 \\\\ \\hline \\text{Year reached} & 1804 & 1927 & 1974 & 2022 \\end{array}$ Describe the trend and explain it with reference to limiting factors. [4]",
+          "steps": [
+            "Describe with values: the time to double is $1927 - 1804 = 123$ years, then $1974 - 1927 = 47$ years, then $2022 - 1974 = 48$ years.",
+            "Explain each change: what removed limits, then why doubling stopped getting faster."
+          ],
+          "answer": "World population doubled three times, from 1 billion in 1804 to 8 billion in 2022. The first doubling took 123 years, but the next took only 47 years, so growth sped up sharply in the 1900s. Medicine, clean water and greater food production removed limiting factors such as disease and hunger, so death rates fell faster than birth rates. The last doubling took 48 years, so growth has stopped accelerating, mainly because birth rates have fallen, not because natural limits have been reached.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "doubled three times 1804-2022; doubling times 123, 47, 48 years; limiting factors (disease, hunger) removed so death rates fell; growth no longer accelerating as birth rates fell",
+            "requires": [
+              "1804",
+              "2022",
+              "123 years",
+              "47 years",
+              "48 years",
+              "limiting factors",
+              "death rates fell",
+              "birth rates have fallen"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "So what is Earth's carrying capacity for humans? Other species reach an equilibrium with their ecosystem. Humans are far less limited, for three reasons."
+        },
+        {
+          "type": "text",
+          "text": "1. The human [[niche|niche]] is broad and keeps changing: people eat hundreds of foods and live in almost every biome. 2. Technology keeps widening it, for example by desalinating seawater or growing crops under glass."
+        },
+        {
+          "type": "text",
+          "text": "3. Resources move: a city or country can import food, water and energy, so its population is not limited by local resources. Consumption also differs hugely, so the same land supports more people who consume little than people who consume a lot."
+        },
+        {
+          "type": "text",
+          "text": "Because the human niche and habitat change so fast, estimates of human carrying capacity are disputed, and any estimate holds only for now. The [[ecological-footprint|ecological footprint]] in {{lesson:1.3.2}} turns the question round: how much land does each person need? Birth and death rates are in {{lesson:8.1.1}}."
+        },
+        {
+          "type": "check",
+          "id": "check-island-estimate",
+          "prompt": "An invented island has the data below. $\\begin{array}{lc} \\text{Farmland} & 1200 \\text{ ha} \\\\ \\text{People fed per hectare today} & 5 \\\\ \\text{Change in yield from new irrigation} & +40\\% \\\\ \\text{Cropland per person after a change in diet} & 1.5 \\text{ times today's} \\end{array}$ Today's estimate of its carrying capacity is $1200 \\times 5 = 6000$ people. Both changes happen together. What is the new estimate, in people?",
+          "hint": "Apply each change to the number of people a hectare can feed, one after the other.",
+          "options": [
+            {
+              "text": "$5600$",
+              "correct": true
+            },
+            {
+              "text": "$8400$",
+              "correct": false
+            },
+            {
+              "text": "$12600$",
+              "correct": false
+            },
+            {
+              "text": "$4000$",
+              "correct": false
+            }
+          ],
+          "explain": "Irrigation raises it to $6000 \\times 1.4 = 8400$; each person now needs 1.5 times the land, so $8400 \\div 1.5 = 5600$ people. Answering 8400 ignores the diet; 12600 multiplies by 1.5 instead of dividing; 4000 ignores the irrigation. Technology raised the estimate and consumption lowered it.",
+          "verify": {
+            "kind": "exact",
+            "truth": "1200*5*(14/10)/(15/10)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-islands-imports",
+          "prompt": "Two invented island countries have the same area of farmland, and their farms grow about the same mass of food each year. $\\begin{array}{lcc} & \\text{Ardel} & \\text{Lumo} \\\\ \\hline \\text{Population (millions)} & 2.1 & 6.3 \\\\ \\text{Food eaten per person (kg per year)} & 640 & 650 \\\\ \\text{Share of food grown on the island} & 95\\% & 31\\% \\end{array}$ A student says Lumo has far overshot its carrying capacity and will crash like the St Matthew reindeer. Which statement best explains why Lumo's population has not crashed?",
+          "hint": "Test each statement against a row of the table.",
+          "options": [
+            {
+              "text": "Lumo imports most of its food, so farmland in other countries supports it",
+              "correct": true
+            },
+            {
+              "text": "Lumo's farmland must yield about three times as much food per hectare",
+              "correct": false
+            },
+            {
+              "text": "each person on Lumo eats much less, so the same land feeds more people",
+              "correct": false
+            },
+            {
+              "text": "humans have no carrying capacity, so their numbers cannot overshoot it",
+              "correct": false
+            }
+          ],
+          "explain": "Only 31% of Lumo's food is grown at home, so about 69% is imported: resources move, so its own land does not set its limit. Its farms grow the same mass as Ardel's ($2.1 \\times 640 \\times 0.95 \\approx 1280$ and $6.3 \\times 650 \\times 0.31 \\approx 1270$ thousand tonnes), so higher yields are ruled out, and people eat about the same, so lower consumption is too. Lumo still has limits: they now depend on trade and on other countries' land.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Lumo imports most of its food, so farmland in other countries supports it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: are there limits?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two debates run through this topic. Do wild populations really settle at $K$? And does human ingenuity remove the limits for us?"
+        },
+        {
+          "type": "text",
+          "text": "For regulation: density-dependent factors respond to numbers, so they pull a population back towards $K$. Against: a fire, flood or harsh winter can cut numbers far below $K$ whatever the density, and the reindeer show that feedback can arrive too late."
+        },
+        {
+          "type": "text",
+          "text": "For humans, a [[technocentric|technocentric]] view holds that technology will keep raising carrying capacity, as fertilizers and irrigation have done. An [[ecocentric|ecocentric]] view stresses that degradation lowers it, so a human boom could end like the reindeer's."
+        },
+        {
+          "type": "text",
+          "text": "An [[anthropocentric|anthropocentric]] view looks for managed, sustainable use: less waste, fairer sharing and stable numbers. Most people mix these views. The outcome depends on consumption per person, whether technology's gains last, the time frame, and who bears the costs of degradation."
+        },
+        {
+          "type": "check",
+          "id": "check-counterclaim-evidence",
+          "prompt": "A student writes: \"Technology has raised the Earth's carrying capacity for humans again and again, so it has no limit.\" Which evidence would best support a counterclaim?",
+          "hint": "A counterclaim needs evidence that the gains can be lost, not evidence that they happened.",
+          "options": [
+            {
+              "text": "irrigation in some regions pumps groundwater faster than rain refills it",
+              "correct": true
+            },
+            {
+              "text": "new crop varieties raised grain yields per hectare in many countries",
+              "correct": false
+            },
+            {
+              "text": "world population has grown from about 1 billion to 8 billion since 1804",
+              "correct": false
+            },
+            {
+              "text": "trade carries food from regions with a surplus to regions that lack it",
+              "correct": false
+            }
+          ],
+          "explain": "Groundwater used faster than it is replaced is degradation: the extra food lasts only while the store does, so carrying capacity could fall. Rising yields and rising numbers support the claim; trade moves resources around but shows no limit either way.",
+          "verify": {
+            "kind": "choice",
+            "truth": "irrigation in some regions pumps groundwater faster than rain refills it"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-regulation",
+          "question": "To what extent do density-dependent factors, rather than density-independent factors, control the size of wild populations? [9]",
+          "steps": [
+            "Plan. Definitions: density-dependent and density-independent factor; carrying capacity. Claim: density-dependent factors pull numbers back towards carrying capacity (Soay sheep, St Kilda). Counterclaim: density-independent events cut numbers whatever the density (Mount St Helens, 1980). Judgement: to a large extent over the long term, because it depends on how variable the environment is.",
+            "Claim (with example). Density-dependent factors work by negative feedback: the more crowded a population, the larger the share that starves, is eaten or catches disease, so numbers fall back towards carrying capacity. Soay sheep have lived unmanaged on Hirta, St Kilda, since the 1930s. When numbers outgrow the island's winter grazing, many die, weakened by hunger and gut parasites; in 1989 the population fell by two-thirds within 12 weeks, then grew again. Numbers swing around a limit rather than growing without one.",
+            "Counterclaim (with example). Density-independent factors can matter more in harsh or unstable environments. When Mount St Helens in the USA erupted in 1980, about 7000 deer, elk and bears were killed, whatever their density. Even on St Kilda, the timing of crashes depends on weather such as late-winter rain. Such events change population size but cannot regulate it, because they do not weaken as numbers fall."
+          ],
+          "answer": "Conclusion (judgement). Density-dependent factors control the size of wild populations to a large extent, because only they respond to density and so regulate numbers around carrying capacity over the long term. In variable environments, density-independent events often set the actual size from year to year, and the two interact. So the balance depends on how variable the environment is and on the time scale considered.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent: only density-dependent factors regulate around K in the long term; density-independent events set size in variable environments and interact; depends on environmental variability and time scale",
+            "requires": [
+              "Conclusion",
+              "large extent",
+              "regulate",
+              "depends on",
+              "variable",
+              "time scale"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, balanced claim and counterclaim, and a conclusion that follows."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Carrying capacity ($K$): the maximum number of a species an environment can sustainably support, set by competition for the scarcest resources. It rises or falls when those resources change."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Density-dependent factors (competition, predation, disease) hit a larger share of a denser population, so they regulate it around $K$ by negative feedback. Density-independent factors (frost, flood, fire) can change numbers but cannot regulate them."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: S-curve. Label the axes (time; population size), the lag, exponential, transitional and plateau phases, and $K$ as a dashed line. Growth rate is highest about halfway to $K$ and zero at the plateau."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "J-curve: exponential growth with no limiting factors. In nature it ends in boom and bust when a population overshoots $K$ and damages its resources (reindeer, St Matthew Island: 29 in 1944, about 6000 in 1963, 42 in 1966)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Human carrying capacity is hard to estimate: a broad, changing niche, technology, imported resources and varied consumption mean any estimate is disputed and holds only for now."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying births stop when a population reaches carrying capacity. Births continue at the plateau; they are balanced by deaths (plus emigration minus immigration).",
+    "Calling a storm density-dependent because it killed more animals in a crowded year. More deaths from more animals is expected; check whether the percentage killed rises with density.",
+    "Saying a predator makes a prey growth curve \"different\". Say how: predation lowers $K$, so the prey curve levels off sooner and at a lower size.",
+    "Writing that humans have no carrying capacity. Humans have widened their niche and can import resources, but finite resources and degradation still set limits that change over time."
+  ],
+  "examTips": [
+    "\"Explain\" a growth curve: sketch and annotate it. Recent mark schemes (May 2019, May 2021, May 2024) gave marking points for an annotated diagram as well as for sentences.",
+    "When a question asks about a named species, name one. The May 2024 mark scheme capped an S-curve answer with no named herbivore at 6 of 7 marks.",
+    "\"Describe\" a population graph: quote values with units and years from the axes, then say how the rate changes, before any explanation."
+  ],
+  "readingMinutes": 27
+}

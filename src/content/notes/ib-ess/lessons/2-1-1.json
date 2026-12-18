@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.1.1",
+  "slug": "species-populations-habitats-and-niches",
+  "title": "Species, populations, habitats and niches",
+  "level": "SL",
+  "topic": 2,
+  "summary": "An individual belongs to a [[species|species]] and a [[population|population]]; populations form a [[community|community]], and a community with its surroundings is an ecosystem. Where a population lives depends on abiotic and [[biotic-factor|biotic factors]]. Each species has a two-part name, its own [[habitat|habitat]] and [[niche|niche]], and interacts with others in six ways.",
+  "goals": [
+    {
+      "text": "Place an individual, population, community and ecosystem within the [[biosphere|biosphere]], and apply the biological species concept.",
+      "bullets": [
+        "2.1.1",
+        "2.1.2",
+        "2.1.5",
+        "2.1.18"
+      ]
+    },
+    {
+      "text": "Write scientific names correctly, and use or build a [[dichotomous-key|dichotomous key]] and other identification tools.",
+      "bullets": [
+        "2.1.3",
+        "2.1.4"
+      ]
+    },
+    {
+      "text": "Explain a population's distribution with abiotic and biotic factors, and choose methods to measure [[abiotic-factor|abiotic factors]], including data logging.",
+      "bullets": [
+        "2.1.6",
+        "2.1.7"
+      ]
+    },
+    {
+      "text": "Tell a species' habitat from its niche, using a named species.",
+      "bullets": [
+        "2.1.8",
+        "2.1.19"
+      ]
+    },
+    {
+      "text": "Explain how the six kinds of interaction between populations change their numbers and act as selective pressures.",
+      "bullets": [
+        "2.1.9"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "1.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "habitat vs niche",
+    "biological species concept",
+    "how to construct a dichotomous key",
+    "abiotic and biotic factors examples",
+    "measuring abiotic factors data logger",
+    "predator prey parasitism mutualism competition"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-beehive-storage",
+      "prompt": "A honeybee hive is modelled as a system. Which of these is a storage?",
+      "hint": "A storage is a stock held in the system; the rest move things in or out.",
+      "options": [
+        {
+          "text": "honey kept in the comb",
+          "correct": true
+        },
+        {
+          "text": "nectar carried in by workers",
+          "correct": false
+        },
+        {
+          "text": "heat lost through the hive walls",
+          "correct": false
+        },
+        {
+          "text": "bees flying out to forage",
+          "correct": false
+        }
+      ],
+      "explain": "Honey sits in the hive as a stock. Nectar arriving is an input flow, heat escaping is an output flow, and foragers leaving are an output too. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "honey kept in the comb"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stomata-feedback",
+      "prompt": "As soil dries, a plant closes the pores in its leaves. It then loses water more slowly, so the soil dries more slowly. What kind of feedback is this?",
+      "hint": "Ask whether the response reduces or amplifies the original change.",
+      "options": [
+        {
+          "text": "negative feedback",
+          "correct": true
+        },
+        {
+          "text": "positive feedback",
+          "correct": false
+        },
+        {
+          "text": "a tipping point",
+          "correct": false
+        }
+      ],
+      "explain": "The drying triggers a response that slows the drying, so the change is reduced: negative feedback. Positive feedback would speed the drying up. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "negative feedback"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "levels",
+      "heading": "From one organism to the biosphere",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a farm pond in spring. One common frog (Rana temporaria) sits on the bank. It is an individual: a single organism, and a member of a species."
+        },
+        {
+          "type": "definition",
+          "term": "species",
+          "statement": "Organisms that can breed with one another and whose offspring are themselves fertile (the biological species concept).",
+          "plain": "If two kinds cannot have fertile young together, they are different species."
+        },
+        {
+          "type": "text",
+          "text": "Fertile is the key word. A horse and a donkey can mate, but their offspring, a mule, is almost always infertile. So horses and donkeys are separate species."
+        },
+        {
+          "type": "text",
+          "text": "The concept cannot be tested on fossils or on organisms that reproduce only asexually; taxonomists then compare form and DNA."
+        },
+        {
+          "type": "definition",
+          "term": "population",
+          "statement": "Members of one species that live in one area at one time and can breed with each other.",
+          "plain": "All the common frogs breeding in this pond this year."
+        },
+        {
+          "type": "text",
+          "text": "A population is an interbreeding unit. Frogs in another pond 5 km away form a separate population of the same species, because few frogs move between them. One species can have one population or many."
+        },
+        {
+          "type": "text",
+          "text": "The frogs share the pond with diving beetles, pond snails, water plants and algae. All these interacting populations form a [[community|community]]. Add the non-living parts, the water, mud, light and temperature, and you have an ecosystem: a community interacting with its physical environment."
+        },
+        {
+          "type": "text",
+          "text": "Every ecosystem together makes up the [[biosphere|biosphere]], the parts of Earth where life exists, from the ocean floor to the lower atmosphere. So the levels nest: individual, population, community, ecosystem, biosphere."
+        },
+        {
+          "type": "check",
+          "id": "check-salamander-valleys",
+          "prompt": "Fire salamanders (Salamandra salamandra) live in two invented valleys 40 km apart, separated by a high ridge they never cross. Salamanders from the two valleys, kept together in a zoo, breed and have fertile young. How should an ecologist describe them?",
+          "hint": "Apply the population definition: same species, same area, able to interbreed with each other.",
+          "options": [
+            {
+              "text": "two populations of one species",
+              "correct": true
+            },
+            {
+              "text": "one population of one species",
+              "correct": false
+            },
+            {
+              "text": "two species that never interbreed",
+              "correct": false
+            },
+            {
+              "text": "one community of salamanders",
+              "correct": false
+            }
+          ],
+          "explain": "Their young are fertile, so they are one species. They do not share an area or interbreed in the wild, so they form two populations. A community needs several species.",
+          "verify": {
+            "kind": "choice",
+            "truth": "two populations of one species"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identify",
+      "heading": "Naming and identifying species",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Common names vary: \"robin\" is one bird in Britain (Erithacus rubecula) and another in North America (Turdus migratorius). Scientific names are shared worldwide."
+        },
+        {
+          "type": "definition",
+          "term": "binomial nomenclature",
+          "statement": "The two-part scientific name of a species: the genus name, with a capital letter, then the species name, all in lower case. In print both words are in italics; by hand, both are underlined.",
+          "plain": "Every species gets one two-word name that scientists worldwide share."
+        },
+        {
+          "type": "text",
+          "text": "With millions of species on Earth, classification groups similar species, which makes identification faster and lets you predict traits. Species in one genus share many features: Quercus robur and Quercus rubra are both oaks, and every oak bears acorns."
+        },
+        {
+          "type": "text",
+          "text": "Identification means working out which species one individual belongs to. Dichotomous keys lead you through pairs of features. Reference collections, in museums and herbaria, hold specimens already named by experts for you to compare."
+        },
+        {
+          "type": "text",
+          "text": "DNA surveys match a sequence from a tissue sample, or from environmental DNA (eDNA) shed into water or soil, against a database of named sequences. Apps suggest a name from a photo, and online databases hold descriptions, images and DNA records."
+        },
+        {
+          "type": "definition",
+          "term": "dichotomous key",
+          "statement": "An identification tool made of numbered steps, each offering two contrasting descriptions of one feature, that leads the user to the name of a single species.",
+          "plain": "A chain of either-or questions that ends in a name."
+        },
+        {
+          "type": "example",
+          "id": "ex-leaf-key",
+          "question": "A student collects leaves from four park trees. Ash: divided into leaflets, in pairs along a central stalk with one at the tip. Horse chestnut: divided into five to seven leaflets spreading from one point. English oak: a single blade with deep rounded lobes. Beech: a single oval blade with a smooth or wavy edge. Construct a dichotomous key to identify them. [3]",
+          "steps": [
+            "Find a feature that splits the four into two pairs: two leaves have leaflets, two are single blades.",
+            "Split each pair with one more feature: how the leaflets are arranged, and whether the edge has lobes. Each step gives two visible states and ends in a name or a \"go to\"."
+          ],
+          "answer": "1. Leaf divided into leaflets: go to 2. Leaf a single blade: go to 3. 2. Leaflets spread from one point: horse chestnut. Leaflets in pairs along a central stalk: ash. 3. Edge with deep rounded lobes: English oak. Edge smooth or wavy, without lobes: beech.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "compound vs single blade, then palmate (horse chestnut) vs paired (ash), then lobed (oak) vs unlobed (beech)",
+            "requires": [
+              "go to 2",
+              "go to 3",
+              "horse chestnut",
+              "ash",
+              "English oak",
+              "beech",
+              "spread from one point",
+              "lobes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-beetle-key",
+          "prompt": "A key to four invented ground beetles: $\\begin{array}{lll} 1 & \\text{wing cases spotted} & \\text{go to 2} \\\\ & \\text{wing cases plain} & \\text{go to 3} \\\\ 2 & \\text{spots red} & \\text{species P} \\\\ & \\text{spots yellow} & \\text{species Q} \\\\ 3 & \\text{antennae longer than body} & \\text{species R} \\\\ & \\text{antennae shorter than body} & \\text{species S} \\end{array}$ A black beetle has a yellow stripe on its head, plain wing cases, and antennae half as long as its body. Which species is it?",
+          "hint": "Start at step 1 and use only the feature each step asks about.",
+          "options": [
+            {
+              "text": "species S",
+              "correct": true
+            },
+            {
+              "text": "species Q",
+              "correct": false
+            },
+            {
+              "text": "species R",
+              "correct": false
+            },
+            {
+              "text": "species P",
+              "correct": false
+            }
+          ],
+          "explain": "Plain wing cases send you to step 3, and short antennae give S. The yellow stripe is on the head, not spots on the wing cases, so choosing Q follows a feature the key never asks about.",
+          "verify": {
+            "kind": "choice",
+            "truth": "species S"
+          }
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "heading": "What decides where a population lives",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a rocky shore, pools near the low-tide mark are full of seaweed, while pools near the top are almost bare. Why?"
+        },
+        {
+          "type": "text",
+          "text": "[[biotic-factor|Biotic factors]] are the living parts of an ecosystem that affect an organism: food, predators, competitors, parasites, pathogens and partners. [[abiotic-factor|Abiotic factors]] are non-living physical and chemical conditions, such as sunlight, temperature, salinity, pH, dissolved oxygen and soil texture."
+        },
+        {
+          "type": "text",
+          "text": "Each species survives only within a range of each factor. Where one factor moves outside that range, the population thins out or is absent."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{ll} \\text{Factor} & \\text{Method} \\\\ \\hline \\text{temperature} & \\text{thermometer or temperature probe} \\\\ \\text{light intensity} & \\text{light meter, at a fixed height} \\\\ \\text{pH} & \\text{pH probe; soil is mixed with distilled water} \\\\ \\text{salinity} & \\text{conductivity probe or refractometer} \\\\ \\text{dissolved oxygen} & \\text{dissolved-oxygen probe} \\\\ \\text{soil texture} & \\text{sieves, or settling soil in a jar of water} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A probe connected to a data logger records automatically at set intervals, for hours or days. It catches changes that single readings miss, such as dissolved oxygen falling at night, when water plants respire but cannot photosynthesise."
+        },
+        {
+          "type": "text",
+          "text": "For fair comparisons, calibrate probes, take readings at the same time of day, and repeat them at each site to find a mean."
+        },
+        {
+          "type": "example",
+          "id": "ex-rock-pools",
+          "question": "Data from an invented survey of four rock pools at low tide on a sunny afternoon: $\\begin{array}{lcccc} \\text{Height above low-tide mark (m)} & 0.5 & 1.5 & 2.5 & 3.5 \\\\ \\hline \\text{Maximum water temperature (°C)} & 15 & 18 & 23 & 28 \\\\ \\text{Salinity (g per kg)} & 35 & 36 & 39 & 43 \\\\ \\text{Cover of a red seaweed (\\%)} & 58 & 41 & 14 & 0 \\end{array}$ Describe and explain the distribution of the red seaweed. [4]",
+          "steps": [
+            "Describe with values and units from both ends of the data, then link each factor to the seaweed, one point per sentence."
+          ],
+          "answer": "The seaweed's cover falls as pool height rises, from 58% at 0.5 m to 0% at 3.5 m. Higher pools are cut off from the sea for longer, so the sun warms them, from 15 °C to 28 °C. Evaporation then makes them saltier, rising from 35 to 43 g per kg. Warmer water also holds less dissolved oxygen. The high pools go beyond the seaweed's tolerance range, so it cannot survive there.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cover falls 58% to 0% with height; higher pools warmer (15 to 28 °C), saltier (35 to 43), less oxygen; beyond tolerance",
+            "requires": [
+              "58%",
+              "0%",
+              [
+                "28 °C",
+                "28°C"
+              ],
+              "saltier",
+              "less dissolved oxygen",
+              "tolerance range"
+            ],
+            "forbids": [
+              "the seaweed needs less light"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-woodland-light",
+          "prompt": "An invented transect runs from inside a wood into a meadow: $\\begin{array}{lcccc} \\text{Distance into meadow (m)} & 0 & 10 & 20 & 30 \\\\ \\hline \\text{Light (\\% of full sun)} & 8 & 30 & 85 & 95 \\\\ \\text{Soil pH} & 6.2 & 6.3 & 6.1 & 6.2 \\\\ \\text{Soil moisture (\\%)} & 34 & 30 & 22 & 28 \\\\ \\text{Plants of species W per m}^2 & 24 & 15 & 2 & 0 \\end{array}$ Which abiotic factor best explains the distribution of species W?",
+          "hint": "For each factor, check whether it changes steadily in step with the plant numbers at every site.",
+          "options": [
+            {
+              "text": "light intensity",
+              "correct": true
+            },
+            {
+              "text": "soil moisture",
+              "correct": false
+            },
+            {
+              "text": "soil pH",
+              "correct": false
+            },
+            {
+              "text": "distance from the wood",
+              "correct": false
+            }
+          ],
+          "explain": "As light rises at every step, species W falls, so it is a shade plant. Moisture rises again from 20 m to 30 m while W keeps falling, and pH hardly changes. Distance is a position, not an abiotic factor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "light intensity"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pond-logger",
+          "prompt": "A student wants to know how low the dissolved oxygen in a weedy pond falls during one summer night. Which method suits this best?",
+          "hint": "Think about when the lowest value happens and whether anyone will be there to read it.",
+          "options": [
+            {
+              "text": "log dissolved oxygen every 10 minutes overnight",
+              "correct": true
+            },
+            {
+              "text": "read dissolved oxygen once at midday",
+              "correct": false
+            },
+            {
+              "text": "read dissolved oxygen at 6 pm and midnight",
+              "correct": false
+            },
+            {
+              "text": "log water temperature every 10 minutes overnight",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen keeps falling through the night as organisms respire, so the lowest value comes near dawn, when no one is reading. A logger records the whole night. Two evening readings miss the low point; temperature is the wrong factor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "log dissolved oxygen every 10 minutes overnight"
+          }
+        }
+      ]
+    },
+    {
+      "id": "niche",
+      "heading": "Habitat and niche",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "habitat",
+          "statement": "The location where an organism, population, species or community lives: its geographical and physical place, and the type of ecosystem that meets all the conditions it needs to survive.",
+          "plain": "Its address."
+        },
+        {
+          "type": "definition",
+          "term": "niche",
+          "statement": "Everything a species or population depends on, from biotic and abiotic conditions to resources: its role in the ecosystem, including how it obtains food and every interaction that affects its growth, survival and reproduction.",
+          "plain": "Its way of life: what it needs and what it does."
+        },
+        {
+          "type": "text",
+          "text": "Take the common kingfisher (Alcedo atthis). Its habitat is slow-flowing rivers, canals and lakes with clear water in lowland Europe and Asia. Its niche is everything below, at that address."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{ll} \\text{Niche parameter} & \\text{Kingfisher} \\\\ \\hline \\text{food} & \\text{small fish, such as minnows, and water insects} \\\\ \\text{feeding} & \\text{dives from a perch over clear water} \\\\ \\text{breeding} & \\text{digs a nest burrow in a steep earth bank} \\\\ \\text{abiotic needs} & \\text{water that stays unfrozen in winter} \\\\ \\text{interactions} & \\text{predator of fish; prey of cats and rats} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Two species can share a habitat yet have different niches. The more their niches overlap, the more they compete for the same resources."
+        },
+        {
+          "type": "example",
+          "id": "ex-kingfisher-concrete",
+          "question": "A river authority lines a 2 km stretch of lowland river with concrete walls and cuts down the trees that overhang the water. Kingfishers bred along this stretch before the work. Explain how the work could affect the kingfisher population there. [3]",
+          "steps": [
+            "Match each change to one niche parameter it removes, then say what that does to breeding or feeding."
+          ],
+          "answer": "Kingfishers dig nest burrows in steep earth banks, so concrete walls remove their nest sites and they cannot breed there. They hunt by diving from perches over the water, so cutting the overhanging trees removes perches and makes catching fish harder. The stretch is no longer a habitat that meets the kingfisher's niche requirements, so the birds leave or fail to breed, and the local population falls.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "concrete removes earth banks for nest burrows; tree loss removes perches for diving; niche needs unmet, so population falls",
+            "requires": [
+              "nest burrows",
+              "cannot breed",
+              "perches",
+              "catching fish harder",
+              "niche",
+              "population falls"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bat-overlap",
+          "prompt": "Three invented bat species hunt in one forest: $\\begin{array}{llll} \\text{Bat} & \\text{Main prey} & \\text{Where it hunts} & \\text{When it hunts} \\\\ \\hline \\text{A} & \\text{moths} & \\text{above the canopy} & \\text{dusk only} \\\\ \\text{B} & \\text{moths} & \\text{above the canopy} & \\text{all night} \\\\ \\text{C} & \\text{midges} & \\text{over the river} & \\text{all night} \\end{array}$ Which two species are likely to compete most strongly?",
+          "hint": "Compare each pair on food, place and time, and count the overlaps.",
+          "options": [
+            {
+              "text": "bats A and B",
+              "correct": true
+            },
+            {
+              "text": "bats B and C",
+              "correct": false
+            },
+            {
+              "text": "bats A and C",
+              "correct": false
+            },
+            {
+              "text": "all three equally, as they share one forest",
+              "correct": false
+            }
+          ],
+          "explain": "A and B take the same prey in the same place, and their hunting times overlap at dusk. B and C share only their hunting time, and A and C only dusk. Sharing a habitat is not sharing a niche.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bats A and B"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you split a niche into fundamental and realized, and compare r- and K-strategists' life cycles.",
+          "lesson": "2.1.5"
+        }
+      ]
+    },
+    {
+      "id": "interactions",
+      "heading": "How populations interact",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Populations in a community affect each other in six main ways. Each changes population sizes and acts as a selective pressure: individuals with inherited traits that cope better survive and breed more, so those traits become commoner."
+        },
+        {
+          "type": "text",
+          "text": "Herbivory (an animal eating a plant). Cinnabar moth caterpillars can strip common ragwort (Jacobaea vulgaris) bare, and then starve when the ragwort runs out. They store the plant's toxins, and their orange-and-black stripes warn birds away."
+        },
+        {
+          "type": "text",
+          "text": "[[predation|Predation]]. Canada lynx (Lynx canadensis) eat snowshoe hares (Lepus americanus). Canadian fur-trade records show both rising and falling in cycles of about ten years, with lynx peaks following hare peaks."
+        },
+        {
+          "type": "text",
+          "text": "[[parasitism|Parasitism]]. The common cuckoo (Cuculus canorus) lays its eggs in the nests of reed warblers, which raise the cuckoo chick instead of their own."
+        },
+        {
+          "type": "text",
+          "text": "[[mutualism|Mutualism]]. Yucca moths pollinate yucca flowers and lay eggs in them. The yucca sets seed only when its moth pollinates it, and the moth's larvae feed only on yucca seeds."
+        },
+        {
+          "type": "text",
+          "text": "Disease (a pathogen or, here, an infectious cancer harming its host). Devil facial tumour disease, first recorded in Tasmanian devils in 1996, spreads by biting. Devil populations where it has been present for several years have fallen by up to 80%."
+        },
+        {
+          "type": "text",
+          "text": "[[competition|Competition]]. Grey squirrels (Sciurus carolinensis), brought to Britain from North America in the late 1800s, take the same seeds as native red squirrels (Sciurus vulgaris) and carry squirrelpox, which kills reds. Reds have gone from most of England. Competition between species is interspecific; within one species it is intraspecific."
+        },
+        {
+          "type": "text",
+          "text": "Feeding relationships can be modelled. In the predator–prey model below, more prey feed more predators, more predators eat down the prey, and fewer prey then starve the predators. This negative feedback produces cycles, an [[emergent-property|emergent property]] of the pair."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-1-predator-prey",
+          "alt": "Line graph of an invented predator-prey model over 20 years. The x-axis is time in years, from 0 to 20; the y-axis is population size in arbitrary units, from 0 to 100. The prey population (solid line) rises and falls between about 25 and 95, peaking at years 2.5 and 12.5. The predator population (dashed line) rises and falls between about 10 and 30, peaking at years 5 and 15, two and a half years after each prey peak. Both cycles repeat every 10 years.",
+          "caption": "An invented model: predator peaks lag behind prey peaks."
+        },
+        {
+          "type": "check",
+          "id": "check-predator-fall",
+          "prompt": "Using the figure, the predator population falls from year 5 to year 10. Which statement best explains this fall?",
+          "hint": "Read what the prey line is doing just before and during the predators' fall.",
+          "options": [
+            {
+              "text": "prey numbers were already falling, so food became scarce for each predator",
+              "correct": true
+            },
+            {
+              "text": "prey numbers were at their lowest when the predators began to fall",
+              "correct": false
+            },
+            {
+              "text": "the predators had eaten every prey animal by year 5",
+              "correct": false
+            },
+            {
+              "text": "predator numbers peaked, so they began to compete for den sites",
+              "correct": false
+            }
+          ],
+          "explain": "Prey fall from their peak at year 2.5, so by year 5 food is getting scarce and predators breed less. Prey are at their lowest at year 7.5, not year 5, and they never reach zero. The model links predators only to their food.",
+          "verify": {
+            "kind": "choice",
+            "truth": "prey numbers were already falling, so food became scarce for each predator"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-cuckoo-yucca",
+          "question": "Using named examples, explain how parasitism and mutualism can affect the populations of the species involved and the selective pressures acting on them. [7]",
+          "steps": [
+            "Plan seven developed points: for each relationship, what it does to numbers, then the selective pressure on each partner."
+          ],
+          "answer": "The common cuckoo is a brood parasite that lays its eggs in reed warbler nests. The cuckoo chick pushes the host's eggs out, so a parasitised pair raises no young of its own from that nest and host population growth falls. The cuckoo depends on its hosts, so fewer hosts means fewer cuckoo chicks, and the two populations are linked. Reed warblers that reject odd-looking eggs raise their own young, so egg rejection is favoured by natural selection. In turn, cuckoos whose eggs closely match the host's are rejected less often, so egg mimicry is favoured, an arms race. Yucca moths pollinate yucca flowers and their larvae eat only some of the seeds, so each species needs the other to reproduce and their populations rise and fall together. Yuccas tend to drop flowers carrying too many moth eggs, so moths that overload a flower lose their young, which favours moths that lay few eggs per flower.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cuckoo parasitism lowers host breeding, links populations, selects egg rejection and mimicry; yucca–moth mutualism links populations, flower abortion selects restrained egg laying",
+            "requires": [
+              "brood parasite",
+              "raises no young",
+              "fewer hosts",
+              "egg rejection",
+              "egg mimicry",
+              "rise and fall together",
+              "lay few eggs"
+            ],
+            "forbids": [
+              "in order to survive the species decided",
+              "the warblers learn to evolve"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stick-insect-selection",
+          "prompt": "Shrikes, birds that hunt insects by sight, reach an invented island where a stick insect lives on dark bark. Its body colour is inherited. Dark insects rise from 25% to 70% of the population in 18 years. Which statement best explains this?",
+          "hint": "Think about which individuals reach adulthood, and which traits pass to offspring.",
+          "options": [
+            {
+              "text": "shrikes saw and ate pale insects first, and dark ones survived to breed",
+              "correct": true
+            },
+            {
+              "text": "the insects turned darker because they needed to hide from shrikes",
+              "correct": false
+            },
+            {
+              "text": "each insect darkened after escaping a shrike attack",
+              "correct": false
+            }
+          ],
+          "explain": "The shrikes are a selective pressure: dark insects survive to breed and pass on their colour. Need does not change an inherited trait, and a colour gained after an attack is not passed on.",
+          "verify": {
+            "kind": "choice",
+            "truth": "shrikes saw and ate pale insects first, and dark ones survived to breed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seedling-thinning",
+          "prompt": "A forester sows ash seeds thickly in a fenced, weeded nursery bed, about 400 to a square metre. Two years later only 60 seedlings per square metre are alive. The tallest survived; the dead ones were short and pale, with no bite marks or signs of infection. Which interaction best explains the deaths?",
+          "hint": "Ask what the dead seedlings were short of, and which organisms took it from them.",
+          "options": [
+            {
+              "text": "intraspecific competition",
+              "correct": true
+            },
+            {
+              "text": "interspecific competition",
+              "correct": false
+            },
+            {
+              "text": "herbivory",
+              "correct": false
+            },
+            {
+              "text": "disease",
+              "correct": false
+            }
+          ],
+          "explain": "Taller ash seedlings shaded shorter ash seedlings, so the short ones ran out of light. Every competitor was the same species, so it is intraspecific. The bed was weeded, which rules out other species, and the lack of bite marks or infection rules out herbivory and disease.",
+          "verify": {
+            "kind": "choice",
+            "truth": "intraspecific competition"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: which identification tools?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For DNA tools. They identify eggs, larvae, droppings and look-alikes that keys cannot separate. One eDNA sample can reveal many species without disturbing any."
+        },
+        {
+          "type": "text",
+          "text": "For keys, collections and apps. Keys are cheap, work in the field and answer at once. Collections hold the named specimens every other tool relies on. Apps are fast but confuse look-alikes, so experts check their records."
+        },
+        {
+          "type": "text",
+          "text": "It depends on how complete the reference library is for that group, the budget and access to a laboratory, and whether the survey needs only presence or also numbers, ages and condition."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the choice. A technocentric view trusts genetic and automated tools; an ecocentric view prizes undisturbed animals and field knowledge; an anthropocentric view weighs cost and usefulness."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-dna-extent",
+          "question": "To what extent can DNA-based methods replace dichotomous keys and reference collections for identifying species? [9]",
+          "steps": [
+            "Plan. Definitions: identification, DNA survey, reference collection. Claim: DNA finds species that are hard to see (great crested newt eDNA, 2014). Counterclaim: every DNA match relies on specimens named by taxonomists (olinguito, 2013). Judgement: DNA adds to older tools rather than replacing them, because it depends on the reference library.",
+            "Claim (with example). DNA surveys identify species from traces such as skin cells shed into water, so no animal has to be seen or caught. In 2014, after a government-funded trial, Natural England began accepting eDNA from pond water as evidence of great crested newts (Triturus cristatus). One sampling visit replaced the four survey visits traditional methods need, and the trial found eDNA detected newts better.",
+            "Counterclaim (with example). A DNA sequence names a species only if it matches one from a specimen a taxonomist has already identified. The olinguito (Bassaricyon neblina) was described in 2013 after Kristofer Helgen noticed unusual skins in the Field Museum in Chicago, filed for decades as olingos. DNA confirmed the new species only after the specimens showed something was wrong. Mislabelled references would give a DNA survey the wrong name."
+          ],
+          "answer": "Conclusion (judgement). DNA methods can largely replace keys for detecting known species, such as newts in ponds, but they cannot replace the collections and taxonomists behind every match. So they add to traditional tools rather than replace them. How far they can go depends on how complete the reference library is for that group, and on whether the survey needs numbers, ages or condition, which eDNA cannot reliably give.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DNA replaces keys for detecting known species but not the collections behind matches; depends on reference library completeness and whether numbers or condition are needed",
+            "requires": [
+              "add to traditional tools",
+              "depends on",
+              "reference library",
+              "cannot replace"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands. Defined terms, precise vocabulary, a dated example on each side, balanced claim and counterclaim, and a judgement stating what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-trout-counterclaim",
+          "prompt": "An invented river trust says: \"eDNA sampling should replace electric fishing for monitoring the trout in our river.\" Which statement is a counterclaim to this?",
+          "hint": "A counterclaim gives a reason against the proposal; sort each option by which side it supports.",
+          "options": [
+            {
+              "text": "eDNA sampling does not stress or injure any of the fish",
+              "correct": false
+            },
+            {
+              "text": "DNA washed down from an upstream lake can record trout where none live",
+              "correct": true
+            },
+            {
+              "text": "electric fishing cannot reach trout in deep, fast water",
+              "correct": false
+            },
+            {
+              "text": "one water sample can detect several fish species at once",
+              "correct": false
+            }
+          ],
+          "explain": "Water carries DNA downstream, so a sample can record fish that live elsewhere: a reason not to rely on eDNA alone. The other three are reasons for the change, including the negative point about electric fishing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "DNA washed down from an upstream lake can record trout where none live"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Levels: individual, population (one species, same area, same time, able to interbreed), community (all the interacting populations), ecosystem (a community plus its physical environment), biosphere (every part of Earth where life exists)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Species (biological species concept): organisms that can breed together and have fertile young. Horses and donkeys give infertile mules, so they are separate species."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Habitat is where an organism lives. Niche is its role there: every biotic and abiotic condition and resource it depends on, including how it obtains food."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Binomial name: Genus species, genus with a capital letter, species all lower case; italics in print, underlined by hand. Identification tools: dichotomous keys, reference collections, DNA surveys, apps and databases."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Six interactions: herbivory, predation, parasitism, mutualism, disease, competition (interspecific between species, intraspecific within one). Each changes population sizes and acts as a selective pressure."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: predator–prey cycles. Label time on the x-axis, population size on the y-axis, and both lines; in the model, each predator peak lags behind a prey peak."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming a broad group, such as \"dog\" or \"plants\", where a species is asked for. The May 2026 Paper 1 mark scheme credited named species from the figure, not groups.",
+    "Writing \"the colour is different\" as a key feature. Name the body part and both states, such as \"chest green\" versus \"chest grey\".",
+    "Calling competition between two species intraspecific. Intra- means within one species; inter- means between different species.",
+    "Using habitat and niche as if they mean the same. The habitat is the place; the niche is the whole way of life there, food, conditions and interactions included."
+  ],
+  "examTips": [
+    "\"Construct\" a key: each step splits the group with one feature in two visible, contrasting states, and every line ends in a name or a \"go to\". Give a measurement instead of words like \"large\".",
+    "\"State\" a relationship with its exact term. The November 2024 Paper 1 mark scheme refused \"intra-specific competition\" for two predator species.",
+    "\"Outline\" the niche of a named species: one point each for food, abiotic conditions, breeding or shelter needs and interactions. The May 2026 Paper 2 scheme credited temperature range, dissolved oxygen and food supply."
+  ],
+  "readingMinutes": 30
+}

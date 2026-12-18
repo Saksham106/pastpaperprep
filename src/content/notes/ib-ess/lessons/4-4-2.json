@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.4.2",
+  "slug": "pollutants-sewage-treatment-biotic-indices-and-water-quality-indices",
+  "title": "Pollutants, sewage treatment, biotic indices and water quality indices",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Water carries many kinds of pollutant: organic matter, hormone-disrupting chemicals, persistent toxins, plastics and heat. Toxic [[algal-bloom|algal blooms]] and spreading dead zones are two results. You can measure the damage with [[indicator-species|indicator species]], a [[biotic-index|biotic index]] or a weighted [[water-quality|water quality]] index, and cut it with [[sewage-treatment|sewage treatment]], legal standards and citizens' action.",
+  "goals": [
+    {
+      "text": "Name the main kinds of water pollutant with an example of each, and explain how toxic blooms and dead zones form.",
+      "bullets": [
+        "4.4.9",
+        "4.4.10",
+        "4.4.11"
+      ]
+    },
+    {
+      "text": "Explain what primary, secondary and tertiary sewage treatment each remove, and why not everyone has it.",
+      "bullets": [
+        "4.4.12"
+      ]
+    },
+    {
+      "text": "Use indicator species and the Trent biotic index to judge the water quality of a stream.",
+      "bullets": [
+        "4.4.13",
+        "4.4.14"
+      ]
+    },
+    {
+      "text": "Calculate a weighted water quality index from the scores of several tests.",
+      "bullets": [
+        "4.4.15"
+      ]
+    },
+    {
+      "text": "Evaluate how drinking-water standards, laws and citizens' action reduce water [[pollution|pollution]].",
+      "bullets": [
+        "4.4.16",
+        "4.4.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2.2",
+    "4.1.2",
+    "4.4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "harmful algal blooms cyanobacteria dinoflagellates",
+    "dead zones and hypoxia",
+    "primary secondary tertiary sewage treatment",
+    "Trent biotic index",
+    "indicator species stonefly bloodworm",
+    "Vernier water quality index calculation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lake-layers",
+      "prompt": "In summer, an invented deep lake has a warm layer from the surface down to 8 m, with cold water below it. Why does oxygen from the air not reach the bottom water?",
+      "hint": "Compare the density of the water at the top and at the bottom.",
+      "options": [
+        {
+          "text": "the two layers do not mix",
+          "correct": true
+        },
+        {
+          "text": "cold water cannot hold oxygen",
+          "correct": false
+        },
+        {
+          "text": "fish near the bottom use it all",
+          "correct": false
+        }
+      ],
+      "explain": "Warm water is less dense, so it floats on the cold layer and the two do not mix: oxygen entering at the surface stays near the surface. Cold water can in fact hold more oxygen than warm water. Revise it in {{lesson:4.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the two layers do not mix"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-river-bod",
+      "prompt": "Water from a river below a town has a BOD of $38 \\text{ mg dm}^{-3}$; water from a mountain spring has $1 \\text{ mg dm}^{-3}$. What does the river's higher BOD show?",
+      "hint": "Ask what the microorganisms in the bottle are using oxygen for.",
+      "options": [
+        {
+          "text": "more organic matter to decompose",
+          "correct": true
+        },
+        {
+          "text": "more dissolved oxygen in the water",
+          "correct": false
+        },
+        {
+          "text": "more nitrate from farm fertilizer",
+          "correct": false
+        }
+      ],
+      "explain": "Microorganisms use oxygen to decompose organic matter, so a high demand means a lot of organic matter, such as sewage. It predicts falling oxygen, not plenty of it, and it does not measure nitrate. Revise it in {{lesson:4.4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "more organic matter to decompose"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "pollutants",
+      "heading": "Water pollutants, toxic blooms and dead zones",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the 1970s and 1980s, boat hulls in yacht harbours were painted with tributyltin (TBT) to stop barnacles. On nearby rocks, dog whelks (Nucella lapillus), small sea snails, began to disappear."
+        },
+        {
+          "type": "text",
+          "text": "TBT leaks from the paint. In female dog whelks, even at very low concentrations, it causes imposex: they grow male sex organs and can no longer breed, so populations near harbours declined."
+        },
+        {
+          "type": "text",
+          "text": "TBT is an [[endocrine-disruptor|endocrine disruptor]]: a chemical that interferes with an animal's hormones. It is one of several kinds of [[pollution|water pollutant]]:"
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lll} \\text{Kind} & \\text{Example} & \\text{How it harms} \\\\ \\hline \\text{Organic matter} & \\text{sewage, food-factory waste} & \\text{decomposers use up oxygen (high BOD)} \\\\ \\text{Dissolved substances} & \\text{tributyltin} & \\text{disrupts hormones, breeding fails} \\\\ \\text{Persistent chemicals} & \\text{PCBs} & \\text{biomagnify up food chains} \\\\ \\text{Plastics} & \\text{nets, bags, microplastics} & \\text{entangle, are eaten, carry toxins} \\\\ \\text{Heat} & \\text{power-station cooling water} & \\text{less dissolved oxygen} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "[[persistent-pollutant|Persistent pollutants]] such as PCBs are not broken down and dissolve in fat, so they [[biomagnification|biomagnify]]: their concentration rises at each trophic level. Plastics, gyres and [[microplastics|microplastics]] are covered in {{lesson:4.4.1}}."
+        },
+        {
+          "type": "text",
+          "text": "Heat is a pollutant too. Warm water holds less dissolved oxygen. At the same time, animals' respiration speeds up, so they need more oxygen just when less is available."
+        },
+        {
+          "type": "check",
+          "id": "check-cooling-outfall",
+          "prompt": "A power station returns cooling water to an invented river. Results: $\\begin{array}{lccc} & \\text{Upstream} & \\text{At outfall} & \\text{3 km downstream} \\\\ \\hline \\text{Temperature (°C)} & 14 & 22 & 18 \\\\ \\text{Dissolved oxygen (mg dm}^{-3}\\text{)} & 9.8 & 7.4 & 8.5 \\\\ \\text{BOD (mg dm}^{-3}\\text{)} & 1.8 & 1.8 & 1.9 \\\\ \\text{Nitrate (mg dm}^{-3}\\text{)} & 1.1 & 1.1 & 1.1 \\end{array}$ Which best explains the lower dissolved oxygen at the outfall?",
+          "hint": "Check which rows change at the outfall and which stay the same.",
+          "options": [
+            {
+              "text": "heating of the river water",
+              "correct": true
+            },
+            {
+              "text": "decomposition of organic waste",
+              "correct": false
+            },
+            {
+              "text": "an algal bloom fed by nutrients",
+              "correct": false
+            }
+          ],
+          "explain": "Temperature rises from 14 to 22 °C while BOD (1.8) and nitrate (1.1) stay the same, so no organic matter or nutrients were added. Warmer water holds less oxygen; as it cools downstream, oxygen recovers to 8.5.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heating of the river water"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "harmful algal bloom (HAB)",
+          "statement": "An [[algal-bloom|algal bloom]] in which some of the organisms produce toxins that can harm or kill humans and other animals.",
+          "plain": "A bloom that poisons, not just one that uses up oxygen."
+        },
+        {
+          "type": "text",
+          "text": "A [[harmful-algal-bloom|harmful algal bloom]] can contain cyanobacteria, protists, algae and dinoflagellates. Only a few kinds make toxins, but some of those toxins can kill."
+        },
+        {
+          "type": "text",
+          "text": "Fresh water. Cyanobacteria make cyanotoxins, the commonest freshwater toxins. In August 2014, a Lake Erie bloom put the toxin microcystin into the tap water of Toledo, Ohio, and hundreds of thousands of people were told not to drink it for about three days."
+        },
+        {
+          "type": "text",
+          "text": "Coasts. Dinoflagellates make other toxins, including neurotoxins, and a dense bloom can turn the sea red: a red tide. Florida's red tides are caused by the dinoflagellate Karenia brevis. Its brevetoxins kill fish and poison people who eat contaminated shellfish."
+        },
+        {
+          "type": "check",
+          "id": "check-lake-dogs",
+          "prompt": "In August, an invented lowland lake is covered in a blue-green scum. Two dogs die within an hour of swimming in it, though fish in the lake seem healthy. What is the most likely cause?",
+          "hint": "Dogs breathe air. Ask which harm acts fast and fits a freshwater lake.",
+          "options": [
+            {
+              "text": "cyanotoxins made by cyanobacteria",
+              "correct": true
+            },
+            {
+              "text": "low dissolved oxygen in the lake",
+              "correct": false
+            },
+            {
+              "text": "toxins from a dinoflagellate red tide",
+              "correct": false
+            },
+            {
+              "text": "pathogens from untreated sewage",
+              "correct": false
+            }
+          ],
+          "explain": "A blue-green scum on fresh water is a cyanobacteria bloom, and their toxins act within minutes. Low oxygen cannot suffocate an air-breathing dog, and the fish are fine anyway. Red tides are coastal dinoflagellates, and sewage pathogens take days to cause illness.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cyanotoxins made by cyanobacteria"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "hypoxic water",
+          "statement": "Water with too little dissolved oxygen for most aquatic animals, usually taken as about $2 \\text{ mg dm}^{-3}$ or less. Anoxic water has no dissolved oxygen at all.",
+          "plain": "Water in which fish and other animals suffocate."
+        },
+        {
+          "type": "text",
+          "text": "Where water stays [[hypoxic-water|hypoxic]], animals that cannot leave die: an aquatic dead zone. Since about 1900, the Baltic Sea's hypoxic area has grown more than tenfold, from about $5\\,000$ to more than $60\\,000 \\text{ km}^2$, mainly from nutrient run-off."
+        },
+        {
+          "type": "text",
+          "text": "Hypoxia has several causes, and they add together: warming, [[stratification|stratification]], sewage and [[eutrophication|eutrophication]]. Their combined effect means dead zones are likely to become more frequent."
+        },
+        {
+          "type": "example",
+          "id": "ex-inlet-hypoxia",
+          "question": "Every late summer, the deep water of an invented sheltered sea inlet becomes hypoxic. A town discharges partly treated sewage into the inlet. Explain how a warming climate could make this hypoxia more frequent and more severe. [4]",
+          "steps": [
+            "Four marks: link each cause to the oxygen in the deep water, one cause per sentence."
+          ],
+          "answer": "Warmer water holds less dissolved oxygen, so the deep water starts each summer with less. Warming also strengthens stratification: the warm, less dense surface layer does not mix with the cold deep water, so oxygen from the air and from photosynthesis cannot reach it. The sewage adds organic matter, and decomposers use up dissolved oxygen in aerobic respiration as they break it down, faster in warmer water. The sewage's nitrates and phosphates also feed algal blooms, and when the algae die and sink, decomposing them uses even more of the deep water's oxygen.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "warm water holds less oxygen; stronger stratification stops mixing; sewage organic matter decomposed by aerobic respiration; nutrients feed blooms whose dead algae are decomposed",
+            "requires": [
+              "holds less dissolved oxygen",
+              "stratification",
+              [
+                "does not mix",
+                "no mixing"
+              ],
+              "organic matter",
+              "decomposers",
+              "aerobic respiration",
+              [
+                "nitrates and phosphates",
+                "nutrients"
+              ],
+              "algae die"
+            ],
+            "forbids": [
+              "algae use up all the oxygen",
+              "cold water holds less oxygen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sewage",
+      "heading": "Sewage treatment and who gets it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Released raw, a city's waste water brings pathogens, a huge [[biochemical-oxygen-demand|BOD]] and a load of nutrients to the river."
+        },
+        {
+          "type": "definition",
+          "term": "sewage treatment",
+          "statement": "The removal of pollutants from waste water before it is released: primary treatment removes solids physically, secondary treatment uses bacteria to break down organic matter, and tertiary treatment removes nutrients and pathogens, mainly by chemical processes.",
+          "plain": "Cleaning dirty water in stages before it goes back to a river or the sea."
+        },
+        {
+          "type": "text",
+          "text": "1. Primary treatment is physical. Screens remove rags and grit, then the sewage stands in settling tanks so suspended solids sink as sludge. This removes solids and some of the BOD."
+        },
+        {
+          "type": "text",
+          "text": "2. Secondary treatment is biological. Air is pumped through the sewage, so aerobic bacteria respire the dissolved organic matter into $\\ce{CO2}$ and water. BOD falls sharply. The bacteria then settle out as more sludge."
+        },
+        {
+          "type": "text",
+          "text": "3. Tertiary treatment is mainly chemical. Added chemicals make phosphate settle out, nitrate is removed (often by [[denitrification|denitrifying]] bacteria), and chlorine, ozone or UV light kill pathogens. It prevents eutrophication and disease downstream."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-2-sewage-treatment",
+          "alt": "Systems diagram of a sewage treatment works with three storages in a row, joined by solid transfer arrows from left to right. Raw sewage enters primary treatment (physical: screens and settling tank), which outputs grit, rags and primary sludge downwards. Settled sewage flows to secondary treatment (biological: aeration tank with bacteria). Air (oxygen) is pumped in from above, carbon dioxide leaves upwards as a dashed transformation arrow, and excess bacteria leave downwards as secondary sludge. Low-BOD water flows to tertiary treatment (mainly chemical: nutrient removal and disinfection), which takes in chemicals from above, outputs phosphate sludge downwards and releases treated effluent to a river on the right. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "Box colour shows the main kind of process at each stage: physical, biological or chemical. Respiration turns organic matter into $\\ce{CO2}$: a transformation."
+        },
+        {
+          "type": "text",
+          "text": "Sludge still has to go somewhere: digesters that make biogas, farmland or landfill."
+        },
+        {
+          "type": "text",
+          "text": "Treatment is unequal. Sewers and treatment works cost a great deal to build and run, so many rural villages and informal settlements are not connected. People downstream then bear the cost of sewage they did not produce."
+        },
+        {
+          "type": "example",
+          "id": "ex-sewage-seven",
+          "question": "Explain how the stages of sewage treatment reduce the harm sewage does to a river, and why treatment is difficult to provide equitably. [7]",
+          "steps": [
+            "Seven marks: what each stage removes and the harm that prevents, then two points on equity."
+          ],
+          "answer": "Primary treatment physically removes large objects and grit with screens, and settling tanks let suspended organic solids sink, so less solid waste and BOD reach the river. Secondary treatment is biological: air is pumped in so aerobic bacteria break down dissolved organic matter, lowering BOD so the river's dissolved oxygen is not used up. The bacteria settle out as sludge, which is removed rather than released. Tertiary treatment removes phosphates and nitrates, mainly chemically, which prevents eutrophication downstream. Disinfection with chlorine, ozone or UV light kills pathogens, protecting people who drink or swim in the water. Treatment is hard to provide equitably because sewers and works are expensive, so poor rural areas and informal settlements are often left unconnected. Tertiary stages also need energy, chemicals and trained staff, so many lower-income places stop at primary or secondary treatment and their rivers still receive nutrients.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "primary removes solids physically; secondary bacteria lower BOD; sludge removed; tertiary removes nutrients against eutrophication; disinfection kills pathogens; cost leaves poor areas unconnected; tertiary needs energy, chemicals, staff",
+            "requires": [
+              "physically",
+              "settling",
+              "aerobic bacteria",
+              "lowering BOD",
+              "sludge",
+              "phosphates and nitrates",
+              "eutrophication",
+              "pathogens",
+              "expensive",
+              [
+                "informal settlements",
+                "unconnected"
+              ],
+              "energy, chemicals"
+            ],
+            "forbids": [
+              "secondary treatment removes phosphates",
+              "primary treatment is biological"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-missing-stage",
+          "prompt": "An invented town's sewage works gives these results, in mg dm⁻³: $\\begin{array}{lcc} & \\text{Raw sewage} & \\text{Effluent released} \\\\ \\hline \\text{Suspended solids} & 350 & 20 \\\\ \\text{BOD} & 300 & 12 \\\\ \\text{Phosphate} & 9.0 & 8.4 \\end{array}$ The lake below the works has algal blooms every summer. Which stage of treatment does the works most likely lack?",
+          "hint": "For each row, ask which stage removes that pollutant, and whether it fell.",
+          "options": [
+            {
+              "text": "tertiary treatment",
+              "correct": true
+            },
+            {
+              "text": "secondary treatment",
+              "correct": false
+            },
+            {
+              "text": "primary treatment",
+              "correct": false
+            }
+          ],
+          "explain": "Solids fell from 350 to 20 and BOD from 300 to 12, so the physical and biological stages work. Phosphate barely changed (9.0 to 8.4), and removing it is a tertiary job, so the lake keeps blooming. Choosing secondary treatment confuses lowering BOD with removing nutrients.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tertiary treatment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicators",
+      "heading": "Indicator species and biotic indices",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Lift a stone from a clear upland stream and flattened nymphs cling to it. Below a village outfall, the stones carry only red, wriggling larvae."
+        },
+        {
+          "type": "definition",
+          "term": "indicator species",
+          "statement": "A species whose presence, absence or abundance shows the conditions of its environment, such as how polluted the water is.",
+          "plain": "A living pollution gauge."
+        },
+        {
+          "type": "text",
+          "text": "Intolerant species need clean, well-oxygenated water. Stonefly nymphs and mayfly nymphs disappear soon after dissolved oxygen falls, so finding them shows clean water."
+        },
+        {
+          "type": "text",
+          "text": "Tolerant species survive in polluted water. Bloodworms, the larvae of Chironomus midges, have haemoglobin that takes up scarce oxygen. Sludge worms (Tubifex) live in oxygen-poor organic mud."
+        },
+        {
+          "type": "definition",
+          "term": "biotic index",
+          "statement": "A score for water quality worked out indirectly from the organisms living there, using their tolerance to pollution, their relative abundance and the diversity of the community.",
+          "plain": "A water-quality score worked out from the animals living there."
+        },
+        {
+          "type": "text",
+          "text": "The Trent biotic index scores a river from 0 (heavily polluted) to 10 (clean). To apply it: 1. Take a kick sample: hold a net downstream on the bed of a riffle and disturb the stones for a set time, such as one minute."
+        },
+        {
+          "type": "text",
+          "text": "2. Sort the invertebrates, identify them with a [[dichotomous-key|dichotomous key]] and count how many groups are present. 3. Find the most sensitive group present: that sets the row. 4. Read across to the column for the total number of groups."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lcccc} \\text{Most sensitive group present} & 0\\text{–}1 & 2\\text{–}5 & 6\\text{–}10 & 11\\text{–}15 \\\\ \\hline \\text{Stonefly nymphs, 2+ species} & - & 7 & 8 & 9 \\\\ \\text{Stonefly nymphs, 1 species} & - & 6 & 7 & 8 \\\\ \\text{Mayfly nymphs, 2+ species} & - & 6 & 7 & 8 \\\\ \\text{Mayfly nymphs, 1 species} & - & 5 & 6 & 7 \\\\ \\text{Caddis larvae} & 4 & 4 & 5 & 6 \\\\ \\text{Freshwater shrimp} & 3 & 4 & 5 & 6 \\\\ \\text{Water louse} & 2 & 3 & 4 & 5 \\\\ \\text{Sludge worms or bloodworms} & 1 & 2 & 3 & 4 \\\\ \\text{None of these} & 0 & 1 & 2 & - \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A simplified Trent table: columns give the total number of groups in the sample, entries the index. Use the same net, time and habitat at every site, and repeat through the year."
+        },
+        {
+          "type": "text",
+          "text": "Pair the index with a BOD test ({{lesson:4.4.1}}). BOD shows the organic matter in the water today; the animals show conditions over weeks or months, but cannot name the pollutant."
+        },
+        {
+          "type": "example",
+          "id": "ex-trout-farm",
+          "question": "One-minute kick samples are taken above and below an invented trout farm's outflow: $\\begin{array}{lcc} \\text{Group} & \\text{Above farm} & \\text{Below farm} \\\\ \\hline \\text{Stonefly nymphs} & 17 & 0 \\\\ \\text{Mayfly nymphs} & 26 & 1 \\\\ \\text{Freshwater shrimp} & 40 & 11 \\\\ \\text{Bloodworms} & 2 & 64 \\\\ \\text{Sludge worms} & 0 & 42 \\end{array}$ Using the data, explain what the samples show about water quality below the farm. [4]",
+          "steps": [
+            "Quote the change in the intolerant groups, then the tolerant ones, then give the cause."
+          ],
+          "answer": "Intolerant stonefly nymphs fall from 17 to 0 below the farm, and mayfly nymphs from 26 to 1. These need high dissolved oxygen, so their loss shows that oxygen is low below the farm. Tolerant bloodworms rise from 2 to 64 and sludge worms from 0 to 42, as they survive low oxygen and face less competition. The farm's uneaten feed and fish faeces add organic matter, which decomposers break down using oxygen, so water quality is poorer below the farm.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "intolerant stonefly 17 to 0 and mayfly 26 to 1 show low oxygen; tolerant bloodworms 2 to 64 and sludge worms rise; organic matter from feed and faeces decomposed using oxygen",
+            "requires": [
+              "Intolerant",
+              "17 to 0",
+              "dissolved oxygen",
+              "Tolerant",
+              "2 to 64",
+              "organic matter",
+              "decomposers"
+            ],
+            "forbids": [
+              "bloodworms show clean water",
+              "stonefly nymphs are tolerant"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trent-reading",
+          "prompt": "A kick sample below an invented road bridge contains these groups (individuals): water louse 34, bloodworms 51, freshwater shrimp 3, sludge worms 80, leeches 6, pond snails 12, flatworms 2. Using the simplified Trent table above, what is the site's index?",
+          "hint": "The row depends on which groups are present, not on how many of each you caught.",
+          "options": [
+            {
+              "text": "an index of 5",
+              "correct": true
+            },
+            {
+              "text": "an index of 4",
+              "correct": false
+            },
+            {
+              "text": "an index of 3",
+              "correct": false
+            }
+          ],
+          "explain": "Seven groups puts you in the 6–10 column. The most sensitive group present is the freshwater shrimp, even with only 3 individuals, so the index is 5. Skipping the scarce shrimp and using the water louse row gives 4; using the most numerous group, sludge worms, gives 3.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an index of 5"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spot-tests",
+          "prompt": "Every month at 11 a.m., an invented agency samples a stream above and below a printing works' outfall: $\\begin{array}{lcc} & \\text{Above} & \\text{Below} \\\\ \\hline \\text{Dissolved oxygen (mg dm}^{-3}\\text{)} & 9.6 & 9.5 \\\\ \\text{BOD (mg dm}^{-3}\\text{)} & 2.1 & 2.3 \\\\ \\text{Stonefly and mayfly nymphs} & 31 & 0 \\\\ \\text{Sludge worms} & 4 & 57 \\end{array}$ Which conclusion do these results best support?",
+          "hint": "Compare what the chemical tests measure with what the kick samples measure.",
+          "options": [
+            {
+              "text": "the animals record pollution the tests missed",
+              "correct": true
+            },
+            {
+              "text": "the outfall is harmless, as the tests show",
+              "correct": false
+            },
+            {
+              "text": "the kick sample is less accurate than the tests",
+              "correct": false
+            },
+            {
+              "text": "sludge worms have driven out the nymphs below",
+              "correct": false
+            }
+          ],
+          "explain": "Oxygen and BOD barely change, yet intolerant nymphs fall from 31 to 0 and tolerant sludge worms rise from 4 to 57. The animals live there all the time, so they record pollution a monthly spot test can miss: a discharge at night, or a toxin nobody tested for. Trusting the tests alone ignores that evidence; the kick sample is not less accurate, it measures something else. The worms rose because the nymphs were lost, not the reverse. The animals cannot name the pollutant, so test at other times and for other chemicals next.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the animals record pollution the tests missed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wqi-standards",
+      "heading": "Water quality indices, standards and citizen action",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Nine test results per site are hard to compare; one score is easy. That score is a [[water-quality-index|water quality index (WQI)]]."
+        },
+        {
+          "type": "text",
+          "text": "A WQI is a weighted average. Each test result is turned into a quality value, $Q$, from 0 (worst) to 100 (best), read from that test's curve. Each $Q$ is multiplied by a weighting factor, $w$, larger for the tests that matter more."
+        },
+        {
+          "type": "text",
+          "text": "Vernier's WQI uses nine tests, with weights that add up to 1: dissolved oxygen 0.17, faecal coliform bacteria 0.16, pH 0.11, BOD 0.11, temperature change 0.10, total phosphate 0.10, nitrates 0.10, turbidity 0.08 and total solids 0.07."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{WQI} = \\dfrac{\\sum (Q \\times w)}{\\sum w} \\qquad (Q = \\text{quality value of each test, 0 to 100}; \\; w = \\text{its weighting factor})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "With all nine tests, $\\sum w = 1$. If some are missing, divide by the sum of the weights you did use, so the score stays on the 0 to 100 scale. Scores of 90–100 are excellent, 70–90 good, 50–70 medium, 25–50 bad and 0–25 very bad."
+        },
+        {
+          "type": "example",
+          "id": "ex-canal-wqi",
+          "question": "Six of Vernier's tests are run on an invented canal: $\\begin{array}{lcc} \\text{Test} & Q & w \\\\ \\hline \\text{Dissolved oxygen} & 72 & 0.17 \\\\ \\text{pH} & 90 & 0.11 \\\\ \\text{BOD} & 75 & 0.11 \\\\ \\text{Nitrates} & 85 & 0.10 \\\\ \\text{Total phosphate} & 54 & 0.10 \\\\ \\text{Turbidity} & 62 & 0.08 \\end{array}$ Calculate the canal's WQI, to 1 decimal place. [3]",
+          "steps": [
+            "Multiply each $Q$ by its weight: $72 \\times 0.17 = 12.24$, $90 \\times 0.11 = 9.90$, $75 \\times 0.11 = 8.25$, $85 \\times 0.10 = 8.50$, $54 \\times 0.10 = 5.40$, $62 \\times 0.08 = 4.96$.",
+            "Add them: $\\sum (Q \\times w) = 49.25$.",
+            "Add the weights used: $\\sum w = 0.17 + 0.11 + 0.11 + 0.10 + 0.10 + 0.08 = 0.67$.",
+            "Divide: $49.25 \\div 0.67 = 73.507\\ldots$",
+            "Sense check: the score lies between the lowest and highest $Q$ (54 and 90). It is in the good band, 70 to 90."
+          ],
+          "answer": "$\\text{WQI} \\approx 73.5$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(72*0.17+90*0.11+75*0.11+85*0.10+54*0.10+62*0.08)/(0.17+0.11+0.11+0.10+0.10+0.08)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bathing-wqi",
+          "prompt": "Four tests on an invented bathing lake give: $\\begin{array}{lcc} \\text{Test} & Q & w \\\\ \\hline \\text{Dissolved oxygen} & 40 & 0.17 \\\\ \\text{Faecal coliform} & 20 & 0.16 \\\\ \\text{pH} & 86 & 0.11 \\\\ \\text{Temperature change} & 80 & 0.10 \\end{array}$ What is the lake's WQI, to 1 decimal place?",
+          "hint": "Weight each value, add, then divide by the total weight of the tests done.",
+          "options": [
+            {
+              "text": "$\\text{WQI} \\approx 50.9$",
+              "correct": true
+            },
+            {
+              "text": "$\\text{WQI} \\approx 56.5$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{WQI} \\approx 27.5$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{WQI} \\approx 6.9$",
+              "correct": false
+            }
+          ],
+          "explain": "$40 \\times 0.17 + 20 \\times 0.16 + 86 \\times 0.11 + 80 \\times 0.10 = 27.46$ and $\\sum w = 0.54$, so the WQI is $27.46 \\div 0.54 \\approx 50.9$. The plain mean of the $Q$ values, 56.5, ignores that the two worst tests carry the biggest weights. Stopping at 27.46 gives 27.5; dividing that by the 4 tests gives 6.9.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(40*0.17+20*0.16+86*0.11+80*0.10)/(0.17+0.16+0.11+0.10)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Clean enough for what? The [[world-health-organization|World Health Organization (WHO)]] publishes guideline values for drinking water, such as $50 \\text{ mg dm}^{-3}$ of nitrate. Guidelines are advice. A national or local government turns them into statutory standards: legal limits, with fines for breaking them."
+        },
+        {
+          "type": "text",
+          "text": "Standards also shape development. An [[environmental-impact-assessment|environmental impact assessment]] checks a project against them before approval. When a private firm opens a plant to bottle water in a lower-income country, its permit and the investment deal can require it to meet national limits for its waste and to protect local wells."
+        },
+        {
+          "type": "text",
+          "text": "Citizens can act too, in five main ways. 1. Change consumption and waste disposal: phosphate-free detergents, and no wipes, fats or medicines down the drain. 2. Protest peacefully: marches, blockades, petitions."
+        },
+        {
+          "type": "text",
+          "text": "3. Collect data: [[citizen-science|citizen science]] volunteers kick-sample streams and report outfalls. 4. Form legal teams to take polluters or governments to court. 5. Lobby lawmakers for stricter standards and enforcement."
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: citizens, laws or technology?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Citizens: protest → pressure on a visible polluter → licence withdrawn or practice changed. Consumer choices cut pollution at source, if enough people change."
+        },
+        {
+          "type": "text",
+          "text": "Laws and regulators: binding standards and bans → every polluter must comply, even diffuse and distant ones. But laws are slow, and fail without inspectors and fines."
+        },
+        {
+          "type": "text",
+          "text": "Technology: treatment works → pollutants removed before release. It is effective but costly and unequal, as the sewage example showed."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on whether the source is one point or diffuse, its scale (local or global), the time frame, who bears the costs, and enforcement."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the choice. An [[ecocentric|ecocentric]] view favours cutting pollution at source through lifestyle change and grassroots action. An [[anthropocentric|anthropocentric]] view manages water for people through regulation, standards and negotiation between stakeholders."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view trusts treatment technology to let use continue. The last two both put people first, but trust policy or technical fixes respectively. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-citizens-laws",
+          "question": "To what extent can action by citizens, rather than laws and regulators, reduce water pollution? [9]",
+          "steps": [
+            "Plan. Definitions: water pollution; citizen action. Claim: citizens can close a local point source (Plachimada, 2002–2004). Counterclaim: diffuse or global pollutants needed laws (tributyltin bans, 1982 and 2008). Judgement: citizens start change and laws spread it; it depends on the type and scale of the source.",
+            "Claim (with example). Citizens can stop a polluting point source. A Coca-Cola bottling plant opened at Plachimada in Kerala, India, in 2000. Local people, mostly Adivasi, found their well water unfit to drink, and sludge the plant gave away as fertilizer contained cadmium and lead. Protests by over 1,300 people began in April 2002. The village council revoked the plant's licence in 2003, and production stopped in March 2004.",
+            "Counterclaim (with example). Diffuse and global pollutants need laws. Tributyltin leached from thousands of boat hulls and caused imposex in dog whelks, and no protest could reach every boat owner. France banned TBT on small boats in 1982, and an International Maritime Organization convention banned it on ships from 2008; imposex has since declined on many coasts. Through a legal lens, only a binding rule reached every polluter."
+          ],
+          "answer": "Conclusion (judgement). Citizens' action can reduce water pollution to a large extent when one visible point source harms a local community, as at Plachimada. For diffuse or global pollutants such as TBT, laws and regulators achieve far more. So citizens start change and laws spread it: the balance depends on the type and scale of the source, and on whether citizens can use councils and courts.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent for a local point source; laws achieve more for diffuse or global pollutants; depends on type and scale of source and access to councils and courts",
+            "requires": [
+              "to a large extent",
+              "point source",
+              "laws and regulators",
+              "depends on",
+              [
+                "type and scale",
+                "diffuse or global"
+              ]
+            ],
+            "forbids": [
+              "citizens' action always works alone"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and terminology, named examples with dates and figures, a legal lens, balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-bottling-counterclaim",
+          "prompt": "A company plans a bottling plant that will pump groundwater beside an invented farming town in a lower-income country. A minister judges: \"Our national drinking-water standards will protect the town's wells.\" Which statement is a counterclaim to this judgement?",
+          "hint": "A counterclaim gives a reason the judgement may fail. Test each statement against what standards need in order to work.",
+          "options": [
+            {
+              "text": "the water agency has two inspectors for the province",
+              "correct": true
+            },
+            {
+              "text": "the national nitrate limit matches the WHO guideline",
+              "correct": false
+            },
+            {
+              "text": "national standards are legally binding on the company",
+              "correct": false
+            },
+            {
+              "text": "the plant must pass an impact assessment before building",
+              "correct": false
+            }
+          ],
+          "explain": "A standard protects only if someone tests and enforces it, and two inspectors cannot check a whole province, so that statement weakens the judgement. A limit matching WHO advice, legal force and an assessment before building all support it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the water agency has two inspectors for the province"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{WQI} = \\dfrac{\\sum (Q \\times w)}{\\sum w} \\quad (Q = \\text{quality value of each test, 0 to 100}; \\; w = \\text{its weighting factor}; \\; \\textstyle\\sum w \\text{ covers only the tests done})"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sewage treatment: primary is physical (screens and settling tanks remove solids); secondary is biological (aerobic bacteria break down organic matter, lowering BOD); tertiary is mainly chemical (removes phosphates and nitrates, kills pathogens)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Indicator species: intolerant stonefly and mayfly nymphs show clean, well-oxygenated water; tolerant bloodworms and sludge worms survive pollution. Pollution shows as intolerant species lost and tolerant species abundant."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Harmful algal blooms: in fresh water, cyanobacteria make cyanotoxins; on coasts, dinoflagellates make toxins including neurotoxins, and dense blooms can turn the sea red."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hypoxic water has about $2 \\text{ mg dm}^{-3}$ of dissolved oxygen or less (anoxic water has none). Warming, stratification, sewage and eutrophication combine to make dead zones more frequent."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: sewage treatment. Label raw sewage in, the three stages and what each removes, air into the secondary stage, the sludge outputs and treated effluent out."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying secondary treatment removes nitrates and phosphates. Its bacteria break down organic matter and lower BOD; removing nutrients is a tertiary job.",
+    "Reading bloodworms in a sample as proof of pollution. They live in clean streams too; pollution shows when intolerant species such as stonefly nymphs are missing and tolerant ones are abundant.",
+    "Averaging the quality values without their weights. Multiply each by its weighting factor and divide by the sum of the weights used, so a poor oxygen score pulls the WQI down more than a poor turbidity score.",
+    "Explaining every harmful algal bloom as oxygen loss. A toxic bloom can poison animals that breathe air, such as dogs or people, even where the water has plenty of oxygen."
+  ],
+  "examTips": [
+    "\"Describe a method\" for a biotic index: say where you sample (above and below the source), how (a timed kick sample, identification with a key, counting groups) and what you work out. The May 2021 Paper 1 mark scheme did not accept \"use of fish\".",
+    "Naming an index earns nothing on its own: the May 2022 Paper 2 mark scheme gave no credit for just naming indices such as Trent or Simpson's. Say what each one measures.",
+    "In a WQI calculation, show each $Q \\times w$, their sum and the sum of the weights before you divide."
+  ],
+  "readingMinutes": 29
+}
