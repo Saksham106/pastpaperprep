@@ -3,6 +3,7 @@
 // so notes and bank pages never load a raw bank for them.
 import biologyPracticeJson from "@/data/notes-practice/ib-biology.json";
 import businessManagementPracticeJson from "@/data/notes-practice/ib-business-management.json";
+import essPracticeJson from "@/data/notes-practice/ib-ess.json";
 import chemistryPracticeJson from "@/data/notes-practice/ib-chemistry.json";
 import computerSciencePracticeJson from "@/data/notes-practice/ib-computer-science.json";
 import economicsPracticeJson from "@/data/notes-practice/ib-economics.json";
@@ -53,7 +54,7 @@ export function bankTopicHref(bank: string, topic: string, route?: "core" | "ext
 }
 
 /** Each `bank-subtopics` course's generated counts, by course slug. A new course: generate its file, then add it here. */
-const SOURCES: Record<string, SubtopicPracticeFile> = { "ib-chemistry": chemistryPracticeJson, "ib-physics": physicsPracticeJson, "ib-math-ai": mathsAiPracticeJson, "igcse-physics-0625": physics0625PracticeJson as SubtopicPracticeFile, "ib-biology": biologyPracticeJson, "ib-economics": economicsPracticeJson, "ib-computer-science": computerSciencePracticeJson, "igcse-chemistry-0620": chemistry0620PracticeJson as SubtopicPracticeFile, "igcse-biology-0610": biology0610PracticeJson as SubtopicPracticeFile, "ib-business-management": businessManagementPracticeJson, "igcse-coordinated-sciences-0654": coordinatedSciences0654PracticeJson as SubtopicPracticeFile, "igcse-computer-science-0478": computerScience0478PracticeJson, "igcse-economics-0455": economics0455PracticeJson as SubtopicPracticeFile };
+const SOURCES: Record<string, SubtopicPracticeFile> = { "ib-chemistry": chemistryPracticeJson, "ib-physics": physicsPracticeJson, "ib-math-ai": mathsAiPracticeJson, "igcse-physics-0625": physics0625PracticeJson as SubtopicPracticeFile, "ib-biology": biologyPracticeJson, "ib-economics": economicsPracticeJson, "ib-computer-science": computerSciencePracticeJson, "igcse-chemistry-0620": chemistry0620PracticeJson as SubtopicPracticeFile, "igcse-biology-0610": biology0610PracticeJson as SubtopicPracticeFile, "ib-business-management": businessManagementPracticeJson, "igcse-coordinated-sciences-0654": coordinatedSciences0654PracticeJson as SubtopicPracticeFile, "igcse-computer-science-0478": computerScience0478PracticeJson, "igcse-economics-0455": economics0455PracticeJson as SubtopicPracticeFile, "ib-ess": essPracticeJson as SubtopicPracticeFile };
 
 /** The course's practice file; throws for a course without one. */
 export function subtopicPracticeFile(course: { slug: string }): SubtopicPracticeFile {
