@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "1.2.2",
+  "slug": "feedback-loops-tipping-points-and-resilience",
+  "title": "Feedback loops, tipping points and resilience",
+  "level": "SL",
+  "topic": 1,
+  "summary": "A [[system|system]] stays steady when [[negative-feedback|negative feedback]] counteracts each change. [[positive-feedback|Positive feedback]] amplifies a change and can push a system past a [[tipping-point|tipping point]] into a new stable state. [[resilience|Resilience]], which comes from diversity and large storages, is what keeps a system from tipping.",
+  "goals": [
+    {
+      "text": "Explain negative feedback with a loop diagram, using Daisyworld and other examples.",
+      "bullets": [
+        "1.2.8"
+      ]
+    },
+    {
+      "text": "Tell a [[stable-equilibrium|stable equilibrium]] from a [[steady-state-equilibrium|steady-state equilibrium]], and say how negative feedback holds an ecosystem in one.",
+      "bullets": [
+        "1.2.9"
+      ]
+    },
+    {
+      "text": "Draw positive feedback loops that raise or lower a component, and link them to tipping points and [[regime-shift|regime shifts]].",
+      "bullets": [
+        "1.2.10",
+        "1.2.11",
+        "1.2.12"
+      ]
+    },
+    {
+      "text": "Explain why predator–prey oscillations and trophic cascades are emergent properties.",
+      "bullets": [
+        "1.2.15"
+      ]
+    },
+    {
+      "text": "Explain how diversity and the size of storages give resilience and [[time-lag|time lags]], and how humans reduce them.",
+      "bullets": [
+        "1.2.16",
+        "1.2.17",
+        "1.2.18"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "negative and positive feedback",
+    "Daisyworld model",
+    "tipping point and regime shift",
+    "steady state vs stable equilibrium",
+    "emergent properties ESS",
+    "resilience diversity storage"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-evaporation-flow",
+      "prompt": "Water evaporates from the surface of a lake into the air. Which kind of flow is this?",
+      "hint": "Ask whether the water only moves, or also changes state.",
+      "options": [
+        {
+          "text": "transformation",
+          "correct": true
+        },
+        {
+          "text": "transfer",
+          "correct": false
+        },
+        {
+          "text": "storage",
+          "correct": false
+        }
+      ],
+      "explain": "Liquid water becomes vapour, a change of state, so it is a transformation. A transfer only changes location. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "transformation"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-pond-open",
+      "prompt": "A pond gains rain and sunlight, and loses water vapour and heat. Insects fly in and out. What kind of system is it?",
+      "hint": "Is matter crossing the boundary, or only energy?",
+      "options": [
+        {
+          "text": "open system",
+          "correct": true
+        },
+        {
+          "text": "closed system",
+          "correct": false
+        },
+        {
+          "text": "steady-state system",
+          "correct": false
+        }
+      ],
+      "explain": "Both energy and matter (water, insects) cross the pond's boundary, so it is open. A closed system exchanges energy only. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "open system"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "negative-feedback",
+      "heading": "Negative feedback and equilibrium",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In the boreal forests of Canada, snowshoe hares (Lepus americanus) are the main food of Canada lynx. When hares are plentiful, more lynx survive and breed. More lynx eat more hares, so hare numbers fall. Then lynx go hungry, their numbers fall too, and the hares recover."
+        },
+        {
+          "type": "definition",
+          "term": "negative feedback",
+          "statement": "A feedback loop in which the result of a process damps or reverses that same process, so a change shrinks and the system is held near an [[equilibrium|equilibrium]].",
+          "plain": "The system pushes back against any change, like a thermostat switching the heating off when a room warms up."
+        },
+        {
+          "type": "text",
+          "text": "Negative means counteracting, not harmful. To test a loop, follow it once round. If the change you started with ends up reversed, it is negative feedback."
+        },
+        {
+          "type": "text",
+          "text": "Daisyworld is a [[model|model]] built by James Lovelock and Andrew Watson in 1983 to support the [[gaia-hypothesis|Gaia hypothesis]]. An imaginary planet circles a star that slowly brightens. Its only life is black daisies and white daisies."
+        },
+        {
+          "type": "text",
+          "text": "Black daisies have a low [[albedo|albedo]]: they absorb most of the sunlight that reaches them and warm their surroundings. White daisies have a high albedo: they reflect most of it and cool their surroundings. Both grow best in the same moderate range of temperature."
+        },
+        {
+          "type": "text",
+          "text": "As the star brightens and the planet warms, white daisies grow better than black ones and spread. The planet's albedo rises, it absorbs less sunlight, and the warming is held back (Figure 1)."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-2-daisyworld-loop",
+          "alt": "Negative feedback loop on Daisyworld with four boxes in a ring, joined by arrows running clockwise. Planet temperature, plus sign, to white daisy cover: a warmer planet means more white daisies. White daisy cover, plus sign, to planet albedo: more white daisies raise the albedo. Planet albedo, minus sign, to sunlight absorbed: a higher albedo means less sunlight absorbed. Sunlight absorbed, plus sign, back to planet temperature: less absorbed sunlight lowers the temperature. A marker in the middle reads negative feedback.",
+          "caption": "Figure 1. Negative feedback on Daisyworld. A + arrow means both boxes change the same way; a − arrow means they change opposite ways."
+        },
+        {
+          "type": "text",
+          "text": "Figure 2 compares the living planet with a dead one. Without life, temperature rises with the star's brightness. With daisies, it stays between about 20 and 28 °C over a wide band of brightness: life regulates the temperature."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-2-daisyworld-graph",
+          "alt": "Line graph of an illustrative Daisyworld run, not real data. The horizontal axis is the brightness of the star, relative to today's Sun, from 0.6 to 1.6. The vertical axis is the planet's mean temperature in degrees Celsius, from minus 20 to 80. A straight dashed line for a dead planet rises steadily from minus 20 degrees at brightness 0.6 to 70 degrees at brightness 1.6. A solid line for the planet with daisies follows the dead planet line until about 5 degrees at brightness 0.88, jumps to 20 degrees, then stays between 20 and 28 degrees while the brightness rises from 0.9 to 1.4. Just above brightness 1.4 it jumps up to the dead planet line at about 52 degrees and follows it to 70 degrees.",
+          "caption": "Figure 2. An illustrative Daisyworld run: the shape of the model's result, not real data."
+        },
+        {
+          "type": "text",
+          "text": "Other examples: the hares and lynx above, and a crowded meadow where more plants mean more competition, so fewer seedlings survive and plant numbers fall back."
+        },
+        {
+          "type": "text",
+          "text": "Negative feedback keeps an ecosystem in equilibrium, a balance among its parts. An ecosystem is an open system, so energy and matter keep flowing through it while it stays balanced."
+        },
+        {
+          "type": "definition",
+          "term": "stable equilibrium",
+          "statement": "The condition of a system that tends to return to its previous equilibrium after a disturbance.",
+          "plain": "Knock it, and it settles back."
+        },
+        {
+          "type": "definition",
+          "term": "steady-state equilibrium",
+          "statement": "The condition of an open system whose flows keep running while inputs balance outputs, so its storages show no overall change, only small swings around an average.",
+          "plain": "A lot is happening, but nothing builds up or runs down."
+        },
+        {
+          "type": "text",
+          "text": "A mature rainforest is close to steady state: it photosynthesises and respires all the time, yet its biomass storage stays about the same from year to year. Other ecosystems are in an equilibrium that develops over time. During succession, inputs exceed outputs and storages grow, while negative feedback still steers the change ({{lesson:2.5.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-daisyworld",
+          "question": "Explain how the Daisyworld model shows that life can regulate a planet's temperature. [4]",
+          "steps": [
+            "Give each daisy's albedo, follow the loop once as the star brightens, then compare with a dead planet."
+          ],
+          "answer": "Black daisies have a low albedo and absorb sunlight, while white daisies have a high albedo and reflect it. As the star brightens and the planet warms, white daisies grow better than black ones and spread. The planet's albedo rises, so less sunlight is absorbed and the temperature falls back towards the daisies' preferred range. This is negative feedback, as the response counteracts the warming. A dead planet has no such response, so its temperature rises steadily with the star's brightness.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "black low albedo absorbs, white high albedo reflects; warming favours white daisies; albedo rises, less absorbed, temperature falls back; negative feedback; dead planet just warms",
+            "requires": [
+              "low albedo",
+              "high albedo",
+              [
+                "white daisies grow better",
+                "white daisies spread"
+              ],
+              "albedo rises",
+              "negative feedback",
+              "dead planet"
+            ],
+            "forbids": [
+              "daisies choose",
+              "daisies decide",
+              "positive feedback keeps"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-daisyworld-cools",
+          "prompt": "Suppose the star on Daisyworld dims for a while and the planet starts to cool. Using Figure 1, which change follows?",
+          "hint": "Run the loop with every change in the opposite direction.",
+          "options": [
+            {
+              "text": "black daisies spread and the albedo falls",
+              "correct": true
+            },
+            {
+              "text": "white daisies spread and the albedo rises",
+              "correct": false
+            },
+            {
+              "text": "both kinds of daisy spread and the albedo stays the same",
+              "correct": false
+            },
+            {
+              "text": "black daisies die back and the albedo rises",
+              "correct": false
+            }
+          ],
+          "explain": "On a cooler planet the warmer black daisies do better and spread. The darker planet absorbs more sunlight and warms back up, reversing the cooling. White daisies spreading would cool it further.",
+          "verify": {
+            "kind": "choice",
+            "truth": "black daisies spread and the albedo falls"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-steady-state-decade",
+          "prompt": "The table gives the average carbon flows of an invented woodland in four decades, in tonnes of carbon per hectare per year. $\\begin{array}{c|c|c} \\text{decade} & \\text{carbon in (photosynthesis)} & \\text{carbon out (respiration and decay)} \\\\ \\hline \\text{P} & 14.2 & 8.6 \\\\ \\text{Q} & 10.4 & 10.4 \\\\ \\text{R} & 7.8 & 11.5 \\\\ \\text{S} & 2.6 & 0.9 \\end{array}$ In which decade was the woodland in steady-state equilibrium?",
+          "hint": "Compare what enters with what leaves in each decade.",
+          "options": [
+            {
+              "text": "decade Q",
+              "correct": true
+            },
+            {
+              "text": "decade P",
+              "correct": false
+            },
+            {
+              "text": "decade R",
+              "correct": false
+            },
+            {
+              "text": "decade S",
+              "correct": false
+            }
+          ],
+          "explain": "Only in Q do inputs equal outputs, so the carbon storage stays the same while the flows continue. S has the smallest flows, but $2.6 - 0.9 = 1.7$ tonnes still build up each year. In P the storage grows, as in succession; in R it shrinks.",
+          "verify": {
+            "kind": "choice",
+            "truth": "decade Q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "positive-feedback",
+      "heading": "Positive feedback, tipping points and regime shifts",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Arctic sea ice reflects most of the sunlight that reaches it: bare sea ice has an albedo of about 0.5 to 0.7, the open ocean only about 0.06. Albedo is the fraction of incoming radiation a surface reflects."
+        },
+        {
+          "type": "definition",
+          "term": "positive feedback",
+          "statement": "A feedback loop in which a disturbance is amplified by its own effects, which destabilises the system and pushes it further from equilibrium.",
+          "plain": "The change feeds itself, in whichever direction it started."
+        },
+        {
+          "type": "text",
+          "text": "Follow Figure 3. Warming melts ice, the darker ocean absorbs more sunlight, and the warming grows. Positive means amplifying, not good."
+        },
+        {
+          "type": "figure",
+          "id": "1-2-2-ice-albedo-loop",
+          "alt": "Positive feedback loop for ice and albedo with four boxes in a ring, joined by arrows running clockwise. Global temperature, minus sign, to ice cover: a warmer world has less ice. Ice cover, plus sign, to surface albedo: less ice lowers the albedo. Surface albedo, minus sign, to sunlight absorbed: a lower albedo means more sunlight absorbed. Sunlight absorbed, plus sign, back to global temperature: more absorbed sunlight raises the temperature further. A marker in the middle reads positive feedback.",
+          "caption": "Figure 3. The ice–albedo loop. Two − arrows cancel out, so the loop amplifies the warming."
+        },
+        {
+          "type": "text",
+          "text": "Positive feedback can drive a component down as well as up. In a very small population, members struggle to find mates, so fewer young are born and numbers fall further. In a large one, more adults give more young, and growth speeds up."
+        },
+        {
+          "type": "example",
+          "id": "ex-albedo-absorbed",
+          "question": "A square metre of Arctic sea ice with an albedo of 0.60 receives $250\\text{ W m}^{-2}$ of sunlight. The ice melts, leaving open water with an albedo of 0.06. Calculate the increase in the energy absorbed by this square metre.",
+          "steps": [
+            "The fraction absorbed is $1 - \\text{albedo}$. The ice absorbs $1 - 0.60 = 0.40$ of the sunlight: $250 \\times 0.40 = 100\\text{ W m}^{-2}$.",
+            "The open water absorbs $1 - 0.06 = 0.94$ of it: $250 \\times 0.94 = 235\\text{ W m}^{-2}$.",
+            "Subtract: $235 - 100 = 135\\text{ W m}^{-2}$. The water absorbs more than twice as much energy, which warms it and melts more ice: the positive feedback of Figure 3."
+          ],
+          "answer": "$\\text{increase} = 235 - 100 = 135\\text{ W m}^{-2}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "250*(1-0.06)-250*(1-0.60)",
+            "unit": "W m-2"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-albedo-snow",
+          "prompt": "A light meter over snow-covered sea ice records $420\\text{ W m}^{-2}$ of sunlight arriving and $357\\text{ W m}^{-2}$ reflected. Calculate the albedo of the surface as a percentage, to the nearest whole number.",
+          "hint": "Albedo compares the reflected radiation with the incoming radiation.",
+          "answer": {
+            "value": 85,
+            "tolerance": 0
+          },
+          "explain": "$357 \\div 420 \\times 100 = 85\\%$. Using the absorbed $63\\text{ W m}^{-2}$ instead gives $15\\%$, the share absorbed. Dividing $420$ by $357$ gives about $118\\%$, which is impossible for an albedo.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "357/420*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-loop-negative",
+          "prompt": "Which of these loops is negative feedback?",
+          "hint": "Follow each loop once round: is the first change reversed or made bigger?",
+          "options": [
+            {
+              "text": "more crop pests attract more birds, which then cut pest numbers",
+              "correct": true
+            },
+            {
+              "text": "a smaller wolf pack catches less prey, so fewer cubs survive and it shrinks",
+              "correct": false
+            },
+            {
+              "text": "melting snow exposes dark rock, which warms and melts more snow",
+              "correct": false
+            },
+            {
+              "text": "a growing town attracts more jobs, which attract more people",
+              "correct": false
+            }
+          ],
+          "explain": "The birds reverse the rise in pests that attracted them. The wolf pack is the trap: its numbers fall, but each fall causes a further fall, so it is positive feedback, like the snow and the town.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more crop pests attract more birds, which then cut pest numbers"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Positive feedback tends to drive a system towards a tipping point."
+        },
+        {
+          "type": "definition",
+          "term": "tipping point",
+          "statement": "The minimum amount of change that destabilises a system, after which the system moves to a different equilibrium or stable state.",
+          "plain": "The last straw: one small push more, and the system tips into a different state."
+        },
+        {
+          "type": "text",
+          "text": "Near a tipping point, a small change in one component can cause a large change in the whole system. The system then undergoes a regime shift: it moves to an alternative stable state, which its own feedback loops hold in place. Shifting back often needs far more than undoing the last small change."
+        },
+        {
+          "type": "text",
+          "text": "Eutrophication of a shallow lake is the classic case ({{lesson:4.4.1}}). In the clear state, rooted water plants take up nutrients and hold the sediment down, so algae stay scarce. As nitrate and phosphate concentrations creep up, algae grow, shade the plants and kill them. With the plants gone, more nutrients and sediment stay in the water and algae thrive, so the lake flips to a turbid state dominated by algae."
+        },
+        {
+          "type": "text",
+          "text": "Later in the course you will meet others: coral reefs turning into seaweed-covered reefs, and parts of the Amazon rainforest turning into savanna."
+        },
+        {
+          "type": "example",
+          "id": "ex-lake-tipping",
+          "question": "The table shows data from an invented shallow lake. $\\begin{array}{c|c|c|c} \\text{year} & \\text{phosphate (mg dm}^{-3}\\text{)} & \\text{water clarity (m)} & \\text{plant cover (\\%)} \\\\ \\hline 2010 & 0.03 & 2.4 & 70 \\\\ 2012 & 0.05 & 2.3 & 68 \\\\ 2014 & 0.07 & 2.2 & 65 \\\\ 2016 & 0.09 & 0.6 & 8 \\\\ 2018 & 0.11 & 0.5 & 5 \\\\ 2020 & 0.13 & 0.5 & 4 \\end{array}$ Describe the change in water clarity and explain it using the idea of a tipping point. [4]",
+          "steps": [
+            "Describe the steady driver and the sudden change with values and years, then explain the jump."
+          ],
+          "answer": "Phosphate rose steadily from 0.03 to 0.13 mg dm⁻³. Water clarity fell only slightly, from 2.4 m to 2.2 m, up to 2014, then dropped sharply to 0.6 m by 2016 and stayed low. Between 0.07 and 0.09 mg dm⁻³ of phosphate the lake crossed a tipping point: a small rise caused a large change. Algae shaded out the rooted plants (cover fell from 65% to 8%), and with fewer plants taking up nutrients, algae grew even more: positive feedback. The lake made a regime shift to a new stable state, turbid and dominated by algae.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "phosphate rises steadily; clarity steady 2.4 to 2.2 m then drops to 0.6 m by 2016; tipping point between 0.07 and 0.09; algae shade plants; positive feedback; regime shift to turbid state",
+            "requires": [
+              "0.03",
+              "2.2",
+              "0.6",
+              "tipping point",
+              "positive feedback",
+              [
+                "regime shift",
+                "new stable state"
+              ]
+            ],
+            "forbids": [
+              "negative feedback caused",
+              "algae use up all the oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lake-stays-turbid",
+          "prompt": "The lake's managers then cut its phosphate inputs. $\\begin{array}{c|c|c|c} \\text{year} & \\text{phosphate (mg dm}^{-3}\\text{)} & \\text{water clarity (m)} & \\text{plant cover (\\%)} \\\\ \\hline 2022 & 0.09 & 0.5 & 4 \\\\ 2024 & 0.07 & 0.6 & 5 \\end{array}$ By 2024 phosphate was back to its 2014 level, but the water stayed turbid. Which best explains this?",
+          "hint": "What kept the lake clear before 2014, and is it there now?",
+          "options": [
+            {
+              "text": "few plants remain, so the algae still keep the water turbid",
+              "correct": true
+            },
+            {
+              "text": "phosphate has no effect on algae in a shallow lake",
+              "correct": false
+            },
+            {
+              "text": "the lake is in steady state, so its flows have stopped",
+              "correct": false
+            },
+            {
+              "text": "the plants have recovered, but the algae have not died yet",
+              "correct": false
+            }
+          ],
+          "explain": "Plant cover is still only 5%, so nothing holds the sediment or competes with the algae: the turbid state keeps itself going. Phosphate usually has to fall well below the tipping level before plants return. Steady state never means flows stop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "few plants remain, so the algae still keep the water turbid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emergent-properties",
+      "heading": "Emergent properties",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Study one hare, or one lynx, and you will never see a cycle. Yet hare and lynx numbers in Canada rise and fall roughly every 10 years, with lynx peaks a little after hare peaks. Neither population cycles on its own: the cycle comes from their interaction."
+        },
+        {
+          "type": "definition",
+          "term": "emergent property",
+          "statement": "A property of a whole system that appears as its components interact; the components on their own do not have it.",
+          "plain": "The whole does something that no single part can do."
+        },
+        {
+          "type": "text",
+          "text": "A trophic cascade is another emergent property: a change at the top of a food chain ripples down through each trophic level below. After wolves were reintroduced to Yellowstone National Park in 1995 and 1996, elk browsed less heavily in some valleys, and willows along some streams grew back. How large this effect was is still debated."
+        },
+        {
+          "type": "text",
+          "text": "Other examples: the cool, damp air under a forest canopy, which no single tree makes, and a traffic jam, which no driver wants."
+        },
+        {
+          "type": "check",
+          "id": "check-pond-cascade",
+          "prompt": "Anglers removed every pike, a predatory fish, from an invented pond. $\\begin{array}{l|c|c} & \\text{before} & \\text{two years later} \\\\ \\hline \\text{pike} & 40 & 0 \\\\ \\text{minnows (small fish)} & 2100 & 6500 \\\\ \\text{zooplankton (per litre)} & 120 & 30 \\\\ \\text{algae (\\% of surface)} & 10 & 55 \\end{array}$ Minnows eat zooplankton, and zooplankton graze algae. Why did the algae increase?",
+          "hint": "Follow the change down the food chain one level at a time.",
+          "options": [
+            {
+              "text": "without pike, more minnows ate the zooplankton that graze algae",
+              "correct": true
+            },
+            {
+              "text": "the pike had been eating most of the algae in the pond",
+              "correct": false
+            },
+            {
+              "text": "fewer pike left more zooplankton to graze on the algae",
+              "correct": false
+            }
+          ],
+          "explain": "Without pike, minnows tripled and ate most of the zooplankton, so fewer grazers were left and algae spread: a trophic cascade. Zooplankton fell from 120 to 30, so they did not increase. Pike eat fish, not algae.",
+          "verify": {
+            "kind": "choice",
+            "truth": "without pike, more minnows ate the zooplankton that graze algae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resilience",
+      "heading": "Resilience, diversity and storages",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "After a hot, dry week, a puddle has gone, but the level of a nearby lake has hardly changed. Both lost water to evaporation. The lake's much larger storage absorbed the loss."
+        },
+        {
+          "type": "definition",
+          "term": "resilience",
+          "statement": "The capacity of a system, ecological or social, to resist damage and to recover from, or adapt efficiently to, disturbance; it is the system's tendency to avoid tipping points and stay stable.",
+          "plain": "Knocked hard, it bends rather than breaks."
+        },
+        {
+          "type": "text",
+          "text": "Resilience does not mean nothing changes: a resilient grassland may lose much of its growth in a drought, then recover the next year."
+        },
+        {
+          "type": "text",
+          "text": "Large storages buffer change. A forest's biomass, seed bank and soil nutrients let it regrow after a storm. But a large storage also responds slowly, which causes time lags: a big lake takes years to show the effects of pollution, and years to recover once the pollution stops."
+        },
+        {
+          "type": "text",
+          "text": "Diversity spreads the risk: if one species fails, another with a similar role can take over. The prairies of North America held hundreds of plant species, many deep-rooted, above a thick soil rich in organic matter."
+        },
+        {
+          "type": "text",
+          "text": "Most of it was replaced by monoculture crops such as maize and wheat, losing that diversity and much of the storage. When drought struck the ploughed southern Great Plains in the 1930s, the bare soil blew away in the Dust Bowl."
+        },
+        {
+          "type": "text",
+          "text": "Humans lower resilience by shrinking storages and diversity. Deforestation removes most of the biomass storage, exposes the soil to erosion, and replaces many species with a few, so cleared land recovers slowly, if at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-grassland-drought",
+          "question": "In an invented field experiment, grassland plots sown with different numbers of species were measured in a normal year, in a drought year and in the year after. $\\begin{array}{c|c|c|c|c} \\text{plot} & \\text{plant species} & \\text{normal year (g m}^{-2}\\text{)} & \\text{drought year (g m}^{-2}\\text{)} & \\text{year after (g m}^{-2}\\text{)} \\\\ \\hline \\text{A} & 1 & 400 & 120 & 250 \\\\ \\text{B} & 4 & 380 & 190 & 330 \\\\ \\text{C} & 16 & 360 & 270 & 360 \\end{array}$ The values are plant biomass. Describe and explain the effect of species diversity on the resilience of the plots. [4]",
+          "steps": [
+            "Turn each value into a percentage of normal: drought $120 \\div 400 \\times 100 = 30\\%$, $190 \\div 380 \\times 100 = 50\\%$, $270 \\div 360 \\times 100 = 75\\%$; year after, A $250 \\div 400 \\times 100 = 62.5\\%$ and C $100\\%$.",
+            "Describe the pattern with these values, then give the reason diversity helps."
+          ],
+          "answer": "In the drought, plot A (1 species) kept only 30% of its normal biomass, plot B (4 species) kept 50% and plot C (16 species) kept 75%. The year after, plot C was back to 100% of normal, but plot A had reached only 62.5%. So the more diverse the plot, the better it resisted the drought and the faster it recovered. In a diverse plot, some species are likely to tolerate drought, for example with deep roots, and they keep growing while others fail. They also take over the space left by species that died, so the plot keeps functioning.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "drought: A 30%, B 50%, C 75% of normal; recovery C 100%, A 62.5%; more diverse resists and recovers better; drought-tolerant species keep growing and take over",
+            "requires": [
+              "30%",
+              "75%",
+              "62.5%",
+              "resisted",
+              "recovered",
+              "tolerate drought",
+              "take over"
+            ],
+            "forbids": [
+              "diversity makes each plant stronger"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-grain-store",
+          "prompt": "Two invented farming towns lose their whole harvest in the same year. The next harvest is 12 months away. $\\begin{array}{c|c|c} \\text{town} & \\text{grain in store (tonnes)} & \\text{grain eaten per month (tonnes)} \\\\ \\hline \\text{X} & 5 & 2.5 \\\\ \\text{Y} & 35 & 2.5 \\end{array}$ Which statement is correct?",
+          "hint": "Work out how many months each store lasts.",
+          "options": [
+            {
+              "text": "town Y is more resilient, as its store outlasts the gap",
+              "correct": true
+            },
+            {
+              "text": "town X is more resilient, as a small store responds faster",
+              "correct": false
+            },
+            {
+              "text": "both towns are equally resilient, as both lost one harvest",
+              "correct": false
+            },
+            {
+              "text": "town Y is more resilient, as it eats its grain more slowly",
+              "correct": false
+            }
+          ],
+          "explain": "Y's store lasts $35 \\div 2.5 = 14$ months, beyond the 12-month gap; X's lasts $5 \\div 2.5 = 2$. Both eat the same amount, so storage makes the difference. A small store does respond faster: it runs out sooner.",
+          "verify": {
+            "kind": "choice",
+            "truth": "town Y is more resilient, as its store outlasts the gap"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reef-grazers",
+          "prompt": "Two invented coral reefs are bleached in the same marine heatwave. Reef K still has many species of fish that graze seaweed. Reef L has been overfished, leaving one grazing species. Which outcome is most likely?",
+          "hint": "Ask which reef has back-up if one part of the system fails.",
+          "options": [
+            {
+              "text": "reef L is overgrown by seaweed and stays that way",
+              "correct": true
+            },
+            {
+              "text": "reef K is overgrown, as more fish compete for food",
+              "correct": false
+            },
+            {
+              "text": "both recover at the same rate, as the heat was the same",
+              "correct": false
+            },
+            {
+              "text": "reef L recovers faster, as fewer species must regrow",
+              "correct": false
+            }
+          ],
+          "explain": "Grazing fish keep seaweed off dead coral, leaving space for young corals. With one grazer left, reef L has little back-up, so seaweed can take over: a regime shift.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reef L is overgrown by seaweed and stays that way"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cleared-forest",
+          "prompt": "Two invented patches of hill forest each held about 50 tree species and 300 tonnes of biomass per hectare. Twenty years ago both were cleared, then left alone. $\\begin{array}{c|l|c|c} \\text{plot} & \\text{removed at clearing} & \\text{tree species now} & \\text{biomass now (t ha}^{-1}\\text{)} \\\\ \\hline \\text{M} & \\text{all trees (stumps and topsoil left)} & 35 & 140 \\\\ \\text{N} & \\text{all trees, stumps and topsoil (bulldozed)} & 6 & 25 \\end{array}$ Which best explains why plot N has recovered so much less?",
+          "hint": "Compare the storages each plot was left with after clearing.",
+          "options": [
+            {
+              "text": "plot N was stripped of the stumps and soil it could regrow from",
+              "correct": true
+            },
+            {
+              "text": "plot N lost more of its trees when the forest was cleared",
+              "correct": false
+            },
+            {
+              "text": "plot N held fewer tree species than plot M before clearing",
+              "correct": false
+            },
+            {
+              "text": "plot N has reached steady state, so its biomass has stopped growing",
+              "correct": false
+            }
+          ],
+          "explain": "Both plots lost every tree and began with about 50 species. M kept stumps that resprout and topsoil holding nutrients and a seed bank; bulldozing took these storages, and much of the diversity, from N. Six species is N today, not before clearing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plot N was stripped of the stumps and soil it could regrow from"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Section B (c) and the closing Paper 1 question ask you to weigh ideas like these, such as whether large storages make a system resilient."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the answer. A [[technocentric|technocentric]] view sees large storages as buying time for technology. An [[ecocentric|ecocentric]] view sees time lags as hiding damage, so it urges caution before any tipping point. An [[anthropocentric|anthropocentric]] view weighs who gains from using a storage now against who pays later."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-storages",
+          "question": "To what extent do large storages make a system resilient? [9]",
+          "steps": [
+            "Plan: define resilience and storage; claim: large storages buffer disturbance (ocean heat); counterclaim: time lags slow recovery, and storage cannot replace diversity (Amazon); conclusion: yes in the short term for small disturbances, less over decades."
+          ],
+          "answer": "Definitions and context. Resilience is a system's capacity to resist damage and to recover from, or adapt to, disturbance. A storage is a stock of matter or energy, such as carbon in trees. Large storages buffer change, but they also cause time lags: delays before the system responds to a change.\n\nClaim (with example). Large storages raise resilience by absorbing a disturbance before the system's state changes. The ocean is the clearest case: it took up more than 90% of the energy added to the climate system between 1971 and 2010 (IPCC, 2013). Because of this, the air warmed far less than it would have otherwise. In the same way, a lake survives a heatwave that dries up a puddle, and a forest's seed bank and soil nutrients let it regrow after a storm.\n\nCounterclaim (with example). A large storage resists change in both directions, so it also delays recovery. The heat already stored in the ocean will keep warming it and raising sea level for centuries, even if emissions stop. Size also cannot replace diversity. The Amazon rainforest stores a vast amount of carbon in its biomass, yet Lovejoy and Nobre (2018) suggested that losing 20–25% of the forest could tip parts of it into savanna, as the forest's own recycling of rainfall would weaken.\n\nConclusion (judgement). Large storages make a system more resistant to small, short disturbances, so they raise resilience to a large extent in the short term. Over decades they matter less than diversity, and their time lags can hide a system's approach to a tipping point. A technocentrist may see that lag as time to find a fix; an ecocentrist sees damage building unseen. How far storages help depends on the size and speed of the disturbance compared with the storage, and on the time frame being judged.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "definitions; claim: large storages buffer (ocean took >90% of added energy 1971-2010); counterclaim: time lags delay recovery, storage cannot replace diversity (Amazon 20-25%); judgement: large extent short term, depends on size and speed of disturbance",
+            "requires": [
+              "Definitions and context",
+              "Claim",
+              "Counterclaim",
+              "Conclusion",
+              "90%",
+              "time lags",
+              "diversity",
+              "depends on"
+            ],
+            "forbids": [
+              "negative feedback is bad",
+              "resilience means no change"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, balanced claim and counterclaim, and a conclusion that follows and says what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-aquifer-counterclaim",
+          "prompt": "A student evaluates the claim \"The large aquifer under the invented town of Orrin makes its water supply resilient.\" $\\begin{array}{c|l} \\text{statement} & \\text{evidence} \\\\ \\hline \\text{P} & \\text{The aquifer holds about 40 years of the town's water use.} \\\\ \\text{Q} & \\text{The water table falls 1 m a year, and refilling takes centuries.} \\\\ \\text{R} & \\text{In a recent drought, wells kept running while the river dried up.} \\\\ \\text{S} & \\text{The aquifer is a layer of sandstone about 30 m below the town.} \\end{array}$ Which statement is a counterclaim?",
+          "hint": "A counterclaim is evidence that argues against the claim.",
+          "options": [
+            {
+              "text": "statement Q",
+              "correct": true
+            },
+            {
+              "text": "statement P",
+              "correct": false
+            },
+            {
+              "text": "statement R",
+              "correct": false
+            },
+            {
+              "text": "statement S",
+              "correct": false
+            }
+          ],
+          "explain": "Q shows the store slowly running down, with a time lag before the loss becomes a crisis, so it argues against the claim. P and R support the claim. S only says where the aquifer is, so it argues neither way.",
+          "verify": {
+            "kind": "choice",
+            "truth": "statement Q"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aquifer-evs",
+          "prompt": "An Orrin councillor says: \"Pump what we need now. By the time the aquifer runs low, desalination will be cheap enough to replace it.\" Which environmental value system does this view show most clearly?",
+          "hint": "What does the speaker trust to solve the problem later?",
+          "options": [
+            {
+              "text": "technocentric",
+              "correct": true
+            },
+            {
+              "text": "ecocentric",
+              "correct": false
+            },
+            {
+              "text": "anthropocentric",
+              "correct": false
+            }
+          ],
+          "explain": "The councillor trusts future technology to replace a shrinking natural storage, which is technocentric. An anthropocentric view would also centre on people's needs, but would manage the aquifer now, with rules and quotas. An ecocentric view would protect the aquifer for its own sake.",
+          "verify": {
+            "kind": "choice",
+            "truth": "technocentric"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Negative feedback: the output reverses a change, so it stabilises the system. Positive feedback: the output amplifies a change, upwards or downwards, so it destabilises the system and drives it towards a tipping point."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: feedback loop. Draw each component as a box, label every arrow + (both change the same way) or − (opposite ways), and name the loop: an odd number of − arrows makes it negative, an even number (or none) positive."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Steady-state equilibrium: flows continue, inputs balance outputs, and storages show no overall change. Stable equilibrium: after a disturbance, the system tends to return to its previous equilibrium."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tipping point: the minimum change that destabilises a system. It then undergoes a regime shift to an alternative stable state held by its own feedback loops (e.g. a shallow lake going from clear to turbid)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diversity and large storages usually raise resilience; large storages also respond slowly (time lags). Humans reduce resilience by shrinking storages and diversity, as in deforestation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling negative feedback harmful and positive feedback good. Negative means counteracting a change and positive means amplifying it, whether the result helps or harms.",
+    "Saying positive feedback always makes things increase. It amplifies a change in either direction, so a falling population can keep falling.",
+    "Writing that a system in steady-state equilibrium has no flows. The flows continue; the storages stay about the same because inputs balance outputs.",
+    "Describing the tipping point as the collapse itself. The tipping point is the threshold; the regime shift to a new stable state comes after it.",
+    "Treating resilience as \"nothing changes\". A resilient system can change a lot in a disturbance; what matters is that it recovers or adapts instead of tipping."
+  ],
+  "examTips": [
+    "To \"explain\" a feedback loop, write the chain one link per sentence: the starting change, each effect in turn, then whether the result reverses or amplifies the start. Name the loop negative or positive.",
+    "To \"draw\" a feedback loop, use a box for each component and an arrow for each effect, with + or − on every arrow, and label the loop's type.",
+    "To \"describe\" data with a tipping point, quote values before and after the sudden change and the interval where it happens. Contrast the abrupt change with the steady change in the driver."
+  ],
+  "readingMinutes": 31
+}
