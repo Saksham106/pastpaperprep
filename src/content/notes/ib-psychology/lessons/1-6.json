@@ -1,0 +1,851 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "1.6",
+  "slug": "genetic-inheritance",
+  "title": "Genetic inheritance",
+  "level": "SL",
+  "topic": 1,
+  "summary": "Twin, family and adoption studies suggest that genetic differences go with a moderate share of the differences between people in most behaviours. A [[heritability|heritability]] estimate describes a population in its environments, not one person, and the search for single [[candidate-gene|candidate genes]] has mostly failed to replicate.",
+  "goals": [
+    {
+      "text": "Explain [[genotype-and-phenotype|genotype and phenotype]], and what a heritability estimate does and does not tell you.",
+      "bullets": [
+        "1.6.1"
+      ]
+    },
+    {
+      "text": "Explain the logic of twin, family and adoption studies, describe one study and identify the limits of each design.",
+      "bullets": [
+        "1.6.2"
+      ]
+    },
+    {
+      "text": "Judge how far behaviour is inherited, and explain why candidate-gene findings often fail to replicate.",
+      "bullets": [
+        "1.6.3"
+      ]
+    },
+    {
+      "text": "Evaluate genetic research with the concepts, and answer Paper 1 questions with explained examples.",
+      "bullets": [
+        "1.6.1",
+        "1.6.2",
+        "1.6.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "heritability",
+    "twin studies",
+    "adoption studies",
+    "concordance rates",
+    "genes and behaviour",
+    "candidate genes"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-transporter-faster",
+      "prompt": "Imagine a drug that makes [[serotonin|serotonin]] transporters work faster than usual. What happens to serotonin released into the synaptic cleft?",
+      "hint": "Ask which step of neurotransmission the transporter normally carries out.",
+      "options": [
+        {
+          "text": "It is cleared from the cleft sooner",
+          "correct": true
+        },
+        {
+          "text": "It stays in the cleft for longer",
+          "correct": false
+        },
+        {
+          "text": "It is broken down by enzymes sooner",
+          "correct": false
+        },
+        {
+          "text": "Less of it is released into the cleft",
+          "correct": false
+        }
+      ],
+      "explain": "Transporters do reuptake, so faster ones clear serotonin back into the sending neuron sooner: the opposite of an SSRI. Enzymes do breakdown, and release comes before reuptake. Revise it in {{lesson:1.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It is cleared from the cleft sooner"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "genes-heritability",
+      "heading": "Genes, phenotype and heritability",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Children often resemble their parents in temperament as well as looks. But parents pass on both genes and a home, so likeness alone cannot show which mattered."
+        },
+        {
+          "type": "definition",
+          "term": "genetic inheritance",
+          "statement": "The passing of genes from parents to their children. In psychology the question is how far differences in behaviour between people are linked to differences in the genes they inherited.",
+          "plain": "What you get from your parents' DNA."
+        },
+        {
+          "type": "text",
+          "text": "Genes are stretches of DNA that carry instructions for building proteins. Over 99% of DNA is identical between people; behaviour genetics studies the small share that differs, the versions of genes called variants."
+        },
+        {
+          "type": "definition",
+          "term": "genotype and phenotype",
+          "statement": "Genotype is the set of gene variants a person carries. Phenotype is an observable characteristic, including a behaviour, that develops from the genotype interacting with the environment, so the same genotype can lead to different phenotypes.",
+          "plain": "Identical twins share a genotype, yet one may develop depression and the other not."
+        },
+        {
+          "type": "text",
+          "text": "No gene codes for a behaviour directly. Genes affect how the brain is built and works, which shifts the probability of a behaviour without fixing it."
+        },
+        {
+          "type": "definition",
+          "term": "heritability",
+          "statement": "The proportion of the variation in a trait within a particular population, at a particular time, that is linked to genetic differences between its members. It runs from 0 to 1, often written as a percentage.",
+          "plain": "How much of the difference between people in one group goes with their genes."
+        },
+        {
+          "type": "text",
+          "text": "Four points stop you misreading heritability."
+        },
+        {
+          "type": "text",
+          "text": "1. It is not about one person. A heritability of 0.4 for depression does not mean 40% of a person's depression comes from genes. In one person, genes and environment work together and cannot be split into shares."
+        },
+        {
+          "type": "text",
+          "text": "2. It belongs to one population in its environments. If environments become more alike while genetic variation stays the same, heritability rises."
+        },
+        {
+          "type": "text",
+          "text": "3. Heritable does not mean fixed. Phenylketonuria (PKU) is caused by faulty copies of a single gene and harms intellectual development, yet a special diet from infancy prevents most of the harm."
+        },
+        {
+          "type": "text",
+          "text": "4. It says nothing about differences between groups. Differences within each of two groups can be largely genetic while the gap between them is entirely environmental, like seeds from one bag sown in rich and poor soil."
+        },
+        {
+          "type": "check",
+          "id": "check-heritability-meaning",
+          "prompt": "Imagine researchers estimate the heritability of test anxiety among 15-year-olds in one country at 0.3. Which statement about this result is correct?",
+          "hint": "Ask who or what a heritability estimate describes.",
+          "options": [
+            {
+              "text": "30% of the differences in test anxiety between these teenagers go with genetic differences",
+              "correct": true
+            },
+            {
+              "text": "30% of each teenager's test anxiety comes from genes and 70% from the environment",
+              "correct": false
+            },
+            {
+              "text": "30% of these teenagers inherited their test anxiety directly from a parent",
+              "correct": false
+            },
+            {
+              "text": "Test anxiety would also be 30% heritable among 15-year-olds in any other country",
+              "correct": false
+            }
+          ],
+          "explain": "Heritability describes differences within this population. Splitting one teenager's anxiety into 30% and 70% is the commonest slip. The estimate need not hold where environments differ.",
+          "verify": {
+            "kind": "choice",
+            "truth": "30% of the differences in test anxiety between these teenagers go with genetic differences"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-equal-schools",
+          "prompt": "Two countries have similar gene pools. In country P, school quality varies hugely; in country Q, every child attends equally good schools. What would you predict for the heritability of maths scores?",
+          "hint": "Ask what happens to the leftover differences when one source of difference is removed.",
+          "options": [
+            {
+              "text": "Higher heritability in Q than in P",
+              "correct": true
+            },
+            {
+              "text": "Higher heritability in P than in Q",
+              "correct": false
+            },
+            {
+              "text": "The same heritability, as the gene pools match",
+              "correct": false
+            },
+            {
+              "text": "Zero heritability in Q, as schooling is equal",
+              "correct": false
+            }
+          ],
+          "explain": "In Q a big environmental source of differences has gone, so more of what remains is genetic. Matching gene pools do not fix heritability.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Higher heritability in Q than in P"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-a-heritability",
+          "question": "Paper 1 Section A style. Explain heritability, using one example. [4]",
+          "steps": [
+            "Plan: what heritability is and what it does not mean, then one example explained and linked back. This meets the 3–4 band."
+          ],
+          "answer": "Heritability is the proportion of the variation in a trait within a particular population that is linked to genetic differences between its members. Because it describes one population in its environments, it says nothing about how much of one person's trait is genetic, and it can change when environments change. One example is Turkheimer et al. (2003), who studied IQ in young US twins from families of different socioeconomic status. In affluent families, much of the variation in IQ was linked to genetic differences; in the poorest families, heritability was close to zero. So heritability is not a fixed property of a trait: the same trait had a different heritability in different environments.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heritability: proportion of variation in a trait within a population linked to genetic differences; not about one person; can change with environment; Turkheimer et al. 2003: IQ heritability high in affluent families, near zero in the poorest, so heritability depends on environment",
+            "requires": [
+              [
+                "within a particular population"
+              ],
+              [
+                "one person"
+              ],
+              [
+                "Turkheimer"
+              ],
+              [
+                "affluent"
+              ],
+              [
+                "close to zero"
+              ],
+              [
+                "different environments"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "40% of a person"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "twin-adoption",
+      "heading": "Family, twin and adoption studies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Depression often runs in families, but families share homes as well as genes. Three designs try to pull the two apart."
+        },
+        {
+          "type": "text",
+          "text": "Family (kinship) studies check how often relatives of a person with a trait also have it. First-degree relatives (parents, siblings, children) share about half of their varying genes; second-degree relatives about a quarter."
+        },
+        {
+          "type": "text",
+          "text": "If risk rises with genetic closeness, genes may play a part. But closer relatives usually share more environment too, so a family study cannot separate the two."
+        },
+        {
+          "type": "definition",
+          "term": "monozygotic and dizygotic twins",
+          "statement": "Monozygotic (MZ, identical) twins develop from one fertilized egg that splits, so they share almost all their DNA. Dizygotic (DZ, non-identical) twins develop from two eggs fertilized separately and share on average about half of their varying genes, like ordinary siblings.",
+          "plain": "One egg splitting in two, or two eggs at once."
+        },
+        {
+          "type": "definition",
+          "term": "twin study",
+          "statement": "A study that estimates genetic influence on a trait from how alike twins are, usually by comparing MZ pairs with DZ pairs, or by studying MZ twins raised apart. It rests on assumptions about the twins' environments.",
+          "plain": "Identical twins more alike than non-identical ones points to genes."
+        },
+        {
+          "type": "definition",
+          "term": "concordance rate",
+          "statement": "In a sample of pairs, such as twins, in which at least one member has a trait or disorder, the percentage of pairs in which both members have it. It measures similarity; genetic influence is inferred from comparing MZ and DZ rates, not from one rate.",
+          "plain": "How often both twins have it, given that one does."
+        },
+        {
+          "type": "text",
+          "text": "1. Compare MZ pairs with DZ pairs of the same age raised in the same homes."
+        },
+        {
+          "type": "text",
+          "text": "2. Assume both kinds share equally similar environments (the equal environments assumption), so the only systematic difference is genetic similarity."
+        },
+        {
+          "type": "text",
+          "text": "3. Extra MZ similarity is put down to genes, and statistical models turn the two levels into a heritability estimate. MZ pairs less than 100% alike show that something besides genes matters."
+        },
+        {
+          "type": "text",
+          "text": "Imagine a twin study of panic disorder, with invented data: the pairs with at least one affected twin, and how many of them have both twins affected."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Twin type} & \\text{Pairs with at least one twin affected} & \\text{Pairs with both twins affected} \\\\ \\hline \\text{MZ} & 64 & 22 \\\\ \\text{DZ} & 72 & 9 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-concordance-mz",
+          "prompt": "Using the table, calculate the concordance rate for the MZ pairs as a percentage. Give your answer to 1 decimal place.",
+          "hint": "Start from the definition of a concordance rate.",
+          "answer": {
+            "value": 34.4,
+            "tolerance": 0
+          },
+          "explain": "22 ÷ 64 × 100 = 34.375, so 34.4%. Dividing by 128, the number of individual twins, gives 17.2%: a concordance rate counts pairs, not people.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "22/64*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-concordance-conclusion",
+          "prompt": "The DZ concordance rate in the same table is 9 ÷ 72 = 12.5%. Which conclusion do the two rates support?",
+          "hint": "Compare the two rates with each other, then compare the MZ rate with 100%.",
+          "options": [
+            {
+              "text": "Genes play a part in panic disorder, alongside other factors",
+              "correct": true
+            },
+            {
+              "text": "Panic disorder has a heritability of about 34% in this sample",
+              "correct": false
+            },
+            {
+              "text": "Panic disorder is caused by genes, since MZ twins share all their DNA",
+              "correct": false
+            },
+            {
+              "text": "Growing up together explains why MZ pairs are more alike than DZ",
+              "correct": false
+            }
+          ],
+          "explain": "Higher MZ concordance points to genetic influence; an MZ rate far below 100% shows other factors matter. A concordance rate is not a heritability, and both twin types grow up together, so sharing a home alone cannot explain the gap.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Genes play a part in panic disorder, alongside other factors"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Study: Kendler et al. (2006)."
+        },
+        {
+          "type": "text",
+          "text": "Aim. To estimate how far genetic differences account for differences in the risk of major depression, and whether this differs between women and men."
+        },
+        {
+          "type": "text",
+          "text": "Method. A twin study using Sweden's national twin register. Over 42,000 twins were interviewed about lifetime depression, using diagnostic criteria. Model fitting compared MZ and DZ resemblance, including brother-sister pairs."
+        },
+        {
+          "type": "text",
+          "text": "Findings. The heritability of major depression was about 38%: higher in women (about 42%) than in men (about 29%). Conclusion. Depression is moderately heritable; the rest of the variation is linked to environment and measurement error."
+        },
+        {
+          "type": "text",
+          "text": "Strength. A national register, not volunteers answering an advert, reduces sampling bias, so the estimate fits Swedish adults well (bias)."
+        },
+        {
+          "type": "text",
+          "text": "Limitation. Depression was measured by recalling past episodes in one interview. Forgetting adds error, which tends to lower the estimate (measurement)."
+        },
+        {
+          "type": "text",
+          "text": "Twins raised apart avoid the shared home. Bouchard et al. (1990) found that MZ twins separated early still had strongly correlated IQ scores, and linked about 70% of IQ variation in their sample to genetic differences."
+        },
+        {
+          "type": "definition",
+          "term": "adoption study",
+          "statement": "A study that compares adopted people with their biological relatives, who share their genes, and with their adoptive relatives, who share their upbringing, to separate genetic from environmental influence. Selective placement and the environment before birth weaken this separation.",
+          "plain": "More like the parents who made them, or the ones who raised them?"
+        },
+        {
+          "type": "text",
+          "text": "If adoptees resemble their biological relatives more than their adoptive ones, genes are implicated. Heston (1966) followed up 47 adults separated shortly after birth from mothers with schizophrenia and raised by others: five had developed schizophrenia, against none of 50 comparison adults."
+        },
+        {
+          "type": "text",
+          "text": "Each design has limits."
+        },
+        {
+          "type": "text",
+          "text": "1. Equal environments. MZ twins are often treated more alike than DZ twins. The extra similarity this causes is counted as genetic."
+        },
+        {
+          "type": "text",
+          "text": "2. The womb. Twins share a prenatal environment, and an adoptee spent nine months in the biological mother's womb, so a biological-parent link may be partly prenatal."
+        },
+        {
+          "type": "text",
+          "text": "3. Selective placement. Agencies often place children with families like their biological ones, so the home is not independent of the genes."
+        },
+        {
+          "type": "text",
+          "text": "4. Narrow range. Adoptive families are screened and rarely very poor, so adoption studies cover few environments."
+        },
+        {
+          "type": "check",
+          "id": "check-equal-environments",
+          "prompt": "In a twin study of shyness, parents say they dressed their MZ twins alike and kept them in the same class far more than their DZ twins. How does this most likely affect the heritability estimate?",
+          "hint": "Work out which twin type the extra treatment makes more alike, then what the model does with extra resemblance.",
+          "options": [
+            {
+              "text": "It inflates it, as shared treatment adds to MZ similarity",
+              "correct": true
+            },
+            {
+              "text": "It lowers it, as DZ twins are treated more differently",
+              "correct": false
+            },
+            {
+              "text": "It has no effect, as treatment cannot change genes",
+              "correct": false
+            },
+            {
+              "text": "It has no effect, as both twin types share a home",
+              "correct": false
+            }
+          ],
+          "explain": "The model reads extra MZ similarity as genetic, so the estimate is too high. Treating DZ twins differently only widens the MZ-DZ gap, so \"lowers it\" has the direction backwards.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It inflates it, as shared treatment adds to MZ similarity"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-a-twin-study",
+          "question": "Paper 1 Section A style. Explain the extent to which one human behaviour may be inherited, using one example. [4]",
+          "steps": [
+            "Plan: the term, how its extent is judged, then one example explained, ending in a judgement of degree. This meets the 3–4 band."
+          ],
+          "answer": "Genetic inheritance is the passing of genes from parents to children; the question is how far differences in behaviour go with genetic differences. Its extent can be judged by comparing monozygotic (MZ) twins, who share almost all their DNA, with dizygotic (DZ) twins, who share about half of their varying genes. If both kinds grow up in equally similar environments, greater MZ similarity is put down to genes. Imagine a hypothetical study of 150 MZ and 150 DZ pairs in which at least one twin has a phobia. Both twins have it in 40% of the MZ pairs but only 15% of the DZ pairs. The higher MZ concordance rate suggests a genetic influence on phobias. But MZ concordance is far below 100%, so factors besides genes, such as the environment, matter too: phobias would be partly, not wholly, inherited.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "genetic inheritance: passing of genes, question is how far differences in behaviour go with genetic differences; extent judged by comparing MZ (almost all DNA) with DZ (about half) twins in equally similar environments; hypothetical phobia study 40% vs 15%: higher MZ concordance suggests genetic influence; MZ below 100% shows factors besides genes matter, so partly not wholly inherited",
+            "requires": [
+              [
+                "monozygotic"
+              ],
+              [
+                "dizygotic"
+              ],
+              [
+                "equally similar"
+              ],
+              [
+                "hypothetical"
+              ],
+              [
+                "concordance"
+              ],
+              [
+                "below 100%"
+              ],
+              [
+                "partly"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "wholly inherited"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-adoption",
+          "prompt": "A student answers \"Explain adoption studies, using one example. [4]\" with: \"Adoption studies compare adoptees with their biological relatives, who share their genes, and their adoptive relatives, who share their home. Heston (1966) is one example.\" What does this answer most need to reach the 3–4 band?",
+          "hint": "Compare it with the 2027 Section A markband, not with the old 9-mark schemes.",
+          "options": [
+            {
+              "text": "the example explained and linked back to the design",
+              "correct": true
+            },
+            {
+              "text": "a second example to show breadth of knowledge",
+              "correct": false
+            },
+            {
+              "text": "the study's sample size and exact results",
+              "correct": false
+            },
+            {
+              "text": "a limitation of adoption studies as evaluation",
+              "correct": false
+            }
+          ],
+          "explain": "Naming Heston without saying what was found, or how that separates genes from upbringing, leaves the example unexplained: the 1–2 band. A second example earns nothing, study details are not assessed in 2027, and Section A asks for explanation, not evaluation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the example explained and linked back to the design"
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate-genes",
+      "heading": "How much is inherited? Candidate genes and their limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Headlines announce \"a gene for\" risk-taking or kindness. Twin studies cannot find one: they only estimate overall genetic influence."
+        },
+        {
+          "type": "text",
+          "text": "How much is inherited? Polderman et al. (2015) pooled twin studies published over about 50 years, covering thousands of physical and behavioural traits: the average heritability was about 49%. Estimates vary by trait and age; the heritability of cognitive ability rises from childhood to early adulthood (Haworth et al., 2010)."
+        },
+        {
+          "type": "text",
+          "text": "So behaviour is partly inherited, to a degree that depends on trait, population and age. Molecular genetics looks at DNA itself."
+        },
+        {
+          "type": "definition",
+          "term": "candidate gene",
+          "statement": "A particular gene chosen for study because its known function suggests a link to a behaviour, such as the [[serotonin|serotonin]] transporter gene for depression. Most early candidate-gene findings for behaviour have not replicated in large samples.",
+          "plain": "A suspect gene picked for its job in the brain."
+        },
+        {
+          "type": "text",
+          "text": "1. Pick a gene whose job suggests a link. The serotonin transporter gene makes the protein that clears serotonin from the synapse, the one SSRIs block ({{lesson:1.4}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Compare how often each variant occurs in people with and without the disorder, or test whether it changes the effect of stress."
+        },
+        {
+          "type": "text",
+          "text": "3. Treat a difference as an association, not proof that the gene causes the behaviour."
+        },
+        {
+          "type": "text",
+          "text": "Single genes with large effects are rare. Brunner et al. (1993) linked impulsive aggression in men of one Dutch family to a rare mutation disabling the MAOA gene: an explanation for one family, not for aggression in general."
+        },
+        {
+          "type": "text",
+          "text": "Study: Border et al. (2019)."
+        },
+        {
+          "type": "text",
+          "text": "Aim. To test whether the most-studied candidate genes for depression, alone or with stressful environments, are linked to it in very large samples."
+        },
+        {
+          "type": "text",
+          "text": "Method. A molecular genetic study of existing data from large samples, including the UK Biobank, with up to hundreds of thousands of participants. It tested 18 candidate genes, including the serotonin transporter gene, alone and with environmental measures such as childhood trauma."
+        },
+        {
+          "type": "text",
+          "text": "Findings. No candidate gene, and no gene-environment interaction, was clearly linked to depression; as a set they did no better than other genes. Conclusion. Earlier candidate-gene findings for depression were most likely false positives from small samples."
+        },
+        {
+          "type": "text",
+          "text": "Strength. Samples this large can detect even tiny effects, and reporting every gene tested avoids selective reporting (bias)."
+        },
+        {
+          "type": "text",
+          "text": "Limitation. Some samples measured depression with brief self-report questions, which may blur the trait (measurement)."
+        },
+        {
+          "type": "text",
+          "text": "The best-known candidate gene by environment finding, Caspi et al. (2003), is covered in {{lesson:1.7}}; large later studies, including Border et al., did not replicate it."
+        },
+        {
+          "type": "text",
+          "text": "Why did candidate genes fail? Behaviour is polygenic: genome-wide studies scanning the whole genome of hundreds of thousands of people find many variants, each with a tiny effect. A study of a few hundred people cannot reliably detect these, and its chance positives get published."
+        },
+        {
+          "type": "check",
+          "id": "check-candidate-design",
+          "prompt": "Imagine researchers compare how often one version of a dopamine transporter gene occurs in 400 children with ADHD and in 400 children without it. What kind of research is this?",
+          "hint": "Ask what each design compares, then what this study compares.",
+          "options": [
+            {
+              "text": "a candidate gene association study",
+              "correct": true
+            },
+            {
+              "text": "a genome-wide association study",
+              "correct": false
+            },
+            {
+              "text": "a twin study of ADHD",
+              "correct": false
+            },
+            {
+              "text": "an adoption study of ADHD",
+              "correct": false
+            }
+          ],
+          "explain": "One gene was chosen in advance for its role in dopamine transmission. A genome-wide study scans the whole genome, and no relatives are compared.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a candidate gene association study"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-replication",
+          "prompt": "A study of 250 people links a gene variant to aggression; a study of 200,000 people finds no link. What is the likeliest explanation?",
+          "hint": "Compare the two studies' designs before choosing.",
+          "options": [
+            {
+              "text": "The small study's link was a chance finding",
+              "correct": true
+            },
+            {
+              "text": "The large study was too big to pick up the gene's effect",
+              "correct": false
+            },
+            {
+              "text": "Aggression has no genetic influence of any kind at all",
+              "correct": false
+            },
+            {
+              "text": "The gene's effect on aggression vanished as society changed",
+              "correct": false
+            }
+          ],
+          "explain": "Small studies throw up chance positives; a very large one detects even tiny effects, so its null result is more trustworthy. One gene failing does not rule out all genetic influence.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The small study's link was a chance finding"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-dna-kit",
+          "question": "Paper 1 Section B style, health and well-being. Leo, 17, has just learned that his mother has major depressive disorder. He reads online that depression is \"40% genetic\" and decides he will probably develop it. A home DNA kit says he carries the \"short\" version of a serotonin transporter gene, which its report calls a \"depression risk gene\". As a psychologist, explain what these two pieces of information can and cannot tell Leo about his own risk. [6]",
+          "steps": [
+            "Plan: the heritability figure, his mother's diagnosis and the kit result, each applied to Leo. This meets the 5–6 band."
+          ],
+          "answer": "The \"40%\" figure probably comes from twin studies such as Kendler et al. (2006), which estimated the heritability of major depression in Swedish adults at about 38%. Heritability describes a population: about 38% of the differences in depression risk in that population were linked to genetic differences. It does not mean that 40% of Leo's own risk is genetic, or that he will develop depression; his own experiences matter too. Because his mother has depression, his risk is likely to be somewhat above average: he shares about half of her varying genes as well as her home. But many children of parents with depression never develop it. The DNA kit tells him even less. The serotonin transporter gene is a candidate gene, and Border et al. (2019) found the most-studied candidate genes for depression, including this one, no more linked to depression than other genes in very large samples. So the kit's \"depression risk gene\" label tells Leo almost nothing about his own risk.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "40% is a heritability figure (Kendler 2006 ~38%) describing variation in a population, not Leo's own risk or destiny; rest non-genetic so experiences matter; mother's diagnosis: shares half varying genes and home, somewhat above-average risk, many never develop it; kit: serotonin transporter is a candidate gene; Border et al. 2019 found candidate genes no more linked than other genes, so the label tells him almost nothing",
+            "requires": [
+              [
+                "population"
+              ],
+              [
+                "Leo's own"
+              ],
+              [
+                "mother"
+              ],
+              [
+                "half"
+              ],
+              [
+                "candidate gene"
+              ],
+              [
+                "Border"
+              ],
+              [
+                "kit"
+              ]
+            ],
+            "forbids": [
+              "will develop depression because",
+              "40% of Leo's depression is genetic"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality. Twin and adoption studies use genetic similarity that varies naturally, so their findings are correlational. Genes and environment also correlate: an irritable child may draw harsher parenting, and the twin model counts that effect as genetic."
+        },
+        {
+          "type": "text",
+          "text": "Measurement. Heritability is estimated, not measured directly, and depends on assumptions such as equal environments and on how reliably the trait is measured."
+        },
+        {
+          "type": "text",
+          "text": "Bias. Most twin registers and genetic samples come from high-income countries and people of European ancestry, so estimates may not transfer. Tucker-Drob and Bates (2016) found the socioeconomic pattern in IQ heritability in US samples but not in Western Europe or Australia."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility. Overstated genetic claims can make people feel their future is fixed, add to stigma, or be misused by insurers, so researchers need informed consent, secure data and honest reporting of small effects."
+        },
+        {
+          "type": "check",
+          "id": "check-which-concept",
+          "prompt": "Two twin studies in one country estimate the heritability of depression at 0.25 and 0.45. One used a brief online checklist; the other used clinical interviews repeated over several years. Which concept explains the gap most directly?",
+          "hint": "Look at what differs between the two studies.",
+          "options": [
+            {
+              "text": "measurement",
+              "correct": true
+            },
+            {
+              "text": "bias",
+              "correct": false
+            },
+            {
+              "text": "change",
+              "correct": false
+            },
+            {
+              "text": "causality",
+              "correct": false
+            }
+          ],
+          "explain": "The studies differ in how depression was measured. A one-off checklist misclassifies some people, which makes twins look less alike and lowers the estimate. Nothing suggests the samples or the period differ, so bias and change are less direct.",
+          "verify": {
+            "kind": "choice",
+            "truth": "measurement"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan. \"One claim in learning and cognition is that differences in cognitive ability between students are mainly inherited. To what extent do you agree with this claim?\" [15]"
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write argument 2 in full.",
+          "steps": [
+            "Claim. Only partly: \"mainly\" depends on how and where heritability is measured.",
+            "Argument 1, measurement (support). Twins raised apart remove the shared home, yet MZ pairs stay alike in IQ (Bouchard et al., 1990: about 70%).",
+            "Argument 2, measurement (limitation). A heritability figure is a population statistic resting on assumptions: the paragraph below.",
+            "Argument 3, change. Heritability of cognitive ability rises from childhood to early adulthood (Haworth et al., 2010).",
+            "Argument 4, responsibility. Calling ability \"mainly inherited\" can lower what schools expect, yet a heritable trait can still respond to the environment (the PKU diet).",
+            "Counter-argument. Twin studies in many countries agree that genes matter, so \"not inherited at all\" is just as wrong.",
+            "Conclusion (next example). This aims at the 13–15 band: concepts explained and linked throughout, a reasoned conclusion."
+          ],
+          "answer": "A heritability figure looks like a measurement of how much of ability is genetic, but it measures something narrower: how much of the variation in one population, across its range of environments, goes with genetic differences. Bouchard et al.'s figure of about 70% comes from MZ twins raised apart. Critics note that some pairs were raised in similar homes and some had met before testing; any shared environment that made them alike would be counted as genetic. The figure also depends on how varied the environment is: Turkheimer et al. (2003) found the heritability of IQ close to zero among the poorest US families but high among affluent ones. So for measurement, \"mainly inherited\" holds only for particular populations: the same trait gives different figures in different environments, and none of them describes one student.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heritability measures variation in one population within its range of environments; Bouchard 1990 ~70% from MZ twins reared apart but similar homes and contact could count shared environment as genetic; Turkheimer 2003 near zero in poorest families; so mainly inherited holds only for particular populations",
+            "requires": [
+              [
+                "one population"
+              ],
+              [
+                "Bouchard"
+              ],
+              [
+                "70%"
+              ],
+              [
+                "counted as genetic"
+              ],
+              [
+                "Turkheimer"
+              ],
+              [
+                "measurement"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "70% of each student"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments and with no new evidence."
+          ],
+          "answer": "Overall, I agree only to a limited extent. In the populations sampled, genetic differences go with a large share of the variation in cognitive ability, more in adults than in children. But heritability rests on assumptions about shared environments and holds only within one population's range of environments, so 70% cannot be read as \"mainly inherited\" everywhere or for any one student. Differences in ability come from genes and environment together, with the balance depending on age and setting.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "limited extent; large share of variation in sampled populations, more in adults; estimates rest on assumptions and one population's environments so 70% is not mainly inherited everywhere or for one student; genes and environment together, balance depends on age and setting",
+            "requires": [
+              [
+                "limited extent"
+              ],
+              [
+                "more in adults"
+              ],
+              [
+                "assumptions"
+              ],
+              [
+                "one student"
+              ],
+              [
+                "genes and environment together"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Heritability is the proportion of variation in a trait within one population, in its environments, that is linked to genetic differences; it says nothing about how much of one person's trait is genetic and can change when environments change.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Twin studies compare MZ twins (almost all DNA shared) with DZ twins (about half of varying genes): greater MZ similarity suggests genetic influence if both share equally similar environments; MZ concordance below 100% shows something besides genes, such as environment, matters.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Kendler et al. (2006): in a Swedish national twin study, the heritability of major depression was about 38%, higher in women (about 42%) than in men (about 29%).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Adoption studies compare adoptees with biological relatives (shared genes) and adoptive relatives (shared home); selective placement and the prenatal environment blur the split.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Border et al. (2019): in samples of up to hundreds of thousands of people, the most-studied candidate genes for depression were no more linked to it than other genes.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "How far is behaviour inherited? Partly: twin studies average about 49% heritability across thousands of physical and behavioural traits (Polderman et al., 2015), varying by trait, population and age, and these designs show association, not mechanism (causality).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Treating an MZ concordance rate as the heritability. Genetic influence comes from the gap between MZ and DZ similarity.",
+    "Writing about \"the gene for\" a behaviour. Most behaviour is linked to many variants of tiny effect."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks): define the term with its key condition (for heritability, \"within a population\"), then explain one example and link it back. A hypothetical twin study counts as well as a published one.",
+    "Old 9-mark questions (2019 guide) ask for one twin or kinship study; the May 2026 Paper 1 scheme credited only the first study and capped answers without one at 5. 2027 Section A accepts a hypothetical example."
+  ],
+  "readingMinutes": 32
+}

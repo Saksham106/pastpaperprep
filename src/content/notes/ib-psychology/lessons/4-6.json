@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "4.6",
+  "slug": "sampling-techniques",
+  "title": "Sampling techniques",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Researchers study a [[sample|sample]] and want to say something about a whole [[target-population|target population]]. How they choose that sample decides who the findings can apply to. You'll learn the five techniques in the guide, how each is done, and how each can lead to [[sampling-bias|sampling bias]].",
+  "goals": [
+    {
+      "text": "Tell apart the target population, the sampling frame and the sample in a described study.",
+      "bullets": [
+        "4.6.1"
+      ]
+    },
+    {
+      "text": "Describe how self-selected, opportunity, random, stratified and snowball samples are drawn, and work out a proportionate stratified sample.",
+      "bullets": [
+        "4.6.2"
+      ]
+    },
+    {
+      "text": "Identify the technique in an unseen study and describe the method, not the participants.",
+      "bullets": [
+        "4.6.1",
+        "4.6.2"
+      ]
+    },
+    {
+      "text": "Explain the strengths and risks of each technique and how sampling bias limits generalizability.",
+      "bullets": [
+        "4.6.3"
+      ]
+    },
+    {
+      "text": "Choose and justify a technique for a research aim, and link it to bias, causality and responsibility.",
+      "bullets": [
+        "4.6.2",
+        "4.6.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "sampling methods psychology",
+    "random vs stratified sampling",
+    "opportunity sample",
+    "volunteer sample",
+    "snowball sampling",
+    "sampling bias IB psychology"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-coin-allocation",
+      "prompt": "In an experiment on music and reading speed, 30 students each get a number, and a coin toss decides who reads with music and who reads in silence. What is the coin toss doing?",
+      "hint": "Ask what the coin decides: who takes part at all, or which condition each person does.",
+      "options": [
+        {
+          "text": "random allocation to conditions",
+          "correct": true
+        },
+        {
+          "text": "random selection from a population",
+          "correct": false
+        },
+        {
+          "text": "counterbalancing the order of conditions",
+          "correct": false
+        },
+        {
+          "text": "matching people on reading ability",
+          "correct": false
+        }
+      ],
+      "explain": "All 30 are already in the study; the coin only decides each person's condition. Counterbalancing varies the order of conditions for the same people, which needs a repeated measures design. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "random allocation to conditions"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-group-difference",
+      "prompt": "In a memory experiment, everyone in the music condition is from the school choir and everyone in the silent condition is from the football team. The music group recalls more words. Which problem could explain the difference?",
+      "hint": "Look at what else separates the two conditions besides the music.",
+      "options": [
+        {
+          "text": "the groups differ in who is in them",
+          "correct": true
+        },
+        {
+          "text": "each person did both conditions in turn",
+          "correct": false
+        },
+        {
+          "text": "the groups were too small to compare",
+          "correct": false
+        }
+      ],
+      "explain": "Choir members may practise memorizing lyrics, so who is in each group could explain the result: a participant variable. Doing both conditions in turn is a repeated measures design, not used here, and no group size is given. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the groups differ in who is in them"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "population",
+      "heading": "Target population, sample and sampling frame",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Maya wants to know how much students at her school sleep on school nights. The school has 800 students. She can't ask them all, so she asks 40 and hopes their answers stand for everyone's."
+        },
+        {
+          "type": "definition",
+          "term": "target population",
+          "statement": "The whole group of people a researcher wants the findings to apply to, defined by the characteristics they share, such as age, place or experience.",
+          "plain": "Everyone you want your conclusion to be about."
+        },
+        {
+          "type": "definition",
+          "term": "sample",
+          "statement": "The participants who are actually studied, chosen from the target population. Findings can be applied to the target population only as far as the sample resembles it.",
+          "plain": "The people you actually test, ask or watch."
+        },
+        {
+          "type": "text",
+          "text": "Between the two sits the sampling frame: the actual list of the target population that participants are chosen from, such as a school register or a club's membership list."
+        },
+        {
+          "type": "text",
+          "text": "If the frame leaves people out, every sample drawn from it leaves them out too. A list of library users misses students who never go."
+        },
+        {
+          "type": "text",
+          "text": "So the order is target population, sampling frame, sample; findings travel back from the sample to the population. This is [[generalizability|generalizability]]."
+        },
+        {
+          "type": "text",
+          "text": "Representative. A sample is representative when it has the same mix as the target population on characteristics that could affect the behaviour studied, such as age, gender, culture or year group."
+        },
+        {
+          "type": "text",
+          "text": "Two families. In [[random-sampling|random sampling]], and in [[stratified-sampling|stratified sampling]] that picks at random within each stratum, chance decides who is chosen from a list: probability techniques. In self-selected, opportunity and [[snowball-sampling|snowball sampling]], the sample depends on who volunteers, who is nearby or who knows whom: non-probability techniques."
+        },
+        {
+          "type": "check",
+          "id": "check-council-list",
+          "prompt": "A researcher studies attitudes to recycling among the 2,400 households in a small town. She takes the council's list of addresses for bin collection and picks 120 addresses from it. What is the council's list?",
+          "hint": "Match each part of the study to its role: the group of interest, the list, and the people studied.",
+          "options": [
+            {
+              "text": "the sampling frame",
+              "correct": true
+            },
+            {
+              "text": "the target population",
+              "correct": false
+            },
+            {
+              "text": "the sample",
+              "correct": false
+            }
+          ],
+          "explain": "The 2,400 households are the target population and the 120 chosen addresses are the sample. The list the 120 come from is the sampling frame: a household missing from it could never be chosen.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the sampling frame"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overclaim",
+          "prompt": "A researcher tests 50 first-year psychology students at one university in Canada and concludes that young adults sleep less before exams. What is the main problem with the conclusion?",
+          "hint": "Compare whom the conclusion is about with who was actually studied.",
+          "options": [
+            {
+              "text": "the conclusion covers a wider group than the sample",
+              "correct": true
+            },
+            {
+              "text": "the sample of 50 is too small for any conclusion",
+              "correct": false
+            },
+            {
+              "text": "the students should have been allocated at random",
+              "correct": false
+            }
+          ],
+          "explain": "The conclusion claims all young adults, but the sample is one subject group at one university in one country. Fifty students can support a conclusion about students like them, so size is not the main issue. Random allocation concerns conditions, not who is studied.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the conclusion covers a wider group than the sample"
+          }
+        }
+      ]
+    },
+    {
+      "id": "techniques",
+      "heading": "Five sampling techniques: how each is done",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A sampling technique is a rule for who gets into the sample. The 2027 guide names five. Learn each as a few steps."
+        },
+        {
+          "type": "definition",
+          "term": "self-selected sampling",
+          "statement": "Recruiting participants who volunteer in response to an advert or invitation, so they decide for themselves to take part. It is also called volunteer sampling.",
+          "plain": "You put out a call and study whoever answers it."
+        },
+        {
+          "type": "text",
+          "text": "How. Advertise the study, its aim and who can take part, on posters, online or in a newspaper; include everyone who responds and fits until the sample is big enough."
+        },
+        {
+          "type": "text",
+          "text": "From research. Milgram (1963) recruited for his obedience study with a newspaper advertisement and mailed letters inviting people to a study of memory and learning at Yale University. His 40 participants were men aged 20 to 50 from the New Haven area, paid for their time."
+        },
+        {
+          "type": "definition",
+          "term": "opportunity sampling",
+          "statement": "Recruiting people the researcher approaches because they are available at the time and place of the study. It is also called convenience sampling.",
+          "plain": "You ask whoever is around."
+        },
+        {
+          "type": "text",
+          "text": "How. Go where suitable people are, such as a school corridor, a station or a university class, and ask each person who fits until you have enough."
+        },
+        {
+          "type": "text",
+          "text": "From research. Bandura, Ross and Ross (1961) studied children from the nursery school of Stanford University, where the researchers worked. Textbooks usually class this as an opportunity sample."
+        },
+        {
+          "type": "definition",
+          "term": "random sampling",
+          "statement": "Choosing participants so that every member of the target population, as listed in a sampling frame, has an equal chance of being picked. It is not random allocation, which puts people already in the sample into conditions.",
+          "plain": "Names out of a hat, with everyone's name in the hat."
+        },
+        {
+          "type": "text",
+          "text": "1. Get a complete sampling frame, such as the school register."
+        },
+        {
+          "type": "text",
+          "text": "2. Give every person on it a number."
+        },
+        {
+          "type": "text",
+          "text": "3. Use a random number generator, or draw numbers from a hat, until you have the sample size you need. Skip any number that comes up twice."
+        },
+        {
+          "type": "text",
+          "text": "Asking passers-by \"at random\" is not random sampling: people who were elsewhere that day had no chance. It is an opportunity sample."
+        },
+        {
+          "type": "definition",
+          "term": "stratified sampling",
+          "statement": "Dividing the target population into subgroups (strata) on characteristics that matter to the study, then choosing people from each subgroup, usually at random, in proportion to its share of the population.",
+          "plain": "A mini-copy of the population's mix, built group by group."
+        },
+        {
+          "type": "text",
+          "text": "1. Choose the characteristics that could affect the behaviour you study, such as year group or age band."
+        },
+        {
+          "type": "text",
+          "text": "2. Find what share of the target population is in each stratum."
+        },
+        {
+          "type": "text",
+          "text": "3. Number from a stratum = sample size × the stratum's size ÷ the population's size."
+        },
+        {
+          "type": "text",
+          "text": "4. Pick that many people from each stratum, at random from its list."
+        },
+        {
+          "type": "example",
+          "id": "ex-three-schools",
+          "question": "A researcher studies exam stress among the 1,800 students of a town's three secondary schools: Hillside has 600, Riverside 900 and Westgate 300. She wants a proportionate stratified sample of 90, with school as the stratum. How many should she choose from each school, and how?",
+          "steps": [
+            "Find each school's share: 600 ÷ 1,800 is one third, 900 ÷ 1,800 one half, 300 ÷ 1,800 one sixth.",
+            "Take each share of 90: 30, 45 and 15. Check: 30 + 45 + 15 = 90.",
+            "Within each school, number the register and pick at random."
+          ],
+          "answer": "Hillside 30, Riverside 45 and Westgate 15 students, 90 in all, each picked at random from that school's register.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Stratified counts 30, 45 and 15, chosen at random within each school.",
+            "requires": [
+              "30",
+              "45",
+              "15",
+              [
+                "at random",
+                "random number"
+              ]
+            ],
+            "forbids": [
+              "15 from each"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "snowball sampling",
+          "statement": "Starting with a few participants who fit the study's criteria and asking each of them to recruit others they know who also fit, so the sample grows through referrals.",
+          "plain": "Each participant brings in the next ones."
+        },
+        {
+          "type": "text",
+          "text": "How. Find a few first participants through a contact or an organization. Each passes the invitation to people they know who fit. Repeat until the sample is big enough."
+        },
+        {
+          "type": "example",
+          "id": "ex-home-school-snowball",
+          "question": "Old Paper 3 style (2019 guide). A qualitative study explored how parents who home-educate their children decide what to teach. One home-educating mother replied to a notice the researchers placed in a regional home-education newsletter. After her interview, she was asked to pass the researchers' details to other home-educating parents she knew, and every parent interviewed after her was asked to do the same. Recruitment stopped when three interviews in a row raised no new themes. Describe the sampling method this study used. [3]",
+          "steps": [
+            "Name the technique first, then say how it worked here (start, referrals, stop), not who the parents were. Add one feature of the technique."
+          ],
+          "answer": "Snowball sampling [1]. Recruitment began with one home-educating parent, and each parent interviewed then passed the researchers' details to other home-educating parents in their network, so the sample grew through referrals until new interviews added no new themes [1]. It is a non-probability technique: there was no list of home-educating parents to pick from at random, and parents found this way may share the first mother's contacts and views [1].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Snowball sampling: starts with one parent from a newsletter notice, grows by referral until no new themes, non-probability.",
+            "requires": [
+              "snowball",
+              [
+                "referral",
+                "referrals",
+                "passed the invitation"
+              ],
+              "non-probability"
+            ],
+            "forbids": [
+              "opportunity sampling",
+              "self-selected sampling"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Older names. 2019-guide Paper 3 schemes also accepted purposive sampling (picking people for the characteristics the study needs); the 2027 guide lists only these five."
+        },
+        {
+          "type": "check",
+          "id": "check-platform",
+          "prompt": "To study how commuters feel about delays, a researcher stands on a train platform at 8 a.m. and asks people waiting to fill in a short questionnaire. Which sampling technique is this?",
+          "hint": "Ask who chose the participants and how they came to be asked.",
+          "options": [
+            {
+              "text": "opportunity sampling",
+              "correct": true
+            },
+            {
+              "text": "random sampling",
+              "correct": false
+            },
+            {
+              "text": "self-selected sampling",
+              "correct": false
+            },
+            {
+              "text": "snowball sampling",
+              "correct": false
+            }
+          ],
+          "explain": "The researcher asks whoever is on that platform at that time. Commuters who were not there that morning had no chance of being asked, so it is not random sampling. People agreed, but they answered the researcher's request, not an open advert.",
+          "verify": {
+            "kind": "choice",
+            "truth": "opportunity sampling"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gym-numbers",
+          "prompt": "A gym has 600 members on its database. A researcher numbers them 1 to 600, uses a random number generator to pick 60, and then tosses a coin to put each of the 60 into a morning-workout or evening-workout group. What is the random number generator used for?",
+          "hint": "Separate the two steps: getting into the study, then getting into a group.",
+          "options": [
+            {
+              "text": "random sampling",
+              "correct": true
+            },
+            {
+              "text": "random allocation",
+              "correct": false
+            },
+            {
+              "text": "stratified sampling",
+              "correct": false
+            },
+            {
+              "text": "opportunity sampling",
+              "correct": false
+            }
+          ],
+          "explain": "The generator decides which of the 600 members get into the study: random sampling. The coin toss is the random allocation, deciding each person's group. No subgroups are formed first, so it is not stratified.",
+          "verify": {
+            "kind": "choice",
+            "truth": "random sampling"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-club-juniors",
+          "prompt": "A sports club has 240 members: 132 juniors, 72 adults and 36 veterans. A researcher takes a proportionate stratified sample of 40 members, with age group as the stratum. How many juniors should be in the sample? Give your answer as a whole number.",
+          "hint": "Work out the juniors' share of the membership, then take that share of the sample.",
+          "answer": {
+            "value": 22,
+            "tolerance": 0
+          },
+          "explain": "40 × 132 ÷ 240 = 22. Splitting the 40 equally into three groups gives about 13 each and ignores the strata's sizes.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "40*132/240",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "heading": "Advantages, disadvantages and sampling bias",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Back to Maya. She puts up posters inviting students to a lunchtime sleep survey, and 40 volunteer. Half of them are in Grade 12, the year with final exams."
+        },
+        {
+          "type": "definition",
+          "term": "sampling bias",
+          "statement": "A sample that is not representative of its target population because of how it was chosen or who agreed to take part, which limits how far its findings can be generalized.",
+          "plain": "The wrong mix of people in the sample, caused by the way they were picked."
+        },
+        {
+          "type": "figure",
+          "id": "4-6-volunteer-sample-bars",
+          "alt": "Grouped bar chart comparing the grade mix of a school's 800 students with the grade mix of 40 students who volunteered for a sleep study. Vertical axis: percentage of the group, from 0 to 60. Target population: Grade 9 27.5%, Grade 10 25%, Grade 11 25%, Grade 12 22.5%. Volunteer sample: Grade 9 10%, Grade 10 15%, Grade 11 25%, Grade 12 50%.",
+          "caption": "The school has 220, 200, 200 and 180 students in Grades 9 to 12; the 40 volunteers were 4, 6, 10 and 20."
+        },
+        {
+          "type": "text",
+          "text": "Grade 12 students may sleep less before exams and may be the keenest to talk about it. So Maya's average would likely understate the school's sleep."
+        },
+        {
+          "type": "text",
+          "text": "Size does not cure it. In 1936 the Literary Digest magazine polled its readers and people listed in telephone directories and car registrations. Over two million replied, yet it predicted the wrong winner of the US presidential election: the lists over-represented better-off voters, and those who replied differed from those who did not."
+        },
+        {
+          "type": "text",
+          "text": "Self-selected. Strength: reaches many people quickly, and volunteers have chosen to take part. Risk: volunteers often differ from others, for example in interest, motivation or free time (volunteer bias)."
+        },
+        {
+          "type": "text",
+          "text": "Opportunity. Strength: the quickest and cheapest. Risk: the sample reflects where and when the researcher looked, and the researcher may approach people who look friendly (researcher bias)."
+        },
+        {
+          "type": "text",
+          "text": "Random. Strength: the researcher cannot pick favourites, and a large random sample tends to match the population. Risks: it needs a complete frame, a small one can be unbalanced by chance, and refusals make it partly self-selected."
+        },
+        {
+          "type": "text",
+          "text": "Stratified. Strength: each chosen subgroup appears in proportion. Risk: it matches the population only on the strata used, and it needs to know every member's stratum."
+        },
+        {
+          "type": "text",
+          "text": "Snowball. Strength: reaches hidden groups through trust. Risk: participants share networks, so they may share views and traits."
+        },
+        {
+          "type": "text",
+          "text": "The whole field. Henrich, Heine and Norenzayan (2010) argued that most participants in published psychology come from Western, educated, industrialized, rich and democratic (WEIRD) societies, and that these societies are unusual on several measures, so findings may not generalize everywhere."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, the culture extension covers research across cultures, including samples drawn mostly from one kind of society.",
+          "lesson": "9.1"
+        },
+        {
+          "type": "check",
+          "id": "check-grade12-gap",
+          "prompt": "Using the figure, by how many percentage points does Grade 12's share of the volunteer sample exceed its share of the target population? Give your answer to 1 decimal place.",
+          "hint": "Read Grade 12's two percentages, then subtract.",
+          "answer": {
+            "value": 27.5,
+            "tolerance": 0
+          },
+          "explain": "Grade 12 is 20 of 40 volunteers (50%) but 180 of 800 students (22.5%): 50 − 22.5 = 27.5 points. Dividing (50 ÷ 22.5 ≈ 2.2) gives how many times larger the share is, not the gap.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "20/40*100 - 180/800*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fix-maya",
+          "prompt": "Maya wants her 40 students to match the school's grade mix. Which plan would do that?",
+          "hint": "Work out what each plan does to the share of each grade.",
+          "options": [
+            {
+              "text": "a stratified sample: 11, 10, 10 and 9 students from Grades 9 to 12",
+              "correct": true
+            },
+            {
+              "text": "a larger volunteer sample: 80 students from the same posters",
+              "correct": false
+            },
+            {
+              "text": "an equal sample: 10 students from each of the four grades",
+              "correct": false
+            },
+            {
+              "text": "an opportunity sample: 40 students in the canteen at lunch",
+              "correct": false
+            }
+          ],
+          "explain": "40 × 220 ÷ 800 = 11 for Grade 9, 10 each for Grades 10 and 11, and 9 for Grade 12. Ten per grade gives each 25%, over-representing Grade 12 (22.5%). More posters repeat the volunteer bias.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a stratified sample: 11, 10, 10 and 9 students from Grades 9 to 12"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-describe-marks",
+          "prompt": "An old Paper 3 question asks for a description of the sampling method in a study of 30 office workers who answered a notice on their staff website. [3] Which answer would earn the most marks?",
+          "hint": "Read the command term, then ask what each answer actually describes.",
+          "options": [
+            {
+              "text": "names self-selected sampling, says workers chose to answer the notice, and that volunteers may be keener",
+              "correct": true
+            },
+            {
+              "text": "names self-selected sampling and gives the workers' ages, their jobs and the number of offices",
+              "correct": false
+            },
+            {
+              "text": "names opportunity sampling and says the researcher may have approached workers at their desks",
+              "correct": false
+            },
+            {
+              "text": "says the workers all came from one company, so the findings may not generalize very widely",
+              "correct": false
+            }
+          ],
+          "explain": "Ages and jobs describe the sample, not the method, which recent Paper 3 schemes did not credit. Nobody approached the workers, so it is not opportunity sampling; whether findings generalize is evaluation, not method.",
+          "verify": {
+            "kind": "choice",
+            "truth": "names self-selected sampling, says workers chose to answer the notice, and that volunteers may be keener"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing and evaluating the sampling technique",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No technique suits every study. Ask these questions in order."
+        },
+        {
+          "type": "text",
+          "text": "1. Is there a complete list of the target population? If yes, random or stratified sampling is possible. If not, use a non-probability technique."
+        },
+        {
+          "type": "text",
+          "text": "2. Could a subgroup, such as age or year group, change the behaviour you study? If yes, stratify on it."
+        },
+        {
+          "type": "text",
+          "text": "3. Is the group hidden, small or wary of strangers? Snowball sampling may be the only way in."
+        },
+        {
+          "type": "text",
+          "text": "4. Is the aim to test a cause, with little time? An opportunity or self-selected sample is common; generalize from it with care."
+        },
+        {
+          "type": "text",
+          "text": "Qualitative studies often choose people for the depth of their experience, not to represent a population. They are judged on [[transferability|transferability]] rather than generalizability ({{lesson:4.9}})."
+        },
+        {
+          "type": "text",
+          "text": "Causality. Random sampling helps a researcher generalize; random allocation to conditions in a true experiment supports a causal claim. A study can have one without the other."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility. Volunteers have chosen to take part, which supports informed consent, but payment can pressure people with little money. In snowball sampling, participants often know who else took part, so confidentiality needs extra care."
+        },
+        {
+          "type": "example",
+          "id": "ex-warehouse-plan",
+          "question": "Design the sampling for a survey of how night-shift workers at a delivery company manage their sleep. The company has two depots: North with 240 night-shift workers and South with 160. Plan a sample of 50.",
+          "steps": [
+            "Target population: the 400 night-shift workers at the two depots. Sampling frame: each depot's night-shift staff list, used with the company's and an ethics committee's permission.",
+            "Technique: stratified by depot, as shift patterns may differ. North gives 50 × 240 ÷ 400 = 30 and South 50 × 160 ÷ 400 = 20.",
+            "Procedure: number each list and pick at random. If someone declines, take the next random number and record the refusal, so the response rate can be reported.",
+            "Ethics and recording: informed consent and the right to withdraw; managers are not told who took part; answers are stored under codes, not names."
+          ],
+          "answer": "Stratified sample: 30 workers from North and 20 from South, picked at random from each depot's list, with consent, coded answers and the response rate recorded. Limitation: the most tired workers may be likeliest to decline, so refusals could still bias the sample.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Stratified by depot, 30 and 20, random within each, ethics and response rate.",
+            "requires": [
+              "stratified",
+              "30",
+              "20",
+              [
+                "at random",
+                "random number"
+              ],
+              "consent",
+              "response rate"
+            ],
+            "forbids": [
+              "opportunity sample"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-practical-describe",
+          "question": "Paper 2 Section A style. Describe the sampling technique used in your survey class practical. [4]",
+          "steps": [
+            "An invented practical: a survey on whether the number of close friends students have relates to how much they feel they belong at school.",
+            "Band: this meets the 3–4 band for knowledge and understanding, with detailed, accurate sampling terms about what was actually done."
+          ],
+          "answer": "Our target population was students aged 16 to 18 at our school. We used opportunity sampling: in one free period, we asked each student of that age in the sixth-form common room to complete the questionnaire until 12 had agreed, after each read an information sheet and gave written consent. We chose it because we had one lesson for data collection and needed at least ten participants. Its weakness is that students who spend free periods in the common room may be more sociable than others, so our sample may overstate how many close friends students have.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Opportunity sampling in the common room, how it was done, why chosen, one weakness.",
+            "requires": [
+              "target population",
+              "opportunity sampling",
+              "common room",
+              "consent",
+              [
+                "because",
+                "chose"
+              ]
+            ],
+            "forbids": [
+              "random sample"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-practical-bias",
+          "question": "Paper 2 Section A style. Explain how the concept of bias applies to the sampling in your experiment class practical. [4]",
+          "steps": [
+            "An invented practical: a true experiment on whether background noise slows anagram solving, run on 10 classmates from our psychology class.",
+            "Band: this meets the 3–4 band for application, because each sentence ties the concept to a detail of this practical."
+          ],
+          "answer": "Sampling bias happens when the way participants are chosen makes the sample unlike the target population. Our target population was students aged 16 to 18 at our school, but we used an opportunity sample of 10 psychology classmates. Having just studied research methods, they may have guessed that noise was meant to slow them and tried harder in that condition. That could make noise look less harmful than it is for other students, so our findings may not generalize to the school. Random sampling from the school register would reduce this bias, because most students chosen would not have studied research methods.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Sampling bias from psychology classmates, effect on results, how to reduce it.",
+            "requires": [
+              "sampling bias",
+              "target population",
+              "opportunity sample",
+              [
+                "generalize",
+                "generalized"
+              ],
+              [
+                "random sampling",
+                "random sample"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-unseen-gum",
+          "question": "Paper 2 Section B style. Unseen study: to test whether chewing gum while learning helps recall, researchers approached adults in a city park on three weekday mornings. The 60 who agreed were randomly allocated to chew gum or not while learning 20 words; the gum group recalled more. Discuss the study, referring to at least two of these concepts: responsibility, causality, perspective, bias. [15] Write only the bias paragraph, linked to causality.",
+          "steps": [
+            "Name the technique, who it leaves out and how that could change this result, then link bias to causality with the study's details: the top-band move. The same moves answer a Paper 3 Q3 on bias (HL)."
+          ],
+          "answer": "This is an opportunity sample: only adults in one park on weekday mornings could be asked, so people at work or school were mostly missed and retired adults may be over-represented. That is sampling bias, and it matters because recall tends to decline with age, so the gum effect might differ in younger adults. It does not undo the causal claim within the sample: random allocation should have spread age and other differences between people across both conditions. Bias therefore limits how far the finding generalizes, not whether gum made a difference in this sample.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Opportunity sample from one park on weekday mornings; sampling bias limits generalization; random allocation still supports the causal claim within the sample.",
+            "requires": [
+              "opportunity sample",
+              "sampling bias",
+              [
+                "weekday",
+                "park"
+              ],
+              "random allocation",
+              [
+                "generaliz",
+                "generalizes"
+              ]
+            ],
+            "forbids": [
+              "random sample",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-trusted-route",
+          "prompt": "A researcher wants to interview adults who have recovered from a gambling problem. No list of them exists, many fear being judged, and one of them, met at a support-group meeting, has agreed to take part. Which technique fits best?",
+          "hint": "Check what each technique needs before it can start, and whether this group offers it.",
+          "options": [
+            {
+              "text": "snowball sampling",
+              "correct": true
+            },
+            {
+              "text": "random sampling",
+              "correct": false
+            },
+            {
+              "text": "stratified sampling",
+              "correct": false
+            },
+            {
+              "text": "opportunity sampling",
+              "correct": false
+            }
+          ],
+          "explain": "With no list, random and stratified sampling are impossible, and waiting in a public place would rarely meet this group. Asking that first participant to pass the invitation on uses trust to reach others.",
+          "verify": {
+            "kind": "choice",
+            "truth": "snowball sampling"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-concept-groups",
+          "prompt": "An evaluation of a study on meditation and exam stress says: \"Each of the 60 students chose whether to join the meditation group or the comparison group, so calmer students may have picked meditation, and their calm, not the meditation, could explain the lower stress.\" Which concept is this point mainly about?",
+          "hint": "Find what the point says could explain the difference between the groups.",
+          "options": [
+            {
+              "text": "causality",
+              "correct": true
+            },
+            {
+              "text": "bias",
+              "correct": false
+            },
+            {
+              "text": "measurement",
+              "correct": false
+            },
+            {
+              "text": "responsibility",
+              "correct": false
+            }
+          ],
+          "explain": "The point is about how people got into the conditions: self-chosen groups may differ before the study starts, so the gap in stress may not come from meditation. Who joined the study at all would be a sampling point (bias), but this point questions what produced the difference; nothing is said about the stress measure or the students' welfare.",
+          "verify": {
+            "kind": "choice",
+            "truth": "causality"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Target population: the group the findings should apply to. Sampling frame: the list participants are chosen from. Sample: the people actually studied. The sampling technique is how the sample was chosen, not who is in it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Random: every member of the sampling frame has an equal chance. Stratified: subgroups in proportion, usually picked at random within each. Opportunity: whoever is available. Self-selected: volunteers who answer an advert. Snowball: participants recruit people they know.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Random sampling decides who is studied and helps generalizability; random allocation decides which condition each participant does and helps show causality.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sampling bias: the sample is unrepresentative because of how it was chosen or who agreed. A bigger sample chosen the same way keeps the same bias.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Proportionate stratified sample: number from a stratum = sample size × stratum size ÷ population size (40 from 800 students, a grade of 220: 11).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Describing the sample (ages, gender, numbers) when asked for the sampling method. Name the technique and say how people were chosen; Paper 3 schemes from November 2023 to May 2026 gave no marks for describing the sample.",
+    "Saying a bigger sample removes sampling bias. A larger sample chosen the same way repeats the bias; changing how people are chosen reduces it."
+  ],
+  "examTips": [
+    "Describe (Paper 2 Section A, 4 marks): name your practical's target population and technique, and say how and why you used it.",
+    "Explain a concept (Paper 2 Section A, 4 marks): for bias, say where sampling bias entered your practical and how it could change the results. The 3–4 band needs clear, detailed links to your practical."
+  ],
+  "readingMinutes": 33
+}

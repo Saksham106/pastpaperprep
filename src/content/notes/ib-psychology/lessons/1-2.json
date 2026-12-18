@@ -1,0 +1,777 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "1.2",
+  "slug": "brain-imaging-techniques",
+  "title": "Brain imaging techniques",
+  "level": "SL",
+  "topic": 1,
+  "summary": "[[brain-imaging|Brain imaging]] lets psychologists study a living brain without surgery. [[mri|MRI]] shows its structure; [[fmri|fMRI]], [[eeg|EEG]] and [[pet|PET]] show its activity, each trading precision about where against precision about when. A scan shows what goes with a behaviour, not what causes it, so every finding needs careful reading.",
+  "goals": [
+    {
+      "text": "Describe how MRI, fMRI, EEG and PET work, and say whether each shows structure or activity.",
+      "bullets": [
+        "1.2.1"
+      ]
+    },
+    {
+      "text": "Pick a technique for a research question using [[spatial-and-temporal-resolution|spatial and temporal resolution]], cost and risk.",
+      "bullets": [
+        "1.2.2"
+      ]
+    },
+    {
+      "text": "Explain why scan activity is a correlation, and how artificial scanner tasks and small samples limit a finding.",
+      "bullets": [
+        "1.2.2"
+      ]
+    },
+    {
+      "text": "Describe one fMRI study of social exclusion and say what its imaging could and could not show.",
+      "bullets": [
+        "1.2.3"
+      ]
+    },
+    {
+      "text": "Evaluate brain imaging with the concepts, and answer Paper 1 questions with explained examples.",
+      "bullets": [
+        "1.2.1",
+        "1.2.2",
+        "1.2.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "brain scans",
+    "fMRI and MRI",
+    "EEG and PET",
+    "techniques to study the brain",
+    "neuroimaging",
+    "spatial and temporal resolution"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-face-recognition",
+      "prompt": "Imagine a man who, after a small stroke at the back of the right side of his brain, can no longer recognize familiar faces, yet knows his friends as soon as they speak. Which claim does his case support most directly?",
+      "hint": "Ask what a narrow loss after damage to one small area suggests about that area.",
+      "options": [
+        {
+          "text": "Another area has taken over the job of the damaged area",
+          "correct": false
+        },
+        {
+          "text": "One particular area plays a part in recognizing faces",
+          "correct": true
+        },
+        {
+          "text": "His memory of the people he knows has been wiped out",
+          "correct": false
+        },
+        {
+          "text": "Every brain area plays an equal part in seeing faces",
+          "correct": false
+        }
+      ],
+      "explain": "A specific loss after damage to one area suggests that area plays a part in face recognition. Knowing friends by voice shows his memory of them survived, and another area taking over would be neuroplasticity. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "One particular area plays a part in recognizing faces"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stop-signal",
+      "prompt": "Imagine volunteers must stop themselves pressing a button whenever a red light appears. Which structure, linked to holding back impulses, would you expect to work hardest on those stop trials?",
+      "hint": "Recall the function {{lesson:1.1}} linked to each structure.",
+      "options": [
+        {
+          "text": "hippocampus",
+          "correct": false
+        },
+        {
+          "text": "prefrontal cortex",
+          "correct": true
+        },
+        {
+          "text": "amygdala",
+          "correct": false
+        }
+      ],
+      "explain": "Holding back a planned response is impulse control, linked to the front of the frontal lobes. The other two structures are linked to forming new memories and to emotion. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "prefrontal cortex"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "techniques",
+      "heading": "Four techniques: structure or activity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A doctor scans a head injury to look for damage; a researcher scans a volunteer to see which areas work harder while they read. Same machine, different question: what is the brain like, or what is it doing?"
+        },
+        {
+          "type": "definition",
+          "term": "brain imaging",
+          "statement": "Techniques that record the structure or the activity of a living brain from outside the head, without surgery. Structural imaging shows the brain's anatomy; functional imaging shows which areas are active while a person does something.",
+          "plain": "Looking at a living brain without opening the skull."
+        },
+        {
+          "type": "text",
+          "text": "Before imaging, evidence for [[localization-of-function|localization of function]] came mostly from people with brain damage. Imaging lets researchers study healthy people as they think, feel and act."
+        },
+        {
+          "type": "definition",
+          "term": "MRI (magnetic resonance imaging)",
+          "statement": "A structural technique: a strong magnetic field and pulses of radio waves produce detailed three-dimensional pictures of the brain. It shows the size and shape of areas, not what they are doing.",
+          "plain": "A detailed 3D picture of the brain's anatomy."
+        },
+        {
+          "type": "text",
+          "text": "How it works. In the magnet, radio pulses make hydrogen nuclei in the brain's water give off signals that differ between grey matter, white matter and fluid, and a computer turns these into an image. No X-rays or radioactive substances are used."
+        },
+        {
+          "type": "definition",
+          "term": "fMRI (functional magnetic resonance imaging)",
+          "statement": "A functional use of the MRI scanner that tracks changes in blood oxygen in each small area of the brain, called the BOLD signal. Areas whose neurons work harder receive more oxygen-rich blood, so the signal is an indirect measure of activity.",
+          "plain": "A record of where the brain is drawing in more oxygen."
+        },
+        {
+          "type": "text",
+          "text": "1. Working neurons use more energy, and within a few seconds extra oxygen-rich blood flows to that area."
+        },
+        {
+          "type": "text",
+          "text": "2. Oxygen-rich and oxygen-poor blood respond differently to the magnet, so the scanner picks up the change."
+        },
+        {
+          "type": "text",
+          "text": "3. The researcher compares a task with a control condition. Areas where the signal is reliably higher in the task appear as coloured patches: results of statistical tests, not photographs."
+        },
+        {
+          "type": "definition",
+          "term": "EEG (electroencephalography)",
+          "statement": "A technique that records the brain's electrical activity through electrodes on the scalp. Each electrode picks up the combined activity of very large numbers of neurons, mostly in the outer layer of the cortex, as it changes from millisecond to millisecond.",
+          "plain": "Listening to the brain's electrical rhythms through the skull."
+        },
+        {
+          "type": "text",
+          "text": "EEG shows brain-wave patterns, such as the rhythms of sleep stages, and, averaged over many repeats of a stimulus, the brain's typical response to it. It picks up little from deep structures such as the [[hippocampus|hippocampus]]. Dement and Kleitman (1957) used EEG to follow sleep stages through the night: sleepers woken during REM sleep usually reported a dream, and those woken in other stages rarely did."
+        },
+        {
+          "type": "definition",
+          "term": "PET (positron emission tomography)",
+          "statement": "A technique that shows activity by tracking a radioactive tracer injected into the blood. Busy areas take up more of a glucose-like tracer; other tracers attach to particular receptors, so PET can also map a neurotransmitter system.",
+          "plain": "Following a radioactive marker to where the brain is using fuel."
+        },
+        {
+          "type": "text",
+          "text": "PET gives a small dose of radiation, which limits how often one person can be scanned, and its short-lived tracers make it expensive."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Technique} & \\text{Shows} & \\text{What it detects} & \\text{Main drawback} \\\\ \\hline \\text{MRI} & \\text{structure} & \\text{tissue signals in a magnet} & \\text{no activity} \\\\ \\text{fMRI} & \\text{activity} & \\text{blood oxygen (BOLD)} & \\text{slow, indirect} \\\\ \\text{EEG} & \\text{activity} & \\text{electrical activity at the scalp} & \\text{rough location} \\\\ \\text{PET} & \\text{activity or receptors} & \\text{a radioactive tracer} & \\text{radiation, cost} \\end{array}$"
+        },
+        {
+          "type": "mistake",
+          "text": "Writing that MRI shows which areas are active during a task. MRI shows structure only; for activity you need fMRI, EEG or PET."
+        },
+        {
+          "type": "check",
+          "id": "check-receptor-technique",
+          "prompt": "Imagine researchers want to know whether long-term users of a drug have fewer of the receptors that one neurotransmitter binds to, in a structure deep inside the brain. Which technique can measure this?",
+          "hint": "Ask what each technique actually detects, then which of those could count receptors.",
+          "options": [
+            {
+              "text": "fMRI",
+              "correct": false
+            },
+            {
+              "text": "MRI",
+              "correct": false
+            },
+            {
+              "text": "PET",
+              "correct": true
+            },
+            {
+              "text": "EEG",
+              "correct": false
+            }
+          ],
+          "explain": "A PET tracer that attaches to one receptor type shows how many of those receptors are present. fMRI's blood-oxygen signal shows activity, not receptors; MRI shows size and shape; EEG barely reaches deep structures.",
+          "verify": {
+            "kind": "choice",
+            "truth": "PET"
+          }
+        }
+      ]
+    },
+    {
+      "id": "value-limits",
+      "heading": "Where, when and what a scan can mean",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Does the brain notice a wrong note in a melody before the listener is aware of it? That question needs when, to the thousandth of a second. Which area responds to a familiar voice needs where, to the millimetre."
+        },
+        {
+          "type": "definition",
+          "term": "spatial and temporal resolution",
+          "statement": "Spatial resolution is how precisely a technique shows where in the brain activity happens; temporal resolution is how precisely it shows when. fMRI locates activity to a few millimetres but lags it by seconds; EEG times it to the millisecond but locates it roughly.",
+          "plain": "Where versus when."
+        },
+        {
+          "type": "text",
+          "text": "None of the four is best at both, so researchers sometimes combine EEG and fMRI on one task."
+        },
+        {
+          "type": "text",
+          "text": "Value. Imaging studies healthy, living brains during a task. MRI and fMRI together can show where two groups' brains differ and what that area does, and as neither uses X-rays or tracers, one person can be scanned again after training."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Each changes what a finding can mean:"
+        },
+        {
+          "type": "text",
+          "text": "1. Correlation, not causation. Activity in an area goes with a task; it does not show the area is needed for it. The activity might be a side effect, or due to effort or attention."
+        },
+        {
+          "type": "text",
+          "text": "2. Reading minds backwards. The [[amygdala|amygdala]] is active in fear, but also with surprising, rewarding and new things, so amygdala activity alone does not tell you someone is afraid."
+        },
+        {
+          "type": "text",
+          "text": "3. Indirect signals and statistics. fMRI records blood oxygen, not neurons firing, and each of thousands of small cubes (voxels) is tested separately, so some pass by chance unless the statistics correct for it. Bennett et al. (2010) showed this by finding apparent activity in a dead salmon shown photos of people when the correction was skipped."
+        },
+        {
+          "type": "text",
+          "text": "4. Cost and small samples. Scan time is expensive, so many studies test a few dozen people or fewer: real effects can be missed, and chance findings may not replicate."
+        },
+        {
+          "type": "text",
+          "text": "5. Artificial settings. A scan means lying still in a narrow, noisy tube, doing tasks such as viewing pictures and pressing buttons rather than real conversations. Head movement blurs images (an artefact). Portable EEG allows more natural tasks."
+        },
+        {
+          "type": "check",
+          "id": "check-choose-eeg",
+          "prompt": "A team wants to find out how quickly 7-year-olds' brains react to hearing their own name compared with another name, in steps of a few hundredths of a second. The children must sit in a normal chair. Which technique fits best, and why?",
+          "hint": "Decide whether the aim is about where or when, then check the setting.",
+          "options": [
+            {
+              "text": "fMRI, because it locates activity within millimetres",
+              "correct": false
+            },
+            {
+              "text": "EEG, because it times electrical activity in milliseconds",
+              "correct": true
+            },
+            {
+              "text": "PET, because a tracer follows activity as it happens",
+              "correct": false
+            },
+            {
+              "text": "MRI, because it shows which areas respond to names",
+              "correct": false
+            }
+          ],
+          "explain": "The aim is timing, so temporal resolution decides, and EEG works in a chair. fMRI's millimetre precision is true but answers where, not when. PET is slow and uses radiation; MRI shows structure, not responses.",
+          "verify": {
+            "kind": "choice",
+            "truth": "EEG, because it times electrical activity in milliseconds"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Imagine researchers scan 12 expert chess players and 12 beginners with fMRI while they look at real game positions and at randomly arranged boards. The table shows the mean BOLD signal change in one cortical area, in percent."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Group} & \\text{Real positions} & \\text{Random boards} \\\\ \\hline \\text{Experts} & 0.9 & 0.4 \\\\ \\text{Beginners} & 0.5 & 0.3 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-chess-difference",
+          "prompt": "Using the table, how much bigger is the experts' difference between real and random positions than the beginners' difference? Give your answer in percentage points to 1 decimal place.",
+          "hint": "Work out each group's difference first, then compare the two.",
+          "answer": {
+            "value": 0.3,
+            "tolerance": 0
+          },
+          "explain": "Experts: 0.9 − 0.4 = 0.5. Beginners: 0.5 − 0.3 = 0.2. So 0.5 − 0.2 = 0.3 percentage points. Comparing only real positions gives 0.9 − 0.5 = 0.4, ignoring each group's random-board baseline.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.9-0.4)-(0.5-0.3)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chess-conclusion",
+          "prompt": "Which conclusion does the chess table support?",
+          "hint": "Ask how the groups were formed and what kind of claim that allows.",
+          "options": [
+            {
+              "text": "Years of practice caused the experts' extra activity in the area",
+              "correct": false
+            },
+            {
+              "text": "This area is where experts store their memories of game positions",
+              "correct": false
+            },
+            {
+              "text": "Greater activity in this area for real positions is linked to expertise",
+              "correct": true
+            },
+            {
+              "text": "Beginners do not use this area at all when they look at the boards",
+              "correct": false
+            }
+          ],
+          "explain": "The groups already existed and were not randomly allocated, so the table supports a link, not a cause: people whose brains respond this way might be drawn to the game. Storing memories reads too much into activity, and the beginners' values are above zero.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Greater activity in this area for real positions is linked to expertise"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-reading",
+          "question": "Paper 1 Section B style, learning and cognition. A research team studies how 13-year-olds' brains handle a sentence that suddenly stops making sense, such as \"She spread butter on her socks.\" They ask how many thousandths of a second after the odd word the brain reacts, and which part of the cortex responds most. Each student can visit only once, and the budget is small. As the team's psychologist, suggest which brain imaging technique or techniques they should use, and explain why. [6]",
+          "steps": [
+            "Plan: match each scenario detail (timing, location, age, one visit, budget) to a feature of a technique. This meets the 5–6 band; naming EEG with no link to the team's questions stays lower."
+          ],
+          "answer": "The team's two questions need different strengths, so I would suggest EEG for the first and a short fMRI scan for the second. Timing in thousandths of a second needs EEG, which records electrical activity at the scalp millisecond by millisecond: averaging the responses to many odd sentences shows when the reaction begins, while fMRI's blood-oxygen signal lags by seconds. EEG is also cheap and quiet, which suits the small budget and lets the 13-year-olds sit in a normal chair. For where, EEG locates activity only roughly, but fMRI can show which cortical area is more active for odd sentences than normal ones, to within a few millimetres. Because each student can come only once, both should run on the same visit. PET would not suit 13-year-olds, as it needs a radioactive tracer and is expensive.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "EEG for the timing question (milliseconds; cheap, quiet, chair) and fMRI for location (millimetres); BOLD lags by seconds; one visit so same day; PET unsuitable for 13-year-olds (radiation, cost)",
+            "requires": [
+              [
+                "EEG"
+              ],
+              [
+                "fMRI"
+              ],
+              [
+                "thousandths of a second"
+              ],
+              [
+                "millisecond"
+              ],
+              [
+                "few millimetres"
+              ],
+              [
+                "small budget"
+              ],
+              [
+                "13-year-olds"
+              ],
+              [
+                "only once",
+                "one visit",
+                "same visit"
+              ]
+            ],
+            "forbids": [
+              "EEG locates activity precisely",
+              "fMRI times activity"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "heading": "One fMRI study: does rejection hurt?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Does being left out really \"hurt\"?"
+        },
+        {
+          "type": "text",
+          "text": "Study: Eisenberger, Lieberman and Williams (2003). Aim. To find out whether being socially excluded activates brain areas also linked to the distress of physical pain."
+        },
+        {
+          "type": "text",
+          "text": "Method. A lab experiment with a repeated measures design, using fMRI. Thirteen participants played Cyberball, a computer ball-tossing game, inside the scanner. They believed two other people were playing; in fact the computer controlled them. In one round they were included; in another the other players stopped throwing to them. Afterwards they rated how distressed they had felt."
+        },
+        {
+          "type": "text",
+          "text": "Findings. The dorsal anterior cingulate cortex (dACC), an area already linked to the unpleasant feeling of physical pain, was more active during exclusion than inclusion. The more distressed participants said they felt, the higher this activity. Activity in the right ventral [[prefrontal-cortex|prefrontal cortex]] also rose during exclusion, and higher activity there went with less distress. Conclusion. Social pain may share part of its brain basis with physical pain."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: the researchers controlled the situation and compared each person with themselves, so the change in activity can be tied to exclusion rather than to differences between brains, though exclusion always came in the last round (causality). Limitation: a few minutes of being ignored in a simulated game is a thin stand-in for real rejection by friends (measurement), and 13 participants may not represent people in general (bias)."
+        },
+        {
+          "type": "text",
+          "text": "What the imaging could show. Where: activity rose in an area located precisely enough to name. A link to experience: dACC activity went up and down with reported distress, while right ventral prefrontal activity went with less distress, consistent with that area helping to regulate emotion."
+        },
+        {
+          "type": "text",
+          "text": "What it could not show:"
+        },
+        {
+          "type": "text",
+          "text": "1. That the dACC causes the hurt. Activity correlated with distress; the area might be tracking the unexpected change in the game rather than producing the feeling."
+        },
+        {
+          "type": "text",
+          "text": "2. That rejection is pain. The dACC is active in many tasks, including noticing conflicts and errors. Woo et al. (2014) later found that finer fMRI activity patterns for physical pain and for social rejection differed, even where both raised activity."
+        },
+        {
+          "type": "text",
+          "text": "3. Fast timing. fMRI's slow signal could not show which areas responded first after the ball stopped coming."
+        },
+        {
+          "type": "text",
+          "text": "Structural scans share this limit: Maguire et al. (2000) used MRI to find larger posterior hippocampi in London taxi drivers than in other men, but the scans alone could not show that driving caused it ({{lesson:1.3}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-fmri-value",
+          "question": "Paper 1 Section A style. Explain the value of one brain imaging technique for investigating human behaviour, using one example. [4]",
+          "steps": [
+            "Plan: what fMRI measures and why that is valuable, then one example explained and linked back to the technique. This meets the 3–4 band."
+          ],
+          "answer": "fMRI measures changes in blood oxygen, the BOLD signal, in each small area of the brain. Neurons that work harder draw in more oxygen-rich blood, so fMRI shows which areas become more active while a person does a task, to within a few millimetres. Its value is that psychologists can study what a healthy, living brain does during a behaviour by comparing a task with a control condition. For example, Eisenberger et al. (2003) scanned participants while they played a computer ball-tossing game. When the other players stopped including them, activity in the dorsal anterior cingulate cortex rose, and the rise went with how distressed they felt. fMRI therefore linked a social experience to an area also involved in the distress of physical pain, in healthy people, though this is a correlation rather than proof that the area produces the distress.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "fMRI tracks blood-oxygen (BOLD) changes to show which areas are more active in a task versus a control, in living healthy people; Eisenberger et al. (2003) found dACC activity rose with exclusion and with distress; a correlation, not proof of cause",
+            "requires": [
+              [
+                "blood oxygen"
+              ],
+              [
+                "more active"
+              ],
+              [
+                "control condition"
+              ],
+              [
+                "Eisenberger"
+              ],
+              [
+                "anterior cingulate"
+              ],
+              [
+                "distressed",
+                "distress"
+              ],
+              [
+                "correlation"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "fMRI shows structure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-advert-reward",
+          "prompt": "Imagine a marketing firm scans 20 shoppers with fMRI as they watch two adverts. An area linked in earlier studies to reward is more active during advert A than advert B, so the firm concludes the shoppers enjoyed A more. What is the main problem with this conclusion?",
+          "hint": "Ask what comparing two adverts on one scan can and cannot tell you.",
+          "options": [
+            {
+              "text": "fMRI shows only the brain's structure, so it cannot record enjoyment",
+              "correct": false
+            },
+            {
+              "text": "Feelings change within seconds, so the firm needed EEG instead of fMRI",
+              "correct": false
+            },
+            {
+              "text": "The area responds to other states too, so its activity cannot identify enjoyment",
+              "correct": true
+            },
+            {
+              "text": "Enjoyment is a feeling, so no brain area is linked to it",
+              "correct": false
+            }
+          ],
+          "explain": "This reads a feeling backwards from one area: reward-linked areas also respond to surprise and novelty, so more activity during advert A does not show more enjoyment. fMRI does record activity, timing is not what the firm asked about, and denying any brain link swaps one extreme for another.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The area responds to other states too, so its activity cannot identify enjoyment"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-depression-study",
+          "question": "Paper 1 Section B style, health and well-being. Imagine researchers use fMRI to scan 20 adults with major depressive disorder and 20 without it while they see photos of smiling faces and of faces with no expression. For smiling faces, the group with depression shows a smaller rise in a reward-related area, and within that group, the smaller the rise, the more the person reports losing interest in enjoyable things. Using this study, explain why brain imaging is useful for investigating major depressive disorder. [6]",
+          "steps": [
+            "Plan: tie each study detail (smiling against blank faces, the two groups, the questionnaire link, no radiation) to a value of fMRI. This meets the 5–6 band; general strengths of fMRI with no study details stay lower."
+          ],
+          "answer": "fMRI records the BOLD signal in living people during a task. Here each person's response to smiling faces was compared with their response to faces with no expression, so the result shows the reaction to a pleasant social signal, not how active that brain is overall. This located a group difference in one reward-related area: adults with depression showed a smaller rise. Imaging also linked brain activity to experience, because within that group a smaller rise went with more loss of interest in enjoyable things, a core symptom of depression. As fMRI uses no X-rays or radioactive tracers, people with depression can take part safely and could be scanned again after treatment to see whether the response changes. Because depression was not assigned by the researchers, the study shows that weaker reward activity is associated with depression, not which came first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "applies fMRI's value to the study: BOLD in living people; smiling vs no-expression contrast isolates the response; locates a group difference in a reward area; links activity to loss of interest (a core symptom); no radiation so safe and repeatable after treatment; depression not assigned, so association only",
+            "requires": [
+              [
+                "BOLD"
+              ],
+              [
+                "smiling faces"
+              ],
+              [
+                "no expression"
+              ],
+              [
+                "reward-related area"
+              ],
+              [
+                "loss of interest"
+              ],
+              [
+                "X-rays or radioactive"
+              ],
+              [
+                "scanned again"
+              ],
+              [
+                "not assigned"
+              ],
+              [
+                "associated"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "causes depression",
+              "EEG"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality, strength and limitation. When the researcher manipulates the task, as with inclusion and exclusion, the change in activity can be tied to the condition. But activity is only a correlate of the behaviour, so showing an area is necessary needs evidence that damaging or disrupting it disrupts the behaviour, as in brain-damage cases ({{lesson:1.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Measurement, strength and limitation. Imaging measures activity in healthy, living brains. But every signal is a stand-in for neural activity, and coloured maps depend on statistical choices, so different analysis choices on the same scans can change which areas appear active."
+        },
+        {
+          "type": "text",
+          "text": "Bias. Researchers choose which areas and comparisons to report, so a scan can be read to fit an expected story, and small samples of university students limit generalization. Registering the analysis plan in advance reduces the first; larger, more varied samples reduce the second."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility. PET's radiation needs a strong reason, MRI is unsafe with some metal implants, and a scan may reveal an unexpected abnormality, which needs a plan for telling participants. Eisenberger et al. (2003) deceived participants, so they had to be told the truth afterwards."
+        },
+        {
+          "type": "text",
+          "text": "Perspective. What being left out means depends on relationships and culture, which a scan cannot capture, so imaging works best alongside cognitive and sociocultural evidence ({{lesson:1.9}})."
+        },
+        {
+          "type": "check",
+          "id": "check-concept-selective",
+          "prompt": "A student evaluating an fMRI study writes: \"The researchers tested the whole brain but reported only the three areas that matched their hypothesis.\" Which concept is this point mainly about?",
+          "hint": "Ask which part of the research process the student is criticising.",
+          "options": [
+            {
+              "text": "measurement",
+              "correct": false
+            },
+            {
+              "text": "causality",
+              "correct": false
+            },
+            {
+              "text": "bias",
+              "correct": true
+            },
+            {
+              "text": "responsibility",
+              "correct": false
+            }
+          ],
+          "explain": "Reporting only the results that fit the hypothesis is researcher bias: it tilts the published picture towards the expected story. It is not mainly about how activity is measured, cause and effect, or duties to participants.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bias"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-section-a",
+          "prompt": "A student answers \"Explain the value of one brain imaging technique, using one example\" like this: \"MRI uses a strong magnet to make pictures of the brain. It is useful because it is safe. For example, Maguire et al. (2000) used MRI on London taxi drivers.\" Why would this stay in the low band?",
+          "hint": "Compare what the answer does with the example against what the top band needs.",
+          "options": [
+            {
+              "text": "It uses a published study, but Section A now expects a hypothetical example",
+              "correct": false
+            },
+            {
+              "text": "It should cover two techniques so the examiner can see breadth",
+              "correct": false
+            },
+            {
+              "text": "It does not evaluate the study's sample or its ecological validity",
+              "correct": false
+            },
+            {
+              "text": "The example is named but not explained or linked to the technique's value",
+              "correct": true
+            }
+          ],
+          "explain": "The top band needs an explained example: what the scans showed and why that shows MRI's value. A study or a hypothetical example both count, a second technique adds nothing, and Section A asks for explanation, not evaluation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The example is named but not explained or linked to the technique's value"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan, human relationships. \"In the context of human relationships, to what extent has brain imaging helped psychologists understand how people experience relationships?\" [15]"
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write argument 2 in full.",
+          "steps": [
+            "Claim. It has helped locate the brain activity that goes with social experiences, but it explains them less well.",
+            "Argument 1, measurement (strength). fMRI records activity during social tasks in living people: exclusion and the dACC (Eisenberger et al., 2003); a loved partner's photo and reward areas (Fisher, Aron and Brown, 2005).",
+            "Argument 2, causality (limitation). Activity goes with the experience but does not show the area causes it (paragraph below).",
+            "Argument 3, measurement (limitation). A ball game or photo in a scanner is a thin version of a relationship.",
+            "Counter-argument, perspective. Relationships also depend on thinking and culture, studied with other methods.",
+            "Conclusion. Answer \"to what extent\" from these arguments (next example)."
+          ],
+          "answer": "Brain imaging shows what goes with a relationship experience, not what causes it. In Eisenberger et al. (2003), activity in the dorsal anterior cingulate cortex rose when participants were left out of a ball-tossing game, and the rise went with how distressed they felt. Because exclusion was manipulated, it is fair to say that, in this small study, exclusion probably led to the change in activity, though it always came in the last round. But the data cannot show that the dACC activity caused the distress: the area is also active when people notice conflicts or errors, so it might be tracking the unexpected change in the game rather than producing hurt feelings. Woo et al. (2014) later found that fine-grained activity patterns for social rejection differed from those for physical pain, which weakens the claim that rejection hurts in the same way. So for causality, imaging has shown where social experiences register in the brain, but explaining them still needs other kinds of evidence.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "imaging shows correlates not causes; exclusion was manipulated so it led to dACC change, but dACC activity cannot be shown to cause distress (it also tracks conflicts/errors); Woo et al. 2014 found distinct patterns for rejection and pain; causal explanation needs other evidence",
+            "requires": [
+              [
+                "not what causes it"
+              ],
+              [
+                "manipulated"
+              ],
+              [
+                "Eisenberger"
+              ],
+              [
+                "conflicts or errors"
+              ],
+              [
+                "Woo"
+              ],
+              [
+                "causality"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "rejection is physical pain"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments and with no new evidence; with explained concept links, the plan and this conclusion meet the 13–15 band."
+          ],
+          "answer": "Overall, brain imaging has helped psychologists understand human relationships to a moderate extent. It measures the brain activity that goes with being included, excluded or in love, in living people. But it shows correlations, in artificial tasks with small samples, so on its own it cannot say what causes the feelings or behaviour in real relationships. Its findings are most useful alongside experiments, self-reports and studies of everyday relationships.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "moderate extent: measures activity linked to social experiences in living people, but only correlations in artificial small-sample tasks, so cannot establish causes in real relationships; best combined with other methods",
+            "requires": [
+              [
+                "moderate extent"
+              ],
+              [
+                "living people"
+              ],
+              [
+                "correlations"
+              ],
+              [
+                "artificial"
+              ],
+              [
+                "real relationships"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "MRI shows brain structure (magnetic field and radio waves); fMRI shows activity through blood-oxygen (BOLD) changes; EEG records electrical activity at the scalp; PET tracks an injected radioactive tracer to show activity or receptors.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Spatial resolution is where activity happens, temporal resolution is when: fMRI locates activity to a few millimetres but lags it by seconds; EEG times it to the millisecond but locates it roughly.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Activity on a scan goes with a task or feeling; it does not show the area causes it, and activity in one area cannot on its own identify a mental state (causality).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Eisenberger et al. (2003): fMRI showed dorsal anterior cingulate activity rose when people were excluded in a ball-tossing game and went with their distress; Woo et al. (2014) later found different activity patterns for rejection and physical pain.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Limits of imaging: high cost and small samples (bias), artificial scanner tasks and indirect signals that depend on statistics (measurement), and radiation in PET (responsibility).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying fMRI measures neurons firing. It measures blood-oxygen changes, an indirect sign of activity that lags it by a few seconds."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks), \"Explain ... using one example\": say what the technique measures and why that is useful, then explain one example and link it back. A study or a hypothetical example both count, but an example that is only named usually keeps the answer below the 3–4 band.",
+    "Paper 1 Section B (6 marks): tie each detail of the scenario, or of the study it describes, to a feature of a technique (timing, location, age, budget, safety). The 2027 top band rewards knowledge applied to those details, not a list of techniques.",
+    "Some old bank questions (2019 guide) ask you to evaluate one technique: the May 2022 scheme credited only the first technique evaluated and capped one-sided answers, so pick one and weigh both sides. \"Discuss one or more\" questions accepted either one or several."
+  ],
+  "readingMinutes": 32
+}
