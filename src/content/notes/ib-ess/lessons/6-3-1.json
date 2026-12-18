@@ -68,34 +68,34 @@
   "before": [
     {
       "type": "check",
-      "id": "before-seagrass-sink",
-      "prompt": "A restored seagrass meadow takes in 4.1 tonnes of carbon per hectare each year and releases 1.3 tonnes. What is the meadow acting as?",
-      "hint": "Compare what goes in with what comes out over the year.",
+      "id": "before-ploughed-source",
+      "prompt": "Carbon taken in and released by three invented sites, in tonnes of carbon per hectare per year: $\\begin{array}{lcc} \\text{Site} & \\text{Taken in} & \\text{Released} \\\\ \\hline \\text{Mangrove swamp} & 7.2 & 1.5 \\\\ \\text{Mature oak wood} & 5.0 & 4.8 \\\\ \\text{Newly ploughed grassland} & 1.1 & 3.4 \\end{array}$ Which site is acting as a carbon source?",
+      "hint": "Work out the net change at each site: carbon taken in minus carbon released.",
       "options": [
         {
-          "text": "a carbon sink",
+          "text": "the newly ploughed grassland",
           "correct": true
         },
         {
-          "text": "a carbon source",
+          "text": "the mature oak wood",
           "correct": false
         },
         {
-          "text": "a store with no net change",
+          "text": "the mangrove swamp",
           "correct": false
         }
       ],
-      "explain": "It gains $4.1 - 1.3 = 2.8$ tonnes of carbon per hectare per year: more in than out, which defines this role. A source releases more than it takes in. Revise it in {{lesson:2.3.1}}.",
+      "explain": "Net changes: mangrove $7.2 - 1.5 = 5.7$, oak wood $5.0 - 4.8 = 0.2$, ploughed grassland $1.1 - 3.4 = -2.3$. Only the grassland releases more than it takes in, so it is the source. The oak wood is close to balance but still gains a little carbon each year, and the mangrove gains the most. Revise it in {{lesson:2.3.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "a carbon sink"
+        "truth": "the newly ploughed grassland"
       }
     },
     {
       "type": "check",
       "id": "before-enhanced-ghe",
       "prompt": "Which change adds to the [[enhanced-greenhouse-effect|enhanced greenhouse effect]]?",
-      "hint": "Look for a gas that traps outgoing heat and comes from human activity.",
+      "hint": "Ask which change alters how much outgoing heat the atmosphere traps, and whether people cause it.",
       "options": [
         {
           "text": "nitrous oxide from fertilised fields",
@@ -154,7 +154,7 @@
         },
         {
           "type": "text",
-          "text": "The EU's Carbon Border Adjustment Mechanism (CBAM) does this for cement, iron and steel, aluminium, fertilisers, electricity and hydrogen, with payments due since 1 January 2026. A carbon price already paid where the goods were made is deducted, so exporting states gain a reason to price carbon themselves."
+          "text": "The EU's Carbon Border Adjustment Mechanism (CBAM) does this for cement, iron and steel, aluminium, fertilisers, electricity and hydrogen, charging imports since 1 January 2026. A carbon price already paid where the goods were made is deducted, so exporting states gain a reason to price carbon themselves."
         },
         {
           "type": "example",
@@ -185,8 +185,7 @@
               "ozone hole",
               "one state can solve"
             ]
-          },
-          "explain": "Identical kilns making the same cement release the same gases wherever they stand. The first country's own emissions fall, but global emissions have only moved: carbon leakage, the problem border carbon taxes aim to stop."
+          }
         },
         {
           "type": "check",
@@ -296,7 +295,7 @@
         },
         {
           "type": "text",
-          "text": "Net emissions = emissions released − emissions removed. A state is carbon neutral in the year net emissions reach zero, and net negative after that."
+          "text": "Net emissions = emissions released − emissions removed. A state is carbon neutral in the year net emissions reach zero, and net negative once removals are larger than emissions."
         },
         {
           "type": "figure",
@@ -342,7 +341,7 @@
         },
         {
           "type": "text",
-          "text": "2. Reducing greenhouse gas production: energy efficiency (insulation, LED lighting), renewable energy, eating less red meat, using less synthetic fertiliser (less nitrous oxide), and a carbon tax."
+          "text": "2. Reducing greenhouse gas production: energy efficiency (insulation, LED lighting), renewable energy, eating less red meat, using less synthetic fertiliser (less nitrous oxide), and a carbon tax. Governments speed the switch with policy: subsidies or cheap loans for renewables, faster planning permission for wind and solar farms, and taxes on fossil fuels."
         },
         {
           "type": "text",
@@ -386,6 +385,35 @@
           "verify": {
             "kind": "choice",
             "truth": "drawing down CO₂ held in the atmosphere"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-solar-barrier",
+          "prompt": "The invented country of Tarsel asked 2000 households without rooftop solar panels for their main reason: $\\begin{array}{lc} \\text{Main reason} & \\text{Households (\\%)} \\\\ \\hline \\text{can't afford the cost of fitting them} & 58 \\\\ \\text{renting, so can't change the roof} & 24 \\\\ \\text{dislike how panels look} & 11 \\\\ \\text{other} & 7 \\end{array}$ Which government policy would remove the main barrier for the most of these households?",
+          "hint": "Find the largest barrier in the table, then test each policy: does it remove that barrier, or only a smaller one?",
+          "options": [
+            {
+              "text": "grants towards the cost of fitting panels",
+              "correct": true
+            },
+            {
+              "text": "a higher carbon tax on gas-fired electricity",
+              "correct": false
+            },
+            {
+              "text": "a rule letting tenants fit panels on rented homes",
+              "correct": false
+            },
+            {
+              "text": "an advert campaign showing panels on real homes",
+              "correct": false
+            }
+          ],
+          "explain": "Cost is the main reason for 58% of households, so grants reach the most. The carbon tax is tempting because it cuts emissions, but it raises the price of gas-fired electricity without paying for panels, so these households still can't afford to fit them. The tenant rule reaches only the 24% who rent, and the campaign only the 11% who dislike the look.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grants towards the cost of fitting panels"
           }
         }
       ]
@@ -449,10 +477,10 @@
           "type": "check",
           "id": "check-heating-survey",
           "prompt": "A student asks whether the 900 students at her school support turning the heating down by 1 °C in winter to cut emissions. She posts a neutral question, \"How strongly do you support or oppose this?\", on the eco-club's online page. Of the 240 who answer, 85% support it. Why can't she conclude that most students support it?",
-          "hint": "Think about who saw the question and chose to answer it.",
+          "hint": "Test each part of her method in turn: who was asked, how many replied, and how the question was worded.",
           "options": [
             {
-              "text": "her sample is not representative of the school",
+              "text": "her sample over-represents climate supporters",
               "correct": true
             },
             {
@@ -462,16 +490,12 @@
             {
               "text": "240 replies are too few for 900 students",
               "correct": false
-            },
-            {
-              "text": "a rating scale cannot measure strength of support",
-              "correct": false
             }
           ],
           "explain": "Eco-club followers are more likely to care about climate change, so supporters are over-represented. 240 replies, over a quarter of the school, is plenty, and the question is neutral; the problem is who chose to answer. A random sample across all year groups would fix it.",
           "verify": {
             "kind": "choice",
-            "truth": "her sample is not representative of the school"
+            "truth": "her sample over-represents climate supporters"
           }
         },
         {
@@ -646,5 +670,5 @@
     "\"Evaluate\" a country's approach from data: give strengths and limitations, each with a figure from the data, then a conclusion. The May 2023 Paper 2 scheme on reforestation capped one-sided answers at [3] of [4].",
     "\"Outline how a named adaptation strategy\" helps people: name a specific strategy, then give its effect. The May 2026 Paper 2 scheme gave one mark for each."
   ],
-  "readingMinutes": 28
+  "readingMinutes": 29
 }

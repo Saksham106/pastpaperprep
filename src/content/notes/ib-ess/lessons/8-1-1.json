@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "8.1.1",
+  "slug": "human-population-dynamics-growth-and-the-demographic-transition-model",
+  "title": "Human population dynamics, growth and the demographic transition model",
+  "level": "SL",
+  "topic": 8,
+  "summary": "A human [[population|population]] grows through births and immigration and shrinks through deaths and emigration, each measured per 1,000 people per year. From these rates you work out the [[natural-increase-rate|natural increase rate]] and the [[doubling-time|doubling time]]. [[age-sex-pyramid|Age–sex pyramids]] and the five stages of demographic transition show how births, deaths and growth change as a country develops, and governments try to steer them directly or indirectly.",
+  "goals": [
+    {
+      "text": "Work out [[crude-birth-rate|crude birth rates]], [[crude-death-rate|crude death rates]], migration rates and the natural increase rate from data, at any scale from a town to the world.",
+      "bullets": [
+        "8.1.1",
+        "8.1.2",
+        "8.1.3"
+      ]
+    },
+    {
+      "text": "Use the rule of 70, [[total-fertility-rate|total fertility rate]] and [[life-expectancy|life expectancy]] to analyse how a population is changing.",
+      "bullets": [
+        "8.1.3"
+      ]
+    },
+    {
+      "text": "Describe how world population has grown, and explain why UN projections give three scenarios.",
+      "bullets": [
+        "8.1.4"
+      ]
+    },
+    {
+      "text": "Compare direct population and migration policies with indirect development policies, using named examples.",
+      "bullets": [
+        "8.1.5",
+        "8.1.6"
+      ]
+    },
+    {
+      "text": "Read age–sex pyramids and match their shapes to the five stages of demographic transition.",
+      "bullets": [
+        "8.1.7",
+        "8.1.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "2.1.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "crude birth rate calculation",
+    "natural increase rate formula",
+    "rule of 70 doubling time",
+    "demographic transition model stages",
+    "age-sex pyramid shapes",
+    "pro-natalist and anti-natalist policies"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-trout-output",
+      "prompt": "Treat the brown trout in an invented reservoir as a system. Which of these is an output from the trout population?",
+      "hint": "An output removes individuals from the population; an input adds them.",
+      "options": [
+        {
+          "text": "trout caught by anglers",
+          "correct": true
+        },
+        {
+          "text": "trout hatched from eggs",
+          "correct": false
+        },
+        {
+          "text": "trout stocked from a hatchery",
+          "correct": false
+        },
+        {
+          "text": "trout growing heavier",
+          "correct": false
+        }
+      ],
+      "explain": "Anglers take fish out of the system, so catches are an output. Hatching and stocking add fish, so they are inputs. Growing heavier changes the biomass stored, not the number of trout. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "trout caught by anglers"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-rabbit-plateau",
+      "prompt": "Counts of rabbits on an invented island in six successive years were 200, 410, 800, 1250, 1400 and 1420. What does the levelling off at the end show?",
+      "hint": "Think about what happens to resources as a population grows on a limited area.",
+      "options": [
+        {
+          "text": "it is near its carrying capacity",
+          "correct": true
+        },
+        {
+          "text": "births there have stopped completely",
+          "correct": false
+        },
+        {
+          "text": "a population crash has already begun",
+          "correct": false
+        },
+        {
+          "text": "limiting factors have stopped acting",
+          "correct": false
+        }
+      ],
+      "explain": "Growth slows to almost nothing as limiting factors such as food and space bite harder, so births roughly balance deaths near the carrying capacity. Births haven't stopped; they are matched by deaths. Revise it in {{lesson:2.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is near its carrying capacity"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rates",
+      "heading": "Inputs, outputs and population rates",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture an invented market town, Ashcombe. Each year babies are born and people move in; others die or move away. Like any [[population|population]], it is a system: births and immigration are its inputs, deaths and emigration its outputs."
+        },
+        {
+          "type": "text",
+          "text": "To compare a town with a country, each flow becomes a rate per 1,000 people per year. The same rates work at any scale, from a town to a region or the whole world."
+        },
+        {
+          "type": "definition",
+          "term": "crude birth rate (CBR) and crude death rate (CDR)",
+          "statement": "Crude birth rate: live births in one year for every 1,000 people in the population. Crude death rate: deaths in one year for every 1,000 people in the population.",
+          "plain": "How many babies are born, and how many people die, for every thousand people each year."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{CBR} = \\dfrac{\\text{live births in one year}}{\\text{total population}} \\times 1000 \\qquad (\\text{CDR: use deaths instead})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The [[immigration-rate|immigration rate]] and [[emigration-rate|emigration rate]] are worked out the same way: immigrants, or emigrants, per 1,000 people per year."
+        },
+        {
+          "type": "definition",
+          "term": "natural increase rate (NIR)",
+          "statement": "The growth of a population from births and deaths alone, ignoring migration: CBR minus CDR per 1,000 people per year, or that difference divided by 10 as a percentage. It is negative, a natural decrease, when deaths outnumber births.",
+          "plain": "How fast births alone are outpacing deaths."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{NIR (\\%)} = \\dfrac{\\text{CBR} - \\text{CDR}}{10}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Migration is left out of natural increase. The overall growth rate adds it back: (CBR − CDR + immigration rate − emigration rate) ÷ 10, in %. For the whole world nobody migrates in or out, so its growth rate is its natural increase rate."
+        },
+        {
+          "type": "definition",
+          "term": "doubling time",
+          "statement": "The number of years a population would take to double in size if its current growth rate stayed the same.",
+          "plain": "How long until there are twice as many people, at today's pace."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{doubling time (years)} \\approx \\dfrac{70}{\\text{growth rate (\\%)}}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The rule of 70 holds only while the growth rate stays the same, which it rarely does for long."
+        },
+        {
+          "type": "definition",
+          "term": "total fertility rate (TFR)",
+          "statement": "The average number of children a woman would have over her childbearing years (about ages 15 to 49) if current birth rates at each age stayed the same. About 2.1 is replacement level where few children die; it is higher where child mortality is high.",
+          "plain": "Roughly how many children each woman has in her lifetime."
+        },
+        {
+          "type": "text",
+          "text": "[[life-expectancy|Life expectancy]] is how many years, on average, a person can expect to live, usually from birth, if death rates at each age stay unchanged. Falling TFR and rising life expectancy both tend to come with development."
+        },
+        {
+          "type": "example",
+          "id": "ex-town-doubling",
+          "question": "In one year the invented town of Ashcombe, population 40,000, recorded 668 live births and 284 deaths. Calculate the town's doubling time from natural increase, to the nearest year. [2]",
+          "steps": [
+            "CBR: $\\frac{668}{40\\,000} \\times 1000 = 16.7$ per 1,000.",
+            "CDR: $\\frac{284}{40\\,000} \\times 1000 = 7.1$ per 1,000.",
+            "NIR: $\\frac{16.7 - 7.1}{10} = 0.96\\%$.",
+            "Rule of 70: $\\frac{70}{0.96} = 72.9\\ldots$ years, so 73 years."
+          ],
+          "answer": "$\\text{doubling time} \\approx 73 \\text{ years}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "70/((668/40000*1000-284/40000*1000)/10)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-port-city-doubling",
+          "prompt": "Rates for an invented port city, per 1,000 people per year: $\\begin{array}{lc} \\text{Crude birth rate} & 11.5 \\\\ \\text{Crude death rate} & 9.0 \\\\ \\text{Immigration rate} & 7.2 \\\\ \\text{Emigration rate} & 2.7 \\end{array}$ Using its overall growth rate, what is the city's doubling time, to the nearest year?",
+          "hint": "Combine all four flows into one growth rate in %, then use the rule of 70.",
+          "options": [
+            {
+              "text": "$\\approx 100 \\text{ years}$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 280 \\text{ years}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 72 \\text{ years}$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 10 \\text{ years}$",
+              "correct": false
+            }
+          ],
+          "explain": "Growth rate $= \\frac{11.5 - 9.0 + 7.2 - 2.7}{10} = 0.7\\%$, so $70 \\div 0.7 = 100$ years. Natural increase alone ($0.25\\%$) gives 280 years, but here migration adds most of the growth. Forgetting emigration gives $70 \\div 0.97 \\approx 72$; skipping the ÷ 10 gives $70 \\div 7 = 10$.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "70/((11.5-9.0+7.2-2.7)/10)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-cdr-life-expectancy",
+          "question": "Outline the similarities and differences between crude death rate and life expectancy. [4]",
+          "steps": [
+            "Plan one similarity and three differences, one marking point per sentence."
+          ],
+          "answer": "Both measure mortality in a whole population, so both are used to compare development and to judge a country's stage of development. The CDR counts deaths per 1,000 people per year, while life expectancy is how many years, on average, a person can expect to live from birth. They usually move in opposite directions: better health care lowers the CDR and raises life expectancy. The CDR depends on the age structure but life expectancy does not, so an ageing population can have a rising CDR even while its life expectancy rises.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both measure mortality; CDR per 1,000 per year vs average years lived; opposite directions; CDR depends on age structure",
+            "requires": [
+              "both measure mortality",
+              "deaths per",
+              "on average",
+              "opposite directions",
+              "age structure"
+            ],
+            "forbids": [
+              "life expectancy is per"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-doubling-reverse",
+          "prompt": "An invented region has no migration. Its population is doubling every 28 years and its crude death rate is 6 per 1,000. What is its crude birth rate, per 1,000 people per year, to the nearest whole number?",
+          "hint": "Run the rule of 70 backwards, then undo the natural increase formula.",
+          "answer": {
+            "value": 31,
+            "tolerance": 0
+          },
+          "explain": "Growth rate $= 70 \\div 28 = 2.5\\%$, which is 25 per 1,000. So CBR $= 25 + 6 = 31$ per 1,000. Forgetting to multiply by 10 gives $2.5 + 6 = 8.5$, a birth rate barely above the death rate; subtracting gives $25 - 6 = 19$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "70/28*10+6",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth-policies",
+      "heading": "World growth, projections and population policies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "World population grew slowly for most of history, then ever faster after about 1800: a rapid J-shaped curve ({{lesson:2.1.2}}). Falling death rates, not rising birth rates, drove the surge."
+        },
+        {
+          "type": "text",
+          "text": "Growth has slowed since the 1960s as birth rates dropped in most countries. The world growth rate fell below 1% a year in 2020, the first time since 1950."
+        },
+        {
+          "type": "text",
+          "text": "The UN projects population with a [[model|model]] under three scenarios, low, medium and high. They differ in assumed future fertility: about half a child per woman more (high) or fewer (low) than the medium."
+        },
+        {
+          "type": "text",
+          "text": "In the medium scenario of the UN's 2024 projections, world population peaks at about 10.3 billion in the mid-2080s, then dips to about 10.2 billion by 2100. The low scenario peaks sooner and lower; the high one is still rising in 2100."
+        },
+        {
+          "type": "text",
+          "text": "Why so uncertain? Future fertility depends on things nobody can forecast well: how fast girls' education and contraception spread, economic change, culture, religion and policy. Pandemics and wars can change death rates too."
+        },
+        {
+          "type": "check",
+          "id": "check-scenario-spread",
+          "prompt": "An invented country's population, in thousands, is projected under three scenarios. Each holds a different total fertility rate fixed from 2025; death and migration rates are the same in all three. $\\begin{array}{lccc} \\text{Scenario} & 2025 & 2050 & 2100 \\\\ \\hline \\text{Low (TFR 1.35)} & 4870 & 5010 & 3120 \\\\ \\text{Medium (TFR 1.85)} & 4870 & 5380 & 4630 \\\\ \\text{High (TFR 2.35)} & 4870 & 5760 & 7480 \\end{array}$ Why do the projections spread much further apart after 2050 than before it?",
+          "hint": "Check what the stem holds fixed, then think about more than one generation.",
+          "options": [
+            {
+              "text": "children born before 2050 later have children of their own",
+              "correct": true
+            },
+            {
+              "text": "the fertility rates in the scenarios drift apart after 2050",
+              "correct": false
+            },
+            {
+              "text": "the high scenario adds more immigration after 2050",
+              "correct": false
+            },
+            {
+              "text": "the medium scenario is the most likely outcome",
+              "correct": false
+            }
+          ],
+          "explain": "The gap in TFR stays the same throughout, yet the 2100 gap ($7480 - 3120 = 4360$ thousand) is nearly six times the 2050 gap ($5760 - 5010 = 750$ thousand). Children born under a higher TFR before 2050 become parents after it, so the difference compounds, as in any exponential growth. Drifting fertility and extra migration break the stem's fixed assumptions; the medium scenario may be likeliest, but that doesn't explain the spread.",
+          "verify": {
+            "kind": "choice",
+            "truth": "children born before 2050 later have children of their own"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "anti-natalist and pro-natalist policies",
+          "statement": "An [[anti-natalist-policy|anti-natalist policy]] aims to lower the birth rate; a [[pro-natalist-policy|pro-natalist policy]] aims to raise it. Both are direct population policies, because they target births on purpose.",
+          "plain": "Government plans for fewer babies, or for more."
+        },
+        {
+          "type": "text",
+          "text": "Direct policies use economic, social, cultural, religious and political tools: payments, campaigns, religious leaders' backing and laws."
+        },
+        {
+          "type": "text",
+          "text": "Anti-natalist. Singapore's \"Stop at Two\" campaign (1972) withdrew some tax and housing benefits from larger families. Iran's 1989 programme spread contraception nationwide, sent mobile teams to offer free sterilisation, and required family-planning classes before marriage. Its growth rate fell from 3.2% in 1986 to 1.2% by 2001."
+        },
+        {
+          "type": "text",
+          "text": "Pro-natalist. Romania's Decree 770 (1966) banned most abortions and took contraceptives off sale. Singapore later reversed course: since 2001 its Baby Bonus has paid parents for each birth."
+        },
+        {
+          "type": "text",
+          "text": "Migration policies act on the other flows. Canada's points system (1967) admits immigrants by scoring their skills, education and language."
+        },
+        {
+          "type": "text",
+          "text": "Indirect policies aim at development, not at population size, yet they still change births, deaths and migration. Education, gender equality, public health and welfare all do this."
+        },
+        {
+          "type": "example",
+          "id": "ex-indirect-policies",
+          "question": "Explain how development policies in education and health can change a country's birth and death rates. [7]",
+          "steps": [
+            "Plan seven developed points: two on education, one on family planning, two on health, one on welfare, then named examples.",
+            "Link each policy to the rate it changes, and say which way."
+          ],
+          "answer": "Keeping girls in secondary school delays marriage and a first child, so women spend fewer years having children and the TFR falls. Educated women have better-paid work to lose, which makes each extra child more costly, so families choose fewer. Sex education and clinics offering family planning let couples have only the number of children they want. Vaccination, clean water and sanitation cut infant and child deaths, which lowers the CDR and raises life expectancy. Once parents expect their children to survive, they need fewer births for the family they want, so the CBR falls, some years after the CDR. Pensions and welfare mean parents rely less on children in old age, which also lowers fertility. In Kerala, India, long investment in girls' schooling and primary health care helped bring the TFR to 1.8 in 2019–21, below India's 2.0. Brazil's Bolsa Família (2003) pays poor families if their children attend school and get vaccinations and health checks.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "girls' education delays births and raises the cost of children; family planning; health cuts infant deaths, CDR falls; CBR then falls; pensions; Kerala and Bolsa Familia",
+            "requires": [
+              "girls",
+              "family planning",
+              "infant",
+              "lowers the CDR",
+              "life expectancy",
+              "CBR falls",
+              "Pensions",
+              "Kerala",
+              "Bolsa"
+            ],
+            "forbids": [
+              "education lowers fertility"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-workforce-policy",
+          "prompt": "Invented Country V has a TFR of 1.1, and each year it has fewer people aged 20–40. Its government wants more people aged 20–40 within ten years. Which policy could achieve this in time?",
+          "hint": "For each policy, ask how long it takes before the people it adds are aged 20 or more.",
+          "options": [
+            {
+              "text": "visas for foreign workers aged 20 to 40",
+              "correct": true
+            },
+            {
+              "text": "a cash payment for every baby born",
+              "correct": false
+            },
+            {
+              "text": "longer paid parental leave for both parents",
+              "correct": false
+            },
+            {
+              "text": "free family planning clinics in every town",
+              "correct": false
+            }
+          ],
+          "explain": "Immigrants of working age join the 20–40 group at once. A baby born next year turns 20 only after about two decades, so baby payments and parental leave act far too slowly for this goal, however well they work. Family planning clinics would lower births, the wrong direction.",
+          "verify": {
+            "kind": "choice",
+            "truth": "visas for foreign workers aged 20 to 40"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pyramids-dtm",
+      "heading": "Age–sex pyramids and the demographic transition model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Invented Country X has just held a census; its age–sex pyramid shows the result."
+        },
+        {
+          "type": "definition",
+          "term": "age–sex pyramid",
+          "statement": "Two back-to-back horizontal bar charts, males on one side and females on the other, showing the number or percentage of a population in each age group.",
+          "plain": "A snapshot of who lives in a population, by age and sex."
+        },
+        {
+          "type": "text",
+          "text": "Age groups, usually five years wide, run up the vertical axis. The horizontal axis shows numbers or a percentage of the total population; percentages let you compare countries of different sizes."
+        },
+        {
+          "type": "text",
+          "text": "Read the shape from the bottom up. A wide base means a high birth rate; a base narrower than the bars just above it means births are falling. Sides that slope in sharply mean many deaths at every age; straight sides mean most people survive into old age. A bulge marks a past baby boom; a notch marks a war, an epidemic or emigration."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-1-country-x-pyramid",
+          "alt": "Age–sex pyramid for invented Country X. Males are on the left and females on the right, in five-year age groups from 0–4 at the bottom to 80+ at the top, as percentages of the total population, on an axis from 0 to 6% each side. The widest bars are at ages 10–19, about 5% for each sex. Below them the bars get shorter: 0–4 is about 4.4% for males and 4.2% for females. Above age 20 the bars shrink steadily, to about 1.5% at 60–64, and the bars for 65 and over are all below 1.3%, with 80+ at 0.3 to 0.5%.",
+          "caption": "Age–sex pyramid for invented Country X, as a percentage of the total population."
+        },
+        {
+          "type": "check",
+          "id": "check-under-15-reading",
+          "prompt": "Using the figure, estimate the percentage of Country X's population aged 0–14, both sexes together, to the nearest whole number.",
+          "hint": "Read the three youngest bars on each side, then add all six.",
+          "answer": {
+            "value": 28,
+            "tolerance": 2
+          },
+          "explain": "$4.4 + 4.8 + 5.1 + 4.2 + 4.6 + 4.9 = 28.0\\%$. Answers from 26 to 30 are accepted, since each bar is read by eye. Reading one side only gives about 14%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4.4+4.8+5.1+4.2+4.6+4.9",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 2
+          }
+        },
+        {
+          "type": "definition",
+          "term": "demographic transition model (DTM)",
+          "statement": "A model of how a population's birth and death rates, and so its growth, change through five stages over time as a country develops.",
+          "plain": "The usual story of births and deaths as a country gets richer."
+        },
+        {
+          "type": "figure",
+          "id": "8-1-1-dtm",
+          "alt": "The demographic transition model. The horizontal axis is time, divided into five shaded stages. The left axis shows birth and death rates from 0 to 50 per 1,000 per year; the right axis shows total population. Stage 1: birth rate and death rate both high, about 40 and 38, so the population is small and nearly stable. Stage 2: the death rate falls steeply to about 17 while the birth rate stays near 40, so the population starts to rise fast. Stage 3: the birth rate falls steeply from about 36 to 17 while the death rate falls more slowly to about 11; the population keeps rising but more slowly. Stage 4: the birth rate falls more gently, from about 17 to 11, and the death rate stays about 10, so the population levels off. Stage 5: the birth rate drops to about 9, below the death rate, which rises slightly to about 12, so the total population begins to fall.",
+          "caption": "The DTM: birth rate, death rate and total population through five stages."
+        },
+        {
+          "type": "text",
+          "text": "1. Stage 1 (high stationary): birth and death rates are both high. Famine and disease keep deaths high, so the population barely grows."
+        },
+        {
+          "type": "text",
+          "text": "2. Stage 2 (early expanding): clean water, vaccination and a better food supply cut the death rate, especially among children. The birth rate stays high, so the population grows exponentially. Pyramid: wide base, concave sides."
+        },
+        {
+          "type": "text",
+          "text": "3. Stage 3 (late expanding): the birth rate falls as contraception spreads, women stay longer in education and work, and fewer children die. Growth slows. Pyramid: the base starts to narrow."
+        },
+        {
+          "type": "text",
+          "text": "4. Stage 4 (low stationary): both rates are low, so the population stabilises. Pyramid: nearly straight sides up to old age."
+        },
+        {
+          "type": "text",
+          "text": "5. Stage 5 (declining): the birth rate falls below the death rate, so the population ages and shrinks. Pyramid: a base narrower than the middle."
+        },
+        {
+          "type": "text",
+          "text": "The DTM is built from the history of Europe and North America. It ignores migration, gives no timings, and can't say whether every country will reach stage 5."
+        },
+        {
+          "type": "text",
+          "text": "As a country moves through the stages and incomes rise, each person's ecological footprint usually grows, even as population growth slows ({{lesson:1.3.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-country-x-stage",
+          "question": "With reference to the figure of Country X, explain which stage of the DTM the country is most likely to be in. [3]",
+          "steps": [
+            "Name the stage first, then give one feature of the pyramid for each mark, each with what it shows about births, deaths or growth."
+          ],
+          "answer": "Country X is most likely in stage 3. The bars for 0–4 and 5–9 are shorter than those for 10–19, so the birth rate has started to fall. The sides slope in gently and steadily, so most people survive into middle age and the death rate is already low. The base is still far wider than the top, with few people over 65, so births still outnumber deaths and the population is still growing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stage 3: narrowing base so falling birth rate; gentle sides so low death rate; wide base vs top so still growing",
+            "requires": [
+              "stage 3",
+              "birth rate has started to fall",
+              "death rate is already low",
+              "still growing"
+            ],
+            "forbids": [
+              "stage 2",
+              "stage 5"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rates-stage",
+          "prompt": "Rates for an invented country, per 1,000 people per year: $\\begin{array}{lccc} \\text{Year} & 1950 & 1965 & 1980 \\\\ \\hline \\text{CBR} & 43 & 42 & 42 \\\\ \\text{CDR} & 31 & 24 & 17 \\end{array}$ Which DTM stage was the country in over this period?",
+          "hint": "Look at which rate changes a lot and which barely moves, then match that to the stages.",
+          "options": [
+            {
+              "text": "stage 2",
+              "correct": true
+            },
+            {
+              "text": "stage 3",
+              "correct": false
+            },
+            {
+              "text": "stage 1",
+              "correct": false
+            }
+          ],
+          "explain": "The death rate fell steeply, from 31 to 17, while the birth rate stayed above 40: stage 2. Natural increase rose from $(43 - 31) \\div 10 = 1.2\\%$ to $(42 - 17) \\div 10 = 2.5\\%$. Stage 3 needs the birth rate to be falling steeply too; picking it treats a big gap between the rates as a sign of stage 3.",
+          "verify": {
+            "kind": "choice",
+            "truth": "stage 2"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "HL uses age–sex pyramids to work out the dependency ratio and to explain population momentum.",
+          "lesson": "8.1.2"
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: can pro-natalist policies raise birth rates?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many countries in stages 4 and 5 now want more births. Does pushing couples to have more children work?"
+        },
+        {
+          "type": "text",
+          "text": "For. Cash, cheap childcare, parental leave and housing help lower the cost of children, closing the gap where couples want more children than they have. Force works faster: banning abortion and contraception can raise births within a year."
+        },
+        {
+          "type": "text",
+          "text": "Against. Force breaks human rights and has side effects, such as deaths from unsafe illegal abortions. Incentives are expensive and often just bring births forward, so a short rise fades. Deeper costs, such as housing prices, long working hours and unequal childcare at home, may stay untouched."
+        },
+        {
+          "type": "text",
+          "text": "It depends on whether a policy is coercive or voluntary, how much of the real cost of children it removes, the time frame, and whether immigration is an accepted alternative."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the answer. A [[technocentric|technocentric]] view trusts technology and expert solutions, such as state-funded fertility treatment, to fix it. An [[anthropocentric|anthropocentric]] view weighs people's welfare and rights, and may prefer immigration. An [[ecocentric|ecocentric]] view may welcome a smaller population as less pressure on ecosystems. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-pro-natalist",
+          "question": "To what extent can pro-natalist policies raise the birth rate of a country with low fertility? [9]",
+          "steps": [
+            "Plan. Definitions: pro-natalist policy, total fertility rate, replacement level. Claim: force can raise births fast (Romania, Decree 770, 1966). Counterclaim: the rise faded, and incentives barely move low fertility (Singapore's Baby Bonus since 2001). Judgement: only to a limited extent, because it depends on coercion and on the real costs of raising children.",
+            "Claim (with example). A pro-natalist policy aims to raise the birth rate, usually towards the replacement TFR of about 2.1. In October 1966, Romania's Decree 770 banned most abortions and removed contraceptives from sale. Between 1966 and 1967 the number of births almost doubled, and the estimated TFR rose from 1.9 to 3.7. So a state that takes away the means of limiting births can raise them within a year.",
+            "Counterclaim (with example). Romania's rise did not last: birth rates fell again in the 1970s as people found ways round the decree, and deaths among pregnant women became the highest in Europe. Voluntary incentives do even less. Singapore has paid a Baby Bonus since 2001, yet its resident TFR fell to 0.97 in 2023, suggesting money alone does not outweigh the cost and time of raising children."
+          ],
+          "answer": "Conclusion (judgement). Pro-natalist policies can raise birth rates only to a limited extent. Coercion raised Romania's births quickly, but the rise faded and cost women's lives; cash in Singapore did not stop fertility falling. So success depends on whether a policy is coercive or voluntary, and on how much of the real cost of raising children it removes. An ecocentric view might welcome a smaller population anyway.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: only to a limited extent; depends on coercive or voluntary, and on how much of the real cost of raising children is removed",
+            "requires": [
+              "Conclusion (judgement)",
+              "limited extent",
+              "depends on",
+              "coercive or voluntary",
+              "cost of raising children"
+            ],
+            "forbids": [
+              "always raise",
+              "never raise"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, correct terminology, specific dated examples with figures, balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-law-vs-schooling",
+          "prompt": "Two invented regions started with similar fertility. Region P enforced a law limiting families to two children from 2000 until it was repealed in 2010. Region Q got more girls into secondary school instead. $\\begin{array}{lccc} & 2000 & 2010 & 2020 \\\\ \\hline \\text{TFR in P} & 5.18 & 2.27 & 3.62 \\\\ \\text{TFR in Q} & 5.06 & 3.31 & 2.58 \\\\ \\text{Girls in secondary school in Q (\\%)} & 23 & 58 & 87 \\end{array}$ Which judgement do the data best support?",
+          "hint": "Compare how fast each region's TFR fell, then what happened after 2010.",
+          "options": [
+            {
+              "text": "the law cut fertility faster, but schooling's fall lasted longer",
+              "correct": true
+            },
+            {
+              "text": "the law worked better, as fertility was lowest under it in 2010",
+              "correct": false
+            },
+            {
+              "text": "schooling worked better, as it cut fertility faster after 2000",
+              "correct": false
+            },
+            {
+              "text": "neither policy mattered, as fertility fell in both regions",
+              "correct": false
+            }
+          ],
+          "explain": "By 2010 the law had cut the TFR by $5.18 - 2.27 = 2.91$, against $5.06 - 3.31 = 1.75$ in Q, so the law was faster. After repeal P rose to 3.62, while Q kept falling to 2.58. Judging only 2010 picks the law; a balanced judgement looks at the longer term too. Two regions show a link, not proof.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the law cut fertility faster, but schooling's fall lasted longer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Natural increase rate (%) $= (\\text{CBR} - \\text{CDR}) \\div 10$, where CBR and CDR are live births and deaths per 1,000 people per year. It ignores migration and is negative when deaths exceed births."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Doubling time (years) $\\approx 70 \\div$ growth rate in % (rule of 70). It holds only while the growth rate stays the same; convert a rate per 1,000 to % first."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inputs to a human population: births and immigration. Outputs: deaths and emigration. Each is measured per 1,000 people per year, at any scale from a town to the world."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "TFR: the average number of children per woman over her childbearing years; about 2.1 is replacement level where few children die. Life expectancy: average years a person can expect to live from birth if current death rates stay the same."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "DTM: stage 1 both rates high; stage 2 death rate falls, rapid growth; stage 3 birth rate falls, growth slows; stage 4 both low, stable; stage 5 birth rate below death rate, decline."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: age–sex pyramid. Label the age groups on the vertical axis, % or numbers on the horizontal axis, males and females on either side. Wide base: high birth rate; narrowing base: falling birth rate; straight sides: low death rates."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing a natural increase rate as a bare number. 0.8 could mean per 1,000 or a percentage, so give the unit: 0.8 per 1,000 is 0.08%.",
+    "Using the rule of 70 with a rate per 1,000. Convert to a percentage first: 12 per 1,000 is 1.2%, giving about 58 years, not about 6.",
+    "Writing \"education lowers the birth rate\". Say whose education and how: girls' schooling delays marriage, or sex education makes family planning possible.",
+    "Placing a country on the DTM from one rate. A birth rate of 18 could be late stage 3 or stage 4, so use the death rate, the gap between them and the trend too."
+  ],
+  "examTips": [
+    "\"Calculate\" a natural increase rate: write (CBR − CDR) ÷ 10 with the values, then the answer with its unit. The May 2026 Paper 1 mark scheme did not accept a bare \"0.8\".",
+    "\"Explain\" or \"suggest reasons for\" a pyramid's shape: pair each feature with its cause. The May 2022 Paper 1 mark scheme credited a point only when it gave both the change and the cause.",
+    "\"Outline one reason\" for uncertainty in population projections: name a specific factor, such as future fertility or a pandemic. The November 2021 mark scheme did not credit vague statements that prediction is difficult."
+  ],
+  "readingMinutes": 29
+}
