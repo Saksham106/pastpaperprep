@@ -300,7 +300,7 @@
         {
           "type": "check",
           "id": "check-lawn-cover-frequency",
-          "prompt": "A survey of an invented lawn gives: $\\begin{array}{lcc} \\text{Species} & \\text{Percentage frequency} & \\text{Mean percentage cover} \\\\ \\hline \\text{moss} & 92\\% & 11\\% \\\\ \\text{white clover} & 24\\% & 38\\% \\end{array}$ Which conclusion do these data support?",
+          "prompt": "A survey of an invented lawn with 50 random quadrats gives: $\\begin{array}{lcc} \\text{Species} & \\text{Quadrats it occurs in (\\%)} & \\text{Mean cover where it occurs (\\%)} \\\\ \\hline \\text{moss} & 92 & 8 \\\\ \\text{white clover} & 24 & 45 \\end{array}$ Which conclusion do these data support?",
           "hint": "Ask what each measure tells you: how widespread, how much ground, or how many plants.",
           "options": [
             {
@@ -320,7 +320,7 @@
               "correct": false
             }
           ],
-          "explain": "Clover is found in only $24\\%$ of samples yet covers $38\\%$ on average, so where it grows it is dense. Moss is widespread but covers less. Neither measure counts plants, so the data say nothing about which has more individuals.",
+          "explain": "Clover occurs in only $24\\%$ of quadrats, but where it grows it covers $45\\%$ on average, so it grows in a few dense patches. Over the whole lawn moss covers about $0.92 \\times 8 \\approx 7\\%$, less than clover's $0.24 \\times 45 \\approx 11\\%$. Neither measure counts plants, so the data say nothing about which has more individuals.",
           "verify": {
             "kind": "choice",
             "truth": "clover grows in a few dense patches"
@@ -386,7 +386,7 @@
           "steps": [
             "One marking point per sentence: how you catch, how you mark, when and how you sample again, and how you calculate."
           ],
-          "answer": "At low tide, set baited drop nets at randomly chosen points across the shore and count every crab caught: this is M. Mark each one with a small dot of waterproof, non-toxic paint on the back of its shell, in a dull colour that does not make it easier for gulls to spot, and release it where it was caught. After two days, long enough for marked crabs to mix back in but short enough that few have moulted their marked shells, died or moved away, set the same nets with the same bait at the same points. Count all the crabs in this second catch (N) and how many of them are marked (R), so both marked and unmarked crabs are recorded, then estimate the population as M × N ÷ R.",
+          "answer": "At low tide, set baited traps in rock pools at randomly chosen points across the shore and count every crab caught: this is M. Mark each one with a small dot of waterproof, non-toxic paint on the back of its shell, in a dull colour that does not make it easier for gulls to spot, and release it where it was caught. After two days, long enough for marked crabs to mix back in but short enough that few have moulted their marked shells, died or moved away, set the same traps with the same bait at the same points. Count all the crabs in this second catch (N) and how many of them are marked (R), so both marked and unmarked crabs are recorded, then estimate the population as M × N ÷ R.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -518,11 +518,11 @@
           "id": "ex-model-marking-harm",
           "question": "To what extent can the size of animal populations be estimated by capture–recapture without harming the animals? [9]",
           "steps": [
-            "Plan. Definitions: capture–mark–release–recapture, non-invasive sampling. Claim: DNA from hair can act as the mark (grizzly bears, Montana, 2004). Counterclaim: many species must be handled and marked, and marks can harm them (flipper-banded king penguins, 2011). Judgement: possible for many large mammals, not for most species, because it depends on size, natural marks and budget.",
-            "Claim (with example). The mark need not be put on the animal. In 2004, researchers in the Northern Continental Divide Ecosystem in Montana collected grizzly bear hair from barbed-wire hair traps and from trees the bears rub against. DNA identified each bear, so a hair sample counted as a capture and a repeat match as a recapture. The estimate, 765 bears, was more than double the earlier figure based on sightings.",
-            "Counterclaim (with example). Small or plain animals, such as insects, voles and fish, have no marks a camera or a stray hair can show, so they must be caught and marked, and marks can harm them. A ten-year study published in 2011 found that king penguins fitted with flipper bands had a survival rate 16 percentage points lower than unbanded birds and raised 41% fewer chicks. If marked animals die sooner, R falls and the estimate is too high."
+            "Plan. Definitions: capture–mark–release–recapture, non-invasive sampling. Claim: DNA from hair can act as the mark (grizzly bears, Montana, 2004). Counterclaim: many species must be handled and marked, and marks can harm them (flipper-banded king penguins, 2011). Judgement: possible for many large mammals, not most species, because it depends on size, natural marks and budget.",
+            "Claim (with example). The mark need not be put on the animal. In 2004, researchers in Montana's Northern Continental Divide Ecosystem collected grizzly bear hair from barbed-wire hair traps and from trees the bears rub against. DNA identified each bear, so a hair sample counted as a capture and a repeat match as a recapture. The estimate, 765 bears, was more than double the earlier figure based on sightings.",
+            "Counterclaim (with example). Small or plain animals, such as insects and voles, have no natural marks to photograph, so they must be caught and marked, and marks can harm them. A ten-year study of king penguins, published in 2011, found that birds with flipper bands had a survival rate 16 percentage points lower than unbanded birds and raised 41% fewer chicks. If marked animals die sooner, R falls and the estimate is too high."
           ],
-          "answer": "Conclusion (judgement). Capture–recapture can avoid harm for many large or distinctively marked animals, because DNA and photographs can act as marks, but not for most small or plain species. So it is possible only to a limited extent. It depends on the species' size and natural markings, the budget for DNA work, and whether any physical mark is tested for harm before the study.",
+          "answer": "Conclusion (judgement). Capture–recapture can avoid harm for many large or distinctively marked animals, because DNA and photographs can act as marks, but not for most small or plain species. So it is possible only to a limited extent. It depends on the species' size and natural markings, the budget for DNA work, and whether any physical mark is first tested for harm.",
           "video": null,
           "verify": {
             "kind": "explanation",

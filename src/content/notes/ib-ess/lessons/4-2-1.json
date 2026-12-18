@@ -288,7 +288,7 @@
           "hint": "For each factor, check whether use per person falls steadily as the factor changes.",
           "options": [
             {
-              "text": "metering and the price of water in each town",
+              "text": "how much each town's households pay per unit of water",
               "correct": true
             },
             {
@@ -300,10 +300,10 @@
               "correct": false
             }
           ],
-          "explain": "Use per person falls as metering rises from 0% to 100% and the price per cubic metre rises: paying for each unit gives households a reason to save. Population shows no pattern, since the largest town, C, uses least per person but the mid-sized A uses most. Total demand mixes population with use per person. Three towns show a link, not proof.",
+          "explain": "Use per person falls as metering rises from 0% to 100% and the price rises from a flat fee to 1.90 dollars per cubic metre: paying for each unit gives households a reason to save. Population shows no pattern, since the largest town, C, uses least per person but the mid-sized A uses most. Total demand mixes population with use per person. Three towns show a link, not proof.",
           "verify": {
             "kind": "choice",
-            "truth": "metering and the price of water in each town"
+            "truth": "how much each town's households pay per unit of water"
           }
         }
       ]
@@ -517,21 +517,22 @@
           "id": "ex-model-farms-homes",
           "question": "To what extent does conserving water on farms do more than conserving it in homes to reduce a country's water scarcity? [9]",
           "steps": [
-            "Plan. Definitions: water scarcity, water conservation. Claim: irrigation is the largest use, so farm savings are biggest (about 70% of withdrawals; Aral Sea). Counterclaim: in cities homes are the main users and hold the drinking supply (Melbourne, Target 155). Judgement: farms matter more in farming countries, because it depends on how water use splits between sectors.",
-            "Claim (with example). Agriculture takes about 70% of the freshwater people withdraw worldwide, mostly for irrigation, so even a small percentage saved on farms frees a large volume. The Aral Sea shows the scale: from the 1960s, the Soviet Union diverted its feeder rivers to grow cotton. The lake, once the fourth largest in the world, shrank until the eastern part of its southern basin dried out completely in 2014.",
+            "Plan. Definitions: water scarcity, water conservation. Claim: irrigation is the largest use, so farm savings are biggest (about 70% of withdrawals; Saudi wheat, 2008–2016). Counterclaim: in cities homes are the main users and hold the drinking supply (Melbourne, Target 155). Judgement: farms matter more in farming countries; it depends on how use splits between sectors.",
+            "Claim (with example). Agriculture takes about 70% of the freshwater people withdraw worldwide, mostly for irrigation, so even a small percentage saved on farms frees a large volume. Saudi Arabia irrigated its wheat with fossil groundwater, about 20,000 years old, that is not replaced on a human timescale. Worried that the aquifers were running down, the government began phasing wheat out in 2008 and ended its domestic wheat programme by 2016.",
             "Counterclaim (with example). Water security is about safe drinking water, and in cities homes are the main users, so domestic conservation protects the supply that matters most. In Melbourne's Millennium Drought, Victoria used restrictions, appliance incentives and, from 2008, the Target 155 campaign of 155 litres per person per day. By 2011 Melbourne households were using nearly half as much water as at the start of the drought."
           ],
-          "answer": "Conclusion (judgement). To a large extent in farming countries, because irrigation is the biggest use, so savings there are the largest in volume. It is not always true: in cities homes are the main users, and domestic savings protect drinking water directly, as Melbourne showed. It depends on how a country's water use is split between sectors, and on whether water saved on farms is left in rivers and aquifers rather than used to irrigate more land.",
+          "answer": "Conclusion (judgement). To a large extent in farming countries, where irrigation is the biggest use, so farm savings are largest. Not always: in cities, home savings protect drinking water directly, as Melbourne showed. It depends on how use splits between sectors, and on whether saved farm water stays in aquifers instead of going to other thirsty crops, as when some Saudi farmers switched to fodder.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "to a large extent in farming countries (irrigation largest use, Aral Sea); not always, homes matter most in cities (Melbourne); depends on how use splits between sectors and whether saved farm water stays in rivers and aquifers",
+            "truth": "to a large extent in farming countries (irrigation largest use, Saudi wheat phase-out); not always, homes matter most in cities (Melbourne); depends on how use splits between sectors and whether saved farm water stays in aquifers",
             "requires": [
               "Conclusion",
               "to a large extent",
-              "not always",
+              "Not always",
               "depends on",
-              "split between sectors"
+              "splits between sectors",
+              "aquifers"
             ],
             "forbids": [
               "water is created"
@@ -570,6 +571,31 @@
             "kind": "choice",
             "truth": "most of R's irrigation water goes to cotton grown for export"
           }
+        },
+        {
+          "type": "check",
+          "id": "check-reservoir-evs",
+          "prompt": "The reservoir supplying invented Port Selva is falling year after year, and the council receives three proposals. Which one best fits an anthropocentric value system?",
+          "hint": "For each proposal, ask what it relies on to close the gap, and whose needs it puts first.",
+          "options": [
+            {
+              "text": "a citizens' panel agrees a tariff that rises steeply above 120 litres per person a day",
+              "correct": true
+            },
+            {
+              "text": "a pipeline is built to bring in water pumped over 200 km",
+              "correct": false
+            },
+            {
+              "text": "a drained marsh upstream is restored, and less is taken out of its stream",
+              "correct": false
+            }
+          ],
+          "explain": "The tariff manages people's demand through pricing, agreed by debate among users: anthropocentric. The pipeline trusts engineering to add supply (technocentric). Restoring the marsh and taking less out of its stream put the ecosystem's needs first (ecocentric), even though that also cuts use.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a citizens' panel agrees a tariff that rises steeply above 120 litres per person a day"
+          }
         }
       ]
     },
@@ -605,7 +631,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Conserve at home with metering, rationing, grey-water reuse, low-flush toilets and rainwater harvesting. Conserve in food production with drip irrigation, greenhouses recycling rainwater, aquaponics, drought-resistant crops and less meat."
+          "text": "Conserve at home with metering, rationing, grey-water reuse and low-flush toilets; rainwater harvesting cuts mains demand but adds a source, so it does not answer \"reduce use per person\". Conserve in food production with drip irrigation, greenhouses recycling rainwater, aquaponics, drought-resistant crops and less meat."
         }
       ]
     }
@@ -621,5 +647,5 @@
     "\"Evaluate\" a water strategy from data: give a strength with values and a limitation with values, then a conclusion that weighs them and says what would change it.",
     "On \"outline how water use per person could be reduced\", recent Paper 1 mark schemes refused new supply (collecting rainwater in May 2023, desalination in May 2024), and \"legislation\" or \"education\" without saying how it changes use (May 2023)."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

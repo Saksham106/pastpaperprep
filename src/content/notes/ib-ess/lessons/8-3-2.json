@@ -85,27 +85,31 @@
     },
     {
       "type": "check",
-      "id": "before-lapse-rate",
-      "prompt": "On a still afternoon the air at ground level in a hill town is 20 °C. With a normal fall in temperature of about 6.5 °C per 1000 m, roughly what is the air temperature 1000 m above the town?",
-      "hint": "In the troposphere, does air usually get warmer or cooler as you climb?",
+      "id": "before-drone-lapse",
+      "prompt": "A drone over a flat, sunny town reads 24 °C just above the ground and 16 °C at 800 m. By how much does the air cool per km of height, in °C?",
+      "hint": "Find the temperature fall first, then scale it to a 1 km climb.",
       "options": [
         {
-          "text": "$13.5\\text{ °C}$",
+          "text": "$10\\text{ °C}$",
           "correct": true
         },
         {
-          "text": "$26.5\\text{ °C}$",
+          "text": "$8\\text{ °C}$",
           "correct": false
         },
         {
-          "text": "$6.5\\text{ °C}$",
+          "text": "$20\\text{ °C}$",
+          "correct": false
+        },
+        {
+          "text": "$30\\text{ °C}$",
           "correct": false
         }
       ],
-      "explain": "Air normally cools with height, so $20 - 6.5 = 13.5$ °C. Adding the 6.5 gives 26.5 °C, and 6.5 °C is the rate, not the temperature. Revise it in {{lesson:6.1.2}}.",
+      "explain": "The air cools by $24 - 16 = 8$ °C over 0.8 km, so $8 \\div 0.8 = 10$ °C per km, the guide's figure of about 1 °C per 100 m. 8 °C forgets that the climb was only 0.8 km; 20 and 30 divide one reading instead of the fall. Revise it in {{lesson:6.1.2}}.",
       "verify": {
         "kind": "exact",
-        "truth": "20-6.5"
+        "truth": "(24-16)/0.8"
       }
     }
   ],
@@ -116,7 +120,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Picture Porto Lume, an invented coastal city, on a cloudless July day. By early afternoon a brown haze hangs over it, eyes sting and the air smells sharp. None of the worst gases in that haze came out of an exhaust pipe."
+          "text": "Picture Porto Lume, an invented coastal city, on a cloudless July day. By early afternoon a brown haze hangs over it, eyes sting and the air smells sharp. The gases that sting most never came out of an exhaust pipe."
         },
         {
           "type": "definition",
@@ -256,7 +260,7 @@
         },
         {
           "type": "text",
-          "text": "Strong sunlight speeds up the photochemical reactions, so cloudless summer days near the tropics make most ozone. Light winds fail to disperse the precursors, so they stay concentrated where they were emitted."
+          "text": "Strong sunlight speeds up the photochemical reactions, so cloudless summer days, with the sun high in the sky, make most ozone. Light winds fail to disperse the precursors, so they stay concentrated where they were emitted."
         },
         {
           "type": "text",
@@ -271,7 +275,7 @@
         {
           "type": "figure",
           "id": "8-3-2-inversion-profile",
-          "alt": "Line graph of air temperature against height above the ground on two invented mornings over a valley town. The x-axis is temperature from 0 to 25 degrees Celsius; the y-axis is height from 0 to 1000 metres. A dashed line for a normal morning falls steadily from 19 °C at the ground to 12.5 °C at 1000 m, so air cools with height. A solid line for a morning with an inversion starts at 9 °C at the ground, rises to 14 °C at 300 m, then falls to about 9.5 °C at 1000 m. A dashed horizontal line at 300 m marks the top of the inversion layer. Below it, a label reads: cool, dense air traps pollutants.",
+          "alt": "Line graph of air temperature against height above the ground on two invented mornings over a valley town. The x-axis is temperature from 0 to 25 degrees Celsius; the y-axis is height from 0 to 1000 metres. A dashed line for a normal morning falls steadily from 19 °C at the ground to 12.5 °C at 1000 m, so air cools with height. A solid line for a morning with an inversion starts at 9 °C at the ground, rises to 14 °C at 300 m, then falls to about 9.5 °C at 1000 m. A dashed horizontal line at 300 m marks the top of the inversion layer. Below it, a label reads: pollutants trapped in cool, dense air.",
           "caption": "Invented data. On the inversion morning, air warms with height up to 300 m, so the cool surface air and its pollutants cannot rise."
         },
         {
@@ -324,7 +328,7 @@
         {
           "type": "check",
           "id": "check-inversion-table",
-          "prompt": "A weather balloon measured air temperature (°C) above an invented city on four mornings. On which morning was there a temperature inversion? $\\begin{array}{lcccc} \\text{Height (m)} & 0 & 200 & 400 & 600 \\\\ \\hline \\text{Morning A} & 17.0 & 15.7 & 14.4 & 13.1 \\\\ \\text{Morning B} & 9.0 & 12.5 & 11.2 & 9.9 \\\\ \\text{Morning C} & 29.0 & 27.7 & 26.4 & 25.1 \\\\ \\text{Morning D} & 21.0 & 18.0 & 15.0 & 12.0 \\end{array}$",
+          "prompt": "Sensors on a 600 m broadcast mast recorded the air temperature (°C) above an invented city on four mornings. On which morning was there a temperature inversion? $\\begin{array}{lcccc} \\text{Height (m)} & 0 & 200 & 400 & 600 \\\\ \\hline \\text{Morning A} & 17.0 & 15.7 & 14.4 & 13.1 \\\\ \\text{Morning B} & 9.0 & 12.5 & 11.2 & 9.9 \\\\ \\text{Morning C} & 29.0 & 27.7 & 26.4 & 25.1 \\\\ \\text{Morning D} & 21.0 & 18.0 & 15.0 & 12.0 \\end{array}$",
           "hint": "Read each row upwards from the ground and compare it with the normal pattern.",
           "options": [
             {
@@ -477,6 +481,14 @@
           "text": "Physical effects. Ozone makes rubber brittle, so tyres, seals and hoses crack. It weakens fabric fibres and fades their dyes."
         },
         {
+          "type": "text",
+          "text": "Indirect impacts follow from the direct ones. Treating ozone-related illness costs healthcare systems money. People who are ill, or caring for ill children, miss work, so the workforce shrinks and economic output is lost."
+        },
+        {
+          "type": "text",
+          "text": "These costs are not shared evenly. Poorer communities often carry a larger share, which is a question of [[environmental-justice|environmental justice]]."
+        },
+        {
           "type": "check",
           "id": "check-physical-impact",
           "prompt": "During a week of high ozone in an invented market town, residents report four changes. Which is a physical impact of tropospheric ozone?",
@@ -504,14 +516,6 @@
             "kind": "choice",
             "truth": "cracked rubber wiper blades on parked cars"
           }
-        },
-        {
-          "type": "text",
-          "text": "Indirect impacts follow from the direct ones. Treating ozone-related illness costs healthcare systems money. People who are ill, or caring for ill children, miss work, so the workforce shrinks and economic output is lost."
-        },
-        {
-          "type": "text",
-          "text": "These costs are not shared evenly. Poorer communities often carry a larger share, which is a question of [[environmental-justice|environmental justice]]."
         },
         {
           "type": "example",
@@ -570,7 +574,7 @@
               "correct": false
             }
           ],
-          "explain": "Riverside (36% in poverty) has the most admissions, 43 per 10,000, though its ozone, 89, is below the four-district mean of 90.5. Eastgate has the most ozone (105) but only 19 admissions. So vulnerability, not just exposure level, drives the harm.",
+          "explain": "Riverside (36% in poverty) has the most admissions, 43 per 10,000, though its ozone, 89, is below the four-district mean of 90.5. Eastgate has the most ozone (105) but only 19 admissions. So who is exposed, and how vulnerable they are, matters more than the mean ozone level alone.",
           "verify": {
             "kind": "choice",
             "truth": "the poorest district has the most admissions and below-average ozone"
@@ -693,15 +697,15 @@
     }
   ],
   "mistakes": [
-    "Giving skin cancer or sunburn as an effect of ozone in city air. Those come from a thinner stratospheric ozone layer; the May 2024 mark scheme refused them as health impacts of ground-level ozone.",
+    "Giving skin cancer, sunburn or cataracts as an effect of ozone in city air. Those come from more UV passing a thinner stratospheric ozone layer; the November 2023 Paper 2 mark scheme refused UV effects as impacts of tropospheric ozone.",
     "Saying cars emit ozone. Exhausts emit NOx and VOCs; ozone forms from them in the air, which is why it is a secondary pollutant.",
     "Writing that cold air on top traps the smog. In an inversion the warm layer is on top, and the cool, dense air below can't rise through it.",
     "Answering \"global warming\" as an impact of tropospheric ozone and stopping there. The May 2019 mark scheme credited it only when linked to a direct impact on people."
   ],
   "examTips": [
-    "\"Explain\" a daily pollution graph: quote times and values with units at each turning point, then link each change to traffic, sunlight or the evening fall. The May 2024 mark scheme credited the time lag the photochemical reactions need.",
+    "\"Explain\" a daily pollution graph: quote times and values with units at each turning point, then link each change to traffic, sunlight or the evening fall. The May 2022 and May 2024 mark schemes credited sunlight strengthening towards midday for the ozone rise.",
     "\"Outline factors that affect smog\": name the factor, then its effect, such as an inversion trapping the smog. The November 2020 mark scheme gave the effect its own mark.",
     "Asked why NOx is a primary pollutant, say it is active as soon as it is emitted, with no chemical change first, as the May 2022 mark scheme put it."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

@@ -63,27 +63,27 @@
   "before": [
     {
       "type": "check",
-      "id": "before-lake-layers",
-      "prompt": "In summer, an invented deep lake has a warm layer from the surface down to 8 m, with cold water below it. Why does oxygen from the air not reach the bottom water?",
-      "hint": "Compare the density of the water at the top and at the bottom.",
+      "id": "before-lagoon-oxygen",
+      "prompt": "Ten days after a dense bloom of algae in an invented coastal lagoon, its bottom water has almost no dissolved oxygen. What used up most of the oxygen?",
+      "hint": "Follow the bloom forward: what happens to the algae next, and what then needs oxygen?",
       "options": [
         {
-          "text": "the two layers do not mix",
+          "text": "microbes respiring as they break down the dead algae",
           "correct": true
         },
         {
-          "text": "cold water cannot hold oxygen",
+          "text": "the living algae, respiring as they grew",
           "correct": false
         },
         {
-          "text": "fish near the bottom use it all",
+          "text": "nitrates in the run-off reacting with it",
           "correct": false
         }
       ],
-      "explain": "Warm water is less dense, so it floats on the cold layer and the two do not mix: oxygen entering at the surface stays near the surface. Cold water can in fact hold more oxygen than warm water. Revise it in {{lesson:4.1.2}}.",
+      "explain": "Bloom algae live only days, and aerobic microbes break down the dead cells, using oxygen in respiration. Living algae respire too, but the crash comes mainly from decomposition, and nitrate does not react with dissolved oxygen. Revise it in {{lesson:4.4.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "the two layers do not mix"
+        "truth": "microbes respiring as they break down the dead algae"
       }
     },
     {
@@ -188,7 +188,7 @@
           "type": "check",
           "id": "check-lake-dogs",
           "prompt": "In August, an invented lowland lake is covered in a blue-green scum. Two dogs die within an hour of swimming in it, though fish in the lake seem healthy. What is the most likely cause?",
-          "hint": "Dogs breathe air. Ask which harm acts fast and fits a freshwater lake.",
+          "hint": "For each cause, ask how it would harm a dog and how quickly.",
           "options": [
             {
               "text": "cyanotoxins made by cyanobacteria",
@@ -487,7 +487,7 @@
               "correct": false
             }
           ],
-          "explain": "Oxygen and BOD barely change, yet intolerant nymphs fall from 31 to 0 and tolerant sludge worms rise from 4 to 57. The animals live there all the time, so they record pollution a monthly spot test can miss: a discharge at night, or a toxin nobody tested for. Trusting the tests alone ignores that evidence; the kick sample is not less accurate, it measures something else. The worms rose because the nymphs were lost, not the reverse. The animals cannot name the pollutant, so test at other times and for other chemicals next.",
+          "explain": "Oxygen and BOD barely change, yet intolerant nymphs fall from 31 to 0 and tolerant sludge worms rise from 4 to 57. The animals live there all the time, so they record pollution a monthly spot test can miss, such as a night-time discharge or an untested toxin. The kick sample is not less accurate: it measures something else. The worms rose because the nymphs were lost, not the reverse.",
           "verify": {
             "kind": "choice",
             "truth": "the animals record pollution the tests missed"
@@ -541,32 +541,18 @@
         },
         {
           "type": "check",
-          "id": "check-bathing-wqi",
-          "prompt": "Four tests on an invented bathing lake give: $\\begin{array}{lcc} \\text{Test} & Q & w \\\\ \\hline \\text{Dissolved oxygen} & 40 & 0.17 \\\\ \\text{Faecal coliform} & 20 & 0.16 \\\\ \\text{pH} & 86 & 0.11 \\\\ \\text{Temperature change} & 80 & 0.10 \\end{array}$ What is the lake's WQI, to 1 decimal place?",
-          "hint": "Weight each value, add, then divide by the total weight of the tests done.",
-          "options": [
-            {
-              "text": "$\\text{WQI} \\approx 50.9$",
-              "correct": true
-            },
-            {
-              "text": "$\\text{WQI} \\approx 56.5$",
-              "correct": false
-            },
-            {
-              "text": "$\\text{WQI} \\approx 27.5$",
-              "correct": false
-            },
-            {
-              "text": "$\\text{WQI} \\approx 6.9$",
-              "correct": false
-            }
-          ],
-          "explain": "$40 \\times 0.17 + 20 \\times 0.16 + 86 \\times 0.11 + 80 \\times 0.10 = 27.46$ and $\\sum w = 0.54$, so the WQI is $27.46 \\div 0.54 \\approx 50.9$. The plain mean of the $Q$ values, 56.5, ignores that the two worst tests carry the biggest weights. Stopping at 27.46 gives 27.5; dividing that by the 4 tests gives 6.9.",
+          "id": "check-bathing-wqi-missing",
+          "prompt": "Four of Vernier's tests are run on an invented bathing lake, and its WQI works out at $52.0$. One result is missing from the report: $\\begin{array}{lcc} \\text{Test} & Q & w \\\\ \\hline \\text{Dissolved oxygen} & 40 & 0.17 \\\\ \\text{Faecal coliform} & \\text{missing} & 0.16 \\\\ \\text{pH} & 86 & 0.11 \\\\ \\text{Temperature change} & 80 & 0.10 \\end{array}$ What was the faecal coliform $Q$, to the nearest whole number?",
+          "hint": "Write the WQI formula with the unknown $Q$ in it, then rearrange.",
+          "answer": {
+            "value": 24,
+            "tolerance": 0
+          },
+          "explain": "The four weights sum to $0.54$, so $\\sum (Q \\times w) = 52.0 \\times 0.54 = 28.08$. The other three tests give $6.8 + 9.46 + 8 = 24.26$, leaving $3.82$ for the coliform test: $Q = 3.82 \\div 0.16 \\approx 23.9$, so $24$. Stopping at $3.82$ gives $4$; treating the WQI as a plain mean of the four $Q$ values gives $4 \\times 52 - 206 = 2$.",
           "verify": {
-            "kind": "rounded",
-            "truth": "(40*0.17+20*0.16+86*0.11+80*0.10)/(0.17+0.16+0.11+0.10)",
-            "dp": 1
+            "kind": "numeric",
+            "truth": "(52*0.54-(40*0.17+86*0.11+80*0.10))/0.16",
+            "dp": 0
           }
         },
         {
@@ -652,10 +638,10 @@
           "type": "check",
           "id": "check-bottling-counterclaim",
           "prompt": "A company plans a bottling plant that will pump groundwater beside an invented farming town in a lower-income country. A minister judges: \"Our national drinking-water standards will protect the town's wells.\" Which statement is a counterclaim to this judgement?",
-          "hint": "A counterclaim gives a reason the judgement may fail. Test each statement against what standards need in order to work.",
+          "hint": "A counterclaim gives a reason the judgement may fail. Ask what could still harm the wells under each statement.",
           "options": [
             {
-              "text": "the water agency has two inspectors for the province",
+              "text": "the standards cap pollutants but leave pumping to the company",
               "correct": true
             },
             {
@@ -671,10 +657,10 @@
               "correct": false
             }
           ],
-          "explain": "A standard protects only if someone tests and enforces it, and two inspectors cannot check a whole province, so that statement weakens the judgement. A limit matching WHO advice, legal force and an assessment before building all support it.",
+          "explain": "Drinking-water standards cap what is in the water; they do not stop the plant lowering the water table, so wells could run dry while every sample passes. A limit matching WHO advice, legal force and an assessment before building all support the judgement.",
           "verify": {
             "kind": "choice",
-            "truth": "the water agency has two inspectors for the province"
+            "truth": "the standards cap pollutants but leave pumping to the company"
           }
         }
       ]

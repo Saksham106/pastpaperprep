@@ -475,7 +475,7 @@
         },
         {
           "type": "text",
-          "text": "Match the statistical tool to the question. Do two scores rise together, such as an ecocentric score and support for a plan? Use Spearman's rank correlation. Do answers depend on a category, such as job? Use a chi-squared test."
+          "text": "Match the statistical tool to the question. Does one score rise or fall as another rises, such as an ecocentric score and support for a plan? Use Spearman's rank correlation. Do answers depend on a category, such as job? Use a chi-squared test."
         },
         {
           "type": "example",
@@ -643,6 +643,35 @@
         {
           "type": "text",
           "text": "Scientific discovery. In 1985, British Antarctic Survey scientists reported a deep seasonal loss of ozone over Antarctica, the \"ozone hole\"."
+        },
+        {
+          "type": "check",
+          "id": "check-influence-pairs",
+          "prompt": "A student is asked to identify four kinds of influence on the environmental movement, each with a named example. Which line of the answer earns no mark?",
+          "hint": "Check that each example really belongs to the kind of influence it is paired with.",
+          "options": [
+            {
+              "text": "Technology: Kenya's national ban on plastic bags, 2017",
+              "correct": true
+            },
+            {
+              "text": "Disaster: the dioxin release at Seveso, Italy, 1976",
+              "correct": false
+            },
+            {
+              "text": "Media: the BBC nature series Blue Planet II, 2017",
+              "correct": false
+            },
+            {
+              "text": "International agreement: the Paris Agreement, COP 21, 2015",
+              "correct": false
+            }
+          ],
+          "explain": "A ban is a national law, not a new technology, so the pairing earns nothing; it could support a government campaign or a policy instead. Seveso was a chemical-plant accident, Blue Planet II a television series and the Paris Agreement a treaty, so each matches its kind.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Technology: Kenya's national ban on plastic bags, 2017"
+          }
         }
       ]
     },
@@ -756,7 +785,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Values survey: a defined target group, balanced Likert statements, neutral wording, anonymity and a question on likely behaviour; Spearman's rank tests whether two scores rise together, chi-squared whether answers depend on a category."
+          "text": "Values survey: a defined target group, balanced Likert statements, neutral wording, anonymity and a question on likely behaviour; Spearman's rank tests whether two scores are correlated (rising together, or one falling as the other rises), chi-squared whether answers depend on a category."
         },
         {
           "type": "fact",
@@ -777,5 +806,5 @@
     "\"Outline the features\" or \"differences\" of EVSs [4]: give features only one EVS has. The November 2023 and May 2024 mark schemes credited features that set one value system apart from the others.",
     "For influences on the environmental movement, pair each kind of influence with a named example: a person with their book, a disaster with its place and year."
   ],
-  "readingMinutes": 29
+  "readingMinutes": 30
 }

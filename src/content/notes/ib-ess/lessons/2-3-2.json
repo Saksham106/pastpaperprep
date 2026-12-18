@@ -58,17 +58,17 @@
   "before": [
     {
       "type": "check",
-      "id": "before-grassland-residence",
-      "prompt": "An invented grassland soil holds 1,800 g of carbon per m² and is in equilibrium, releasing 45 g per m² each year. Calculate the mean residence time of carbon in this soil, in years, to the nearest whole number.",
-      "hint": "Residence time compares the size of a store with the rate carbon leaves it.",
+      "id": "before-olive-store",
+      "prompt": "Carbon in the living trunks of an invented olive grove is in equilibrium, with 85 g of carbon per m² flowing in and out each year. Its residence time is 25 years. How much carbon do the trunks hold, in g per m²? Give your answer to the nearest whole number.",
+      "hint": "Rearrange the residence time formula to make the size of the store the subject.",
       "answer": {
-        "value": 40,
+        "value": 2125,
         "tolerance": 0
       },
-      "explain": "Residence time = store ÷ outflow $= 1800 \\div 45 = 40$ years. Dividing the other way gives 0.025, a rate, not a time. Revise it in {{lesson:2.3.1}}.",
+      "explain": "Store = residence time × flow $= 25 \\times 85 = 2125$ g per m². Dividing 85 by 25 gives 3.4, a rate, not a store. Revise it in {{lesson:2.3.1}}.",
       "verify": {
         "kind": "numeric",
-        "truth": "1800/45",
+        "truth": "25*85",
         "dp": 0
       }
     },
@@ -79,11 +79,11 @@
       "hint": "A transfer changes where the carbon is, not what it is part of.",
       "options": [
         {
-          "text": "a deer eating oak leaves",
+          "text": "a stream washing leaves into a pond",
           "correct": true
         },
         {
-          "text": "a fungus decomposing a log",
+          "text": "a fungus decomposing a fallen log",
           "correct": false
         },
         {
@@ -95,10 +95,10 @@
           "correct": false
         }
       ],
-      "explain": "Feeding moves carbon compounds from the leaf into the deer, so it is a transfer. Decomposition, photosynthesis and burning all change the carbon's chemical form, so they are transformations. Revise it in {{lesson:1.2.1}}.",
+      "explain": "The stream moves the leaves, and the carbon compounds in them, to a new place without changing them, so it is a transfer. Decomposition, photosynthesis and burning all change the carbon's chemical form, so they are transformations. Revise it in {{lesson:1.2.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "a deer eating oak leaves"
+        "truth": "a stream washing leaves into a pond"
       }
     }
   ],
@@ -462,11 +462,11 @@
           "id": "ex-model-methane-extent",
           "question": "To what extent is cutting methane emissions a better way to slow global warming than cutting carbon dioxide emissions? [9]",
           "steps": [
-            "Plan. Definitions: methane is a potent greenhouse gas with a residence time of about 10 years. Claim: methane cuts slow warming fastest (Global Methane Pledge, 2021). Counterclaim: $\\ce{CO2}$ keeps accumulating for centuries (Mauna Loa record). Judgement: better for the next few decades, not overall, because it depends on the time frame.",
-            "Claim (with example). Methane causes 27 to 30 times as much warming per tonne as carbon dioxide over 100 years, yet it is oxidized within about a decade. So a cut shrinks the atmospheric store, and the warming, within years. The Global Methane Pledge, launched at COP26 in Glasgow in 2021, aims to cut global methane emissions by at least 30% from 2020 levels by 2030. Its backers say this could avoid at least 0.2 °C of warming by 2050.",
-            "Counterclaim (with example). Much of each tonne of carbon dioxide stays in the air for centuries, so it accumulates. At Mauna Loa the annual mean rose from about 316 ppm in 1959 to about 421 ppm in 2023, and that build-up keeps warming the planet however far methane falls. Through an economics and law lens, the Methane Pledge is voluntary and carries no penalties, so its cuts are not guaranteed."
+            "Plan. Definitions: methane, a potent greenhouse gas with a residence time of about 10 years. Claim: methane cuts slow warming fastest (Global Methane Pledge, 2021). Counterclaim: carbon dioxide keeps accumulating for centuries (IPCC, 2021). Judgement: better for the next few decades, not overall, because it depends on the time frame.",
+            "Claim (with example). Methane causes 27 to 30 times as much warming per tonne as carbon dioxide over 100 years, yet it is oxidized within about a decade. So a cut lowers the warming within years. The Global Methane Pledge, launched at COP26 in 2021, aims to cut methane emissions by at least 30% from 2020 levels by 2030. Its backers say this could avoid at least 0.2 °C of warming by 2050.",
+            "Counterclaim (with example). Much of each tonne of carbon dioxide stays in the air for centuries, so it accumulates. The IPCC's 2021 assessment found warming rises almost in step with total carbon dioxide emitted, about 1.65 °C per 1,000 billion tonnes of carbon, however far methane falls. Through an economics and law lens, the Methane Pledge is voluntary and carries no penalties, so its cuts are not guaranteed."
           ],
-          "answer": "Conclusion (judgement). Cutting methane is the better short-term lever, because its short residence time turns cuts into lower temperatures within decades. It is not a substitute: only carbon dioxide cuts stop long-term warming, and fossil methane itself becomes carbon dioxide. So the answer depends on the time frame, and on whether methane cuts are made alongside carbon dioxide cuts or instead of them.",
+          "answer": "Conclusion (judgement). Cutting methane is the better short-term lever, because its short residence time turns cuts into lower temperatures within decades. It is not a substitute: only carbon dioxide cuts stop long-term warming, and fossil methane itself becomes carbon dioxide. So it depends on the time frame, and on whether methane cuts come alongside carbon dioxide cuts or instead of them.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -492,31 +492,31 @@
         },
         {
           "type": "check",
-          "id": "check-mine-paddy-evidence",
-          "prompt": "A judgement: \"Over a century, a tonne of methane escaping from a coal mine adds more to warming than a tonne released by a flooded rice paddy.\" Which evidence best supports it?",
-          "hint": "Follow each tonne of methane past its oxidation, and ask where its carbon was before.",
+          "id": "check-leak-counterclaim",
+          "prompt": "A gas company says: \"Fixing the leaks in our pipelines is the best first step to cut the warming our gas causes.\" Which statement is a counterclaim to this?",
+          "hint": "For each statement, ask whether it makes fixing leaks look more worthwhile or less.",
           "options": [
             {
-              "text": "the mine's methane carbon comes from a fossil store, so its CO₂ is new to the air",
+              "text": "over a century, customers burning the gas cause more warming than leaked methane",
               "correct": true
             },
             {
-              "text": "the mine's methane stays in the atmosphere for much longer than paddy methane",
+              "text": "a tonne of leaked methane traps far more heat than a tonne of CO₂",
               "correct": false
             },
             {
-              "text": "the paddy's methane is made by microbes, so it is a weaker greenhouse gas",
+              "text": "leaked methane is oxidized within about ten years",
               "correct": false
             },
             {
-              "text": "the paddy's methane is oxidized only to water, not to carbon dioxide",
+              "text": "the leaked methane's carbon comes from a fossil store",
               "correct": false
             }
           ],
-          "explain": "Both are the same molecule, with the same residence time and the same heat trapping, so the second and third options are wrong. After oxidation, the mine's carbon is added to the air from a fossil store, while the paddy's carbon came from rice plants that took it from the air recently. All methane is oxidized to carbon dioxide and water.",
+          "explain": "Carbon dioxide from burning the gas accumulates for centuries, so leaks may not be the biggest part of the company's warming: a reason against the claim. Methane's potency and fossil carbon make fixing leaks more worthwhile. Its short residence time does too: a cut lowers warming within years, and \"gone in ten years\" does not mean harmless.",
           "verify": {
             "kind": "choice",
-            "truth": "the mine's methane carbon comes from a fossil store, so its CO₂ is new to the air"
+            "truth": "over a century, customers burning the gas cause more warming than leaked methane"
           }
         }
       ]

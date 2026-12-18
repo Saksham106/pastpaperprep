@@ -42,31 +42,31 @@
   "before": [
     {
       "type": "check",
-      "id": "before-nitrate-change",
-      "prompt": "The mean nitrate concentration in an invented river rose from $2.5 \\text{ mg dm}^{-3}$ in 2015 to $3.4 \\text{ mg dm}^{-3}$ in 2025. What is the percentage change? Give your answer to 1 decimal place.",
-      "hint": "Divide the change by the starting value, then multiply by 100.",
+      "id": "before-mayfly-share",
+      "prompt": "A kick-sample from an invented stream held 640 invertebrates, of which 148 were mayfly nymphs. What percentage of the invertebrates were mayfly nymphs? Give your answer to 1 decimal place.",
+      "hint": "Divide the part by the whole, then multiply by 100.",
       "options": [
         {
-          "text": "$\\text{change} \\approx 36.0\\%$",
+          "text": "$\\text{mayfly nymphs} \\approx 23.1\\%$",
           "correct": true
         },
         {
-          "text": "$\\text{change} \\approx 26.5\\%$",
+          "text": "$\\text{mayfly nymphs} \\approx 76.9\\%$",
           "correct": false
         },
         {
-          "text": "$\\text{change} \\approx 136.0\\%$",
+          "text": "$\\text{mayfly nymphs} \\approx 18.8\\%$",
           "correct": false
         },
         {
-          "text": "$\\text{change} \\approx 0.9\\%$",
+          "text": "$\\text{mayfly nymphs} \\approx 432.4\\%$",
           "correct": false
         }
       ],
-      "explain": "$(3.4 - 2.5) \\div 2.5 \\times 100 = 36.0\\%$. Dividing by the 2025 value gives $26.5\\%$. $3.4 \\div 2.5 \\times 100 = 136.0\\%$ is the new value as a percentage of the old, not the change, and 0.9 is the rise in $\\text{mg dm}^{-3}$. Revise it in {{lesson:1.3.2}}.",
+      "explain": "$148 \\div 640 \\times 100 = 23.1\\%$. $76.9\\%$ is the share of the other 492 animals. Dividing by $640 + 148 = 788$ gives $18.8\\%$, but the 148 nymphs are already inside the 640. $640 \\div 148 \\times 100 = 432.4\\%$ divides the wrong way round. Revise it in {{lesson:1.3.2}}.",
       "verify": {
         "kind": "rounded",
-        "truth": "(3.4-2.5)/2.5*100",
+        "truth": "148/640*100",
         "dp": 1
       }
     },
@@ -157,7 +157,7 @@
         {
           "type": "hlNote",
           "lesson": "9.3",
-          "text": "HL Section A is also 40 marks, but its parts can use HL content. In May 2026, HL papers asked for a 3-mark ethics discussion of a figure and a 2-mark part on eco-economic decoupling."
+          "text": "HL Section A is also 40 marks, but its parts can use HL content. In May 2026, one HL paper (TZ2) asked for a 3-mark ethics discussion of a figure and a 2-mark part on eco-economic decoupling."
         }
       ]
     },
@@ -192,7 +192,7 @@
           "id": "ex-compare-rivers",
           "question": "With reference to Figure 1, compare and contrast the discharge of the Kesta and the Ellis over the year. [3]",
           "steps": [
-            "Weak answer (1 of 3 marks): \"The Kesta goes up in summer and down in winter. The Ellis does the opposite. The Kesta has more water.\" The opposite timing earns one mark. There are no values and no similarity, and \"more water\" is wrong for seven of the twelve months.",
+            "Weak answer (1 of 3 marks): \"The Kesta goes up in summer and down in winter. The Ellis does the opposite. The Kesta has more water.\" The opposite timing earns one mark. There are no values and no similarity, and \"more water\" holds only from May to September: in the other seven months the Ellis carries more.",
             "Plan one point per mark, each naming both rivers. Look for each river's peak month, the size of each river's range, and anything the two share."
           ],
           "answer": "Contrast: the Kesta's discharge peaks in July at 75 m³ s⁻¹, whereas the Ellis's peaks in December and January at 50 m³ s⁻¹. Contrast: the Kesta varies more over the year, from 10 to 75 m³ s⁻¹, while the Ellis varies from 10 to 50 m³ s⁻¹. Similarity: both rivers have one high-flow season and one low-flow season, and both fall to a low of 10 m³ s⁻¹, the Kesta from December to February and the Ellis in July and August. (3 of 3 marks)",
@@ -371,7 +371,7 @@
             "Weak answer (0 of 2 marks): \"It is hotter in July. Climate change is melting the glaciers.\" Heat is never linked to either river. Climate change works over decades, so it does not explain why the peak comes in July every year.",
             "Use what the figure gives: most precipitation falls in winter, the Kesta is fed by snow and a glacier high up, and the Ellis by rain lower down. Link each river's source to July."
           ],
-          "answer": "Winter precipitation in the Kesta's high catchment falls as snow and is stored as snow and glacier ice, so it reaches the river only when July's high temperatures melt it. The Ellis is fed by rain, and little rain falls in summer, while warm weather raises evaporation and transpiration, so little water reaches the Ellis in July. (2 of 2 marks)",
+          "answer": "Winter precipitation in the Kesta's high catchment falls as snow and is stored as snow and glacier ice, so it reaches the river only when summer temperatures melt it, fastest in July. The Ellis is fed by rain, and little rain falls in summer, while warm weather raises evaporation and transpiration, so little water reaches the Ellis in July. (2 of 2 marks)",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -486,7 +486,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Calculate: write the formula with the numbers in place, round once at the end to the precision asked, and give the unit."
+          "text": "Calculate: write the formula with the numbers in place, round once at the end to the precision asked, and give the unit if the quantity has one."
         },
         {
           "type": "fact",
@@ -498,7 +498,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Diagram: \"construct\" means draw. Label every storage box and flow arrow, show inputs and outputs crossing the boundary, and mark which flows are transfers and which are transformations."
+          "text": "Diagram: \"construct\" means draw. In a systems diagram, label every storage box and flow arrow, show inputs and outputs crossing the boundary, and mark which flows are transfers and which are transformations."
         }
       ]
     }

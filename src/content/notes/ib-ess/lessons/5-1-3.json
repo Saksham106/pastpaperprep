@@ -185,30 +185,30 @@
         {
           "type": "check",
           "id": "check-field-surface-horizon",
-          "prompt": "Layers seen in the road cutting: $\\begin{array}{lll} \\text{Site} & \\text{Depth (cm)} & \\text{Description} \\\\ \\hline \\text{Wood} & 0\\text{–}3 & \\text{leaf litter} \\\\ & 3\\text{–}21 & \\text{dark brown, 8\\% organic matter, many roots} \\\\ & 21\\text{–}60 & \\text{yellow-brown, 1.5\\% organic matter, clay coatings} \\\\ & 60+ & \\text{broken sandstone} \\\\ \\hline \\text{Field} & 0\\text{–}30 & \\text{yellow-brown, 1.5\\% organic matter, clay coatings} \\\\ & 30+ & \\text{broken sandstone} \\end{array}$ Which horizon is now at the surface of the field?",
+          "prompt": "Layers seen in the road cutting: $\\begin{array}{lll} \\text{Site} & \\text{Depth (cm)} & \\text{Description} \\\\ \\hline \\text{Wood} & 0\\text{–}3 & \\text{leaf litter} \\\\ & 3\\text{–}21 & \\text{dark brown, 8\\% organic matter, many roots} \\\\ & 21\\text{–}60 & \\text{yellow-brown, 1.5\\% organic matter, clay coatings} \\\\ & 60+ & \\text{broken sandstone} \\\\ \\hline \\text{Field} & 0\\text{–}14 & \\text{brown, 4\\% organic matter, roots, ploughed} \\\\ & 14\\text{–}50 & \\text{yellow-brown, 1.5\\% organic matter, clay coatings} \\\\ & 50+ & \\text{broken sandstone} \\end{array}$ Which horizon is now at the surface of the field?",
           "hint": "Match each field layer to a wood layer by its properties.",
           "options": [
             {
-              "text": "the B horizon",
+              "text": "the A horizon",
               "correct": true
             },
             {
-              "text": "the A horizon",
-              "correct": false
-            },
-            {
-              "text": "the C horizon",
+              "text": "the B horizon",
               "correct": false
             },
             {
               "text": "the O horizon",
               "correct": false
+            },
+            {
+              "text": "the C horizon",
+              "correct": false
             }
           ],
-          "explain": "The field's top layer has the colour, 1.5% organic matter and clay coatings of the wood's third layer, its B horizon; the broken sandstone below is C. Calling it A because it is on top is the trap: horizons are named by their properties, not their position. The field has lost its O and A horizons.",
+          "explain": "The field's top layer has 4% organic matter and roots, far more than the wood's B horizon (1.5%, clay coatings), which lies unchanged below it. So it is the A horizon, thinner and paler than the wood's: ploughing has mixed and diluted its humus, and some has eroded. With no litter layer, the O horizon is gone. Choosing B because intensive farming can strip the topsoil ignores the data: horizons are named by their properties.",
           "verify": {
             "kind": "choice",
-            "truth": "the B horizon"
+            "truth": "the A horizon"
           }
         }
       ]
@@ -384,7 +384,7 @@
         },
         {
           "type": "text",
-          "text": "Particle size sets the three mineral fractions: sand is 2 to 0.05 mm across, silt 0.05 to 0.002 mm, and clay less than 0.002 mm. Sand and silt grains are mostly quartz, which is chemically inactive. Clays are complex silicates that form tiny flat sheets with negatively charged surfaces."
+          "text": "Particle size sets the three mineral fractions, from coarse sand to fine clay ({{lesson:5.1.2}}). Sand and silt grains are mostly quartz, which is chemically inactive. Clays are complex silicates that form tiny flat sheets with negatively charged surfaces."
         },
         {
           "type": "definition",
@@ -398,7 +398,7 @@
         },
         {
           "type": "text",
-          "text": "The [[soil-texture-triangle|soil texture triangle]] names a soil's texture class from its three percentages. Read each axis in the direction its numbers slope: clay along lines parallel to the base, silt down the right side, sand along the bottom. The class is where the three lines meet."
+          "text": "The [[soil-texture-triangle|soil texture triangle]] names a soil's texture class from its three percentages. Read clay along lines parallel to the base, silt along lines parallel to the left side, and sand along lines parallel to the right side. The class is where the three lines meet."
         },
         {
           "type": "figure",
@@ -607,11 +607,11 @@
           "id": "ex-model-biome-soil",
           "question": "To what extent does the biome a soil formed under decide how productive it is as farmland? [9]",
           "steps": [
-            "Plan. Definitions: biome; soil productivity. Claim: grassland chernozems are naturally fertile (Ukraine, Dokuchaev 1883; Corn Belt 6%). Counterclaim: lime and fertilizer made acid Cerrado oxisols productive (Embrapa, from 1973). Judgement: the biome sets the starting point and the cost, not the limit; it depends on money for inputs and the time frame.",
-            "Claim (with example). A soil inherits its fertility from the biome it formed under. Under the temperate grasslands of Ukraine and southern Russia, dense grass roots die back each year and cold winters slow decay, building chernozems: deep, humus-rich, calcium-rich black soils, described by Dokuchaev in 1883. In the US Corn Belt's similar prairie soils, a 2021 study estimated that A-horizon loss cuts crop yields by about 6%, so the inherited topsoil matters.",
-            "Counterclaim (with example). Inputs can override a poor start. The Cerrado savanna of central Brazil has old, deeply weathered oxisols: acidic, high in aluminium that harms roots, and low in phosphorus. Research by Embrapa, Brazil's farm research agency founded in 1973, showed that lime and fertilizer could correct this, and the Cerrado became one of Brazil's main soybean regions. Through an economic lens, the poor soil became a cost to pay each season, not a ceiling on yield."
+            "Plan. Definitions: biome; soil productivity. Claim: grassland chernozems are naturally fertile (Ukraine, Dokuchaev 1883; Corn Belt 6%). Counterclaim: lime and fertilizer made acid Cerrado oxisols productive (Embrapa, from 1973). Judgement: the biome sets the cost, not the limit; it depends on money for inputs and the time frame.",
+            "Claim (with example). A soil inherits its fertility from the biome it formed under. Under the steppe grasslands of Ukraine and Russia, dense grass roots die back each year and cold winters slow decay, building chernozems, deep black soils rich in humus and calcium, described by Dokuchaev in 1883. In the similar prairie soils of the US Corn Belt, a 2021 study estimated that A-horizon loss cuts crop yields by about 6%.",
+            "Counterclaim (with example). Inputs can override a poor start. The Cerrado savanna of central Brazil has deeply weathered oxisols: acidic, high in aluminium that harms roots, and low in phosphorus. Embrapa, Brazil's farm research agency founded in 1973, showed that lime and fertilizer could correct this, and the Cerrado became a main soybean region. Through an economic lens, poor soil became a cost to pay each season, not a ceiling on yield."
           ],
-          "answer": "Conclusion (judgement). The biome decides a soil's natural productivity, but only partly decides its productivity as farmland. Chernozems need little help, while oxisols need repeated lime and fertilizer, so the biome sets the cost, not the limit. It depends on whether farmers can afford the inputs over the long term, and on who bears the cost of clearing native vegetation.",
+          "answer": "Conclusion (judgement). The biome decides a soil's natural productivity, but only partly its productivity as farmland. Chernozems need little help; oxisols need repeated lime and fertilizer, so the biome sets the cost, not the limit. It depends on whether farmers can afford the inputs over the long term, and who bears the cost of clearing native vegetation.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -715,7 +715,7 @@
     "Weighing a dried sample only once. Dry it until two weighings match (constant mass), or water left in it makes the water content too low."
   ],
   "examTips": [
-    "\"Outline\" transfers and transformations: name the process and say what moves or changes, and where. The November 2019 Paper 2 scheme credited only processes within the profile, refusing inputs such as leaf litter and outputs such as erosion.",
+    "\"Determine\" a texture class from the triangle: check the three percentages add to 100, follow each along its own gridlines, and name the class where they meet.",
     "\"Explain\" an impact on soil: give the mechanism, not just the result. The May 2025 Paper 1 scheme refused a bare impact such as deforestation causing erosion; add how, such as fewer roots binding the soil.",
     "Profile questions: use every horizon's thickness, colour and texture, not one layer, and name the biome the soil links to."
   ],

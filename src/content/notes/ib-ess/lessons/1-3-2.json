@@ -205,7 +205,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "An online footprint calculator asks what you eat, how you travel, how your home is heated and what you buy. It turns your answers into one number: the area of the planet your lifestyle needs."
+          "text": "An online footprint calculator asks what you eat, how you travel, how your home is heated and what you buy. It turns your answers into one number: the area of the planet your lifestyle needs, often shown as how many Earths everyone would need if they all lived like you."
         },
         {
           "type": "definition",
@@ -255,31 +255,31 @@
         },
         {
           "type": "check",
-          "id": "check-earths-result",
-          "prompt": "A student's footprint calculator says: \"If everyone lived like you, we would need 2.4 Earths.\" What does this result show?",
-          "hint": "Recall what an ecological footprint measures, and compare it with what one Earth provides.",
+          "id": "check-footprint-driver",
+          "prompt": "Invented data for two countries: $\\begin{array}{lcc} & \\text{P} & \\text{Q} \\\\ \\hline \\text{Land area (thousand km}^2) & 300 & 120 \\\\ \\text{Fossil fuel burned (tonnes oil equivalent per person)} & 2.1 & 2.1 \\\\ \\text{Meat eaten (kg per person per year)} & 95 & 20 \\\\ \\text{Crop yield (tonnes per hectare)} & 7.5 & 3.0 \\\\ \\text{Ecological footprint (gha per person)} & 5.9 & 2.4 \\end{array}$ Which statement best explains why P's ecological footprint per person is larger?",
+          "hint": "For each option, find the row it relies on and decide which way that row would move the footprint.",
           "options": [
             {
-              "text": "If everyone copied this lifestyle, it would need over twice Earth's biocapacity",
+              "text": "P's people eat far more meat, which needs large areas of grazing land",
               "correct": true
             },
             {
-              "text": "This person emits over twice the world's average carbon footprint",
+              "text": "P burns more fossil fuel per person, so needs more forest to absorb CO₂",
               "correct": false
             },
             {
-              "text": "Earth could support over twice as many people living like this",
+              "text": "P has more land, so each of its people takes up a larger area",
               "correct": false
             },
             {
-              "text": "This person uses over twice their fair share of freshwater",
+              "text": "P's higher crop yields mean each person needs more farmland",
               "correct": false
             }
           ],
-          "explain": "The result is an ecological footprint, an area: this lifestyle, copied by everyone, needs 2.4 times what Earth's land and sea can renew. It is not a carbon or water footprint, and it means Earth could support fewer such people, not more.",
+          "explain": "Fossil fuel burned per person is the same in both, so it cannot explain the gap. P eats almost five times as much meat, and livestock need grazing land and cropland for feed, so each person needs more productive area. Land area sets biocapacity, not the footprint. Higher yields mean less land per tonne of food, which would lower P's footprint, not raise it.",
           "verify": {
             "kind": "choice",
-            "truth": "If everyone copied this lifestyle, it would need over twice Earth's biocapacity"
+            "truth": "P's people eat far more meat, which needs large areas of grazing land"
           }
         },
         {
@@ -352,7 +352,7 @@
             "Put both on a per-person basis: footprint $41.25 \\div 12.5 = 3.3$ gha, biocapacity $23.75 \\div 12.5 = 1.9$ gha.",
             "Subtract: $3.3 - 1.9 = 1.4$ gha per person.",
             "Check with totals: $(41.25 - 23.75) \\div 12.5 = 1.4$.",
-            "Judge it: $\\frac{41.25}{23.75} \\approx 1.7$, so the country uses about 1.7 times its own biocapacity. It is unsustainable unless it imports resources or sends its wastes elsewhere."
+            "Judge it: $\\frac{41.25}{23.75} \\approx 1.7$, so the country uses about 1.7 times its own biocapacity. It can keep this up only by importing resources, sending wastes elsewhere or running down its own stocks, so it is unsustainable."
           ],
           "answer": "$\\text{deficit} \\approx 1.4 \\text{ gha per person}$",
           "video": null,

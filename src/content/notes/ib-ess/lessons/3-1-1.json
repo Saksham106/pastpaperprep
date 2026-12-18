@@ -141,7 +141,7 @@
         },
         {
           "type": "text",
-          "text": "The levels are linked. More habitats provide more niches, so more species can live there. A large population spread across varied habitats keeps more genetic diversity than a small one in one place."
+          "text": "The levels are linked. More habitats provide more niches, so more species can live there. A large population spread across varied habitats usually keeps more genetic diversity than a small one in one place."
         },
         {
           "type": "text",
@@ -200,7 +200,7 @@
           "hint": "Ask which level of biodiversity each plan changes.",
           "options": [
             {
-              "text": "dig a pond and plant a hedge",
+              "text": "dig a pond in a corner of the field",
               "correct": true
             },
             {
@@ -216,10 +216,10 @@
               "correct": false
             }
           ],
-          "explain": "A pond and a hedge are new habitats, so they add niches. New wildflowers raise species diversity in a habitat that is already there, and rams from another flock add genetic diversity. A bigger flock changes only numbers.",
+          "explain": "A pond is a new habitat, so it adds niches. New wildflowers raise species diversity in a habitat that is already there, and rams from another flock add genetic diversity. A bigger flock changes only numbers.",
           "verify": {
             "kind": "choice",
-            "truth": "dig a pond and plant a hedge"
+            "truth": "dig a pond in a corner of the field"
           }
         }
       ]
@@ -295,30 +295,30 @@
         {
           "type": "check",
           "id": "check-hare-ears",
-          "prompt": "Desert hares in an invented region have longer ears than their ancestors of 5000 years ago. Long ears lose heat. Which statement explains the change by natural selection?",
-          "hint": "Run through the steps: where did the variation come from, and which hares left more offspring?",
+          "prompt": "Over 40 years of hotter summers, the mean ear length of hares in an invented desert region rose from 11.2 cm to 12.0 cm. Long ears lose heat. Which extra finding would most support explaining this change by natural selection?",
+          "hint": "List the conditions natural selection needs, then find the one the data leave open.",
           "options": [
             {
-              "text": "In the heat, hares with longer ears survived and bred more, passing on their genes.",
+              "text": "young raised in a cool enclosure grow their parents' ear length",
               "correct": true
             },
             {
-              "text": "Each hare's ears grew longer during its life to lose more heat.",
+              "text": "young raised in hot conditions grow longer ears than in cool",
               "correct": false
             },
             {
-              "text": "The hares needed to lose heat, so their young were born with longer ears.",
+              "text": "the region's summers warmed steadily over the 40 years",
               "correct": false
             },
             {
-              "text": "The heat altered the genes of every hare towards longer ears.",
+              "text": "the number of hares in the region doubled over the 40 years",
               "correct": false
             }
           ],
-          "explain": "Ear length already varied, and long-eared hares survived and bred more, so their genes became more common. Ears that grow during one life are not inherited, and a need does not create variation.",
+          "explain": "Natural selection acts only on heritable variation, so the missing evidence is that ear length passes from parents to young whatever the climate. Ears that grow longer in hot conditions change within one life and are not inherited, so that finding points away from natural selection. Warmer summers and more hares show the pressure and the numbers, not inheritance.",
           "verify": {
             "kind": "choice",
-            "truth": "In the heat, hares with longer ears survived and bred more, passing on their genes."
+            "truth": "young raised in a cool enclosure grow their parents' ear length"
           }
         },
         {
@@ -464,7 +464,7 @@
           "type": "check",
           "id": "check-meadow-compare",
           "prompt": "Two invented hay meadows were sampled the same way, with 20 random quadrats each in June: $\\begin{array}{lcc} & \\text{Meadow F} & \\text{Meadow G} \\\\ \\hline \\text{Number of species} & 6 & 4 \\\\ D & 1.8 & 3.5 \\end{array}$ Which conclusion do the data support?",
-          "hint": "Recall what a higher D means, then ask how G can score higher with fewer species.",
+          "hint": "Recall what D combines, then compare both rows of the table.",
           "options": [
             {
               "text": "G's species are more even, so G is more diverse",
@@ -516,7 +516,7 @@
           "steps": [
             "Describe first, quoting values and years. Then use the ungrazed area as a comparison, then explain."
           ],
-          "answer": "In the grazed area, D stayed at about 2.0 to 2.1 from 2015 to 2018. After the ponies arrived it rose steeply to 4.3 by 2023, then levelled off. Meanwhile the ungrazed area fell slowly from 2.2 to 1.6, so the rise is linked to grazing, not weather. Ponies keep the dominant tall grasses and shrubs short, so more species grow, in more even numbers, raising D.",
+          "answer": "In the grazed area, D stayed at about 2.0 to 2.1 from 2015 to 2018. After the ponies arrived it rose steeply to 4.3 by 2023, then levelled off. Meanwhile the ungrazed area fell slowly from 2.2 to 1.6, so the rise is most likely due to grazing, not weather. Ponies keep the dominant tall grasses and shrubs short, so more species grow, in more even numbers, raising D.",
           "video": null,
           "verify": {
             "kind": "explanation",
@@ -576,13 +576,13 @@
           "id": "ex-orchard-method",
           "question": "The grass under an invented cider orchard is mown every month; the grass under a similar orchard nearby is mown once a year, in September. Outline how a student could compare the species diversity of flowering plants in the two orchards. [4]",
           "steps": [
-            "One marking point per sentence: where the samples go, keeping the two verges alike, what is counted, and how the counts become a comparison."
+            "One marking point per sentence: where the samples go, keeping the two orchards alike, what is counted, and how the counts become a comparison."
           ],
           "answer": "Place 10 quadrats in each orchard at random coordinates from a random number generator, to avoid bias. Use the same quadrat size and number in both orchards, in the same week of July, before the yearly cut. In each quadrat, count the individuals of every plant species; species need only be told apart, not named. Pool each orchard's counts and calculate Simpson's reciprocal index for each: the orchard with the higher D has the higher species diversity.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "random quadrats on each verge; same size, number and week; count individuals of every species, told apart; pool and calculate Simpson's index, higher D more diverse",
+            "truth": "random quadrats in each orchard; same size, number and week; count individuals of every species, told apart; pool and calculate Simpson's index, higher D more diverse",
             "requires": [
               "random",
               "same quadrat size",

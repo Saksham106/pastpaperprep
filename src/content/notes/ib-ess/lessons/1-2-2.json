@@ -61,16 +61,16 @@
   "before": [
     {
       "type": "check",
-      "id": "before-evaporation-flow",
-      "prompt": "Water evaporates from the surface of a lake into the air. Which kind of flow is this?",
-      "hint": "Ask whether the water only moves, or also changes state.",
+      "id": "before-pollen-flow",
+      "prompt": "Wind carries pollen from one field of oilseed rape to the next. Which kind of flow is this?",
+      "hint": "Ask whether the pollen only moves, or also changes.",
       "options": [
         {
-          "text": "transformation",
+          "text": "transfer",
           "correct": true
         },
         {
-          "text": "transfer",
+          "text": "transformation",
           "correct": false
         },
         {
@@ -78,16 +78,16 @@
           "correct": false
         }
       ],
-      "explain": "Liquid water becomes vapour, a change of state, so it is a transformation. A transfer only changes location. Revise it in {{lesson:1.2.1}}.",
+      "explain": "The pollen is the same substance in the same state afterwards, only somewhere else, so it is a transfer. A transformation changes state, chemical nature or energy form. Revise it in {{lesson:1.2.1}}.",
       "verify": {
         "kind": "choice",
-        "truth": "transformation"
+        "truth": "transfer"
       }
     },
     {
       "type": "check",
-      "id": "before-pond-open",
-      "prompt": "A pond gains rain and sunlight, and loses water vapour and heat. Insects fly in and out. What kind of system is it?",
+      "id": "before-barrel-open",
+      "prompt": "A rain barrel in a garden fills from a roof gutter and is emptied through a tap. The sun warms it by day and it cools at night. What kind of system is it?",
       "hint": "Is matter crossing the boundary, or only energy?",
       "options": [
         {
@@ -103,7 +103,7 @@
           "correct": false
         }
       ],
-      "explain": "Both energy and matter (water, insects) cross the pond's boundary, so it is open. A closed system exchanges energy only. Revise it in {{lesson:1.2.1}}.",
+      "explain": "Water (matter) and heat (energy) both cross the barrel's boundary, so it is open. A closed system exchanges energy only. Revise it in {{lesson:1.2.1}}.",
       "verify": {
         "kind": "choice",
         "truth": "open system"
@@ -300,65 +300,32 @@
           "text": "Positive feedback can drive a component down as well as up. In a very small population, members struggle to find mates, so fewer young are born and numbers fall further. In a large one, more adults give more young, and growth speeds up."
         },
         {
-          "type": "example",
-          "id": "ex-albedo-absorbed",
-          "question": "A square metre of Arctic sea ice with an albedo of 0.60 receives $250\\text{ W m}^{-2}$ of sunlight. The ice melts, leaving open water with an albedo of 0.06. Calculate the increase in the energy absorbed by this square metre.",
-          "steps": [
-            "The fraction absorbed is $1 - \\text{albedo}$. The ice absorbs $1 - 0.60 = 0.40$ of the sunlight: $250 \\times 0.40 = 100\\text{ W m}^{-2}$.",
-            "The open water absorbs $1 - 0.06 = 0.94$ of it: $250 \\times 0.94 = 235\\text{ W m}^{-2}$.",
-            "Subtract: $235 - 100 = 135\\text{ W m}^{-2}$. The water absorbs more than twice as much energy, which warms it and melts more ice: the positive feedback of Figure 3."
-          ],
-          "answer": "$\\text{increase} = 235 - 100 = 135\\text{ W m}^{-2}$",
-          "video": null,
-          "verify": {
-            "kind": "exact",
-            "truth": "250*(1-0.06)-250*(1-0.60)",
-            "unit": "W m-2"
-          }
-        },
-        {
           "type": "check",
-          "id": "check-albedo-snow",
-          "prompt": "A light meter over snow-covered sea ice records $420\\text{ W m}^{-2}$ of sunlight arriving and $357\\text{ W m}^{-2}$ reflected. Calculate the albedo of the surface as a percentage, to the nearest whole number.",
-          "hint": "Albedo compares the reflected radiation with the incoming radiation.",
-          "answer": {
-            "value": 85,
-            "tolerance": 0
-          },
-          "explain": "$357 \\div 420 \\times 100 = 85\\%$. Using the absorbed $63\\text{ W m}^{-2}$ instead gives $15\\%$, the share absorbed. Dividing $420$ by $357$ gives about $118\\%$, which is impossible for an albedo.",
-          "verify": {
-            "kind": "numeric",
-            "truth": "357/420*100",
-            "dp": 0
-          }
-        },
-        {
-          "type": "check",
-          "id": "check-which-loop-negative",
-          "prompt": "Which of these loops is negative feedback?",
-          "hint": "Follow each loop once round: is the first change reversed or made bigger?",
+          "id": "check-fishery-loop",
+          "prompt": "A student draws a feedback loop for an invented sea-cucumber fishery with three boxes: fish stock → market price → fishing effort → back to fish stock. As the stock falls, the animals become rarer and their price rises; a higher price sends more boats out. What type of loop is this, and why?",
+          "hint": "Give each arrow a sign, count the minus signs, then check by following a fall in the stock once round.",
           "options": [
             {
-              "text": "more crop pests attract more birds, which then cut pest numbers",
+              "text": "positive, as a fall in the stock leads to a further fall",
               "correct": true
             },
             {
-              "text": "a smaller wolf pack catches less prey, so fewer cubs survive and it shrinks",
+              "text": "negative, as two of its arrows are minus arrows",
               "correct": false
             },
             {
-              "text": "melting snow exposes dark rock, which warms and melts more snow",
+              "text": "negative, as the fish stock ends up smaller",
               "correct": false
             },
             {
-              "text": "a growing town attracts more jobs, which attract more people",
+              "text": "positive, as a higher price raises fishing effort",
               "correct": false
             }
           ],
-          "explain": "The birds reverse the rise in pests that attracted them. The wolf pack is the trap: its numbers fall, but each fall causes a further fall, so it is positive feedback, like the snow and the town.",
+          "explain": "Stock to price is minus (fewer animals, higher price), price to effort plus, and effort to stock minus. Two minus signs make the loop positive: a fall in the stock is amplified into a further fall. Negative would mean the fall is reversed, whether the result is good or bad, and one plus arrow on its own doesn't set the loop's type.",
           "verify": {
             "kind": "choice",
-            "truth": "more crop pests attract more birds, which then cut pest numbers"
+            "truth": "positive, as a fall in the stock leads to a further fall"
           }
         },
         {
@@ -459,7 +426,7 @@
         },
         {
           "type": "text",
-          "text": "A trophic cascade is another emergent property: a change at the top of a food chain ripples down through each trophic level below. After wolves were reintroduced to Yellowstone National Park in 1995 and 1996, elk browsed less heavily in some valleys, and willows along some streams grew back. How large this effect was is still debated."
+          "text": "A trophic cascade is another emergent property: a change in the population at the top of a food chain spreads, level by level, to populations it never feeds on. No single population shows that pattern on its own."
         },
         {
           "type": "text",
@@ -648,7 +615,19 @@
       "blocks": [
         {
           "type": "text",
-          "text": "Section B (c) and the closing Paper 1 question ask you to weigh ideas like these, such as whether large storages make a system resilient."
+          "text": "Section B (c) has asked about feedback and the stability of plant communities that people have damaged (May 2021). Weigh a related question: does size alone make a system resilient?"
+        },
+        {
+          "type": "text",
+          "text": "For. A large storage absorbs a disturbance before the system's state changes, so the system keeps functioning while it recovers."
+        },
+        {
+          "type": "text",
+          "text": "Against. A store only helps while the disturbance is smaller than it. Its slow response also brings time lags that can hide damage until a tipping point is close, and slow recovery afterwards."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the size and length of the disturbance compared with the storage, and on the time frame being judged."
         },
         {
           "type": "text",
@@ -659,26 +638,27 @@
           "id": "ex-model-storages",
           "question": "To what extent do large storages make a system resilient? [9]",
           "steps": [
-            "Plan: define resilience and storage; claim: large storages buffer disturbance (ocean heat); counterclaim: time lags slow recovery, and storage cannot replace diversity (Amazon); conclusion: yes in the short term for small disturbances, less over decades."
+            "Plan. Definitions: resilience, storage, time lag. Claim: large storages absorb a disturbance (ocean heat uptake, 1971–2010). Counterclaim: a storage only buffers a disturbance smaller than itself (Cape Town, 2015–2018). Judgement: to a large extent for short, small disturbances, because it depends on the size and length of the disturbance compared with the storage.",
+            "Claim (with example). Large storages raise resilience by absorbing a disturbance before the system's state changes. The ocean took up more than 90% of the energy added to the climate system between 1971 and 2010 (IPCC, 2013), so the air warmed far less than it otherwise would have.",
+            "Counterclaim (with example). A storage only buffers a disturbance smaller than itself. Cape Town's dams carry the city through its dry summers, but after rain fell short from 2015 they held only 14–29% of capacity between mid-2017 and mid-2018. Facing \"Day Zero\", when taps would be shut off, the city cut use to 50 litres per person per day from 1 February 2018 until winter rains refilled the dams. Adapting, not storage, saved it."
           ],
-          "answer": "Definitions and context. Resilience is a system's capacity to resist damage and to recover from, or adapt to, disturbance. A storage is a stock of matter or energy, such as carbon in trees. Large storages buffer change, but they also cause time lags: delays before the system responds to a change.\n\nClaim (with example). Large storages raise resilience by absorbing a disturbance before the system's state changes. The ocean is the clearest case: it took up more than 90% of the energy added to the climate system between 1971 and 2010 (IPCC, 2013). Because of this, the air warmed far less than it would have otherwise. In the same way, a lake survives a heatwave that dries up a puddle, and a forest's seed bank and soil nutrients let it regrow after a storm.\n\nCounterclaim (with example). A large storage resists change in both directions, so it also delays recovery. The heat already stored in the ocean will keep warming it and raising sea level for centuries, even if emissions stop. Size also cannot replace diversity. The Amazon rainforest stores a vast amount of carbon in its biomass, yet Lovejoy and Nobre (2018) suggested that losing 20–25% of the forest could tip parts of it into savanna, as the forest's own recycling of rainfall would weaken.\n\nConclusion (judgement). Large storages make a system more resistant to small, short disturbances, so they raise resilience to a large extent in the short term. Over decades they matter less than diversity, and their time lags can hide a system's approach to a tipping point. A technocentrist may see that lag as time to find a fix; an ecocentrist sees damage building unseen. How far storages help depends on the size and speed of the disturbance compared with the storage, and on the time frame being judged.",
+          "answer": "Conclusion (judgement). Large storages make a system resilient to a large extent, but only against disturbances that are small or short compared with the storage. A long drought or decades of warming can exhaust a store, and its time lag can hide the approach to a tipping point. So it depends on the size and length of the disturbance compared with the storage, and on the time frame.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "definitions; claim: large storages buffer (ocean took >90% of added energy 1971-2010); counterclaim: time lags delay recovery, storage cannot replace diversity (Amazon 20-25%); judgement: large extent short term, depends on size and speed of disturbance",
+            "truth": "judgement: to a large extent, but only for disturbances small or short compared with the storage; depends on the size and length of the disturbance compared with the storage, and the time frame",
             "requires": [
-              "Definitions and context",
-              "Claim",
-              "Counterclaim",
               "Conclusion",
-              "90%",
-              "time lags",
-              "diversity",
+              "large extent",
+              [
+                "small or short",
+                "compared with the storage"
+              ],
               "depends on"
             ],
             "forbids": [
-              "negative feedback is bad",
-              "resilience means no change"
+              "resilience means no change",
+              "negative feedback is bad"
             ]
           }
         },
@@ -688,56 +668,27 @@
         },
         {
           "type": "check",
-          "id": "check-aquifer-counterclaim",
-          "prompt": "A student evaluates the claim \"The large aquifer under the invented town of Orrin makes its water supply resilient.\" $\\begin{array}{c|l} \\text{statement} & \\text{evidence} \\\\ \\hline \\text{P} & \\text{The aquifer holds about 40 years of the town's water use.} \\\\ \\text{Q} & \\text{The water table falls 1 m a year, and refilling takes centuries.} \\\\ \\text{R} & \\text{In a recent drought, wells kept running while the river dried up.} \\\\ \\text{S} & \\text{The aquifer is a layer of sandstone about 30 m below the town.} \\end{array}$ Which statement is a counterclaim?",
-          "hint": "A counterclaim is evidence that argues against the claim.",
+          "id": "check-second-source",
+          "prompt": "The invented town of Bramwick draws all its water from one large aquifer holding about 40 years of its use. Planners want the supply to stay resilient if a chemical spill ever pollutes the aquifer. Which change would do most to achieve this?",
+          "hint": "Test each change against the disturbance the question names.",
           "options": [
             {
-              "text": "statement Q",
+              "text": "adding a river intake as a second source",
               "correct": true
             },
             {
-              "text": "statement P",
+              "text": "drilling more wells into the aquifer",
               "correct": false
             },
             {
-              "text": "statement R",
-              "correct": false
-            },
-            {
-              "text": "statement S",
+              "text": "pumping less so the water table stays high",
               "correct": false
             }
           ],
-          "explain": "Q shows the store slowly running down, with a time lag before the loss becomes a crisis, so it argues against the claim. P and R support the claim. S only says where the aquifer is, so it argues neither way.",
+          "explain": "A spill pollutes the whole store at once, however large it is, so more wells or a higher water table still leave the town without clean water. A second, separate source adds diversity: if one fails, the other keeps supplying. Pumping less guards against slow depletion, a different disturbance.",
           "verify": {
             "kind": "choice",
-            "truth": "statement Q"
-          }
-        },
-        {
-          "type": "check",
-          "id": "check-aquifer-evs",
-          "prompt": "An Orrin councillor says: \"Pump what we need now. By the time the aquifer runs low, desalination will be cheap enough to replace it.\" Which environmental value system does this view show most clearly?",
-          "hint": "What does the speaker trust to solve the problem later?",
-          "options": [
-            {
-              "text": "technocentric",
-              "correct": true
-            },
-            {
-              "text": "ecocentric",
-              "correct": false
-            },
-            {
-              "text": "anthropocentric",
-              "correct": false
-            }
-          ],
-          "explain": "The councillor trusts future technology to replace a shrinking natural storage, which is technocentric. An anthropocentric view would also centre on people's needs, but would manage the aquifer now, with rules and quotas. An ecocentric view would protect the aquifer for its own sake.",
-          "verify": {
-            "kind": "choice",
-            "truth": "technocentric"
+            "truth": "adding a river intake as a second source"
           }
         }
       ]
@@ -750,7 +701,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Negative feedback: the output reverses a change, so it stabilises the system. Positive feedback: the output amplifies a change, upwards or downwards, so it destabilises the system and drives it towards a tipping point."
+          "text": "Negative feedback: the output damps or reverses a change, so it stabilises the system. Positive feedback: the output amplifies a change, upwards or downwards, so it destabilises the system and drives it towards a tipping point."
         },
         {
           "type": "fact",
@@ -791,5 +742,5 @@
     "To \"draw\" a feedback loop, use a box for each component and an arrow for each effect, with + or − on every arrow, and label the loop's type.",
     "To \"describe\" data with a tipping point, quote values before and after the sudden change and the interval where it happens. Contrast the abrupt change with the steady change in the driver."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 29
 }

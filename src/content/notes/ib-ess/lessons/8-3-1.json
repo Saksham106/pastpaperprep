@@ -150,12 +150,12 @@
         {
           "type": "definition",
           "term": "secondary pollutant",
-          "statement": "A pollutant formed in the atmosphere when primary pollutants react with each other or with substances such as oxygen, water or sunlight.",
+          "statement": "A pollutant formed in the atmosphere when primary pollutants react with each other or with normal parts of the air, such as oxygen and water vapour, often driven by sunlight.",
           "plain": "Made in the air from other pollutants."
         },
         {
           "type": "text",
-          "text": "Primary: PM2.5, PM10, carbon monoxide, $\\ce{SO2}$ and NOx (the guide counts PM as primary, though some fine particles also form in the air). Secondary: [[tropospheric-ozone|tropospheric ozone]] (ground-level ozone, made from NOx in sunlight), nitric acid and sulfuric acid. Most urban pollutants trace back to burning fossil fuels: directly for the primary ones, indirectly for the secondary ones made from them."
+          "text": "Primary: PM2.5, PM10, carbon monoxide, $\\ce{SO2}$ and NOx (the guide counts PM as primary, though some fine particles also form in the air). Secondary: [[tropospheric-ozone|tropospheric ozone]] (ground-level ozone, made in sunlight from NOx and other exhaust gases), nitric acid and sulfuric acid. Most urban pollutants trace back to burning fossil fuels: directly for the primary ones, indirectly for the secondary ones made from them."
         },
         {
           "type": "text",
@@ -282,11 +282,11 @@
         {
           "type": "check",
           "id": "check-lichen-confound",
-          "prompt": "A student tests whether lichen diversity rises with distance from a motorway: $\\begin{array}{lccccc} \\text{Site} & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{E} \\\\ \\hline \\text{Distance (m)} & 20 & 80 & 150 & 300 & 500 \\\\ \\text{Tree species} & \\text{beech} & \\text{beech} & \\text{oak} & \\text{oak} & \\text{oak} \\\\ \\text{Trees sampled} & 12 & 12 & 12 & 12 & 12 \\\\ \\text{Mean lichen species per tree} & 1.4 & 1.9 & 4.6 & 5.1 & 5.5 \\\\ \\text{NO}_2\\ (\\mu\\text{g m}^{-3}) & 42 & 31 & 25 & 19 & 15 \\end{array}$ What is the main weakness in concluding that nitrogen dioxide limits the lichens here?",
+          "prompt": "A student tests whether lichen diversity rises with distance from a motorway, sampling oak trees only: $\\begin{array}{lccccc} \\text{Site} & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{E} \\\\ \\hline \\text{Distance (m)} & 20 & 80 & 150 & 300 & 500 \\\\ \\text{Setting} & \\text{open verge} & \\text{open verge} & \\text{damp wood} & \\text{damp wood} & \\text{damp wood} \\\\ \\text{Trees sampled} & 12 & 12 & 12 & 12 & 12 \\\\ \\text{Mean lichen species per tree} & 1.4 & 1.9 & 4.6 & 5.1 & 5.5 \\\\ \\text{NO}_2\\ (\\mu\\text{g m}^{-3}) & 42 & 31 & 25 & 19 & 15 \\end{array}$ What is the main weakness in concluding that nitrogen dioxide limits the lichens here?",
           "hint": "Check every row for something other than distance that is not held constant.",
           "options": [
             {
-              "text": "the tree species changes between sites",
+              "text": "the sites change from open verge to damp woodland",
               "correct": true
             },
             {
@@ -302,10 +302,10 @@
               "correct": false
             }
           ],
-          "explain": "The biggest jump in lichens (1.9 to 4.6 species) comes exactly where beech gives way to oak, and bark type also affects lichens, so tree species is an uncontrolled variable. Twelve trees per site is a fair sample, and nitrogen dioxide was measured at every site.",
+          "explain": "Lichens jump from 1.9 to 4.6 species exactly where open verge gives way to damp woodland, and lichens drink straight from the air, so shade and damp could raise diversity alone. Twelve trees per site is a fair sample, and nitrogen dioxide was measured everywhere.",
           "verify": {
             "kind": "choice",
-            "truth": "the tree species changes between sites"
+            "truth": "the sites change from open verge to damp woodland"
           }
         }
       ]
@@ -619,7 +619,7 @@
           "type": "check",
           "id": "check-school-hedge",
           "prompt": "A head teacher claims: \"A thick hedge along the fence between the playground and the main road will make the air safe for the children.\" Which statement is a counterclaim?",
-          "hint": "Ask which statement points to pollution the hedge would leave in the air.",
+          "hint": "Decide whether each statement makes the head teacher's claim more or less likely to hold.",
           "options": [
             {
               "text": "the leaves absorb little of the NOx",
@@ -649,8 +649,8 @@
           "id": "ex-model-downwind",
           "question": "To what extent do strategies that clean a city's air also protect ecosystems downwind? [9]",
           "steps": [
-            "Plan. Definitions: acid deposition, primary pollutant, three levels of pollution management. Claim: cutting emissions at source protects both (1985 sulfur protocol, 30% cut). Counterclaim: tall chimneys cleaned British cities but sent sulfur dioxide to Scandinavia. Judgement: only when total emissions fall, because it depends on whether a strategy removes pollution or moves it.",
-            "Claim (with example). Strategies that alter activity or control release cut the total mass of sulfur dioxide and NOx emitted. Less is then left to form sulfuric and nitric acid downwind, so city lungs and distant lakes both gain. Countries made this policy: under a 1979 UN convention on cross-border air pollution, a 1985 protocol committed its signatories to a 30% cut in sulfur emissions.",
+            "Plan. Definitions: acid deposition, primary pollutant, three levels of pollution management. Claim: cutting emissions at source protects both (Black Triangle, after 1989). Counterclaim: tall chimneys cleaned British cities but sent sulfur dioxide to Scandinavia. Judgement: only when total emissions fall, because it depends on whether a strategy removes pollution or moves it.",
+            "Claim (with example). Strategies that alter activity or control release cut the total sulfur dioxide and NOx emitted, so less acid forms downwind. In the Black Triangle (Germany, Poland and the Czech Republic), lignite-burning industry had largely destroyed the Jizera Mountains' forests with acid rain. After 1989 the three countries cut emissions, signing a joint declaration in June 1991, and both residents' health and the forests improved.",
             "Counterclaim (with example). Some city strategies only move pollution. After London's Great Smog of 5–9 December 1952, linked to about 4,000 deaths, Britain lowered ground-level sulfur dioxide mainly with tall chimneys. Urban air improved even while emissions rose, but the gas fell as acid deposition in Scandinavia, where Swedish rivers acidified and Norway recorded falling trout and salmon stocks. Sweden made this its case study at the 1972 UN conference in Stockholm."
           ],
           "answer": "Conclusion (judgement). City clean-up protects downwind ecosystems only to the extent that it lowers total emissions: fuel switching, scrubbers and less traffic help both, while dispersal helps the city at the ecosystems' expense. So it depends on whether a strategy removes pollution or moves it, and on cooperation across borders, because the lakes that suffer are often not in the country that emits.",
@@ -679,7 +679,7 @@
         },
         {
           "type": "text",
-          "text": "This answer meets the top markband: knowledge and understanding, correct terminology, specific dated examples, a balanced claim and counterclaim, and a supported conclusion."
+          "text": "Markbands met: knowledge, terminology, dated examples, balanced claim and counterclaim, supported conclusion."
         }
       ]
     },
@@ -709,7 +709,7 @@
           "type": "fact",
           "tag": "learn",
           "cheatSheet": true,
-          "text": "Acid deposition: leaches soil nutrients and frees toxic aluminium; strips leaf cuticles; aluminium clogs fish gills; weakens shells and exoskeletons; corrodes limestone, marble, steel and paint; its sulfate and nitrate PM2.5 inflames lungs."
+          "text": "Acid deposition: leaches soil nutrients and frees toxic aluminium; strips leaf cuticles; aluminium clogs fish gills; weakens shells and exoskeletons; corrodes limestone, marble, steel and paint; sulfate and nitrate particles formed in the air add to PM2.5, which inflames lungs."
         },
         {
           "type": "fact",

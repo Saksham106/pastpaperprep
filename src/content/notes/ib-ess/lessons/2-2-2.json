@@ -151,7 +151,7 @@
         },
         {
           "type": "text",
-          "text": "[[consumer|Consumers]] usually lose a far bigger share of their GP to respiration than [[producer|producers]] do. Animals move to find food and escape predators, and birds and mammals keep their bodies warm. All of this needs energy released by respiration, and that energy ends up as heat."
+          "text": "[[consumer|Consumers]] usually lose a far bigger share of their GP to respiration than [[producer|producers]] do: animals move to find food and escape predators, and birds and mammals keep warm, all using energy that respiration releases and that ends up as heat."
         },
         {
           "type": "example",
@@ -354,36 +354,6 @@
             "truth": "1560/0.06",
             "dp": 0
           }
-        },
-        {
-          "type": "check",
-          "id": "check-desert-efficiency",
-          "prompt": "Data from an invented desert scrub, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lc} \\text{Trophic level} & \\text{Energy flowing in} \\\\ \\hline \\text{creosote bushes} & 7200 \\\\ \\text{grasshoppers} & 540 \\\\ \\text{lizards} & 46 \\end{array}$ What is the efficiency of transfer from grasshoppers to lizards, to 1 decimal place?",
-          "hint": "Find the two levels the question names, then use the efficiency formula.",
-          "options": [
-            {
-              "text": "$\\approx 8.5\\%$",
-              "correct": true
-            },
-            {
-              "text": "$\\approx 1173.9\\%$",
-              "correct": false
-            },
-            {
-              "text": "$\\approx 0.6\\%$",
-              "correct": false
-            },
-            {
-              "text": "$\\approx 7.5\\%$",
-              "correct": false
-            }
-          ],
-          "explain": "$\\frac{46}{540} \\times 100 \\approx 8.5\\%$. $1173.9\\%$ divides the wrong way round, and no level can get more than the one below. $7.5\\%$ is the bush-to-grasshopper step; $0.6\\%$ compares lizards with the bushes.",
-          "verify": {
-            "kind": "rounded",
-            "truth": "46/540*100",
-            "dp": 1
-          }
         }
       ]
     },
@@ -397,7 +367,7 @@
         },
         {
           "type": "text",
-          "text": "Each arrow points from the eaten to the eater: the direction of energy flow and biomass transfer. Many animals feed at more than one trophic level, so one species can have several levels."
+          "text": "Each arrow points from the eaten to the eater: the direction of energy flow and biomass transfer."
         },
         {
           "type": "example",
@@ -406,7 +376,6 @@
           "steps": [
             "Put the producers, hawthorn and nettles, on the bottom row.",
             "Draw one arrow for each feeding link, from the food to the feeder.",
-            "Place each animal above everything it eats.",
             "Wood mice eating berries are primary consumers; eating caterpillars, which eat plants, they are secondary consumers."
           ],
           "answer": "The web is drawn below, with every arrow pointing from the food to the feeder. Hawthorn and nettles are the producers at the first trophic level. Wood mice feed at the second and third trophic levels: on berries as primary consumers and on caterpillars as secondary consumers.",
@@ -434,7 +403,7 @@
           "type": "figure",
           "id": "2-2-2-hedgerow-web",
           "alt": "Food web for an invented hedgerow, built from field notes, with arrows pointing from the eaten to the eater. Producers: hawthorn and nettles. Aphids feed on hawthorn; caterpillars feed on hawthorn and nettles; bank voles feed on hawthorn. Ladybirds eat aphids. Wood mice eat hawthorn and caterpillars. Blue tits eat aphids, caterpillars and ladybirds. Weasels eat bank voles and wood mice. Sparrowhawks eat blue tits.",
-          "caption": "Arrows point from the eaten to the eater: the direction of energy flow."
+          "caption": "Producers are green and consumers blue. Arrows point from the eaten to the eater: the direction of energy flow."
         },
         {
           "type": "check",
@@ -516,7 +485,7 @@
         },
         {
           "type": "text",
-          "text": "For energy, burn a small dried sample in a calorimeter, find the energy released per gram, and multiply by the total dry biomass. Both methods destroy samples, and one quadrat may not represent the area, so take several."
+          "text": "For energy, burn a small dried sample in a calorimeter, find the energy released per gram, and multiply by the total dry biomass. Both methods destroy samples; take several quadrats, as one may not represent the area."
         },
         {
           "type": "check",
@@ -611,7 +580,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "In the 1950s, people around Minamata Bay, Japan, were poisoned by methylmercury that a chemical factory released in its wastewater. It built up in the fish and shellfish they ate. Japan officially identified Minamata disease in 1956."
+          "text": "In the 1950s, people around Minamata Bay, Japan, were poisoned by methylmercury from a chemical factory's wastewater, which built up in the fish and shellfish they ate."
         },
         {
           "type": "text",
@@ -631,7 +600,7 @@
         },
         {
           "type": "text",
-          "text": "[[biomagnification|Biomagnification]] follows from energy loss. Over its life a predator eats many times its own mass of prey. Most of that biomass is respired away but the pollutant is kept, so top predators get the highest doses: DDT thinned the eggshells of birds of prey such as peregrine falcons."
+          "text": "[[biomagnification|Biomagnification]] follows from energy loss. Over its life a predator eats many times its own mass of prey. Most of that biomass is respired away but the pollutant is kept, so top predators get the highest doses."
         },
         {
           "type": "example",
@@ -702,27 +671,27 @@
         },
         {
           "type": "check",
-          "id": "check-mussel-microplastics",
-          "prompt": "Along an invented coast, the PCB concentration in seawater is the same everywhere, but mussels contain the most PCB where microplastic counts are highest. Which explanation fits best?",
-          "hint": "Think about what the plastic carries and how mussels feed.",
+          "id": "check-harbour-microplastics",
+          "prompt": "Two invented harbours have the same number of microplastic particles per litre of water. The seawater in harbour P, near a factory outlet, has ten times the PCB concentration of harbour Q. Mussels filter-feed in both. Where would the mussels most likely carry more PCB?",
+          "hint": "Compare what differs between the two harbours with what stays the same.",
           "options": [
             {
-              "text": "PCBs collect on the plastic surfaces, and the mussels filter out and swallow the particles",
+              "text": "harbour P, as its plastic picks up PCB from water ten times richer in it",
               "correct": true
             },
             {
-              "text": "the plastic is made of PCBs, which it releases as it breaks down in the water",
+              "text": "both harbours equally, as each holds the same number of particles",
               "correct": false
             },
             {
-              "text": "mussels near the plastic feed at a higher trophic level, so biomagnification is greater",
+              "text": "no difference, as the mussels feed at one trophic level in both",
               "correct": false
             }
           ],
-          "explain": "Pollutants from the water collect on microplastics at high concentration, and filter feeders take them in with the particles. Mussels are filter feeders wherever they live, so their trophic level does not change.",
+          "explain": "PCBs stick to microplastics from the water around them, so particles in PCB-rich water carry more PCB into the mussels that swallow them. The particle count alone does not set the dose, and the mussels' trophic level is the same in both harbours, so it cannot explain a difference.",
           "verify": {
             "kind": "choice",
-            "truth": "PCBs collect on the plastic surfaces, and the mussels filter out and swallow the particles"
+            "truth": "harbour P, as its plastic picks up PCB from water ten times richer in it"
           }
         }
       ]
@@ -741,35 +710,35 @@
         },
         {
           "type": "text",
-          "text": "Values shape the response. A technocentric view trusts technology: cleaner fuels, high-yield crops, clean-up methods. An ecocentric view puts ecosystems first: protect forests, stop persistent pollutants, consume less. An anthropocentric view manages nature for people through laws, permits and sustainable harvests. Most people mix these views."
+          "text": "Values shape the response. Technocentric: cleaner fuels, high-yield crops and clean-up technology. Ecocentric: protect forests, stop persistent pollutants at source, consume less. Anthropocentric: manage nature for people through laws, permits and sustainable harvests. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-ban-enough",
+          "question": "To what extent is banning a persistent pollutant enough to protect top consumers from biomagnification? [9]",
+          "steps": [
+            "Plan. Definitions: persistent pollutant, biomagnification. Claim: a ban stops new inputs, so top consumers recover (DDT and birds of prey, USA). Counterclaim: pollutant already stored keeps passing up food chains (Hudson River PCBs, USA). Judgement: necessary, but enough only where little is stored, because it depends on the size of the store and the ban's reach.",
+            "Claim (with example). A ban cuts off new releases of a persistent pollutant, so less biomagnifies to the top of food chains. DDT thinned the eggshells of peregrine falcons and bald eagles in the USA. After the USA cancelled most uses of DDT in 1972, eggshells thickened. With legal protection and captive breeding, the peregrine left the US endangered species list in 1999 and the bald eagle in 2007.",
+            "Counterclaim (with example). A ban does not remove what is already stored. Two factories discharged about 1.3 million pounds of PCBs into New York's Hudson River in the 30 years before the USA banned PCB production in 1977. The PCBs stayed in the river's sediments and kept passing into fish, so New York has restricted eating Hudson fish since 1976. Contaminated sediment was dredged out only from 2009 to 2015, more than 30 years after the ban."
+          ],
+          "answer": "Conclusion (judgement). A ban is necessary, because without it the pollutant keeps entering food chains. It is enough only to a limited extent: recovery depends on how much of the pollutant is already stored in sediments and food webs, and on whether the ban covers the consumers' whole range. Where large stores remain, clean-up and long-term monitoring are needed too.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ban necessary as it stops new inputs; enough only to a limited extent; depends on how much is already stored and whether the ban covers the whole range",
+            "requires": [
+              "Conclusion",
+              "necessary",
+              "limited extent",
+              "depends on",
+              "already stored",
+              "whole range"
+            ]
+          }
         },
         {
           "type": "text",
-          "text": "Model question: To what extent is banning a persistent pollutant enough to protect top predators from biomagnification? [9]"
-        },
-        {
-          "type": "text",
-          "text": "Plan. Context and terms; claim: a ban stops new inputs (DDT and birds of prey in the USA); counterclaim: pollutant already stored keeps feeding the chain (Minamata Bay); judgement: necessary, but enough only when little is stored."
-        },
-        {
-          "type": "text",
-          "text": "Definitions and context. A persistent pollutant is not broken down by living things, so it stays in ecosystems and in fatty tissue for years. Biomagnification raises its concentration at each trophic level, so top predators such as birds of prey carry the highest doses. A ban stops new releases. Whether that is enough depends on how much of the pollutant is already stored in the system."
-        },
-        {
-          "type": "text",
-          "text": "Claim (with example). A ban can be enough when it cuts off the main input. DDT used on farms and forests in the USA thinned the eggshells of birds of prey, and peregrine falcon and bald eagle numbers fell steeply. In 1972 the USA cancelled most uses of DDT. With little new DDT entering food chains, eggshells thickened. Helped by legal protection and captive breeding, both birds recovered: the peregrine falcon was removed from the US endangered species list in 1999 and the bald eagle in 2007."
-        },
-        {
-          "type": "text",
-          "text": "Counterclaim (with example). A ban does not remove what is already stored. At Minamata, Japan, the factory stopped the process that released methylmercury in 1968, but the bay's sediments still held mercury. A net across the bay from 1974 kept contaminated fish in, sludge was dredged from 1977 to 1990, and the bay was declared safe only in 1997, nearly 30 years after the releases ended. Bans are also not global: the Stockholm Convention still allows DDT for malaria control."
-        },
-        {
-          "type": "text",
-          "text": "Conclusion (judgement). A ban is necessary, because without it the pollutant keeps entering food chains. It is enough on its own only when little of the pollutant is stored in soils or sediments and the ban covers the predators' whole range. Where a large store remains, as at Minamata, clean-up such as dredging is needed too, and recovery takes decades. A technocentric view would back clean-up technology; an ecocentric view would argue that persistent pollutants should never be released at all."
-        },
-        {
-          "type": "text",
-          "text": "Markbands: this meets knowledge and understanding (persistence, biomagnification), correct terminology, specific examples with dates, a balanced claim and counterclaim, and a conclusion that says what it depends on."
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, a balanced claim and counterclaim, and a supported conclusion."
         },
         {
           "type": "check",
@@ -860,9 +829,7 @@
   ],
   "mistakes": [
     "Drawing food-chain arrows from the eater to the eaten. Arrows show the direction of energy flow, so they point from the food to the feeder.",
-    "Writing that respiration produces energy, or that energy is recycled. Respiration releases energy, which is lost as heat; energy flows through an ecosystem while matter cycles.",
     "Giving productivity without its units. It is a rate, so give it per unit area per unit time, such as kJ m⁻² year⁻¹.",
-    "Saying exactly 10% passes to the next level. It is a rule of thumb: calculate the efficiency from the data, which often differ.",
     "Swapping bioaccumulation and biomagnification. Bioaccumulation happens over time within one organism or level; biomagnification happens up the food chain."
   ],
   "examTips": [
@@ -870,5 +837,5 @@
     "\"Distinguish\" bioaccumulation from biomagnification by defining both. The May 2026 Paper 2 mark scheme gave its one \"state the difference\" mark only when both were stated.",
     "\"Construct\" or \"draw\" a food chain or pyramid: the May 2026 Paper 1 mark schemes gave a mark for arrows pointing to the higher trophic level, and wanted pyramids with clear separate levels."
   ],
-  "readingMinutes": 31
+  "readingMinutes": 30
 }
