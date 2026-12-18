@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "4.5",
+  "slug": "correlational-studies-and-case-studies",
+  "title": "Correlational studies and case studies",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A [[correlational-study|correlational study]] measures two things as they already are and asks whether they rise and fall together; a [[case-study|case study]] looks at one person or group in depth, often for years. You'll learn what each can and can't show, why a correlation alone never shows a cause, and how to match a method to a research question.",
+  "goals": [
+    {
+      "text": "Describe a correlational study, and tell [[positive-and-negative-correlation|positive and negative correlation]] apart and direction from strength.",
+      "bullets": [
+        "4.5.1"
+      ]
+    },
+    {
+      "text": "Explain why correlation is not causation, using [[bidirectional-ambiguity|bidirectional ambiguity]] and the [[third-variable-problem|third-variable problem]].",
+      "bullets": [
+        "4.5.1"
+      ]
+    },
+    {
+      "text": "Describe a case study and how [[triangulation|triangulation]] and longitudinal data strengthen it.",
+      "bullets": [
+        "4.5.2"
+      ]
+    },
+    {
+      "text": "Tell apart longitudinal and [[cross-sectional-design|cross-sectional designs]], and [[prospective-and-retrospective-research|prospective and retrospective research]].",
+      "bullets": [
+        "4.5.2"
+      ]
+    },
+    {
+      "text": "Match a method to a research question, and evaluate correlational studies and case studies.",
+      "bullets": [
+        "4.5.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "correlation vs causation",
+    "third variable problem",
+    "bidirectional ambiguity",
+    "case study psychology",
+    "longitudinal vs cross-sectional",
+    "triangulation psychology"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-timer-dv",
+      "prompt": "Teenagers do a spelling quiz either with a countdown clock on screen or with no clock, then rate how stressed they feel from 1 to 10. What is the [[dependent-variable|dependent variable]]?",
+      "hint": "Find what the researcher measures, not what she changes.",
+      "options": [
+        {
+          "text": "the stress rating",
+          "correct": true
+        },
+        {
+          "text": "whether a clock is shown",
+          "correct": false
+        },
+        {
+          "text": "the number of quiz words",
+          "correct": false
+        },
+        {
+          "text": "the teenagers' ages",
+          "correct": false
+        }
+      ],
+      "explain": "The rating is measured: the DV. The clock is changed (the IV), the word count is held constant, and age is a participant variable. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the stress rating"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-water-groups",
+      "prompt": "Researcher A randomly allocates 60 students to drink water or nothing before a memory test. Researcher B compares students who usually drink water before tests with students who don't. Why can only A conclude that water caused a difference?",
+      "hint": "Ask how each researcher decided who drank water.",
+      "options": [
+        {
+          "text": "A used random allocation to form the groups",
+          "correct": true
+        },
+        {
+          "text": "A measured memory as the dependent variable",
+          "correct": false
+        },
+        {
+          "text": "A wrote a hypothesis before collecting data",
+          "correct": false
+        }
+      ],
+      "explain": "Chance formed A's groups, so other differences should balance out; B's water drinkers chose their habit and may differ in other ways. Both measured memory, and a prediction written first creates no cause. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "A used random allocation to form the groups"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "correlation",
+      "heading": "Correlational studies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A youth worker notices that the teenagers who volunteer the most hours also seem the most cheerful. Is volunteering making them happier?"
+        },
+        {
+          "type": "text",
+          "text": "A researcher can check without changing anyone's life. She measures, in say 300 teenagers, hours volunteered per month and a life-satisfaction score. Each is a co-variable: measured, not manipulated, to see whether it varies with another."
+        },
+        {
+          "type": "definition",
+          "term": "correlational study",
+          "statement": "A study that measures two or more co-variables as they naturally occur, without manipulating any of them, to find out whether and how strongly they are related.",
+          "plain": "Measure two things, then see whether they go up and down together."
+        },
+        {
+          "type": "text",
+          "text": "A correlational study is [[quantitative-research|quantitative research]]: each co-variable needs a number, from a questionnaire, test, records or a scan. Unlike a [[true-experiment|true experiment]], it manipulates no [[independent-variable|independent variable]] and measures no dependent variable."
+        },
+        {
+          "type": "text",
+          "text": "A correlational [[hypothesis|hypothesis]] predicts a relationship, not a difference: \"There will be a positive correlation between hours volunteered per month and life-satisfaction score.\""
+        },
+        {
+          "type": "definition",
+          "term": "positive and negative correlation",
+          "statement": "In a positive correlation, higher scores on one co-variable go with higher scores on the other; in a negative correlation, higher scores on one go with lower scores on the other.",
+          "plain": "Positive: up with up. Negative: up with down. Negative is a direction, not a weak result."
+        },
+        {
+          "type": "text",
+          "text": "Strength is separate from direction. A correlation coefficient runs from −1 to +1: the sign gives the direction, and the size, ignoring the sign, gives the strength. So −0.8 and +0.8 are equally strong; near 0 means no steady straight-line link."
+        },
+        {
+          "type": "text",
+          "text": "A test of [[statistical-significance|statistical significance]] asks whether a correlation this strong would rarely arise by chance if there were no real link. It says nothing about cause."
+        },
+        {
+          "type": "check",
+          "id": "check-work-table",
+          "prompt": "Five students give their hours of paid work per week and rate their satisfaction with their free time from 1 to 10. $\\begin{array}{lccccc} \\text{Work (hours)} & 0 & 4 & 10 & 12 & 16 \\\\ \\hline \\text{Rating} & 9 & 8 & 6 & 5 & 3 \\end{array}$ What does the table show?",
+          "hint": "Follow the work hours down the table and watch what the ratings do.",
+          "options": [
+            {
+              "text": "a negative correlation",
+              "correct": true
+            },
+            {
+              "text": "a positive correlation",
+              "correct": false
+            },
+            {
+              "text": "a weak correlation",
+              "correct": false
+            },
+            {
+              "text": "a causal effect of work",
+              "correct": false
+            }
+          ],
+          "explain": "As hours rise from 0 to 16, ratings fall from 9 to 3: a negative correlation, and a steady one, so not weak. Nothing was manipulated, so it can't show that work causes the drop.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a negative correlation"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-coefficient-strength",
+          "prompt": "Study 1 finds a correlation of −0.65 between daily commuting time and books read per year; Study 2 finds +0.30 between music practice and maths score. Which is correct?",
+          "hint": "Separate the sign of each number from its size.",
+          "options": [
+            {
+              "text": "Study 1 shows the stronger relationship",
+              "correct": true
+            },
+            {
+              "text": "Study 2 shows the stronger relationship",
+              "correct": false
+            },
+            {
+              "text": "Study 1 shows that commuting cuts reading",
+              "correct": false
+            },
+            {
+              "text": "Study 1 shows no relationship at all",
+              "correct": false
+            }
+          ],
+          "explain": "Ignoring the sign, 0.65 beats 0.30; the minus only gives the direction. Reading it as weak or as no link is the common slip, and neither study shows a cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Study 1 shows the stronger relationship"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Correlation is not causation. However strong, a correlation can't show that one co-variable causes the other: three readings fit the same data."
+        },
+        {
+          "type": "figure",
+          "id": "4-5-three-readings",
+          "alt": "Three panels show three readings of one correlation between volunteering and life satisfaction. Panel 1: an arrow from Volunteering to Life satisfaction. Panel 2: an arrow from Life satisfaction to Volunteering. Panel 3: a box reading Third variable, such as good health, with arrows to both, and no arrow between them.",
+          "caption": "One correlation, three readings. The data alone can't tell them apart."
+        },
+        {
+          "type": "definition",
+          "term": "bidirectional ambiguity",
+          "statement": "The uncertainty, in correlational data, about the direction of a link: the first variable may affect the second, the second may affect the first, or each may affect the other.",
+          "plain": "You can't tell which way the arrow points."
+        },
+        {
+          "type": "text",
+          "text": "Volunteering may lift mood, but satisfied teenagers may also have more energy to volunteer. Both predict the same correlation."
+        },
+        {
+          "type": "definition",
+          "term": "third-variable problem",
+          "statement": "The possibility that a correlation between two variables arises because a third variable, not measured or controlled, affects both, so neither need affect the other.",
+          "plain": "Something else is behind both."
+        },
+        {
+          "type": "text",
+          "text": "Good health could raise both volunteering and satisfaction. A third variable plays the part a [[confounding-variable|confounding variable]] plays in an experiment, but a correlational design has no control over it."
+        },
+        {
+          "type": "text",
+          "text": "Only a true experiment with random allocation rules out both, within its sample and conditions. So a correlation is \"linked to\", never \"causes\"."
+        },
+        {
+          "type": "text",
+          "text": "Study: Rahe, Mahan and Arthur (1970). Aim. To test whether recent life changes, such as moving house or a bereavement, are linked to later illness."
+        },
+        {
+          "type": "text",
+          "text": "Method. A correlational study of men on three US Navy cruisers. Before a tour of duty lasting several months, each man completed a questionnaire on his recent life events, each scored for the readjustment it demanded. The ships' medical records logged illnesses during the tour."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Higher life-change scores went with more illness: a positive correlation, but a weak one. Conclusion. Recent life change is linked to later illness, though it predicts little for any one person."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength (causality): events were scored before illness was recorded, so illness on the tour can't have produced the scores. Limitation (measurement): illness meant visits to medical staff, so men quicker to report problems could score higher on both measures."
+        },
+        {
+          "type": "check",
+          "id": "check-front-seats",
+          "prompt": "A survey of 400 students finds that those who sit nearer the front of the classroom tend to have higher grades. A teacher replies: \"Students who already do well may choose to sit at the front.\" Which problem is the teacher pointing out?",
+          "hint": "Compare the variables in the teacher's explanation with those in the original finding.",
+          "options": [
+            {
+              "text": "bidirectional ambiguity",
+              "correct": true
+            },
+            {
+              "text": "the third-variable problem",
+              "correct": false
+            },
+            {
+              "text": "a negative correlation",
+              "correct": false
+            },
+            {
+              "text": "attrition",
+              "correct": false
+            }
+          ],
+          "explain": "The teacher turns the arrow round: grades may lead to seat choice. A third variable would be something new, such as motivation, affecting both.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bidirectional ambiguity"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, Paper 3 sources can report correlations; reading them and concluding from the numbers is taught in the data lesson.",
+          "lesson": "9.4"
+        }
+      ]
+    },
+    {
+      "id": "case-studies",
+      "heading": "Case studies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Some cases can't be created and are too rare to sample: a man who could no longer form new memories of facts and events, or a girl who reached 13 with almost no language."
+        },
+        {
+          "type": "definition",
+          "term": "case study",
+          "statement": "An in-depth investigation of one individual, group, organization or event, usually over a long period and with several methods, to understand that case in detail.",
+          "plain": "One case, studied from every angle, often for years."
+        },
+        {
+          "type": "text",
+          "text": "A case study is defined by its focus, not its tools: inside it, researchers may use interviews, observation, tests, diaries, records and scans. The case can also be a group, such as a family, a class or a team."
+        },
+        {
+          "type": "definition",
+          "term": "triangulation",
+          "statement": "Using more than one method, data source, researcher or theory to study the same question, so that findings which agree are more credible and findings which disagree show where to look further.",
+          "plain": "Check one source against another."
+        },
+        {
+          "type": "text",
+          "text": "Case studies rely most on method triangulation. A person may describe themselves one way in an interview and act another way when observed. When methods agree, the finding is more credible ({{lesson:4.9}}); when they clash, the gap is worth exploring."
+        },
+        {
+          "type": "text",
+          "text": "Most case studies follow the case for months or years, recording change as it happens: a [[longitudinal-design|longitudinal design]] (next section)."
+        },
+        {
+          "type": "text",
+          "text": "HM, whose brain surgery left him unable to form new long-term memories of facts and events, was tested for more than five decades (Scoville and Milner, 1957; {{lesson:1.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Study: Curtiss (1977). Aim. To describe how Genie, a girl found at 13 after a childhood of extreme isolation and neglect, learned her first language, and whether language could still develop fully after early childhood."
+        },
+        {
+          "type": "text",
+          "text": "Method. A case study of one child over several years. The linguist Susan Curtiss and colleagues combined recordings of Genie's everyday speech, language and cognitive tests, and reports from carers and teachers: method triangulation with longitudinal data."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Her vocabulary grew quickly, but her grammar stayed very limited: sentences remained short and often ungrammatical. Conclusion. The findings are consistent with a sensitive period early in life for acquiring grammar, an idea that is still debated."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength (measurement): recordings, tests and carers' reports could be checked against each other, so a finding did not rest on one source. Limitation (causality): with one child, missing language input can't be separated from the effects of neglect, or from any difficulty she may have had from birth."
+        },
+        {
+          "type": "check",
+          "id": "check-grades-school",
+          "prompt": "A researcher spends a year at one primary school that has replaced grades with written comments. She interviews teachers, observes lessons and analyses pupils' work each term. What does combining these methods mainly add?",
+          "hint": "Test each option against what one school, followed for a year, can and can't show.",
+          "options": [
+            {
+              "text": "a check on whether different kinds of evidence agree",
+              "correct": true
+            },
+            {
+              "text": "results that generalize to every primary school",
+              "correct": false
+            },
+            {
+              "text": "proof that dropping grades changed the work",
+              "correct": false
+            },
+            {
+              "text": "a comparison of age groups at one point in time",
+              "correct": false
+            }
+          ],
+          "explain": "This is method triangulation: findings that agree across methods are more credible. One school can't stand for all, there is no comparison school to show a cause, and she follows one school, not several ages.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a check on whether different kinds of evidence agree"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-design-mixed-age",
+          "question": "Design practice (Paper 2 Section A skills, applied to a case study). A small rural school is about to teach all its pupils aged 7 to 11 in mixed-age classes. Outline a case study of how the change affects the pupils' friendships in the first year.",
+          "steps": [
+            "Name the case and why it was chosen, then the methods, timing, analysis and ethics, each linked to the aim."
+          ],
+          "answer": "The case is the whole school, about 40 pupils and three teachers, chosen because the change is happening there. Methods are triangulated: observation of break times with a checklist of who plays with whom, short semi-structured interviews with pupils (\"Who do you like to sit with, and why?\") and interviews with teachers. Each method is used before the change as a baseline, then at mid-year and at the end of the year, giving longitudinal data on the same pupils. Checklist counts and interview themes are compared to see whether they agree. Ethics: parents' consent and each pupil's agreement, pseudonyms, and the school left unnamed, since a small school is easy to identify.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "One school as the case; triangulated observation and interviews; baseline plus repeated waves (longitudinal); compare sources; consent, pseudonyms, school unnamed.",
+            "requires": [
+              [
+                "triangulated",
+                "triangulation"
+              ],
+              "baseline",
+              "longitudinal",
+              "observation",
+              "interviews",
+              "pseudonyms"
+            ],
+            "forbids": [
+              "random allocation",
+              "generalize to all schools"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "heading": "Longitudinal and cross-sectional; prospective and retrospective",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To learn how teenagers' trust in friends changes from 12 to 18, you could follow the same students for six years, or test groups aged 12, 15 and 18 this week."
+        },
+        {
+          "type": "definition",
+          "term": "longitudinal design",
+          "statement": "A design that measures the same participants repeatedly over a long period, so that change within each person can be tracked.",
+          "plain": "Same people, measured again and again."
+        },
+        {
+          "type": "definition",
+          "term": "cross-sectional design",
+          "statement": "A design that compares different groups, such as different age groups, at one point in time.",
+          "plain": "Different people, measured once, side by side."
+        },
+        {
+          "type": "text",
+          "text": "Cross-sectional studies are quick, but each age group grew up at a different time, so a gap may be a cohort effect rather than change with age. Longitudinal studies show real change and which change came first, but they are slow, and repeated testing can change how people answer."
+        },
+        {
+          "type": "definition",
+          "term": "attrition",
+          "statement": "The loss of participants from a study before it ends; it biases the results when those who leave differ from those who stay.",
+          "plain": "People drop out, and the ones left may not be typical."
+        },
+        {
+          "type": "text",
+          "text": "Attrition matters when leavers differ. If students with the shakiest friendships stop replying, those left look more trusting than the starting group. Researchers compare leavers with stayers on their first scores."
+        },
+        {
+          "type": "definition",
+          "term": "prospective and retrospective research",
+          "statement": "Prospective research measures people first and follows them forward to record later outcomes; retrospective research looks back at earlier events through participants' memories or existing records.",
+          "plain": "Prospective: measure now, wait and see. Retrospective: look back."
+        },
+        {
+          "type": "text",
+          "text": "Rahe, Mahan and Arthur's illness records were prospective, kept after life events were scored; the events questionnaire was retrospective, since the men recalled past months. Brown and Harris (1978) asked women to recall events before their depression began ({{lesson:4.3}}), so memory could distort it."
+        },
+        {
+          "type": "text",
+          "text": "The Dunedin study has followed about a thousand people born in one New Zealand city in the early 1970s into adulthood: prospective and longitudinal ({{lesson:1.7}}). Measuring co-variables repeatedly shows which changed first, easing bidirectional ambiguity, but not the third-variable problem."
+        },
+        {
+          "type": "check",
+          "id": "check-attrition-percent",
+          "prompt": "A longitudinal study of reading habits recruited 240 Grade 7 students. Two years later, at the third round of data collection, 186 were still taking part. What percentage of the original sample was lost to attrition? Give your answer to 1 decimal place.",
+          "hint": "Find how many left, then divide by the number who started.",
+          "explain": "240 − 186 = 54 left; 54 ÷ 240 × 100 = 22.5%. 186 ÷ 240 gives 77.5%, the share kept. 54 ÷ 186 uses the wrong base (about 29.0%).",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(240-186)/240*100",
+            "dp": 1
+          },
+          "answer": {
+            "value": 22.5,
+            "tolerance": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-music-recall",
+          "prompt": "To study whether childhood music lessons are linked to memory in middle age, researchers ask 300 adults aged 40 how many years of music lessons they had as children, then give them a memory test. What kind of research is this?",
+          "hint": "Ask when the information about the lessons was collected.",
+          "options": [
+            {
+              "text": "retrospective research",
+              "correct": true
+            },
+            {
+              "text": "prospective research",
+              "correct": false
+            },
+            {
+              "text": "a longitudinal design",
+              "correct": false
+            },
+            {
+              "text": "a case study",
+              "correct": false
+            }
+          ],
+          "explain": "The lessons are recalled decades later: retrospective, and recall may be wrong. Prospective research would record lessons in childhood. Each adult is measured once, so it isn't longitudinal, and 300 people are not one case.",
+          "verify": {
+            "kind": "choice",
+            "truth": "retrospective research"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cohort-app",
+          "prompt": "In 2026 a cross-sectional study finds that 70-year-olds score lower than 20-year-olds on a test of using a new banking app. Why might this not show that ageing reduces this skill?",
+          "hint": "Ask what else differs between the 70- and 20-year-olds besides their age today.",
+          "options": [
+            {
+              "text": "they grew up with different technology",
+              "correct": true
+            },
+            {
+              "text": "older participants dropped out during the study",
+              "correct": false
+            },
+            {
+              "text": "the follow-up period was too short",
+              "correct": false
+            }
+          ],
+          "explain": "Different people were tested once, so the gap may be a cohort effect: the 20-year-olds grew up with apps. Dropout and follow-up belong to longitudinal designs; nobody was followed here.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they grew up with different technology"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing and evaluating the method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Correlational studies, strength (responsibility): they can study what it would be wrong to manipulate, such as life events or illness, by measuring it as it is. Limitation (causality): the link may run either way or come from a third variable, so conclusions stop at \"linked to\"."
+        },
+        {
+          "type": "text",
+          "text": "Correlational studies, limitation (measurement): a correlation is only as good as each co-variable's measure, and self-reports of mood or life events can be distorted. A coefficient can also miss a curved relationship: an inverted U, where middle scores go with the highest scores on the other variable, can give a value near 0."
+        },
+        {
+          "type": "text",
+          "text": "Case studies, strength (perspective): rich data from several methods show the person's own experience and detail that averages hide, and one clear case can challenge a theory claimed to hold for everyone. Strength (change): longitudinal data show how a case develops, as Genie's language did."
+        },
+        {
+          "type": "text",
+          "text": "Case studies, limitation (bias): cases are chosen because they are unusual, so findings may not generalize, and a researcher close to a case for years may see what they expect; triangulation and a second researcher help. Limitation (causality): with no control condition, a case suggests causes but can't test them."
+        },
+        {
+          "type": "text",
+          "text": "Ethics (responsibility). Rare cases are easy to identify even under a pseudonym. Questions were later raised about whether research came before Genie's welfare, as some scientists studying her also had roles in her care."
+        },
+        {
+          "type": "text",
+          "text": "Matching the [[research-method|research method]] to the research question:"
+        },
+        {
+          "type": "text",
+          "text": "1. Does X cause Y, and can X be manipulated safely? A true experiment with random allocation."
+        },
+        {
+          "type": "text",
+          "text": "2. Is X linked to Y when X can't or mustn't be manipulated (age, income, life events)? A correlational study, or a quasi-experiment if the groups already exist."
+        },
+        {
+          "type": "text",
+          "text": "3. How does something change over time? A longitudinal design, or cross-sectional when time is short and cohort effects are unlikely."
+        },
+        {
+          "type": "text",
+          "text": "4. What do people think or feel, and why? An interview, or a survey for many people at once. What do people actually do in a real setting? An observation."
+        },
+        {
+          "type": "text",
+          "text": "5. What happens in one rare or unusual case? A case study, triangulating several methods."
+        },
+        {
+          "type": "example",
+          "id": "ex-match-methods",
+          "question": "Suggest the most suitable method for each research question, with one reason. (a) Are the hours adolescents spend caring for a younger sibling linked to their stress? (b) How did one village cope in the year after a flood destroyed its school? (c) Does a five-minute mindfulness recording before a test reduce test anxiety more than five minutes of quiet reading?",
+          "steps": [
+            "For each question ask: can the key variable be ethically manipulated, and is the question about a link, a cause or one unusual case?"
+          ],
+          "answer": "(a) Sibling care suits a correlational study: hours of care can't be assigned, so measure hours of care and stress as co-variables, and conclude only that they are linked. (b) The flood suits a case study of the village as one group: the event is unique, so researchers can triangulate interviews, observation and community records over the year to understand how people coped. (c) The mindfulness question suits a true experiment: the recording can be manipulated safely, so students can be randomly allocated to mindfulness or reading and their anxiety ratings compared, which allows a causal conclusion.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Sibling care: correlational (can't manipulate care). Flood: case study of one group (unique event, triangulation). Mindfulness: true experiment with random allocation (safe to manipulate, tests cause).",
+            "requires": [
+              "sibling care suits a correlational study",
+              "flood suits a case study",
+              "mindfulness question suits a true experiment",
+              [
+                "randomly allocated",
+                "random allocation"
+              ],
+              [
+                "can't be assigned",
+                "cannot be assigned"
+              ],
+              [
+                "triangulate",
+                "triangulation"
+              ]
+            ],
+            "forbids": [
+              "care causes",
+              "sibling care suits a true experiment",
+              "flood suits a correlational study"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anxiety-absence",
+          "prompt": "A team asks whether anxiety leads teenagers to miss school, or missing school leads to anxiety. They must not change anyone's attendance. Which design best answers their question?",
+          "hint": "Ask what kind of data could show which of the two changed first.",
+          "options": [
+            {
+              "text": "measure anxiety and absence in the same students every term for three years",
+              "correct": true
+            },
+            {
+              "text": "survey anxiety and absence once in a very large national sample",
+              "correct": false
+            },
+            {
+              "text": "compare anxiety and absence in 12- and 16-year-olds this term",
+              "correct": false
+            },
+            {
+              "text": "interview one anxious student in depth every term for three years",
+              "correct": false
+            }
+          ],
+          "explain": "Measuring the same students repeatedly shows whether anxiety rose before absence or after it, which eases bidirectional ambiguity, though a third variable such as bullying could still drive both. A one-off survey, however large, gives a link with no order; 12- and 16-year-olds measured once are different people; one student can't show the usual order across teenagers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "measure anxiety and absence in the same students every term for three years"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-breathing",
+          "question": "Paper 2 Section A style. Your class practical was an experiment testing whether a two-minute slow-breathing exercise before a timed arithmetic test reduces errors. Compare and contrast its methodology with that of a correlational study on the same topic. [6]",
+          "steps": [
+            "Write in pairs, our experiment then the correlational study, with similarities as well as differences.",
+            "Band: this meets the 5–6 band: similarities and differences are discussed in detail with accurate research terms."
+          ],
+          "answer": "Similarities. Both are quantitative: we counted errors out of 30, and a correlational study would also give numbers for statistical analysis. Both could use the same opportunity sample and the same ethics, such as informed consent. Differences. We manipulated the independent variable by randomly allocating students to the breathing exercise or to reading a neutral text. A correlational study manipulates nothing: it would record how often students use slow breathing before tests as one co-variable and their errors as the other. Our random allocation let us attribute a difference in errors to the exercise; a correlation could not, since doing well might make students keep using the technique, or a third variable such as general anxiety could affect both. A correlational study would, though, reflect students' real habits.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Similarities: quantitative, operationalized measures, same sampling and ethics. Differences: our experiment manipulated the IV with random allocation and allows a causal conclusion; a correlational study measures co-variables, so direction and third variables stay open, but it reflects real habits.",
+            "requires": [
+              "similarities",
+              "differences",
+              "quantitative",
+              [
+                "randomly allocating",
+                "random allocation"
+              ],
+              "manipulates nothing",
+              "co-variable",
+              "third variable"
+            ],
+            "forbids": [
+              "proves",
+              "correlational study would show that breathing causes"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-unseen-dinners",
+          "question": "Paper 2 Section B style. Unseen study: 180 Grade 10 students reported how many evenings a week they eat dinner with their family and completed a well-being scale. More family dinners went with higher well-being: a moderate positive correlation. The researchers advised schools to encourage family meals to improve well-being. Discuss the study, referring to at least two of these concepts: measurement, change, causality, responsibility. [15] Write only the causality paragraph.",
+          "steps": [
+            "Name the concept and the claim it threatens, apply the reverse direction and a third variable to this study's own variables, then give a design that could test the direction.",
+            "Band: a paragraph like this, with the concept tied to specific details of the study, supports the top band (13–15) if the rest of the essay keeps it up."
+          ],
+          "answer": "Causality is the study's main problem, because the advice to schools assumes that family dinners raise well-being. The design is correlational: both co-variables were self-reported and nothing was manipulated, so the correlation shows only that the two go together. The direction is unclear: a student with low well-being may skip family meals, so well-being could shape the number of dinners. A third variable may also drive both. Parents' working hours are one: families with more time at home can share more dinners, and their children may feel better for other reasons. The study did not measure this, so its advice goes beyond the evidence. A longitudinal study, or an experiment in which families are randomly allocated to add shared dinners, would test the direction first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Correlational, nothing manipulated, so only association; reverse direction (low well-being leads to fewer dinners); third variable (parents' working hours); advice goes beyond the evidence; longitudinal or randomized design would test it.",
+            "requires": [
+              "correlational",
+              "nothing was manipulated",
+              "direction is unclear",
+              "third variable",
+              "working hours",
+              [
+                "randomly allocated",
+                "random allocation"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "dinners cause"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-green",
+          "prompt": "An unseen study found that adults who spend more time in green spaces report less stress. On causality, a student writes: \"This study has low causality because it is correlational, and correlation does not equal causation.\" What does this point mainly lack for the top band?",
+          "hint": "Ask whether the sentence could be written about any correlational study.",
+          "options": [
+            {
+              "text": "application to this study's own variables",
+              "correct": true
+            },
+            {
+              "text": "a definition of a correlational study",
+              "correct": false
+            },
+            {
+              "text": "a second concept such as measurement",
+              "correct": false
+            },
+            {
+              "text": "the size of the study's sample",
+              "correct": false
+            }
+          ],
+          "explain": "It names the concept without applying it: no reverse direction (stressed people may go out less) or third variable (free time) from this study. A definition adds nothing, and the other two are separate points.",
+          "verify": {
+            "kind": "choice",
+            "truth": "application to this study's own variables"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-concept-memory-test",
+          "prompt": "A researcher spends two years with one family caring for a relative with dementia. Each month she tests the relative's memory with a word-list test written for university students, and most months the relative recalls no words at all. An evaluation says the test was too hard to record her memory accurately. Which concept is this point mainly about?",
+          "hint": "Find which part of the study the criticism is aimed at.",
+          "options": [
+            {
+              "text": "measurement",
+              "correct": true
+            },
+            {
+              "text": "change",
+              "correct": false
+            },
+            {
+              "text": "bias",
+              "correct": false
+            },
+            {
+              "text": "causality",
+              "correct": false
+            }
+          ],
+          "explain": "The point is whether the tool records the construct accurately: measurement. A test she scores zero on most months can't show better or worse memory. Testing her monthly is a strength for change, nothing suggests the researcher's expectations shaped the scores (bias), and no causal claim is questioned.",
+          "verify": {
+            "kind": "choice",
+            "truth": "measurement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Correlational study: measures co-variables without manipulating them. Positive: higher with higher; negative: higher with lower. The coefficient's sign gives the direction and its size, ignoring the sign, the strength.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Correlation is not causation: the link may run either way (bidirectional ambiguity) or come from a third variable that affects both. Only a true experiment with random allocation supports \"causes\", within its sample and conditions.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Case study: one person, group or event studied in depth, usually over time and with several methods (method triangulation). Rich detail, but findings may not generalize and, with no control condition, causes can't be tested.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Longitudinal: the same people measured repeatedly (shows change; suffers attrition). Cross-sectional: different groups at one time (quick; cohort effects). Prospective follows people forward; retrospective looks back through memories or records.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Rahe, Mahan and Arthur (1970): US Navy men's life-change scores, taken before a tour of duty, had a weak positive correlation with illness recorded during it.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading a negative correlation as weak, bad or no link. Negative is only the direction; −0.7 is a stronger link than +0.3.",
+    "Writing that a correlation shows one variable causes or proves another. Write \"is linked to\", then name the reverse direction or a third variable that fits the study.",
+    "Mixing up the two causal problems. Ask whether the alternative turns the arrow between the two measured variables round (bidirectional ambiguity) or brings in a new variable that affects both (third variable)."
+  ],
+  "examTips": [
+    "Paper 2 Section B (15 marks): when the unseen study manipulates nothing, name a reverse direction and a third variable that fit its own variables; the top band needs specific references to the study, not the slogan alone.",
+    "Paper 1 Section C (15 marks): much evidence in the contexts is correlational or from single cases. Saying which design a piece of evidence used, and what it can and can't show, explains a link to causality rather than just naming it."
+  ],
+  "readingMinutes": 32
+}

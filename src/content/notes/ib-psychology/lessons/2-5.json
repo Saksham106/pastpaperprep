@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "2.5",
+  "slug": "classical-and-operant-conditioning",
+  "title": "Classical and operant conditioning",
+  "level": "SL",
+  "topic": 2,
+  "summary": "In [[classical-conditioning|classical conditioning]], a neutral stimulus paired with one that already triggers a reflex comes to trigger a similar response; in [[operant-conditioning|operant conditioning]], the consequences of a behaviour make it more or less likely. Both explain many fears, habits and treatments, but [[behaviourism|behaviourism]] leaves out thinking, observation and biology.",
+  "goals": [
+    {
+      "text": "Describe the process of classical conditioning, from acquisition to [[extinction|extinction]] and generalization, and label each stimulus and response in a new case.",
+      "bullets": [
+        "2.5.1"
+      ]
+    },
+    {
+      "text": "Classify a consequence as reinforcing or punishing, added or removed, and explain [[reinforcement|reinforcement]] schedules and [[shaping|shaping]].",
+      "bullets": [
+        "2.5.2"
+      ]
+    },
+    {
+      "text": "Explain how conditioning shapes human fears, habits and treatments, using Watson and Rayner (1920) and Skinner (1938).",
+      "bullets": [
+        "2.5.1",
+        "2.5.2",
+        "2.5.3"
+      ]
+    },
+    {
+      "text": "Evaluate the limits of a behaviourist account, including its [[determinism|determinism]], using latent learning and biological preparedness.",
+      "bullets": [
+        "2.5.3"
+      ]
+    },
+    {
+      "text": "Answer Paper 1 Section A, B and C questions on conditioning with explained examples.",
+      "bullets": [
+        "2.5.1",
+        "2.5.2",
+        "2.5.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.9",
+    "2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "Pavlov classical conditioning",
+    "Skinner operant conditioning",
+    "reinforcement and punishment",
+    "negative reinforcement",
+    "schedules of reinforcement",
+    "Little Albert"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lift-fear",
+      "prompt": "Two psychologists explain why Leo, 15, fears lifts after being stuck in one at six. The first says the event fixed his fear and he has no say in it. The second says the event made the fear likely, but Leo can still choose to face lifts. What separates the two views?",
+      "hint": "List what the two views share, then find what is left.",
+      "options": [
+        {
+          "text": "whether the cause leaves Leo any room for choice",
+          "correct": true
+        },
+        {
+          "text": "whether the cause is biological or environmental",
+          "correct": false
+        },
+        {
+          "text": "whether being stuck in the lift caused the fear",
+          "correct": false
+        },
+        {
+          "text": "whether the fear was learned or present from birth",
+          "correct": false
+        }
+      ],
+      "explain": "Both say being stuck caused the fear, and for both the cause is environmental and learned. Only the first leaves no room for choice: that is determinism, while the second allows free will. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "whether the cause leaves Leo any room for choice"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-list-approach",
+      "prompt": "One psychologist records only how many words a student recalls from a list. Another also asks how she grouped the words in her mind. Which approach does the second take?",
+      "hint": "Ask which approach treats what happens inside the mind as worth studying.",
+      "options": [
+        {
+          "text": "the cognitive approach",
+          "correct": true
+        },
+        {
+          "text": "behaviourism",
+          "correct": false
+        },
+        {
+          "text": "the biological approach",
+          "correct": false
+        },
+        {
+          "text": "the sociocultural approach",
+          "correct": false
+        }
+      ],
+      "explain": "How words are organized in the mind is a mental process, so this is the cognitive approach. Counting recall with no interest in the mind is what behaviourism would do; nothing here concerns the brain or other people. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the cognitive approach"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "classical",
+      "heading": "Classical conditioning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Hear an ice-cream van's jingle and your mouth may water, though the jingle once meant nothing to you."
+        },
+        {
+          "type": "definition",
+          "term": "behaviourism",
+          "statement": "The view that psychology should study only observable behaviour, explained as responses learned through conditioning, without reference to mental processes.",
+          "plain": "Study what people do, not what goes on in their heads."
+        },
+        {
+          "type": "text",
+          "text": "Behaviourism dominated psychology in the early to mid-20th century. The mind cannot be observed, it argued, so it cannot be studied scientifically; the [[cognitive-approach|cognitive approach]] grew as a reaction ({{lesson:2.1}})."
+        },
+        {
+          "type": "definition",
+          "term": "classical conditioning",
+          "statement": "Learning by association: a neutral stimulus repeatedly paired with an unconditioned stimulus comes to trigger a similar response. The responses are involuntary, such as salivation or fear, unlike in operant conditioning.",
+          "plain": "A signal that comes before a reflex starts to trigger it."
+        },
+        {
+          "type": "definition",
+          "term": "unconditioned stimulus and response",
+          "statement": "An unconditioned stimulus (UCS) triggers a response with no learning, such as food in the mouth. The unconditioned response (UCR) is that unlearned reflex, such as salivating.",
+          "plain": "An inborn reflex and what sets it off."
+        },
+        {
+          "type": "definition",
+          "term": "conditioned stimulus and response",
+          "statement": "A conditioned stimulus (CS) is a once-neutral stimulus that triggers a response only after pairing with the UCS. The conditioned response (CR) is the learned response to it: similar to the UCR, often weaker.",
+          "plain": "The learned trigger and the learned reaction."
+        },
+        {
+          "type": "text",
+          "text": "Pavlov (1927) described the process while studying digestion in dogs: they began to salivate at signals that usually came before feeding. The process, with his dogs:"
+        },
+        {
+          "type": "text",
+          "text": "1. Before conditioning. Food (UCS) triggers salivation (UCR). A sound, such as a metronome, is neutral: it triggers no salivation."
+        },
+        {
+          "type": "text",
+          "text": "2. Acquisition. The sound is presented just before the food, many times, and the learned response builds up over these pairings."
+        },
+        {
+          "type": "text",
+          "text": "3. After conditioning. The sound alone triggers salivation: it is now a CS, and salivating to it is a CR."
+        },
+        {
+          "type": "text",
+          "text": "4. Extinction. If the CS is presented again and again without the UCS, the CR weakens and stops. After a rest, a weaker CR can return (spontaneous recovery), so the learning was hidden, not wiped out."
+        },
+        {
+          "type": "text",
+          "text": "5. Generalization. Stimuli similar to the CS also trigger the CR, more strongly the closer they are to it."
+        },
+        {
+          "type": "figure",
+          "id": "2-5-classical-stages",
+          "alt": "Classical conditioning in three stages. Before conditioning: food (UCS) leads to salivation (UCR), and a sound (neutral stimulus) leads to no salivation. During conditioning: the sound then food, paired many times, leads to salivation (UCR). After conditioning: the sound alone (CS) leads to salivation (CR).",
+          "caption": "Salivation is a UCR to food and a CR to the sound."
+        },
+        {
+          "type": "definition",
+          "term": "extinction",
+          "statement": "The weakening and stopping of a learned response when what maintained it is removed: a CS presented without the UCS, or a behaviour no longer reinforced. The learning is suppressed, not erased.",
+          "plain": "Take away the pairing or the reward and the response fades."
+        },
+        {
+          "type": "text",
+          "text": "Study: Watson and Rayner (1920). Aim. To find out whether fear could be classically conditioned in a human infant, and whether it would spread to similar objects."
+        },
+        {
+          "type": "text",
+          "text": "Method. One infant, Albert B., tested in controlled sessions: with no comparison condition, closer to a case study than a true experiment. At about 11 months he showed no fear of a white rat. When he reached for the rat, a steel bar was struck behind his head, making a loud, startling noise."
+        },
+        {
+          "type": "text",
+          "text": "Findings. After several pairings, the rat alone made Albert cry and crawl away. The fear spread to a rabbit, a dog, a fur coat and a Santa Claus mask. Conclusion. Fear can be classically conditioned in a human and can generalize."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: the researchers controlled when the noise followed the rat, so the fear can be linked to the pairings (causality). Limitation: a baby was deliberately frightened and taken away before any attempt to remove the fear (responsibility). Later attempts to condition fear in infants the same way had mixed results, mostly failing with objects such as wooden blocks, so it is a single demonstration, not settled evidence."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-classical",
+          "question": "Paper 1 Section A style. Explain the process of classical conditioning, using one example. [4]",
+          "steps": [
+            "Plan: the process in three moves (UCS and UCR, pairing, CS and CR), then one hypothetical example with every label placed and linked back. This meets the 3–4 band."
+          ],
+          "answer": "Classical conditioning is learning by association. A neutral stimulus is repeatedly paired with an unconditioned stimulus (UCS), which already triggers an unlearned response (UCR). Through these pairings the neutral stimulus becomes a conditioned stimulus (CS) that triggers a similar conditioned response (CR) on its own. Imagine a boy who needs several fillings. At each visit the high whine of the dentist's drill comes just before a jolt of pain: the pain is the UCS and his flinching fear is the UCR. The whine, neutral at first, is paired with pain again and again, so it becomes a CS. Now the whine heard from the waiting room makes him tense, a CR, before anything touches his teeth. Visits where the whine comes without pain should weaken it through extinction.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "neutral stimulus paired with UCS that triggers UCR; becomes CS triggering CR; hypothetical boy: pain UCS, flinching fear UCR, drill whine paired so becomes CS, tension in waiting room is CR; painless visits lead to extinction",
+            "requires": [
+              [
+                "neutral"
+              ],
+              [
+                "UCS"
+              ],
+              [
+                "UCR"
+              ],
+              [
+                "paired"
+              ],
+              [
+                "CS"
+              ],
+              [
+                "CR"
+              ],
+              [
+                "whine"
+              ],
+              [
+                "pain is the UCS"
+              ],
+              [
+                "waiting room"
+              ],
+              [
+                "extinction"
+              ]
+            ],
+            "forbids": [
+              "whine is the UCS",
+              "pain is the CS",
+              "reinforced",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clinic-cs",
+          "prompt": "A patient's medicine makes her feel sick each time it is given, always in the same clinic room. After several visits, the room's smell alone makes her feel sick. What is the conditioned stimulus?",
+          "hint": "Find the stimulus that did nothing at first and gained its effect through pairing.",
+          "options": [
+            {
+              "text": "the smell of the clinic room",
+              "correct": true
+            },
+            {
+              "text": "the medicine given in the clinic",
+              "correct": false
+            },
+            {
+              "text": "feeling sick at the smell",
+              "correct": false
+            },
+            {
+              "text": "feeling sick after the medicine",
+              "correct": false
+            }
+          ],
+          "explain": "The smell was neutral until paired with the medicine, so it is the CS; the medicine is the UCS. Feeling sick is a response (UCR or CR), not a stimulus.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the smell of the clinic room"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Imagine a researcher pairs a tone with a harmless puff of air to one adult's eye, which makes her blink. For each block of ten trials she records the percentage on which the adult blinks to the tone before the puff is due. In blocks 5 and 6 the tone plays alone. The data are invented."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Phase} & \\text{Block} & \\text{Blinks to the tone (\\% of trials)} \\\\ \\hline \\text{Tone, then puff} & 1 & 10 \\\\ \\text{Tone, then puff} & 2 & 35 \\\\ \\text{Tone, then puff} & 3 & 60 \\\\ \\text{Tone, then puff} & 4 & 75 \\\\ \\text{Tone alone} & 5 & 45 \\\\ \\text{Tone alone} & 6 & 15 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-blink-fall",
+          "prompt": "Using the table, by how many percentage points did the blink rate fall from the last block of pairings to the last block of tone-alone trials? Give a whole number.",
+          "hint": "Find the last block of each phase, then subtract the percentages.",
+          "answer": {
+            "value": 60,
+            "tolerance": 0
+          },
+          "explain": "Block 4 (75%) is the last pairing block and block 6 (15%) the last tone-alone block: 75 − 15 = 60 points. Using block 5 gives 30; dividing the fall by 75 gives 80%, a relative change, not points.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "75-15",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "operant",
+      "heading": "Operant conditioning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A toddler gets a laugh for pulling a funny face, so he pulls it again: he learned from what followed."
+        },
+        {
+          "type": "definition",
+          "term": "operant conditioning",
+          "statement": "Learning in which the consequences of a voluntary behaviour change how often it is repeated: reinforcement makes it more likely, [[punishment|punishment]] less likely. Unlike in classical conditioning, the learner acts first.",
+          "plain": "Behaviour is shaped by what it leads to."
+        },
+        {
+          "type": "definition",
+          "term": "reinforcement",
+          "statement": "Any consequence that makes the behaviour it follows more likely to be repeated, whether something is added or taken away.",
+          "plain": "Whatever makes you do it again."
+        },
+        {
+          "type": "definition",
+          "term": "positive reinforcement",
+          "statement": "Strengthening a behaviour by following it with something pleasant being added, such as praise, food or a token. Here positive means added, not good.",
+          "plain": "Do it, get something nice, do it more."
+        },
+        {
+          "type": "definition",
+          "term": "negative reinforcement",
+          "statement": "Strengthening a behaviour because it removes or avoids something unpleasant: a painkiller ends a headache, so you take one sooner next time. It is not punishment.",
+          "plain": "Do it, escape something bad, do it more."
+        },
+        {
+          "type": "definition",
+          "term": "punishment",
+          "statement": "A consequence that makes the behaviour it follows less likely: adding something unpleasant (positive punishment) or taking away something pleasant (negative punishment).",
+          "plain": "Whatever makes you stop doing it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} & \\text{Something pleasant} & \\text{Something unpleasant} \\\\ \\hline \\text{Added} & \\text{positive reinforcement (more likely)} & \\text{positive punishment (less likely)} \\\\ \\text{Taken away} & \\text{negative punishment (less likely)} & \\text{negative reinforcement (more likely)} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Read it in two steps. Does the behaviour become more or less likely (reinforcement or punishment)? Was something added (positive) or taken away (negative)? A parking fine is positive punishment; losing phone time for coming home late is negative punishment."
+        },
+        {
+          "type": "text",
+          "text": "Study: Skinner (1938). Aim. To study how consequences control how often a freely made response occurs."
+        },
+        {
+          "type": "text",
+          "text": "Method. Laboratory experiments with hungry rats in an operant chamber (a Skinner box), where pressing a lever delivered a food pellet. A recorder logged every press over time."
+        },
+        {
+          "type": "text",
+          "text": "Findings. The rats first pressed by chance. Once presses produced food, pressing became more frequent; when the food stopped, pressing gradually died away. Conclusion. Consequences control how often a behaviour is repeated."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: only the consequence of pressing changed, so changes in pressing can be put down to it (causality). Limitation: the record counts presses only, so it cannot show what the rat expected or understood (measurement)."
+        },
+        {
+          "type": "definition",
+          "term": "schedule of reinforcement",
+          "statement": "The rule for which responses are reinforced: every response (continuous) or only some (partial), after a fixed or variable number of responses (ratio), or the first response after a fixed or variable time (interval). Continuous reinforcement gives the fastest learning; behaviour learned on partial, especially variable, schedules lasts longer once reinforcement stops.",
+          "plain": "When the reward comes, and how predictably."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l} \\text{Schedule} & \\text{Everyday example} & \\text{Typical pattern} \\\\ \\hline \\text{Continuous} & \\text{a working vending machine} & \\text{quick to learn, quick to stop} \\\\ \\text{Fixed ratio} & \\text{paid per ten boxes packed} & \\text{fast, with a pause after each reward} \\\\ \\text{Variable ratio} & \\text{a slot machine} & \\text{fast, steady, very slow to stop} \\\\ \\text{Fixed interval} & \\text{revising for a weekly quiz} & \\text{slow at first, rising before the reward} \\\\ \\text{Variable interval} & \\text{checking for messages} & \\text{moderate and steady} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Why do variable schedules last? When rewards were always unpredictable, a long run without one looks normal, so the behaviour fades slowly."
+        },
+        {
+          "type": "definition",
+          "term": "shaping",
+          "statement": "Reinforcing successive approximations: each behaviour a little closer to a target is reinforced, and the standard rises step by step until only the full behaviour is reinforced.",
+          "plain": "Reward each step closer to the goal."
+        },
+        {
+          "type": "text",
+          "text": "Shaping teaches behaviour that rarely happens by chance. Imagine a nervous child at swimming lessons: praise wetting his chin, then his lips, then his nose, then his whole face. Token economies apply operant conditioning on a larger scale ({{lesson:8.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-operant",
+          "question": "Paper 1 Section A style. Explain the role of operant conditioning in one human behaviour, using one example. [4]",
+          "steps": [
+            "Plan: consequences change how often a behaviour occurs, and the schedule affects persistence; then one hypothetical example showing the reinforcer and the schedule, linked back. This meets the 3–4 band."
+          ],
+          "answer": "Operant conditioning explains behaviour through its consequences: reinforcement makes a behaviour more likely, punishment less likely, and the schedule of reinforcement affects how long it lasts. Imagine a teenager who posts short videos online. Each post that gets many likes adds something pleasant, so posting is positively reinforced and she posts more often. Only some posts are popular, after an unpredictable number of tries, which is close to a variable-ratio schedule. Because she can never tell which post will do well, a run of unpopular posts does not stop her: behaviour learned on a variable schedule is slow to extinguish.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "consequences: reinforcement more likely, punishment less likely; schedule affects persistence; hypothetical teenager: likes add something pleasant so posting positively reinforced; popular posts after unpredictable number of tries, near variable ratio, so slow to extinguish",
+            "requires": [
+              [
+                "consequences"
+              ],
+              [
+                "more likely"
+              ],
+              [
+                "likes"
+              ],
+              [
+                "positively reinforced"
+              ],
+              [
+                "variable"
+              ],
+              [
+                "unpredictable"
+              ],
+              [
+                "extinguish"
+              ]
+            ],
+            "forbids": [
+              "negatively reinforced",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chore-type",
+          "prompt": "A student who finishes her homework before dinner is excused from washing up that evening. Over the term, she finishes her homework before dinner more and more often. What is this?",
+          "hint": "Decide first whether the behaviour became more or less frequent, then whether something was added or taken away.",
+          "options": [
+            {
+              "text": "negative reinforcement",
+              "correct": true
+            },
+            {
+              "text": "positive reinforcement",
+              "correct": false
+            },
+            {
+              "text": "negative punishment",
+              "correct": false
+            },
+            {
+              "text": "positive punishment",
+              "correct": false
+            }
+          ],
+          "explain": "The behaviour becomes more frequent (reinforcement) and an unpleasant chore is removed (negative). Being excused feels like a reward, which tempts positive reinforcement, but nothing is added. Negative punishment would make the behaviour less frequent.",
+          "verify": {
+            "kind": "choice",
+            "truth": "negative reinforcement"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sticker-schedule",
+          "prompt": "Imagine four groups of children press a button for stickers. Group A gets one for every press, B for every fifth press, C for the first press each minute, D after an unpredictable number of presses. Then the stickers stop. Which group is likely to keep pressing longest?",
+          "hint": "Ask which group would find it hardest to notice that the stickers have stopped.",
+          "options": [
+            {
+              "text": "group D, rewarded after unpredictable numbers of presses",
+              "correct": true
+            },
+            {
+              "text": "group A, rewarded after every single press",
+              "correct": false
+            },
+            {
+              "text": "group B, rewarded after every fifth press",
+              "correct": false
+            },
+            {
+              "text": "group C, rewarded for the first press each minute",
+              "correct": false
+            }
+          ],
+          "explain": "Group D's rewards were always unpredictable, so a run with no sticker looks normal and pressing fades slowly. Group A got the most stickers, but continuous reinforcement extinguishes fastest because the change is obvious.",
+          "verify": {
+            "kind": "choice",
+            "truth": "group D, rewarded after unpredictable numbers of presses"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bow-shaping",
+          "prompt": "Imagine a teacher wants a 7-year-old beginner to hold a violin bow correctly, a grip he never produces by chance. Which plan uses shaping?",
+          "hint": "Recall what shaping reinforces, then test each plan against that rule.",
+          "options": [
+            {
+              "text": "praise rough grips at first, then only closer ones, until only the correct grip earns praise",
+              "correct": true
+            },
+            {
+              "text": "praise only a fully correct grip, from the very first lesson until he has learned it",
+              "correct": false
+            },
+            {
+              "text": "praise every attempt to hold the bow, whatever the grip, in every lesson he attends",
+              "correct": false
+            },
+            {
+              "text": "praise a correct grip only now and then, after an unpredictable number of attempts",
+              "correct": false
+            }
+          ],
+          "explain": "Shaping reinforces successive approximations, raising the standard step by step. Praising only the correct grip is the tempting slip: a beginner who never produces it gets nothing reinforced. Praising every attempt never raises the standard; unpredictable praise is a variable schedule.",
+          "verify": {
+            "kind": "choice",
+            "truth": "praise rough grips at first, then only closer ones, until only the correct grip earns praise"
+          }
+        }
+      ]
+    },
+    {
+      "id": "role-limits",
+      "heading": "Conditioning in human behaviour, and its limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Fears. A frightening event can turn a neutral object into a CS, as with Albert. Avoiding it brings relief, which negatively reinforces the avoidance, so the person never meets the CS without harm and the fear does not extinguish."
+        },
+        {
+          "type": "text",
+          "text": "Habits. Checking a phone or gambling is reinforced on variable schedules, so it persists when rewards are rare. Treatments. Exposure therapy presents a feared object, often step by step, without harm: extinction."
+        },
+        {
+          "type": "example",
+          "id": "ex-b-checkout",
+          "question": "Paper 1 Section B style, human development. A father takes his three-year-old daughter, Mia, shopping every Saturday. Whenever she screams at the checkout, he buys her a small chocolate bar, and the screaming stops at once. Over two months her screaming has become more frequent. A family psychologist advises him to stop buying chocolate when she screams and to praise her each time she waits quietly. Explain the behaviour of Mia and her father, and the advice, with reference to operant conditioning. [6]",
+          "steps": [
+            "Plan: link each detail to a term: chocolate after screaming (Mia, positive reinforcement), screaming stops (father, negative reinforcement), no chocolate (extinction), praise for waiting (positive reinforcement of a new behaviour). Apply; don't evaluate. This meets the 5–6 band."
+          ],
+          "answer": "Operant conditioning says behaviour is shaped by its consequences. Mia's screaming at the checkout is followed by chocolate, something pleasant added, so it is positively reinforced and has become more frequent over two months. Her father is conditioned too. When he buys chocolate, the screaming stops at once: something unpleasant is removed, so buying chocolate is negatively reinforced. Stopping the chocolate removes Mia's reinforcer, so screaming should fade through extinction. It may get worse for a while first, and giving in then would reinforce louder screaming, so her father must be consistent. Praise each time she waits quietly positively reinforces a behaviour that replaces screaming, so quiet waiting should become more frequent.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Mia's screaming followed by chocolate: positively reinforced, more frequent; father: screaming stops, unpleasant removed, buying chocolate negatively reinforced; stop chocolate: extinction, may worsen first, be consistent; praise for waiting quietly positively reinforces a replacement behaviour",
+            "requires": [
+              [
+                "chocolate"
+              ],
+              [
+                "positively reinforced"
+              ],
+              [
+                "screaming stops"
+              ],
+              [
+                "negatively reinforced"
+              ],
+              [
+                "extinction"
+              ],
+              [
+                "consistent"
+              ],
+              [
+                "waits quietly"
+              ],
+              [
+                "more frequent"
+              ]
+            ],
+            "forbids": [
+              "screaming is negatively reinforced",
+              "punishes",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The limits of a behaviourist account. Behaviourism explains behaviour by a history of pairings and consequences alone: a form of environmental [[determinism|determinism]] ({{lesson:1.9}}) that leaves no room for thought or choice."
+        },
+        {
+          "type": "text",
+          "text": "Learning without reinforcement. Tolman and Honzik (1930) ran three groups of hungry rats through a maze daily: one always found food at the end, one never did, one only from day 11. Once food appeared, the third group's errors fell sharply and they quickly caught up with the rats rewarded from the start."
+        },
+        {
+          "type": "text",
+          "text": "The rats had learned the maze while exploring but showed it only when they had a reason. This latent learning suggests a mental map, which stimulus-response links leave out."
+        },
+        {
+          "type": "text",
+          "text": "Learning by watching. People learn by seeing what happens to others, with no reinforcement of their own. [[observational-learning|Observational learning]] needs attention and memory, so social learning theory adds mental processes ({{lesson:3.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Biology limits what is learned. Garcia and Koelling (1966) found that rats readily linked a taste with later illness but not with a light and sound, and linked the light and sound with an electric shock but not the taste. Some links seem biologically prepared."
+        },
+        {
+          "type": "text",
+          "text": "Evidence from animals. Much of the evidence comes from rats, pigeons and dogs in bare chambers, yet human learning involves language and culture ({{lesson:1.8}})."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, the motivation extension asks how rewards interact with motivation, including whether rewards can reduce interest in a task people already enjoy.",
+          "lesson": "9.2"
+        },
+        {
+          "type": "check",
+          "id": "check-hard-finding",
+          "prompt": "Which observation is hardest for a pure conditioning account to explain?",
+          "hint": "Ask which observation would need more than a history of pairings and consequences.",
+          "options": [
+            {
+              "text": "snake phobias are common, yet phobias of cars are rare",
+              "correct": true
+            },
+            {
+              "text": "after one bite, a child grows afraid of most dogs she meets",
+              "correct": false
+            },
+            {
+              "text": "after many calm visits to a pet shop, a man's snake fear fades",
+              "correct": false
+            },
+            {
+              "text": "a gambler keeps playing a slot machine long after his last win",
+              "correct": false
+            }
+          ],
+          "explain": "Most people meet cars far more often than snakes, and cars cause far more harm, so pure conditioning predicts the opposite pattern. This suggests a biological readiness to fear some things. Fear spreading to other dogs is generalization, fading fear is extinction, and persistent gambling fits a variable-ratio schedule.",
+          "verify": {
+            "kind": "choice",
+            "truth": "snake phobias are common, yet phobias of cars are rare"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality, a strength. Conditioning research controls exactly which stimulus is paired or which response is reinforced, then measures the change, as in Skinner (1938). This supports cause-and-effect claims about the learning, within those conditions."
+        },
+        {
+          "type": "text",
+          "text": "Change, a strength. The theory explains how behaviour changes and how to change it back. Exposure therapy, built on extinction, is one of the best-supported treatments for specific phobias (Wolitzky-Taylor et al., 2008), though a treatment working does not show the fear was learned that way."
+        },
+        {
+          "type": "text",
+          "text": "Perspective, a limitation. Behaviourism explains learning from outside the person only. Latent learning and observational learning show mental processes at work, and Garcia and Koelling (1966) show biology at work, so a full account needs cognitive and biological perspectives too."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility, a limitation. Beyond Albert's case, much of the evidence relies on food-deprived animals, and whoever controls the reinforcers controls behaviour, so applications need consent and oversight."
+        },
+        {
+          "type": "check",
+          "id": "check-weak-classical",
+          "prompt": "Section A: \"Explain classical conditioning, using one example.\" [4] A student defines the term accurately, then explains how a girl paid pocket money each time she tidies her room starts tidying more often. What is the main problem?",
+          "hint": "Check whether the example matches the term the question names.",
+          "options": [
+            {
+              "text": "Its example shows learning from consequences, not from a pairing",
+              "correct": true
+            },
+            {
+              "text": "Its example is hypothetical, so it cannot reach the top band",
+              "correct": false
+            },
+            {
+              "text": "Its example needs a named study with authors and a year",
+              "correct": false
+            },
+            {
+              "text": "It does not evaluate the example with one of the concepts",
+              "correct": false
+            }
+          ],
+          "explain": "Pocket money after tidying strengthens a voluntary behaviour: operant conditioning. A classical example needs a neutral stimulus paired with a UCS. Hypothetical examples are accepted, and Section A asks for no evaluation.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Its example shows learning from consequences, not from a pairing"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan. \"In the context of learning and cognition, to what extent does conditioning explain how humans learn?\" [15]"
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write argument 2 in full.",
+          "steps": [
+            "Claim. Conditioning explains simple fears and habits well, but not learning that depends on thought, observation or biological readiness.",
+            "Argument 1, causality (strength). Controlled pairings and consequences produce learning: Watson and Rayner (1920), Skinner (1938).",
+            "Argument 2, perspective (limitation). Latent learning, observational learning, preparedness: the paragraph below.",
+            "Argument 3, change (strength). Exposure therapy uses extinction; it fits the account but does not show how the fear began.",
+            "Counter-argument. Behaviourists reply that the rats showed learning only once food reinforced it, and exploring may itself reinforce.",
+            "Conclusion: the next example. With these, the answer meets the 13–15 band: concepts explained, linked to evidence and judged."
+          ],
+          "answer": "Perspective limits how far conditioning explains human learning, because behaviourism looks only at the environment and observable behaviour. Tolman and Honzik (1930) found that rats that explored a maze for ten days with no food made far fewer errors as soon as food appeared. They had learned the maze without reinforcement, which suggests a mental map that conditioning leaves out. Humans also learn by watching others: observational learning needs attention and memory, not a reward of one's own. Garcia and Koelling (1966) found that rats linked a taste with illness but not with a light and sound, so biology makes some associations easier to learn. Conditioning therefore describes one part of learning, the forming of simple associations, but a full explanation needs cognitive and biological perspectives too.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "perspective: behaviourism looks only at environment and behaviour; Tolman and Honzik latent learning, mental map; observational learning needs attention and memory; Garcia and Koelling taste-illness not light-sound; conditioning one part of learning, needs cognitive and biological perspectives",
+            "requires": [
+              [
+                "perspective"
+              ],
+              [
+                "Tolman"
+              ],
+              [
+                "without reinforcement"
+              ],
+              [
+                "mental map"
+              ],
+              [
+                "observational learning"
+              ],
+              [
+                "Garcia"
+              ],
+              [
+                "illness"
+              ],
+              [
+                "cognitive and biological"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "linked a taste with the shock",
+              "linked the light and sound with illness"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments, with no new evidence."
+          ],
+          "answer": "Overall, conditioning explains a large part of simple human learning: controlled studies show responses forming through pairings and consequences, and treatments built on extinction fit the account. It explains much less of learning that involves expectations, observation or biological readiness, as latent learning and taste aversion show. Conditioning is best seen as one important mechanism of learning, not a complete account of it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "large part of simple learning (controlled studies, treatments fit); much less for expectations, observation, biological readiness (latent learning, taste aversion); one important mechanism, not complete",
+            "requires": [
+              [
+                "large part"
+              ],
+              [
+                "simple"
+              ],
+              [
+                "latent learning"
+              ],
+              [
+                "taste aversion"
+              ],
+              [
+                "one important mechanism"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Classical conditioning: a neutral stimulus repeatedly paired with a UCS (which triggers an unlearned UCR) becomes a CS that triggers a similar CR. Extinction (CS without UCS) weakens the CR but does not erase it; generalization spreads the CR to similar stimuli.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Operant conditioning: reinforcement makes a behaviour more likely, punishment less likely. Positive means something is added and negative means something is taken away, so negative reinforcement (removing something unpleasant) strengthens behaviour.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Continuous reinforcement gives the fastest learning; behaviour learned on partial, especially variable, schedules lasts longer once reinforcement stops. Shaping reinforces successive approximations to a target.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Watson and Rayner (1920): an infant was conditioned to fear a white rat by pairing it with a loud noise, and the fear generalized to similar furry objects; it is a single case that later attempts did not reliably repeat.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Perspective, a limitation: latent learning (Tolman and Honzik, 1930), observational learning and taste aversion (Garcia and Koelling, 1966) show that mental processes and biology shape learning, not conditioning alone.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Mixing up stimulus and response labels. The CS is the trigger (the rat), the CR the reaction (fear of the rat).",
+    "Mixing the two kinds. Classical conditioning pairs two stimuli and changes involuntary responses; operant conditioning changes voluntary behaviour through its consequences.",
+    "Saying extinction wipes out the learning. It is suppressed, which is one reason a fear can return after treatment.",
+    "Assuming more reinforcement means more persistence. Reinforcing every response gives the fastest learning, but behaviour learned on partial schedules lasts longer once rewards stop."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks), \"Explain\" with one example: place every label (UCS, CS, CR, or behaviour, consequence and type) inside your example and say how the link formed. The specimen mark scheme accepts a study or a hypothetical example; one that is named but not explained stays in the 1–2 band.",
+    "Paper 1 Section B (6 marks): tie each scenario detail to a term, saying who is reinforced, by what and which kind. Accurate application to the scenario, not evaluation, reaches the 5–6 band.",
+    "Paper 1 Section C (15 marks): conditioning suits learning and cognition questions. Use its limits as arguments, each tied to a named concept with the link explained."
+  ],
+  "readingMinutes": 32
+}

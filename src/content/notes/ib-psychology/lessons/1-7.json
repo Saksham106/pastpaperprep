@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "1.7",
+  "slug": "diathesis-stress-model-and-epigenetics",
+  "title": "Diathesis-stress model and epigenetics",
+  "level": "SL",
+  "topic": 1,
+  "summary": "Why does the same stressful year leave one person depressed and another fine? The [[diathesis-stress-model|diathesis-stress model]] says a vulnerability needs enough stress before a disorder appears. [[gene-environment-interaction|Gene-environment interaction]] and [[epigenetics|epigenetics]] show how genes and experience work together, and why one famous gene-by-stress finding is now doubted.",
+  "goals": [
+    {
+      "text": "Explain the diathesis-stress model: how a vulnerability and environmental stress combine to pass a threshold.",
+      "bullets": [
+        "1.7.1"
+      ]
+    },
+    {
+      "text": "Tell a gene-environment interaction from two effects that simply add up, and read one from a graph or table.",
+      "bullets": [
+        "1.7.2"
+      ]
+    },
+    {
+      "text": "Explain how epigenetics lets experience change gene expression without changing DNA, with one study.",
+      "bullets": [
+        "1.7.2"
+      ]
+    },
+    {
+      "text": "Evaluate research on gene-environment interaction in depression, including failed replications, and answer Paper 1 questions on it.",
+      "bullets": [
+        "1.7.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.4",
+    "1.6"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "diathesis stress",
+    "gene environment interaction",
+    "DNA methylation",
+    "Caspi 5-HTTLPR",
+    "nature and nurture",
+    "epigenetic inheritance"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-adoption-logic",
+      "prompt": "Imagine adults who were adopted as babies are compared on a measure of anxiety with their biological parents and with the adoptive family that raised them. Which result would point most clearly to a genetic influence?",
+      "hint": "Ask which relatives share the adoptees' genes and which share their home.",
+      "options": [
+        {
+          "text": "Adoptees resemble their biological parents more than their adoptive ones",
+          "correct": true
+        },
+        {
+          "text": "Adoptees resemble their adoptive parents more than their biological ones",
+          "correct": false
+        },
+        {
+          "text": "Adoptees resemble the adoptive siblings they grew up with",
+          "correct": false
+        },
+        {
+          "text": "Adoptees resemble both sets of parents to the same degree",
+          "correct": false
+        }
+      ],
+      "explain": "Biological parents share the adoptees' genes but not their home, and the adoptive family the reverse, so a closer match to biological parents points to genes. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Adoptees resemble their biological parents more than their adoptive ones"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-genotype-phenotype",
+      "prompt": "A saliva test shows that Priya carries a gene variant linked to anxiety. Her friends describe her as calm under pressure. Which statement uses the terms correctly?",
+      "hint": "Ask which fact is read from her DNA and which can be observed in how she behaves.",
+      "options": [
+        {
+          "text": "The variant is her genotype; being calm is her phenotype",
+          "correct": true
+        },
+        {
+          "text": "The variant is her phenotype; being calm is her genotype",
+          "correct": false
+        },
+        {
+          "text": "The variant and being calm are both part of her genotype",
+          "correct": false
+        },
+        {
+          "text": "Her phenotype must be anxious, as she carries the variant",
+          "correct": false
+        }
+      ],
+      "explain": "Genotype is the variants a person carries; phenotype is what can be observed. A variant raises the chance of a trait but does not fix it, because the environment matters too. Revise it in {{lesson:1.6}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "The variant is her genotype; being calm is her phenotype"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "diathesis-stress",
+      "heading": "The diathesis-stress model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two friends both fail the same important exam. One is upset for a week and then moves on. The other becomes low for months and stops seeing friends."
+        },
+        {
+          "type": "definition",
+          "term": "diathesis-stress model",
+          "statement": "A model in which a disorder develops when a lasting vulnerability (the diathesis), which may be genetic, biological or psychological, combines with enough environmental stress to pass a threshold. The more vulnerable a person is, the less stress it takes, so usually neither factor alone is enough.",
+          "plain": "A weak spot plus enough pressure, not either one alone."
+        },
+        {
+          "type": "text",
+          "text": "1. Diathesis. A person carries a vulnerability before the stress arrives. It can be genetic (risk variants, a family history), biological (a smaller hippocampus) or psychological (a habit of negative thinking, see {{lesson:5.2}})."
+        },
+        {
+          "type": "text",
+          "text": "2. Stress. The environment adds demands: major life events such as bereavement or job loss, ongoing strains such as poverty or conflict at home, or trauma."
+        },
+        {
+          "type": "text",
+          "text": "3. Threshold. A disorder appears when vulnerability and stress together pass a threshold. A highly vulnerable person may cross it after one setback; a person with little vulnerability may need severe or long-lasting stress."
+        },
+        {
+          "type": "text",
+          "text": "4. Buffers. Protective factors such as social support can lessen the effect of stress, so the threshold is reached later or not at all."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-diathesis",
+          "question": "Paper 1 Section A style. Explain the diathesis-stress model, using one example. [4]",
+          "steps": [
+            "Plan: the two parts and how they combine, then one example explained and linked back to each part. This meets the 3–4 band."
+          ],
+          "answer": "The diathesis-stress model proposes that a disorder develops when a lasting vulnerability, the diathesis, combines with enough stress from the environment to pass a threshold. The diathesis may be genetic, biological or psychological. The more vulnerable a person is, the less stress is needed. Gilbertson et al. (2002) scanned identical twin pairs in which one twin had seen combat in Vietnam and the other had not. Veterans with post-traumatic stress disorder (PTSD) had smaller hippocampi than veterans without it, and so did their co-twins who never saw combat. Because the unexposed co-twins had the smaller hippocampus without the trauma, it was probably present before the war: a biological diathesis. Combat was the stressor. The vulnerability was linked to PTSD in those who also met the trauma, which fits the model.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "diathesis is a lasting vulnerability; combines with enough environmental stress to pass a threshold; Gilbertson et al. 2002 twins: smaller hippocampus in PTSD veterans and their unexposed co-twins, so a pre-existing biological diathesis; combat is the stressor",
+            "requires": [
+              [
+                "vulnerability"
+              ],
+              [
+                "threshold"
+              ],
+              [
+                "Gilbertson"
+              ],
+              [
+                "identical twin"
+              ],
+              [
+                "smaller hippocampi",
+                "smaller hippocampus"
+              ],
+              [
+                "co-twins who never saw combat"
+              ],
+              [
+                "stressor"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "combat caused the smaller hippocampus",
+              "PTSD caused the smaller hippocampus"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-diathesis",
+          "prompt": "Jonas has long tended to blame himself whenever something goes wrong. In his final school year the grandmother who raised him dies. A close friend phones him every evening. In diathesis-stress terms, which factor is the diathesis?",
+          "hint": "Ask when each factor began and whether it raises or lowers his risk.",
+          "options": [
+            {
+              "text": "his habit of blaming himself",
+              "correct": true
+            },
+            {
+              "text": "his grandmother's death",
+              "correct": false
+            },
+            {
+              "text": "his friend's evening calls",
+              "correct": false
+            },
+            {
+              "text": "the pressure of his final year",
+              "correct": false
+            }
+          ],
+          "explain": "Self-blame is a psychological vulnerability he carried before this year. The death and the final-year pressure are stressors; the friend's calls are social support, a buffer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "his habit of blaming himself"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-predict-threshold",
+          "prompt": "Adult A has a strong family history of depression; adult B has none. Both lose their jobs in the same week. What does the diathesis-stress model predict?",
+          "hint": "Apply the threshold idea, and remember what kind of prediction the model makes.",
+          "options": [
+            {
+              "text": "A is more likely than B to become depressed",
+              "correct": true
+            },
+            {
+              "text": "Both become more likely to be depressed by the same amount",
+              "correct": false
+            },
+            {
+              "text": "A will certainly become depressed and B will not",
+              "correct": false
+            },
+            {
+              "text": "Neither becomes more likely to be depressed after one event",
+              "correct": false
+            }
+          ],
+          "explain": "A's diathesis means less stress takes A over the threshold, so the same job loss raises A's risk more than B's. The model predicts risk, not certainty: support may keep A well, and one severe event can be enough for a vulnerable person.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A is more likely than B to become depressed"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-breakup",
+          "question": "Paper 1 Section B style, health and well-being. Imagine a college counsellor sees two 19-year-olds, Ana and Theo, whose long relationships both ended last month. Ana had one earlier episode of depression at 16; Theo has never had one. Ana has just moved to a new city for her course; Theo still lives near his close friends. As the counsellor, use the diathesis-stress model to explain why Ana may be at greater risk of depression. [6]",
+          "steps": [
+            "Plan: the model in one sentence, then each detail sorted into diathesis, stress or buffer, then the prediction. This meets the 5–6 band."
+          ],
+          "answer": "The diathesis-stress model proposes that a disorder develops when a lasting vulnerability, the diathesis, combines with enough environmental stress to pass a threshold. Ana and Theo met the same stressor: a long relationship ending last month. Ana's earlier episode of depression at 16 suggests a vulnerability that can return under stress, so less stress may take her past the threshold; Theo has no such history. Moving to a new city also adds a second stressor for Ana. Theo's close friends nearby can act as a buffer, while Ana has just moved away from hers. So the model predicts more risk for Ana, not that she will become depressed: support she builds in the new city could keep her below the threshold.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "diathesis-stress: lasting vulnerability plus enough stress passes a threshold; same stressor (relationship ended); Ana's earlier episode is the diathesis, Theo has none; moving city adds stress for Ana; Theo's nearby friends buffer, Ana lost hers; greater risk not certainty",
+            "requires": [
+              [
+                "threshold"
+              ],
+              [
+                "same stressor"
+              ],
+              [
+                "earlier episode"
+              ],
+              [
+                "new city"
+              ],
+              [
+                "close friends"
+              ],
+              [
+                "buffer"
+              ],
+              [
+                "not that she will become depressed"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "Theo is the more vulnerable",
+              "Ana will become depressed because"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gxe-epigenetics",
+      "heading": "Gene-environment interaction and epigenetics",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The diathesis-stress model says vulnerability and stress combine. Research on genes asks how they combine, and how experience reaches the genes at all."
+        },
+        {
+          "type": "definition",
+          "term": "gene-environment interaction",
+          "statement": "When the effect of a gene on a behaviour or disorder depends on the environment a person meets, and the effect of the environment depends on the person's genes. The combined effect is then different from the two effects simply added together.",
+          "plain": "The gene matters more in some environments than in others."
+        },
+        {
+          "type": "text",
+          "text": "If genes and stress simply added up, a risk variant would raise depression rates by the same amount at every level of stress, and the lines on a graph would be parallel. In a gene-environment interaction the gap between genotypes changes with stress, so the lines are not parallel: they may spread apart, as below, close up or cross."
+        },
+        {
+          "type": "figure",
+          "id": "1-7-gxe-lines",
+          "alt": "Line graph of invented data: the percentage of adults with depression against the number of stressful life events in the past five years (0, 1, 2, 3, 4 or more), for two genotype groups. Vertical axis from 0 to 40 percent. High-risk variant: 10, 13, 18, 25, 33. Low-risk variant: 10, 11, 12, 13, 15. The lines start together and spread apart as events increase.",
+          "caption": "Invented data. The groups start equal and the gap opens as events increase: an interaction."
+        },
+        {
+          "type": "check",
+          "id": "check-gxe-figure",
+          "prompt": "Use the graph. From 0 events to 4 or more events, how many times larger is the rise in depression for the high-risk group than for the low-risk group? Give your answer to 1 decimal place.",
+          "hint": "Find each group's rise first, then compare the two rises.",
+          "answer": {
+            "value": 4.6,
+            "tolerance": 0
+          },
+          "explain": "The high-risk group rises 33 − 10 = 23 points and the low-risk group 15 − 10 = 5 points, so 23 ÷ 5 = 4.6. Dividing the end values, 33 ÷ 15 = 2.2, compares levels, not rises.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(33-10)/(15-10)",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-additive-pattern",
+          "prompt": "Imagine a study reports the percentage of people who develop anxiety in each group (invented data). $\\begin{array}{l|c|c} & \\text{Low stress} & \\text{High stress} \\\\ \\hline \\text{No risk variant} & 8\\% & 20\\% \\\\ \\text{Risk variant} & 14\\% & 26\\% \\end{array}$ What does the pattern show?",
+          "hint": "Work out what the variant adds at each level of stress, then compare.",
+          "options": [
+            {
+              "text": "Each factor adds the same amount whatever the other is",
+              "correct": true
+            },
+            {
+              "text": "An interaction, since risk is highest with both factors",
+              "correct": false
+            },
+            {
+              "text": "The variant matters only when stress is high",
+              "correct": false
+            },
+            {
+              "text": "Stress matters only for people with the variant",
+              "correct": false
+            }
+          ],
+          "explain": "The variant adds 6 points at both stress levels (8 to 14, 20 to 26), and stress adds 12 in both rows. Risk is highest with both factors even when effects only add up, so that alone is not an interaction.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Each factor adds the same amount whatever the other is"
+          }
+        },
+        {
+          "type": "text",
+          "text": "How can stress change what a gene does? Every cell carries the same DNA, but each cell reads only some of its genes. Reading a gene to make a protein is called gene expression."
+        },
+        {
+          "type": "definition",
+          "term": "epigenetics",
+          "statement": "Chemical changes that control whether and how strongly genes are expressed without changing the DNA sequence itself. They are set during normal development and can also be altered by experience and the environment; some last for years and some can be reversed.",
+          "plain": "Switches and dimmers on genes, not changes to the genes' code."
+        },
+        {
+          "type": "text",
+          "text": "1. DNA methylation. Small chemical tags called methyl groups attach to the DNA, often in the switch region (promoter) at the start of a gene. Heavy methylation usually makes the gene harder to read, so less of its protein is made."
+        },
+        {
+          "type": "text",
+          "text": "2. Histone changes. DNA is wound around proteins called histones. Chemical tags on the histones loosen or tighten the winding, which makes genes easier or harder to read."
+        },
+        {
+          "type": "text",
+          "text": "Whether experience-driven marks pass from parents to children in humans is still debated, because most marks are cleared when eggs and sperm form."
+        },
+        {
+          "type": "text",
+          "text": "Study: Weaver et al. (2004)."
+        },
+        {
+          "type": "text",
+          "text": "Aim. To find out whether a rat mother's care changes how her pups' stress-related genes are expressed."
+        },
+        {
+          "type": "text",
+          "text": "Method. An animal experiment. Rat mothers differ naturally in how much they lick and groom their pups. Researchers measured methylation of the offspring's glucocorticoid receptor gene in the hippocampus; this receptor helps switch off the stress response. Some pups were cross-fostered to a mother of the other type."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Offspring of high-licking mothers had less methylation at the gene's promoter, more glucocorticoid receptors and a milder hormonal stress response. Cross-fostered pups matched the mother who raised them, not their biological mother. The difference appeared in the first week and lasted into adulthood, yet a drug that loosens DNA packaging, given in adulthood, reversed it."
+        },
+        {
+          "type": "text",
+          "text": "Conclusion. Early care changed gene expression through epigenetic marks, and the change could be undone."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: cross-fostering separated the mother's genes from her care, so care is the likelier cause (causality). Limitation: assuming rat licking works like human parenting could overstate what the study shows about people (bias; see {{lesson:1.8}})."
+        },
+        {
+          "type": "text",
+          "text": "McGowan et al. (2009) found a similar pattern in human brain tissue examined after death: people who died by suicide and had been abused as children had more methylation of the same gene than people who died by suicide without that history."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-epigenetics",
+          "question": "Paper 1 Section A style. Explain epigenetics, using one example. [4]",
+          "steps": [
+            "Plan: what epigenetics is and one mechanism, then one example explained and linked back. This meets the 3–4 band."
+          ],
+          "answer": "Epigenetics refers to chemical changes that control how strongly genes are expressed without changing the DNA sequence. In DNA methylation, methyl groups attach near a gene's switch region and usually make the gene harder to read, so less of its protein is made. These marks are set during development and can be altered by the environment. Heijmans et al. (2008) studied adults whose mothers were pregnant during the Dutch Hunger Winter famine of 1944–45. People exposed to the famine around conception had less methylation of IGF2, a gene involved in growth, about 60 years later than their same-sex siblings who were not exposed. Comparing siblings controls for family background, so the difference is linked to the famine: an early environment left a lasting change in how a gene is regulated while its code stayed the same.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "epigenetics changes gene expression without changing the DNA sequence; methylation usually silences; Heijmans et al. 2008: periconceptional famine exposure, less IGF2 methylation 60 years later than unexposed same-sex siblings; environment changed regulation not code",
+            "requires": [
+              [
+                "without changing the DNA sequence"
+              ],
+              [
+                "methylation"
+              ],
+              [
+                "Heijmans"
+              ],
+              [
+                "Hunger Winter"
+              ],
+              [
+                "less methylation"
+              ],
+              [
+                "siblings"
+              ],
+              [
+                "code stayed the same"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "mutation",
+              "changed the DNA sequence"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-honeybee",
+          "prompt": "A female honeybee larva can grow into a queen or a worker. Larvae fed royal jelly throughout their development become queens and the rest become workers, although any female larva could have become either. Which process best explains how the diet produces the difference?",
+          "hint": "Ask what the diet could act on in a larva that could become either.",
+          "options": [
+            {
+              "text": "an epigenetic change",
+              "correct": true
+            },
+            {
+              "text": "a genetic mutation",
+              "correct": false
+            },
+            {
+              "text": "a high heritability",
+              "correct": false
+            }
+          ],
+          "explain": "The diet, not the DNA sequence, decides the outcome by changing which genes are expressed, partly through DNA methylation. A mutation would alter the sequence, and [[heritability|heritability]] describes differences across a population, not how one trait develops.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an epigenetic change"
+          }
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "heading": "Research on gene-environment interaction: depression",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Study: Caspi et al. (2003)."
+        },
+        {
+          "type": "text",
+          "text": "Aim. To find out whether a variant of the [[serotonin|serotonin]] transporter gene changes how strongly stressful life events are linked to depression."
+        },
+        {
+          "type": "text",
+          "text": "Method. A longitudinal study of a birth cohort born in 1972–73 in Dunedin, New Zealand. Participants were genotyped for 5-HTTLPR, a region of the serotonin transporter gene with a short and a long version. At 26 they reported stressful life events from the previous five years, such as job loss, and were assessed for depression in a diagnostic interview."
+        },
+        {
+          "type": "text",
+          "text": "Findings. People with one or two short versions who met several stressful events had more depressive symptoms, more diagnosed depression and more suicidal thoughts than people with two long versions. With few or no events, genotype made little difference. Conclusion. The variant seemed to change sensitivity to stress: a gene-environment interaction."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: genotype is fixed at conception, so depression could not have caused it, and the cohort was followed forward in time (causality). Limitation: stress was self-reported in recall over five years, and the analysis included only participants of European descent from one city (measurement, bias)."
+        },
+        {
+          "type": "text",
+          "text": "Karg et al. (2011) pooled earlier studies and supported the interaction, but Culverhouse et al. (2018), with tens of thousands of participants from many research groups, found no strong interaction. Border et al. (2019) found no support in very large samples for the classic depression [[candidate-gene|candidate genes]] or their interactions with stress."
+        },
+        {
+          "type": "text",
+          "text": "Why? A single candidate gene ({{lesson:1.6}}) has at most a tiny effect, so small early studies could find chance results. Duncan and Keller (2011) found that first reports of such interactions were far more often positive than replications, a sign of publication bias. Stressful events stay strongly linked to depression; it is this one gene's role that is doubted."
+        },
+        {
+          "type": "check",
+          "id": "check-bullying-conclusion",
+          "prompt": "Imagine a study genotypes 1,000 teenagers, then records bullying over three years. Carriers of one variant who were bullied most show the most anxiety; among the rarely bullied, the variant makes little difference. Which conclusion does this design support?",
+          "hint": "Compare the variant's effect at each level of bullying, then recall what a study without random allocation can conclude.",
+          "options": [
+            {
+              "text": "The variant is linked to anxiety mainly in teens who are bullied often",
+              "correct": true
+            },
+            {
+              "text": "The variant causes anxiety in every teenager who is bullied",
+              "correct": false
+            },
+            {
+              "text": "Bullying is linked to anxiety, and the variant plays no part",
+              "correct": false
+            },
+            {
+              "text": "The variant is linked to anxiety whether or not teens are bullied",
+              "correct": false
+            }
+          ],
+          "explain": "The variant mattered mainly among the often bullied, so it is neither irrelevant nor active on its own: an interaction. Bullying was not randomly allocated, so this is a link, not a cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The variant is linked to anxiety mainly in teens who are bullied often"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-p2b-nurses",
+          "question": "Paper 2 Section B style. Unseen study (invented). Researchers recruited 300 newly qualified nurses through a hospital staff website. At the start, each gave a saliva sample, from which a genetic risk score for depression was built from many variants, and filled in a depression questionnaire. Managers set rotas as usual and the team counted each nurse's night shifts. A year later, high-scoring nurses on many night shifts showed the largest rise in questionnaire scores; the other groups changed little. Discuss this study using at least two of these concepts: responsibility, measurement, causality, bias. [15]",
+          "steps": [
+            "Plan: two or three concepts, each tied to a study detail, explained, judged and linked; then a conclusion. The paragraph below is written to the 13–15 band's standard.",
+            "Causality: the paragraph below.",
+            "Measurement. A self-report questionnaire after a year of nights may record tiredness as depression.",
+            "Responsibility. Genetic data from employees needs informed consent and must be kept from the employer.",
+            "Conclusion. The study supports a link between risk score, night work and symptoms, not a cause."
+          ],
+          "answer": "Causality. The study can show that a high risk score and many night shifts went with a rise in symptoms, but not that night work caused it. One feature helps: the saliva was taken before the job began, and genes are fixed at conception, so the nurses' mood cannot have changed their score. Night shifts, though, were set by managers, not at random. Nurses given many nights may differ in other ways, such as working on busier wards or having less support at home, and those differences could raise symptoms on their own. This links to measurement: symptoms were self-reported, so tiredness after night work could look like depression and inflate the very rise the causal claim rests on. The finding is therefore best read as a link that fits an interaction, to be tested in a study that controls who works nights.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "genotype measured before the job and fixed at conception, so reverse causation ruled out; night shifts not randomly allocated, so ward or support differences are alternative explanations; self-reported symptoms may record tiredness (measurement linked to causality); a link not a cause",
+            "requires": [
+              [
+                "saliva"
+              ],
+              [
+                "before the job began"
+              ],
+              [
+                "fixed at conception"
+              ],
+              [
+                "not at random"
+              ],
+              [
+                "busier wards",
+                "less support"
+              ],
+              [
+                "self-reported"
+              ],
+              [
+                "measurement"
+              ],
+              [
+                "link"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "night shifts cause depression",
+              "night work caused the rise",
+              "randomly allocated to night shifts"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality. Animal studies such as Weaver et al. (2004) can manipulate rearing. Major life stress cannot ethically be assigned to people at random, and people's genes and behaviour partly shape the events they meet, so human findings show association, not cause."
+        },
+        {
+          "type": "text",
+          "text": "Change. Epigenetic research shows genes are not a fixed script, so changing environments may change outcomes, though whether such marks can be reversed in people is still unclear."
+        },
+        {
+          "type": "text",
+          "text": "Bias. Caspi et al. (2003) analysed one cohort of European descent, so the finding may not generalize to other groups, and publication bias inflated the early interaction findings."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility. Genetic risk is probabilistic, so testing people for a risk variant could label them or make their future seem decided. Some of Weaver's rats were cross-fostered or had a drug infused into the brain, costs such work must justify ({{lesson:1.8}})."
+        },
+        {
+          "type": "check",
+          "id": "check-saliva-concept",
+          "prompt": "Imagine a study finds more methylation of a stress-related gene in saliva from adults neglected as children. Critics note that methylation differs between body tissues, so saliva may not reflect the brain. Which concept does this criticism show most directly?",
+          "hint": "Ask what exactly the critics doubt about the saliva result.",
+          "options": [
+            {
+              "text": "measurement",
+              "correct": true
+            },
+            {
+              "text": "causality",
+              "correct": false
+            },
+            {
+              "text": "change",
+              "correct": false
+            },
+            {
+              "text": "perspective",
+              "correct": false
+            }
+          ],
+          "explain": "The measure (saliva) may not capture the variable that matters (gene expression in the brain): a measurement problem. Causality would be the issue if a third factor linked neglect and methylation, which the critics do not raise.",
+          "verify": {
+            "kind": "choice",
+            "truth": "measurement"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-gxe-band",
+          "prompt": "Section A: \"Explain gene-environment interaction, using one example. [4]\" W: \"Genes and environment both affect behaviour, as Caspi et al. (2003) studied.\" X: \"A gene's effect depends on the environment. In Caspi et al. (2003), stressful events went with depression far more in people with a short serotonin transporter variant, so the gene mattered mainly under stress.\" Y: \"A risk gene and stress each add risk, so having both is worst.\" Z: \"Stressful events lead to depression, as Caspi et al. (2003) found.\" Which is the only one that can reach the 3–4 band?",
+          "hint": "Check each answer's knowledge of the term, then whether its example is explained and linked to it.",
+          "options": [
+            {
+              "text": "Answer X",
+              "correct": true
+            },
+            {
+              "text": "Answer W",
+              "correct": false
+            },
+            {
+              "text": "Answer Y",
+              "correct": false
+            },
+            {
+              "text": "Answer Z",
+              "correct": false
+            }
+          ],
+          "explain": "X defines the term and shows how the example fits it. W names a study without explaining it, which stays in the low band. Y describes two effects adding up, not an interaction, and Z leaves out the gene.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer X"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan. \"In the context of health and well-being, to what extent does research on gene-environment interaction help to explain depression?\" [15] No concept is named, so the plan picks its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write the measurement argument at the 13–15 band's standard (concept explained, applied to evidence, judged).",
+          "steps": [
+            "Claim. It explains why stress affects people differently, but its specific findings are fragile.",
+            "Argument 1, measurement (limitation): the paragraph below.",
+            "Argument 2, causality (strength). Genotype comes first; cross-fostering isolates care (Weaver et al., 2004).",
+            "Argument 3, change. Epigenetic research links early experience to later gene expression (McGowan et al., 2009).",
+            "Counter-argument, bias. Caspi studied one cohort of European descent, and publication bias inflated early findings.",
+            "Conclusion. Answer \"to what extent\" from these arguments (next example). The full plan meets the 13–15 band."
+          ],
+          "answer": "Research on gene-environment interaction rests on two weak measurements. Stress is usually measured by self-report: in Caspi et al. (2003), 26-year-olds recalled the stressful events of the previous five years. People who are depressed may remember more events or judge them as more stressful, and some events, such as a break-up, may partly result from early symptoms, so the measure of the environment can already be tangled with the outcome. The genetic measure was one variant of one candidate gene, which can capture only a tiny part of a trait shaped by thousands of variants. Later studies used different life-event measures, which may help explain why they disagreed, and Culverhouse et al. (2018) pooled tens of thousands of participants and found no strong interaction. So, on measurement, the specific gene-by-stress findings are fragile, even though the broader idea that vulnerability and stress combine remains plausible.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "self-reported recall of life events may be biased by depression and tangled with symptoms; one candidate gene captures little of a polygenic trait; differing measures may explain inconsistent replications; Culverhouse 2018 no strong interaction; specific findings fragile, broad idea plausible",
+            "requires": [
+              [
+                "self-report"
+              ],
+              [
+                "recalled"
+              ],
+              [
+                "candidate gene"
+              ],
+              [
+                "thousands of variants"
+              ],
+              [
+                "Culverhouse"
+              ],
+              [
+                "measurement"
+              ],
+              [
+                "fragile"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "Caspi proved",
+              "confirmed the interaction"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments and with no new evidence."
+          ],
+          "answer": "Overall, research on gene-environment interaction helps to explain depression to a moderate extent. It accounts well for why the same stressful events affect people differently, and epigenetic studies suggest how experience could change gene expression. But its best-known human finding has not replicated, probably because stress is hard to measure and single candidate genes have tiny effects. It is best treated as a useful framework for thinking about vulnerability, not an established explanation of who develops depression.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "moderate extent; explains differing responses to stress and offers an epigenetic mechanism; key human finding not replicated because of measurement problems and tiny single-gene effects; useful framework not established explanation",
+            "requires": [
+              [
+                "moderate extent"
+              ],
+              [
+                "epigenetic"
+              ],
+              [
+                "not replicated"
+              ],
+              [
+                "measure"
+              ],
+              [
+                "framework"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "fully explains"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diathesis-stress model: a disorder develops when a lasting vulnerability (genetic, biological or psychological) combines with enough environmental stress to pass a threshold; the more vulnerable the person, the less stress it takes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gene-environment interaction: a gene's effect depends on the environment, so the combined effect differs from the two effects added together; on a graph the genotype lines are not parallel."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Epigenetics: chemical marks such as DNA methylation change whether and how strongly genes are expressed without changing the DNA sequence; experience can alter some marks, and some can be reversed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Weaver et al. (2004): rat pups given more licking and grooming had less methylation of the hippocampal glucocorticoid receptor gene and milder stress responses; cross-fostering tied this to the rearing mother."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Caspi et al. (2003): in a Dunedin birth cohort, stressful life events were linked to more depression in carriers of a short serotonin transporter variant; large later analyses (Culverhouse et al., 2018) did not replicate it."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that epigenetics changes or mutates genes. The DNA sequence stays the same; what changes is how strongly a gene is read.",
+    "Saying a risk gene causes depression. Most risk variants raise risk only slightly, and some only in certain environments."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks), \"Explain the diathesis-stress model, using one example\": the 2027 specimen mark scheme accepts a study or a hypothetical example, but it must be explained and linked to both the diathesis and the stress.",
+    "Paper 1 Section B (6 marks): say which detail is the diathesis, the stressor and any buffer, then use each person's own details; the 5–6 band needs that application."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "2.1",
+  "slug": "cognitive-models-memory",
+  "title": "Cognitive models: memory",
+  "level": "SL",
+  "topic": 2,
+  "summary": "A [[cognitive-model|cognitive model]] pictures a mental process as parts that pass information between them, judged by whether its predictions hold. The [[multi-store-model|multi-store model (MSM)]] splits memory into sensory memory, [[short-term-memory|short-term memory (STM)]] and [[long-term-memory|long-term memory (LTM)]]; the [[working-memory-model|working memory model (WMM)]] breaks STM into an attention controller and specialized subsystems.",
+  "goals": [
+    {
+      "text": "Explain what a cognitive model is, how it uses [[construct|constructs]] and testable predictions, and the assumptions of the [[cognitive-approach|cognitive approach]].",
+      "bullets": [
+        "2.1.1"
+      ]
+    },
+    {
+      "text": "Describe the multi-store model and use Glanzer and Cunitz (1966) to show how its separate stores were tested.",
+      "bullets": [
+        "2.1.2"
+      ]
+    },
+    {
+      "text": "Describe the working memory model and use Baddeley and Hitch (1974) to show how the dual-task technique tests it.",
+      "bullets": [
+        "2.1.3"
+      ]
+    },
+    {
+      "text": "Evaluate both models with the concepts, including the charge of [[reductionism|reductionism]], and answer Paper 1 questions with explained examples.",
+      "bullets": [
+        "2.1.1",
+        "2.1.2",
+        "2.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.9"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "multi-store model",
+    "working memory model",
+    "Atkinson and Shiffrin",
+    "Baddeley and Hitch",
+    "serial position effect",
+    "models of memory"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-scan-learning",
+      "prompt": "In a scanner, volunteers learn new word pairs. One region is more active during learning than during plain reading of the same words. What can the researchers conclude?",
+      "hint": "Ask what a scan records and what it cannot show.",
+      "options": [
+        {
+          "text": "The region is associated with learning the new pairs",
+          "correct": true
+        },
+        {
+          "text": "Damage to the region would leave people unable to learn new pairs",
+          "correct": false
+        },
+        {
+          "text": "The region holds every word pair the volunteers know",
+          "correct": false
+        },
+        {
+          "text": "The region plays no part in reading familiar words",
+          "correct": false
+        }
+      ],
+      "explain": "Extra activity during learning links the region with it; a scan cannot show the region is needed or works alone. Nothing shows it stores all word pairs, and reading also activated it. Revise it in {{lesson:1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "The region is associated with learning the new pairs"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-one-level",
+      "prompt": "A psychologist explains why a student forgets her French vocabulary only through weak connections between her neurons. He ignores how she studies and how stressed she is. What is the main criticism of this explanation?",
+      "hint": "Ask what kinds of cause his account leaves out.",
+      "options": [
+        {
+          "text": "It explains a complex behaviour at only one, simple level",
+          "correct": true
+        },
+        {
+          "text": "It treats a correlation between two things as proof of a cause",
+          "correct": false
+        },
+        {
+          "text": "It relies only on what the student reports about herself",
+          "correct": false
+        },
+        {
+          "text": "It cannot be tested by any kind of scientific research",
+          "correct": false
+        }
+      ],
+      "explain": "Neurons alone leave out how she studies and her stress. No correlation or self-report is involved, and neural accounts can be tested. Revise it in {{lesson:1.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "It explains a complex behaviour at only one, simple level"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cognitive-models",
+      "heading": "The cognitive approach and cognitive models",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You repeat a phone number under your breath and dial it correctly. Nobody sees the repeating, yet it explains your success."
+        },
+        {
+          "type": "definition",
+          "term": "cognitive approach",
+          "statement": "Explaining behaviour through mental processes such as attention, memory and thinking. It treats the mind as an information processor between stimulus and response, studied scientifically through models and experiments.",
+          "plain": "Explain behaviour by what goes on in the mind."
+        },
+        {
+          "type": "text",
+          "text": "The approach grew in the mid-20th century as a reaction to behaviourism, which studied only stimuli and responses. Its assumptions:"
+        },
+        {
+          "type": "text",
+          "text": "1. Mental processes come between stimulus and response, so the same input can lead to different behaviour."
+        },
+        {
+          "type": "text",
+          "text": "2. The mind processes information. Like a computer, it takes in input, transforms and stores it, and produces output. Each [[cognitive-process|cognitive process]], such as attention or memory, is a step in this."
+        },
+        {
+          "type": "text",
+          "text": "3. Mental processes can be studied scientifically, inferred from behaviour measured in controlled experiments."
+        },
+        {
+          "type": "text",
+          "text": "4. Processing is shaped by what people already know, including knowledge from their culture ({{lesson:2.2}})."
+        },
+        {
+          "type": "definition",
+          "term": "cognitive model",
+          "statement": "A simplified representation of how a cognitive process works, usually as components and the flow of information between them. It is judged by whether the predictions it makes hold when tested, not by whether it is a literal picture of the brain.",
+          "plain": "A boxes-and-arrows sketch of a mental process that can be tested."
+        },
+        {
+          "type": "text",
+          "text": "A model's boxes are stages of processing, not brain areas: they describe what the mind does, not where."
+        },
+        {
+          "type": "definition",
+          "term": "construct",
+          "statement": "An abstract variable that cannot be observed directly, such as short-term memory or intelligence. It is inferred from behaviour, so it must be operationalized, defined as something measurable, before it can be studied.",
+          "plain": "An idea about the mind that you can only measure indirectly."
+        },
+        {
+          "type": "text",
+          "text": "Every box in a memory model is a construct. Nobody can see a short-term store, so it is measured through behaviour, for example digit span: the longest list of digits a person can repeat back in order."
+        },
+        {
+          "type": "text",
+          "text": "A useful model makes testable predictions that could turn out wrong: if short-term and long-term memory are separate stores, brain damage should sometimes harm one and spare the other. A failed prediction means the model is changed or dropped."
+        },
+        {
+          "type": "check",
+          "id": "check-testable-prediction",
+          "prompt": "Imagine a model of attention claiming that a message you are told to ignore is filtered out before its meaning is processed. Which finding would count against it?",
+          "hint": "Work out what the model predicts about the meaning of the ignored message, then look for a result that breaks it.",
+          "options": [
+            {
+              "text": "People recall few words from the ignored message",
+              "correct": false
+            },
+            {
+              "text": "People notice their own name in the ignored message",
+              "correct": true
+            },
+            {
+              "text": "People slow down when following both messages at once",
+              "correct": false
+            },
+            {
+              "text": "People notice when the ignored voice changes from male to female",
+              "correct": false
+            }
+          ],
+          "explain": "Noticing your name means its meaning got through the filter, which the model rules out. Poor recall fits the model, and a change of voice is a physical feature the filter lets through, so it fits the model too. Slowing down does not test the claim about meaning.",
+          "verify": {
+            "kind": "choice",
+            "truth": "People notice their own name in the ignored message"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multi-store",
+      "heading": "The multi-store model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You lose a car's number plate within seconds, yet still know your first home's address."
+        },
+        {
+          "type": "definition",
+          "term": "multi-store model",
+          "statement": "Atkinson and Shiffrin's (1968) model of memory as three separate stores, sensory memory, short-term memory and long-term memory. Attention moves information from sensory memory into short-term memory, and rehearsal moves it into long-term memory.",
+          "plain": "Memory is a series of three stores with information flowing from one to the next."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-multi-store-model",
+          "alt": "Flow diagram of the multi-store model. Input from the senses enters sensory memory; an arrow labelled attention leads to short-term memory; an arrow labelled rehearsal leads to long-term memory, and one labelled retrieval leads back to short-term memory. Dashed arrows lead to boxes for information lost when not attended (from sensory memory) or when it decays or is displaced (from short-term memory).",
+          "caption": "The multi-store model: information that is not attended or rehearsed is lost along the way."
+        },
+        {
+          "type": "text",
+          "text": "1. Sensory memory. Each sense holds a brief, detailed copy of its input: under a second for sight, a few seconds for sound. Anything not attended to fades."
+        },
+        {
+          "type": "text",
+          "text": "2. Short-term memory. Attended information enters a small, brief store, held mainly by its sound. Repeating keeps it there; otherwise it decays or new items push it out (displacement)."
+        },
+        {
+          "type": "definition",
+          "term": "short-term memory",
+          "statement": "A store of limited capacity that holds information for seconds, losing most of it within about half a minute unless it is rehearsed. Estimates of its capacity range from about four chunks to seven items, plus or minus two.",
+          "plain": "The mind's small notepad for what you are thinking about right now."
+        },
+        {
+          "type": "text",
+          "text": "Miller (1956) argued that it holds about seven items, plus or minus two, and that grouping items into chunks stretches it; later work suggests nearer four chunks (Cowan, 2001). Peterson and Peterson (1959) found that recall of three-consonant trigrams fell steeply within 18 seconds when counting backwards stopped rehearsal."
+        },
+        {
+          "type": "text",
+          "text": "3. Long-term memory. Rehearsed information passes into a large, lasting store."
+        },
+        {
+          "type": "definition",
+          "term": "long-term memory",
+          "statement": "A store of very large capacity that can hold information for up to a lifetime, mainly by its meaning; in the multi-store model, rehearsal moves information into it. It includes memories of events, facts and skills.",
+          "plain": "Everything you know, from your first home's address to riding a bike."
+        },
+        {
+          "type": "text",
+          "text": "4. [[encoding|Encoding]] and [[retrieval|retrieval]]. Each transfer involves encoding: putting information into a form the next store holds, such as its sound or meaning. Retrieval brings it back into short-term memory for use; some forgetting from long-term memory is a failure to retrieve, not a loss."
+        },
+        {
+          "type": "text",
+          "text": "Study: Glanzer and Cunitz (1966). Aim. To test whether the serial position effect, better recall of the first and last items in a list, comes from two separate stores: the first words from long-term memory, the last still in short-term memory."
+        },
+        {
+          "type": "text",
+          "text": "Method. A laboratory experiment with US Army enlisted men, who heard lists of 15 words and recalled them in any order, either at once or after 10 or 30 seconds of counting, which stopped rehearsal."
+        },
+        {
+          "type": "text",
+          "text": "Findings. At once, the first words (primacy effect) and the last words (recency effect) were recalled best. After 30 seconds of counting, the recency effect disappeared while primacy barely changed. Conclusion. This supports two separate stores."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: only the delay was varied, with the lists and the recall task kept the same, so the loss of the recency effect can be put down to the delay (causality). Limitation: lists of unrelated words measure one narrow use of memory, not remembering a conversation or a skill (measurement)."
+        },
+        {
+          "type": "text",
+          "text": "Brain damage fits too: after surgery removed medial temporal tissue on both sides, including much of the [[hippocampus|hippocampus]], HM's short-term memory stayed normal, but he formed no new long-term memories of facts and events ({{lesson:1.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Imagine a class experiment: three groups of 20 students hear the same 12-word list. The table shows the percentage of words recalled. The results are invented."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c} \\text{Condition} & \\text{First 4 words} & \\text{Last 4 words} \\\\ \\hline \\text{Recall at once} & 60 & 75 \\\\ \\text{30 s silent wait} & 58 & 70 \\\\ \\text{30 s counting backwards} & 59 & 30 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-silent-wait",
+          "prompt": "Which conclusion about the table fits the multi-store model best?",
+          "hint": "Compare the two 30-second rows: what differs between them, and which part of the list does it affect?",
+          "options": [
+            {
+              "text": "Counting displaced the recent items from the brief store",
+              "correct": true
+            },
+            {
+              "text": "Waiting alone made the recent items fade from the brief store",
+              "correct": false
+            },
+            {
+              "text": "Early items stayed in the brief store until recall began",
+              "correct": false
+            },
+            {
+              "text": "Counting harmed the lasting store for items at every position",
+              "correct": false
+            }
+          ],
+          "explain": "After a silent wait, when people could rehearse, the last words were still recalled well (70%), so the delay itself did not remove them; counting, which fills the brief store with numbers, did (30%). The first words stayed near 60% in every row: they came from long-term memory, which counting did not harm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Counting displaced the recent items from the brief store"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-span-range",
+          "prompt": "Imagine ten students' digit spans are 4, 5, 6, 7, 7, 7, 8, 9, 9 and 10. What percentage of the students fall within Miller's range of seven plus or minus two? Give your answer as a whole number.",
+          "hint": "Write the range as two end values, then count the students inside it, ends included.",
+          "answer": {
+            "value": 80,
+            "tolerance": 0
+          },
+          "explain": "The range is 5 to 9, which holds eight of the ten spans: 8 ÷ 10 × 100 = 80%. Seven plus or minus one (6 to 8) counts only five, 50%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "8/10*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-a-msm",
+          "question": "Paper 1 Section A style. Explain the multi-store model of memory, using one example. [4]",
+          "steps": [
+            "Plan: the three stores and what moves information between them, then one example explained and linked back. This meets the 3–4 band."
+          ],
+          "answer": "The multi-store model (Atkinson and Shiffrin, 1968) describes memory as three separate stores. Information from the senses enters sensory memory; what is attended to moves into short-term memory, which holds a few items for seconds; rehearsal transfers it into large, lasting long-term memory. One example is Glanzer and Cunitz (1966). Participants recalled lists of 15 words. Recalled at once, the first and last words were remembered best. After 30 seconds of counting, the advantage for the last words disappeared, but the first words were still recalled well. This fits the model: the first words had been rehearsed into long-term memory, while the last words were still in short-term memory and were lost when counting stopped rehearsal. So the two effects suggest separate stores.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three stores: sensory, short-term, long-term; attention moves information into short-term memory and rehearsal into long-term memory; Glanzer and Cunitz: first and last words recalled best at once, counting delay removed the recency effect but not primacy; first words from long-term memory, last from short-term memory, so separate stores",
+            "requires": [
+              [
+                "sensory memory"
+              ],
+              [
+                "attended"
+              ],
+              [
+                "rehearsal"
+              ],
+              [
+                "Glanzer and Cunitz"
+              ],
+              [
+                "first and last"
+              ],
+              [
+                "counting"
+              ],
+              [
+                "long-term memory"
+              ],
+              [
+                "short-term memory"
+              ],
+              [
+                "separate stores"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "first words were still in short-term memory",
+              "last words had been rehearsed into long-term"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "working-memory",
+      "heading": "The working memory model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You can picture a route while humming, but reading while someone talks to you is much harder. Why do some pairs of tasks clash and others not?"
+        },
+        {
+          "type": "definition",
+          "term": "working memory model",
+          "statement": "Baddeley and Hitch's (1974) model that replaces a single short-term store with a central executive, which directs attention, and limited-capacity subsystems: the phonological loop, the visuospatial sketchpad and, added in 2000, the episodic buffer. Two tasks interfere most when they need the same subsystem.",
+          "plain": "Short-term memory is a team of specialists run by an attention manager."
+        },
+        {
+          "type": "figure",
+          "id": "2-1-working-memory-model",
+          "alt": "Diagram of the working memory model. A central executive, which directs attention, has arrows to three boxes: the phonological loop (sounds, speech), the episodic buffer (combines) and the visuospatial sketchpad (images, space). Each has a two-way arrow to a box in a dashed frame labelled long-term memory: language, episodic long-term memory and visual knowledge.",
+          "caption": "The working memory model. Long-term memory sits outside working memory and exchanges information with it."
+        },
+        {
+          "type": "text",
+          "text": "1. Central executive. It directs attention, switches between tasks and shares out limited resources; it stores no information itself."
+        },
+        {
+          "type": "text",
+          "text": "2. Phonological loop. A phonological store, the inner ear, holds speech sounds for about two seconds. An articulatory control process, the inner voice, refreshes them by silent repetition and turns written words into sounds."
+        },
+        {
+          "type": "text",
+          "text": "3. Visuospatial sketchpad. The inner eye holds what things look like and where they are."
+        },
+        {
+          "type": "text",
+          "text": "4. Episodic buffer. Baddeley (2000) added a limited store that combines information from the subsystems and long-term memory into single episodes."
+        },
+        {
+          "type": "text",
+          "text": "The key prediction is tested with the dual-task technique: two tasks at once should interfere if they need the same subsystem, and much less if not, unless both draw heavily on the central executive's limited attention."
+        },
+        {
+          "type": "text",
+          "text": "Study: Baddeley and Hitch (1974). Aim. To test whether short-term memory is a single store, which digits could fill, leaving no room for reasoning."
+        },
+        {
+          "type": "text",
+          "text": "Method. Laboratory dual-task experiments. Participants judged whether short sentences described the order of two letters correctly (does \"A follows B\" fit \"BA\"?) while holding strings of digits, some close to the most they could hold."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Reasoning slowed as the digit load grew, but participants still reasoned accurately, making few extra errors even with the longest strings. Conclusion. Short-term memory is not one store that digits can fill: a separate system could hold the digits while other resources reasoned."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: only the digit load changed while the reasoning task stayed the same, so the slowing can be put down to the extra load (causality). Limitation: judging letter sentences while holding digits is a narrow lab task, so it measures little of how people juggle information in everyday thinking (measurement)."
+        },
+        {
+          "type": "check",
+          "id": "check-recipe",
+          "prompt": "Sam reads a recipe on his phone, puts it down and keeps the quantities in mind by saying them silently. Which component holds them?",
+          "hint": "Ask what form Sam turns the information into, not how it first reached him.",
+          "options": [
+            {
+              "text": "the phonological loop",
+              "correct": true
+            },
+            {
+              "text": "the visuospatial sketchpad",
+              "correct": false
+            },
+            {
+              "text": "the central executive",
+              "correct": false
+            },
+            {
+              "text": "the episodic buffer",
+              "correct": false
+            }
+          ],
+          "explain": "Saying the quantities silently turns written words into speech, which the inner voice rehearses in the phonological loop. They were seen, but the sketchpad would hold them only if he pictured them; the central executive stores nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the phonological loop"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dual-task",
+          "prompt": "According to the working memory model, which pair of tasks should interfere with each other most?",
+          "hint": "Match each task to the subsystem it needs.",
+          "options": [
+            {
+              "text": "Holding a spoken phone number while repeating \"the, the, the\" aloud",
+              "correct": true
+            },
+            {
+              "text": "Holding a spoken phone number while tracing a shape with one finger",
+              "correct": false
+            },
+            {
+              "text": "Picturing your kitchen's layout while repeating \"the, the, the\" aloud",
+              "correct": false
+            }
+          ],
+          "explain": "The number and the repeated word both need the phonological loop, so they compete. Tracing a shape uses the sketchpad, and picturing a layout with speech splits the work across two subsystems, so those pairs clash less.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Holding a spoken phone number while repeating \"the, the, the\" aloud"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-a-wmm",
+          "question": "Paper 1 Section A style. Explain the role of one cognitive model in understanding a behaviour, using one example. [4]",
+          "steps": [
+            "Plan: name the model and its components, say what it explains or predicts, then one hypothetical example explained and linked back to show that role. This meets the 3–4 band."
+          ],
+          "answer": "The working memory model (Baddeley and Hitch, 1974) helps explain why people can combine some tasks but not others. It replaces the single short-term store with a central executive, which directs attention, and limited-capacity subsystems: the phonological loop holds and rehearses speech-based information, the visuospatial sketchpad holds visual and spatial information, and the episodic buffer, added later, combines information into episodes. Its role is to predict which tasks clash: two tasks interfere when they need the same subsystem. For example, imagine a driver following spoken directions from a satnav. If she also listens to the radio news, she may miss a turning, because the directions and the news both need the phonological loop. Keeping track of the road's layout mainly uses the sketchpad, so it competes less with the directions. So the model explains her mistake and predicts which tasks she can combine safely.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "the working memory model explains why some tasks can be combined; central executive directs attention; phonological loop holds speech and rehearses; visuospatial sketchpad holds visual and spatial information; episodic buffer combines; role: predicts same-subsystem tasks interfere; driver: spoken directions and radio news both need the loop, so they interfere, while the road layout uses the sketchpad and competes less; the model explains the mistake and predicts which tasks combine",
+            "requires": [
+              [
+                "central executive"
+              ],
+              [
+                "phonological loop"
+              ],
+              [
+                "visuospatial sketchpad"
+              ],
+              [
+                "episodic buffer"
+              ],
+              [
+                "same subsystem"
+              ],
+              [
+                "predict"
+              ],
+              [
+                "imagine"
+              ],
+              [
+                "radio"
+              ],
+              [
+                "competes less"
+              ],
+              [
+                "explains her mistake",
+                "explains the mistake"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "single store",
+              "both need the sketchpad"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-map-tapping",
+          "question": "Paper 1 Section B style, learning and cognition. Imagine researchers ask 30 secondary students to recall where 8 towns sit on a blank map, and 8 spoken town names in order. Each task is done once in silence and once while tapping a fixed pattern on four keys without looking, in a counterbalanced order. Tapping sharply lowers recall of the map positions but leaves recall of the names almost unchanged. With reference to this study, explain what it suggests about working memory. [6]",
+          "steps": [
+            "Plan: the model's prediction, then each detail in turn (tasks, tapping, same students, result). This meets the 5–6 band; the model with no link to the study stays lower."
+          ],
+          "answer": "The working memory model says short-term memory is made of separate limited-capacity subsystems, so two tasks interfere when they need the same one. Tapping a pattern without looking is a spatial task, so it loads the visuospatial sketchpad. Remembering where the towns sit on the map also needs the sketchpad, so the tasks competed and map recall fell sharply. The town names were spoken and recalled in order, so they were held in the phonological loop, which tapping left free; recall of the names barely changed. Each student did both tasks in both conditions, counterbalanced, so the difference is linked to the tapping rather than to differences between students or to practice. The pattern suggests spatial and verbal information are held in separate subsystems, not in a single short-term store.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tapping is spatial and loads the visuospatial sketchpad; map positions need the sketchpad so recall fell; spoken names in order use the phonological loop so recall was unchanged; same students, counterbalanced, so the difference is linked to tapping; suggests separate subsystems, not a single store",
+            "requires": [
+              [
+                "visuospatial sketchpad"
+              ],
+              [
+                "map"
+              ],
+              [
+                "phonological loop"
+              ],
+              [
+                "barely changed"
+              ],
+              [
+                "counterbalanced"
+              ],
+              [
+                "separate"
+              ],
+              [
+                "single short-term store"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "loads the phonological loop",
+              "names were held in the visuospatial sketchpad"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality, a strength. Both models are tested with laboratory experiments that change one variable, such as a delay or a second task, so differences in recall can be put down to it, at least for the tasks tested."
+        },
+        {
+          "type": "text",
+          "text": "Measurement, a limitation. Every store is a construct inferred from recall scores that can be read more than one way. Peterson and Peterson's rapid forgetting looked like decay, but Keppel and Underwood (1962) found little forgetting on the first trials, with losses growing as earlier trigrams built up: interference, not decay. The central executive is harder still: it is inferred from the same performance it explains."
+        },
+        {
+          "type": "text",
+          "text": "Change, a limitation of the multi-store model but a strength of the approach, since models are revised when predictions fail. The multi-store model says information reaches long-term memory through one short-term store, yet KF, after a brain injury, could repeat back only very short lists of heard items while learning new material normally (Shallice and Warrington, 1970). His recall was better for items he saw than heard (Warrington and Shallice, 1969), which fits separate subsystems, and the working memory model itself later gained the episodic buffer."
+        },
+        {
+          "type": "text",
+          "text": "Perspective, a limitation. Both models treat memory as storage and transfer, like a computer, and say little about meaning, emotion or culture, a form of [[reductionism|reductionism]] ({{lesson:1.9}}). Schema research shows memory also reconstructs what it stores ({{lesson:2.2}})."
+        },
+        {
+          "type": "check",
+          "id": "check-which-concept",
+          "prompt": "Lab A measures short-term memory capacity with spoken digits and finds a span of about seven. Lab B uses long words of several syllables and finds a much smaller span. A critic says neither number is the capacity of short-term memory, because each depends on the material the lab chose. Which concept is the critic's point mainly about?",
+          "hint": "Ask which step of the research the critic says the two numbers depend on.",
+          "options": [
+            {
+              "text": "bias",
+              "correct": false
+            },
+            {
+              "text": "measurement",
+              "correct": true
+            },
+            {
+              "text": "causality",
+              "correct": false
+            },
+            {
+              "text": "change",
+              "correct": false
+            }
+          ],
+          "explain": "Each span depends on how short-term memory was operationalized, as digits or as long words, so the point is about measurement. Nobody suggests either lab skewed its results, no cause is claimed, and nothing is said to change over time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "measurement"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-band",
+          "prompt": "Section A: \"Explain what is meant by a cognitive model, using one example. [4]\" W: \"A diagram of the mind, for example the multi-store model.\" X: \"It shows where the brain stores each memory, like working memory's four parts in four brain areas.\" Y: \"A simplified outline of a mental process that makes testable predictions. The multi-store model predicts that blocking rehearsal cuts recall of a list's last words; research found this, supporting separate stores.\" Z: \"Participants heard 15 words and forgot the last ones after counting.\" Which is the only one that can reach the 3–4 band?",
+          "hint": "Check each answer's knowledge of the term, then whether its example is explained and linked back.",
+          "options": [
+            {
+              "text": "Answer W",
+              "correct": false
+            },
+            {
+              "text": "Answer X",
+              "correct": false
+            },
+            {
+              "text": "Answer Y",
+              "correct": true
+            },
+            {
+              "text": "Answer Z",
+              "correct": false
+            }
+          ],
+          "explain": "Y defines the term and explains how its example tests a prediction. W names an unexplained example, X treats a model as a brain map, Z never explains the term.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer Y"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan. \"In the context of learning and cognition, to what extent can the multi-store model explain human memory?\" [15]"
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write argument 2 at the standard of the 13–15 band (concept explained, applied to evidence, judged).",
+          "steps": [
+            "Claim. Partly: it explains why some information is lost and some kept, but its single short-term store is too simple.",
+            "Argument 1, causality (strength). Glanzer and Cunitz varied only the delay: separate stores.",
+            "Argument 2, measurement (limitation): the paragraph below.",
+            "Argument 3, change (limitation). KF's case showed the single short-term store needed revising into subsystems.",
+            "Counter-argument. HM's normal short-term memory with no new long-term memories of facts and events fits separate stores.",
+            "Conclusion (next example). With each concept explained and judged, the essay meets the 13–15 band."
+          ],
+          "answer": "The multi-store model's stores are constructs, so they are studied only through measures that can be read more than one way. Glanzer and Cunitz (1966) operationalized short-term memory as the recency effect, and 30 seconds of counting removed it while primacy stayed, a clear result that fits two stores. Peterson and Peterson (1959) measured short-term duration as recall after counting backwards and found steep forgetting within 18 seconds, which seemed to show decay. But Keppel and Underwood (1962) found little forgetting on the first trials, with losses growing as earlier trigrams built up, so the same score may reflect interference. Both use artificial materials, unrelated word lists and consonant trigrams, far from remembering a conversation. So, for measurement, the evidence supports a separate short-term store but cannot settle why it loses information, which limits how far the model explains forgetting.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "stores are constructs studied through measures open to more than one reading; Glanzer and Cunitz operationalized STM as recency, removed by counting; Peterson and Peterson's forgetting looked like decay but Keppel and Underwood found little forgetting on first trials, so interference; artificial materials; supports a short-term store but cannot settle why it loses information",
+            "requires": [
+              [
+                "constructs"
+              ],
+              [
+                "operationalized"
+              ],
+              [
+                "recency"
+              ],
+              [
+                "Peterson and Peterson"
+              ],
+              [
+                "Keppel and Underwood"
+              ],
+              [
+                "interference"
+              ],
+              [
+                "artificial"
+              ],
+              [
+                "measurement"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "shows decay is"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments and with no new evidence."
+          ],
+          "answer": "Overall, the multi-store model explains memory only to a moderate extent. Serial position experiments and HM's case support a brief short-term store separate from a lasting long-term store. But its stores are constructs measured with artificial tasks that cannot show why short-term memory loses information, and KF's case suggests several subsystems rather than one store. The model is best seen as a useful first outline, refined by the working memory model, rather than a complete account.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "moderate extent; serial position experiments and HM support separate short-term and long-term stores; constructs measured with artificial tasks, measures cannot show why STM loses information; KF suggests subsystems; a first outline refined by the working memory model",
+            "requires": [
+              [
+                "moderate extent"
+              ],
+              [
+                "serial position"
+              ],
+              [
+                "HM"
+              ],
+              [
+                "constructs"
+              ],
+              [
+                "KF"
+              ],
+              [
+                "first outline"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "complete account of memory"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Multi-store model (Atkinson and Shiffrin, 1968): sensory memory, then short-term memory (via attention), then long-term memory (via rehearsal); retrieval brings memories back into short-term memory.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Working memory model (Baddeley and Hitch, 1974): a central executive directs attention to the phonological loop, the visuospatial sketchpad and the episodic buffer (added 2000); two tasks clash most when they need the same subsystem.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Glanzer and Cunitz (1966): 30 seconds of counting before recall removed the recency effect but not the primacy effect, consistent with separate short-term and long-term stores.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Baddeley and Hitch (1974): people holding strings of digits still reasoned accurately, only more slowly, suggesting short-term memory is not a single store.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A cognitive model is a simplified, testable outline of a mental process; its boxes are constructs, inferred from behaviour and operationalized before they can be measured (measurement).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that short-term memory means memory for recent days. It holds information for seconds unless rehearsed; yesterday's lesson is in long-term memory.",
+    "Calling the central executive a store. It directs attention and shares out resources between the subsystems, but holds no information itself."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks), \"Explain ... using one example\": give each part's job and how information moves, then explain one example (a study or a hypothetical case) and link it back. If the question asks for a model's role, say what the model explains or predicts about the example. The 3–4 band needs the example explained, not just named.",
+    "Old bank questions (2019 guide) ask for one model with one study [9]; the May 2026 and Nov 2025 schemes expected each component's role, not just its name, and credited only the first study."
+  ],
+  "readingMinutes": 31
+}
