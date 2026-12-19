@@ -162,8 +162,9 @@ describe("notes home", () => {
   });
 
   it("renders a link for courses with notes and an unlinked 'Coming soon' row for the rest", () => {
-    // IB Environmental Systems and Societies (launched 2026-12-16) has no notes yet; every other IGCSE and IB course does, so hide one more.
-    const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
+    // Every IGCSE and IB course has notes, so hide two to test the "Coming soon" rows (ESS has an HL and an SL bank).
+    const restoreEconomics = setCoursePublishedForTests(false, "igcse-economics-0455");
+    const restore = setCoursePublishedForTests(false, "ib-ess");
     try {
       const { container } = render(<NotesHome banks={banks} />);
       expect(screen.getByRole("heading", { level: 1, name: "Revision notes" })).toBeTruthy();
@@ -178,6 +179,7 @@ describe("notes home", () => {
       }
     } finally {
       restore();
+      restoreEconomics();
     }
   });
 });

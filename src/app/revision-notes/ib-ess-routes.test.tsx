@@ -1,7 +1,6 @@
 // The IB ESS course: the same thin route wrappers as IB Business Management. Lessons follow the 2026 guide's eight
 // topics (each subtopic's "HL only" understandings form their own AHL lesson), then the three HL lenses and an
-// exam-skills topic; practice is by bank subtopic, except the exam-skills lessons. Data-derived: it holds with no
-// lessons written and with all 66.
+// exam-skills topic; practice is by bank subtopic, except the exam-skills lessons. Published with all 66 lessons.
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -28,8 +27,14 @@ beforeEach(() => { saved = process.env.NOTES_PREVIEW; delete process.env.NOTES_P
 afterEach(() => { if (saved === undefined) delete process.env.NOTES_PREVIEW; else process.env.NOTES_PREVIEW = saved; });
 
 describe("IB ESS course", () => {
-  it("has 63 content lessons and 3 exam-skills lessons, each guide understanding taught once", () => {
+  it("is published, with 63 content lessons and 3 exam-skills lessons, each guide understanding taught once", () => {
+    expect(course.published).toBe(true);
+    expect(courseNotesVisible(course.slug)).toBe(true);
     expect(course.items.items).toHaveLength(66);
+    expect(course.lessons).toHaveLength(66);
+    expect(coursePaths()).toContain(lessonPath(course, course.lessons[0]!));
+    expect(Object.keys(notesLinksForBank("ib-ess-hl") ?? {}).length).toBeGreaterThan(0);
+    expect(notesCardForBank("ib-ess-sl")).toBeDefined();
     expect(course.topics.map((topic) => topic.label ?? topic.name)).toEqual(["Topic 1", "Topic 2", "Topic 3", "Topic 4", "Topic 5", "Topic 6", "Topic 7", "Topic 8", "HL lenses", "Exam skills"]);
     const ids = course.items.items.flatMap((entry) => entry.bullets.map((bullet) => bullet.id));
     expect(new Set(ids).size).toBe(ids.length);
