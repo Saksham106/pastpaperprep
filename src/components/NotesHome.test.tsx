@@ -100,8 +100,8 @@ describe("notes home", () => {
     } finally {
       restore();
     }
-    expect(getCourse("ib-history")!.lessons).toHaveLength(126);
-    expect(row().notes).toEqual({ href: "/revision-notes/ib-history", label: "126 lessons" });
+    expect(getCourse("ib-history")!.lessons).toHaveLength(306);
+    expect(row().notes).toEqual({ href: "/revision-notes/ib-history", label: "306 lessons" });
   });
 
   it("keeps IGCSE Computer Science 0478 'Coming soon' while its course is unpublished, and links it once visible", () => {
