@@ -25,6 +25,7 @@ let restoreComputerScience: (() => void) | undefined;
 let restoreChemistry0620: (() => void) | undefined;
 let restoreBiology0610: (() => void) | undefined;
 let restoreBusinessManagement: (() => void) | undefined;
+let restoreHistory: (() => void) | undefined;
 let restoreAdditionalMaths: (() => void) | undefined;
 let restoreCoordinated0654: (() => void) | undefined;
 let restoreComputerScience0478: (() => void) | undefined;
@@ -46,6 +47,8 @@ afterEach(() => {
   restoreBiology0610 = undefined;
   restoreBusinessManagement?.();
   restoreBusinessManagement = undefined;
+  restoreHistory?.();
+  restoreHistory = undefined;
   restoreAdditionalMaths?.();
   restoreAdditionalMaths = undefined;
   restoreCoordinated0654?.();
@@ -125,6 +128,7 @@ describe("surface lookups follow visibility", () => {
     restoreChemistry0620 = setCoursePublishedForTests(false, "igcse-chemistry-0620");
     restoreBiology0610 = setCoursePublishedForTests(false, "igcse-biology-0610");
     restoreBusinessManagement = setCoursePublishedForTests(false, "ib-business-management");
+    restoreHistory = setCoursePublishedForTests(false, "ib-history");
     restoreAdditionalMaths = setCoursePublishedForTests(false, "igcse-additional-maths-0606");
     restoreCoordinated0654 = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
     restoreComputerScience0478 = setCoursePublishedForTests(false, "igcse-computer-science-0478");

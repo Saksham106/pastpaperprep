@@ -28,8 +28,9 @@ export function CourseHome({ course }: { course: Course }) {
       base={base}
       crumbs={course.copy.crumbs}
       guide={course.copy.guide}
-      topics={course.topics.map((topic) => ({ n: topic.n, name: topic.name, ...(topic.label ? { label: topic.label } : {}), href: `${base}/${topic.slug}`, cheatSheetHref: `${base}/${topic.slug}/cheat-sheet` }))}
+      topics={course.topics.map((topic) => ({ n: topic.n, name: topic.name, ...(topic.label ? { label: topic.label } : {}), ...(topic.group ? { group: topic.group } : {}), ...(topic.core ? { core: true } : {}), href: `${base}/${topic.slug}`, cheatSheetHref: `${base}/${topic.slug}/cheat-sheet` }))}
       items={homeItems(course)}
+      {...(course.groups?.length ? { groups: course.groups } : {})}
     />
   );
 }
