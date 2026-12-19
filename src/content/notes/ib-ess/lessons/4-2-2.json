@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.2.2",
+  "slug": "water-stress-water-footprints-and-water-governance",
+  "title": "Water stress, water footprints and water governance",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "A place can have plenty of water and still lack water people can safely reach. [[water-stress|Water stress]] counts quality, environmental flows and access, and begins below 1,700 m³ of clean, accessible water per person per year. Here: why stress rises, who misses out, how footprints, [[citizen-science|citizen science]] and laws manage it, and what industrial supply costs.",
+  "goals": [
+    {
+      "text": "Tell water stress from [[water-scarcity|water scarcity]], and calculate clean, accessible water per person against the 1,700 m³ line.",
+      "bullets": [
+        "4.2.13",
+        "4.2.14"
+      ]
+    },
+    {
+      "text": "Explain how the causes of rising stress differ by economic context, and use a named marginalized group to show unequal access.",
+      "bullets": [
+        "4.2.15",
+        "4.2.19"
+      ]
+    },
+    {
+      "text": "Describe how the freshwater [[planetary-boundary|planetary boundary]] is measured and brought back within limits, and use [[water-footprint|water footprints]] to inform decisions.",
+      "bullets": [
+        "4.2.9",
+        "4.2.11"
+      ]
+    },
+    {
+      "text": "Outline local rules, international agreements, transboundary disputes and citizen science in managing water.",
+      "bullets": [
+        "4.2.10",
+        "4.2.12",
+        "4.2.16"
+      ]
+    },
+    {
+      "text": "Explain industrial ways to increase freshwater supply and how their environmental impacts can be reduced.",
+      "bullets": [
+        "4.2.17",
+        "4.2.18"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3.2",
+    "1.3.3",
+    "4.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "water stress vs water scarcity",
+    "1700 cubic metres per person",
+    "freshwater planetary boundary blue and green water",
+    "water footprint decision making",
+    "transboundary water dispute examples",
+    "desalination brine environmental impacts"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-crossed-not-collapsed",
+      "prompt": "Global data show that phosphorus run-off from farms is far beyond its safe global limit, yet a local lake recovered once farm run-off stopped. A student says the limit has not really been crossed. Using the boundaries model, which reply is correct?",
+      "hint": "Recall whether a boundary in this model marks certain harm or a level of risk.",
+      "options": [
+        {
+          "text": "crossing the boundary raises the risk of abrupt change, even before harm appears",
+          "correct": true
+        },
+        {
+          "text": "the boundary counts as crossed only once damage is permanent",
+          "correct": false
+        },
+        {
+          "text": "every lake on Earth must change state before the boundary is crossed",
+          "correct": false
+        }
+      ],
+      "explain": "Beyond a boundary, the chance of abrupt or irreversible change rises, even if some systems still recover today. Revise it in {{lesson:1.3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "crossing the boundary raises the risk of abrupt change, even before harm appears"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-embedded-litres",
+      "prompt": "People in an invented town use about 140 litres each a day at home, and about 3,000 litres more each a day go into making the food, clothes and goods they buy. Which measure counts both?",
+      "hint": "Think about which measure includes water used to make what people consume.",
+      "options": [
+        {
+          "text": "their water footprint",
+          "correct": true
+        },
+        {
+          "text": "their domestic water use",
+          "correct": false
+        },
+        {
+          "text": "their ecological footprint",
+          "correct": false
+        },
+        {
+          "text": "their carbon footprint",
+          "correct": false
+        }
+      ],
+      "explain": "A water footprint counts water used directly and to make the goods consumed. Domestic use is only the 140 litres; an ecological footprint is an area. Revise it in {{lesson:1.3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "their water footprint"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stress",
+      "heading": "Water stress and the 1,700 m³ line",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a wide river flowing past a mining town. Water is plentiful, but metal waste makes most of it unsafe, and farms downstream need the river to keep flowing."
+        },
+        {
+          "type": "definition",
+          "term": "water stress",
+          "statement": "A limit on water supply that counts not only how much water is available, but also its quality, the environmental flows that rivers and wetlands need, and whether people can reach it. A population is water stressed when its clean, accessible water supply is below 1,700 m³ per person per year.",
+          "plain": "Not enough clean water that people can actually get, after ecosystems take their share."
+        },
+        {
+          "type": "text",
+          "text": "[[water-scarcity|Water scarcity]] looks only at availability: too little water present (physical scarcity), or too little storage and transport to use it (economic scarcity)."
+        },
+        {
+          "type": "text",
+          "text": "So the mining town is not water scarce, but it is water stressed. Environmental flows are the water left in rivers so fish, wetlands and downstream users survive; they should not be abstracted."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{clean, accessible water per person} = \\dfrac{\\text{clean, accessible supply (m}^3\\text{ per year)}}{\\text{population}}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-morvia-per-person",
+          "question": "Morvia (an invented country) receives 31.2 km³ of renewable freshwater each year. 22% of it is too polluted to use. Of the remaining clean water, 3.0 km³ must stay in rivers as environmental flows. The population is 15.6 million. Calculate Morvia's clean, accessible water per person per year, to the nearest whole number. [2]",
+          "steps": [
+            "Remove the polluted share: $31.2 \\times 0.78 = 24.336 \\text{ km}^3$ of clean water.",
+            "Remove the environmental flows: $24.336 - 3.0 = 21.336 \\text{ km}^3$, which is $21.336 \\times 10^{9} \\text{ m}^3$ (1 km³ is $10^9$ m³).",
+            "Divide by the population: $21.336 \\times 10^{9} \\div (15.6 \\times 10^{6}) = 1367.7$, so about 1,368 m³ per person per year.",
+            "Compare: 1,368 is below 1,700, so Morvia is water stressed, although its raw supply, $31.2 \\times 10^9 \\div (15.6 \\times 10^6) = 2000$ m³ per person, looks safe."
+          ],
+          "answer": "$\\text{clean, accessible water per person} \\approx 1368 \\text{ cubic metres per year}$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(31.2e9*0.78-3.0e9)/15.6e6",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Yemen is far below the line: its renewable internal freshwater was about 55 m³ per person in 2022. The reasons: a dry climate, a fast-growing population sharing a fixed supply, and [[aquifer|aquifers]] pumped far faster than recharge, much of it to irrigate qat, a stimulant crop. War since 2015 has damaged pumps and pipes."
+        },
+        {
+          "type": "check",
+          "id": "check-velta-population",
+          "prompt": "Velta (invented) receives 18.4 km³ of renewable freshwater a year, and 25% of it is too polluted to use; ignore environmental flows. What is the largest population Velta can have before it falls below the water-stress threshold? Give your answer in millions, to 1 decimal place.",
+          "hint": "Find the clean supply in m³ first, then work back from the threshold per person.",
+          "answer": {
+            "value": 8.1,
+            "tolerance": 0
+          },
+          "explain": "Clean supply is $18.4 \\times 0.75 = 13.8 \\text{ km}^3$, and $13.8 \\times 10^9 \\div 1700 \\approx 8.1$ million. Forgetting the polluted share gives $18.4 \\times 10^9 \\div 1700 \\approx 10.8$ million.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "18.4e9*0.75/1700/1e6",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-rainy-season-river",
+          "prompt": "Invented data for the only river supplying a town whose population is steady. July is the height of the rainy season.\n\n$\\begin{array}{lcccc} & \\text{March} & \\text{May} & \\text{July} & \\text{September} \\\\ \\hline \\text{river water available to abstract (million m}^3\\text{)} & 40 & 24 & 90 & 52 \\\\ \\text{share unsafe to use} & 10\\% & 5\\% & 78\\% & 30\\% \\end{array}$\n\nWhich month has the least clean, accessible water per person, and why?",
+          "hint": "Work out the clean water in each month from both rows before choosing.",
+          "options": [
+            {
+              "text": "July, because storm runoff makes most of the river's water unsafe to use",
+              "correct": true
+            },
+            {
+              "text": "May, because the river has the least water available to abstract",
+              "correct": false
+            },
+            {
+              "text": "July, because hot weather raises demand, leaving less water for each person",
+              "correct": false
+            }
+          ],
+          "explain": "Clean water is the available water times the safe share: March 36, May 22.8, July 19.8, September 36.4 million m³. July has the most water but the least clean water: stress counts quality. May has the least water (the scarcity view), yet 95% of it is safe. Demand does not change the clean supply.",
+          "verify": {
+            "kind": "choice",
+            "truth": "July, because storm runoff makes most of the river's water unsafe to use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "causes-equity",
+      "heading": "Why stress rises, and who misses out",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Stress rises when demand outgrows clean, accessible supply. What drives demand depends on economic context."
+        },
+        {
+          "type": "text",
+          "text": "Emerging economy. Industrialisation is the main push. Factories, power stations and growing cities withdraw more water and pollute rivers, so clean supply shrinks as demand climbs."
+        },
+        {
+          "type": "text",
+          "text": "Low-income country. Population pressure is the main push. More families pump wells and irrigate small farms until aquifers are over-abstracted, and little money for treatment and pipes keeps access low, as in Yemen."
+        },
+        {
+          "type": "example",
+          "id": "ex-context-similarities",
+          "question": "Outline the similarities and differences between the causes of rising water stress in an emerging economy and in a low-income country. [4]",
+          "steps": [
+            "Plan: two similarities first (demand against supply, then over-abstraction), then one difference for each context, each with its cause."
+          ],
+          "answer": "Similarity: in both, demand grows faster than clean, accessible supply, so water per person falls. Similarity: both can take water from wells and rivers faster than it is replaced. Difference: in an emerging economy, industrialisation drives stress, as factories and growing cities use more water and pollute rivers. Difference: in a low-income country, population growth drives stress, as more people pump wells for farms while too little money for treatment and pipes keeps access low.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both: demand outgrows clean supply and over-abstraction; emerging: industrialisation and pollution; low-income: population growth, wells and poor infrastructure",
+            "requires": [
+              [
+                "both",
+                "similarity"
+              ],
+              [
+                "industrialisation",
+                "industrialization",
+                "factories"
+              ],
+              "population growth",
+              [
+                "pollute",
+                "pollution"
+              ],
+              [
+                "groundwater",
+                "wells"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Access is unequal even in rich countries. A 2019 US report found that 5.8% of Native American households lack complete plumbing, against 0.3% of white households. On the Navajo Nation, about 30% of people have no running water and must haul it."
+        },
+        {
+          "type": "text",
+          "text": "Remote, low-density land makes pipes costly, and water rights are contested: in 2023 the US Supreme Court ruled 5–4 (Arizona v. Navajo Nation) that an 1868 treaty did not oblige the government to secure the Nation's water. Without taps, handwashing was harder during COVID-19: unequal access harms health and [[sustainable-development|sustainable development]]."
+        },
+        {
+          "type": "check",
+          "id": "check-highland-gap",
+          "prompt": "Invented data for one country:\n\n$\\begin{array}{lcc} & \\text{national average} & \\text{Indigenous highland villages} \\\\ \\hline \\text{people with safe drinking water} & 91\\% & 48\\% \\\\ \\text{people with a toilet} & 85\\% & 31\\% \\\\ \\text{child deaths from diarrhoea per 1000 births} & 2.1 & 9.4 \\end{array}$\n\nA minister says the country has met its water target because 91% of people have safe drinking water. Which statement best challenges this?",
+          "hint": "Ask what an average can hide, and what each rate is measured per.",
+          "options": [
+            {
+              "text": "under half of highland villagers have safe water, a gap the national figure hides",
+              "correct": true
+            },
+            {
+              "text": "with 91% covered nationally, access across the whole country is already fair",
+              "correct": false
+            },
+            {
+              "text": "highland child deaths are higher only because highland families have more children",
+              "correct": false
+            },
+            {
+              "text": "the highland gap shows that the mountains are physically short of water",
+              "correct": false
+            }
+          ],
+          "explain": "48% against 91% shows a marginalized group left behind, with child deaths about 4.5 times the national rate. Deaths are per 1,000 births, so family size cannot explain them, and the table has no rainfall data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "under half of highland villagers have safe water, a gap the national figure hides"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boundary-footprints",
+      "heading": "The freshwater boundary and water footprints",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Freshwater change is one of the nine processes in the [[planetary-boundaries-model|planetary boundaries model]] ({{lesson:1.3.3}}). Past its [[planetary-boundary|planetary boundary]], the risk of abrupt, irreversible change in the [[hydrological-cycle|hydrological cycle]] grows."
+        },
+        {
+          "type": "text",
+          "text": "How it is measured. Since a 2023 update it has two parts: blue water (rivers, lakes, [[groundwater|groundwater]]) and green water (moisture in soil that plants use). Each is the share of ice-free land where monthly streamflow or soil moisture lies outside its pre-industrial range. Both are beyond the boundary."
+        },
+        {
+          "type": "text",
+          "text": "Abrupt and irreversible change. Over-pumped aquifers can compact, so the ground sinks and storage space is lost for good. Cleared forest transpires less, so less rain falls downwind and the forest dries further: a positive feedback towards a tipping point."
+        },
+        {
+          "type": "text",
+          "text": "To bring it back within the boundary, use less blue water and protect green water: drip irrigation, leak repair, abstraction caps below recharge, legally protected environmental flows, and keeping the forests and wetlands that hold soil moisture."
+        },
+        {
+          "type": "text",
+          "text": "A [[water-footprint|water footprint]] ({{lesson:1.3.2}}) measures water use by a person, a nation or a product (a crop, a T-shirt, a tonne of steel). A nation's footprint includes water used abroad to grow its imports, called virtual water. Footprints show where water goes, so they inform decisions about [[water-security|water security]]."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lcc} & \\text{Arvel} & \\text{Brenna} \\\\ \\hline \\text{water footprint (m}^3\\text{ per person per year)} & 1450 & 1900 \\\\ \\text{share from own water} & 30\\% & 85\\% \\\\ \\text{share from imports} & 70\\% & 15\\% \\\\ \\text{clean, accessible supply (m}^3\\text{ per person per year)} & 520 & 6300 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-arvel-brenna-footprints",
+          "question": "The table shows invented data for two countries, Arvel and Brenna. Compare their water footprints and explain how the data could inform each country's decisions about water. [4]",
+          "steps": [
+            "Compare totals: $1900 - 1450 = 450$ m³ per person per year more in Brenna.",
+            "Compare with supply: Arvel uses $0.30 \\times 1450 = 435$ m³ of its own water, about 84% of its 520 m³; Brenna uses $0.85 \\times 1900 = 1615$ m³, about 26% of its 6,300 m³."
+          ],
+          "answer": "Brenna's footprint is 450 m³ per person larger (1,900 against 1,450). Yet Arvel is at risk: it is water stressed, and its own 435 m³ per person uses about 84% of its clean supply. Arvel relies on imports, mostly virtual water in food, for 70% of its footprint, so it should keep importing thirsty crops. Brenna could export water-intensive goods, but could also cut its larger footprint, for example by eating less meat.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Brenna larger by 450 m3 per person; Arvel is water stressed and uses 84% of its supply, relies on imports (virtual water) so should keep importing; Brenna could export or cut footprint",
+            "requires": [
+              "450",
+              "84",
+              [
+                "imports",
+                "importing"
+              ],
+              "virtual water",
+              [
+                "water stressed",
+                "water stress"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-summer-streamflow",
+          "prompt": "In an invented farming region, soil moisture is within its pre-industrial range, but irrigation has pushed summer river flows far below theirs. Which action most directly moves the region back towards the freshwater boundary?",
+          "hint": "Decide whether the problem is blue water or green water, then pick the action that acts on it.",
+          "options": [
+            {
+              "text": "capping summer abstraction from the rivers for irrigation",
+              "correct": true
+            },
+            {
+              "text": "planting new forest on the region's grazing land",
+              "correct": false
+            },
+            {
+              "text": "measuring soil moisture across the region every week",
+              "correct": false
+            },
+            {
+              "text": "building a coastal desalination plant for a new factory",
+              "correct": false
+            }
+          ],
+          "explain": "Only streamflow, blue water, is outside its range, and irrigation is lowering it. Soil moisture is already in range, and new trees transpire more, which can lower streamflow further. Measuring changes nothing, and a plant for new demand leaves river abstraction as it was.",
+          "verify": {
+            "kind": "choice",
+            "truth": "capping summer abstraction from the rivers for irrigation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "governance",
+      "heading": "Shared rivers, rules and citizen science",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "transboundary issue",
+          "statement": "An environmental problem or shared resource that crosses national or regional borders, such as a river flowing through several countries or air pollution blown across a border. No single government can manage it alone.",
+          "plain": "A problem or resource that ignores borders, so countries must cooperate."
+        },
+        {
+          "type": "text",
+          "text": "A shared river is a [[transboundary-issue|transboundary issue]], and upstream states hold the tap. The Tigris and Euphrates rise in Turkey and flow through Syria and Iraq. In January 1990 Turkey cut the Euphrates' flow for about a month to fill the new Atatürk Dam's reservoir, despite protests from Syria and Iraq."
+        },
+        {
+          "type": "text",
+          "text": "International agreement. The 1947 partition of British India split the Indus basin: India held the upstream reaches, Pakistan the irrigated plains. The Indus Waters Treaty of 1960, brokered by the World Bank, divided the rivers between them."
+        },
+        {
+          "type": "text",
+          "text": "Local rules. In the 2022 drought, Southern Water banned hosepipe use for gardens, cars and pools in Hampshire and the Isle of Wight from 5 August, with fines of up to 1,000 pounds, to protect flows in the rivers Test and Itchen."
+        },
+        {
+          "type": "check",
+          "id": "check-drought-evs",
+          "prompt": "A river shared by farms and a town is running low in a drought. Which response best fits an ecocentric value system?",
+          "hint": "Ask whose needs each response puts first: people's, technology's, or the river ecosystem's.",
+          "options": [
+            {
+              "text": "keep a fixed minimum flow for fish and wetlands, even if farms get less",
+              "correct": true
+            },
+            {
+              "text": "ration water by price, so it goes to the farms that earn the most",
+              "correct": false
+            },
+            {
+              "text": "ban garden watering, so every household shares the shortage fairly",
+              "correct": false
+            },
+            {
+              "text": "build a desalination plant, so nobody has to use less water",
+              "correct": false
+            }
+          ],
+          "explain": "Putting the river's needs before farm output values nature for itself: ecocentric. Pricing and fair sharing manage water for people (anthropocentric); a plant that avoids cutting use is technocentric.",
+          "verify": {
+            "kind": "choice",
+            "truth": "keep a fixed minimum flow for fish and wetlands, even if farms get less"
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[citizen-science|Citizen science]] lets anyone collect data. Everyone follows the same protocol, so data can be combined, and results are open to all. Locally it gives many cheap, frequent readings, spots pollution quickly and builds support for saving water."
+        },
+        {
+          "type": "text",
+          "text": "The limits: cheap kits give ranges, not exact values; volunteers make errors; sites cluster near towns; heavy metals need a laboratory. Training, calibrated kits and lab checks on some samples make crowdsourced data more reliable."
+        },
+        {
+          "type": "check",
+          "id": "check-nitrate-strips",
+          "prompt": "Volunteers tested nitrate at five river sites with colour strips, and a laboratory tested the same samples. Values are in mg dm⁻³.\n\n$\\begin{array}{lccccc} \\text{Site} & 1 & 2 & 3 & 4 & 5 \\\\ \\hline \\text{volunteer strip} & 5 & 10 & 10 & 25 & 50 \\\\ \\text{laboratory} & 4.2 & 11.8 & 9.1 & 27.5 & 44.0 \\end{array}$\n\nWhich conclusion do the data support?",
+          "hint": "Compare the two rows column by column: first the order, then the size of each gap.",
+          "options": [
+            {
+              "text": "the strips rank pollution much as the laboratory does, but miss exact values",
+              "correct": true
+            },
+            {
+              "text": "the strips are accurate enough to replace laboratory testing at every site",
+              "correct": false
+            },
+            {
+              "text": "the strips gave a higher nitrate value than the laboratory at every site",
+              "correct": false
+            },
+            {
+              "text": "the volunteer data are useless because no strip matched the laboratory exactly",
+              "correct": false
+            }
+          ],
+          "explain": "Both rows put sites 5 and 4 highest and site 1 lowest. But the strips read sites 2 and 3 as equal (lab 11.8 and 9.1) and site 5 is 6 mg dm⁻³ out. Sites 2 and 4 read lower than the lab, so the strips do not overestimate everywhere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the strips rank pollution much as the laboratory does, but miss exact values"
+          }
+        }
+      ]
+    },
+    {
+      "id": "industrial-supply",
+      "heading": "Supplying water at an industrial scale",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Where demand outruns supply, societies build more ({{lesson:4.2.1}} covers [[desalination|desalination]] basics). The industrial options fall into five groups."
+        },
+        {
+          "type": "text",
+          "text": "Store it: dams, and barrages across estuaries that hold river water back from the sea. Move it: transfer schemes, pipelines and tankers. Make it: desalination; solar distillation (sunlight evaporates salt water under glass and the vapour condenses); dew harvesting with nets; and cloud seeding, spraying particles into clouds to trigger rain, with uncertain results."
+        },
+        {
+          "type": "text",
+          "text": "Clean it: treatment plants that make river water or wastewater safe. Bank it underground: aquifer storage and recovery (ASR) pumps surplus water into an [[aquifer|aquifer]] in wet times and back out of the same well in dry times; artificial recharge (AR) lets water soak in to raise the water table."
+        },
+        {
+          "type": "figure",
+          "id": "4-2-2-desalination-system",
+          "alt": "Systems diagram of a coastal desalination plant. Five boxes: the open sea on the left, the desalination plant using reverse osmosis in the centre, the city water supply on the right, a gas power station above the plant and the coastal seabed near the outfall below it. The open sea and the coastal seabed are steel blue and the city water supply is teal, because they hold water; the plant and the power station are amber, because they are industrial units. Solid arrows show transfers: natural gas into the power station from outside, electricity from the power station to the plant, seawater intake from the open sea to the plant, freshwater from the plant to the city water supply, and brine, saltier and denser than seawater, from the plant to the coastal seabed. A dashed arrow shows a transformation: carbon dioxide and nitrogen oxides leaving the power station upwards, made by burning the gas. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "A desalination plant as a system. Water stores are blue or teal; industrial units are amber. Freshwater is only one output."
+        },
+        {
+          "type": "text",
+          "text": "Every option has costs that can be reduced but rarely removed. The United Arab Emirates gets nearly all its drinking water from desalination, much of it powered by natural gas, which releases $\\ce{CO2}$ and air pollutants."
+        },
+        {
+          "type": "example",
+          "id": "ex-industrial-impacts",
+          "question": "Explain how industrial freshwater production can harm the environment, and how the harm can be reduced. [7]",
+          "steps": [
+            "Plan: take each impact in turn (brine, its chemicals and heat, fossil fuels, aquifers, noise). For each, give its effect on a named part of the system, then how it can be reduced."
+          ],
+          "answer": "Desalination returns brine, often about twice as salty as seawater; being denser, it sinks over the seabed near the outfall, harming seagrass and bottom-living animals. It can also carry anti-scaling chemicals and chlorine, and thermal plants release it warm. Diffusers, or mixing brine with treated wastewater, dilute it before it settles. Most plants burn fossil fuels such as natural gas, as in the UAE, releasing $\\ce{CO2}$, which adds to the enhanced greenhouse effect, and NOx, an air pollutant. Solar or wind power cuts these emissions. Pumping coastal aquifers faster than they recharge lets seawater in; this saline intrusion ruins wells, and capping pumping at the recharge rate holds it back. Pumps and construction add noise that disturbs wildlife and people, reduced by siting plants away from homes and breeding sites.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "brine sinks and harms seabed (diffusers dilute); chemicals and heat; fossil fuels give CO2 and NOx (renewables cut); saline intrusion from over-pumping (cap, recharge); noise (siting)",
+            "requires": [
+              "brine",
+              [
+                "sinks",
+                "denser"
+              ],
+              [
+                "natural gas",
+                "fossil fuels"
+              ],
+              "saline intrusion",
+              "noise",
+              [
+                "solar",
+                "wind"
+              ],
+              [
+                "diffusers",
+                "dilute"
+              ]
+            ],
+            "forbids": [
+              "no environmental impact"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-outfall-diffusers",
+          "prompt": "Invented seagrass survey near the brine outfall of a plant like the one in the figure. Values are seagrass cover (%) of the seabed.\n\n$\\begin{array}{lcccc} \\text{distance from outfall (m)} & 100 & 500 & 1000 & 3000 \\\\ \\hline \\text{before the plant opened} & 62 & 60 & 58 & 61 \\\\ \\text{3 years after opening} & 8 & 25 & 51 & 60 \\\\ \\text{3 years after diffusers were fitted} & 31 & 47 & 56 & 59 \\end{array}$\n\nWhich conclusion do the data support?",
+          "hint": "Compare each row with the row above it, distance by distance, then with the first row.",
+          "options": [
+            {
+              "text": "the diffusers cut the damage, though cover near the outfall is still below its pre-plant level",
+              "correct": true
+            },
+            {
+              "text": "the diffusers cut the damage, and cover near the outfall is back to its pre-plant level",
+              "correct": false
+            },
+            {
+              "text": "the diffusers cut the damage most at 3000 m, where the brine had done the most harm",
+              "correct": false
+            },
+            {
+              "text": "the diffusers made no difference, as cover near the outfall is still below its pre-plant level",
+              "correct": false
+            }
+          ],
+          "explain": "With diffusers, cover rose from 8% to 31% at 100 m and from 25% to 47% at 500 m, so diluting the brine helped. But 31% is half the 62% before the plant, so the harm is reduced, not removed. At 3000 m cover barely moved (61, 60, 59): the brine never reached there, so that site acts as a control. The tempting slip compares only with the first row: every value is still lower, but that ignores the gain over the no-diffuser row.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the diffusers cut the damage, though cover near the outfall is still below its pre-plant level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: governing shared water",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For rules and treaties. Agreed shares replace a race to pump, shared data builds trust, and a dispute procedure offers a way out short of conflict."
+        },
+        {
+          "type": "text",
+          "text": "Against. Enforcement between states is weak, and the upstream state can still cut the flow. Many agreements fix volumes that climate change makes unrealistic, and cover rivers but not groundwater. National shares do not reach marginalized groups automatically."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on scale (a town's hosepipe ban versus a shared basin), time frame, who bears the cost, enforcement, and the decision makers' values."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view avoids sharing conflicts by making more water (dams, transfers, desalination). An [[anthropocentric|anthropocentric]] view negotiates rules, prices and treaties. An [[ecocentric|ecocentric]] view sets basin-wide limits with environmental flows; New Zealand's Te Awa Tupua Act 2017 made the Whanganui River a legal person ({{lesson:9.1}}). Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-treaties",
+          "question": "To what extent can international treaties secure fair access to water from rivers that cross borders? [9]",
+          "steps": [
+            "Plan. Definitions: transboundary issue, water stress, treaty. Claim: clear shares and dispute rules can last decades (Indus Waters Treaty, 1960). Counterclaim: the upstream state still controls the flow (Euphrates, 1990; Indus, 2025). Judgement: largely, depending on political will and power.",
+            "Claim (with example). A treaty turns a dispute into rules. The Indus Waters Treaty (1960), agreed after nine years of World Bank-assisted talks, gave India the three eastern rivers and downstream Pakistan the three western rivers, about 80% of the water. It survived three wars between the two states, and its commission and arbitration procedures kept water reaching Pakistan's farms.",
+            "Counterclaim (with example). The upstream state holds the tap. With no full agreement between Turkey, Syria and Iraq, Turkey cut the Euphrates for about a month in January 1990 to fill the Atatürk Dam, despite protests downstream. Even the Indus treaty was put in abeyance by India in April 2025 after a militant attack in Kashmir: a treaty lasts only as long as the political will behind it."
+          ],
+          "answer": "Conclusion (judgement). Treaties secure fairer access to a large extent, but only while states keep to them: the Indus treaty worked for 65 years, yet one political crisis suspended it. Success depends on the power balance between upstream and downstream states, an independent dispute procedure, and revising shares as climate change alters flows.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent while states comply; depends on upstream-downstream power, independent dispute procedure, revising shares with climate change",
+            "requires": [
+              "large extent",
+              "depends on",
+              "upstream",
+              "dispute",
+              "climate change"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: precise terms, dated examples on both sides, the HL law lens (a treaty and its dispute procedure), balanced analysis and a conditional judgement."
+        },
+        {
+          "type": "check",
+          "id": "check-lake-taro-counterclaim",
+          "prompt": "Two invented countries share Lake Taro. Since 2019 an agreement has capped each country's abstraction at 40% of the lake's yearly inflow. Claim: the agreement has secured the lake's water. Which finding is a counterclaim?",
+          "hint": "For each finding, ask whether it shows the water is still being taken faster than the deal allows for.",
+          "options": [
+            {
+              "text": "wells around the lake, outside the deal's caps, have doubled since 2019",
+              "correct": true
+            },
+            {
+              "text": "both countries have stayed under their caps in every year since 2019",
+              "correct": false
+            },
+            {
+              "text": "a joint commission now publishes the lake's level every month",
+              "correct": false
+            },
+            {
+              "text": "fish catches in the lake have stayed steady since the caps began",
+              "correct": false
+            }
+          ],
+          "explain": "Wells draw the groundwater that feeds the lake, so pumping outside the deal can drain it while both countries keep to their caps. The other three findings support the claim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wells around the lake, outside the deal's caps, have doubled since 2019"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Water stress: clean, accessible water per person (clean, accessible supply in m³ per year ÷ population) below 1,700 m³ per year; remove polluted water and environmental flows first."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Water scarcity counts only availability (physical or economic); water stress also counts quality, environmental flows and access, so a region can be stressed without being scarce."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Freshwater boundary (2023 update): two parts, blue water (streamflow) and green water (soil moisture), each the share of ice-free land where it lies outside its pre-industrial range; both are beyond the boundary."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Industrial supply (dams, barrages, transfers, desalination, solar distillation, dew harvesting, cloud seeding, treatment, ASR, AR) has impacts that can be reduced, rarely removed."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Governance: local rules (drought hosepipe bans) and international agreements (Indus Waters Treaty, 1960); on a shared river with no basin-wide treaty, the upstream state can control the flow (Euphrates, 1990)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: desalination plant as a system. Label the seawater and energy inputs and the freshwater, brine and CO₂/NOx outputs; draw combustion as a transformation."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying that cleaning polluted rivers brings freshwater use back within its planetary boundary. That boundary tracks blue and green water amounts; pollution falls under other boundaries, as the May 2026 Paper 2 mark scheme notes.",
+    "Answering \"how could water use per person be reduced\" with supply measures such as dams or rainwater tanks. The May 2023 Paper 1 mark scheme refused \"collect rainwater\" there; give meters, rising tariffs, bans or efficient appliances.",
+    "Writing \"legislation\" or \"education\" with no mechanism. Say how it changes use: a hosepipe ban stops summer garden watering.",
+    "Treating a small water footprint as proof of sustainable use. A footprint's total counts volume, not whether the source can bear it: a small one drawn from a stressed aquifer can do more harm than a large one from rain-fed farms."
+  ],
+  "examTips": [
+    "When a question contrasts water stress with water scarcity, define the difference first, then use the data. The May 2026 Paper 1 mark scheme credited the point that stress also counts water quality, as well as reasons drawn from the figures.",
+    "\"Explain\" [7] on impacts: make each point a cause and its effect on a named part of the system (dense brine sinks and smothers seabed life), then how to reduce it."
+  ],
+  "readingMinutes": 30
+}

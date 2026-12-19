@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "8.3.1",
+  "slug": "urban-air-pollution-and-acid-deposition",
+  "title": "Urban air pollution and acid deposition",
+  "level": "SL",
+  "topic": 8,
+  "summary": "City air is polluted by human inputs to the atmosphere: nitrogen oxides, sulfur dioxide, carbon monoxide and particulate matter, mostly from burning [[fossil-fuel|fossil fuels]]. Some pollutants are harmful as emitted; others, such as sulfuric and nitric acid, form in the air and fall as [[acid-deposition|acid deposition]] that harms soils, lakes, buildings and lungs. You manage them by changing the activity, controlling the release or restoring the damage.",
+  "goals": [
+    {
+      "text": "Name the main urban air pollutants, tell PM10 from [[pm2-5|PM2.5]], and sort pollutants into primary and secondary.",
+      "bullets": [
+        "8.3.1",
+        "8.3.3"
+      ]
+    },
+    {
+      "text": "Give natural and human sources of [[primary-pollutant|primary pollutants]], and plan a lichen survey that uses an indicator species to track [[pollution|pollution]].",
+      "bullets": [
+        "8.3.2"
+      ]
+    },
+    {
+      "text": "Write the reactions that turn sulfur dioxide and nitrogen oxides into [[acid-rain|acid rain]], and explain its effects on soils, lakes, buildings and lungs.",
+      "bullets": [
+        "8.3.5",
+        "8.3.6"
+      ]
+    },
+    {
+      "text": "Explain how city strategies cut air pollution, and manage sulfur dioxide and nitrogen oxides at three levels.",
+      "bullets": [
+        "8.3.4",
+        "8.3.7"
+      ]
+    },
+    {
+      "text": "Evaluate whether a strategy removes air pollution or only moves it somewhere else.",
+      "bullets": [
+        "8.3.4",
+        "8.3.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3.1",
+    "4.4.1",
+    "5.1.1",
+    "6.2.1",
+    "8.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "acid rain chemistry equations",
+    "primary vs secondary pollutants",
+    "PM2.5 and PM10",
+    "lichen indicator species air pollution",
+    "scrubbers and catalytic converters",
+    "liming acid lakes"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-autumn-potassium",
+      "prompt": "Heavy autumn rain soaks through a sandy field. Dissolved potassium is carried down below the reach of the crop's roots. What is this process called?",
+      "hint": "Follow what happens to the dissolved nutrient, not just to the water.",
+      "options": [
+        {
+          "text": "leaching",
+          "correct": true
+        },
+        {
+          "text": "infiltration",
+          "correct": false
+        },
+        {
+          "text": "surface runoff",
+          "correct": false
+        },
+        {
+          "text": "evaporation",
+          "correct": false
+        }
+      ],
+      "explain": "Dissolved minerals carried down through the soil by percolating water is [[leaching|leaching]]. Infiltration is only water entering the soil surface; runoff flows over it. Revise it in {{lesson:5.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "leaching"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-paint-switch",
+      "prompt": "A furniture factory switches from a solvent-based varnish to a water-based one, so no solvent fumes are made at all. At which level of pollution management does this act?",
+      "hint": "Ask whether the pollutant is still produced and then caught, or never produced.",
+      "options": [
+        {
+          "text": "altering the human activity",
+          "correct": true
+        },
+        {
+          "text": "controlling the release",
+          "correct": false
+        },
+        {
+          "text": "clean-up and restoration",
+          "correct": false
+        }
+      ],
+      "explain": "Changing the process means the fumes are never made, so it alters the activity. A filter on the extractor fan would control the release instead. Revise it in {{lesson:4.4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "altering the human activity"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "pollutants",
+      "heading": "Urban air pollutants and their sources",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "At rush hour, exhausts, brakes, building sites and wood ovens all add substances to city air. Urban air pollution is these human inputs to the atmospheric system, arriving faster than wind and rain can remove them."
+        },
+        {
+          "type": "text",
+          "text": "Four inputs matter most. [[nitrogen-oxides|Nitrogen oxides (NOx)]] form when nitrogen and oxygen from the air combine in hot engines and furnaces. Sulfur dioxide ($\\ce{SO2}$) comes from sulfur in coal and heavy oil. Carbon monoxide (CO) comes from incomplete combustion, mostly in vehicles. Particulate matter is a mix of soot, dust and tiny droplets."
+        },
+        {
+          "type": "definition",
+          "term": "particulate matter",
+          "statement": "Solid or liquid particles suspended in the air, classed by diameter: PM10 is particles 10 micrometres across or less, and PM2.5 is particles 2.5 micrometres or less. PM2.5 is the fine part of PM10.",
+          "plain": "Smoke, soot and dust small enough to float and be breathed in."
+        },
+        {
+          "type": "text",
+          "text": "Size decides the harm. A human hair is about 70 micrometres wide, nearly 30 times a PM2.5 particle. The nose catches many coarser particles, but PM2.5 travels deep into the lungs and inflames them."
+        },
+        {
+          "type": "definition",
+          "term": "primary pollutant",
+          "statement": "A pollutant that is harmful in the form in which it is released, so it is active at its point of emission.",
+          "plain": "Harmful straight out of the exhaust or chimney."
+        },
+        {
+          "type": "definition",
+          "term": "secondary pollutant",
+          "statement": "A pollutant formed in the atmosphere when primary pollutants react with each other or with normal parts of the air, such as oxygen and water vapour, often driven by sunlight.",
+          "plain": "Made in the air from other pollutants."
+        },
+        {
+          "type": "text",
+          "text": "Primary: PM2.5, PM10, carbon monoxide, $\\ce{SO2}$ and NOx (the guide counts PM as primary, though some fine particles also form in the air). Secondary: [[tropospheric-ozone|tropospheric ozone]] (ground-level ozone, made in sunlight from NOx and other exhaust gases), nitric acid and sulfuric acid. Most urban pollutants trace back to burning fossil fuels: directly for the primary ones, indirectly for the secondary ones made from them."
+        },
+        {
+          "type": "text",
+          "text": "Natural sources of primary pollutants include forest fires (smoke, CO and NOx), dust blown off dry land, and volcanic eruptions (ash and $\\ce{SO2}$)."
+        },
+        {
+          "type": "text",
+          "text": "[[anthropogenic|Anthropogenic]] sources include burning to clear forest or crop stubble, burning fossil fuels and biomass (wood, charcoal, dung) for energy, and dust from construction sites and roads."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you study how sunlight turns NOx and volatile organic compounds into tropospheric ozone and photochemical smog, and how weather and relief trap it over a city.",
+          "lesson": "8.3.2"
+        },
+        {
+          "type": "example",
+          "id": "ex-varden-trends",
+          "question": "Annual mean concentrations in the invented city of Varden, in $\\mu\\text{g m}^{-3}$: $\\begin{array}{lcc} \\text{Pollutant} & 2008 & 2024 \\\\ \\hline \\text{SO}_2 & 32 & 8 \\\\ \\text{NO}_2 & 47 & 39 \\\\ \\text{PM2.5} & 13 & 16 \\end{array}$ Between these years Varden closed its coal power station and its population grew by a fifth. Describe the changes and outline possible reasons for them. [5]",
+          "steps": [
+            "Describe each change with both values and a percentage change: (new − old) ÷ old × 100.",
+            "$\\ce{SO2}$: $(8 - 32) \\div 32 \\times 100 = -75\\%$. $\\ce{NO2}$: $(39 - 47) \\div 47 \\times 100 \\approx -17.0\\%$. PM2.5: $(16 - 13) \\div 13 \\times 100 \\approx +23.1\\%$.",
+            "For the reasons, link each pollutant to its source and what changed in it."
+          ],
+          "answer": "Sulfur dioxide fell by 75%, from 32 to 8 µg m⁻³; nitrogen dioxide fell by 17.0%, from 47 to 39; PM2.5 rose by 23.1%, from 13 to 16. Sulfur dioxide fell most because coal, its main source, stopped being burnt when the power station closed. Nitrogen dioxide fell only a little: cleaner engines cut NOx per car, but a larger population probably drives more cars. PM2.5 may have risen from more traffic, dust from building homes for the extra people, and wood burnt for heating. These are possible reasons: the data show a change over time, not its cause.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "SO2 -75% (32 to 8), NO2 -17.0% (47 to 39), PM2.5 +23.1% (13 to 16); SO2 fell as coal power station closed; NO2 fell little: cleaner engines but more cars; PM2.5 rose: traffic, construction dust, wood burning; correlation not cause",
+            "requires": [
+              "75%",
+              "17.0%",
+              "23.1%",
+              "coal",
+              [
+                "more cars",
+                "more traffic"
+              ],
+              [
+                "dust",
+                "construction"
+              ],
+              [
+                "wood",
+                "biomass"
+              ]
+            ],
+            "forbids": [
+              "sulfur dioxide rose"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Lichens as indicators. A lichen takes water and minerals straight from rain and air, so many species die where the air is polluted. Bushy, pollution-sensitive lichens vanish first, crusty, tolerant ones survive longest, and a few nitrogen-loving ones even thrive near traffic. The lichens on tree bark record the air over years, not on one day, which makes them a useful [[indicator-species|indicator species]]."
+        },
+        {
+          "type": "example",
+          "id": "ex-lichen-plan",
+          "question": "Plan an investigation to find out whether lichens show that air pollution falls with distance from a city's ring road. [6]",
+          "steps": [
+            "Give a testable hypothesis, the independent, dependent and control variables, replicates, and how you will analyse the data: one marking point each."
+          ],
+          "answer": "Hypothesis: the number of lichen species on tree trunks increases with distance from the ring road, because NOx and particulates fall. Independent variable: distance, with five sites at 10, 50, 100, 200 and 400 m along a line at right angles to the road. Dependent variable: the number of lichen species and their percentage cover inside a 10 cm by 10 cm grid quadrat held on each trunk. Control variables: the same tree species, a height of 1.5 m, the same compass side of the trunk, and trees of similar girth. Repeat on ten trees at each site, and measure nitrogen dioxide at every site with diffusion tubes left for a month. Plot lichen species against nitrogen dioxide and test the correlation with Spearman's rank; a correlation suggests, but does not prove, that pollution limits lichens.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hypothesis lichen species rise with distance; IV distance at 5 sites; DV species number and % cover in grid quadrat; controls: tree species, height, compass side, girth; 10 trees per site, NO2 diffusion tubes; Spearman's rank, correlation not proof",
+            "requires": [
+              "Hypothesis",
+              "Independent variable",
+              "Dependent variable",
+              "Control variables",
+              [
+                "tree species",
+                "same tree"
+              ],
+              [
+                "ten trees",
+                "Repeat"
+              ],
+              [
+                "diffusion tube",
+                "nitrogen dioxide"
+              ],
+              [
+                "Spearman",
+                "correlation"
+              ]
+            ],
+            "forbids": [
+              "proves that pollution"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hilltop-secondary",
+          "prompt": "A monitoring station on a remote hilltop, 150 km downwind of a coal-burning industrial region and far from any road, measures four pollutants. Which of them is a secondary pollutant?",
+          "hint": "Ask which one did not leave a chimney or exhaust in that form.",
+          "options": [
+            {
+              "text": "sulfuric acid droplets",
+              "correct": true
+            },
+            {
+              "text": "sulfur dioxide",
+              "correct": false
+            },
+            {
+              "text": "carbon monoxide",
+              "correct": false
+            },
+            {
+              "text": "soot particles",
+              "correct": false
+            }
+          ],
+          "explain": "Sulfuric acid forms in the air from sulfur dioxide, oxygen and water, so it is secondary. Sulfur dioxide is its primary parent: it left the chimneys in that form, as did the soot and carbon monoxide, however far they then travelled.",
+          "verify": {
+            "kind": "choice",
+            "truth": "sulfuric acid droplets"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lichen-confound",
+          "prompt": "A student tests whether lichen diversity rises with distance from a motorway, sampling oak trees only: $\\begin{array}{lccccc} \\text{Site} & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{E} \\\\ \\hline \\text{Distance (m)} & 20 & 80 & 150 & 300 & 500 \\\\ \\text{Setting} & \\text{open verge} & \\text{open verge} & \\text{damp wood} & \\text{damp wood} & \\text{damp wood} \\\\ \\text{Trees sampled} & 12 & 12 & 12 & 12 & 12 \\\\ \\text{Mean lichen species per tree} & 1.4 & 1.9 & 4.6 & 5.1 & 5.5 \\\\ \\text{NO}_2\\ (\\mu\\text{g m}^{-3}) & 42 & 31 & 25 & 19 & 15 \\end{array}$ What is the main weakness in concluding that nitrogen dioxide limits the lichens here?",
+          "hint": "Check every row for something other than distance that is not held constant.",
+          "options": [
+            {
+              "text": "the sites change from open verge to damp woodland",
+              "correct": true
+            },
+            {
+              "text": "too few trees were sampled at each site",
+              "correct": false
+            },
+            {
+              "text": "NO₂ was not measured at each site",
+              "correct": false
+            },
+            {
+              "text": "lichen diversity does not change with distance",
+              "correct": false
+            }
+          ],
+          "explain": "Lichens jump from 1.9 to 4.6 species exactly where open verge gives way to damp woodland, and lichens drink straight from the air, so shade and damp could raise diversity alone. Twelve trees per site is a fair sample, and nitrogen dioxide was measured everywhere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the sites change from open verge to damp woodland"
+          }
+        }
+      ]
+    },
+    {
+      "id": "acid-rain",
+      "heading": "Acid rain: how it forms and what it does",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rain is never pure water. Carbon dioxide dissolves in it to form weak carbonic acid, so unpolluted rain has a pH of about 5.6. Rain more acidic than that carries stronger acids made from human emissions."
+        },
+        {
+          "type": "definition",
+          "term": "acid deposition",
+          "statement": "The transfer of acids and acid-forming pollutants from the air to land, water and buildings. Wet deposition falls dissolved in rain, snow or fog; dry deposition settles as gases and particles, mostly close to the source.",
+          "plain": "Acid falling out of the sky, wet or dry."
+        },
+        {
+          "type": "definition",
+          "term": "acid rain",
+          "statement": "Rain, snow or fog with a pH below about 5.6 because it holds sulfuric and nitric acids, formed when sulfur dioxide and nitrogen oxides react with oxygen and water in the air.",
+          "plain": "Rain made more acidic by pollution."
+        },
+        {
+          "type": "text",
+          "text": "Sulfur in coal and oil burns to sulfur dioxide. In the air it reacts with oxygen, then with water, to form sulfuric acid:"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\ce{S + O2 -> SO2} \\qquad \\ce{2SO2 + O2 -> 2SO3} \\qquad \\ce{SO3 + H2O -> H2SO4}"
+        },
+        {
+          "type": "text",
+          "text": "In hot engines and furnaces, nitrogen and oxygen from the air combine. The nitrogen oxides react with more oxygen and with water to form nitric acid:"
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "tex": "\\ce{N2 + O2 -> 2NO} \\qquad \\ce{2NO + O2 -> 2NO2} \\qquad \\ce{4NO2 + O2 + 2H2O -> 4HNO3}"
+        },
+        {
+          "type": "text",
+          "text": "As a system: the wind transfers the gases; turning them into acid is a transformation. Gases can travel hundreds of kilometres before falling as wet deposition, so acid deposition often crosses borders."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-1-acid-deposition",
+          "alt": "Systems diagram of acid deposition. Storages: fossil fuels burnt in power stations and vehicles at the lower left; sulfur dioxide and nitrogen oxides in the air at the upper left; sulfuric and nitric acid in clouds at the upper right; forest soil and trees at the bottom centre; a lake and river at the lower right. Transformations, drawn dashed: combustion releases sulfur dioxide and nitrogen oxides from the fossil fuels into the air; the gases react with oxygen and water vapour to form the acids in the clouds. Transfers, drawn solid: dry deposition of the gases onto the forest soil and trees; wet deposition, as acid rain, from the clouds onto the forest and onto the lake and river; runoff carrying aluminium ions from the forest soil into the lake. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "Acid deposition as a system. Blue: storages in the air; green: the ecosystems that receive the acid; brown: the fuel source. Dashed arrows change the chemical form; solid arrows move matter."
+        },
+        {
+          "type": "text",
+          "text": "On land. Acid water leaches calcium, magnesium and potassium out of the soil, so it loses fertility. It also frees toxic aluminium ions from soil minerals, which damage roots. Acid mist and rain strip the waxy cuticle from leaves and needles, so trees lose foliage and grow less."
+        },
+        {
+          "type": "text",
+          "text": "In fresh water. Aluminium washed in from the soil makes fish gills clog with mucus, so the fish cannot take in enough oxygen. Snails and crustaceans struggle to build calcium carbonate shells and exoskeletons, so the fish and birds that eat them lose food."
+        },
+        {
+          "type": "text",
+          "text": "Buildings and people. Acid dissolves the calcium carbonate in limestone and marble, so carvings blur; it also corrodes steel and strips paint. Sulfate and nitrate particles formed with the acids are part of PM2.5, so breathing them damages and inflames lung tissue."
+        },
+        {
+          "type": "example",
+          "id": "ex-coal-border-rain",
+          "question": "Outline how burning coal in one country can make the rain more acidic in another country. [4]",
+          "steps": [
+            "Follow the sulfur: emission, transport, transformation, deposition. One marking point each."
+          ],
+          "answer": "Sulfur in the coal combines with oxygen as it burns, releasing sulfur dioxide, a primary pollutant, from the power station chimney. Tall chimneys and the wind carry the gas hundreds of kilometres across the border. On the way it reacts with oxygen and water vapour to form sulfuric acid, a secondary pollutant. The acid dissolves in cloud droplets and falls in the other country as rain with a pH below 5.6.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "sulfur burns to SO2 (primary); wind/tall chimneys carry it across border; reacts with oxygen and water to sulfuric acid (secondary); falls as rain below pH 5.6",
+            "requires": [
+              "sulfur dioxide",
+              [
+                "wind",
+                "carry"
+              ],
+              "sulfuric acid",
+              [
+                "oxygen and water",
+                "water vapour"
+              ],
+              [
+                "pH below",
+                "below 5.6"
+              ]
+            ],
+            "forbids": [
+              "carbon dioxide causes acid rain"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-torva-cause",
+          "prompt": "Invented survey data for Lake Torva, in a forested upland catchment with no farms or factories: $\\begin{array}{lcc} & 1975 & 2005 \\\\ \\hline \\text{pH} & 6.5 & 4.8 \\\\ \\text{Dissolved aluminium } (\\mu\\text{g dm}^{-3}) & 20 & 190 \\\\ \\text{Nitrate (mg dm}^{-3}\\text{)} & 0.3 & 0.5 \\\\ \\text{July water temperature } (^{\\circ}\\text{C}) & 14 & 14 \\\\ \\text{Brown trout per net per night} & 11 & 0 \\end{array}$ Which cause best explains the changes?",
+          "hint": "Rule out each cause that one row of the table contradicts.",
+          "options": [
+            {
+              "text": "acid deposition from distant emissions",
+              "correct": true
+            },
+            {
+              "text": "eutrophication from fertilizer runoff",
+              "correct": false
+            },
+            {
+              "text": "carbon dioxide dissolving from the air",
+              "correct": false
+            },
+            {
+              "text": "warm water from a power station",
+              "correct": false
+            }
+          ],
+          "explain": "The pH fell by 1.7 units and aluminium rose almost tenfold, the sign of acid freeing aluminium from soil. With no farms, the small nitrate rise fits nitric acid in rain, not fertilizer, and the temperature is unchanged. Carbon dioxide alone cannot take water below about pH 5.6 or explain the aluminium.",
+          "verify": {
+            "kind": "choice",
+            "truth": "acid deposition from distant emissions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "managing",
+      "heading": "Reducing urban air pollution and acid deposition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Air pollution is managed at the [[three-levels-of-pollution-management|three levels]] you met in {{lesson:4.4.1}}: change the human activity, control the release, or clean up and restore."
+        },
+        {
+          "type": "text",
+          "text": "Altering human activity. Better public transport, safe cycle lanes, limits on car use and pedestrianised town centres cut the fuel burnt in the city. Switching power stations from coal to [[renewable-energy|renewable energy]] cuts sulfur dioxide and NOx at source."
+        },
+        {
+          "type": "text",
+          "text": "Controlling the release. Scrubbers spray a wet slurry of limestone through a power station's exhaust gases. It reacts with sulfur dioxide to form calcium sulfate (gypsum), which is caught. On roads, compulsory [[catalytic-converter|catalytic converters]] clean vehicle exhaust."
+        },
+        {
+          "type": "definition",
+          "term": "catalytic converter",
+          "statement": "A device in a vehicle's exhaust where a hot metal catalyst turns carbon monoxide, nitrogen oxides and unburnt hydrocarbons into carbon dioxide, nitrogen and water. It works only once it is warm and does not reduce carbon dioxide.",
+          "plain": "A filter-like box in the exhaust that turns harmful gases into less harmful ones."
+        },
+        {
+          "type": "text",
+          "text": "Trees, hedges, natural screens and green walls catch particulates on their leaves and keep exhaust away from pavements. They remove only part of the pollution, mostly particles, and do nothing at the source."
+        },
+        {
+          "type": "text",
+          "text": "Restoring damaged systems. Crushed limestone added to acid lakes and soils (liming) neutralises the acid, fertilizer replaces leached nutrients, and healthcare treats the people harmed. These treat effects, so they must go on as long as the deposition does."
+        },
+        {
+          "type": "example",
+          "id": "ex-corvale-centre",
+          "question": "The invented city of Corvale plans to pedestrianise its centre, build protected cycle lanes, run frequent electric buses and plant street trees. Explain how these measures could reduce the PM2.5 and NOx that residents breathe. [7]",
+          "steps": [
+            "Seven developed points: one per measure, plus the knock-on effects of less traffic and where the remaining pollution goes."
+          ],
+          "answer": "Pedestrianising the centre removes exhausts from the streets where most people walk, so combustion NOx and PM2.5 fall where exposure is highest. Protected cycle lanes make cycling safer, so some car trips switch to bikes, which burn no fuel. Frequent electric buses carry many people per vehicle with no exhaust in the street, so fewer cars are needed. Fewer vehicles also cut PM from brake and tyre wear and road dust thrown up by traffic. Less congestion means fewer idling, stop-start engines, which emit the most per kilometre. Street trees trap particulates on their leaves, and rain washes them to the ground. Trees between road and pavement also screen exhaust from people's faces, though the buses' power station may still emit unless it is renewable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pedestrianise: no exhaust where people walk; cycle lanes: car trips switch to bikes; electric buses: no exhaust, fewer cars; fewer vehicles: less brake/tyre wear and road dust; less congestion: fewer idling engines; trees trap particulates; trees screen exhaust from pavements; power station emissions unless renewable",
+            "requires": [
+              "Pedestrianising",
+              "cycling",
+              "electric buses",
+              [
+                "brake",
+                "tyre"
+              ],
+              [
+                "idling",
+                "stop-start"
+              ],
+              "trap particulates",
+              "screen"
+            ],
+            "forbids": [
+              "trees absorb all",
+              "electric buses produce no pollution anywhere"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-kelport-shore-power",
+          "question": "Ferries berthed at Kelport, an invented port beside an old town, run their diesel engines all day to power lights and kitchens. The council plans to make every ship at berth switch off and plug into shore electricity. Evaluate this strategy for cutting the town's sulfur dioxide and NOx. [3]",
+          "steps": [
+            "Give one strength with its reason, one limitation with its reason, and a conclusion that says what success depends on: one marking point each."
+          ],
+          "answer": "Strength: with engines off at berth, no fuel is burnt beside the old town, so its sulfur dioxide and NOx stop at source where people live. Limitation: fitting sockets on the quay and on each ship is costly, and ships still burn fuel while arriving and leaving, so emissions fall only during berthing. Conclusion: it alters the human activity and suits ferries that berth for many hours, so its success depends on the port enforcing it on every ship.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strength: engines off at berth, no SO2/NOx emitted beside town; limitation: costly sockets on quay and ships, ships still burn fuel arriving and leaving; conclusion: alters activity, suits long berthing, depends on enforcement",
+            "requires": [
+              "Strength",
+              "Limitation",
+              "Conclusion",
+              [
+                "engines off",
+                "no fuel is burnt"
+              ],
+              [
+                "costly",
+                "cost"
+              ],
+              [
+                "arriving and leaving",
+                "while arriving"
+              ],
+              [
+                "depends on",
+                "only if"
+              ]
+            ],
+            "forbids": [
+              "removes all air pollution"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-asthma-level",
+          "prompt": "Doctors in an invented city treat more children for asthma on days of high PM2.5. Which measure works at the same level of pollution management as this treatment?",
+          "hint": "Decide whether each measure acts before, at, or after the pollutant's release.",
+          "options": [
+            {
+              "text": "restocking a limed lake with young trout",
+              "correct": true
+            },
+            {
+              "text": "fitting scrubbers to a smelter chimney",
+              "correct": false
+            },
+            {
+              "text": "replacing coal power with wind power",
+              "correct": false
+            },
+            {
+              "text": "closing the city centre to cars",
+              "correct": false
+            }
+          ],
+          "explain": "Treating patients deals with harm already done, so it is clean-up and restoration, like returning fish to a lake once its acid is neutralised. Scrubbers control the release at the chimney; wind power and a car-free centre alter the activity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "restocking a limed lake with young trout"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-converter-test",
+          "prompt": "Exhaust from one invented car, tested on the same route with the same fuel use, in g per km: $\\begin{array}{lcc} & \\text{No converter} & \\text{Working converter} \\\\ \\hline \\text{CO} & 6.0 & 0.7 \\\\ \\text{NOx} & 0.90 & 0.12 \\\\ \\text{Hydrocarbons} & 0.80 & 0.09 \\\\ \\text{CO}_2 & 170 & 180 \\end{array}$ Which conclusion do the data support?",
+          "hint": "Compare each row, then ask what the converter turns each gas into.",
+          "options": [
+            {
+              "text": "CO₂ rose because CO was turned into it",
+              "correct": true
+            },
+            {
+              "text": "CO₂ rose because the engine burnt more fuel",
+              "correct": false
+            },
+            {
+              "text": "NOx fell because it was turned into nitric acid",
+              "correct": false
+            },
+            {
+              "text": "all four gases fell, so the exhaust is clean",
+              "correct": false
+            }
+          ],
+          "explain": "CO fell by 5.3 g per km while CO₂ rose by 10: the converter oxidises CO and hydrocarbons to CO₂ and water, and turns NOx into nitrogen. Fuel use was the same, so the engine did not burn more. Nitric acid forms later in the air, not in the converter.",
+          "verify": {
+            "kind": "choice",
+            "truth": "CO₂ rose because CO was turned into it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Changing the activity (renewable power, fewer car trips) cuts several pollutants and carbon dioxide at once, but it is slow and needs investment and public support."
+        },
+        {
+          "type": "text",
+          "text": "Controlling the release works fast with little change in behaviour. But scrubbers are costly and release carbon dioxide from their limestone, and catalytic converters work only when warm."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on scale (one street or a whole region downwind), the time frame, enforcement, and who pays and who benefits. Poorer neighbourhoods beside main roads often breathe the worst air, an [[environmental-justice|environmental justice]] issue."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the choice. A [[technocentric|technocentric]] view trusts scrubbers, converters and liming. An [[anthropocentric|anthropocentric]] view favours regulation, such as emission limits and congestion charges, for people's long-term benefit. An [[ecocentric|ecocentric]] view wants less burning and consumption, protecting lakes and forests for their own sake. Most people mix these views."
+        },
+        {
+          "type": "check",
+          "id": "check-school-hedge",
+          "prompt": "A head teacher claims: \"A thick hedge along the fence between the playground and the main road will make the air safe for the children.\" Which statement is a counterclaim?",
+          "hint": "Decide whether each statement makes the head teacher's claim more or less likely to hold.",
+          "options": [
+            {
+              "text": "the leaves absorb little of the NOx",
+              "correct": true
+            },
+            {
+              "text": "the leaves trap soot on their surfaces",
+              "correct": false
+            },
+            {
+              "text": "the hedge lifts exhaust above head height",
+              "correct": false
+            },
+            {
+              "text": "no gaps are left for exhaust to blow through",
+              "correct": false
+            }
+          ],
+          "explain": "Vegetation mainly catches particles, so most NOx from the road still reaches the playground: the hedge reduces the problem but cannot make the air safe. Trapping soot, lifting exhaust and leaving no gaps all support the claim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the leaves absorb little of the NOx"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-downwind",
+          "question": "To what extent do strategies that clean a city's air also protect ecosystems downwind? [9]",
+          "steps": [
+            "Plan. Definitions: acid deposition, primary pollutant, three levels of pollution management. Claim: cutting emissions at source protects both (Black Triangle, after 1989). Counterclaim: tall chimneys cleaned British cities but sent sulfur dioxide to Scandinavia. Judgement: only when total emissions fall, because it depends on whether a strategy removes pollution or moves it.",
+            "Claim (with example). Strategies that alter activity or control release cut the total sulfur dioxide and NOx emitted, so less acid forms downwind. In the Black Triangle (Germany, Poland and the Czech Republic), lignite-burning industry had largely destroyed the Jizera Mountains' forests with acid rain. After 1989 the three countries cut emissions, signing a joint declaration in June 1991, and both residents' health and the forests improved.",
+            "Counterclaim (with example). Some city strategies only move pollution. After London's Great Smog of 5–9 December 1952, linked to about 4,000 deaths, Britain lowered ground-level sulfur dioxide mainly with tall chimneys. Urban air improved even while emissions rose, but the gas fell as acid deposition in Scandinavia, where Swedish rivers acidified and Norway recorded falling trout and salmon stocks. Sweden made this its case study at the 1972 UN conference in Stockholm."
+          ],
+          "answer": "Conclusion (judgement). City clean-up protects downwind ecosystems only to the extent that it lowers total emissions: fuel switching, scrubbers and less traffic help both, while dispersal helps the city at the ecosystems' expense. So it depends on whether a strategy removes pollution or moves it, and on cooperation across borders, because the lakes that suffer are often not in the country that emits.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: only to the extent total emissions fall; fuel switching, scrubbers, less traffic help both; dispersal (tall chimneys) helps the city at ecosystems' expense; depends on removing vs moving pollution and on cross-border cooperation",
+            "requires": [
+              "Conclusion",
+              "total emissions",
+              "depends on",
+              [
+                "removes pollution",
+                "removes"
+              ],
+              "moves",
+              [
+                "across borders",
+                "cooperation"
+              ]
+            ],
+            "forbids": [
+              "tall chimneys solve acid deposition"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge, terminology, dated examples, balanced claim and counterclaim, supported conclusion."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Acid rain chemistry: $\\ce{2SO2 + O2 -> 2SO3}$, then $\\ce{SO3 + H2O -> H2SO4}$; $\\ce{2NO + O2 -> 2NO2}$, then $\\ce{4NO2 + O2 + 2H2O -> 4HNO3}$. Unpolluted rain is about pH 5.6 from dissolved carbon dioxide; acid rain is below that."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Primary pollutants are harmful as emitted (PM2.5, PM10, CO, SO₂, NOx). Secondary pollutants form in the air from primary ones (tropospheric ozone, nitric acid, sulfuric acid). Most urban pollutants come directly or indirectly from burning fossil fuels."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "PM10: particles 10 micrometres across or less. PM2.5: 2.5 micrometres or less, part of PM10, and reaches deep into the lungs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Acid deposition: leaches soil nutrients and frees toxic aluminium; strips leaf cuticles; aluminium clogs fish gills; weakens shells and exoskeletons; corrodes limestone, marble, steel and paint; sulfate and nitrate particles formed in the air add to PM2.5, which inflames lungs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Managing SO₂ and NOx: alter the activity (renewable energy, public transport, fewer cars), control the release (scrubbers on chimneys, catalytic converters on vehicles), restore (liming lakes, fertilizer, healthcare)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: acid deposition as a system. Label the fuel source, SO₂ and NOx in the air, the acids in clouds, dry and wet deposition, and the soil and lake that receive them."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Blaming carbon dioxide for acid rain. Carbon dioxide only makes natural rain weakly acidic, about pH 5.6; acid rain comes from sulfur dioxide and nitrogen oxides.",
+    "Offering catalytic converters to cut sulfur dioxide from a power station or smelter. Converters clean vehicle exhaust; at a chimney the release control is a scrubber. The May 2021 Paper 1 mark scheme refused converters for a smelter.",
+    "Writing that acid rain poisons fish directly. Name the route: the acid frees aluminium from the soil, which washes into the lake and clogs the gills.",
+    "Mixing up the two ozones. Tropospheric ozone is a secondary pollutant that harms lungs and plants; the stratospheric ozone layer shields us from UV. The May 2025 Paper 2 mark scheme refused UV effects such as cataracts in a ground-level ozone answer."
+  ],
+  "examTips": [
+    "\"Evaluate\" a strategy [3]: give a strength, a limitation and a conclusion. The November 2021 Paper 1 mark scheme gave no mark for naming a strategy alone.",
+    "When asked for a source, name the process that releases the pollutant, such as vehicle exhaust or burning fossil fuels. The May 2026 Paper 1 mark scheme did not accept \"buses\" or \"cars\" alone as a source of PM2.5.",
+    "\"Outline possible reasons\" for a trend: link each pollutant to its source and say what changed in that source. Trees earn the mark only when you say they trap or absorb the pollutant (November 2021 Paper 1)."
+  ],
+  "readingMinutes": 30
+}

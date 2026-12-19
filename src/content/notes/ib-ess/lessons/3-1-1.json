@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "3.1.1",
+  "slug": "biodiversity-natural-selection-speciation-and-simpsons-index",
+  "title": "Biodiversity, natural selection, speciation and Simpson's index",
+  "level": "SL",
+  "topic": 3,
+  "summary": "[[biodiversity|Biodiversity]] is the variety of life at three levels: habitats, [[species|species]] and genes, and each level helps living systems recover from disturbance. It arises by [[evolution|evolution]] through [[natural-selection|natural selection]] and [[speciation|speciation]]. [[simpsons-reciprocal-index|Simpson's reciprocal index]] puts a number on [[species-diversity|species diversity]], so you can compare sites and track change.",
+  "goals": [
+    {
+      "text": "Describe the three levels of biodiversity and explain how each one adds [[resilience|resilience]].",
+      "bullets": [
+        "3.1.1",
+        "3.1.2"
+      ]
+    },
+    {
+      "text": "Outline evolution by [[natural-selection|natural selection]] step by step, and explain how [[speciation|speciation]] forms new species.",
+      "bullets": [
+        "3.1.3",
+        "3.1.4",
+        "3.1.5",
+        "3.1.6"
+      ]
+    },
+    {
+      "text": "Tell [[species-richness|species richness]] from evenness, and calculate Simpson's reciprocal index from survey data.",
+      "bullets": [
+        "3.1.7",
+        "3.1.8"
+      ]
+    },
+    {
+      "text": "Plan a fair comparison of diversity, read monitoring data, and explain how knowledge of biodiversity is gathered and used.",
+      "bullets": [
+        "3.1.8",
+        "3.1.9"
+      ]
+    },
+    {
+      "text": "Evaluate whether genetic or species diversity matters more for resilience.",
+      "bullets": [
+        "3.1.2"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.2",
+    "1.3.2",
+    "2.1.1",
+    "2.1.3",
+    "2.1.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "Simpson's diversity index calculation",
+    "species richness vs evenness",
+    "levels of biodiversity",
+    "steps of natural selection",
+    "how speciation happens",
+    "citizen science biodiversity surveys"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-marsh-flood",
+      "prompt": "A storm floods two invented salt marshes with seawater. Marsh A's plant cover is back to normal after one season; Marsh B's is still recovering ten years later. Which statement is correct?",
+      "hint": "Think about how quickly each system returns to its earlier state.",
+      "options": [
+        {
+          "text": "Marsh A is more resilient",
+          "correct": true
+        },
+        {
+          "text": "Marsh B is more resilient",
+          "correct": false
+        },
+        {
+          "text": "neither is resilient, since both changed",
+          "correct": false
+        }
+      ],
+      "explain": "Resilience is the ability to absorb a disturbance and return to the earlier state, so the faster-recovering marsh is more resilient, even though it changed for a while. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Marsh A is more resilient"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-anemone-estimate",
+      "prompt": "Ten $1 \\text{ m}^2$ [[quadrat|quadrats]] placed at random in an invented $350 \\text{ m}^2$ wood held 54 wood anemone plants in total. Estimate the number of wood anemones in the whole wood.",
+      "hint": "Find the mean number per square metre first, then scale it up to the wood.",
+      "options": [
+        {
+          "text": "$1890$",
+          "correct": true
+        },
+        {
+          "text": "$18900$",
+          "correct": false
+        },
+        {
+          "text": "$65$",
+          "correct": false
+        }
+      ],
+      "explain": "Mean $= 54 \\div 10 = 5.4$ per $\\text{m}^2$, and $5.4 \\times 350 = 1890$. Multiplying the total, 54, by 350 gives $18\\,900$, and dividing the area by the mean, $350 \\div 5.4$, gives about 65. Revise it in {{lesson:2.1.3}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "54/10*350"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "levels",
+      "heading": "Three levels of biodiversity and resilience",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture an invented river valley with a beech wood, a wet meadow, a reedbed and the river."
+        },
+        {
+          "type": "definition",
+          "term": "biodiversity",
+          "statement": "The total diversity of living systems. It exists at three levels: [[habitat-diversity|habitat diversity]], species diversity and [[genetic-diversity|genetic diversity]].",
+          "plain": "All the variety of life in a place, from whole habitats down to the genes inside one species."
+        },
+        {
+          "type": "text",
+          "text": "Habitat diversity is the range of habitats: here, wood, meadow, reedbed and river. [[species-diversity|Species diversity]] is the variety of species in a [[community|community]]: how many there are and how evenly their numbers are spread."
+        },
+        {
+          "type": "text",
+          "text": "Genetic diversity is the range of genes within a [[population|population]] or species: the meadow's buttercups differ in flowering time and drought tolerance."
+        },
+        {
+          "type": "text",
+          "text": "The levels are linked. More habitats provide more niches, so more species can live there. A large population spread across varied habitats usually keeps more genetic diversity than a small one in one place."
+        },
+        {
+          "type": "text",
+          "text": "Each level adds [[resilience|resilience]], the ability of a living system to absorb a disturbance and recover."
+        },
+        {
+          "type": "text",
+          "text": "Genetic diversity → some individuals carry variations that survive a new disease or a hotter climate → the population survives and recovers."
+        },
+        {
+          "type": "text",
+          "text": "Species diversity → several species do each job, such as pollinating or grazing → if one species is lost, others keep the job going."
+        },
+        {
+          "type": "text",
+          "text": "Habitat diversity → some patches escape a fire or flood → survivors in these refuges recolonise the damaged areas."
+        },
+        {
+          "type": "example",
+          "id": "ex-gecko-island",
+          "question": "An invented gecko lives only in one patch of scrub on a small island, and all 400 geckos descend from a few founders. A related gecko lives across a large mainland area of forest, scrub and rocky hills. Outline three reasons why the island population is less resilient. [3]",
+          "steps": [
+            "Give one reason per mark. Tie each to a level of biodiversity or to population size, and say what it does to recovery."
+          ],
+          "answer": "Descended from a few founders, the island geckos have low genetic diversity, so few or none may carry variations that survive a new disease or a change in climate. They live in a single habitat, so one fire or storm could destroy it all and leave no refuge for survivors. The population is small and isolated, so no geckos can arrive from elsewhere to rebuild numbers after a crash.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low genetic diversity, so no variants survive a new threat; one habitat, so no refuge; small and isolated, so no immigrants to rebuild numbers",
+            "requires": [
+              "low genetic diversity",
+              [
+                "new disease",
+                "change in climate"
+              ],
+              [
+                "single habitat",
+                "one habitat"
+              ],
+              "no refuge",
+              "isolated",
+              [
+                "rebuild numbers",
+                "arrive from elsewhere"
+              ]
+            ],
+            "forbids": [
+              "high genetic diversity"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-farm-habitat",
+          "prompt": "An invented sheep farm wants to raise its habitat diversity. Which plan does that?",
+          "hint": "Ask which level of biodiversity each plan changes.",
+          "options": [
+            {
+              "text": "dig a pond in a corner of the field",
+              "correct": true
+            },
+            {
+              "text": "add three wildflower species to the meadow",
+              "correct": false
+            },
+            {
+              "text": "bring in rams from a distant flock",
+              "correct": false
+            },
+            {
+              "text": "double the size of the sheep flock",
+              "correct": false
+            }
+          ],
+          "explain": "A pond is a new habitat, so it adds niches. New wildflowers raise species diversity in a habitat that is already there, and rams from another flock add genetic diversity. A bigger flock changes only numbers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dig a pond in a corner of the field"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "heading": "Evolution, natural selection and speciation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Life on Earth has been changing for billions of years, and natural selection never stops, because environments keep changing. Today's biodiversity is the result."
+        },
+        {
+          "type": "definition",
+          "term": "evolution",
+          "statement": "Cumulative change in the inherited traits of a population or species over many generations.",
+          "plain": "Inherited features shift, step by step, from one generation to the next."
+        },
+        {
+          "type": "definition",
+          "term": "natural selection",
+          "statement": "The mechanism that drives evolution: individuals with heritable variations that suit their surroundings survive and reproduce more often than others, so the genes for those variations become more frequent over generations.",
+          "plain": "The environment decides which variations get passed on, without anyone choosing."
+        },
+        {
+          "type": "text",
+          "text": "1. Variation. Genetic diversity means individuals in a [[population|population]] differ, and many differences are heritable."
+        },
+        {
+          "type": "text",
+          "text": "2. Overproduction. Populations produce more offspring than the environment can support."
+        },
+        {
+          "type": "text",
+          "text": "3. [[competition|Competition]]. Individuals compete for limited resources such as food, water, space and mates."
+        },
+        {
+          "type": "text",
+          "text": "4. Different survival. Individuals whose variations suit the environment better survive and reproduce more often."
+        },
+        {
+          "type": "text",
+          "text": "5. Inheritance. They pass the genes for those variations to their offspring, so over many generations the frequency of advantageous genes rises."
+        },
+        {
+          "type": "example",
+          "id": "ex-grain-beetles",
+          "question": "The flour beetles in an invented grain store have been sprayed with the same insecticide every month for ten years. At first the spray killed almost all of them; now most survive it, and tolerance of the spray is inherited. Outline how natural selection could make tolerant beetles common. [4]",
+          "steps": [
+            "Write the steps of natural selection in order, applying each one to the beetles."
+          ],
+          "answer": "The beetles varied in how well they tolerated the insecticide, and this variation is heritable. They produce more offspring than the store can support, so they compete for limited food and space. Each spraying killed most of the beetles without tolerance, so tolerant beetles survived to reproduce. They passed on the genes for tolerance, so the frequency of these genes rose over many generations.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "heritable variation in tolerance; overproduction and competition; spraying kills the rest, tolerant beetles survive and reproduce; genes passed on, frequency rises over generations",
+            "requires": [
+              "varied",
+              "heritable",
+              "more offspring",
+              "compete",
+              "survived to reproduce",
+              "frequency",
+              "many generations"
+            ],
+            "forbids": [
+              "need to",
+              "in order to survive",
+              "decide to"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hare-ears",
+          "prompt": "Over 40 years of hotter summers, the mean ear length of hares in an invented desert region rose from 11.2 cm to 12.0 cm. Long ears lose heat. Which extra finding would most support explaining this change by natural selection?",
+          "hint": "List the conditions natural selection needs, then find the one the data leave open.",
+          "options": [
+            {
+              "text": "young raised in a cool enclosure grow their parents' ear length",
+              "correct": true
+            },
+            {
+              "text": "young raised in hot conditions grow longer ears than in cool",
+              "correct": false
+            },
+            {
+              "text": "the region's summers warmed steadily over the 40 years",
+              "correct": false
+            },
+            {
+              "text": "the number of hares in the region doubled over the 40 years",
+              "correct": false
+            }
+          ],
+          "explain": "Natural selection acts only on heritable variation, so the missing evidence is that ear length passes from parents to young whatever the climate. Ears that grow longer in hot conditions change within one life and are not inherited, so that finding points away from natural selection. Warmer summers and more hares show the pressure and the numbers, not inheritance.",
+          "verify": {
+            "kind": "choice",
+            "truth": "young raised in a cool enclosure grow their parents' ear length"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "speciation",
+          "statement": "The formation of a new species through evolution: a population becomes isolated, adapts differently from the rest of its species, and in time can no longer interbreed with it to produce fertile offspring.",
+          "plain": "One species splits into two when part of it is cut off long enough."
+        },
+        {
+          "type": "text",
+          "text": "A barrier, such as a sea or a mountain range, splits a population → no genes flow between the parts → each part faces different conditions, so selection favours different variations → after many generations, the two can no longer interbreed: they are separate [[species|species]]."
+        },
+        {
+          "type": "text",
+          "text": "When the Isthmus of Panama closed, 3.0 to 3.5 million years ago, it split shallow-sea animals into Caribbean and Pacific populations. Pairs of snapping shrimps (Alpheus), one on each side, still look alike, but tests show they have diverged in their genes and in their ability to breed together (Knowlton and others, 1993)."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you see how mutation and sexual reproduction create genetic diversity, the ways populations become reproductively isolated, and named cases of speciation.",
+          "lesson": "3.1.2"
+        },
+        {
+          "type": "check",
+          "id": "check-frog-species",
+          "prompt": "Two populations of an invented tree frog have lived on separate islands for 50 000 years. Which observation would show that they have become separate species?",
+          "hint": "Use the definition of a species.",
+          "options": [
+            {
+              "text": "crosses between them give infertile young",
+              "correct": true
+            },
+            {
+              "text": "their skin colours are now clearly different",
+              "correct": false
+            },
+            {
+              "text": "they have been apart for many thousands of years",
+              "correct": false
+            },
+            {
+              "text": "they now eat different kinds of insect",
+              "correct": false
+            }
+          ],
+          "explain": "A species can interbreed to produce fertile offspring, so infertile young show the populations have split. Colour, diet and time apart show adaptation or isolation, but the frogs might still breed together.",
+          "verify": {
+            "kind": "choice",
+            "truth": "crosses between them give infertile young"
+          }
+        }
+      ]
+    },
+    {
+      "id": "simpson",
+      "heading": "Richness, evenness and Simpson's reciprocal index",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "species richness",
+          "statement": "The number of different species in a community.",
+          "plain": "How many kinds there are."
+        },
+        {
+          "type": "definition",
+          "term": "species evenness",
+          "statement": "How similar the population sizes of the different species in a community are.",
+          "plain": "Whether every kind is about equally common, or one kind dominates."
+        },
+        {
+          "type": "text",
+          "text": "Water beetles caught in two invented ponds with the same effort: $\\begin{array}{lcc} \\text{Species} & \\text{Pond A} & \\text{Pond B} \\\\ \\hline \\text{W} & 9 & 27 \\\\ \\text{X} & 9 & 3 \\\\ \\text{Y} & 9 & 3 \\\\ \\text{Z} & 9 & 3 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Both ponds have a [[species-richness|species richness]] of 4 and 36 beetles. Pond A has perfect [[species-evenness|species evenness]]; Pond B is dominated by W, so it is less diverse."
+        },
+        {
+          "type": "text",
+          "text": "Both parts matter. Higher richness means more species to fill each role. Higher evenness means no species dominates, and none is so rare that one bad year could wipe it out locally."
+        },
+        {
+          "type": "formula",
+          "tex": "D = \\dfrac{N(N-1)}{\\sum n(n-1)} \\qquad (N = \\text{total number of individuals of all species}, \\; n = \\text{number of individuals of one species})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "This is [[simpsons-reciprocal-index|Simpson's reciprocal index]]. $\\sum$ means \"add up for every species\". D is 1 when only one species is present, its lowest value, and it rises with both richness and evenness."
+        },
+        {
+          "type": "text",
+          "text": "For the ponds, $N(N-1) = 36 \\times 35 = 1260$. Pond A: $D = \\dfrac{1260}{4 \\times 9 \\times 8} = \\dfrac{1260}{288} \\approx 4.38$. Pond B: $D = \\dfrac{1260}{27 \\times 26 + 3 \\times (3 \\times 2)} = \\dfrac{1260}{720} = 1.75$."
+        },
+        {
+          "type": "example",
+          "id": "ex-simpson-moths",
+          "question": "A light trap in an invented oak wood caught these moths in one night: $\\begin{array}{lc} \\text{Species} & n \\\\ \\hline \\text{large yellow underwing} & 17 \\\\ \\text{heart and dart} & 12 \\\\ \\text{common footman} & 6 \\\\ \\text{buff ermine} & 4 \\\\ \\text{poplar hawk-moth} & 2 \\end{array}$ Calculate Simpson's reciprocal index, $D$, to 2 decimal places. [2]",
+          "steps": [
+            "Add the counts: $N = 17 + 12 + 6 + 4 + 2 = 41$, so $N(N-1) = 41 \\times 40 = 1640$.",
+            "Work out $n(n-1)$ for each species: $17 \\times 16 = 272$, $12 \\times 11 = 132$, $6 \\times 5 = 30$, $4 \\times 3 = 12$ and $2 \\times 1 = 2$.",
+            "Add them: $\\sum n(n-1) = 272 + 132 + 30 + 12 + 2 = 448$.",
+            "Substitute and divide: $D = \\dfrac{1640}{448} = 3.6607\\ldots$, then round only at the end."
+          ],
+          "answer": "$D \\approx 3.66$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(41*40)/(17*16+12*11+6*5+4*3+2*1)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-simpson-larvae",
+          "prompt": "A net sample from an invented gravel-pit lake found these dragonfly larvae: $\\begin{array}{lc} \\text{Species} & n \\\\ \\hline \\text{A} & 15 \\\\ \\text{B} & 8 \\\\ \\text{C} & 6 \\\\ \\text{D} & 2 \\end{array}$ What is Simpson's reciprocal index, to 2 decimal places?",
+          "hint": "Find N first, then work out $n(n-1)$ for every species before you divide.",
+          "options": [
+            {
+              "text": "$D \\approx 3.12$",
+              "correct": true
+            },
+            {
+              "text": "$D \\approx 2.92$",
+              "correct": false
+            },
+            {
+              "text": "$D \\approx 0.32$",
+              "correct": false
+            },
+            {
+              "text": "$D \\approx 2.83$",
+              "correct": false
+            }
+          ],
+          "explain": "$N = 31$, so $N(N-1) = 930$, and $\\sum n(n-1) = 210 + 56 + 30 + 2 = 298$, giving $D = 930 \\div 298 \\approx 3.12$. Dropping every $-1$ gives $961 \\div 329 \\approx 2.92$. Dropping the $-1$ only in the species terms gives $930 \\div 329 \\approx 2.83$. Dividing the wrong way up gives $0.32$, below the lowest possible value of 1.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "(31*30)/(15*14+8*7+6*5+2*1)",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-meadow-compare",
+          "prompt": "Two invented hay meadows were sampled the same way, with 20 random quadrats each in June: $\\begin{array}{lcc} & \\text{Meadow F} & \\text{Meadow G} \\\\ \\hline \\text{Number of species} & 6 & 4 \\\\ D & 1.8 & 3.5 \\end{array}$ Which conclusion do the data support?",
+          "hint": "Recall what D combines, then compare both rows of the table.",
+          "options": [
+            {
+              "text": "G's species are more even, so G is more diverse",
+              "correct": true
+            },
+            {
+              "text": "F has more species, so F is more diverse",
+              "correct": false
+            },
+            {
+              "text": "a lower D means more even, so F is more diverse",
+              "correct": false
+            }
+          ],
+          "explain": "D combines richness and evenness, and a higher D means more diversity. G has fewer species but a much higher D, so its individuals must be spread far more evenly; F is probably dominated by one or two species.",
+          "verify": {
+            "kind": "choice",
+            "truth": "G's species are more even, so G is more diverse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "monitoring",
+      "heading": "Fair comparisons, monitoring and knowledge of biodiversity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Simpson's index lets you compare [[ecosystem|ecosystems]], or follow one over time, but only if the samples are comparable."
+        },
+        {
+          "type": "text",
+          "text": "Compare like with like: the same type of organism (plants with plants, beetles with beetles) in the same type of ecosystem. Use the same method, sample size and number of samples, in the same season."
+        },
+        {
+          "type": "text",
+          "text": "Place samples by [[random-sampling|random sampling]], or along a [[transect|transect]] for a gradient."
+        },
+        {
+          "type": "figure",
+          "id": "3-1-1-heath-grazing",
+          "alt": "Line graph of invented survey data from a lowland heath, sampled each June from 2015 to 2024. The x-axis is the year; the y-axis is Simpson's reciprocal index (D) for plants, from 0 to 5. Grazed area: 2.1 in 2015, 2.0 in 2016, 2.1 in 2017, 2.0 in 2018, 2.6 in 2019, 3.3 in 2020, 3.9 in 2021, 4.2 in 2022, 4.3 in 2023 and 4.3 in 2024. Ungrazed area: 2.2 in 2015, 2.1 in 2016, 2.1 in 2017, 2.0 in 2018, 1.9 in 2019, 1.9 in 2020, 1.8 in 2021, 1.7 in 2022, 1.7 in 2023 and 1.6 in 2024. A dashed vertical line between 2018 and 2019 marks when ponies were brought in to the grazed area.",
+          "caption": "Invented data: plant diversity on a heath, same quadrat method every June. Ponies graze one area from late 2018."
+        },
+        {
+          "type": "example",
+          "id": "ex-heath-grazing",
+          "question": "Using the figure, describe and explain the change in Simpson's reciprocal index in the grazed area from 2015 to 2024. [4]",
+          "steps": [
+            "Describe first, quoting values and years. Then use the ungrazed area as a comparison, then explain."
+          ],
+          "answer": "In the grazed area, D stayed at about 2.0 to 2.1 from 2015 to 2018. After the ponies arrived it rose steeply to 4.3 by 2023, then levelled off. Meanwhile the ungrazed area fell slowly from 2.2 to 1.6, so the rise is most likely due to grazing, not weather. Ponies keep the dominant tall grasses and shrubs short, so more species grow, in more even numbers, raising D.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "flat at 2.0-2.1 until 2018, rose to 4.3 by 2023 then levelled; ungrazed fell 2.2 to 1.6; grazing removes dominant plants, so more species and more even",
+            "requires": [
+              "2018",
+              "4.3",
+              "levelled off",
+              "ungrazed",
+              "1.6",
+              "dominant",
+              [
+                "more even",
+                "evenness"
+              ],
+              [
+                "more species",
+                "richness"
+              ]
+            ],
+            "forbids": [
+              "ponies add species"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-fair-comparison",
+          "prompt": "A student will compare the plant diversity of two invented chalk grasslands using Simpson's index. Which plan gives a fair comparison?",
+          "hint": "A fair plan changes nothing except the place being sampled.",
+          "options": [
+            {
+              "text": "ten random quadrats in each grassland, in June",
+              "correct": true
+            },
+            {
+              "text": "ten random quadrats in one grassland, five in the other",
+              "correct": false
+            },
+            {
+              "text": "ten random quadrats in each, one site in June, one in October",
+              "correct": false
+            },
+            {
+              "text": "ten quadrats in each, placed on the most flowery patches",
+              "correct": false
+            }
+          ],
+          "explain": "Same method, sample number, month and random placing make the values comparable. Fewer quadrats find fewer species, October misses plants that have died back, and picking flowery patches is biased.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ten random quadrats in each grassland, in June"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-orchard-method",
+          "question": "An invented nature reserve stops mowing half of its grassland; the other half is still mown. Outline how a student could find out whether the species diversity of ground beetles in the unmown half changes over the next five years. [4]",
+          "steps": [
+            "One marking point per sentence: how the beetles are caught, what stays the same each year, what is counted, and how the counts show a change that mowing, not weather, caused."
+          ],
+          "answer": "Sink 10 pitfall traps (cups level with the soil surface) at random coordinates in each half, to avoid bias. Use the same traps, set for the same number of days in the same week of July every year, because beetle activity changes with season and weather. Count the individuals of every beetle species caught, then release them; species need only be told apart, not named. Calculate Simpson's reciprocal index for each half each year: a rising D in the unmown half, but not in the mown half, shows that stopping mowing raised diversity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "random pitfall traps in each half; same traps, days and week each year; count individuals of every species, told apart; Simpson's index each year, mown half as a control",
+            "requires": [
+              "random",
+              "pitfall",
+              [
+                "same week",
+                "same number of days"
+              ],
+              "every beetle species",
+              "told apart",
+              "Simpson's reciprocal index",
+              [
+                "mown half",
+                "control"
+              ]
+            ],
+            "forbids": [
+              "Lincoln index"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Managers can only protect what they know about. Knowing which species live where, and their trends, shows where to act first and whether the action works."
+        },
+        {
+          "type": "text",
+          "text": "[[citizen-science|Citizen science]]: volunteers send records through apps such as iNaturalist and eBird, or join a bioblitz, a one-day survey of everything in an area. They cover huge areas cheaply but favour easy-to-reach places and eye-catching species, so experts check the records."
+        },
+        {
+          "type": "text",
+          "text": "Voluntary agencies, such as wildlife charities, run standard surveys with trained volunteers. Government-funded agencies run long-term national monitoring and use it to set legal protection."
+        },
+        {
+          "type": "text",
+          "text": "Trained local people add depth. Indigenous people and parabiologists (local people trained to identify and survey species) can work year-round in remote places. In Australia, government-funded Indigenous ranger groups monitor wildlife on their country, combining training with traditional knowledge."
+        },
+        {
+          "type": "example",
+          "id": "ex-survey-region",
+          "question": "A government plans to protect a large, remote mountain region (invented) whose wildlife has never been surveyed. Explain how different groups could gather knowledge of its biodiversity, and how that knowledge would help managers conserve it. [7]",
+          "steps": [
+            "Seven developed points: who gathers the data and how, a limitation that needs a fix, then how managers use the results."
+          ],
+          "answer": "Government-funded scientists can survey fixed sites with standard methods, such as quadrats and traps, to give a baseline list of species and their abundance. Repeating the same surveys each year lets managers detect change, such as a falling Simpson's index. Volunteers recording sightings on phone apps, a form of citizen science, add many records at low cost. Experts must check these records, because volunteers may misidentify species and favour easy-to-reach places and eye-catching animals. Local and indigenous people trained as parabiologists can survey remote valleys all year and add traditional knowledge of where rare species live. The combined data show where rare or endemic species are concentrated, so managers can prioritise those areas for protection. Trends linked to threats, such as overgrazing, show which actions are needed, and later surveys show whether those actions work.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "government standard surveys give a baseline; repeats detect change; citizen science adds cheap records; experts check misidentification and bias; trained parabiologists survey remote areas; data set priorities; trends guide and test actions",
+            "requires": [
+              "standard methods",
+              "baseline",
+              "detect change",
+              "citizen science",
+              "misidentify",
+              "parabiologists",
+              "prioritise",
+              "whether those actions work"
+            ],
+            "forbids": [
+              "citizen science is always accurate"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: genetic or species diversity?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Genetic diversity first: variation within a species → some individuals survive a new disease, pest or climate → the population recovers and adapts. Small, isolated populations lose this variation fastest."
+        },
+        {
+          "type": "text",
+          "text": "Species diversity first: many species → several share each role, such as pollinating or decomposing → when one fails, others keep the ecosystem working."
+        },
+        {
+          "type": "text",
+          "text": "Which matters more depends on the scale (one population or a whole ecosystem), the type of threat (aimed at one species, or hitting all) and the time frame (adapting takes generations; a backup species works at once)."
+        },
+        {
+          "type": "text",
+          "text": "Values shape priorities. A [[technocentric|technocentric]] view boosts genetic diversity directly, by moving animals between populations or using gene banks. An [[anthropocentric|anthropocentric]] view protects the diversity behind services such as pollination. An [[ecocentric|ecocentric]] view protects whole habitats, with little intervention."
+        },
+        {
+          "type": "check",
+          "id": "check-forest-counterclaim",
+          "prompt": "A student argues: \"Genetic diversity matters more than species diversity for a forest's resilience.\" Which observation from invented forests is a counterclaim to this?",
+          "hint": "Decide which level of biodiversity each observation is about.",
+          "options": [
+            {
+              "text": "A forest of eight tree species kept most of its canopy when a beetle killed its pines.",
+              "correct": true
+            },
+            {
+              "text": "Pines grown from many parent trees included some that survived a new blight.",
+              "correct": false
+            },
+            {
+              "text": "Oaks with rare resistance genes survived a mildew that killed most other oaks.",
+              "correct": false
+            },
+            {
+              "text": "Beech seedlings raised from varied seed sources coped better with a long drought.",
+              "correct": false
+            }
+          ],
+          "explain": "The mixed forest survived because other tree species took over when one was lost: evidence for species diversity, against the student. The pines, oaks and beeches each show variation within one species helping it survive, which supports the claim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "A forest of eight tree species kept most of its canopy when a beetle killed its pines."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-genetic-species",
+          "question": "To what extent is genetic diversity more important than species diversity for the resilience of living systems? [9]",
+          "steps": [
+            "Plan. Definitions: resilience, genetic and species diversity. Claim: genetic diversity lets a population survive and adapt (Florida panther, 1995). Counterclaim: species diversity keeps an ecosystem working under stress (Cedar Creek drought, 1987–88). Judgement: neither always matters more; it depends on the scale of the system and the type of disturbance.",
+            "Claim (with example). Genetic diversity gives a population the variation it needs to survive new threats and adapt. Before 1995, the few Florida panthers left in southern Florida were so inbred that they showed inbreeding depression. In 1995, managers released eight female pumas from Texas into the population. Panther numbers then tripled and genetic heterozygosity, a measure of genetic diversity, doubled (Johnson and others, 2010).",
+            "Counterclaim (with example). Genetic diversity helps one species, but an ecosystem's functions depend on many. In a long-term study at Cedar Creek, Minnesota, grassland plots with more plant species kept more of their productivity through the severe 1987–88 drought and recovered more fully (Tilman and Downing, 1994). Each species lost weakened drought resistance more than the one before, because species cope with stress in different ways."
+          ],
+          "answer": "Conclusion (judgement). Neither level is always more important. Genetic diversity matters most when a threat targets one species, such as inbreeding or a new disease in a small population. Species diversity matters most when a broad stress, such as drought, hits a whole community. So the answer depends on the scale of the system and the type of disturbance, and resilient systems need both.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "neither level is always more important; genetic diversity for single-species threats, species diversity for community-wide stress; depends on scale and type of disturbance",
+            "requires": [
+              "neither level is always more important",
+              "targets one species",
+              "whole community",
+              "depends on the scale",
+              "type of disturbance"
+            ],
+            "forbids": [
+              "genetic diversity is always more important",
+              "species diversity is always more important"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, correct terminology, specific dated examples, a balanced claim and counterclaim, and a supported conclusion."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "D = \\dfrac{N(N-1)}{\\sum n(n-1)} \\qquad (\\text{Simpson's reciprocal index}; \\; N = \\text{total individuals of all species}, \\; n = \\text{individuals of one species})",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A higher Simpson's D means higher species diversity: more species (richness), more similar population sizes (evenness), or both. D is 1 when only one species is present. Compare D only for the same type of organism, ecosystem and sampling method."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Biodiversity has three levels: habitat diversity (range of habitats), species diversity (richness and evenness) and genetic diversity (range of genes within a species). Each level adds resilience."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Natural selection: heritable variation → overproduction → competition for limited resources → better-adapted individuals survive and reproduce more → advantageous genes become more frequent over generations."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Speciation: a population is isolated → no gene flow → it adapts differently → after many generations it can no longer interbreed with the original species to produce fertile offspring."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Dropping the $-1$ in Simpson's index. Work out $n(n-1)$ for every species (one individual gives 0) and $N(N-1)$ for the total; $n^2$ and $N^2$ give a different, wrong D.",
+    "Writing that isolation alone makes a new species or explains high endemism. Add that the isolated population adapts differently and in time can no longer interbreed; the May 2026 HL Paper 1 mark scheme did not accept \"geographical isolation\" or \"remote island\" on its own.",
+    "Saying organisms evolve because they need to, or that one animal changes during its life. The variation is already there; the environment decides which variants survive and breed.",
+    "Saying a place has high biodiversity just because it has many habitats. Make the link: more habitats provide more niches, so more species can live there."
+  ],
+  "examTips": [
+    "\"Calculate\" Simpson's index: write the formula with your numbers substituted, then the answer to the precision asked. The May 2026 HL Paper 2 mark scheme gave one mark for laying the data out in the formula and one for the answer; recent schemes refuse wrong rounding.",
+    "\"Outline how species diversity is measured\": name the index, describe random sampling and counting each species, and explain every symbol. The November 2023 Paper 2 mark scheme credited the formula only when all its symbols were explained."
+  ],
+  "readingMinutes": 30
+}

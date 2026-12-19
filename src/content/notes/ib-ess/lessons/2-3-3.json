@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.3.3",
+  "slug": "nitrogen-cycle-and-human-impacts",
+  "title": "The nitrogen cycle and human impacts on it",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Every protein contains nitrogen, yet the nitrogen gas that makes up most of the air is useless to plants and animals until bacteria fix it. Bacteria then pass it through ammonium, nitrite and nitrate and finally back to the air. By a 2023 estimate, humans fix about three times the safe global limit, mostly as fertilizer, and the surplus ends up in rivers, coasts and the atmosphere.",
+  "goals": [
+    {
+      "text": "Draw the nitrogen cycle as a systems diagram, separating organic stores from inorganic ones and [[transfer|transfers]] from [[transformation|transformations]].",
+      "bullets": [
+        "2.3.17",
+        "2.3.21"
+      ]
+    },
+    {
+      "text": "Name the four bacterial processes of the cycle, what each converts and whether it needs oxygen.",
+      "bullets": [
+        "2.3.18",
+        "2.3.19"
+      ]
+    },
+    {
+      "text": "Explain how plants with root-nodule bacteria, and insect-eating plants in bogs, get nitrogen where it limits growth.",
+      "bullets": [
+        "2.3.19",
+        "2.3.20"
+      ]
+    },
+    {
+      "text": "Explain how forest clearance, farming, fish farming and cities change nitrogen stores and [[flow|flows]], and weigh up fertilizer from the [[haber-process|Haber process]].",
+      "bullets": [
+        "2.3.22",
+        "2.3.23"
+      ]
+    },
+    {
+      "text": "Use evidence that the nitrogen [[planetary-boundary|planetary boundary]] has been crossed, and judge the measures and global action needed to return within it.",
+      "bullets": [
+        "2.3.24",
+        "2.3.25"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "1.3.3",
+    "2.1.1",
+    "2.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "nitrogen cycle diagram",
+    "nitrification denitrification",
+    "nitrogen fixing bacteria root nodules",
+    "Haber process advantages disadvantages",
+    "nitrogen planetary boundary",
+    "human impact on nitrogen cycle"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-transformation-weathering",
+      "prompt": "Which of these flows of matter is a transformation?",
+      "hint": "A transfer changes where something is. What else can a flow change?",
+      "options": [
+        {
+          "text": "rainwater reacting with granite to form clay",
+          "correct": true
+        },
+        {
+          "text": "a river carrying clay out to sea",
+          "correct": false
+        },
+        {
+          "text": "wind blowing desert dust onto a glacier",
+          "correct": false
+        },
+        {
+          "text": "a landslide moving boulders down a valley",
+          "correct": false
+        }
+      ],
+      "explain": "Rainwater reacting with granite makes clay, a new substance, so it is a transformation. The others move the same material to a new place: transfers. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "rainwater reacting with granite to form clay"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-peat-sink",
+      "prompt": "In one year a peat bog takes in 30 g of carbon per m² and releases 12 g per m². What is the bog?",
+      "hint": "Compare what goes in with what comes out.",
+      "options": [
+        {
+          "text": "a carbon sink",
+          "correct": true
+        },
+        {
+          "text": "a carbon source",
+          "correct": false
+        },
+        {
+          "text": "a store in equilibrium",
+          "correct": false
+        }
+      ],
+      "explain": "Inputs exceed outputs by $30 - 12 = 18$ g per m², so carbon builds up: a sink. Revise it in {{lesson:2.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a carbon sink"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-mutualism-bee",
+      "prompt": "Which relationship is a [[mutualism|mutualism]]?",
+      "hint": "Ask who gains and who loses in each pair.",
+      "options": [
+        {
+          "text": "a bee feeding on nectar as it pollinates",
+          "correct": true
+        },
+        {
+          "text": "a tick sucking blood from a deer",
+          "correct": false
+        },
+        {
+          "text": "a lion hunting and eating a zebra",
+          "correct": false
+        },
+        {
+          "text": "two grasses sharing one field",
+          "correct": false
+        }
+      ],
+      "explain": "The bee gets food and the flower gets pollinated, so both gain. The others are parasitism, predation and competition. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a bee feeding on nectar as it pollinates"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stores-flows",
+      "heading": "Stores and flows of nitrogen",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a sheep pasture. Nitrogen sits in the grass, the sheep, their dung and the nitrate in soil water. About 78% of the air is nitrogen gas, $\\ce{N2}$, yet neither grass nor sheep can use it."
+        },
+        {
+          "type": "text",
+          "text": "Organisms need nitrogen for proteins and nucleic acids (DNA and RNA), so it keeps moving between air, soil and living things: a [[biogeochemical-cycle|biogeochemical cycle]], like the carbon cycle."
+        },
+        {
+          "type": "text",
+          "text": "Organic stores hold nitrogen inside carbon compounds: the proteins of plants, animals and microbes, and the remains in leaf litter, dung and corpses."
+        },
+        {
+          "type": "text",
+          "text": "Inorganic stores hold nitrogen without carbon: nitrogen gas in the atmosphere, and ammonia or ammonium ($\\ce{NH4+}$), nitrites ($\\ce{NO2-}$) and nitrates ($\\ce{NO3-}$) in soil and water."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-3-nitrogen-cycle",
+          "alt": "Systems diagram of the nitrogen cycle within a dashed system boundary. Stores: atmosphere (N₂) at the top; producers, consumers and dead organic matter (organic stores) in the middle; nitrates, nitrites and ammonium in soil (inorganic stores) at the bottom. Organic stores are green; inorganic stores are blue. Dashed transformations: nitrogen fixation from atmosphere to ammonium; fixation in root nodules from atmosphere to producers; ammonification from dead organic matter to ammonium; nitrification from ammonium to nitrites and from nitrites to nitrates; denitrification from nitrates to atmosphere. Solid transfers: uptake from nitrates to producers; feeding from producers to consumers; death from producers, and death and excretion from consumers, to dead organic matter; leaching from nitrates out of the system. A key explains the two arrow styles.",
+          "caption": "The nitrogen cycle as a systems diagram. Boxes are stores (green: organic, blue: inorganic); solid arrows are transfers and dashed arrows transformations."
+        },
+        {
+          "type": "text",
+          "text": "A transfer moves nitrogen without changing its form: mineral uptake by roots, consumption (feeding), excretion, death and leaching."
+        },
+        {
+          "type": "text",
+          "text": "A transformation changes the chemical form of the nitrogen. Fixation, [[nitrification|nitrification]], [[denitrification|denitrification]], decomposition and [[ammonification|ammonification]] are transformations. Inside a plant, nitrate taken up is built into amino acids and proteins: another transformation."
+        },
+        {
+          "type": "definition",
+          "term": "ammonification",
+          "statement": "The conversion by decomposers (bacteria and fungi) of organic nitrogen in dead organic matter and waste, such as proteins, amino acids and urea, into ammonium.",
+          "plain": "Rotting returns the nitrogen in dead things and dung to the soil as ammonium."
+        },
+        {
+          "type": "example",
+          "id": "ex-fish-waste-lettuce",
+          "question": "A gardener digs fish waste into a vegetable bed. Outline how nitrogen in the fish proteins can become part of the protein in a lettuce growing there. [4]",
+          "steps": [
+            "Four marks, one process per sentence: organic nitrogen in the waste, through the soil's inorganic stores, back into organic nitrogen in the lettuce. Name the form of nitrogen at each step."
+          ],
+          "answer": "Decomposers (bacteria and fungi) break down the fish proteins and release their nitrogen as ammonium: this is ammonification. Nitrifying bacteria in the aerated soil convert the ammonium to nitrites and then to nitrates. The lettuce roots take up the nitrates dissolved in soil water, which is a transfer. Inside the lettuce the nitrogen is built into amino acids and then proteins, which is a transformation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ammonification to ammonium, nitrification to nitrite and nitrate, uptake by roots, built into proteins",
+            "requires": [
+              "ammonification",
+              [
+                "nitrifying bacteria",
+                "nitrification"
+              ],
+              [
+                "take up the nitrates",
+                "uptake"
+              ],
+              "proteins"
+            ],
+            "forbids": [
+              "absorbs nitrogen gas",
+              "lettuce fixes nitrogen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-flow-table-transformation",
+          "prompt": "The table follows nitrogen in four flows on a dairy farm. Which flow is a transformation? $\\begin{array}{lll} \\text{Flow} & \\text{Nitrogen starts as} & \\text{Nitrogen ends as} \\\\ \\hline \\text{P} & \\text{nitrate in a field} & \\text{nitrate in a ditch} \\\\ \\text{Q} & \\text{protein in clover} & \\text{protein in a cow} \\\\ \\text{R} & \\text{urea in urine} & \\text{ammonium in soil} \\\\ \\text{S} & \\text{nitrate in soil water} & \\text{nitrate in a root} \\end{array}$",
+          "hint": "Compare the chemical form at the start and at the end of each row.",
+          "options": [
+            {
+              "text": "flow P",
+              "correct": false
+            },
+            {
+              "text": "flow Q",
+              "correct": false
+            },
+            {
+              "text": "flow R",
+              "correct": true
+            },
+            {
+              "text": "flow S",
+              "correct": false
+            }
+          ],
+          "explain": "Only in R does the compound change, urea to ammonium: ammonification. P, Q and S move the same compound to a new place. Q tempts because the cow digests clover, but the nitrogen is protein at both ends.",
+          "verify": {
+            "kind": "choice",
+            "truth": "flow R"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bacteria",
+      "heading": "Bacteria, oxygen and nitrogen-fixing partners",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk from a drained meadow into a waterlogged bog: the bog has almost no oxygen, so different bacteria work there."
+        },
+        {
+          "type": "definition",
+          "term": "nitrogen fixation",
+          "statement": "The conversion of nitrogen gas from the atmosphere into ammonia, by nitrogen-fixing bacteria (free-living or inside root nodules) or industrially by the Haber process. Lightning also fixes a little, but it turns nitrogen gas into nitrogen oxides, which form nitrates in rain.",
+          "plain": "Fixation unlocks the nitrogen in air for living things."
+        },
+        {
+          "type": "definition",
+          "term": "nitrification",
+          "statement": "The conversion by nitrifying bacteria of ammonia or ammonium to nitrites, and of nitrites to nitrates. It needs oxygen, so it happens in aerobic soil and water.",
+          "plain": "Bacteria that need air turn ammonium into nitrate."
+        },
+        {
+          "type": "definition",
+          "term": "denitrification",
+          "statement": "The conversion by denitrifying bacteria of nitrates to nitrogen gas, which returns to the atmosphere. It happens only in anaerobic conditions, such as waterlogged soil.",
+          "plain": "Without oxygen, bacteria turn nitrate back into nitrogen gas."
+        },
+        {
+          "type": "text",
+          "text": "So oxygen decides which way nitrogen goes. When water fills the soil's air spaces, the soil becomes anaerobic: nitrification stops, denitrification speeds up, and nitrate leaches away."
+        },
+        {
+          "type": "text",
+          "text": "Waterlogged soils are therefore low in nitrate, and plant growth slows or stops. Insectivorous plants such as sundews and pitcher plants thrive there by trapping and digesting insects for their nitrogen. Where fertilizer makes nitrogen plentiful, taller plants shade them out."
+        },
+        {
+          "type": "text",
+          "text": "No plant can fix nitrogen gas itself. Some form a mutualism with nitrogen-fixing bacteria. Legumes (peas, beans, clover, soya, lupins) hold Rhizobium bacteria in root nodules; alder trees hold Frankia bacteria."
+        },
+        {
+          "type": "text",
+          "text": "The bacteria get sugars and shelter; the plant gets ammonium. Where nitrogen limits growth, as on sand dunes, volcanic ash or bare glacial ground, these plants outgrow their neighbours. Fixing costs the plant sugar, so in nitrogen-rich soil the advantage disappears."
+        },
+        {
+          "type": "example",
+          "id": "ex-meadow-bog-data",
+          "question": "Data from an invented field study of two soils 200 m apart: $\\begin{array}{lccc} \\text{Soil} & \\text{Oxygen in soil water} & \\text{Nitrate} & \\text{Ammonium} \\\\ & (\\text{mg dm}^{-3}) & (\\text{mg kg}^{-1}) & (\\text{mg kg}^{-1}) \\\\ \\hline \\text{Drained meadow} & 8.5 & 24 & 3 \\\\ \\text{Waterlogged bog} & 0.4 & 2 & 15 \\end{array}$ Describe and explain the differences in nitrate and ammonium between the two soils. [4]",
+          "steps": [
+            "Describe first, quoting values with units from both soils; then explain with the oxygen data: which bacteria need oxygen, and which work only without it?"
+          ],
+          "answer": "The meadow soil holds 24 mg kg⁻¹ of nitrate against 2 mg kg⁻¹ in the bog, while the bog holds 15 mg kg⁻¹ of ammonium against 3 mg kg⁻¹ in the meadow. With only 0.4 mg dm⁻³ of oxygen, the bog soil is anaerobic. Nitrifying bacteria need oxygen, so in the bog they cannot convert ammonium to nitrate, and ammonium builds up. Denitrifying bacteria convert what nitrate there is to nitrogen gas in the anaerobic soil, and leaching removes more, so bog nitrate stays low.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "meadow high nitrate, bog high ammonium; bog anaerobic so no nitrification, denitrification and leaching remove nitrate",
+            "requires": [
+              "24",
+              "15",
+              "anaerobic",
+              "nitrifying bacteria",
+              [
+                "denitrifying bacteria",
+                "denitrification"
+              ]
+            ],
+            "forbids": [
+              "nitrifying bacteria work without oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-clover-pots",
+          "prompt": "Clover was grown in pots for six weeks (invented data, dry mass in g). Which conclusion goes beyond what the data show? $\\begin{array}{lcc} & \\text{With Rhizobium} & \\text{Without Rhizobium} \\\\ \\hline \\text{Nitrate-poor soil} & 4.8 & 1.1 \\\\ \\text{Nitrate-rich soil} & 6.2 & 6.0 \\end{array}$",
+          "hint": "Check each statement against the table: can every part of it be read from the numbers?",
+          "options": [
+            {
+              "text": "nitrate-rich soil stops Rhizobium forming nodules",
+              "correct": true
+            },
+            {
+              "text": "Rhizobium helps most when soil nitrate is scarce",
+              "correct": false
+            },
+            {
+              "text": "without Rhizobium, clover grows far better in nitrate-rich soil",
+              "correct": false
+            },
+            {
+              "text": "in nitrate-rich soil, Rhizobium makes little difference to growth",
+              "correct": false
+            }
+          ],
+          "explain": "The table records only dry mass, so it cannot show whether nodules formed. The other three can be read from it: Rhizobium adds $4.8 - 1.1 = 3.7$ g in poor soil but only $6.2 - 6.0 = 0.2$ g in rich soil, and without it clover reaches 6.0 g in rich soil against 1.1 g in poor.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nitrate-rich soil stops Rhizobium forming nodules"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-litter-hollow-process",
+          "prompt": "Leaves rot all autumn in a waterlogged hollow of an invented wood. Soil tests (mg N per kg): $\\begin{array}{lccc} & \\text{Organic N} & \\text{Ammonium} & \\text{Nitrate} \\\\ \\hline \\text{October} & 420 & 6 & 1 \\\\ \\text{December} & 370 & 44 & 1 \\end{array}$ Which process best explains the change?",
+          "hint": "Find which store fell and which rose, then ask which process links them and whether it needs oxygen.",
+          "options": [
+            {
+              "text": "ammonification",
+              "correct": true
+            },
+            {
+              "text": "nitrification",
+              "correct": false
+            },
+            {
+              "text": "nitrogen fixation",
+              "correct": false
+            },
+            {
+              "text": "denitrification",
+              "correct": false
+            }
+          ],
+          "explain": "Organic nitrogen fell and ammonium rose: decomposers turned leaf protein into ammonium. Nitrification needs oxygen, so nitrate stayed at 1. Fixation adds nitrogen from air, and denitrification removes nitrate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ammonification"
+          }
+        }
+      ]
+    },
+    {
+      "id": "human-impacts",
+      "heading": "How human activities change the cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Follow one river to the sea past forest, farmland, a fish farm and a town: each changes nitrogen stores and flows."
+        },
+        {
+          "type": "text",
+          "text": "Deforestation removes a large organic store in trees. With fewer roots taking up nitrate, more leaches into streams, and eroded topsoil carries organic nitrogen away."
+        },
+        {
+          "type": "text",
+          "text": "Agriculture adds nitrogen as fertilizer and manure, and legumes add fixation; harvests remove it in crops. Ploughing aerates soil and speeds up decomposition and nitrification. Manure releases ammonia gas."
+        },
+        {
+          "type": "text",
+          "text": "Draining wetlands cuts denitrification; flooded rice paddies increase it. Surplus nitrate leaches into water and causes eutrophication."
+        },
+        {
+          "type": "text",
+          "text": "Aquaculture adds nitrogen in feed brought in from outside; shrimp ponds dug into mangroves also remove a coastal organic store."
+        },
+        {
+          "type": "example",
+          "id": "ex-salmon-loch-feed",
+          "question": "A monitoring report for a salmon farm in an invented sea loch traces the nitrogen in its feed pellets: $\\begin{array}{lc} \\text{Fate of feed nitrogen} & \\text{Share (\\%)} \\\\ \\hline \\text{Kept in harvested salmon} & 28 \\\\ \\text{Excreted by the fish as ammonium} & 55 \\\\ \\text{Uneaten feed and faeces on the seabed} & 17 \\end{array}$ Using the data, outline how the farm changes the stores and flows of nitrogen in the loch. [4]",
+          "steps": [
+            "Four marks: name each store or flow the farm changes, quote a value from the table for it, and say what the nitrogen becomes next."
+          ],
+          "answer": "The feed is a new input of nitrogen to the loch, and only 28% of it leaves again as an output in the harvested salmon, so 72% stays in the loch. The fish excrete 55% as ammonium, which enlarges the inorganic nitrogen store in the water; nitrifying bacteria then convert it to nitrate. The 17% in uneaten feed and faeces adds to the organic store on the seabed, where ammonification releases more ammonium and decomposers use up oxygen. The extra ammonium and nitrate feed algal blooms, so the loch can become eutrophic.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "input in feed, 28% out in salmon so 72% stays; 55% ammonium to inorganic store, nitrification; 17% organic store on seabed, ammonification; eutrophication",
+            "requires": [
+              "input",
+              "72%",
+              "ammonium",
+              [
+                "nitrifying bacteria",
+                "nitrification"
+              ],
+              "ammonification",
+              "eutrophic"
+            ],
+            "forbids": [
+              "salmon fix nitrogen",
+              "algae use up all the oxygen"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Urbanization adds nitrogen in sewage, and paved surfaces send runoff straight to drains. Engines and power stations emit nitrogen oxides, which fall back as acid deposition and add nitrogen to ecosystems."
+        },
+        {
+          "type": "definition",
+          "term": "Haber process",
+          "statement": "The industrial process that makes ammonia from nitrogen gas and hydrogen at high temperature and pressure, with a catalyst. The ammonia is used mainly to make inorganic fertilizer.",
+          "plain": "Factory nitrogen fixation that turns air into fertilizer."
+        },
+        {
+          "type": "example",
+          "id": "ex-haber-pros-cons",
+          "question": "Explain the advantages and disadvantages of using fertilizer made by the Haber process to increase crop yields. [7]",
+          "steps": [
+            "Seven marks: about three advantages and four disadvantages, one developed point per sentence, each linked to a change in the nitrogen cycle or a cost or benefit for people."
+          ],
+          "answer": "The Haber process fixes unreactive nitrogen gas from the air into ammonia, so farmers are no longer limited by what soil bacteria and legumes fix. Fertilizer made from the ammonia supplies nitrate and ammonium that crops take up to make proteins, so yields rise where nitrogen limits growth. More food from the same land means less forest or grassland must be cleared for farming. However, the process needs high temperature and pressure, and its hydrogen comes mostly from natural gas, so it burns fossil fuels and releases carbon dioxide. Crops take up only part of the fertilizer: the rest leaches into rivers, causing eutrophication and low-oxygen dead zones as decomposers respire the dead algae. Bacteria in wet, fertilized soils turn surplus nitrogen into nitrous oxide, a potent greenhouse gas. Heavy use of ammonium fertilizer also acidifies soils, and all this new reactive nitrogen pushes the cycle past its [[planetary-boundary|planetary boundary]].",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: fixes N2, higher yields, less land cleared; disadvantages: fossil fuel energy and CO2, leaching and eutrophication, N2O, soil acidification, planetary boundary",
+            "requires": [
+              "ammonia",
+              "yields",
+              "natural gas",
+              "leaches",
+              "eutrophication",
+              "nitrous oxide",
+              "acidifies",
+              "planetary boundary"
+            ],
+            "forbids": [
+              "algae use up all the oxygen",
+              "ozone hole"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A nitrogen budget treats a field as a system: total inputs minus total outputs gives the net change in the soil's nitrogen store."
+        },
+        {
+          "type": "example",
+          "id": "ex-farm-budget-percent",
+          "question": "An invented wheat farm's yearly nitrogen budget, in kg N per hectare: $\\begin{array}{lc|lc} \\text{Input} & & \\text{Output} & \\\\ \\hline \\text{Fertilizer} & 160 & \\text{Harvested grain} & 120 \\\\ \\text{Fixation by clover} & 40 & \\text{Leaching} & 45 \\\\ \\text{Deposition from air} & 15 & \\text{Gas losses} & 30 \\end{array}$ Calculate the percentage of the total nitrogen input that leaves in the harvested grain. Give your answer to 1 decimal place.",
+          "steps": [
+            "Add the inputs: $160 + 40 + 15 = 215$ kg N per hectare.",
+            "Divide the grain's nitrogen by the total input and multiply by 100: $\\dfrac{120}{215} \\times 100 = 55.81\\ldots$",
+            "Round to 1 decimal place. Dividing by the total output (195) gives 61.5: a different question."
+          ],
+          "answer": "$\\text{percentage of input in grain} \\approx 55.8\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "120/(160+40+15)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-budget-net-loss",
+          "prompt": "An invented potato farm's yearly budget, in kg N per hectare: $\\begin{array}{lc|lc} \\text{Input} & & \\text{Output} & \\\\ \\hline \\text{Fertilizer} & 60 & \\text{Harvested crop} & 70 \\\\ \\text{Fixation} & 25 & \\text{Leaching} & 30 \\\\ \\text{Deposition} & 10 & \\text{Gas losses} & 20 \\end{array}$ Calculate the net change in the soil nitrogen store. Give a loss as a negative number, to the nearest whole number.",
+          "hint": "Total each column, then subtract in the right order.",
+          "answer": {
+            "value": -25,
+            "tolerance": 0
+          },
+          "explain": "Inputs $60 + 25 + 10 = 95$; outputs $70 + 30 + 20 = 120$; net $95 - 120 = -25$ kg N per hectare, so the soil is a net source. Subtracting the other way gives $+25$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(60+25+10)-(70+30+20)",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-logged-stream",
+          "prompt": "Stream nitrate in two invented catchments (mg dm⁻³). Catchment Y was clear-felled in year 2 and the timber removed; young trees then grew back. $\\begin{array}{lccc} & \\text{Year 1} & \\text{Year 3} & \\text{Year 8} \\\\ \\hline \\text{X (forest left standing)} & 0.3 & 0.3 & 0.3 \\\\ \\text{Y (clear-felled)} & 0.3 & 2.6 & 0.6 \\end{array}$ Which statement best explains the fall in Y between years 3 and 8?",
+          "hint": "For each option, decide whether it would raise or lower the amount reaching the stream.",
+          "options": [
+            {
+              "text": "regrowing plants take up soil nitrate again",
+              "correct": true
+            },
+            {
+              "text": "denitrification slows as the bare soil dries",
+              "correct": false
+            },
+            {
+              "text": "the young trees fix nitrogen gas from the air",
+              "correct": false
+            },
+            {
+              "text": "nitrification speeds up in the regrowing forest",
+              "correct": false
+            }
+          ],
+          "explain": "Felling removed root uptake, so nitrate leached into the stream by year 3. As plants grow back, their roots take up soil nitrate again, so less leaches. Slower denitrification or faster nitrification would leave more nitrate, and fixation adds nitrogen rather than removing it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "regrowing plants take up soil nitrate again"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boundary",
+      "heading": "Crossing the nitrogen planetary boundary",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The [[planetary-boundaries-model|planetary boundaries model]] sets a safe limit for each Earth process (see {{lesson:1.3.3}}). For nitrogen, the measure is the new nitrogen fixed each year by industry and by crops grown on purpose, such as soya and clover."
+        },
+        {
+          "type": "text",
+          "text": "The boundary is 62 Tg (million tonnes) of nitrogen per year. A 2023 assessment put the current value at about 190 Tg, roughly three times the boundary, with about 112 Tg from inorganic fertilizer: the major cause."
+        },
+        {
+          "type": "text",
+          "text": "The evidence is in water and air. Runoff from farms and towns in the Mississippi basin feeds a dead zone in the Gulf of Mexico each summer."
+        },
+        {
+          "type": "text",
+          "text": "Nitrous oxide from fertilized soils adds to the enhanced greenhouse effect, and nitrate builds up in groundwater. Overloaded lakes can pass a tipping point into an algae-dominated state and stay there."
+        },
+        {
+          "type": "text",
+          "text": "Measures: on farms, apply fertilizer at the right rate and time, rotate legumes, grow cover crops and keep buffer strips or wetlands. In diets, eat less meat and waste less food. In towns, remove nitrogen from sewage and cut nitrogen oxides with catalytic converters."
+        },
+        {
+          "type": "text",
+          "text": "Rivers, winds and trade carry nitrogen across borders, so no country can fix this alone. In 2019 the UN Environment Assembly adopted a resolution on sustainable nitrogen management, and the Colombo Declaration that October aimed to halve nitrogen waste by 2030."
+        },
+        {
+          "type": "example",
+          "id": "ex-boundary-cut",
+          "question": "Use the 2023 assessment values above: current fixation 190 Tg N per year, boundary 62 Tg N per year. Calculate the percentage cut in fixation needed to reach the boundary. Give your answer to 1 decimal place.",
+          "steps": [
+            "The cut is $190 - 62 = 128$ Tg N per year.",
+            "Divide by the starting (current) value: $\\dfrac{128}{190} \\times 100 = 67.36\\ldots$, so 67.4 to 1 decimal place. Dividing by 62 gives 206.5, which says how far above the boundary we are, not how much to cut."
+          ],
+          "answer": "$\\text{percentage cut} \\approx 67.4\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(190-62)/190*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-control-variable-action",
+          "prompt": "The nitrogen boundary counts only nitrogen fixed by industry and by crops grown on purpose. Which action lowers that value?",
+          "hint": "For each action, ask whether it changes how much new nitrogen is fixed, or only where existing nitrogen ends up.",
+          "options": [
+            {
+              "text": "matching fertilizer doses to what crops absorb",
+              "correct": true
+            },
+            {
+              "text": "planting reed beds to catch nitrate runoff",
+              "correct": false
+            },
+            {
+              "text": "fitting catalytic converters to cars",
+              "correct": false
+            },
+            {
+              "text": "growing more soya beans for animal feed",
+              "correct": false
+            }
+          ],
+          "explain": "Smaller doses mean less ammonia from the Haber process. Reed beds and catalytic converters cut pollution but not fixation. More soya raises intentional biological fixation, pushing the value up.",
+          "verify": {
+            "kind": "choice",
+            "truth": "matching fertilizer doses to what crops absorb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The 7-mark answer above gives the arguments on each side."
+        },
+        {
+          "type": "text",
+          "text": "The verdict depends on scale (a nitrogen-starved field or an overloaded river basin), time frame, who bears the costs, and enforcement."
+        },
+        {
+          "type": "text",
+          "text": "A technocentric view trusts technology: precision spreading, coated fertilizers, ammonia from renewable hydrogen. An ecocentric view wants less fertilizer, through legume rotations, organic farming and less meat. An anthropocentric view manages the trade-off through laws, taxes and agreements. Most people mix these views."
+        },
+        {
+          "type": "text",
+          "text": "HL lens (economics and law). Fishers and water companies downstream pay for damage the farmer's fertilizer causes: an external cost. The polluter-pays principle moves it back to the source; the EU Nitrates Directive (1991) caps manure nitrogen at 170 kg per hectare per year in nitrate vulnerable zones."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-haber-extent",
+          "question": "To what extent have the benefits of fertilizer made by the Haber process outweighed its environmental costs? [9]",
+          "steps": [
+            "Plan. Definitions: Haber process, external cost. Claim: it feeds about half of humanity (2008 estimate). Counterclaim: lost nitrogen harms people downstream (Gulf of Mexico, 2017). Judgement: benefits outweigh costs so far, but it depends on how much nitrogen is wasted.",
+            "Claim (with example). Erisman and colleagues estimated in 2008 that about half of the world's population depended on Haber nitrogen for its food. Higher yields also spare forest from clearance, protecting stores of carbon and nitrogen. From an anthropocentric, food-security view, few technologies have done more good.",
+            "Counterclaim (with example). Much of the fertilizer is lost to water and air. In 2017 nutrient runoff, mostly from farms in the Mississippi basin, helped create a Gulf of Mexico dead zone of 8,776 square miles, the largest recorded since 1985. Fishers and coastal communities pay this external cost, not the farmers, so the market price hides it. An ecocentric view adds that lost marine life has value of its own."
+          ],
+          "answer": "Conclusion (judgement). The benefits have outweighed the costs for food security, because no other source could supply nitrogen on this scale. But the costs are now global: human fixation is about three times the planetary boundary (2023 assessment). So the judgement depends on how much nitrogen is wasted. Through an economics and law lens, the polluter-pays principle, as in the EU Nitrates Directive, keeps the benefits while making users pay for losses.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "benefits outweigh costs for food security, but only if losses are cut; depends on waste; polluter pays lens",
+            "requires": [
+              "outweighed",
+              "food security",
+              "depends on",
+              "polluter-pays principle",
+              [
+                "boundary",
+                "planetary boundary"
+              ]
+            ],
+            "forbids": [
+              "energy is recycled"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands. Definitions, precise terms, a dated example with a figure on each side, two EVSs weighed, and a conditional judgement with an HL lens."
+        },
+        {
+          "type": "check",
+          "id": "check-evs-statements",
+          "prompt": "Three speakers at a public meeting on river nitrate: $\\begin{array}{ll} \\text{P} & \\text{\"Breeding wheat that takes up more of the nitrogen it is given will solve this.\"} \\\\ \\text{Q} & \\text{\"The river has a right to run clean, even if farms must produce less.\"} \\\\ \\text{R} & \\text{\"Paying farmers to plant buffer strips keeps their income and cleans the river.\"} \\end{array}$ Which statement shows an ecocentric EVS?",
+          "hint": "Ask what each speaker puts first, and whether they trust technology, nature or management.",
+          "options": [
+            {
+              "text": "statement P",
+              "correct": false
+            },
+            {
+              "text": "statement Q",
+              "correct": true
+            },
+            {
+              "text": "statement R",
+              "correct": false
+            }
+          ],
+          "explain": "Q gives the river value of its own and accepts lower farm output: ecocentric. P trusts new crop technology (technocentric). R balances farm income against water quality through payments (anthropocentric); it can look ecocentric because it cleans the river.",
+          "verify": {
+            "kind": "choice",
+            "truth": "statement Q"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-regions-fertilizer",
+          "prompt": "Invented data for two farming regions: $\\begin{array}{lccc} & \\text{Fertilizer} & \\text{Cereal yield} & \\text{Nitrogen lost} \\\\ & (\\text{kg N ha}^{-1}) & (\\text{t ha}^{-1}) & \\text{to water} \\\\ \\hline \\text{A} & 15 & 1.2 & 10\\% \\\\ \\text{B} & 250 & 7.5 & 45\\% \\end{array}$ An extra 30 kg N per hectare will go to one region. Where is the benefit most likely to outweigh the environmental cost?",
+          "hint": "Ask where extra fertilizer would still raise output, and where most of it would escape.",
+          "options": [
+            {
+              "text": "region A, because nitrogen limits its yield and little is lost",
+              "correct": true
+            },
+            {
+              "text": "region B, because its yields respond most to fertilizer",
+              "correct": false
+            },
+            {
+              "text": "both equally, because the same amount is added",
+              "correct": false
+            },
+            {
+              "text": "neither, because any extra fertilizer crosses the boundary",
+              "correct": false
+            }
+          ],
+          "explain": "In A, yields are low, so nitrogen limits growth and only 10% is lost. B already uses 250 kg, so extra nitrogen adds little yield and 45% escapes. A high yield shows past fertilizer use, not how much more would help.",
+          "verify": {
+            "kind": "choice",
+            "truth": "region A, because nitrogen limits its yield and little is lost"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{net change in a nitrogen store} = \\text{total inputs} - \\text{total outputs}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Bacteria: fixation turns $\\ce{N2}$ into ammonia; ammonification (bacteria and fungi) turns organic nitrogen into ammonium; nitrification turns ammonium into nitrite then nitrate and needs oxygen; denitrification turns nitrate into $\\ce{N2}$ and happens only without oxygen.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: nitrogen cycle. Label stores (atmosphere; producers, consumers, dead organic matter; ammonium, nitrites, nitrates in soil) and flows. Transformations: fixation, ammonification, nitrification, denitrification. Transfers: uptake, feeding, excretion, death, leaching.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Plants cannot fix $\\ce{N2}$. Legumes (with Rhizobium) and alders (with Frankia) gain an advantage only where soil nitrogen limits growth; sundews and pitcher plants take nitrogen from insects in waterlogged soils.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Haber process: $\\ce{N2}$ + hydrogen → ammonia for fertilizer. For: higher yields, less land cleared. Against: natural gas energy, leaching and eutrophication, nitrous oxide, acidified soils.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Nitrogen planetary boundary: 62 Tg N per year fixed by industry and crops grown on purpose; about 190 Tg in 2023, so crossed, mainly through inorganic fertilizer.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that plants absorb nitrogen gas. Only nitrogen-fixing bacteria, lightning or the Haber process convert it; plants take up nitrate or ammonium.",
+    "Swapping nitrification and denitrification. Nitrification makes nitrate and needs oxygen; denitrification removes nitrate as nitrogen gas and happens only in anaerobic conditions, such as waterlogged soil.",
+    "Saying fertilizer runoff makes the algae use up the oxygen. Most of the oxygen is used by decomposers respiring the dead algae, and that depletion kills fish."
+  ],
+  "examTips": [
+    "Split nitrification into two steps: the May 2026 HL mark scheme gave a mark each for ammonium to nitrite and nitrite to nitrate, but one mark for ammonia straight to nitrate.",
+    "\"Explain\" a human impact by naming the store or flow it changes and the result: fewer roots, so more leaching."
+  ],
+  "readingMinutes": 30
+}

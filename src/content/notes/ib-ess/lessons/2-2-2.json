@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.2.2",
+  "slug": "productivity-food-webs-ecological-pyramids-and-bioaccumulation",
+  "title": "Productivity, food webs, ecological pyramids and bioaccumulation",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Productivity is the rate at which organisms gain [[biomass|biomass]]: gross productivity minus respiration gives net productivity, the most you can harvest sustainably. Energy is lost as heat at every [[trophic-level|trophic level]], so usually 10% or less passes on, [[food-chain|food chains]] stay short and pyramids of energy narrow upwards. [[persistent-pollutant|Persistent pollutants]] do the opposite: they become more concentrated up the chain.",
+  "goals": [
+    {
+      "text": "Classify organisms as [[autotroph|autotrophs]] or [[heterotroph|heterotrophs]], and work out gross and net productivity from data.",
+      "bullets": [
+        "2.2.13",
+        "2.2.21"
+      ]
+    },
+    {
+      "text": "Calculate the efficiency of energy transfer between trophic levels, and explain why food chains are short.",
+      "bullets": [
+        "2.2.14"
+      ]
+    },
+    {
+      "text": "Build a [[food-web|food web]] from feeding notes, and find the biomass and energy of plant samples.",
+      "bullets": [
+        "2.2.15",
+        "2.2.16"
+      ]
+    },
+    {
+      "text": "Read and draw pyramids of numbers, biomass and energy, and explain why their shapes differ.",
+      "bullets": [
+        "2.2.17"
+      ]
+    },
+    {
+      "text": "Tell [[bioaccumulation|bioaccumulation]] from [[biomagnification|biomagnification]], and explain how [[microplastics|microplastics]] carry pollutants into food chains.",
+      "bullets": [
+        "2.2.18",
+        "2.2.19"
+      ]
+    },
+    {
+      "text": "Evaluate how burning fossil fuels, deforestation, urbanization and farming change ecosystem flows.",
+      "bullets": [
+        "2.2.20"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "gross and net productivity",
+    "NP = GP - R",
+    "energy transfer efficiency between trophic levels",
+    "pyramids of numbers biomass and energy",
+    "bioaccumulation vs biomagnification",
+    "microplastics in the food chain"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-trophic-level",
+      "prompt": "In the chain clover → snail → thrush → hawk, at which trophic level is the thrush?",
+      "hint": "Count from the plant, which is level one.",
+      "options": [
+        {
+          "text": "third trophic level",
+          "correct": true
+        },
+        {
+          "text": "second trophic level",
+          "correct": false
+        },
+        {
+          "text": "fourth trophic level",
+          "correct": false
+        }
+      ],
+      "explain": "Clover is the first level, the snail the second, so the thrush is the third. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "third trophic level"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-respiration-energy",
+      "prompt": "When an animal's cells release energy from glucose, what energy transformation happens?",
+      "hint": "Where is the energy stored before, and where does most of it end up?",
+      "options": [
+        {
+          "text": "chemical energy to heat",
+          "correct": true
+        },
+        {
+          "text": "light to chemical energy",
+          "correct": false
+        },
+        {
+          "text": "heat to chemical energy",
+          "correct": false
+        }
+      ],
+      "explain": "Glucose stores chemical energy; releasing it for life processes ends with heat. Light to chemical energy happens in plants, not in respiration. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "chemical energy to heat"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "productivity",
+      "heading": "Gross and net productivity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A reedbed at a lake's edge (an invented study site): the reeds capture light and build new biomass, and water voles eat the reeds."
+        },
+        {
+          "type": "text",
+          "text": "An [[autotroph|autotroph]] makes its own carbon compounds from inorganic carbon, such as $\\ce{CO2}$, using an external energy source: reeds use light. A [[heterotroph|heterotroph]] gets its carbon compounds from other organisms, as voles and fungi do. Every organism is one or the other."
+        },
+        {
+          "type": "text",
+          "text": "The rate at which autotrophs make new biomass is their [[primary-productivity|primary productivity]]. Productivity is always a rate per unit area per unit time, such as $\\text{kJ m}^{-2}\\text{ year}^{-1}$ or $\\text{g m}^{-2}\\text{ year}^{-1}$."
+        },
+        {
+          "type": "definition",
+          "term": "gross productivity (GP)",
+          "statement": "The total gain in biomass (or the energy it contains) by an organism or trophic level, per unit area per unit time, before losses to [[cellular-respiration|cellular respiration]].",
+          "plain": "Everything gained, before any is spent on staying alive."
+        },
+        {
+          "type": "definition",
+          "term": "net productivity (NP)",
+          "statement": "The gain in biomass (or energy) per unit area per unit time that remains after losses to cellular respiration.",
+          "plain": "What is left over to grow, reproduce or be eaten."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{NP} = \\text{GP} - R \\qquad (R = \\text{loss to cellular respiration})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "[[consumer|Consumers]] usually lose a far bigger share of their GP to respiration than [[producer|producers]] do: animals move to find food and escape predators, and birds and mammals keep warm, all using energy that respiration releases and that ends up as heat."
+        },
+        {
+          "type": "example",
+          "id": "ex-np-reedbed",
+          "question": "Data from an invented reedbed study, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$: the reeds have GP $= 41\\,500$ and $R = 18\\,260$; the water voles have GP $= 620$ and $R = 583$. Calculate the net productivity of each population. [2]",
+          "steps": [
+            "Use NP = GP − R for each population.",
+            "Reeds: $41\\,500 - 18\\,260 = 23\\,240$.",
+            "Voles: $620 - 583 = 37$.",
+            "Compare the shares lost: the reeds respire $\\frac{18\\,260}{41\\,500} \\times 100 = 44.0\\%$ of their GP, the voles $\\frac{583}{620} \\times 100 \\approx 94.0\\%$. Active, warm-blooded voles keep very little."
+          ],
+          "answer": "$\\text{reeds} = 23240, \\; \\text{voles} = 37$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[41500-18260, 620-583]",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The NP of an organism or trophic level is the most that can be harvested each year without shrinking future supplies: its [[maximum-sustainable-yield|maximum sustainable yield (MSY)]]. Any harvest up to this is a [[sustainable-yield|sustainable yield]]; taking more eats into the stock itself."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you split productivity into primary and secondary (GPP, NPP, GSP, NSP) and see how each is measured.",
+          "lesson": "2.2.3"
+        },
+        {
+          "type": "check",
+          "id": "check-barley-gp",
+          "prompt": "An invented barley field has NP $= 15\\,600 \\text{ kJ m}^{-2}\\text{ year}^{-1}$. Respiration uses $35\\%$ of its GP. What is its GP in $\\text{kJ m}^{-2}\\text{ year}^{-1}$, to the nearest whole number?",
+          "hint": "Write NP as a percentage of GP first, then rearrange.",
+          "options": [
+            {
+              "text": "$\\text{GP} \\approx 24000$",
+              "correct": true
+            },
+            {
+              "text": "$\\text{GP} \\approx 21060$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{GP} \\approx 10140$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{GP} \\approx 44571$",
+              "correct": false
+            }
+          ],
+          "explain": "NP is $100\\% - 35\\% = 65\\%$ of GP, so GP $= 15\\,600 \\div 0.65 = 24\\,000$. Adding $35\\%$ of NP gives $21\\,060$, but respiration is a share of GP, not of NP.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "15600/0.65",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-biofuel-harvest",
+          "prompt": "A trial compares three invented biofuel crops, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lcc} \\text{Crop} & \\text{GP} & R \\\\ \\hline \\text{willow} & 52\\,000 & 31\\,700 \\\\ \\text{miscanthus} & 47\\,500 & 23\\,900 \\\\ \\text{switchgrass} & 39\\,800 & 17\\,100 \\end{array}$ Which crop can have the most biomass harvested each year without reducing what grows in later years?",
+          "hint": "Work out what each crop keeps after respiration.",
+          "options": [
+            {
+              "text": "miscanthus",
+              "correct": true
+            },
+            {
+              "text": "willow",
+              "correct": false
+            },
+            {
+              "text": "switchgrass",
+              "correct": false
+            }
+          ],
+          "explain": "NP $=$ GP $- R$: willow $20\\,300$, miscanthus $23\\,600$, switchgrass $22\\,700$. Willow has the highest GP but respires the most; switchgrass respires least but gains less to start with.",
+          "verify": {
+            "kind": "choice",
+            "truth": "miscanthus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "energy-losses",
+      "heading": "Energy losses and transfer efficiency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In an invented mangrove creek, the trees capture light, crabs eat their fallen leaves, snappers eat the crabs and ospreys eat the snappers."
+        },
+        {
+          "type": "text",
+          "text": "Energy leaves each level by several routes. Cellular respiration releases energy for movement, growth and warmth, and it is lost as heat. Some parts, such as roots, bark and bones, are never eaten, and faeces and uneaten dead organisms pass to decomposers."
+        },
+        {
+          "type": "text",
+          "text": "Heat cannot be passed on, so usually no more than about a tenth of the energy reaching one level is passed to the next. Food chains therefore rarely have more than four or five levels: a further level would get too little energy to support a population."
+        },
+        {
+          "type": "definition",
+          "term": "efficiency of transfer",
+          "statement": "The percentage of the energy flowing into one trophic level that flows on into the next.",
+          "plain": "How much of what the prey level received ends up in the predator level."
+        },
+        {
+          "type": "text",
+          "text": "This is also called the [[ecological-efficiency|ecological efficiency]] of a transfer."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{efficiency of transfer} = \\dfrac{\\text{energy flowing to the higher trophic level}}{\\text{energy flowing to the lower trophic level}} \\times 100\\%",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "2-2-2-energy-pyramid",
+          "alt": "Pyramid of energy for an invented mangrove creek, with four bars, widest at the bottom. Mangrove trees (producers) 24,600 kJ m⁻² yr⁻¹, mangrove crabs (primary consumers) 2,090, snappers (secondary consumers) 176 and ospreys (tertiary consumers) 21. Bar widths are on a log scale so the top bar is visible.",
+          "caption": "Invented data: the energy flowing to each level per square metre per year."
+        },
+        {
+          "type": "example",
+          "id": "ex-efficiency-mangrove",
+          "question": "Using the figure, calculate the efficiency of each transfer (producers to primary consumers, primary to secondary, secondary to tertiary), to 1 decimal place. [3]",
+          "steps": [
+            "Divide the energy of the higher level by the level just below it, then multiply by 100.",
+            "Trees to crabs: $\\frac{2090}{24\\,600} \\times 100 = 8.49\\ldots \\approx 8.5\\%$.",
+            "Crabs to snappers: $\\frac{176}{2090} \\times 100 = 8.42\\ldots \\approx 8.4\\%$.",
+            "Snappers to ospreys: $\\frac{21}{176} \\times 100 = 11.93\\ldots \\approx 11.9\\%$.",
+            "None is exactly $10\\%$, and one is above it: \"10%\" is a rule of thumb, not a law."
+          ],
+          "answer": "$\\text{trees to crabs} \\approx 8.5\\%, \\; \\text{crabs to snappers} \\approx 8.4\\%, \\; \\text{snappers to ospreys} \\approx 11.9\\%$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[2090/24600*100, 176/2090*100, 21/176*100]",
+            "dp": 1
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-lynx-claim",
+          "question": "In an invented forest, roe deer eat plants and Eurasian lynx (Lynx lynx) eat roe deer. A student writes: \"Lynx are top predators, so each lynx must eat more food than a deer to get enough energy. That is why lynx are rare.\" Explain what is wrong with the student's reasoning, and why there are few lynx. [4]",
+          "steps": [
+            "One point corrects the misconception. The others trace the energy lost up the chain to the size of the lynx population."
+          ],
+          "answer": "How much an animal eats depends on its own energy needs, such as its size and activity, not on its trophic level, so a lynx does not need more food because it is a top predator. Lynx are rare because little energy reaches their trophic level. At each transfer, cellular respiration releases energy that is lost as heat, and parts that are not eaten or not absorbed pass to decomposers. Typically 10% or less of the energy at the deer level reaches the lynx level, so it can support only a small population.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "intake depends on the animal's needs, not trophic level; respiration heat and uneaten/unabsorbed losses leave 10% or less for the lynx level, so only a small population",
+            "requires": [
+              "not on its trophic level",
+              "little energy reaches",
+              "respiration",
+              "lost as heat",
+              [
+                "not eaten",
+                "not absorbed"
+              ],
+              "10% or less",
+              "small population"
+            ],
+            "forbids": [
+              "energy is recycled",
+              "respiration produces energy",
+              "energy is destroyed",
+              "lynx must eat more"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mayfly-reverse",
+          "prompt": "In an invented stream, the efficiency of transfer from algae to mayfly larvae is $6.0\\%$, and the mayfly larvae receive $1560 \\text{ kJ m}^{-2}\\text{ year}^{-1}$. How much energy flows to the algae, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$, to the nearest whole number?",
+          "hint": "Put the values into the efficiency formula, then rearrange for the lower level.",
+          "options": [
+            {
+              "text": "$E \\approx 26000$",
+              "correct": true
+            },
+            {
+              "text": "$E \\approx 94$",
+              "correct": false
+            },
+            {
+              "text": "$E \\approx 2600$",
+              "correct": false
+            },
+            {
+              "text": "$E \\approx 1654$",
+              "correct": false
+            }
+          ],
+          "explain": "$6.0 = \\frac{1560}{E} \\times 100$, so $E = 1560 \\div 0.06 = 26\\,000$. Multiplying instead ($1560 \\times 0.06 \\approx 94$) puts less energy in the producers than in their consumers, which is impossible.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "1560/0.06",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "webs-pyramids",
+      "heading": "Food webs, biomass and ecological pyramids",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Field notes from an invented farmland hedgerow list who eats what. Joining every feeding link gives a [[food-web|food web]]: the interlinked food chains of a community."
+        },
+        {
+          "type": "text",
+          "text": "Each arrow points from the eaten to the eater: the direction of energy flow and biomass transfer."
+        },
+        {
+          "type": "example",
+          "id": "ex-hedgerow-web",
+          "question": "Field notes: aphids feed on hawthorn; caterpillars eat hawthorn and nettle leaves; bank voles eat hawthorn berries; ladybirds eat aphids; wood mice eat hawthorn berries and caterpillars; blue tits eat aphids, caterpillars and ladybirds; weasels eat bank voles and wood mice; sparrowhawks eat blue tits. Construct a food web, and state the trophic level or levels at which wood mice feed. [3]",
+          "steps": [
+            "Put the producers, hawthorn and nettles, on the bottom row.",
+            "Draw one arrow for each feeding link, from the food to the feeder.",
+            "Wood mice eating berries are primary consumers; eating caterpillars, which eat plants, they are secondary consumers."
+          ],
+          "answer": "The web is drawn below, with every arrow pointing from the food to the feeder. Hawthorn and nettles are the producers at the first trophic level. Wood mice feed at the second and third trophic levels: on berries as primary consumers and on caterpillars as secondary consumers.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "arrows from food to feeder; hawthorn and nettles are producers; wood mice at the second and third trophic levels",
+            "requires": [
+              [
+                "from the food to the feeder",
+                "from the eaten to the eater"
+              ],
+              "producers",
+              "second and third trophic levels",
+              "primary consumers",
+              "secondary consumers"
+            ],
+            "forbids": [
+              "from the feeder to the food",
+              "from the eater to the eaten"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-2-2-hedgerow-web",
+          "alt": "Food web for an invented hedgerow, built from field notes, with arrows pointing from the eaten to the eater. Producers: hawthorn and nettles. Aphids feed on hawthorn; caterpillars feed on hawthorn and nettles; bank voles feed on hawthorn. Ladybirds eat aphids. Wood mice eat hawthorn and caterpillars. Blue tits eat aphids, caterpillars and ladybirds. Weasels eat bank voles and wood mice. Sparrowhawks eat blue tits.",
+          "caption": "Producers are green and consumers blue. Arrows point from the eaten to the eater: the direction of energy flow."
+        },
+        {
+          "type": "check",
+          "id": "check-weasel-levels",
+          "prompt": "Using the hedgerow food web, at which trophic levels do weasels feed?",
+          "hint": "Find the trophic level of each food the weasels eat, then add one.",
+          "options": [
+            {
+              "text": "third and fourth",
+              "correct": true
+            },
+            {
+              "text": "fourth only",
+              "correct": false
+            },
+            {
+              "text": "second and third",
+              "correct": false
+            },
+            {
+              "text": "third only",
+              "correct": false
+            }
+          ],
+          "explain": "Bank voles are primary consumers, so weasels eating them are at level 3. Wood mice feed at levels 2 and 3, so weasels eating them are at levels 3 and 4. \"Fourth only\" reads the weasels' row in the figure, not their feeding links.",
+          "verify": {
+            "kind": "choice",
+            "truth": "third and fourth"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ladybird-disease",
+          "prompt": "A fungal disease kills most of the ladybirds in the hedgerow. Using the food web, which change is most likely?",
+          "hint": "Follow each arrow into and out of the species that is lost, and check what else each linked animal eats.",
+          "options": [
+            {
+              "text": "aphids increase, as fewer are eaten by ladybirds",
+              "correct": true
+            },
+            {
+              "text": "blue tits die out, as they lose a food source",
+              "correct": false
+            },
+            {
+              "text": "sparrowhawks decrease, as they lose their ladybird prey",
+              "correct": false
+            },
+            {
+              "text": "the whole web collapses, as one feeding link is lost",
+              "correct": false
+            }
+          ],
+          "explain": "Ladybirds eat aphids, so fewer aphids are eaten and aphids increase. Blue tits lose one food but still eat aphids and caterpillars, so they don't die out, and recent mark schemes refuse \"the web collapses\". Sparrowhawks eat blue tits, not ladybirds. Score the marks by naming the species, the direction of change and its cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "aphids increase, as fewer are eaten by ladybirds"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Dry mass is roughly the mass of organic matter (biomass), because water makes up most of an organism's inorganic matter. Biomass is measured like this, for plant material:"
+        },
+        {
+          "type": "text",
+          "text": "1. Harvest all the plant material in a quadrat of known area."
+        },
+        {
+          "type": "text",
+          "text": "2. Wash off the soil, then dry the material in an oven at a low temperature (about 60 °C), so it does not burn."
+        },
+        {
+          "type": "text",
+          "text": "3. Weigh it, dry it again and reweigh, until the mass stops changing (constant mass)."
+        },
+        {
+          "type": "text",
+          "text": "4. Divide the dry mass by the quadrat's area to give biomass in $\\text{g m}^{-2}$."
+        },
+        {
+          "type": "text",
+          "text": "For energy, burn a small dried sample in a calorimeter, find the energy released per gram, and multiply by the total dry biomass. Both methods destroy samples; take several quadrats, as one may not represent the area."
+        },
+        {
+          "type": "check",
+          "id": "check-grass-energy",
+          "prompt": "A student harvests the grass from a $0.25 \\text{ m}^2$ quadrat and dries it, weighing it each day: $61.0$, $24.8$, $22.4$, $22.4 \\text{ g}$. Burning $1.00 \\text{ g}$ of the dried grass releases $17.0 \\text{ kJ}$. What is the energy stored in the grass per square metre, in kJ, to the nearest whole number?",
+          "hint": "Decide which mass is the dry biomass, scale it to one square metre, then multiply by the energy per gram.",
+          "options": [
+            {
+              "text": "$\\approx 1523$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 4148$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 1686$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 95$",
+              "correct": false
+            }
+          ],
+          "explain": "Constant mass is $22.4 \\text{ g}$, so $22.4 \\div 0.25 = 89.6 \\text{ g m}^{-2}$, and $89.6 \\times 17.0 \\approx 1523 \\text{ kJ m}^{-2}$. $1686$ uses $24.8 \\text{ g}$, before the grass was fully dry; $95$ multiplies by $0.25$ instead of dividing.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "22.4/0.25*17.0",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "An [[ecological-pyramid|ecological pyramid]] stacks one bar per trophic level, producers at the bottom."
+        },
+        {
+          "type": "text",
+          "text": "A [[pyramid-of-numbers|pyramid of numbers]] counts organisms and a [[pyramid-of-biomass|pyramid of biomass]] weighs them ($\\text{g m}^{-2}$): both are snapshots of the standing crop in an area at one moment. A [[pyramid-of-energy|pyramid of energy]] shows the energy flowing to each level per unit area per unit time ($\\text{kJ m}^{-2}\\text{ year}^{-1}$); some books call it a pyramid of productivity."
+        },
+        {
+          "type": "text",
+          "text": "Pyramids of energy are always upright: every transfer loses energy, so no level can receive more than the one below. Pyramids of numbers ignore size, so one large tree carrying thousands of insects gives a narrow base under a wide bar, and parasites can do the same."
+        },
+        {
+          "type": "text",
+          "text": "Pyramids of biomass can be inverted too. A snapshot can catch a small standing crop of producers that are eaten almost as fast as they grow, so the consumers above them weigh more at that moment."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-2-numbers-pyramid",
+          "alt": "Pyramid of numbers for one apple tree, drawn to scale with three bars. The bottom bar, 1 apple tree (producer), is a thin sliver. Above it, 9,000 aphids (primary consumers) make by far the widest bar. At the top, 150 lacewing larvae (secondary consumers) make a narrow bar. The shape is irregular, not a true pyramid.",
+          "caption": "One apple tree, drawn to scale: a pyramid of numbers need not look like a pyramid."
+        },
+        {
+          "type": "text",
+          "text": "For the same tree the pyramid of biomass is upright: the tree outweighs all its aphids together."
+        },
+        {
+          "type": "check",
+          "id": "check-lake-pyramids",
+          "prompt": "Spring data from an invented lake: $\\begin{array}{lcc} \\text{Level} & \\text{Biomass (g m}^{-2}) & \\text{Energy (kJ m}^{-2}\\text{ year}^{-1}) \\\\ \\hline \\text{phytoplankton} & 6 & 8100 \\\\ \\text{zooplankton} & 15 & 760 \\end{array}$ Which pyramid drawn from these data would be inverted?",
+          "hint": "Compare the two levels in each column separately.",
+          "options": [
+            {
+              "text": "the biomass pyramid only",
+              "correct": true
+            },
+            {
+              "text": "the energy pyramid only",
+              "correct": false
+            },
+            {
+              "text": "both pyramids",
+              "correct": false
+            },
+            {
+              "text": "neither pyramid",
+              "correct": false
+            }
+          ],
+          "explain": "Zooplankton biomass ($15 \\text{ g m}^{-2}$) is greater than phytoplankton biomass ($6$), so the biomass pyramid is inverted. Energy falls from $8100$ to $760$, about $9.4\\%$ passed on, so the energy pyramid stays upright, as it always must.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the biomass pyramid only"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pollutants",
+      "heading": "Bioaccumulation, biomagnification and microplastics",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Between 1962 and 1970, a paper mill's chemical plant at Dryden, Ontario, dumped over 9 tonnes of mercury into the Wabigoon River. Decades later, its fish still carry enough mercury for official advice to limit eating them."
+        },
+        {
+          "type": "text",
+          "text": "Mercury is a [[persistent-pollutant|persistent pollutant]], like the insecticide [[dichlorodiphenyltrichloroethane|DDT]] and the industrial chemicals called PCBs (polychlorinated biphenyls). Living things cannot break these down, or do so only very slowly. DDT and PCBs dissolve in fat, so they stay in the body instead of being excreted."
+        },
+        {
+          "type": "definition",
+          "term": "bioaccumulation",
+          "statement": "The increase in concentration of a non-biodegradable pollutant in an organism or trophic level over time, as more is absorbed than is broken down or excreted.",
+          "plain": "One animal's dose builds up the longer it lives."
+        },
+        {
+          "type": "definition",
+          "term": "biomagnification",
+          "statement": "The increase in concentration of a non-biodegradable pollutant along a food chain, at each higher trophic level.",
+          "plain": "Each step up the food chain carries a stronger dose."
+        },
+        {
+          "type": "text",
+          "text": "[[biomagnification|Biomagnification]] follows from energy loss. Over its life a predator eats many times its own mass of prey. Most of that biomass is respired away but the pollutant is kept, so top predators get the highest doses."
+        },
+        {
+          "type": "example",
+          "id": "ex-mercury-lake",
+          "question": "An invented lake receives mercury from an old mine. Table A: mercury in perch of different ages. $\\begin{array}{lc} \\text{Age of perch (years)} & \\text{Mercury (ppm)} \\\\ \\hline 1 & 0.12 \\\\ 3 & 0.31 \\\\ 6 & 0.58 \\end{array}$ Table B: mercury along a food chain. $\\begin{array}{lc} \\text{Organism} & \\text{Mercury (ppm)} \\\\ \\hline \\text{algae} & 0.02 \\\\ \\text{midge larvae} & 0.07 \\\\ \\text{perch} & 0.33 \\\\ \\text{pike} & 1.40 \\end{array}$ Using the data, distinguish between the two processes shown, and explain each. [4]",
+          "steps": [
+            "Name the process in each table, quote values with units, then give the reason for each trend."
+          ],
+          "answer": "Table A shows bioaccumulation: mercury in perch rises from 0.12 ppm at 1 year to 0.58 ppm at 6 years, within one kind of organism over time. Each perch absorbs mercury from its food faster than it can excrete it, because mercury is not broken down. Table B shows biomagnification: mercury rises along the food chain, from 0.02 ppm in algae to 1.40 ppm in pike, 70 times higher. Each consumer eats many prey, and most of their biomass is lost in respiration while the mercury is kept, so the concentration rises at each trophic level.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A: bioaccumulation, rising with age in one organism over time as mercury is not broken down; B: biomagnification, rising up the chain as biomass is respired but mercury kept",
+            "requires": [
+              "Table A shows bioaccumulation",
+              "Table B shows biomagnification",
+              "over time",
+              "not broken down",
+              "respiration",
+              "each trophic level",
+              "0.58 ppm",
+              "1.40 ppm"
+            ],
+            "forbids": [
+              "Table A shows biomagnification",
+              "Table B shows bioaccumulation",
+              "eat more food to get energy"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[microplastics|Microplastics]] are plastic pieces smaller than 5 mm. Persistent pollutants in seawater stick to their surfaces. In a 2001 study of plastic pellets from Japanese coasts, PCB concentrations on the pellets were $10^5$ to $10^6$ times those in the seawater."
+        },
+        {
+          "type": "text",
+          "text": "Mussels, fish and seabirds swallow the particles, so the pollutants enter the food chain near its base and are biomagnified above it. The plastic itself can also fill guts and reduce feeding."
+        },
+        {
+          "type": "check",
+          "id": "check-heron-factor",
+          "prompt": "Concentrations of an insecticide in an invented wetland food chain: $\\begin{array}{lc} \\text{Organism} & \\text{Concentration (ppm)} \\\\ \\hline \\text{pondweed} & 0.04 \\\\ \\text{snails} & 0.30 \\\\ \\text{eels} & 2.4 \\\\ \\text{herons} & 18.0 \\end{array}$ How many times greater is the concentration in herons than in snails? Give your answer to 3 significant figures.",
+          "hint": "Compare the two concentrations as a ratio.",
+          "options": [
+            {
+              "text": "$\\approx 60.0$",
+              "correct": true
+            },
+            {
+              "text": "$\\approx 450$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 17.7$",
+              "correct": false
+            },
+            {
+              "text": "$\\approx 7.50$",
+              "correct": false
+            }
+          ],
+          "explain": "$18.0 \\div 0.30 = 60.0$. $17.7$ is the difference, not how many times; $450$ compares herons with pondweed, and $7.50$ compares herons with eels.",
+          "verify": {
+            "kind": "rounded",
+            "truth": "18.0/0.30",
+            "sf": 3
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-harbour-microplastics",
+          "prompt": "Two invented harbours have the same number of microplastic particles per litre of water. The seawater in harbour P, near a factory outlet, has ten times the PCB concentration of harbour Q. Mussels filter-feed in both. Where would the mussels most likely carry more PCB?",
+          "hint": "Compare what differs between the two harbours with what stays the same.",
+          "options": [
+            {
+              "text": "harbour P, as its plastic picks up PCB from water ten times richer in it",
+              "correct": true
+            },
+            {
+              "text": "both harbours equally, as each holds the same number of particles",
+              "correct": false
+            },
+            {
+              "text": "no difference, as the mussels feed at one trophic level in both",
+              "correct": false
+            }
+          ],
+          "explain": "PCBs stick to microplastics from the water around them, so particles in PCB-rich water carry more PCB into the mussels that swallow them. The particle count alone does not set the dose, and the mussels' trophic level is the same in both harbours, so it cannot explain a difference.",
+          "verify": {
+            "kind": "choice",
+            "truth": "harbour P, as its plastic picks up PCB from water ten times richer in it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: human impacts on ecosystem flows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Burning fossil fuels. Extra $\\ce{CO2}$ can speed up [[photosynthesis|photosynthesis]] where light, water and nutrients are not limiting. But burning also releases other pollutants, such as $\\ce{SO2}$ and nitrogen oxides that cause acid deposition, and it drives global warming, with more drought, heat stress and fire. Together these reduce primary productivity."
+        },
+        {
+          "type": "text",
+          "text": "Deforestation, urbanization and agriculture. Each removes ecosystem biomass, a store built up over years, and shrinks the area that can photosynthesize. Food webs lose habitats and feeding links, and harvests transfer biomass out of the ecosystem instead of to its own consumers and decomposers."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the response. Technocentric: cleaner fuels, high-yield crops and clean-up technology. Ecocentric: protect forests, stop persistent pollutants at source, consume less. Anthropocentric: manage nature for people through laws, permits and sustainable harvests. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-ban-enough",
+          "question": "To what extent is banning a persistent pollutant enough to protect top consumers from biomagnification? [9]",
+          "steps": [
+            "Plan. Definitions: persistent pollutant, biomagnification. Claim: a ban stops new inputs, so top consumers recover (DDT and US birds of prey). Counterclaim: pollutant already stored keeps passing up food chains (Hudson River PCBs). Judgement: necessary, but enough only where little is stored, because it depends on the size of the store and the ban's reach.",
+            "Claim (with example). A ban cuts off new releases of a persistent pollutant, so less biomagnifies to the top of food chains. DDT thinned the eggshells of peregrine falcons and bald eagles in the USA. After the USA cancelled most uses of DDT in 1972, eggshells thickened, and with legal protection and captive breeding the peregrine left the US endangered species list in 1999 and the bald eagle in 2007.",
+            "Counterclaim (with example). A ban does not remove what is already stored. Two factories discharged about 1.3 million pounds of PCBs into New York's Hudson River in the 30 years before the USA banned PCB production in 1977. The PCBs stayed in the sediments and kept passing into fish, so eating Hudson fish has been restricted since 1976, and dredging ran only from 2009 to 2015."
+          ],
+          "answer": "Conclusion (judgement). A ban is necessary, because without it the pollutant keeps entering food chains. It is enough only to a limited extent: recovery depends on how much of the pollutant is already stored in sediments and food webs, and on whether the ban covers the consumers' whole range. Large stores also need clean-up and monitoring.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "ban necessary as it stops new inputs; enough only to a limited extent; depends on how much is already stored and whether the ban covers the whole range",
+            "requires": [
+              "Conclusion",
+              "necessary",
+              "limited extent",
+              "depends on",
+              "already stored",
+              "whole range"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, a balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-irrigated-valley",
+          "prompt": "An invented desert valley is irrigated for farming. Net productivity of the farmland, in $\\text{g m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lcccc} \\text{Year} & 0 & 5 & 15 & 30 \\\\ \\hline \\text{NP} & 120 & 1450 & 1500 & 640 \\end{array}$ Salt builds up in the soil after year 15. Calculate the percentage change in NP from year 15 to year 30, to 1 decimal place, with its sign.",
+          "hint": "Percentage change = (new − old) ÷ old × 100.",
+          "answer": {
+            "value": -57.3,
+            "tolerance": 0
+          },
+          "explain": "$\\frac{640 - 1500}{1500} \\times 100 \\approx -57.3\\%$. Dividing by the new value, $640$, gives $-134.4\\%$. Irrigation first raised NP more than tenfold; salt build-up later removed most of the gain.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(640-1500)/1500*100",
+            "dp": 1,
+            "signed": true
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mercury-fishers-evs",
+          "prompt": "A fishing cooperative on a mercury-polluted bay says: \"Keep fishing, but set a legal catch limit and test the fish every year so that what we sell stays safe to eat.\" Which environmental value system does this statement show most clearly?",
+          "hint": "Ask whose needs come first and what the speaker relies on to meet them.",
+          "options": [
+            {
+              "text": "anthropocentric",
+              "correct": true
+            },
+            {
+              "text": "technocentric",
+              "correct": false
+            },
+            {
+              "text": "ecocentric",
+              "correct": false
+            }
+          ],
+          "explain": "It manages the bay for people's benefit through laws and monitoring, which is anthropocentric. Testing fish is routine checking, not a new technology that solves the problem, so it is not technocentric; an ecocentric view would stop fishing until the bay's food web recovered.",
+          "verify": {
+            "kind": "choice",
+            "truth": "anthropocentric"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Net productivity: $\\text{NP} = \\text{GP} - R$, where GP is gross productivity and $R$ the loss to cellular respiration, all per unit area per unit time. The NP of an organism or trophic level is its maximum sustainable yield."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Efficiency of transfer $= \\dfrac{\\text{energy flowing to the higher trophic level}}{\\text{energy flowing to the lower trophic level}} \\times 100\\%$: typically 10% or less, varying between ecosystems and levels."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Consumers typically lose a larger share of their GP to respiration than producers, because they move and many keep warm. That energy is lost as heat, which limits food chains to a few levels."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pyramids of numbers and biomass are snapshots of the standing crop in an area at one moment, and can be inverted. Pyramids of energy show the flow per unit area per unit time, and are never inverted."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Bioaccumulation: a non-biodegradable pollutant builds up in an organism or trophic level over time. Biomagnification: its concentration rises at each higher trophic level along a food chain."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: food web. Label every organism, and draw each arrow from the eaten to the eater (the direction of energy flow)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Drawing food-chain arrows from the eater to the eaten. Arrows show the direction of energy flow, so they point from the food to the feeder.",
+    "Giving productivity without its units. It is a rate, so give it per unit area per unit time, such as kJ m⁻² year⁻¹.",
+    "Swapping bioaccumulation and biomagnification. Bioaccumulation happens over time within one organism or level; biomagnification happens up the food chain."
+  ],
+  "examTips": [
+    "\"Calculate\": write the formula with the values in, then the answer with its unit and the precision asked for. An efficiency over 100% means you divided the wrong way round.",
+    "\"Distinguish\" bioaccumulation from biomagnification by defining both. The May 2026 Paper 2 mark scheme gave its one \"state the difference\" mark only when both were stated.",
+    "\"Construct\" or \"draw\" a food chain or pyramid: the May 2026 Paper 1 mark schemes gave a mark for arrows pointing to the higher trophic level, and wanted pyramids with clear separate levels."
+  ],
+  "readingMinutes": 30
+}

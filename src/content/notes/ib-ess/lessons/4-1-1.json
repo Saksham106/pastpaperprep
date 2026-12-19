@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.1.1",
+  "slug": "the-hydrological-cycle-stores-flows-and-human-impacts",
+  "title": "The hydrological cycle: stores, flows and human impacts",
+  "level": "SL",
+  "topic": 4,
+  "summary": "The [[hydrological-cycle|hydrological cycle]] moves water between stores such as the ocean, ice, [[groundwater|groundwater]] and the atmosphere. Solar energy powers [[evaporation|evaporation]] and the winds; gravity pulls water down as rain, through the soil and along rivers to the sea. Clearing and paving land speeds up run-off and causes flash floods, and a water balance shows how much a lake or [[aquifer|aquifer]] can supply without running down.",
+  "goals": [
+    {
+      "text": "Explain how solar radiation and gravity move water, and compare the sizes of the main stores.",
+      "bullets": [
+        "4.1.1",
+        "4.1.3"
+      ]
+    },
+    {
+      "text": "Draw the water cycle as boxes and arrows, and say which of its processes change the state of water.",
+      "bullets": [
+        "4.1.2",
+        "4.1.4"
+      ]
+    },
+    {
+      "text": "Explain how deforestation, urbanization and farming change [[flow|flows]] and stores, and read storm hydrographs.",
+      "bullets": [
+        "4.1.5"
+      ]
+    },
+    {
+      "text": "Use the inputs and outputs of a lake or aquifer to test for steady state and calculate a sustainable rate of abstraction.",
+      "bullets": [
+        "4.1.6"
+      ]
+    },
+    {
+      "text": "Evaluate land-use choices that change flood risk, from different viewpoints.",
+      "bullets": [
+        "4.1.5"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "1.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "water cycle",
+    "hydrological cycle systems diagram",
+    "transfers and transformations in the water cycle",
+    "urbanization and flash floods",
+    "storm hydrograph lag time",
+    "water balance sustainable abstraction"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dust-flow",
+      "prompt": "Strong winds lift dust from a desert and carry it far across an ocean. Which kind of flow is this?",
+      "hint": "Ask whether the dust is the same stuff afterwards.",
+      "options": [
+        {
+          "text": "transfer",
+          "correct": true
+        },
+        {
+          "text": "transformation",
+          "correct": false
+        },
+        {
+          "text": "storage",
+          "correct": false
+        }
+      ],
+      "explain": "The dust only changes location; its state and chemical nature stay the same. Melting or burning would change the matter itself, and a stock of dust is not a movement at all. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "transfer"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-dune-balance",
+      "prompt": "An invented sand dune gains about 40 tonnes of sand a year from the beach and loses about 40 tonnes a year to the wind, so its size hardly changes over decades. Which describes the dune?",
+      "hint": "Compare what flows in with what flows out, and whether anything crosses the boundary.",
+      "options": [
+        {
+          "text": "steady-state equilibrium",
+          "correct": true
+        },
+        {
+          "text": "closed system",
+          "correct": false
+        },
+        {
+          "text": "positive feedback",
+          "correct": false
+        }
+      ],
+      "explain": "Sand keeps moving in and out, but inputs balance outputs, so the dune stays about the same size. It exchanges matter with its surroundings, so it is open, not closed, and positive feedback would amplify a change rather than hold the size steady. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "steady-state equilibrium"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "cycle",
+      "heading": "Energy, stores and flows",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rain on a hillside may have left the ocean days earlier; it may then spend weeks in the soil, or thousands of years underground, before reaching the sea."
+        },
+        {
+          "type": "definition",
+          "term": "hydrological cycle",
+          "statement": "The continuous movement of water between its stores (oceans, ice, groundwater, surface water, the atmosphere and organisms) by flows such as evaporation, precipitation and run-off, driven by solar radiation and gravity.",
+          "plain": "The water cycle: the same water, moving round and round between places where it is held."
+        },
+        {
+          "type": "text",
+          "text": "Two energy sources keep the water moving. Solar radiation supplies heat. Evaporation takes in heat from its surroundings, and [[condensation|condensation]] gives that heat back out to the air. Uneven heating of the Earth by the Sun also makes the winds."
+        },
+        {
+          "type": "text",
+          "text": "Gravity pulls water downwards. Rain and snow fall, water drains down through the soil, and run-off and rivers flow downhill to the sea."
+        },
+        {
+          "type": "text",
+          "text": "Most of Earth's water sits in a few huge stores. The values are rounded, so they add to slightly under 100%: learn the order of size, not the numbers."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lc} \\text{Store} & \\text{Share of Earth's water (\\%)} \\\\ \\hline \\text{Oceans} & 96.5 \\\\ \\text{Glaciers and ice caps} & 1.7 \\\\ \\text{Groundwater} & 1.7 \\\\ \\text{Surface fresh water (lakes, rivers)} & 0.02 \\\\ \\text{Atmosphere} & 0.001 \\\\ \\text{Organisms} & 0.0001 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Less than 4% of all water is outside the oceans, and most fresh water is frozen or underground. The atmosphere holds only about 0.001%, yet all rain passes through it."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you study water's physical and chemical properties, the ocean as a carbon sink, stratification and upwelling.",
+          "lesson": "4.1.2"
+        },
+        {
+          "type": "text",
+          "text": "Each store is a [[storage|storage]] in the [[system|system]], and water moves between storages by flows. A flow is a [[transfer|transfer]] if the water only changes location, and a [[transformation|transformation]] if it changes state."
+        },
+        {
+          "type": "text",
+          "text": "Transformations: evaporation (liquid to vapour), [[transpiration|transpiration]] (water evaporating from leaves), [[sublimation|sublimation]] (ice straight to vapour, with no melting), condensation (vapour to liquid droplets), melting and freezing. Together, evaporation and transpiration from land are called [[evapotranspiration|evapotranspiration]]."
+        },
+        {
+          "type": "text",
+          "text": "Transfers: [[advection|advection]] (wind carrying vapour, clouds or ice crystals), precipitation (rain, snow or hail falling), [[infiltration|infiltration]] (water entering the soil), [[percolation|percolation]] (water moving down through the soil), [[surface-run-off|surface run-off]], streamflow and groundwater flow."
+        },
+        {
+          "type": "text",
+          "text": "In a [[system|systems]] diagram, draw stores as boxes and flows as arrows pointing the way the water moves. Label every arrow with its process, not with the word \"water\"."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-1-water-cycle",
+          "alt": "Systems diagram of the hydrological cycle. Storages, drawn as boxes: the atmosphere over land and the atmosphere over the ocean at the top, where water vapour condenses to cloud; vegetation, the land surface, and ice and snow in the second row; soil water, rivers and lakes, and the ocean in the third row; groundwater at the bottom. The atmosphere boxes are blue, vegetation is green, fresh water on and under the land is teal and the ocean is steel blue. Transformations, drawn dashed: evaporation from the ocean to the atmosphere over the ocean; sublimation from ice and snow to the atmosphere over land; melting from ice and snow to rivers and lakes; transpiration from vegetation to the atmosphere over land. Transfers, drawn solid: advection from the atmosphere over the ocean to the atmosphere over land; precipitation from the atmosphere over the ocean to the ocean, and from the atmosphere over land to the land surface; snowfall from the atmosphere over land to ice and snow; infiltration from the land surface to soil water; surface run-off from the land surface to rivers and lakes; root uptake from soil water to vegetation; percolation from soil water to groundwater; groundwater flow from groundwater to rivers and lakes; streamflow from rivers and lakes to the ocean. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "The hydrological cycle as a system. Stores are coloured by where the water is: atmosphere blue, vegetation green, fresh water on and under the land teal, ocean steel blue. Condensation happens inside the atmosphere stores, where vapour forms cloud."
+        },
+        {
+          "type": "example",
+          "id": "ex-tor-hills-flows",
+          "question": "On a cold, sunny, windy day in the invented Tor Hills: (a) snow on a sunlit ridge turns straight into vapour without melting; (b) the wind carries the vapour, and the clouds that form from it, over the next valley; (c) meltwater from a snowbank soaks into a meadow's soil; (d) that water then seeps down through the soil towards the rock. For each flow, name it, say whether it is a transfer or a transformation, and state whether solar energy or gravity mainly drives it. [4]",
+          "steps": [
+            "Name the process, then ask: does the water change state (transformation) or only place (transfer)? Then ask what supplies the energy: the Sun's heat, or gravity."
+          ],
+          "answer": "Flow (a) is sublimation, a transformation because ice changes state to vapour, and solar energy drives it. Flow (b) is advection, a transfer because the water only changes location, and solar energy drives it, because uneven solar heating makes the wind. Flow (c) is infiltration, a transfer because liquid water only moves into the soil, and gravity drives it. Flow (d) is percolation, a transfer because the water only moves through the soil, and gravity drives it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) sublimation, transformation, solar; (b) advection, transfer, solar via wind; (c) infiltration, transfer, gravity; (d) percolation, transfer, gravity",
+            "requires": [
+              "sublimation, a transformation",
+              "advection, a transfer",
+              "infiltration, a transfer",
+              "percolation, a transfer",
+              "solar heating makes the wind",
+              "gravity drives it"
+            ],
+            "forbids": [
+              "sublimation, a transfer",
+              "advection, a transformation",
+              "infiltration, a transformation"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-summit-condensation",
+          "prompt": "Moist sea air is forced up an invented coastal mountain. As it rises it cools and a cloud forms, but the cloudy air cools more slowly with height than dry rising air. Which flow explains the slower cooling?",
+          "hint": "Ask which options are changes of state, and whether each takes heat in or gives it out.",
+          "options": [
+            {
+              "text": "condensation of vapour into cloud droplets",
+              "correct": true
+            },
+            {
+              "text": "evaporation of water at the sea surface",
+              "correct": false
+            },
+            {
+              "text": "transpiration by forest on the slopes",
+              "correct": false
+            },
+            {
+              "text": "precipitation falling out of the cloud",
+              "correct": false
+            }
+          ],
+          "explain": "Condensation gives out the heat that evaporation took in at the sea, so it warms the rising air. Evaporation and transpiration take heat in, so they cool their surroundings, and they happen at the surface, not in the cloud. Precipitation only moves water, so it is a transfer with no heat released.",
+          "verify": {
+            "kind": "choice",
+            "truth": "condensation of vapour into cloud droplets"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-dry-summer-river",
+          "prompt": "No rain fell for ten weeks one summer in an invented lowland valley, yet its river kept flowing, only slightly lower than usual. Which flow most likely kept it running?",
+          "hint": "For each option, trace where its water would come from after ten dry weeks, and where it goes.",
+          "options": [
+            {
+              "text": "groundwater flow from rock under the valley",
+              "correct": true
+            },
+            {
+              "text": "surface run-off from the valley sides",
+              "correct": false
+            },
+            {
+              "text": "advection of clouds over the valley",
+              "correct": false
+            },
+            {
+              "text": "transpiration from trees along the banks",
+              "correct": false
+            }
+          ],
+          "explain": "Groundwater is a large store that drains slowly, so it feeds rivers long after rain stops. Run-off needs recent rain, advection adds nothing unless rain falls, and transpiration removes water.",
+          "verify": {
+            "kind": "choice",
+            "truth": "groundwater flow from rock under the valley"
+          }
+        }
+      ]
+    },
+    {
+      "id": "land-use",
+      "heading": "How land use changes flows and stores",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two invented catchments of equal size get the same four-hour storm: one forest, one housing with roofs, roads and storm drains."
+        },
+        {
+          "type": "definition",
+          "term": "surface run-off",
+          "statement": "Water that flows over the land surface towards streams and rivers instead of infiltrating. It increases when rain falls faster than the soil can absorb it, or when the ground is saturated, compacted, bare or paved.",
+          "plain": "Rain that runs off the ground instead of soaking in."
+        },
+        {
+          "type": "text",
+          "text": "In the forest, the canopy intercepts rain, and leaf litter and roots keep the soil open, so most water infiltrates. It reaches the river slowly, through the soil and as groundwater flow, and trees return much of it to the air by transpiration."
+        },
+        {
+          "type": "text",
+          "text": "In the town, roofs and roads are impermeable, so infiltration falls and surface run-off rises. Storm drains pipe the run-off straight to the river. The river rises sooner and higher: a flash flood."
+        },
+        {
+          "type": "text",
+          "text": "Less infiltration also means less groundwater recharge, so between storms the river runs lower."
+        },
+        {
+          "type": "text",
+          "text": "Deforestation acts the same way. Interception, infiltration and evapotranspiration usually fall, so run-off, flooding and soil erosion rise. Downwind, less water vapour is recycled into rain, as in the Amazon ({{lesson:2.1.4}})."
+        },
+        {
+          "type": "text",
+          "text": "Farming changes flows and stores too. Irrigation pumps water out of rivers and aquifers, and more of it evaporates from the fields. Machinery compacts soil, so less water infiltrates, and draining wetlands removes a store that held floodwater."
+        },
+        {
+          "type": "text",
+          "text": "A dam's reservoir is a new surface store: it holds back flood peaks, but its large surface loses more water to evaporation."
+        },
+        {
+          "type": "text",
+          "text": "A storm hydrograph shows a river's discharge (volume of water per second) over time after rain. The lag time is the time from the heaviest rain to the peak discharge."
+        },
+        {
+          "type": "figure",
+          "id": "4-1-1-storm-hydrographs",
+          "alt": "Line graph of river discharge in cubic metres per second, on the vertical axis from 0 to 40, against hours after the rain began, on the horizontal axis from 0 to 48, for the same storm on two invented catchments of equal size. A shaded band marks rain from hour 0 to hour 4. Paved catchment, solid line: starts at 3, rises steeply to a marked peak of 38 at hour 6, falls quickly to about 4 by hour 20 and stays near 3 to hour 48. Forested catchment, dashed line: starts at 4, rises slowly to a marked peak of 14 at hour 18, then falls gradually to about 4.6 at hour 48.",
+          "caption": "Invented data: the same storm on two catchments of equal size. The heaviest rain fell at hour 2."
+        },
+        {
+          "type": "example",
+          "id": "ex-hydrograph-compare",
+          "question": "The figure shows river discharge after the same four-hour storm on two invented catchments of equal size: one forested, one paved with houses, roads and storm drains. The heaviest rain fell at hour 2. Describe and explain the differences between the two hydrographs. [4]",
+          "steps": [
+            "Describe first, with values and units from both lines: the peak, the lag time, the flow before the storm.",
+            "Then explain each difference with a cause and its effect on infiltration and run-off."
+          ],
+          "answer": "The paved catchment's peak discharge is much higher, $38\\text{ m}^3\\text{ s}^{-1}$ against $14\\text{ m}^3\\text{ s}^{-1}$. Its lag time is much shorter, 4 hours against 16 hours for the forest, and its discharge falls back faster. Roofs and roads are impermeable, so little rain infiltrates, and storm drains carry the surface run-off straight to the river as a flash flood. In the forest, the canopy intercepts rain and open soil lets it infiltrate, so water reaches the river slowly through the soil and groundwater. Before the storm, the paved catchment's flow is lower ($3$ against $4\\text{ m}^3\\text{ s}^{-1}$), because less infiltration recharges its groundwater.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "paved: peak 38 vs 14 m3/s, lag 4 h vs 16 h, faster fall; impermeable, little infiltration, drains carry run-off fast; forest interception and infiltration slow the flow; lower base flow from less recharge",
+            "requires": [
+              "38",
+              "14",
+              "4 hours",
+              "16 hours",
+              "impermeable",
+              "surface run-off",
+              "intercepts",
+              "infiltrate"
+            ],
+            "forbids": [
+              "the forest has a higher peak",
+              "the paved catchment has a longer lag time"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-river-ell-cause",
+          "prompt": "Data from the invented River Ell for storms of similar size: $\\begin{array}{lcc} & 1995 & 2025 \\\\ \\hline \\text{Peak discharge (m}^3\\text{ s}^{-1}) & 22 & 41 \\\\ \\text{Lag time (hours)} & 14 & 5 \\\\ \\text{Discharge before the storm (m}^3\\text{ s}^{-1}) & 6 & 4 \\end{array}$ Which change in the catchment between 1995 and 2025 best explains all three trends?",
+          "hint": "Test each option against every row of the table, not just one.",
+          "options": [
+            {
+              "text": "steep hillsides clear-felled and logging roads built",
+              "correct": true
+            },
+            {
+              "text": "a large reservoir built on the river upstream",
+              "correct": false
+            },
+            {
+              "text": "grazed pasture replanted with native woodland",
+              "correct": false
+            },
+            {
+              "text": "more river water pumped out to irrigate crops",
+              "correct": false
+            }
+          ],
+          "explain": "Clear-felling removes interception, and bare, compacted ground and roads cut infiltration. More water runs off fast, so the peak is higher and earlier, and less groundwater feeds the river between storms. More pumping would lower the flow before the storm but cannot raise the peak; a reservoir or new woodland would lower and delay it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "steep hillsides clear-felled and logging roads built"
+          }
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "heading": "Steady state and sustainable abstraction",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A town wants to pump drinking water from the invented Lake Varn. How much can it take without the lake shrinking year after year?"
+        },
+        {
+          "type": "text",
+          "text": "A lake or aquifer is in [[steady-state-equilibrium|steady-state equilibrium]] when its inputs equal its outputs. Water keeps flowing through it, but the volume it holds stays about the same from year to year."
+        },
+        {
+          "type": "text",
+          "text": "Lake Varn is an [[open-system|open system]]: water crosses its boundary. Taken whole, the global hydrological cycle is treated as a [[closed-system|closed system]]. Sunlight enters and heat leaves, but almost no water enters or leaves the Earth, so the same water keeps cycling."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{change in storage} = \\text{total inputs} - \\text{total outputs} \\qquad (\\text{all flows over the same period, e.g. per year})",
+          "tag": "learn"
+        },
+        {
+          "type": "figure",
+          "id": "4-1-1-lake-balance",
+          "alt": "Flow diagram of the invented Lake Varn, one storage holding 540 million cubic metres of water. Inputs, drawn as solid arrows into the lake: river inflow 44, rain on the lake 9 and groundwater seepage 7. Outputs: evaporation 13, drawn as a dashed arrow up out of the lake because it is a transformation, and the outlet river 47, drawn as a solid arrow. The flows are in million cubic metres per year. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "Invented data: Lake Varn's water balance, in million m³ per year."
+        },
+        {
+          "type": "text",
+          "text": "Water stays in Lake Varn for $540 \\div 60 = 9$ years on average: its [[residence-time|residence time]]. A store holding several years of flow buffers a dry year."
+        },
+        {
+          "type": "example",
+          "id": "ex-varn-abstraction",
+          "question": "Use the flow diagram of Lake Varn. Regulators require at least 30 million m³ per year to keep flowing down the outlet river, to supply wetlands downstream. Calculate the largest abstraction, in million m³ per year, that keeps the lake in steady state. [2]",
+          "steps": [
+            "Check the lake now. Inputs: $44 + 9 + 7 = 60$. Outputs: $13 + 47 = 60$. They are equal, so the lake is in steady state.",
+            "Abstraction is a new output. To stay in steady state, evaporation, the outlet river and abstraction must still add up to 60.",
+            "The weather sets evaporation, so the abstraction must come out of the outlet river's share: $60 - 13 - 30 = 17$.",
+            "Check: $13 + 30 + 17 = 60$, equal to the inputs. Forgetting evaporation would give 30, and the lake would then lose 13 a year."
+          ],
+          "answer": "$\\text{largest abstraction} = 17 \\text{ million cubic metres per year}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "44+9+7-13-30"
+          }
+        },
+        {
+          "type": "text",
+          "text": "This is the lake's [[sustainable-yield|sustainable yield]] of water in an average year. Inputs fall in a dry year, so a safe plan takes less than the calculated figure."
+        },
+        {
+          "type": "text",
+          "text": "The Aral Sea in Central Asia, once the fourth-largest lake in the world, shows what happens when outputs win. From the 1960s the Soviet Union diverted its two feeder rivers, the Amu Darya and Syr Darya, to irrigate cotton and other crops."
+        },
+        {
+          "type": "text",
+          "text": "Evaporation then exceeded the inputs, so the lake shrank year after year. In 2014 the eastern lobe of the South Aral Sea dried up completely."
+        },
+        {
+          "type": "definition",
+          "term": "aquifer",
+          "statement": "A layer of permeable rock or sediment that stores groundwater and lets it flow, so it can supply wells and springs. It is used sustainably only while abstraction plus its natural outflows do not exceed its total inputs: recharge from rain, plus any seepage in from rivers or lakes.",
+          "plain": "Rock that holds water like a sponge and lets you pump it out."
+        },
+        {
+          "type": "text",
+          "text": "Groundwater is recharged by rain that infiltrates and percolates down. Recharge is often slow. Some deep aquifers hold water that entered them thousands of years ago, so once pumped out, it is not replaced on a human timescale."
+        },
+        {
+          "type": "example",
+          "id": "ex-aquifer-explain",
+          "question": "Explain how a water balance can be used to set a sustainable rate of pumping from an aquifer, and the consequences of pumping faster than this rate. [7]",
+          "steps": [
+            "Plan seven links: the inputs, the outputs, steady state, the sustainable rate, then three or more consequences.",
+            "Write one marking point per sentence."
+          ],
+          "answer": "An aquifer is a store of groundwater with inputs and outputs. Its main input is recharge, from rain that infiltrates and percolates down, plus seepage from rivers and lakes. Its natural outputs are groundwater flow to springs, rivers and the sea, and pumping is an extra output. Measuring each flow over several years gives a water balance: the aquifer is in steady state when inputs equal outputs, so the water table stays level. The sustainable pumping rate is the total input, recharge plus seepage, minus the natural outflows that springs, rivers and wetlands need, set lower to allow for dry years with less recharge. If pumping exceeds this rate, outputs exceed inputs, so the volume stored falls and the water table drops year after year. Wells must then be deepened and pumping uses more energy, and shallow wells dry up. Springs and rivers fed by groundwater lose their dry-season flow, so the wetlands and fish that depend on them suffer. Recharge is slow, so a depleted aquifer can take centuries to recover.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "inputs recharge (infiltration, percolation, river seepage); outputs springs, groundwater flow, pumping; steady state when inputs equal outputs; sustainable rate = recharge minus needed natural outflows, with margin for dry years; overpumping: storage and water table fall, wells deepened, more energy, springs and rivers dry, wetlands suffer, slow recovery",
+            "requires": [
+              "recharge",
+              "percolates",
+              "steady state",
+              "inputs equal outputs",
+              "water table",
+              "dry years",
+              "deepened",
+              "springs",
+              [
+                "centuries",
+                "thousands of years"
+              ]
+            ],
+            "forbids": [
+              "recharge is fast",
+              "groundwater is never replaced"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-aquifer-cut",
+          "prompt": "Yearly water balance of an invented sandstone aquifer under a farming plain, in million m³ per year: $\\begin{array}{lc} \\text{Recharge by percolation} & 85 \\\\ \\text{Seepage in from a river} & 15 \\\\ \\text{Outflow to springs} & 40 \\\\ \\text{Pumping for irrigation} & 95 \\end{array}$ The springs must keep flowing. By how much must pumping be cut, in million m³ per year, to return the aquifer to steady state?",
+          "hint": "Add up every input and every output before you compare them.",
+          "options": [
+            {
+              "text": "$\\text{cut} = 35$",
+              "correct": true
+            },
+            {
+              "text": "$\\text{cut} = 60$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{cut} = 50$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{cut} = 10$",
+              "correct": false
+            }
+          ],
+          "explain": "Inputs are $85 + 15 = 100$ and outputs are $40 + 95 = 135$, so the aquifer loses 35 a year; pumping must fall by 35, to 60. Choosing 60 gives the new pumping rate, not the cut. Leaving out the river seepage gives $135 - 85 = 50$, and comparing pumping with percolation alone gives $95 - 85 = 10$.",
+          "verify": {
+            "kind": "exact",
+            "truth": "(40+95)-(85+15)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-global-cycle-closed",
+          "prompt": "Over 30 years, farms pump an invented desert aquifer almost dry. The water evaporates from the fields and later falls as rain over distant oceans. A student says this shows that the global hydrological cycle is an open system. Which reply is correct?",
+          "hint": "Ask what crossed the boundary of the whole Earth: energy, water, or both.",
+          "options": [
+            {
+              "text": "the cycle is still closed: the water only moved between its stores",
+              "correct": true
+            },
+            {
+              "text": "the cycle is open: solar energy crossed its boundary to evaporate the water",
+              "correct": false
+            },
+            {
+              "text": "the cycle is open: one of its stores lost most of its water",
+              "correct": false
+            },
+            {
+              "text": "the cycle was closed only while the aquifer stayed in steady state",
+              "correct": false
+            }
+          ],
+          "explain": "The water moved from aquifer to air to ocean, all inside the Earth's boundary. A closed system already exchanges energy, and a store emptying is a change inside it. Steady state describes balanced flows, not the type of system.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the cycle is still closed: the water only moved between its stores"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Land use decides how fast rain reaches rivers, and so who carries the flood risk."
+        },
+        {
+          "type": "text",
+          "text": "Restore upland forest and wetlands. More interception, infiltration and storage give lower, later flood peaks downstream. But trees take years to grow, farmland is lost, and saturated soil absorbs little more in long storms."
+        },
+        {
+          "type": "text",
+          "text": "Engineer the rivers. Dams, embankments and concrete channels protect a town quickly. But they speed water on downstream, cost a lot to maintain, and can fail in storms bigger than their design."
+        },
+        {
+          "type": "text",
+          "text": "Build towns that soak up rain. Permeable paving, green roofs and storage ponds slow run-off and recharge groundwater, but they need space and money."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on catchment size (land use matters most in small ones), the time frame, who pays and who benefits, and whether planning rules are enforced."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view trusts engineering: bigger drains, dams and flood barriers. An [[ecocentric|ecocentric]] view works with natural flows, restoring forests, wetlands and floodplains and building less on them."
+        },
+        {
+          "type": "text",
+          "text": "An [[anthropocentric|anthropocentric]] view seeks a managed balance: planning rules, insurance and protection where people live. Most people mix these views; an [[environmental-value-system|environmental value system]] is a spectrum, not a label."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-urban-flooding",
+          "question": "To what extent does urbanization always increase the risk of flooding? [9]",
+          "steps": [
+            "Plan. Definitions: urbanization, impermeable surfaces, surface run-off, flash flood. Claim: sealed ground and drains speed run-off (Houston, Hurricane Harvey, 2017). Counterclaim: drainage designed to store and soak up rain can offset this (China's Sponge City initiative, 2014). Judgement: usually, but not always, because it depends on design and storm size.",
+            "Claim (with example). Urbanization replaces soil and plants with roofs and roads, so infiltration and interception fall and more rain becomes fast surface run-off. Storm drains deliver it to rivers fast, raising flood peaks. In August 2017, Hurricane Harvey dropped more than a metre of rain on the Houston area. A 2018 study estimated that urbanization had made such extreme flooding about 21 times more likely in the basins studied.",
+            "Counterclaim (with example). The effect depends on how a city is built. Permeable paving, green roofs, ponds and wetlands let rain soak in or be stored and released slowly, so run-off peaks fall. China's Sponge City initiative, conceived in 2014 in response to rising urban flooding, makes this national policy. Fast-growing cities such as Ningbo now apply its guidelines, so new districts need not shed rain as fast as conventional ones."
+          ],
+          "answer": "Conclusion (judgement). Urbanization increases flood risk in most cases, because sealing the ground always cuts infiltration, but not always to the same degree. It depends on how much of the surface is sealed, whether drainage is designed to store and soak up water, and the size of the storm: rain as extreme as Harvey's can overwhelm even well-designed drainage.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "in most cases but not always; depends on how much is sealed, drainage design that stores/infiltrates water, and storm size",
+            "requires": [
+              "in most cases",
+              "not always",
+              "depends on",
+              "drainage",
+              "storm"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: precise terms, a dated example with a figure on each side, balanced claim and counterclaim, and a conditional judgement."
+        },
+        {
+          "type": "check",
+          "id": "check-planting-counterclaim",
+          "prompt": "An invented farm plants trees on 40% of a hill catchment to reduce flooding in a town downstream. Which finding is a counterclaim to the claim that the planting will lower flood peaks in the town?",
+          "hint": "For each finding, ask whether it speeds up or slows down the movement of rain off the land.",
+          "options": [
+            {
+              "text": "ditches dug to drain the planting site sped water to the river for the first decade",
+              "correct": true
+            },
+            {
+              "text": "rain soaked into the soil under the young trees three times faster than under pasture",
+              "correct": false
+            },
+            {
+              "text": "the tree canopy is expected to intercept about a fifth of summer rain",
+              "correct": false
+            },
+            {
+              "text": "sheep were moved off the steep slopes, so the soil became less compacted",
+              "correct": false
+            }
+          ],
+          "explain": "Ditches carry water to the river quickly, as storm drains do in a town, so for years the planting could raise flood peaks: that argues against the claim. Faster infiltration, more interception and less compacted soil all slow run-off, so they support it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ditches dug to drain the planting site sped water to the river for the first decade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Water balance of a lake or aquifer: change in storage = total inputs − total outputs, over the same period. It is in steady state when they are equal. The largest sustainable abstraction is the inputs minus the outputs that must continue (evaporation, a minimum river flow)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Transfer: water changes location only (advection, precipitation, infiltration, percolation, surface run-off, streamflow, groundwater flow). Transformation: water changes state (evaporation, transpiration, sublimation, condensation, melting, freezing)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Solar radiation drives evaporation, transpiration, sublimation and melting, and makes the winds that drive advection; condensation releases heat. Gravity drives precipitation, infiltration, percolation, run-off, streamflow and groundwater flow."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stores, approximate shares of Earth's water: oceans 96.5%, glaciers and ice caps 1.7%, groundwater 1.7%, surface fresh water 0.02%, atmosphere 0.001%, organisms 0.0001%."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Deforestation and urbanization usually reduce interception, infiltration and evapotranspiration, so surface run-off rises: higher, earlier flood peaks (flash floods) and less groundwater recharge."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: hydrological systems diagram. Draw stores as labelled boxes and flows as arrows in the direction of movement, each labelled with its process, with transfers and transformations told apart."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that evaporation releases heat, or that condensation takes it in. It is the other way round: evaporation takes heat from its surroundings, and condensation gives the same heat back to the air.",
+    "Calling melting or transpiration a transfer because the water also moves. Any change of state is a transformation.",
+    "Naming a flow when asked how gravity moves water. \"Infiltration\" alone earned no mark in May 2026; say what gravity does, such as pulling water down through the soil to the water table.",
+    "Describing changes in flows when the question asks about storages. Name the store and how it changes, such as \"groundwater storage falls\"; the November 2020 scheme credited only impacts on storages."
+  ],
+  "examTips": [
+    "\"Identify one transfer and one transformation\": give exactly one of each, clearly labelled. The May 2026 scheme marked only the first answer given, and the November 2020 scheme credited only flows shown in the figure.",
+    "\"Describe\" a hydrograph or two data sets: give values with units for both (a peak of 38 against 14 m³ s⁻¹), then \"Explain\" each difference with a cause and its effect on infiltration or run-off.",
+    "\"Calculate\" a sustainable abstraction: write the total inputs and total outputs first, then the balance, with its unit."
+  ],
+  "readingMinutes": 29
+}

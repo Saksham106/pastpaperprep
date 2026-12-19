@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "7.1.2",
+  "slug": "resource-management-eias-and-resource-security",
+  "title": "Resource management, EIAs and resource security",
+  "level": "AHL",
+  "topic": 7,
+  "summary": "Governments steer how society uses [[natural-capital|natural capital]] with taxes, laws and subsidies, while NGOs and social movements push from below, and the [[sustainable-development-goals|SDGs]] give every country a shared framework. An [[environmental-impact-assessment|environmental impact assessment (EIA)]] tests a development project before it is approved and keeps checking it afterwards. [[resource-security|Resource security]] comes from cutting demand, raising supply or changing technology; [[globalization|globalization]] adds supply but also dependence.",
+  "goals": [
+    {
+      "text": "Outline how government management and intervention, NGOs and social movements change the use of natural capital, with two SDGs as examples of a shared framework.",
+      "bullets": [
+        "7.1.12",
+        "7.1.13"
+      ]
+    },
+    {
+      "text": "Describe the stages of an EIA, choose parameters for a given project, and weigh the merits of involving every [[stakeholder|stakeholder]].",
+      "bullets": [
+        "7.1.14",
+        "7.1.15",
+        "7.1.16"
+      ]
+    },
+    {
+      "text": "Explain why a renewable resource can still be used unsustainably, and how short-term economic interests deplete resources.",
+      "bullets": [
+        "7.1.17",
+        "7.1.18"
+      ]
+    },
+    {
+      "text": "Explain how resource insecurity harms development, the environment and relations between states, and how food, water and energy security can be raised.",
+      "bullets": [
+        "7.1.19",
+        "7.1.20"
+      ]
+    },
+    {
+      "text": "Compare two societies' use of a named resource from secondary data, and explain how globalization raises supply but can lower national security.",
+      "bullets": [
+        "7.1.21"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3.1",
+    "1.3.3",
+    "3.2.1",
+    "7.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "environmental impact assessment stages",
+    "EIA baseline study and monitoring",
+    "resource security food water energy",
+    "globalization and resource security",
+    "government intervention taxes subsidies natural capital",
+    "OPEC lithium cobalt geopolitics"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lake-whitefish",
+      "prompt": "Whitefish in an invented lake add about 40 tonnes a year by growth and breeding. For ten years, fishers have landed about 65 tonnes a year. What is happening to the stock?",
+      "hint": "Compare what is taken each year with what the stock adds each year.",
+      "options": [
+        {
+          "text": "overexploitation",
+          "correct": true
+        },
+        {
+          "text": "a sustainable harvest",
+          "correct": false
+        },
+        {
+          "text": "a harvest at maximum sustainable yield",
+          "correct": false
+        },
+        {
+          "text": "habitat loss",
+          "correct": false
+        }
+      ],
+      "explain": "The catch (65 tonnes) exceeds the yearly addition (40 tonnes), so the stock shrinks. A sustainable harvest, even one at maximum sustainable yield, takes no more than the stock adds. Revise it in {{lesson:3.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "overexploitation"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-sdg-report",
+      "prompt": "An invented country reports to the United Nations how far it has cut overfishing, one of the targets in a set of global goals for 2030. Which framework is it reporting against?",
+      "hint": "Recall which framework sets many social and environmental targets for 2030.",
+      "options": [
+        {
+          "text": "the Sustainable Development Goals",
+          "correct": true
+        },
+        {
+          "text": "the Montreal Protocol",
+          "correct": false
+        },
+        {
+          "text": "the Paris Agreement",
+          "correct": false
+        },
+        {
+          "text": "CITES",
+          "correct": false
+        }
+      ],
+      "explain": "The SDGs set 17 goals with targets for 2030, including ending overfishing. Montreal covers ozone, Paris climate, and CITES trade in endangered species. Revise it in {{lesson:1.3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the Sustainable Development Goals"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "steering-use",
+      "heading": "Steering how society uses natural capital",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture furniture makers buying cheap tropical hardwood, some of it felled illegally. Who can change that, and how?"
+        },
+        {
+          "type": "text",
+          "text": "Government management sets the direction, for example a national action plan for the SDGs with targets and budgets."
+        },
+        {
+          "type": "text",
+          "text": "Government intervention changes the choices people and firms face. To reduce or stop a use, it can tax (for example fossil fuels), cap carbon emissions by law, and fine rule-breakers."
+        },
+        {
+          "type": "text",
+          "text": "To encourage a better use, it can give subsidies, pass laws, run publicity campaigns, and fund research and education: concrete that locks up $\\ce{CO2}$, recyclable wind turbine blades, or ammonia made by microbes instead of the energy-hungry Haber process."
+        },
+        {
+          "type": "text",
+          "text": "Pressure also comes from below. [[non-governmental-organization|NGOs]], local communities and social movements campaign, use social media and act directly through boycotts, recycling schemes and court cases, often pushing governments to act."
+        },
+        {
+          "type": "text",
+          "text": "The 17 SDGs, agreed by every UN member state in 2015 with targets for 2030, give all countries a shared framework. SDG 14 (life below water) aims to end overfishing, steering quotas and marine reserves. SDG 15 (life on land) aims at sustainable forests and no deforestation, steering timber rules: since 2013 the EU has banned illegally felled timber from its market."
+        },
+        {
+          "type": "example",
+          "id": "ex-hardwood-four-ways",
+          "question": "The invented country of Varelia imports tropical hardwood, some of it felled illegally. Outline four ways in which the government or other groups could reduce Varelia's use of unsustainable hardwood. [4]",
+          "steps": [
+            "Four different strategies, one per sentence, each saying who acts."
+          ],
+          "answer": "The government could tax imported hardwood, so higher prices cut demand. It could pass a law banning timber without proof of legal felling, with fines for importers who break it. It could subsidise certified timber from sustainably managed forests, or wood substitutes, so the better choice becomes cheaper. NGOs could run publicity campaigns and boycotts naming shops that sell illegal timber, so consumers switch.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "tax (price cuts demand); law banning illegal timber with fines; subsidy for certified timber or substitutes; NGO campaigns and boycotts",
+            "requires": [
+              "tax",
+              [
+                "higher prices",
+                "price"
+              ],
+              [
+                "law",
+                "legislation"
+              ],
+              "fines",
+              [
+                "subsidise",
+                "subsidy"
+              ],
+              [
+                "certified",
+                "substitutes"
+              ],
+              "NGOs",
+              [
+                "campaigns",
+                "boycotts"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-encourage-measure",
+          "prompt": "An invented government is choosing measures for its energy plan. Which measure encourages the use of a lower-impact good, rather than restricting a harmful use?",
+          "hint": "For each measure, ask whether it makes a harmful use costlier or rarer, or makes a better option happen.",
+          "options": [
+            {
+              "text": "a law requiring solar panels on new roofs",
+              "correct": true
+            },
+            {
+              "text": "a fine for burning coal in city homes",
+              "correct": false
+            },
+            {
+              "text": "a tax on each tonne of coal burned",
+              "correct": false
+            },
+            {
+              "text": "a legal cap on a factory's carbon emissions",
+              "correct": false
+            }
+          ],
+          "explain": "The solar law makes a lower-impact good happen, so it encourages. The fine, tax and cap make a harmful use costlier or limit it. A law is not always a restriction.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a law requiring solar panels on new roofs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eia",
+      "heading": "Environmental impact assessments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A company wants to extend an invented ski resort up a mountain valley with new lifts, a road and snow-making reservoirs. Before permission is given, the law may require an EIA."
+        },
+        {
+          "type": "definition",
+          "term": "environmental impact assessment (EIA)",
+          "statement": "An assessment, made before a development project is approved, of its likely environmental, social and economic impacts and its sustainability, based on independent, detailed surveys and proposing mitigation. It continues after the project is built, through audits and monitoring.",
+          "plain": "Check the damage before you build, then keep checking."
+        },
+        {
+          "type": "definition",
+          "term": "baseline study",
+          "statement": "A survey of an area's environmental and social conditions before a development starts. It is used to predict the project's impacts and is the reference that later monitoring is compared with.",
+          "plain": "The before picture."
+        },
+        {
+          "type": "figure",
+          "id": "7-1-2-eia-stages",
+          "alt": "Flow diagram of the stages of an environmental impact assessment. Top row, left to right: screening and scoping, then baseline study, then predict impacts and compare alternatives. An arrow runs down to the bottom row, which runs right to left: mitigation plan, then publish, consult and decide, then audit and monitoring after building. A curved arrow from audit and monitoring back to the mitigation plan is labelled adjust if impacts exceed predictions.",
+          "caption": "The stages of an EIA. Green boxes are the stages that collect field data on the site."
+        },
+        {
+          "type": "text",
+          "text": "Scoping picks the impacts that matter. Predictions are compared with alternatives: another site, a smaller design, or no project. After building, an audit checks what happened against what was predicted."
+        },
+        {
+          "type": "text",
+          "text": "Parameters depend on the project. For the ski resort: rare plants and breeding birds, soil erosion and stream turbidity (cloudiness), water taken for snow-making, noise, landscape, jobs and grazing rights."
+        },
+        {
+          "type": "check",
+          "id": "check-eia-parameter",
+          "prompt": "An invented company plans to pump groundwater from wells beside a spring-fed fen and bottle it. Scoping finds the main risk is that pumping dries out the fen's rare sedges. Which parameter should the baseline study record to predict and later monitor this impact?",
+          "hint": "Link each parameter to the impact it could measure, and ask whether it describes the site before the project.",
+          "options": [
+            {
+              "text": "the depth of the water table in the fen",
+              "correct": true
+            },
+            {
+              "text": "the turbidity of the stream below the wells",
+              "correct": false
+            },
+            {
+              "text": "the volume of water the company will bottle",
+              "correct": false
+            },
+            {
+              "text": "the number of jobs the bottling will create",
+              "correct": false
+            }
+          ],
+          "explain": "Drying shows first as a falling water table, so its depth before pumping is the baseline. Turbidity tracks silt, the volume bottled describes the project, not the site, and jobs are a social parameter.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the depth of the water table in the fen"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Monitoring compares the site with its [[baseline-study|baseline]] and with a similar control site the project cannot affect, so a change caused by weather is not blamed on the project."
+        },
+        {
+          "type": "text",
+          "text": "Rules differ: the USA made EIAs law in 1970 and the EU has required them for large projects since 1985, while elsewhere they may be weakly enforced."
+        },
+        {
+          "type": "text",
+          "text": "Limits. Predictions are uncertain, a one-season baseline can miss migrants, developers often pay the consultants, and damning reports can be overruled."
+        },
+        {
+          "type": "example",
+          "id": "ex-ski-mitigation",
+          "question": "The invented ski resort was extended in 2020 to 2022, with silt fences round earthworks and no building from April to June, when black grouse breed. Data: $\\begin{array}{lccc} & \\text{Baseline 2019} & 2022 & 2024 \\\\ \\hline \\text{Stream turbidity (NTU)} & 4 & 18 & 6 \\\\ \\text{Displaying male black grouse} & 24 & 15 & 11 \\end{array}$ Evaluate the mitigation used, using the data. [3]",
+          "steps": [
+            "A strength and a limitation, each with values, then a conclusion."
+          ],
+          "answer": "Strength: turbidity rose from 4 NTU to 18 NTU during building but fell back to 6 NTU by 2024, near the baseline, so the silt fences seem to have prevented lasting harm. Limitation: displaying males fell from 24 to 15, then to 11 after building had stopped, so the breeding ban did not protect the grouse; lift cables or skiers may be to blame. Conclusion: the mitigation was only partly effective, so measures such as marking the cables, and continued monitoring, are needed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strength: turbidity 4 to 18 back to 6 NTU; limitation: grouse 24 to 15 to 11 after building stopped, ongoing cause (cables/skiers); conclusion: partly effective, more mitigation and monitoring",
+            "requires": [
+              "4 NTU",
+              "18 NTU",
+              "6 NTU",
+              "24",
+              "11",
+              "after building had stopped",
+              [
+                "cables",
+                "skiers"
+              ],
+              "Conclusion",
+              [
+                "partly effective",
+                "partly"
+              ]
+            ],
+            "forbids": [
+              "fully effective"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Publishing the EIA lets citizens act as stakeholders: they can comment, object or go to court. Involving everyone brings local knowledge, fewer later protests and fairer sharing of costs and benefits."
+        },
+        {
+          "type": "text",
+          "text": "But consultation takes time and money, organised groups can dominate it, people may oppose anything nearby however large the wider benefit, and poorer communities may lack the means to take part."
+        },
+        {
+          "type": "check",
+          "id": "check-control-site",
+          "prompt": "An invented quarry opened beside a river in 2021. Mayfly nymphs per sample: $\\begin{array}{lcc} \\text{Site} & \\text{Baseline 2020} & 2024 \\\\ \\hline \\text{control, upstream of the quarry} & 120 & 60 \\\\ \\text{downstream of the quarry} & 110 & 52 \\end{array}$ What most likely caused the fall in mayflies?",
+          "hint": "Work out the percentage change at each site, then compare the two changes.",
+          "options": [
+            {
+              "text": "a river-wide cause, since both sites fell by about half",
+              "correct": true
+            },
+            {
+              "text": "the quarry, since the downstream count fell by half",
+              "correct": false
+            },
+            {
+              "text": "the quarry, since both sites declined after it opened",
+              "correct": false
+            },
+            {
+              "text": "unknown, since the sites began with unequal counts",
+              "correct": false
+            }
+          ],
+          "explain": "The control fell by $\\frac{120-60}{120}\\times 100 = 50\\%$ and the downstream site by about $53\\%$. The quarry cannot affect water upstream of it, so a river-wide cause such as drought is more likely. Blaming the quarry ignores the control.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a river-wide cause, since both sites fell by about half"
+          }
+        }
+      ]
+    },
+    {
+      "id": "renewable-unsustainable",
+      "heading": "Renewable resources, unsustainable use",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "River water is renewable, yet a hydropower scheme on the river can be unsustainable. The resource renews; the way it is extracted, harvested, transported or processed may not."
+        },
+        {
+          "type": "text",
+          "text": "Extracting: a dam floods forest and farmland, blocks fish migration and releases methane from rotting vegetation; China's Three Gorges Dam required about 1.3 million people to move. Harvesting: bottom trawls scrape up seabed habitat. Transporting: logging roads open forest to settlers. Processing: pulp mills can release untreated effluent."
+        },
+        {
+          "type": "text",
+          "text": "Short-term interests make this worse. A firm with a short licence, a loan or rivals chasing the same stock gains most by taking all it can now, since fish or trees left for later earn nothing today. So use runs ahead of regeneration, which is [[overexploitation|overexploitation]], until the stock is depleted."
+        },
+        {
+          "type": "text",
+          "text": "Commercial whaling is the classic case: factory ships worked through the great whale species one after another until too few were left to hunt profitably, and a pause on commercial whaling followed in 1982 ({{lesson:3.3.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-logging-licence",
+          "question": "An invented firm holds a 10-year licence to log a forest that takes about 60 years to regrow. Explain why the firm may clear-fell the forest, and why its timber may be unsustainable even though timber is a renewable resource. [4]",
+          "steps": [
+            "Two points on the firm's short-term interest, then two on why this use of a renewable resource is unsustainable."
+          ],
+          "answer": "The licence ends in 10 years, so any tree left standing earns the firm nothing. Income now can repay loans or be invested, so the firm puts little value on the forest's future. Timber is renewable, but regrowth takes about 60 years, so clear-felling takes far more than the forest can replace and the stock is depleted. Logging roads and heavy machinery also open the forest to settlers and erode the soil, so the harvesting itself is unsustainable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "licence ends, standing trees earn nothing; income now valued over future; renewable but felling exceeds regrowth (60 years); roads and machinery make harvesting unsustainable",
+            "requires": [
+              "licence ends",
+              "earns the firm nothing",
+              [
+                "future",
+                "invested"
+              ],
+              "renewable",
+              "60 years",
+              [
+                "roads",
+                "machinery"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chain-stage",
+          "prompt": "Fishers in an invented bay catch sardines within a quota set below the stock's yearly growth. They land them at a port 5 km away, where a factory makes fish meal and pours untreated waste into the bay, causing dead zones. Which stage makes this supply chain unsustainable?",
+          "hint": "Check each stage in turn against what the stage does to the environment.",
+          "options": [
+            {
+              "text": "processing",
+              "correct": true
+            },
+            {
+              "text": "harvesting",
+              "correct": false
+            },
+            {
+              "text": "transporting",
+              "correct": false
+            }
+          ],
+          "explain": "The catch stays below the stock's growth, so harvesting is sustainable, and a 5 km trip is minor. The factory's untreated waste causes the dead zones, so processing is the unsustainable stage, even though the sardines are renewable.",
+          "verify": {
+            "kind": "choice",
+            "truth": "processing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "heading": "Resource insecurity and resource security",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Resource security means a society can rely on enough of a resource, long term, at a price it can afford. Insecurity slows development, drives environmental harm and strains relations between states that share or trade the resource."
+        },
+        {
+          "type": "text",
+          "text": "Power follows resources. Much of the world's oil comes from OPEC member countries. In October 1973 Arab oil producers stopped shipments to the USA and some of its allies, and the world oil price roughly quadrupled within months."
+        },
+        {
+          "type": "text",
+          "text": "Battery minerals are shifting power again. Lithium, cobalt and rare earth elements are mined mostly in the Democratic Republic of the Congo (DRC), Australia, Chile and China, and China does almost all the processing. A country switching to electric cars may swap dependence on oil exporters for dependence on mineral processors."
+        },
+        {
+          "type": "text",
+          "text": "Water can divide neighbours too. Ethiopia began building the Grand Ethiopian Renaissance Dam on the Blue Nile in 2011 and began filling its reservoir in 2020. Egypt, which depends on the Nile for most of its water, has strongly objected."
+        },
+        {
+          "type": "example",
+          "id": "ex-insecurity-seven",
+          "question": "Explain how natural resource insecurity can hinder development, cause environmental harm and lead to conflict. [7]",
+          "steps": [
+            "Seven cause-and-consequence points across the three effects, with named examples."
+          ],
+          "answer": "Insecure supply makes prices jump: after Arab producers cut oil shipments in 1973, prices roughly quadrupled and growth slowed in many importing countries. A country that must import food or fuel spends scarce foreign currency on it, leaving less for schools and health care. Unreliable water or electricity stops factories and irrigation, so jobs and harvests are lost. Scarcity pushes people to overuse what is left: farmers pump aquifers faster than they recharge, so wells run dry. Where fuelwood or farmland is short, people clear forest, causing soil erosion and biodiversity loss. A rush for scarce minerals harms the places they are mined: artisanal cobalt mining in the DRC has polluted land and water and used child labour. States that share a resource may clash over it: Egypt objects to Ethiopia's Nile dam, fearing less water will reach it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "1973 oil price shock; imports use foreign currency; unreliable supply stops factories, jobs; over-pumping aquifers; forest clearance; cobalt mining harm in DRC; Nile dam dispute",
+            "requires": [
+              "1973",
+              "foreign currency",
+              [
+                "factories",
+                "jobs"
+              ],
+              "aquifers",
+              [
+                "clear forest",
+                "deforestation"
+              ],
+              "cobalt",
+              [
+                "Nile",
+                "Renaissance Dam"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Security can be raised by cutting demand (efficiency, conservation), increasing supply (new sources, storage, more production), or changing technology so fewer imports are needed."
+        },
+        {
+          "type": "text",
+          "text": "Food. When its neighbours cut trade and closed its only land border in June 2017, Qatar flew in thousands of dairy cows, and within a few years produced most of its own fresh milk."
+        },
+        {
+          "type": "text",
+          "text": "Water. Singapore's NEWater (used water treated to drinking standard) and desalination cut its reliance on water piped from Malaysia ({{lesson:7.1.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Energy. Lithuania once bought all its gas from Russia's Gazprom. In 2014 it opened an import terminal for liquefied gas at Klaipėda, able to meet all its gas demand from other suppliers, and by May 2022 it had stopped buying Russian gas, oil and electricity."
+        },
+        {
+          "type": "check",
+          "id": "check-island-diesel",
+          "prompt": "An invented island imports all the diesel that runs its only power station. Which measure cuts its need for imports through a change of technology?",
+          "hint": "Sort each measure into cutting demand, securing supply, or changing technology.",
+          "options": [
+            {
+              "text": "solar panels with battery storage",
+              "correct": true
+            },
+            {
+              "text": "a campaign to switch off lights",
+              "correct": false
+            },
+            {
+              "text": "a larger fuel storage tank",
+              "correct": false
+            },
+            {
+              "text": "a ten-year diesel supply contract",
+              "correct": false
+            }
+          ],
+          "explain": "Solar power with batteries replaces imported diesel with a local source. The campaign cuts demand; the tank and contract secure diesel supply but keep the island importing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "solar panels with battery storage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "globalization",
+      "heading": "Globalization, trade and secondary data",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "globalization",
+          "statement": "The growing integration of the world's economies through trade, investment, transport and communication, which makes countries more interdependent. It can raise the supply of resources but lower a country's own resource security.",
+          "plain": "The world as one connected market."
+        },
+        {
+          "type": "text",
+          "text": "Trade lets a country use resources it lacks, such as grain, gas, or water embedded in imported food, so supply rises. But a war or export ban far away can cut it: Russia's invasion of Ukraine in 2022 disrupted Black Sea grain exports and sent gas prices soaring in Europe, which had relied heavily on Russian gas."
+        },
+        {
+          "type": "text",
+          "text": "A country with many suppliers is more secure than one relying on a single partner, and exporters need their buyers too."
+        },
+        {
+          "type": "text",
+          "text": "Secondary data. Our World in Data, Gapminder and the World Bank publish each country's use of a resource over time. Plot two societies on one graph, describe each trend with values and units, and compare them. A statistical test such as Spearman's rank shows whether a correlation, for example between fertilizer use and crop yield across years, is significant rather than chance."
+        },
+        {
+          "type": "figure",
+          "id": "7-1-2-fertilizer-use",
+          "alt": "Line graph of invented data: nitrogen fertilizer use in kilograms per hectare of cropland, from 2010 to 2024, for two countries. Country P, which imports its fertilizer: 120 in 2010, 140 in 2014, 160 in 2018 and 2020, 100 in 2022 and 120 in 2024. Country Q, which makes its own fertilizer from domestic natural gas: 60 in 2010, 80 in 2014, 100 in 2018, 120 in 2020, 140 in 2022 and 140 in 2024. The vertical axis runs from 0 to 180 in steps of 20; the horizontal axis runs from 2010 to 2024.",
+          "caption": "Nitrogen fertilizer use in two invented countries (invented data)."
+        },
+        {
+          "type": "example",
+          "id": "ex-fertilizer-compare",
+          "question": "The figure shows nitrogen fertilizer use in two invented countries. Country P imports its fertilizer; Country Q makes its own from domestic natural gas. In 2022 a supply shock sharply raised world fertilizer prices. Compare the trends from 2010 to 2024, and suggest how globalization explains the difference. [4]",
+          "steps": [
+            "Describe each trend with values and units, compare them, then link the difference to where each country's supply comes from."
+          ],
+          "answer": "From 2010 to 2020 both rose: P from 120 to 160 kg per hectare and Q from 60 to 120 kg per hectare. In 2022 P fell sharply to 100 kg per hectare while Q rose to 140 kg per hectare, overtaking P, and in 2024 Q still used more (140 against 120 kg per hectare). P depends on imports, so its farmers cut use when world prices rose; Q's own supply from domestic gas shielded it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both rose to 2020 (P 120 to 160, Q 60 to 120); 2022 P fell to 100, Q rose to 140; 2024 140 vs 120; P depends on imports, Q protected by domestic supply",
+            "requires": [
+              "120",
+              "160",
+              "60",
+              [
+                "100 kg",
+                "100"
+              ],
+              "140",
+              "imports",
+              [
+                "domestic",
+                "its own"
+              ]
+            ],
+            "forbids": [
+              "P's use rose in 2022"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wheat-imports",
+          "prompt": "Wheat in the invented Country R in one year, in million tonnes: $\\begin{array}{lc} \\text{Production} & 2.4 \\\\ \\text{Imports} & 3.9 \\\\ \\text{Exports} & 0.3 \\end{array}$ Ignoring changes in stocks, what percentage of the wheat used in R was imported? Give your answer to 1 decimal place.",
+          "hint": "First work out how much wheat R used in the year.",
+          "answer": {
+            "value": 65,
+            "tolerance": 0
+          },
+          "explain": "Wheat used $= 2.4 + 3.9 - 0.3 = 6.0$ million tonnes, so $\\frac{3.9}{6.0}\\times 100 = 65.0\\%$. Forgetting exports gives $\\frac{3.9}{6.3}\\times 100 \\approx 61.9\\%$. With two-thirds of its wheat imported, R's food security depends on trade.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "3.9/(2.4+3.9-0.3)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: who should decide?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Who should decide? National governments act at a country's scale, use expert EIAs and enforce rules, but may override local people. Local communities bring knowledge and support, but can block widely beneficial projects."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on who bears the costs and who benefits, the scale and time frame, compensation, and enforcement."
+        },
+        {
+          "type": "text",
+          "text": "A technocentric view trusts expert assessment and engineered mitigation, so tends to back the national authority. An anthropocentric view wants resources managed for people through fair, shared rules. An ecocentric view weighs the rights of nature and indigenous peoples, and may support a local veto."
+        },
+        {
+          "type": "text",
+          "text": "HL lenses. The law lens asks who holds legal rights over the land; see {{lesson:9.1}}. The ethics lens weighs those rights against the overall good of a project; see {{lesson:9.3}}."
+        },
+        {
+          "type": "check",
+          "id": "check-geothermal-counterclaim",
+          "prompt": "A student writes the claim: \"The national government, not local people, should decide whether a geothermal power plant is built in a mountain valley.\" Which statement is a counterclaim to it?",
+          "hint": "For each statement, ask which side of the argument it supports.",
+          "options": [
+            {
+              "text": "villagers rely on hot springs the plant could dry up",
+              "correct": true
+            },
+            {
+              "text": "the plant would power a million homes elsewhere",
+              "correct": false
+            },
+            {
+              "text": "the national agency has engineers to assess the risks",
+              "correct": false
+            },
+            {
+              "text": "the country has a legal target to cut carbon emissions",
+              "correct": false
+            }
+          ],
+          "explain": "Harm falling on the valley's own people supports giving them a strong say, against the claim. Wide benefits, national expertise and a national target all support a national decision.",
+          "verify": {
+            "kind": "choice",
+            "truth": "villagers rely on hot springs the plant could dry up"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-local-say",
+          "question": "To what extent should local communities have the final say over development projects on their land? [9]",
+          "steps": [
+            "Plan. Definitions: stakeholder, EIA, consent. Claim: local consent protects those who bear the costs (Niyamgiri, India, 2013). Counterclaim: a local veto can block widely beneficial projects (England's onshore wind rule, 2015 to 2024). Judgement: a strong say, not always the final one, because it depends on who bears the costs and who gains.",
+            "Claim (with example). People who live with a project bear most of its costs and know the land best, and through the law lens, their rights to that land can be upheld in court. In April 2013 India's Supreme Court ruled that village councils in Odisha's Niyamgiri hills must decide on bauxite mining there. All 12 voted no, and in January 2014 the environment ministry refused clearance, saving the forest and the Dongria Kondh people's sacred hills.",
+            "Counterclaim (with example). A local veto can block projects whose benefits are national or global. From June 2015, England allowed onshore wind farms only with local community support, often read as letting one objection stop a scheme. The pipeline of projects shrank by over 90%, slowing low-carbon electricity, until the rule was lifted in July 2024."
+          ],
+          "answer": "Conclusion (judgement). Local communities should have a strong, early say, and a veto where a project mainly harms their land or rights while its benefits go elsewhere. They should not always have the final say when benefits are wide and local costs can be mitigated or compensated. So it depends on who bears the costs, who gains, and how large the wider benefit is.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: strong say and veto where harms fall locally and benefits go elsewhere; not always the final say when benefits are wide and costs can be mitigated; depends on who bears the costs and who gains",
+            "requires": [
+              "Conclusion",
+              "strong",
+              "veto",
+              "not always",
+              "depends on",
+              "who bears the costs"
+            ],
+            "forbids": [
+              "should always have the final say"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and understanding, terminology, dated examples with figures, an HL law lens, balanced claim and counterclaim, and a supported conclusion."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "EIA stages: screening and scoping, baseline study, predict impacts and compare alternatives, mitigation plan, publish, consult and decide, then audit and monitoring after building."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A baseline study records conditions before a project starts. Monitoring compares later data with the baseline and with a control site the project cannot affect."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Government intervention can restrict a use (taxes, fines, laws, emission caps) or encourage a better one (subsidies, laws, publicity, research, education)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A renewable resource is used unsustainably if it is taken faster than it regenerates, or if its extraction, harvesting, transport or processing does lasting harm. Short-term economic interests often drive both."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Resource security rises by cutting demand (efficiency, conservation), increasing supply, or changing technology to need fewer imports. Globalization raises supply but adds dependence on other countries."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling a renewable resource sustainable by definition. Ask whether it is used faster than it regenerates, and how it is extracted, harvested, transported and processed.",
+    "Equating resource security with self-sufficiency. A country importing food from many reliable suppliers can be secure; one growing all its own food can be insecure in a drought.",
+    "Writing that globalization simply increases, or simply reduces, resource security. Say which, and why: it adds supply, but reliance on one supplier or one route adds risk.",
+    "Listing EIA parameters without linking them to the project. Name what you would measure and the impact it predicts, such as turbidity for silt washed off building sites."
+  ],
+  "examTips": [
+    "\"Outline four ways\" [4]: write four different strategies, one per sentence, each saying who acts and how it changes resource use. The same idea reworded counts once.",
+    "\"Evaluate\" a project or its mitigation from data: give a strength and a limitation, each with values from the data, then a conclusion that weighs them.",
+    "\"Explain\" [7]: seven developed points, each a cause and its consequence, spread across the parts of the question, with named examples where you have them."
+  ],
+  "readingMinutes": 30
+}

@@ -233,6 +233,20 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "IB Business Management notes" })).toHaveAttribute("href", "/revision-notes/ib-business-management");
   });
 
+  it("links the IB ESS notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "ib-ess");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IB ESS notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IB ESS notes" })).toHaveAttribute("href", "/revision-notes/ib-ess");
+  });
+
   it("shows no cookie settings control while there is no consent banner", () => {
     render(<SiteFooter />);
     expect(screen.queryByRole("button", { name: "Cookie settings" })).not.toBeInTheDocument();

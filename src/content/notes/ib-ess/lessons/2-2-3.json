@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.2.3",
+  "slug": "primary-and-secondary-productivity-sustainable-yield-and-ecological-efficiency",
+  "title": "Primary and secondary productivity, sustainable yield and ecological efficiency",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Producers make new biomass at a rate called [[primary-productivity|primary productivity]]; consumers build their own biomass from the food they absorb, which is [[secondary-productivity|secondary productivity]]. Each has a gross value and a net value left after respiration; the net value is the most that can be harvested sustainably. Energy is lost at every transfer, so eating from lower [[trophic-level|trophic levels]] feeds more people from the same land.",
+  "goals": [
+    {
+      "text": "Contrast [[photoautotroph|photoautotrophs]] with [[chemoautotroph|chemoautotrophs]], and explain why chemosynthesis sustains [[food-web|food webs]] where light is scarce or absent.",
+      "bullets": [
+        "2.2.22"
+      ]
+    },
+    {
+      "text": "Work out GPP and NPP from light-and-dark bottle data and from harvests of grassland, in units such as kg C per square metre per year.",
+      "bullets": [
+        "2.2.23",
+        "2.2.25"
+      ]
+    },
+    {
+      "text": "Calculate gross and net secondary productivity from food eaten, faeces and respiration.",
+      "bullets": [
+        "2.2.24"
+      ]
+    },
+    {
+      "text": "Identify the maximum [[sustainable-yield|sustainable yield]] of a wild, farmed or forestry system, and explain why food from lower trophic levels is easier to produce sustainably.",
+      "bullets": [
+        "2.2.26",
+        "2.2.27"
+      ]
+    },
+    {
+      "text": "Use efficiency data and the idea of [[entropy|entropy]] to explain why less energy reaches each higher trophic level.",
+      "bullets": [
+        "2.2.28",
+        "2.2.29"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2.1",
+    "2.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "GPP NPP GSP NSP",
+    "chemosynthesis and hydrothermal vents",
+    "light and dark bottle method",
+    "secondary productivity calculation",
+    "why eating lower on the food chain is more sustainable",
+    "entropy in ecosystems"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-dugong-seagrass",
+      "prompt": "The seagrass of an invented coastal bed captures $18\\,400 \\text{ kJ m}^{-2}\\text{ year}^{-1}$ in photosynthesis and uses $7\\,900$ of it in its own respiration. Dugongs graze the bed. What is the most energy the dugongs could take from the seagrass each year without shrinking its stock, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$?",
+      "hint": "Only what the seagrass has left after its own needs can be taken.",
+      "options": [
+        {
+          "text": "$10500$",
+          "correct": true
+        },
+        {
+          "text": "$18400$",
+          "correct": false
+        },
+        {
+          "text": "$7900$",
+          "correct": false
+        },
+        {
+          "text": "$26300$",
+          "correct": false
+        }
+      ],
+      "explain": "Net productivity is gross productivity minus respiration: $18\\,400 - 7\\,900 = 10\\,500$. Taking all $18\\,400$ would remove energy the seagrass needs to stay alive. Revise it in {{lesson:2.2.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "18400-7900"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-frog-snake",
+      "prompt": "Frogs in an invented marsh receive $840 \\text{ kJ m}^{-2}\\text{ year}^{-1}$, and the snakes that eat them receive $63 \\text{ kJ m}^{-2}\\text{ year}^{-1}$. What percentage of the frogs' energy passes to the snakes, to 1 decimal place?",
+      "hint": "Divide the energy reaching the eater by the energy reaching the eaten, then multiply by 100.",
+      "options": [
+        {
+          "text": "$7.5\\%$",
+          "correct": true
+        },
+        {
+          "text": "$1333.3\\%$",
+          "correct": false
+        },
+        {
+          "text": "$92.5\\%$",
+          "correct": false
+        },
+        {
+          "text": "$13.3\\%$",
+          "correct": false
+        }
+      ],
+      "explain": "$\\frac{63}{840} \\times 100 = 7.5\\%$. Dividing the wrong way round gives $1333.3\\%$, which is impossible, and $92.5\\%$ is the share that does not pass on. Revise it in {{lesson:2.2.2}}.",
+      "verify": {
+        "kind": "rounded",
+        "truth": "63/840*100",
+        "dp": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "autotrophs",
+      "heading": "Photoautotrophs and chemoautotrophs",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1977, scientists in a submersible on the Galápagos Rift, deep in the Pacific, found hot springs crowded with giant tube worms, clams and crabs. No sunlight reaches that depth. So what are the producers?"
+        },
+        {
+          "type": "text",
+          "text": "[[autotroph|Autotrophs]] make carbon compounds from inorganic carbon, such as $\\ce{CO2}$, using an external energy source: light or a chemical reaction. [[heterotroph|Heterotrophs]] take carbon compounds from other organisms."
+        },
+        {
+          "type": "definition",
+          "term": "photoautotroph",
+          "statement": "An autotroph that uses light as its external energy source to make carbon compounds by photosynthesis.",
+          "plain": "Plants, algae and photosynthetic bacteria: food made with sunlight."
+        },
+        {
+          "type": "definition",
+          "term": "chemoautotroph",
+          "statement": "An autotroph that uses energy released by exothermic inorganic chemical reactions, such as the oxidation of hydrogen sulfide, to make carbon compounds by chemosynthesis.",
+          "plain": "Bacteria that make food in the dark, powered by chemical reactions."
+        },
+        {
+          "type": "text",
+          "text": "At a vent: hot water carries hydrogen sulfide → bacteria oxidise it, releasing energy → they use that energy to turn $\\ce{CO2}$ into glucose (chemosynthesis)."
+        },
+        {
+          "type": "text",
+          "text": "These bacteria are the first trophic level. Giant tube worms (Riftia pachyptila) have no gut and house the bacteria in their bodies; snails graze bacterial mats, and crabs and fish eat the grazers."
+        },
+        {
+          "type": "text",
+          "text": "Chemoautotrophs also live in ordinary soils. But only where light is scarce or absent (vents, sealed caves, deep rock) are they the main energy source for a food web."
+        },
+        {
+          "type": "example",
+          "id": "ex-vent-shutdown",
+          "question": "A hydrothermal vent on the deep sea floor stops releasing water rich in hydrogen sulfide. Outline the likely effect on the vent's food web. [4]",
+          "steps": [
+            "Start with the producers and their energy source.",
+            "Ask whether another producer could replace them at that depth.",
+            "Follow the change up the web: organism, direction, reason."
+          ],
+          "answer": "The chemoautotrophic bacteria lose their energy source, the oxidation of hydrogen sulfide, so they can no longer make carbon compounds and their numbers fall. There is no light at that depth, so photoautotrophs cannot take over as producers. Tube worms and grazing snails depend on the bacteria for food, so their populations decline. Predators such as crabs and fish then lose their prey and decline or move to another vent, leaving only scavengers feeding on the dead.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bacteria lose hydrogen sulfide energy source and decline; no light so no photoautotrophs replace them; tube worms and grazers decline; predators decline or leave",
+            "requires": [
+              "energy source",
+              "hydrogen sulfide",
+              "no light",
+              "decline",
+              "predators"
+            ],
+            "forbids": [
+              "heat as their energy source",
+              "the web collapses"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cave-producers",
+          "prompt": "An invented flooded cave has been sealed from daylight for thousands of years. Its water is rich in hydrogen sulfide. Bacteria form mats on the rocks, isopods graze the mats, water scorpions eat the isopods, and fungi break down dead animals. Which organisms are the producers?",
+          "hint": "Ask which organisms make carbon compounds from inorganic carbon, and what powers them.",
+          "options": [
+            {
+              "text": "the bacteria forming mats on the rocks",
+              "correct": true
+            },
+            {
+              "text": "the isopods grazing the bacterial mats",
+              "correct": false
+            },
+            {
+              "text": "the fungi breaking down dead animals",
+              "correct": false
+            },
+            {
+              "text": "none, as no light reaches the cave",
+              "correct": false
+            }
+          ],
+          "explain": "The bacteria oxidise hydrogen sulfide and use the energy released to make carbon compounds: they are chemoautotrophs, the first trophic level. \"None\" assumes that producers need light, but chemosynthesis needs none. Isopods and fungi take their carbon compounds from other organisms.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the bacteria forming mats on the rocks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "primary",
+      "heading": "Primary productivity and how to measure it",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Farmers, foresters and ecologists all want to know how fast producers make new biomass: their primary productivity, the producers' productivity of {{lesson:2.2.2}}."
+        },
+        {
+          "type": "definition",
+          "term": "gross primary productivity (GPP)",
+          "statement": "The total rate at which producers make biomass, or fix energy, by photosynthesis or chemosynthesis, per unit area per unit time, before their own respiration is subtracted.",
+          "plain": "Everything the producers make."
+        },
+        {
+          "type": "definition",
+          "term": "net primary productivity (NPP)",
+          "statement": "The rate at which producers gain biomass, or energy, per unit area per unit time after their respiratory losses: NPP = GPP − R.",
+          "plain": "What the producers keep after paying their own running costs."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{NPP} = \\text{GPP} - R \\qquad (R = \\text{respiratory loss of the producers})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Units are often $\\text{kg C m}^{-2}\\text{ year}^{-1}$: kilograms of carbon fixed per square metre per year. Carbon is roughly half of dry biomass; data give the exact share."
+        },
+        {
+          "type": "text",
+          "text": "NPP is the basis of food chains: the carbon compounds that primary consumers can take without shrinking the producers. On farms and in plantation forests, it is the growth that can be harvested year after year."
+        },
+        {
+          "type": "text",
+          "text": "Laboratory method: light and dark bottles. Measure the dissolved oxygen in water containing algae. Keep a clear and a blacked-out bottle of it in the light for a set time, then measure again."
+        },
+        {
+          "type": "text",
+          "text": "In the clear bottle the algae photosynthesise and respire, so its oxygen gain shows NPP. In the dark bottle they only respire, so its fall shows $R$, and GPP = NPP + $R$. Strength: quick and controlled. Limitation: a still bottle is not a lake, and respiration is assumed equal in light and dark."
+        },
+        {
+          "type": "text",
+          "text": "Field method: harvesting. Fence grassland plots against grazers. Dig up, wash and dry the plants (shoots and roots) from quadrats at the start and end of a year: the gain in dry biomass per square metre per year is NPP. Strength: simple. Limitation: destructive, and it misses leaves that die and rot meanwhile."
+        },
+        {
+          "type": "example",
+          "id": "ex-light-dark-pond",
+          "question": "In an invented pond study, identical bottles were filled with pond water containing algae. The dissolved oxygen at the start was $8.4 \\text{ mg dm}^{-3}$. After 24 hours in daylight, the clear bottle held $10.9 \\text{ mg dm}^{-3}$ and the blacked-out bottle $6.7 \\text{ mg dm}^{-3}$. Calculate the gross primary productivity, in mg of oxygen per $\\text{dm}^{3}$ per day, to 1 decimal place. [2]",
+          "steps": [
+            "Clear bottle: photosynthesis and respiration both happened, so the gain is NPP: $10.9 - 8.4 = 2.5 \\text{ mg dm}^{-3}\\text{ day}^{-1}$.",
+            "Dark bottle: only respiration happened, so the fall is $R$: $8.4 - 6.7 = 1.7 \\text{ mg dm}^{-3}\\text{ day}^{-1}$.",
+            "Add them: $\\text{GPP} = \\text{NPP} + R = 2.5 + 1.7 = 4.2$.",
+            "Check: clear minus dark gives the same, $10.9 - 6.7 = 4.2$. This productivity is per volume of water, because the sample is a bottle."
+          ],
+          "answer": "$\\text{GPP} = 4.2 \\text{ mg dm}^{-3}\\text{ day}^{-1}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "(10.9-8.4)+(8.4-6.7)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-chalk-grassland",
+          "prompt": "In fenced plots of an invented chalk grassland, the dry plant biomass (shoots and roots) rose from $0.58 \\text{ kg m}^{-2}$ to $1.12 \\text{ kg m}^{-2}$ in one year. Carbon makes up $45\\%$ of the dry biomass. Calculate the NPP in $\\text{kg C m}^{-2}\\text{ year}^{-1}$, to 2 decimal places.",
+          "hint": "Find the gain in dry biomass over the year first, then convert it to carbon.",
+          "answer": {
+            "value": 0.24,
+            "tolerance": 0
+          },
+          "explain": "Gain $= 1.12 - 0.58 = 0.54 \\text{ kg m}^{-2}$ in a year, and $0.54 \\times 0.45 = 0.243 \\approx 0.24 \\text{ kg C m}^{-2}\\text{ year}^{-1}$. Leaving out the carbon step gives $0.54$, and using only the final biomass gives $1.12 \\times 0.45 \\approx 0.50$, which counts biomass that was already there.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1.12-0.58)*0.45",
+            "dp": 2
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-paddy-pasture",
+          "prompt": "Two invented sites lie side by side, with the same latitude and climate. The rice paddy is irrigated and fertilised; the hillside pasture is neither and dries out each summer. Data in $\\text{kg C m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lcc} \\text{Site} & \\text{GPP} & \\text{NPP} \\\\ \\hline \\text{rice paddy} & 3.8 & 2.1 \\\\ \\text{hillside pasture} & 0.9 & 0.4 \\end{array}$ Which statement best explains why the paddy's NPP is higher?",
+          "hint": "Work out each site's respiratory loss from the table before you judge the options.",
+          "options": [
+            {
+              "text": "the hillside is short of water and nutrients, which limits its photosynthesis",
+              "correct": true
+            },
+            {
+              "text": "rice plants respire less than pasture plants, so less GPP is lost",
+              "correct": false
+            },
+            {
+              "text": "more species grow in the paddy, and diversity alone raises productivity",
+              "correct": false
+            },
+            {
+              "text": "more sunlight falls on each square metre of paddy each year",
+              "correct": false
+            }
+          ],
+          "explain": "Short of water and nutrients, the pasture photosynthesises far less: the paddy's GPP is over four times higher, so more is left after respiration. Rice actually respires more ($3.8 - 2.1 = 1.7$ against $0.9 - 0.4 = 0.5$). The sites share a latitude, so sunlight is similar, and diversity alone does not set productivity.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the hillside is short of water and nutrients, which limits its photosynthesis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondary",
+      "heading": "Secondary productivity and maximum sustainable yield",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Caterpillars chew through a cabbage field. Much of each leaf passes straight through the gut. Only the absorbed part can become caterpillar."
+        },
+        {
+          "type": "definition",
+          "term": "secondary productivity",
+          "statement": "The rate at which consumers gain biomass from carbon compounds absorbed and assimilated from the food they ingest, per unit area per unit time. Faeces are not counted, because they were never absorbed.",
+          "plain": "How fast animals and other consumers build their own bodies."
+        },
+        {
+          "type": "definition",
+          "term": "gross secondary productivity (GSP)",
+          "statement": "The total rate at which consumers assimilate biomass, or energy, per unit area per unit time: food eaten minus faecal loss.",
+          "plain": "Everything a consumer absorbs from its food."
+        },
+        {
+          "type": "definition",
+          "term": "net secondary productivity (NSP)",
+          "statement": "The rate at which consumers gain biomass, or energy, per unit area per unit time after their respiratory losses: NSP = GSP − R.",
+          "plain": "What a consumer keeps as new body tissue and young."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{GSP} = \\text{food eaten} - \\text{faecal loss} \\qquad \\text{NSP} = \\text{GSP} - R \\qquad (R = \\text{respiratory loss of the consumers})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Laboratory method. Give a known number of animals a weighed amount of food for a set time, then dry and weigh the food left and the faeces (dry, because water content varies). Food eaten = food given − food left. Respiratory loss can be estimated from the carbon dioxide released."
+        },
+        {
+          "type": "figure",
+          "id": "2-2-3-caterpillar-budget",
+          "alt": "Systems diagram of the energy budget of a caterpillar population, invented data, with values in kJ per square metre per year. An input arrow, leaves eaten, 410, enters a box labelled food in gut. From the gut, an output arrow carries faeces, 246, down and out, and a transfer arrow labelled absorbed leads to a box labelled assimilated food, GSP equals a question mark. From assimilated food, a dashed transformation arrow carries respiration heat, 131, up and out, and a transfer arrow labelled growth and reproduction leads to a box labelled new biomass, NSP equals a question mark. From new biomass, an output arrow leads down to predators and decomposers. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "Invented data for caterpillars in a cabbage field. Solid arrows are transfers; the dashed arrow is a transformation of chemical energy to heat."
+        },
+        {
+          "type": "example",
+          "id": "ex-caterpillar-gsp-nsp",
+          "question": "Using the figure, calculate the gross and net secondary productivity of the caterpillars, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$. [2]",
+          "steps": [
+            "GSP is what was absorbed: food eaten minus faeces, $410 - 246 = 164$.",
+            "NSP is what was kept after respiration: $164 - 131 = 33$.",
+            "Check: the outputs add back to the input, $246 + 131 + 33 = 410$."
+          ],
+          "answer": "$\\text{GSP} = 164, \\; \\text{NSP} = 33$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[410-246, 410-246-131]",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Only the net value can be taken without running a population down. The [[maximum-sustainable-yield|maximum sustainable yield (MSY)]] of a system is its NPP or NSP: the gain in biomass each year above what is needed to keep the stock the same size."
+        },
+        {
+          "type": "check",
+          "id": "check-mealworm-faeces",
+          "prompt": "An invented insect farm raises mealworms on bran for human food. Data per square metre of rearing tray, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lc} \\text{Quantity} & \\text{Energy} \\\\ \\hline \\text{bran eaten} & 9800 \\\\ \\text{respiratory loss} & 4350 \\\\ \\text{maximum sustainable yield} & 1550 \\end{array}$ How much energy is lost in the mealworms' faeces?",
+          "hint": "Decide which productivity the maximum sustainable yield equals, then work backwards to the food eaten.",
+          "options": [
+            {
+              "text": "$\\text{faecal loss} = 3900$",
+              "correct": true
+            },
+            {
+              "text": "$\\text{faecal loss} = 5900$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{faecal loss} = 8250$",
+              "correct": false
+            },
+            {
+              "text": "$\\text{faecal loss} = 5450$",
+              "correct": false
+            }
+          ],
+          "explain": "The MSY is the NSP, so GSP $= 1550 + 4350 = 5900$, and faecal loss $= 9800 - 5900 = 3900$. Choosing $5900$ gives the GSP itself, and $8250 = 9800 - 1550$ forgets the respiratory loss.",
+          "verify": {
+            "kind": "exact",
+            "truth": "9800-4350-1550"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-locust-gsp",
+          "prompt": "A student keeps $30$ desert locusts in a cage for $5$ days. Dry mass of maize leaves given: $48.0 \\text{ g}$. Dry mass of leaves left at the end: $21.5 \\text{ g}$. Dry mass of faeces collected: $9.8 \\text{ g}$. Calculate the gross secondary productivity in g per locust per day, to 2 decimal places.",
+          "hint": "Find the food actually eaten first, then remove what was never absorbed, then share it per locust and per day.",
+          "answer": {
+            "value": 0.11,
+            "tolerance": 0
+          },
+          "explain": "Eaten $= 48.0 - 21.5 = 26.5 \\text{ g}$; GSP $= 26.5 - 9.8 = 16.7 \\text{ g}$ for $30$ locusts in $5$ days, so $\\frac{16.7}{30 \\times 5} \\approx 0.11$. Taking all the food given as eaten gives $\\frac{48.0 - 9.8}{150} \\approx 0.25$; forgetting the faeces gives $\\frac{26.5}{150} \\approx 0.18$; forgetting the days gives $\\frac{16.7}{30} \\approx 0.56$.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((48.0-21.5)-9.8)/(30*5)",
+            "dp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "lower-levels",
+      "heading": "Lower trophic levels, ecological efficiency and entropy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An invented city wants its school lunches to be produced sustainably. Its planners propose lentil, bean and rice dishes on most days, with meat once a week. Why should that make sustainable supply easier?"
+        },
+        {
+          "type": "text",
+          "text": "Each extra trophic level is another transfer where most energy is respired away as heat (the chain in {{lesson:2.2.1}}), so sustainable yields are higher at lower trophic levels. Grazing animals can still add food from land too steep or dry for crops."
+        },
+        {
+          "type": "example",
+          "id": "ex-school-lunches",
+          "question": "Using the city's lunch plan as an example, explain why food is easier to produce sustainably when people eat lower down the food chain, mostly from plants. [7]",
+          "steps": [
+            "Plan seven developed points: what limits a sustainable harvest, who eats the crop directly, the extra transfer in animal foods, land, inputs, emissions and real evidence.",
+            "Tie each point to sustainability (what can be kept up year after year), not only to how much food there is."
+          ],
+          "answer": "The maximum sustainable yield of farmland is its net primary productivity: the crop growth that can be harvested every year without running the land down. Lentils, beans and rice are eaten directly, so the pupils are primary consumers and the city takes that yield with no further loss. Meat adds a trophic level: the animals respire most of the feed they absorb and that energy is lost as heat, and efficiency is often around 10% or less, so the herd's net secondary productivity is a small fraction of the crop's NPP. The same lunches from plants therefore need fewer hectares, so less forest and grassland is cleared for farming and more natural ecosystems keep their biodiversity and services. Every unit of meat also carries the fertiliser, irrigation water and fuel used to grow several units of feed, so plant foods need fewer inputs that may run out and cause less nutrient run-off and eutrophication. Cattle and sheep also release methane as they digest, and manure gives off methane and nitrous oxide, so emissions per unit of food are usually much higher for animal foods. A 2018 global study by Poore and Nemecek estimated that meat, aquaculture, eggs and dairy use about 83% of the world's farmland but provide only 18% of its calories and 37% of its protein, so the weekly meat lunch is where most of the plan's land and inputs would go.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "MSY of farmland is its NPP; plant foods eaten directly as primary consumers; meat adds a level where energy is lost as heat in respiration, efficiency often ~10% or less, so NSP is a fraction of crop NPP; fewer hectares, less land cleared; fewer fertiliser/water/fuel inputs and less run-off; methane and nitrous oxide raise emissions per unit food; Poore and Nemecek 2018: animal foods use ~83% of farmland for 18% of calories, 37% of protein",
+            "requires": [
+              "maximum sustainable yield",
+              "net primary productivity",
+              "primary consumers",
+              "lost as heat",
+              "10%",
+              "fewer hectares",
+              "cleared",
+              "fertiliser",
+              "methane",
+              "83%"
+            ],
+            "forbids": [
+              "energy is recycled",
+              "respiration produces energy",
+              "produces energy"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "[[ecological-efficiency|Ecological efficiency]] is the percentage of the energy received by one trophic level that passes to the next (calculated as in {{lesson:2.2.2}}). It varies between ecosystems, levels and species, so 10% is only a rough guide, not a fixed value or a true average."
+        },
+        {
+          "type": "text",
+          "text": "Transfers to birds and mammals are often low, because they respire much of their food to keep warm. Transfers to many insects and fish are often higher."
+        },
+        {
+          "type": "check",
+          "id": "check-pond-alpine-efficiency",
+          "prompt": "Energy flowing to each trophic level in two invented ecosystems, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lcc} \\text{Level} & \\text{Pond} & \\text{Alpine grassland} \\\\ \\hline \\text{producers} & \\text{algae } 24\\,000 & \\text{grasses } 12\\,500 \\\\ \\text{primary consumers} & \\text{water fleas } 3120 & \\text{marmots } 150 \\\\ \\text{secondary consumers} & \\text{sticklebacks } 250 & \\text{golden eagles } 2.6 \\end{array}$ Which transfer has the lowest ecological efficiency?",
+          "hint": "Calculate the efficiency of all four transfers before you compare them.",
+          "options": [
+            {
+              "text": "grasses to marmots",
+              "correct": true
+            },
+            {
+              "text": "marmots to golden eagles",
+              "correct": false
+            },
+            {
+              "text": "water fleas to sticklebacks",
+              "correct": false
+            },
+            {
+              "text": "algae to water fleas",
+              "correct": false
+            }
+          ],
+          "explain": "Grasses to marmots is $\\frac{150}{12\\,500} \\times 100 = 1.2\\%$. Marmots to eagles is $\\frac{2.6}{150} \\times 100 \\approx 1.7\\%$: the eagles receive the least energy, but compared with what reaches the marmots the transfer is slightly better. The pond transfers are $13.0\\%$ and $8.0\\%$.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grasses to marmots"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Why is energy lost at all? The [[second-law-of-thermodynamics|second law of thermodynamics]]: every energy transformation degrades some energy to a less useful form, such as heat, so disorder increases."
+        },
+        {
+          "type": "definition",
+          "term": "entropy",
+          "statement": "The amount of disorder in a system. The total entropy of a system and its surroundings increases with every energy transformation, so a living system stays highly ordered only while a continuous energy input is transformed, which raises the entropy of its surroundings.",
+          "plain": "Disorder: things run down unless energy keeps them in order."
+        },
+        {
+          "type": "text",
+          "text": "Food stores energy in large, ordered molecules → respiration breaks them into carbon dioxide and water and releases heat → entropy rises. Part of the released energy builds and repairs the body, so the organism's own entropy stays low while the total rises."
+        },
+        {
+          "type": "text",
+          "text": "Each trophic level degrades more of the energy to heat, so less ordered energy is left at each step, and food chains rarely exceed four or five levels."
+        },
+        {
+          "type": "check",
+          "id": "check-python-entropy",
+          "prompt": "A young python grows over a few years, turning the mice it eats into its own highly ordered tissues. Which statement applies the second law of thermodynamics correctly?",
+          "hint": "Think about the entropy of the python and of its surroundings together.",
+          "options": [
+            {
+              "text": "its respiration releases heat, raising the surroundings' entropy by more than its own falls",
+              "correct": true
+            },
+            {
+              "text": "its growth lowers total entropy, so living things are an exception to the law",
+              "correct": false
+            },
+            {
+              "text": "its entropy rises as it grows, because its body holds more energy",
+              "correct": false
+            },
+            {
+              "text": "the energy in the mice is recycled in its body, so no entropy is made",
+              "correct": false
+            }
+          ],
+          "explain": "The python becomes more ordered only because respiration degrades food energy to heat, so total entropy still rises. Energy is never recycled: it flows through and leaves as heat.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its respiration releases heat, raising the surroundings' entropy by more than its own falls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: managed or natural yields?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For managed systems. Weeding, pest control, fertiliser, irrigation and bred varieties → more NPP goes into one crop → a higher yield per hectare → less land needed."
+        },
+        {
+          "type": "text",
+          "text": "Against. Those yields rest on fuel, fertiliser and water brought in from elsewhere → if the inputs stop, or soil and water are run down, yields fall. Natural ecosystems give many smaller yields (wild food, fuel, fibre) and services such as flood control."
+        },
+        {
+          "type": "text",
+          "text": "It depends on: the time scale; whether the inputs can continue; soil care, such as crop rotation; how much natural land is converted; and whether harm to other ecosystems is counted."
+        },
+        {
+          "type": "text",
+          "text": "Values. Technocentric: raise yields with technology, sparing land for nature. Anthropocentric: manage for long-term yields with rules, such as limits on water use. Ecocentric: keep natural ecosystems and farm with low inputs that work with natural cycles."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-managed-yields",
+          "question": "To what extent do farms and plantation forests give higher sustainable yields than natural ecosystems? [9]",
+          "steps": [
+            "Plan. Definitions: sustainable yield; MSY as the NPP or NSP of a system. Claim: management channels NPP into one crop, so harvests are higher (Broadbalk, England). Counterclaim: high yields rest on inputs that can run out (High Plains aquifer, USA). Judgement: to a large extent per hectare, because it depends on whether inputs and soils last.",
+            "Claim (with example). In a natural ecosystem NPP is shared among many species, so people can take only a small share. Farms remove weeds and pests and add nutrients, so most NPP goes into the crop. On the Broadbalk field at Rothamsted, England, wheat has been grown every year since 1843: plots given no fertiliser or manure yield about 1 tonne of grain per hectare, while fertilised plots give many times more.",
+            "Counterclaim (with example). Managed yields rest on inputs brought in from outside, and some are being used up. Irrigation from the High Plains aquifer, USA, expanded from about 1950. By 2015 it had lost about 9% of its recoverable water. Where a well runs dry, the irrigated yield ends. Through the economic lens, farmers pay to pump but not for the water lost to future users: an external cost."
+          ],
+          "answer": "Conclusion (judgement). To a large extent, farms and plantations give higher harvestable yields per hectare, because management directs most NPP into the crop. Those yields are sustainable only if the inputs can continue and the soil, water and neighbouring ecosystems are not run down. So the answer depends on the time scale and on whether external costs are counted.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent per hectare as management channels NPP into the crop; sustainable only if inputs continue and soil, water and other ecosystems are not degraded; depends on time scale and counting external costs",
+            "requires": [
+              "Conclusion",
+              "large extent",
+              "per hectare",
+              "sustainable only if",
+              "depends on",
+              "time scale",
+              "external costs"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, the HL economic lens, a balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-old-growth-yield",
+          "prompt": "A forestry agency claims that an invented old-growth forest gives a higher sustainable yield of wood than a nearby plantation, because the old forest holds $380$ tonnes of wood per hectare and the plantation only $140$ tonnes. Which statement most directly challenges the agency's reasoning?",
+          "hint": "Ask whether the agency compared a store or a rate.",
+          "options": [
+            {
+              "text": "a yield is the wood a forest adds each year, not the wood it holds",
+              "correct": true
+            },
+            {
+              "text": "more species live in the old forest, so it is more stable over time",
+              "correct": false
+            },
+            {
+              "text": "the old forest stores more carbon, so it should not be logged at all",
+              "correct": false
+            },
+            {
+              "text": "larger trees in the old forest give more timber per tree",
+              "correct": false
+            }
+          ],
+          "explain": "A sustainable yield is the net productivity, a rate. An old forest holds a large store of wood but its trees grow slowly while respiring a lot, so it may add little each year. The carbon and diversity points argue against logging, but they do not show which forest yields more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a yield is the wood a forest adds each year, not the wood it holds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Net primary productivity: $\\text{NPP} = \\text{GPP} - R$, where GPP is gross primary productivity and $R$ the producers' respiratory loss, each per unit area per unit time (often $\\text{kg C m}^{-2}\\text{ year}^{-1}$).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Secondary productivity: $\\text{GSP} = \\text{food eaten} - \\text{faecal loss}$ and $\\text{NSP} = \\text{GSP} - R$, where $R$ is the consumers' respiratory loss. Faeces are left out because they were never absorbed.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Light and dark bottles of the same sample over the same time: the light-bottle oxygen gain is NPP, the dark-bottle oxygen fall is $R$, and GPP = NPP + $R$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "The maximum sustainable yield of a system is its NPP or NSP. Yields are higher at lower trophic levels because energy is lost as heat at every transfer; ecological efficiency varies, and 10% is neither fixed nor a true average.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Photoautotrophs use light; chemoautotrophs use energy from exothermic inorganic reactions, such as oxidising hydrogen sulfide. Chemoautotrophs are the main producers only where light is scarce or absent, such as at deep-sea vents.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Total entropy (disorder) increases with every energy transformation. Organisms stay ordered only because respiration degrades food energy to heat, raising the entropy of their surroundings by more.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Taking GSP as the food eaten. Faeces pass through without being absorbed, so subtract them first: GSP = food eaten − faecal loss.",
+    "Reading the clear bottle's oxygen gain as GPP. The algae also respired, so that gain is NPP; add the dark bottle's loss to get GPP.",
+    "Saying vent bacteria use heat or light as their energy source. Chemoautotrophs get their energy by oxidising inorganic chemicals such as hydrogen sulfide.",
+    "Writing that living things break the second law because they become more ordered. They stay ordered only because respiration releases heat, so total entropy still rises."
+  ],
+  "examTips": [
+    "\"Calculate\" a productivity: write the formula, then the subtraction with the values in, and give the answer per unit area (or volume) per unit time.",
+    "\"Outline\" a laboratory method for gross secondary productivity: dry mass of food given and of food left, dry mass of faeces, then (food eaten − faeces) ÷ days. The May 2021 Paper 2 mark scheme gave no credit for weighing the animals, which measures net productivity instead.",
+    "\"Outline the effect\" of losing a producer or prey: name each organism, the direction of change and the reason. The May 2026 Paper 2 mark scheme refused an increase or decrease given without a reason."
+  ],
+  "readingMinutes": 30
+}

@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.4.1",
+  "slug": "climate-atmospheric-and-ocean-circulation-and-biomes",
+  "title": "Climate, atmospheric and ocean circulation, and biomes",
+  "level": "SL",
+  "topic": 2,
+  "summary": "[[climate|Climate]] is the 30-year average of the [[weather|weather]], and it decides which [[biome|biome]] grows where: temperature and precipitation, set by [[insolation|insolation]], favour one ecosystem type. The [[tricellular-model|tricellular model]] explains the pattern: rising air brings rain near 0° and 60°, sinking air dries 30° and the poles. Ocean currents move heat too, and warming is pushing biomes poleward and upslope.",
+  "goals": [
+    {
+      "text": "Tell weather from climate, and read and draw a climate graph.",
+      "bullets": [
+        "2.4.1",
+        "2.4.3"
+      ]
+    },
+    {
+      "text": "Explain how temperature, precipitation and insolation decide where each biome develops.",
+      "bullets": [
+        "2.4.2",
+        "2.4.3"
+      ]
+    },
+    {
+      "text": "Compare the [[limiting-factor|limiting factors]], productivity and biodiversity of the main biome groups.",
+      "bullets": [
+        "2.4.4"
+      ]
+    },
+    {
+      "text": "Use the tricellular model to explain where rain falls, how heat moves and where biomes lie.",
+      "bullets": [
+        "2.4.5"
+      ]
+    },
+    {
+      "text": "Explain how ocean currents spread heat, and how warming shifts biomes poleward and upslope.",
+      "bullets": [
+        "2.4.6",
+        "2.4.7"
+      ]
+    },
+    {
+      "text": "Evaluate moving species to new sites as their climate shifts.",
+      "bullets": [
+        "2.4.7"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.2",
+    "2.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "weather vs climate",
+    "climograph climate graph",
+    "biome distribution temperature and rainfall",
+    "tricellular model Hadley Ferrel polar cells",
+    "ocean currents and climate",
+    "biomes shifting with climate change"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-plateau-limiting",
+      "prompt": "On an invented high plateau, the soil is fertile and rain falls all year, but grass grows only in the 10 weeks when the air stays above 5 °C. What limits its growth?",
+      "hint": "Find the factor that is in short supply while the others are plentiful.",
+      "options": [
+        {
+          "text": "temperature",
+          "correct": true
+        },
+        {
+          "text": "rainfall",
+          "correct": false
+        },
+        {
+          "text": "soil nutrients",
+          "correct": false
+        }
+      ],
+      "explain": "Water and nutrients are plentiful, but growth stops whenever it is cold. Revise it in {{lesson:2.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "temperature"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-plots-productivity",
+      "prompt": "Invented plot A gains $900 \\text{ g m}^{-2}$ of new plant biomass in one year. Plot B gains $1200 \\text{ g m}^{-2}$ over two years. Which plot has the higher net [[primary-productivity|primary productivity]]?",
+      "hint": "Productivity is a rate: per unit area per unit time.",
+      "options": [
+        {
+          "text": "plot A",
+          "correct": true
+        },
+        {
+          "text": "plot B",
+          "correct": false
+        },
+        {
+          "text": "they are equal",
+          "correct": false
+        }
+      ],
+      "explain": "Per year, plot A gains $900 \\text{ g m}^{-2}$ and plot B $1200 \\div 2 = 600 \\text{ g m}^{-2}$. Comparing totals over different times picks B wrongly. Revise it in {{lesson:2.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "plot A"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "climate-biomes",
+      "heading": "Weather, climate and where biomes form",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two invented towns: Lindenfeld in lowland central Europe, and Stavik far to the north. On one July afternoon both might be sunny and 20 °C: that is weather. Over decades, Stavik's winters are far colder: that is climate."
+        },
+        {
+          "type": "definition",
+          "term": "weather",
+          "statement": "The state of the atmosphere at a particular place and time, or over a short period of hours to days: its temperature, humidity, air pressure, wind speed, cloud and precipitation.",
+          "plain": "What it is like outside today."
+        },
+        {
+          "type": "definition",
+          "term": "climate",
+          "statement": "The average atmospheric conditions of a place over a long period, usually about 30 years, including their typical pattern through the year.",
+          "plain": "What you expect, from decades of records."
+        },
+        {
+          "type": "text",
+          "text": "Climate scientists use 30-year averages, such as 1991–2020, so one unusual year does not distort the picture. One hot summer is weather; averages rising decade after decade show the climate changing."
+        },
+        {
+          "type": "check",
+          "id": "check-city-statements",
+          "prompt": "An invented coastal city's weather service publishes four statements. Which one describes the city's climate rather than its weather?",
+          "hint": "Look at the length of time each statement covers.",
+          "options": [
+            {
+              "text": "Over 1991–2020 the city averaged 38 frosty days a year",
+              "correct": true
+            },
+            {
+              "text": "A storm dropped 85 mm of rain on the city on 3 March",
+              "correct": false
+            },
+            {
+              "text": "This winter brought only 12 frosty nights, fewer than usual",
+              "correct": false
+            },
+            {
+              "text": "Fog and 95% humidity covered the city this morning",
+              "correct": false
+            }
+          ],
+          "explain": "Only the 30-year average describes climate. One winter is a short period, so its 12 frosty nights are weather, even though they are compared with what is usual.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Over 1991–2020 the city averaged 38 frosty days a year"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Tropical rainforest grows in the Amazon, the Congo basin and Borneo. The species differ, but the forests look alike: tall evergreen trees in layers, climbing vines, buttress roots. They share a hot, wet climate."
+        },
+        {
+          "type": "definition",
+          "term": "biome",
+          "statement": "A group of ecosystems of a similar type that have developed under similar climatic conditions, wherever in the world they occur. Their species may differ, but their structure and adaptations are similar.",
+          "plain": "A world-wide type of ecosystem, such as rainforest or tundra."
+        },
+        {
+          "type": "definition",
+          "term": "insolation",
+          "statement": "The incoming solar radiation received by an area of the Earth's surface. Averaged over a year, it is greatest where the sun is high in the sky, near the equator, and decreases towards the poles.",
+          "plain": "How much of the sun's energy lands on each square metre."
+        },
+        {
+          "type": "text",
+          "text": "Insolation sets temperature. Temperature and precipitation decide how much water plants can use and how long they can grow. These [[abiotic-factor|abiotic factors]] decide which plants can live in a place, and the plants decide which animals can."
+        },
+        {
+          "type": "text",
+          "text": "So each pattern of mean annual temperature and annual precipitation favours one natural biome. Plot a place's two values on the chart to predict its biome; altitude or soil can still change the result."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-1-biome-climate",
+          "alt": "Simplified chart of biomes by climate. The horizontal axis is mean annual temperature from −15 to 30 °C; the vertical axis is annual precipitation from 0 to 4,500 mm. Each biome is a shaded block. Tundra: −15 to −5 °C, 0 to 1,000 mm. Boreal forest: −5 to 5 °C, 300 to 2,000 mm. Temperate grassland and desert: −5 to 5 °C below 300 mm and 5 to 20 °C below 500 mm. Temperate deciduous forest: 5 to 20 °C, 500 to 2,000 mm. Temperate rainforest: 5 to 20 °C, 2,000 to 3,500 mm. Hot desert: 20 to 30 °C, below 500 mm. Tropical grassland (savanna): 20 to 30 °C, 500 to 2,500 mm. Tropical rainforest: 20 to 30 °C, 2,500 to 4,500 mm.",
+          "caption": "Simplified: real boundaries are gradual and overlap. Colours only tell the biomes apart."
+        },
+        {
+          "type": "text",
+          "text": "A climate graph (climograph) shows one place's year: months along the bottom, monthly precipitation as bars (mm), mean monthly temperature as a line (°C), and a title with the place, latitude and altitude."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-1-climograph",
+          "alt": "Climograph for Lindenfeld, an invented lowland station at 51° N, 300 m above sea level. Monthly mean temperature is a line rising from 0.5 °C in January to a peak of 18.1 °C in July, then falling to 1.6 °C in December. Monthly precipitation bars are between 50 mm (February, the driest month) and 90 mm (July, the wettest), with rain in every month. Annual precipitation is 776 mm and the mean annual temperature is 9.3 °C.",
+          "caption": "Invented data. Read temperature on the left scale and precipitation on the right."
+        },
+        {
+          "type": "example",
+          "id": "ex-lindenfeld-stavik",
+          "question": "Stavik is an invented station at 69° N. $\\begin{array}{lc} \\text{Stavik} & \\text{Value} \\\\ \\hline \\text{coldest month (January) mean} & -28 \\text{ °C} \\\\ \\text{warmest month (July) mean} & 9 \\text{ °C} \\\\ \\text{mean annual temperature} & -8 \\text{ °C} \\\\ \\text{annual precipitation} & 280 \\text{ mm} \\end{array}$ Using these data and the Lindenfeld climograph, distinguish between the climates of the two places. [2]",
+          "steps": [
+            "Make each point a contrast between the two places, with values and units: the November 2023 Paper 1 mark scheme refused a description of one place alone.",
+            "Temperature: Lindenfeld's range is $18.1 - 0.5 = 17.6$ °C; Stavik's is $9 - (-28) = 37$ °C.",
+            "Precipitation: add Lindenfeld's twelve bars to get 776 mm a year, against 280 mm at Stavik."
+          ],
+          "answer": "Lindenfeld is warmer in winter: its coldest month averages 0.5 °C against −28 °C at Stavik, so its annual temperature range of 17.6 °C is much smaller than Stavik's 37 °C. Lindenfeld is also wetter, with 776 mm of precipitation a year compared with 280 mm at Stavik.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Lindenfeld warmer in winter with a smaller range (17.6 vs 37 °C) and wetter (776 vs 280 mm)",
+            "requires": [
+              "warmer",
+              "17.6",
+              "37",
+              "wetter",
+              "776",
+              "280"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-stavik-biome",
+          "prompt": "Using the biome chart and the Stavik data above (January −28 °C, July 9 °C, mean annual temperature −8 °C, annual precipitation 280 mm), which biome would you expect around Stavik?",
+          "hint": "Find which two values the chart's axes use, then locate the station.",
+          "options": [
+            {
+              "text": "tundra",
+              "correct": true
+            },
+            {
+              "text": "boreal forest",
+              "correct": false
+            },
+            {
+              "text": "temperate grassland and desert",
+              "correct": false
+            }
+          ],
+          "explain": "The axes use the mean annual temperature (−8 °C) and the annual precipitation (280 mm), which fall in the tundra block (−15 to −5 °C, 0 to 1,000 mm). Boreal forest needs a mean annual temperature above −5 °C. Plotting the warmest month (9 °C) gives temperate grassland and desert; the coldest month (−28 °C) is off the chart altogether.",
+          "verify": {
+            "kind": "choice",
+            "truth": "tundra"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-korrin-climograph",
+          "prompt": "A student draws a climate graph from these invented data for Korrin Bay (41° S, 40 m). $\\begin{array}{lcc} \\text{Month} & \\text{Mean temperature (°C)} & \\text{Precipitation (mm)} \\\\ \\hline \\text{Jan} & 19.8 & 34 \\\\ \\text{Feb} & 20.4 & 28 \\\\ \\text{Mar} & 18.6 & 41 \\\\ \\text{Apr} & 15.2 & 66 \\\\ \\text{May} & 12.1 & 92 \\\\ \\text{Jun} & 9.6 & 118 \\\\ \\text{Jul} & 8.7 & 124 \\\\ \\text{Aug} & 9.3 & 131 \\\\ \\text{Sep} & 11.0 & 97 \\\\ \\text{Oct} & 13.4 & 72 \\\\ \\text{Nov} & 15.9 & 51 \\\\ \\text{Dec} & 18.2 & 40 \\end{array}$ Which description matches a correct climate graph of these data?",
+          "hint": "Decide which variable goes in bars and which as a line, then find each variable's highest month in the table.",
+          "options": [
+            {
+              "text": "precipitation as bars, tallest in August; temperature as a line, highest in February",
+              "correct": true
+            },
+            {
+              "text": "precipitation as bars, tallest in February; temperature as a line, highest in August",
+              "correct": false
+            },
+            {
+              "text": "precipitation as a line, highest in August; temperature as bars, tallest in February",
+              "correct": false
+            },
+            {
+              "text": "precipitation as bars, tallest in August; temperature as a line, highest in July",
+              "correct": false
+            }
+          ],
+          "explain": "Precipitation is drawn as bars on a mm scale and temperature as a line on a °C scale. The wettest month is August (131 mm) and the warmest is February (20.4 °C): Korrin Bay is in the Southern Hemisphere. A line peaking in July copies a Northern Hemisphere graph, but July is Korrin Bay's coldest month (8.7 °C).",
+          "verify": {
+            "kind": "choice",
+            "truth": "precipitation as bars, tallest in August; temperature as a line, highest in February"
+          }
+        }
+      ]
+    },
+    {
+      "id": "biome-groups",
+      "heading": "Biome groups: limiting factors, productivity and diversity",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In Borneo's rainforest, trees rise in layers full of epiphytes, insects and birds. On Arctic tundra, the tallest plants are dwarf shrubs a few centimetres high. The difference is what limits plant growth."
+        },
+        {
+          "type": "text",
+          "text": "The main biome groups are forest, grassland, desert, tundra, freshwater and marine. Each splits further: forests, for example, into tropical rainforest, temperate forest and boreal forest."
+        },
+        {
+          "type": "text",
+          "text": "The chain: where no abiotic factor strongly limits growth for most of the year, photosynthesis is fast, so net primary productivity (NPP) is high. More NPP supports more biomass, layers and niches, so biodiversity is usually higher too."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{llll} \\text{Biome} & \\text{Main limiting factor} & \\text{NPP} & \\text{Biodiversity} \\\\ \\hline \\text{tropical rainforest} & \\text{few (poor soils, but fast recycling)} & \\text{very high} & \\text{very high} \\\\ \\text{temperate deciduous forest} & \\text{cold winters: low temperature, insolation} & \\text{high} & \\text{moderate} \\\\ \\text{boreal forest (taiga)} & \\text{low temperature, short growing season} & \\text{moderate} & \\text{low} \\\\ \\text{temperate grassland} & \\text{low, seasonal precipitation} & \\text{moderate} & \\text{moderate} \\\\ \\text{hot desert} & \\text{water} & \\text{very low} & \\text{low} \\\\ \\text{tundra} & \\text{low temperature, insolation; permafrost} & \\text{very low} & \\text{low} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Aquatic biomes are limited mainly by light, which fades with depth, and by nutrients and dissolved oxygen. Marine NPP is highest where nutrients are plentiful (coral reefs, estuaries, upwelling zones) and low in the nutrient-poor open ocean. Freshwater swamps and marshes are among the most productive ecosystems."
+        },
+        {
+          "type": "example",
+          "id": "ex-tundra-desert-low",
+          "question": "Explain why primary productivity and biodiversity are low in both the tundra and hot deserts, although their climates are very different. [7]",
+          "steps": [
+            "Seven marks: give seven separate points, each a link from a climate factor to productivity or diversity.",
+            "Name the limiting factor in each biome, then follow it to low NPP, then to few species."
+          ],
+          "answer": "Primary productivity depends on photosynthesis, which needs light, water, warmth and nutrients, and the factor in shortest supply is the limiting factor. In the tundra, insolation is low because the sun stays low in the sky and winters are dark, so temperatures are low and the growing season lasts only a few weeks. Below a thin surface layer the soil is permafrost, so roots are shallow and water is frozen for most of the year. The cold also slows decomposition, so few nutrients are released into the soil. In hot deserts, insolation and temperatures are high, but precipitation is low and unreliable, often under 250 mm a year, and much of it evaporates, so water is the limiting factor. In both biomes plants are therefore sparse and slow-growing, so primary productivity is low and little energy enters food webs to support consumers. Only a few species have the adaptations to survive such harsh conditions, such as cushion plants in the tundra and water-storing cacti in American deserts, so biodiversity is low in both.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "limiting factors: tundra low insolation/temperature, permafrost, slow decomposition; desert water (low rain, evaporation); so low NPP, little energy for consumers, few adapted species",
+            "requires": [
+              "photosynthesis",
+              "limiting factor",
+              "insolation is low",
+              "permafrost",
+              "decomposition",
+              "water is the limiting factor",
+              "evaporates",
+              "little energy",
+              "adaptations",
+              "biodiversity is low"
+            ],
+            "forbids": [
+              "energy is recycled",
+              "respiration produces energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-desert-features",
+          "prompt": "A student answers \"Identify four characteristic features of the hot desert biome. [4]\" with the four points below. Which point earns no mark?",
+          "hint": "Follow each point back to what the desert's limiting factor does to plant growth.",
+          "options": [
+            {
+              "text": "deep, humus-rich soils built up from plentiful leaf litter",
+              "correct": true
+            },
+            {
+              "text": "low, unreliable rainfall, often under 250 mm a year",
+              "correct": false
+            },
+            {
+              "text": "a wide daily temperature range, as clear skies let heat escape",
+              "correct": false
+            },
+            {
+              "text": "sparse plants that store or save water, such as cacti",
+              "correct": false
+            }
+          ],
+          "explain": "Water limits photosynthesis, so desert NPP is very low: little leaf litter falls, and desert soils are thin and poor in humus. The other three are true desert features.",
+          "verify": {
+            "kind": "choice",
+            "truth": "deep, humus-rich soils built up from plentiful leaf litter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tricellular",
+      "heading": "The tricellular model",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Congo rainforest, on the equator, gets rain on most days. The Sahara, around 20–30° N, gets almost none. Both are hot; the difference is what the air above them is doing."
+        },
+        {
+          "type": "text",
+          "text": "Latitude is the angle north or south of the equator, measured from the Earth's centre. Near the equator the sun is high all year, so insolation is strong. At high latitudes sunlight arrives at a low angle and spreads over a larger area, so insolation is weak."
+        },
+        {
+          "type": "text",
+          "text": "The tropics gain more heat than they lose to space; the poles lose more than they gain. Moving air and ocean currents carry the surplus heat poleward."
+        },
+        {
+          "type": "definition",
+          "term": "tricellular model",
+          "statement": "A [[model|model]] of global atmospheric circulation with three convection cells in each hemisphere (Hadley, Ferrel and polar). It shows how heat moves poleward, and where air rises (low pressure, wet) and sinks (high pressure, dry).",
+          "plain": "Three loops of moving air that explain the world's wet and dry belts."
+        },
+        {
+          "type": "text",
+          "text": "Hadley cell (0–30°). Strong heating at the equator makes air rise; it cools, its water vapour condenses and heavy rain falls (low pressure): tropical rainforest. High up, the air flows poleward and sinks near 30°. Sinking air warms, so clouds do not form (high pressure): hot deserts."
+        },
+        {
+          "type": "text",
+          "text": "Ferrel cell (30–60°). Surface air flows poleward from 30° and meets cold polar air near 60°. The warmer, lighter air is forced upwards, giving frequent rain: temperate and boreal forests."
+        },
+        {
+          "type": "text",
+          "text": "Polar cell (60–90°). Cold, dense air sinks over the pole, giving high pressure, then flows out along the surface towards 60°. Cold air holds little water vapour, so polar regions are very dry: tundra and ice."
+        },
+        {
+          "type": "text",
+          "text": "The belts shift north and south with the overhead sun. Between about 5° and 20°, this brings a wet summer and a dry winter, which suits tropical grassland (savanna) rather than rainforest."
+        },
+        {
+          "type": "figure",
+          "id": "2-4-1-tricellular",
+          "alt": "Tricellular model for the Northern Hemisphere, drawn as a cross-section from the equator on the left to the North Pole on the right, with three oval circulation cells above the ground line. The Hadley cell (0 to 30° N): air rises at the equator, flows poleward high up, sinks near 30° N and returns to the equator along the surface. The Ferrel cell (30 to 60° N): air sinks near 30° N, flows poleward along the surface, rises near 60° N and returns high up. The polar cell (60 to 90° N): air rises near 60° N, flows poleward high up, sinks at the pole and flows back along the surface. Labels under the ground line: at the equator, low pressure, rising air, heavy rain, tropical rainforest; at 30° N, high pressure, sinking air, little rain, hot desert; at 60° N, low pressure, rising air, frequent rain, temperate and boreal forest; at the pole, high pressure, cold sinking air, very dry, tundra and ice. A note at the top says insolation is strongest near the equator and weakest at the poles, and an arrow shows heat carried poleward.",
+          "caption": "Northern Hemisphere; the Southern Hemisphere mirrors it. Rising air means rain; sinking air means dry."
+        },
+        {
+          "type": "example",
+          "id": "ex-sixty-vs-pole",
+          "question": "Using the tricellular model, explain why annual precipitation is much higher near 60° N than near the North Pole. [3]",
+          "steps": [
+            "For each place, say what the air does, what pressure results and whether clouds can form.",
+            "Finish each chain with the precipitation it gives."
+          ],
+          "answer": "Near 60° N, warm surface air flowing poleward in the Ferrel cell meets cold polar air, and the warmer, lighter air is forced to rise, forming a belt of low pressure. As the air rises it cools, so its water vapour condenses into clouds and precipitation falls often, which supports boreal forest. Over the pole, cold, dense air sinks in the polar cell, forming high pressure; sinking air does not form clouds, and cold air holds little water vapour anyway, so precipitation there is very low.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "60° N: air rises where Ferrel meets polar air, low pressure, cools and condenses, frequent rain; pole: cold air sinks, high pressure, holds little water vapour, very little precipitation",
+            "requires": [
+              "rise",
+              "low pressure",
+              "condenses",
+              "sinks",
+              "high pressure",
+              "holds little water vapour"
+            ],
+            "forbids": [
+              "air rises over the pole"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-southern-rains",
+          "prompt": "Rainfall at Mareva, an invented inland station at 12° S: $\\begin{array}{lcccc} \\text{Months} & \\text{Dec–Feb} & \\text{Mar–May} & \\text{Jun–Aug} & \\text{Sep–Nov} \\\\ \\hline \\text{Rainfall (mm)} & 640 & 210 & 6 & 95 \\end{array}$ Which explanation of this pattern fits the tricellular model?",
+          "hint": "Decide where the overhead sun is in each season, then what the air above the station is doing.",
+          "options": [
+            {
+              "text": "rising air follows the overhead sun south over the station in December to February",
+              "correct": true
+            },
+            {
+              "text": "rising air follows the overhead sun north over the station in December to February",
+              "correct": false
+            },
+            {
+              "text": "sinking air from near 30° S moves over the station in December to February",
+              "correct": false
+            },
+            {
+              "text": "a cold ocean current offshore dries the station's air in June to August",
+              "correct": false
+            }
+          ],
+          "explain": "In December to February the overhead sun is south of the equator, so the belt of rising air and low pressure moves south over 12° S: 640 mm of rain. In June to August the belt moves north and sinking air brings the dry season (6 mm). The sun moving north in December is a Northern Hemisphere habit; sinking air brings dry weather, not rain; a cold current cannot dry an inland station.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rising air follows the overhead sun south over the station in December to February"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oceans-shifts",
+      "heading": "Ocean currents and shifting biomes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The oceans absorb most of the sunlight reaching them, and water's high specific heat capacity lets them store a great deal of heat. Wind-driven surface currents carry warm water from the tropics poleward and cold water back towards the equator."
+        },
+        {
+          "type": "text",
+          "text": "Warm currents warm and moisten the air above them, so the coasts they pass are milder and wetter. Cold currents cool coastal air from below, so it does not rise: fog forms but little rain falls. The cold Benguela current helps make the Namib, on Africa's south-west coast, one of the driest deserts on Earth."
+        },
+        {
+          "type": "text",
+          "level": "AHL",
+          "text": "HL: thermohaline circulation. In the North Atlantic, surface water is chilled, and forming sea ice leaves its salt behind. This cold, salty, dense water sinks and flows along the ocean floor, and surface water flows in to replace it. The flow links all the oceans in a global conveyor belt; water takes about 1,000 years to complete it."
+        },
+        {
+          "type": "example",
+          "id": "ex-warm-cold-towns",
+          "question": "Two invented coastal towns lie at 59° N on different continents. At both, winds usually blow in from the sea. $\\begin{array}{lccc} \\text{Town} & \\text{Offshore current} & \\text{January mean} & \\text{July mean} \\\\ \\hline \\text{A} & \\text{warm, from the tropics} & 2 \\text{ °C} & 14 \\text{ °C} \\\\ \\text{B} & \\text{cold, from the Arctic} & -14 \\text{ °C} & 12 \\text{ °C} \\end{array}$ Using the data, explain why the towns' January temperatures differ. [3]",
+          "steps": [
+            "Rule out latitude first: both towns are at 59° N.",
+            "Then link each current to the air that blows onshore, with values."
+          ],
+          "answer": "Both towns are at the same latitude, so they receive the same insolation, and latitude cannot explain the 16 °C difference in January (2 °C at A against −14 °C at B). The warm current carries heat from the tropics towards the pole. Water has a high specific heat capacity, so the sea stores this heat and releases it in winter, warming the air that blows onshore at A. At B the cold current from the Arctic cools the air above it, so winters are much colder and the annual range is larger (26 °C against 12 °C).",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same latitude and insolation; warm current carries tropical heat that the sea stores and releases in winter to onshore air at A; cold current cools the air at B; 16 °C difference",
+            "requires": [
+              "same insolation",
+              "16",
+              "heat from the tropics",
+              "high specific heat capacity",
+              "cold current",
+              "cools the air"
+            ],
+            "forbids": [
+              "low specific heat capacity"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "As global warming raises temperatures, the climate blocks of the biome chart move, and biomes slowly follow: poleward and to higher altitude. Boreal forest spreads north into tundra, and on mountains the treeline climbs."
+        },
+        {
+          "type": "text",
+          "text": "Species move at different speeds, so communities break up and re-form. Mountain-top and Arctic species can run out of colder land."
+        },
+        {
+          "type": "hlNote",
+          "text": "HL adds the three climate types linked to biomes, why a predicted biome may not develop, the El Niño Southern Oscillation and tropical cyclones.",
+          "lesson": "2.4.2"
+        },
+        {
+          "type": "check",
+          "id": "check-treeline-survey",
+          "prompt": "An invented survey of one mountain, whose summit is at 1,700 m. $\\begin{array}{lcc} \\text{Year} & \\text{Treeline altitude (m)} & \\text{Mean July temperature at 1,500 m (°C)} \\\\ \\hline 1975 & 1420 & 9.8 \\\\ 2000 & 1465 & 10.4 \\\\ 2020 & 1510 & 11.1 \\end{array}$ Which conclusion do the data best support?",
+          "hint": "Compare each interval's change and its length, then read exactly what each option claims.",
+          "options": [
+            {
+              "text": "the forest is moving upslope as summers warm, squeezing the alpine tundra above it",
+              "correct": true
+            },
+            {
+              "text": "the treeline rose at a constant rate over the whole period",
+              "correct": false
+            },
+            {
+              "text": "the forest is moving downslope as summers warm, so the alpine tundra is growing",
+              "correct": false
+            },
+            {
+              "text": "the data prove that warmer summers alone caused the treeline to rise",
+              "correct": false
+            }
+          ],
+          "explain": "The treeline rose from 1,420 m to 1,510 m as July temperature rose, so the tundra band below the summit shrank from 280 m to 190 m. It rose 45 m in 25 years, then 45 m in 20 years: not constant. Rising together shows a link, not proof of cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the forest is moving upslope as summers warm, squeezing the alpine tundra above it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: helping species keep up with shifting biomes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "If a species' suitable climate moves faster than it can spread across farmland, roads and towns, it may die out. One response is assisted migration: people move the species to sites predicted to suit it in future."
+        },
+        {
+          "type": "text",
+          "text": "For. It carries species past barriers they cannot cross → populations establish in the new climate → fewer extinctions. It is fast and, for small species, cheap."
+        },
+        {
+          "type": "text",
+          "text": "Against. A moved species may compete with, prey on or infect local species → it can become invasive → the move is hard to undo. And climate forecasts for one site are uncertain."
+        },
+        {
+          "type": "text",
+          "text": "It depends on: the distance moved (within the home region or to another continent), the kind of species (a plant or insect, or a predator or fast breeder), and whether the new population is monitored."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the answer. A technocentric view trusts climate models and careful management. An ecocentric view is wary of people rearranging communities and prefers cutting emissions, though some would move a species to save it. An anthropocentric view backs moves that protect species people rely on, such as pollinators, if benefits outweigh costs."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-assisted-migration",
+          "question": "To what extent is assisted migration an effective way to conserve species whose suitable climate is shifting poleward or upslope? [9]",
+          "steps": [
+            "Plan. Definitions: assisted migration, poleward and upslope shifts. Claim: it moves species past barriers (two English butterflies, 2000s). Counterclaim: moved species can turn invasive (cane toads, Australia, 1935). Judgement: effective for a few well-studied species, because it depends on the species and the risk to the receiving community.",
+            "Claim (with example). Many species cannot cross farmland and towns as fast as warming moves their climate poleward. Assisted migration carries them past these barriers. In northern England, scientists used climate models to choose sites about 65 km and 35 km beyond the range edges of the marbled white and small skipper butterflies. Both introduced populations grew and spread from 2001 to 2006 and were still thriving in 2008.",
+            "Counterclaim (with example). A species moved into a new community can become invasive, and the move is hard to undo. In 1935 cane toads were released in Queensland, Australia, to control beetles in sugar cane. They spread across northern Australia, and native predators that ate the poisonous toads died. That move was for pest control, not climate, but a climate-driven move of a predator or fast breeder carries the same risk."
+          ],
+          "answer": "Conclusion (judgement). Assisted migration is effective only to a limited extent. It suits well-studied species that spread slowly and are unlikely to harm their new community, such as butterflies moved short distances. Success depends on the kind of species, the distance moved and the risk to the receiving ecosystem, so cutting emissions and protecting habitat remain the main strategies.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "effective only to a limited extent; depends on the kind of species, distance moved and risk to the receiving ecosystem",
+            "requires": [
+              "limited extent",
+              "depends on",
+              "risk to the receiving ecosystem"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: this shows knowledge and understanding, correct terminology, specific dated examples, a balanced claim and counterclaim, and a conclusion that says what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-forestry-pine",
+          "prompt": "A forestry company in an invented boreal region plans to replant logged land with a pine from farther south, which suits the climate forecast for 2080, instead of the local spruce. Which statement is a counterclaim to \"this is a sound plan\"?",
+          "hint": "A counterclaim gives a reason the plan could fail.",
+          "options": [
+            {
+              "text": "young southern pines die in severe frosts, which still occur in cold years",
+              "correct": true
+            },
+            {
+              "text": "local spruce grows more slowly in the warmer summers now forecast",
+              "correct": false
+            },
+            {
+              "text": "trees planted now are felled about 60 years later, in a warmer climate",
+              "correct": false
+            },
+            {
+              "text": "southern pines outgrew local spruce in warm trial plots",
+              "correct": false
+            }
+          ],
+          "explain": "Warming raises the average, but cold years still come, and one hard frost can kill young pines: a reason the plan could fail. The other three support planting for the future climate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "young southern pines die in severe frosts, which still occur in cold years"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Weather: the atmosphere's conditions at one time or over a short period (hours to days). Climate: the average of those conditions over about 30 years."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tricellular model: air rises near 0° and 60° (low pressure, frequent rain: tropical rainforest; temperate and boreal forest) and sinks near 30° and 90° (high pressure, dry: hot desert; tundra and polar desert)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Mean annual temperature and annual precipitation, both set largely by insolation and air circulation, predict which biome is likely to develop in a place."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limiting factors: hot desert, water; tundra, low temperature and insolation with permafrost; tropical rainforest, few. A strongly limiting factor means low NPP and usually low biodiversity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Warm currents carry heat poleward and make coasts milder and wetter; cold currents cool coasts and make them drier. As the climate warms, biomes shift poleward and upslope."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: climograph. Label the months, precipitation bars against a mm scale, mean temperature line against a °C scale, and the place's name, latitude and altitude."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying deserts lie near 30° because the sun is weak there. Insolation there is strong; the dryness comes from sinking, warming air under high pressure.",
+    "Stating a biome's productivity without the reason. Name the factor that limits photosynthesis and how, such as water frozen in permafrost.",
+    "Treating one unusual season as climate change. A cold winter is weather; climate is the 30-year average.",
+    "Plotting a single month on a biome chart. Its axes use mean annual temperature and annual precipitation."
+  ],
+  "examTips": [
+    "\"Distinguish\" two climates: each point compares both places with values and units. The November 2023 Paper 1 mark scheme refused a description of one place or \"warmer\" alone.",
+    "\"Explain\" with the tricellular model: air rises or sinks → pressure → clouds or none → rain or dry → biome. The May 2026 HL Paper 2 mark scheme gave a mark per link.",
+    "\"Identify\" a biome by its full name: the November 2022 Paper 1 mark scheme refused \"forest\" alone."
+  ],
+  "readingMinutes": 30
+}

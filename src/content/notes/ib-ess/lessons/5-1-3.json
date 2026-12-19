@@ -1,0 +1,723 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "5.1.3",
+  "slug": "soil-classification-horizons-formation-and-texture-analysis",
+  "title": "Soil classification, horizons, formation and texture analysis",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "[[soil|Soils]] are classified by their whole profile: the O, A, B and [[c-horizon|C horizons]], which run from organic at the top to mineral below. Climate, organisms, relief, [[parent-material|parent material]] and time decide which profile forms, and sand, silt and clay percentages decide how well it holds water and nutrients. Topsoil is the most valuable layer and the easiest to lose, and soils can release their carbon as carbon dioxide or methane.",
+  "goals": [
+    {
+      "text": "Name the four key horizons, and explain why topsoil matters and what intensive farming leaves behind.",
+      "bullets": [
+        "5.1.16",
+        "5.1.17"
+      ]
+    },
+    {
+      "text": "Classify soils from their whole profiles and link each to the [[biome|biome]] it forms under.",
+      "bullets": [
+        "5.1.15"
+      ]
+    },
+    {
+      "text": "Explain how climate, organisms, relief, parent material and time shape a soil.",
+      "bullets": [
+        "5.1.18"
+      ]
+    },
+    {
+      "text": "Compare sand, silt and clay by particle size and [[cation-exchange-capacity|CEC]], and analyse soil test data with the [[soil-texture-triangle|soil texture triangle]].",
+      "bullets": [
+        "5.1.19",
+        "5.1.20"
+      ]
+    },
+    {
+      "text": "Explain how soils release carbon dioxide and methane, and how this could pass a [[tipping-point|tipping point]].",
+      "bullets": [
+        "5.1.21"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "5.1.1",
+    "5.1.2",
+    "2.4.1",
+    "1.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "soil horizons O A B C",
+    "soil forming factors",
+    "cation exchange capacity",
+    "soil texture triangle",
+    "podzol brown earth oxisol chernozem",
+    "permafrost carbon feedback"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-wet-tropics-biome",
+      "prompt": "An invented weather station records between 25 and 28 °C in every month and over 2,500 mm of rain a year, with no dry season. Which biome is it most likely in?",
+      "hint": "Use both the temperature range and how the rain is spread through the year.",
+      "options": [
+        {
+          "text": "tropical rainforest",
+          "correct": true
+        },
+        {
+          "text": "tropical savanna",
+          "correct": false
+        },
+        {
+          "text": "temperate deciduous forest",
+          "correct": false
+        },
+        {
+          "text": "hot desert",
+          "correct": false
+        }
+      ],
+      "explain": "Hot all year with heavy rain and no dry season fits tropical rainforest. A savanna is just as warm but has a long dry season. Revise it in {{lesson:2.4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "tropical rainforest"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-grassland-flip",
+      "prompt": "Each year, heavy grazing thins the grass on an invented hillside a little. Then one dry summer leaves the soil bare, storms wash the topsoil away, and grass never returns, even after the animals are removed. What did the hillside cross?",
+      "hint": "Look for a small push that caused a large change which then held itself in place.",
+      "options": [
+        {
+          "text": "a tipping point",
+          "correct": true
+        },
+        {
+          "text": "its carrying capacity",
+          "correct": false
+        },
+        {
+          "text": "a steady state",
+          "correct": false
+        }
+      ],
+      "explain": "A small extra change flipped the system into a new state that stays even when the pressure is removed: a tipping point. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a tipping point"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "horizons",
+      "heading": "Horizons and the value of topsoil",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new road cuts through an invented oak wood and the wheat field beside it, both on sandstone. The wood's cutting shows horizontal bands of colour; the field's is missing some."
+        },
+        {
+          "type": "text",
+          "text": "These bands are [[soil-horizon|soil horizons]]. Each soil type has its own set, and together they form the [[soil-profile|soil profile]]. Going down, the horizons change from mostly organic at the surface to mostly inorganic (mineral) below."
+        },
+        {
+          "type": "text",
+          "text": "The [[o-horizon|O horizon]] is the organic layer: fresh litter on top, partly decayed material and [[humus|humus]] below. Under it lies the [[a-horizon|A horizon]]. The [[b-horizon|B horizon]] (subsoil) is mostly mineral. The [[c-horizon|C horizon]] is weathered, broken parent rock."
+        },
+        {
+          "type": "definition",
+          "term": "A horizon",
+          "statement": "The mixed upper layer of mineral soil (topsoil), just beneath the O horizon where one is present, in which humus is mixed with mineral particles.",
+          "plain": "The dark, crumbly top layer where most roots grow."
+        },
+        {
+          "type": "text",
+          "text": "Why topsoil matters: more humus → more nutrients stored and more water held. More air spaces → more oxygen for roots and decomposers to respire. More microorganisms → faster nutrient recycling. So most root growth and biological activity happen in the A horizon."
+        },
+        {
+          "type": "text",
+          "text": "Why it is fragile: the O and A horizons are at the surface. Remove the plant cover → rain splash, runoff and wind strip them first. Ploughing also leaves the topsoil bare between crops."
+        },
+        {
+          "type": "text",
+          "text": "Natural soils keep all of O, A, B and C. Under intensive farming, years of ploughing and erosion can leave only B and C. The B horizon has less humus, fewer organisms and denser structure, so farmers must add fertilizer to replace the nutrients the topsoil held."
+        },
+        {
+          "type": "text",
+          "text": "A 2021 study estimated that about 35% of the US Corn Belt's cultivated land has lost its entire A horizon, cutting crop yields there by about 6%."
+        },
+        {
+          "type": "example",
+          "id": "ex-topsoil-loss",
+          "question": "Erosion has removed the whole A horizon from an invented field, leaving the B horizon at the surface. Explain why the field's primary productivity falls, even though the remaining soil is deep. [4]",
+          "steps": [
+            "Each mark is one property the A horizon had and the B horizon lacks, linked to plant growth."
+          ],
+          "answer": "The A horizon held most of the soil's humus, which stores nutrients such as nitrogen and potassium, so the nutrient supply falls. Humus also held water and bound particles into crumbs, so the exposed subsoil dries out faster and compacts. The A horizon had more air, so roots could respire and grow; the denser subsoil has less oxygen, so roots grow less. It also held most of the microorganisms that recycle nutrients from dead matter, so fewer nutrients are released. With fewer nutrients, less water and weaker roots, crops photosynthesise less, so primary productivity falls unless fertilizer is added.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "humus held nutrients and water; more air/oxygen for roots; more microorganisms recycling nutrients; so primary productivity falls",
+            "requires": [
+              "humus",
+              "nutrient",
+              "water",
+              [
+                "oxygen",
+                "air"
+              ],
+              "microorganisms",
+              "primary productivity falls"
+            ],
+            "forbids": [
+              "subsoil has more organic matter"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-field-surface-horizon",
+          "prompt": "Layers seen in the road cutting: $\\begin{array}{lll} \\text{Site} & \\text{Depth (cm)} & \\text{Description} \\\\ \\hline \\text{Wood} & 0\\text{–}3 & \\text{leaf litter} \\\\ & 3\\text{–}21 & \\text{dark brown, 8\\% organic matter, many roots} \\\\ & 21\\text{–}60 & \\text{yellow-brown, 1.5\\% organic matter, clay coatings} \\\\ & 60+ & \\text{broken sandstone} \\\\ \\hline \\text{Field} & 0\\text{–}14 & \\text{brown, 4\\% organic matter, roots, ploughed} \\\\ & 14\\text{–}50 & \\text{yellow-brown, 1.5\\% organic matter, clay coatings} \\\\ & 50+ & \\text{broken sandstone} \\end{array}$ Which horizon is now at the surface of the field?",
+          "hint": "Match each field layer to a wood layer by its properties.",
+          "options": [
+            {
+              "text": "the A horizon",
+              "correct": true
+            },
+            {
+              "text": "the B horizon",
+              "correct": false
+            },
+            {
+              "text": "the O horizon",
+              "correct": false
+            },
+            {
+              "text": "the C horizon",
+              "correct": false
+            }
+          ],
+          "explain": "The field's top layer has 4% organic matter and roots, far more than the wood's B horizon (1.5%, clay coatings), which lies unchanged below it. So it is the A horizon, thinner and paler than the wood's: ploughing has mixed and diluted its humus, and some has eroded. With no litter layer, the O horizon is gone. Choosing B because intensive farming can strip the topsoil ignores the data: horizons are named by their properties.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the A horizon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "classify-form",
+      "heading": "Classifying soils and the factors that form them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Soil scientists classify and map a soil by its whole profile: which horizons it has, and their thickness, colour and texture. A drawn profile diagram also shows which transfers and transformations made each horizon."
+        },
+        {
+          "type": "text",
+          "text": "Each biome tends to produce its own profile: $\\begin{array}{lll} \\text{Soil} & \\text{Biome} & \\text{Profile} \\\\ \\hline \\text{brown earth} & \\text{temperate deciduous forest} & \\text{thin O; deep brown A mixed by earthworms; gradual change to B} \\\\ \\text{podzol} & \\text{boreal (coniferous) forest} & \\text{thick acid O; bleached Ea; orange-brown B, often an iron pan} \\\\ \\text{oxisol} & \\text{tropical rainforest (also savanna)} & \\text{thin O; B many metres deep, red with iron and aluminium oxides} \\\\ \\text{chernozem} & \\text{temperate grassland} & \\text{very thick black A, rich in humus and calcium} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Podzols show these processes clearly. Acid pine needles decompose slowly, so a thick O horizon builds up. In a cool, wet climate, precipitation exceeds evaporation, so acid water percolates down and [[leaching|leaching]] is strong."
+        },
+        {
+          "type": "text",
+          "text": "That water dissolves iron, aluminium and humus from the lower A horizon, bleaching it (the Ea horizon), and deposits them in the B horizon. Below, the sandstone slowly breaks down by [[weathering|weathering]]."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-3-podzol-profile",
+          "alt": "Profile of an invented podzol under a pine forest, drawn as layers from the surface down to 80 cm. O horizon, 0 to 6 cm: pine needle litter and humus; note: humification turns needles into acid humus, a transformation. Ea horizon, 6 to 18 cm: a pale, bleached layer; note: eluviation washes iron, aluminium and humus down out of it, a transfer. B horizon, 18 to 45 cm: a dark orange-brown layer with a thin iron pan; note: illuviation deposits that material here, a transfer. C horizon, 45 to 80 cm: weathered sandstone; note: weathering breaks the rock into sand grains, a transformation. The O horizon is shaded green (organic) and the three lower layers brown (mineral), palest in the Ea horizon.",
+          "caption": "A profile diagram records processes as well as layers. Green: organic layer; brown: mineral layers."
+        },
+        {
+          "type": "example",
+          "id": "ex-podzol-processes",
+          "question": "Using the figure, outline two transfers and two transformations that shape this podzol. [4]",
+          "steps": [
+            "For each process, say what moves or changes, and between which horizons. A transfer changes location; a transformation changes the material."
+          ],
+          "answer": "Transfer: eluviation, as acid rainwater percolating down dissolves iron, aluminium and humus and carries them out of the Ea horizon, leaving it bleached. Transfer: illuviation, as that material is deposited in the B horizon, colouring it orange-brown and forming a thin iron pan. Transformation: humification, as fungi partly decompose pine needles in the O horizon into acid humus. Transformation: weathering, as the sandstone of the C horizon breaks down into loose sand grains.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transfers: eluviation from Ea, illuviation into B; transformations: humification in O, weathering of C",
+            "requires": [
+              "eluviation",
+              "illuviation",
+              "humification",
+              "weathering",
+              "Ea horizon",
+              "B horizon"
+            ],
+            "forbids": [
+              "litter fall"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-profile-biome",
+          "prompt": "An invented profile has 2 cm of leaf litter over a 25 cm dark-brown, crumbly A horizon full of earthworms. It changes gradually into a brown B horizon, with no bleached layer, and has pH 6. The climate has warm summers and mild, wet winters with a few weeks of frost. Under which natural vegetation did it most likely form?",
+          "hint": "Compare each horizon's thickness and colour with the table, and look for a bleached layer.",
+          "options": [
+            {
+              "text": "temperate deciduous forest",
+              "correct": true
+            },
+            {
+              "text": "boreal coniferous forest",
+              "correct": false
+            },
+            {
+              "text": "temperate grassland",
+              "correct": false
+            },
+            {
+              "text": "tropical rainforest",
+              "correct": false
+            }
+          ],
+          "explain": "Earthworm mixing, a gradual change down the profile and no bleached layer describe a brown earth. A podzol has a bleached Ea, a chernozem a much thicker black A horizon, and an oxisol is red and metres deep.",
+          "verify": {
+            "kind": "choice",
+            "truth": "temperate deciduous forest"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Five factors decide which profile forms. Climate: higher temperatures speed up weathering and decomposition; where precipitation exceeds evaporation, water leaches nutrients downward. Tropical, temperate and polar soils differ mainly for these reasons."
+        },
+        {
+          "type": "text",
+          "text": "Organisms: the vegetation sets the litter (acid needles or rich leaves), roots add organic matter deep down, and earthworms mix the horizons. Relief (geomorphology): steep slopes lose soil downhill, so their soils are thin; sun-facing slopes are warmer and drier; hollows collect water and become waterlogged."
+        },
+        {
+          "type": "text",
+          "text": "[[parent-material|Parent material]] (geology) sets the minerals and texture. Calcareous rock such as chalk or limestone gives thin, alkaline, calcium-rich, freely drained soils. Volcanic ash and basalt weather quickly, releasing calcium, magnesium and potassium, so they give fertile soils."
+        },
+        {
+          "type": "text",
+          "text": "Time: horizons take thousands of years to develop, so a young soil on a fresh landslide or riverbank is thin and barely layered."
+        },
+        {
+          "type": "example",
+          "id": "ex-climate-rock-soils",
+          "question": "Explain how climate and parent material influence the soils that form in different places. [7]",
+          "steps": [
+            "Give each factor its process, then its effect on the profile, with a named soil or rock where you can. One developed point per mark."
+          ],
+          "answer": "High temperatures speed up chemical weathering, so in tropical rainforest the parent rock is weathered many metres deep into red, iron-rich oxisols. Decomposition there is so fast that little humus builds up, so the O horizon is thin and most nutrients are held in the vegetation. Where precipitation exceeds evaporation, water percolates downward and leaches soluble nutrients such as calcium, so cool, wet boreal forests have acid, leached podzols. In polar tundra, low temperatures slow weathering and decomposition, so soils are thin and organic matter builds up in cold, waterlogged ground. Calcareous parent rock such as chalk releases calcium carbonate, so the soils above it are thin, alkaline, rich in calcium and freely drained. Volcanic parent material such as ash weathers quickly and releases calcium, magnesium and potassium, so it forms fertile soils. Quartz-rich parent rock such as sandstone gives sandy soils that hold few nutrients, so they are easily leached and become acidic.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temperature speeds weathering/decomposition (deep oxisols, thin O); precipitation > evaporation leaches (podzols); polar slow processes; calcareous thin alkaline soils; volcanic fertile; sandstone sandy leached",
+            "requires": [
+              "chemical weathering",
+              "decomposition",
+              "leaches",
+              "oxisols",
+              "podzols",
+              [
+                "calcareous",
+                "chalk",
+                "limestone"
+              ],
+              "volcanic",
+              [
+                "tundra",
+                "polar"
+              ]
+            ],
+            "forbids": [
+              "weathering is a transfer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hillside-hollow",
+          "prompt": "Two invented sites on one hillside: $\\begin{array}{lll} & \\text{Site U (upper slope)} & \\text{Site H (hollow at the foot)} \\\\ \\hline \\text{Slope} & 14^{\\circ} & 1^{\\circ} \\\\ \\text{Rock} & \\text{sandstone} & \\text{sandstone} \\\\ \\text{Rainfall (mm year}^{-1}\\text{)} & 900 & 900 \\\\ \\text{Soil age (years)} & 12\\,000 & 12\\,000 \\\\ \\text{Water table depth (m)} & 2.0 & 0.1 \\\\ \\text{Profile} & \\text{brown, well drained, 60 cm} & \\text{thick peaty O over grey clay} \\end{array}$ Which soil-forming factor best explains the difference between the two soils?",
+          "hint": "Rule out every factor that the table shows is the same at both sites.",
+          "options": [
+            {
+              "text": "relief and drainage",
+              "correct": true
+            },
+            {
+              "text": "climate and rainfall",
+              "correct": false
+            },
+            {
+              "text": "parent material",
+              "correct": false
+            },
+            {
+              "text": "time since formation",
+              "correct": false
+            }
+          ],
+          "explain": "Rock, rainfall and age are the same, so parent material, climate and time can't explain the difference. The hollow collects water from the slope above, so its soil is waterlogged: lack of oxygen slows decomposition (the peaty O) and turns the iron grey. Choosing climate confuses a wet site with a wet climate.",
+          "verify": {
+            "kind": "choice",
+            "truth": "relief and drainage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "texture-tests",
+      "heading": "Sand, silt, clay and testing soils",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A class compares B-horizon samples from an invented vegetable garden and a nearby oak wood: texture, organic matter, nutrients, drainage and water retention."
+        },
+        {
+          "type": "text",
+          "text": "Particle size sets the three mineral fractions, from coarse sand to fine clay ({{lesson:5.1.2}}). Sand and silt grains are mostly quartz, which is chemically inactive. Clays are complex silicates that form tiny flat sheets with negatively charged surfaces."
+        },
+        {
+          "type": "definition",
+          "term": "cation-exchange capacity (CEC)",
+          "statement": "The ability of a soil to hold positively charged ions (cations), such as calcium, magnesium and potassium, on the negatively charged surfaces of its clay and humus, and to swap them into the soil water for roots to absorb.",
+          "plain": "How many nutrient ions a soil can hold on to."
+        },
+        {
+          "type": "text",
+          "text": "High CEC → cations held on particle surfaces → less leaching → more calcium, magnesium and potassium available to roots. So clay soils have a high CEC and sandy or silty soils a low one. Humus also has a high CEC, which is why adding it helps a sandy soil."
+        },
+        {
+          "type": "text",
+          "text": "The [[soil-texture-triangle|soil texture triangle]] names a soil's texture class from its three percentages. Read clay along lines parallel to the base, silt along lines parallel to the left side, and sand along lines parallel to the right side. The class is where the three lines meet."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-3-texture-triangle",
+          "alt": "USDA soil texture triangle. Clay percentage increases up the left side, silt percentage down the right side and sand percentage from right to left along the bottom; arrows show which way each axis reads. The triangle is divided into twelve texture classes: clay at the top; silty clay, sandy clay, clay loam, silty clay loam and sandy clay loam in the middle; loam, silt loam, sandy loam, silt, loamy sand and sand towards the base. Point G, an invented garden subsoil with 65% sand, 25% silt and 10% clay, lies in sandy loam, which is shaded. Dashed lines run from G to the three axes.",
+          "caption": "The garden subsoil G: 65% sand, 25% silt and 10% clay meet in sandy loam."
+        },
+        {
+          "type": "text",
+          "text": "Other properties come from simple tests: $\\begin{array}{ll} \\text{Property} & \\text{What it tells you} \\\\ \\hline \\text{\\% organic matter (mass lost on burning dry soil)} & \\text{humus content, nutrient and water holding} \\\\ \\text{\\% water (mass lost on drying at 105 °C)} & \\text{water retention} \\\\ \\text{infiltration (time for water to soak in)} & \\text{drainage and compaction} \\\\ \\text{bulk density (dry mass} \\div \\text{core volume)} & \\text{compaction: higher means fewer pores} \\\\ \\text{colour} & \\text{dark: humus; red: iron oxides; grey: waterlogging} \\\\ \\text{pH} & \\text{acidity, often from leaching} \\end{array}$"
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{water content (\\%)} = \\dfrac{\\text{fresh mass} - \\text{dry mass}}{\\text{fresh mass}} \\times 100 \\quad (\\text{dry mass: after drying at 105 °C to constant mass})",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-garden-water-content",
+          "question": "The garden's B-horizon sample weighs 84.0 g fresh. After drying at 105 °C to constant mass it weighs 66.5 g. Calculate its water content as a percentage of the fresh mass, to 1 decimal place.",
+          "steps": [
+            "Water lost $= 84.0 - 66.5 = 17.5\\text{ g}$.",
+            "Divide by the fresh mass and multiply by 100: $\\dfrac{17.5}{84.0} \\times 100 = 20.833\\ldots$",
+            "Round to 1 decimal place. Some methods divide by the dry mass instead, which gives 26.3%, so always say which mass you used."
+          ],
+          "answer": "$\\text{water content} \\approx 20.8\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(84.0-66.5)/84.0*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-goalmouth-compaction",
+          "prompt": "Soil tests at two points on an invented school playing field, both on the same loam: $\\begin{array}{lcc} & \\text{Goalmouth} & \\text{Touchline} \\\\ \\hline \\text{Bulk density (g cm}^{-3}\\text{)} & 1.58 & 1.19 \\\\ \\text{Time for 500 cm}^{3}\\text{ of water to soak in (s)} & 410 & 65 \\\\ \\text{Water content (\\%)} & 13.6 & 21.4 \\end{array}$ Which conclusion do the data best support?",
+          "hint": "Check each option against every row of the table and the loam they share.",
+          "options": [
+            {
+              "text": "the goalmouth is compacted, leaving fewer pores for water",
+              "correct": true
+            },
+            {
+              "text": "the goalmouth has more pore space, as its bulk density is higher",
+              "correct": false
+            },
+            {
+              "text": "the goalmouth has more clay, so water soaks in more slowly",
+              "correct": false
+            },
+            {
+              "text": "the goalmouth is wetter, which raises its bulk density",
+              "correct": false
+            }
+          ],
+          "explain": "On the same loam, bulk density is 1.58 against 1.19 g cm⁻³ and water takes 410 s against 65 s to soak in: players' feet have pressed the particles together, closing pores. A higher bulk density means fewer pores, not more. The texture is the same, so clay can't explain it, and the goalmouth is drier (13.6% against 21.4%); bulk density uses dry mass anyway.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the goalmouth is compacted, leaving fewer pores for water"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wood-texture-class",
+          "prompt": "The oak wood's B-horizon sample is 10% sand, 58% silt and 32% clay. Using the texture triangle in the figure, which texture class is it?",
+          "hint": "Find each percentage on its own axis and follow the gridlines that run from it, then see where they meet.",
+          "options": [
+            {
+              "text": "silty clay loam",
+              "correct": true
+            },
+            {
+              "text": "sandy clay loam",
+              "correct": false
+            },
+            {
+              "text": "clay",
+              "correct": false
+            },
+            {
+              "text": "silt loam",
+              "correct": false
+            }
+          ],
+          "explain": "32% clay lies between the 30 and 40 clay lines, and with 58% silt and 10% sand the point falls in silty clay loam. Swapping the sand and silt readings (58% sand) lands in sandy clay loam; reading clay off the silt axis (58% clay) gives clay; swapping clay and sand gives silt loam.",
+          "verify": {
+            "kind": "choice",
+            "truth": "silty clay loam"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-potassium-drainage",
+          "prompt": "Two invented fields get the same potassium fertilizer, then a wet week. Water draining from each is tested: $\\begin{array}{lcccc} \\text{Field} & \\text{Sand (\\%)} & \\text{Clay (\\%)} & \\text{Humus (\\%)} & \\text{K}^{+} \\text{ in drainage water (mg dm}^{-3}\\text{)} \\\\ \\hline 1 & 75 & 10 & 2.0 & 18 \\\\ 2 & 25 & 45 & 2.0 & 4 \\end{array}$ Which best explains why field 2 loses less potassium?",
+          "hint": "Check each option against every column of the table.",
+          "options": [
+            {
+              "text": "its clay surfaces hold K⁺ ions",
+              "correct": true
+            },
+            {
+              "text": "its larger particles trap fertilizer",
+              "correct": false
+            },
+            {
+              "text": "its quartz grains bind K⁺ ions",
+              "correct": false
+            },
+            {
+              "text": "its humus surfaces hold K⁺ ions",
+              "correct": false
+            }
+          ],
+          "explain": "Field 2 has 45% clay against 10%. Clay's charged surfaces give it a high CEC, so K⁺ is held rather than leached: 4 against 18 mg dm⁻³. Humus also holds K⁺, but it is 2.0% in both fields, so it can't explain the difference; clay particles are the smallest, and quartz has a low CEC.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its clay surfaces hold K⁺ ions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soil-carbon",
+      "heading": "How soils release carbon",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Soils store carbon as dead organic matter and humus. Where there is oxygen, decomposers respire aerobically and release it as carbon dioxide. In waterlogged, anaerobic soils, [[methanogenesis|methanogenic]] microorganisms release it as methane, a stronger greenhouse gas."
+        },
+        {
+          "type": "text",
+          "text": "Human activity speeds release. Global warming → faster decomposition. Ploughing → more oxygen and broken soil crumbs → humus exposed to decomposers. Draining wetlands → air enters waterlogged peat → stored carbon decomposes to $\\ce{CO2}$."
+        },
+        {
+          "type": "text",
+          "text": "Permafrost, soil frozen for at least two years in a row, has locked up dead plant matter for thousands of years. As it thaws, decomposers reach that carbon, and the gases they release add to warming."
+        },
+        {
+          "type": "figure",
+          "id": "5-1-3-permafrost-loop",
+          "alt": "Feedback loop of five boxes joined by arrows, each marked with a plus sign. Higher global temperature increases permafrost thaw. More thaw increases decomposition of the thawed soil organic matter. More decomposition increases the carbon dioxide and methane released. More of these gases increases the enhanced greenhouse effect, which increases global temperature. The marker in the middle reads positive feedback.",
+          "caption": "Every link is +, so the loop amplifies warming: positive feedback."
+        },
+        {
+          "type": "text",
+          "text": "Positive feedback like this can push the system past a [[tipping-point|tipping point]], after which release continues even if emissions stop. Deeper still, methane clathrates (methane trapped in ice-like crystals in sediments below permafrost and the seabed) break down as temperatures rise. That release is another possible tipping point."
+        },
+        {
+          "type": "check",
+          "id": "check-tundra-shrubs",
+          "prompt": "As an invented stretch of Arctic tundra warms, shrubs spread. Their extra leaves and roots add more dead organic matter to the soil, so the soil stores more carbon and the atmosphere holds less $\\ce{CO2}$. If nothing else changes, what kind of feedback is this loop?",
+          "hint": "Follow the chain back to temperature, and ask whether it ends up strengthening or weakening the first change.",
+          "options": [
+            {
+              "text": "negative, because it reduces the warming",
+              "correct": true
+            },
+            {
+              "text": "positive, because shrub growth increases",
+              "correct": false
+            },
+            {
+              "text": "positive, because soil carbon increases",
+              "correct": false
+            },
+            {
+              "text": "negative, because shrub cover decreases",
+              "correct": false
+            }
+          ],
+          "explain": "Warming → more shrubs → more soil carbon → less atmospheric $\\ce{CO2}$ → less warming: the loop opposes the first change, so it is negative. Calling it positive because things increase is the trap. Real tundra also has positive loops, such as darker shrubs absorbing more sunlight.",
+          "verify": {
+            "kind": "choice",
+            "truth": "negative, because it reduces the warming"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: does the biome fix a soil's value?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For the biome deciding: climate and vegetation → humus, leaching and weathering → nutrients, CEC and water holding → natural productivity. A lost A horizon takes centuries to rebuild."
+        },
+        {
+          "type": "text",
+          "text": "Against: lime, fertilizer, irrigation and drainage change pH, nutrients and water → yields can match fertile soils, at a cost in money, energy, nitrate leaching or cleared native vegetation."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on money for inputs and who pays, the time frame (inputs every season against centuries of soil formation), local climate, and enforcement of rules protecting native vegetation."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the choice. A [[technocentric|technocentric]] view trusts lime, fertilizer and new crop varieties to make almost any soil productive. An [[anthropocentric|anthropocentric]] view manages soils for people through planning, regulation and payments for soil conservation."
+        },
+        {
+          "type": "text",
+          "text": "An [[ecocentric|ecocentric]] view farms within each soil's natural limits, leaves native vegetation on poor soils and builds humus rather than buying inputs. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-biome-soil",
+          "question": "To what extent does the biome a soil formed under decide how productive it is as farmland? [9]",
+          "steps": [
+            "Plan. Definitions: biome; soil productivity. Claim: grassland chernozems are naturally fertile (Ukraine, Dokuchaev 1883; Corn Belt 6%). Counterclaim: lime and fertilizer made acid Cerrado oxisols productive (Embrapa, from 1973). Judgement: the biome sets the cost, not the limit; it depends on money for inputs and the time frame.",
+            "Claim (with example). A soil inherits its fertility from the biome it formed under. Under the steppe grasslands of Ukraine and Russia, dense grass roots die back each year and cold winters slow decay, building chernozems, deep black soils rich in humus and calcium, described by Dokuchaev in 1883. In the similar prairie soils of the US Corn Belt, a 2021 study estimated that A-horizon loss cuts crop yields by about 6%.",
+            "Counterclaim (with example). Inputs can override a poor start. The Cerrado savanna of central Brazil has deeply weathered oxisols: acidic, high in aluminium that harms roots, and low in phosphorus. Embrapa, Brazil's farm research agency founded in 1973, showed that lime and fertilizer could correct this, and the Cerrado became a main soybean region. Through an economic lens, poor soil became a cost to pay each season, not a ceiling on yield."
+          ],
+          "answer": "Conclusion (judgement). The biome decides a soil's natural productivity, but only partly its productivity as farmland. Chernozems need little help; oxisols need repeated lime and fertilizer, so the biome sets the cost, not the limit. It depends on whether farmers can afford the inputs over the long term, and who bears the cost of clearing native vegetation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only partly: biome sets natural productivity and the cost of inputs, not the limit; depends on whether farmers can afford inputs long term and who bears the cost of clearing",
+            "requires": [
+              "only partly",
+              "sets the cost",
+              "depends on",
+              [
+                "afford the inputs",
+                "long term"
+              ]
+            ],
+            "forbids": [
+              "the biome always decides"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and terminology, specific examples with dates and figures, an economic lens, balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-oxisol-counterclaim",
+          "prompt": "A company clears an invented area of lowland tropical rainforest to grow maize on its oxisol. Its manager judges: \"With enough lime and fertilizer, this soil will stay as productive as a grassland chernozem.\" Which statement is a counterclaim to this judgement?",
+          "hint": "A counterclaim gives a reason the judgement may fail. Test each statement against what the soil can hold.",
+          "options": [
+            {
+              "text": "heavy rain all year leaches added nutrients below the roots",
+              "correct": true
+            },
+            {
+              "text": "lime lowers the aluminium that harms crop roots",
+              "correct": false
+            },
+            {
+              "text": "the soil is several metres deep, giving roots room",
+              "correct": false
+            },
+            {
+              "text": "warmth all year allows two maize crops a year",
+              "correct": false
+            }
+          ],
+          "explain": "An oxisol has little humus and a low CEC, so with rain all year much of each fertilizer dose is leached before roots use it: the judgement may fail. Lime, soil depth and year-round warmth are all reasons the plan could work, so they support it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "heavy rain all year leaches added nutrients below the roots"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{water content (\\%)} = \\dfrac{\\text{fresh mass} - \\text{dry mass}}{\\text{fresh mass}} \\times 100; \\quad \\text{bulk density (g cm}^{-3}) = \\dfrac{\\text{dry mass (g)}}{\\text{core volume (cm}^{3})} \\quad (\\text{dry mass: after drying at 105 °C to constant mass})"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Horizons: O (litter and humus), A (topsoil: humus mixed with minerals; most roots, organisms and nutrient recycling), B (subsoil: mostly mineral, often gains material washed from above), C (weathered parent rock). Intensive farming can strip O and A, leaving only B and C."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Soil-forming factors: climate, organisms, relief (slope, aspect, drainage), parent material and time. Classic profiles: brown earth under temperate deciduous forest, podzol under boreal forest, oxisol under tropical rainforest, chernozem under temperate grassland."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Sand and silt are mostly quartz, with a low cation-exchange capacity (CEC). Clay and humus have a high CEC, so they hold calcium, magnesium and potassium ions against leaching."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Soils release carbon as $\\ce{CO2}$ where oxygen is present and as $\\ce{CH4}$ where waterlogged. Warming, ploughing and draining wetlands speed release; permafrost thaw is a positive feedback that could pass a tipping point."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: soil profile. Label the O, A (or Ea), B and C horizons with depths, and the transfers (eluviation, illuviation) and transformations (humification, weathering) between them."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming horizons by position. The top layer of a ploughed, eroded field may be the B horizon; identify a horizon by its colour, organic matter and texture.",
+    "Treating silt like clay because both are fine. Silt is mostly quartz with a low CEC; only clay and humus hold many nutrient ions.",
+    "Saying soil carbon always leaves as carbon dioxide. Waterlogged, anaerobic soils release methane, made by methanogenic microorganisms.",
+    "Weighing a dried sample only once. Dry it until two weighings match (constant mass), or water left in it makes the water content too low."
+  ],
+  "examTips": [
+    "\"Determine\" a texture class from the triangle: check the three percentages add to 100, follow each along its own gridlines, and name the class where they meet.",
+    "\"Explain\" an impact on soil: give the mechanism, not just the result. The May 2025 Paper 1 scheme refused a bare impact such as deforestation causing erosion; add how, such as fewer roots binding the soil.",
+    "Profile questions: use every horizon's thickness, colour and texture, not one layer, and name the biome the soil links to."
+  ],
+  "readingMinutes": 29
+}

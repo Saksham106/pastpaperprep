@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.3.2",
+  "slug": "carbon-in-rocks-fossil-fuels-and-methane",
+  "title": "Carbon in rocks and fossil fuels, and methane",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Most of Earth's carbon is locked in rock: limestone built from shells and skeletons, and [[fossil-fuel|fossil fuels]] made from partly decomposed plants and plankton. Both can hold carbon for hundreds of millions of years. Methane forms where dead matter breaks down without oxygen, as in rice paddies and cows' stomachs; it lasts only about 10 years in the air but traps far more heat than carbon dioxide while it does.",
+  "goals": [
+    {
+      "text": "Describe the carbon stores of the lithosphere and explain why carbon stays in them so long.",
+      "bullets": [
+        "2.3.12"
+      ]
+    },
+    {
+      "text": "Explain how corals and molluscs turn dissolved carbon into limestone, Earth's largest carbon store.",
+      "bullets": [
+        "2.3.13"
+      ]
+    },
+    {
+      "text": "Explain how coal, oil and natural gas formed in past eras, and why that makes them non-renewable.",
+      "bullets": [
+        "2.3.14"
+      ]
+    },
+    {
+      "text": "Explain where and why [[methanogenesis|methanogenesis]] happens, and read methane data from a rice paddy.",
+      "bullets": [
+        "2.3.15"
+      ]
+    },
+    {
+      "text": "Use methane's 10-year [[residence-time|residence time]] to judge methane cuts against carbon dioxide cuts.",
+      "bullets": [
+        "2.3.16"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "2.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "limestone carbon store",
+    "how fossil fuels formed",
+    "coal oil and natural gas formation",
+    "methanogenesis",
+    "methane residence time",
+    "lithosphere carbon"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-olive-store",
+      "prompt": "Carbon in the living trunks of an invented olive grove is in equilibrium, with 85 g of carbon per m² flowing in and out each year. Its residence time is 25 years. How much carbon do the trunks hold, in g per m²? Give your answer to the nearest whole number.",
+      "hint": "Rearrange the residence time formula to make the size of the store the subject.",
+      "answer": {
+        "value": 2125,
+        "tolerance": 0
+      },
+      "explain": "Store = residence time × flow $= 25 \\times 85 = 2125$ g per m². Dividing 85 by 25 gives 3.4, a rate, not a store. Revise it in {{lesson:2.3.1}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "25*85",
+        "dp": 0
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-woodland-transfer",
+      "prompt": "Which of these carbon flows in a woodland is a transfer?",
+      "hint": "A transfer changes where the carbon is, not what it is part of.",
+      "options": [
+        {
+          "text": "a stream washing leaves into a pond",
+          "correct": true
+        },
+        {
+          "text": "a fungus decomposing a fallen log",
+          "correct": false
+        },
+        {
+          "text": "an oak tree photosynthesising",
+          "correct": false
+        },
+        {
+          "text": "a fire burning dry bracken",
+          "correct": false
+        }
+      ],
+      "explain": "The stream moves the leaves, and the carbon compounds in them, to a new place without changing them, so it is a transfer. Decomposition, photosynthesis and burning all change the carbon's chemical form, so they are transformations. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a stream washing leaves into a pond"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "rock-stores",
+      "heading": "Carbon locked in rock",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Look closely at a block of limestone in a quarry or an old wall and you often see fossil shells set in the rock. Each shell is carbon that left the air millions of years ago."
+        },
+        {
+          "type": "text",
+          "text": "The lithosphere is Earth's rigid outer layer: the crust and the top of the mantle. It holds two great carbon stores. Fossil fuels (coal, oil and natural gas) hold organic carbon. Carbonate rocks such as limestone hold inorganic carbon, as calcium carbonate, $\\ce{CaCO3}$."
+        },
+        {
+          "type": "text",
+          "text": "Reef-building corals and molluscs such as clams and oysters take dissolved carbon from seawater and build hard parts of calcium carbonate. When they die, their shells and skeletons settle on the sea floor. Over millions of years the layers are buried, compacted and cemented into limestone."
+        },
+        {
+          "type": "text",
+          "text": "Not all limestone comes from fossilized animals. Tiny algae and other plankton add calcium carbonate plates, and some limestone forms when calcium carbonate comes out of solution in water with no organism involved. You don't need the details."
+        },
+        {
+          "type": "text",
+          "text": "Limestone is the largest carbon store in Earth's systems. Rocks hold about 65,500 billion tonnes of carbon, most of Earth's total: more than the oceans, atmosphere, soils, living things and fossil fuels put together."
+        },
+        {
+          "type": "text",
+          "text": "Left alone, the outflows from these rock stores are tiny. Carbon escapes naturally mainly when rock is weathered, or when carbonate dragged deep by moving plates is released by volcanoes. People add two faster outflows: heating limestone to make cement, and mining and burning fossil fuels. So the residence time of carbon in limestone, and in fossil fuels left underground, can be hundreds of millions of years."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-2-rock-carbon",
+          "alt": "Systems diagram of the carbon paths into and out of two lithosphere stores. Storages: atmosphere (CO₂) at the top; land plants, dead organic matter and fossil fuels down the left (organic stores); ocean (dissolved CO₂), shells and skeletons (CaCO₃) and limestone down the right (inorganic stores). Dashed transformations: photosynthesis from the atmosphere to land plants; fossilization from dead organic matter to fossil fuels; combustion from fossil fuels to the atmosphere; shell building from the ocean to shells and skeletons; volcanoes and cement making from limestone to the atmosphere. Solid transfers: death from land plants to dead organic matter; dissolving from the atmosphere into the ocean; sedimentation from shells and skeletons to limestone. A key explains the two arrow styles.",
+          "caption": "Green boxes hold organic carbon; blue boxes hold inorganic carbon. Shells and skeletons are made by living things, but their calcium carbonate is inorganic. Dashed arrows are transformations; solid arrows are transfers."
+        },
+        {
+          "type": "example",
+          "id": "ex-air-to-limestone",
+          "question": "Outline how carbon in the atmosphere can become part of a limestone rock. [3]",
+          "steps": [
+            "Three marks: follow the carbon store by store, from the air to the rock, one step per sentence."
+          ],
+          "answer": "Carbon dioxide from the atmosphere dissolves in seawater. Corals and molluscs use the dissolved carbon to build shells and skeletons of calcium carbonate. When they die, these hard parts settle on the sea floor, where they are buried under more sediment and compacted into limestone over millions of years.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CO2 dissolves; corals and molluscs build CaCO3 hard parts; die, settle, buried and compacted into limestone",
+            "requires": [
+              "dissolves",
+              "calcium carbonate",
+              "sea floor",
+              [
+                "compacted",
+                "compressed",
+                "buried"
+              ]
+            ],
+            "forbids": [
+              "shells are organic"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-figure-inorganic-to-organic",
+          "prompt": "Using the figure, which flow moves carbon from an inorganic store into an organic store?",
+          "hint": "Use the box colours: find an arrow that starts in a blue box and ends in a green one.",
+          "options": [
+            {
+              "text": "photosynthesis",
+              "correct": true
+            },
+            {
+              "text": "shell building",
+              "correct": false
+            },
+            {
+              "text": "fossilization",
+              "correct": false
+            },
+            {
+              "text": "combustion",
+              "correct": false
+            }
+          ],
+          "explain": "Photosynthesis turns atmospheric carbon dioxide into the carbon compounds of plants. Shell building is tempting because it ends inside living things, but the carbon stays inorganic calcium carbonate. Fossilization keeps carbon organic, and combustion runs the other way, organic to inorganic.",
+          "verify": {
+            "kind": "choice",
+            "truth": "photosynthesis"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-residence-four-stores",
+          "prompt": "An invented model has four carbon stores, each in equilibrium: $\\begin{array}{lcc} \\text{Store} & \\text{Carbon held (Gt C)} & \\text{Carbon leaving (Gt C per year)} \\\\ \\hline \\text{W} & 2000 & 0.01 \\\\ \\text{X} & 90000 & 100 \\\\ \\text{Y} & 40000 & 0.05 \\\\ \\text{Z} & 500 & 50 \\end{array}$ Which store has the longest residence time?",
+          "hint": "Residence time depends on both columns: work it out for each store.",
+          "options": [
+            {
+              "text": "store Y",
+              "correct": true
+            },
+            {
+              "text": "store X",
+              "correct": false
+            },
+            {
+              "text": "store W",
+              "correct": false
+            },
+            {
+              "text": "store Z",
+              "correct": false
+            }
+          ],
+          "explain": "Residence time is carbon held divided by carbon leaving: W 200,000 years, X 900 years, Y 800,000 years and Z 10 years. X is the biggest store but loses carbon fast. W has the smallest outflow but holds too little to beat Y. This is why rock stores, with tiny outflows, keep carbon so long.",
+          "verify": {
+            "kind": "choice",
+            "truth": "store Y"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fossil-fuels",
+      "heading": "How coal, oil and natural gas formed",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Split a lump of coal and you may find the print of a fern leaf. Much of the world's coal is the remains of swamp plants that grew around 300 million years ago."
+        },
+        {
+          "type": "text",
+          "text": "Coal. Swamp plants died and fell into waterlogged ground. The water kept oxygen out, so decomposers could only partially break them down, and peat built up. Buried under sediment, the peat was squeezed and heated over millions of years into coal."
+        },
+        {
+          "type": "text",
+          "text": "Oil and natural gas. Marine organisms, mostly plankton, sank to sea floors short of oxygen and were partially decomposed into an organic mud. Buried deeper and heated, it formed oil, and at higher temperatures natural gas. Both moved up into porous rocks such as sandstone and were trapped under rock they cannot pass through."
+        },
+        {
+          "type": "text",
+          "text": "Why particular eras? Formation needs high productivity, anaerobic conditions that stop decay, and fast burial, all at once. The Carboniferous period (about 359 to 299 million years ago), named after its coal, had vast swamp forests that met all three. Building significant stores took tens of millions of years."
+        },
+        {
+          "type": "text",
+          "text": "Those past ecosystems were carbon [[sink|sinks]]: they took in more carbon than they released, and the surplus was buried. Burning fossil fuels turns these stores into a [[source|source]], releasing in decades carbon that took millions of years to lock away."
+        },
+        {
+          "type": "example",
+          "id": "ex-fossil-fuels-form",
+          "question": "Explain how coal, oil and natural gas formed, and why they are described as non-renewable. [7]",
+          "steps": [
+            "Seven marks: one developed point per sentence. Cover coal, then oil and gas, then the time scale and what it means today."
+          ],
+          "answer": "Coal formed mainly in particular geological eras, such as the Carboniferous, when vast swamp forests grew in warm, wet lowlands. Dead plants fell into waterlogged, anaerobic ground, where decomposers could not break them down completely, so partially decomposed plant matter built up as peat. The peat was buried under layers of sediment, and heat and pressure over millions of years turned it into coal. Oil and natural gas formed from marine organisms, mainly plankton, that settled on sea floors low in oxygen and were only partially decomposed. Buried deeper, this organic mud was heated: moderate temperatures produced oil and higher temperatures natural gas. The oil and gas moved upwards into porous rocks such as sandstone, where an impermeable rock layer above trapped them. Significant stores took tens of millions of years to build up, but people extract and burn them within decades to centuries, so they cannot be replaced on a human timescale and are non-renewable.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "coal from partially decomposed swamp plants in anaerobic waterlogged ground, buried and heated; oil and gas from partially decomposed plankton, heated, trapped in porous rock; tens of millions of years to form, burned far faster, so non-renewable",
+            "requires": [
+              "anaerobic",
+              "partially decomposed",
+              "plankton",
+              "porous",
+              "tens of millions of years",
+              "non-renewable"
+            ],
+            "forbids": [
+              "dinosaurs"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-four-sites-oil",
+          "prompt": "Four invented sites where dead material is collecting today: $\\begin{array}{ll} \\text{Site} & \\text{What is collecting} \\\\ \\hline \\text{P} & \\text{tree trunks and ferns in a waterlogged swamp, buried fast under silt} \\\\ \\text{Q} & \\text{plankton remains on a sea floor with no oxygen, buried under mud} \\\\ \\text{R} & \\text{plankton remains on a sea floor in oxygen-rich water, buried slowly} \\\\ \\text{S} & \\text{mollusc shells piling up on a shallow, sunlit sea floor} \\end{array}$ If buried for millions of years, which site is most likely to become a store of oil?",
+          "hint": "For each site, ask what the material is and whether decomposers can finish breaking it down.",
+          "options": [
+            {
+              "text": "site Q",
+              "correct": true
+            },
+            {
+              "text": "site R",
+              "correct": false
+            },
+            {
+              "text": "site P",
+              "correct": false
+            },
+            {
+              "text": "site S",
+              "correct": false
+            }
+          ],
+          "explain": "Oil forms from partially decomposed marine organisms, which needs low oxygen: site Q. Site R has plankton too, but with oxygen the decomposers respire it away to carbon dioxide. Site P's land plants could become coal, and site S's shells limestone, which holds inorganic carbon.",
+          "verify": {
+            "kind": "choice",
+            "truth": "site Q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "methane",
+      "heading": "Methane: made without oxygen, gone in about 10 years",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Walk into a flooded rice paddy and bubbles rise from the mud around your feet. Some of that gas is methane, $\\ce{CH4}$."
+        },
+        {
+          "type": "definition",
+          "term": "methanogenesis",
+          "statement": "The production of methane from dead organic matter by methanogenic bacteria, which work only in anaerobic (oxygen-free) conditions.",
+          "plain": "Microbes that can't live with oxygen turning dead matter into methane."
+        },
+        {
+          "type": "text",
+          "text": "Methanogens are single-celled microbes. The guide calls them methanogenic bacteria; biologists now class them as archaea, a separate group of prokaryotes."
+        },
+        {
+          "type": "text",
+          "text": "Why no oxygen? Where oxygen is present, decomposers respire dead matter aerobically and release carbon dioxide. Once water or a closed gut keeps oxygen out, methanogens take over and release methane instead."
+        },
+        {
+          "type": "text",
+          "text": "Three settings. Swamps and other wetlands have waterlogged soil. Rice paddies are flooded for most of the growing season. Ruminants such as cattle, sheep and goats carry microbes in the rumen, the first chamber of the stomach, that break down grass without oxygen; the animal belches the methane out."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-2-paddy-methane",
+          "alt": "Line graph of methane released from a rice paddy over 100 days after planting, invented data. The x-axis is days after planting, 0 to 100; the y-axis is methane released in mg per square metre per day, 0 to 35. Shaded bands mark the field flooded from day 0 to 40, drained from day 40 to 55, and flooded again from day 55 to 100. Methane rises from 2 on day 0 to a peak of 30 on day 40, falls to 3 by day 55 while the field is drained, then rises again to 24 on day 90 and is 20 on day 100.",
+          "caption": "Methane released from one rice paddy over a growing season (invented data)."
+        },
+        {
+          "type": "example",
+          "id": "ex-paddy-methane-graph",
+          "question": "Using the figure, describe and explain the changes in methane release from day 0 to day 55. [4]",
+          "steps": [
+            "Describe each change with values and units first, then explain it through the oxygen in the soil.",
+            "The fall while drained: $\\dfrac{30 - 3}{30} \\times 100 = 90\\%$."
+          ],
+          "answer": "While the field was flooded, methane release rose from 2 to 30 mg m⁻² day⁻¹ over the first 40 days. Floodwater stops air reaching the soil, aerobic microbes use up the oxygen that is left, and in these anaerobic conditions methanogenic bacteria break down dead organic matter into methane. After draining, release fell to 3 mg m⁻² day⁻¹ by day 55, a fall of 90%. Air entered the soil pores, so decomposers respired the organic matter aerobically to carbon dioxide instead, and methanogenesis slowed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "rose 2 to 30 while flooded as soil became anaerobic and methanogens made methane; fell 90% to 3 when drained as oxygen let aerobic decomposition to CO2 take over",
+            "requires": [
+              "30",
+              "anaerobic",
+              "methanogenic bacteria",
+              "90%",
+              "aerobically"
+            ],
+            "forbids": [
+              "rice plants make methane"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-straw-plots",
+          "prompt": "Methane released over one growing season from three plots on an invented rice farm: $\\begin{array}{lllc} \\text{Plot} & \\text{Water} & \\text{Last year's rice straw} & \\text{Methane (g m}^{-2}\\text{)} \\\\ \\hline \\text{A} & \\text{flooded all season} & \\text{ploughed into the soil} & 38 \\\\ \\text{B} & \\text{flooded all season} & \\text{removed} & 17 \\\\ \\text{C} & \\text{drained mid-season} & \\text{ploughed into the soil} & 21 \\end{array}$ Which statement best explains why plot A released more methane than plot B?",
+          "hint": "Find the one condition that differs between plots A and B, then link it to the process that makes methane.",
+          "options": [
+            {
+              "text": "the ploughed-in straw gives methanogens more dead plant material to feed on",
+              "correct": true
+            },
+            {
+              "text": "plot A was flooded for longer, so its soil was more anaerobic",
+              "correct": false
+            },
+            {
+              "text": "rice plants grow bigger on straw and make methane in their leaves",
+              "correct": false
+            },
+            {
+              "text": "draining a field mid-season lets oxygen into the soil",
+              "correct": false
+            }
+          ],
+          "explain": "Plots A and B were both flooded all season, so their soils were equally anaerobic; only the straw differs. Methanogens break down dead organic matter, so more straw in waterlogged soil means more methane. Draining is true of plot C, but it explains A against C, not A against B. Rice plants don't make methane: microbes in the soil do.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the ploughed-in straw gives methanogens more dead plant material to feed on"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Once in the air, a methane molecule stays about 10 years on average: that is its residence time. It then reacts with other gases and is oxidized to carbon dioxide and water."
+        },
+        {
+          "type": "text",
+          "text": "Methane is a potent greenhouse gas. Over 100 years, a tonne of it causes 27 to 30 times as much warming as a tonne of $\\ce{CO2}$."
+        },
+        {
+          "type": "text",
+          "text": "Where the carbon came from matters. Methane leaking from a gas well carries carbon out of a fossil store, so the $\\ce{CO2}$ it becomes is an addition to the air. Methane belched by a cow carries carbon that grass took from the air this year, so its $\\ce{CO2}$ returns where it began. Both trap the same heat while they last."
+        },
+        {
+          "type": "check",
+          "id": "check-herd-methane-level",
+          "prompt": "A farm adds a herd of 500 cattle and keeps it the same size for 60 years, so it releases the same mass of methane every year. Which best describes the extra methane in the atmosphere from this herd?",
+          "hint": "Compare the yearly input with the yearly removal as the extra methane builds up.",
+          "options": [
+            {
+              "text": "it rises for a few decades, then levels off",
+              "correct": true
+            },
+            {
+              "text": "it rises steadily for the whole 60 years",
+              "correct": false
+            },
+            {
+              "text": "it stays at one level from the first year",
+              "correct": false
+            },
+            {
+              "text": "it rises for 10 years, then falls to zero",
+              "correct": false
+            }
+          ],
+          "explain": "Each year adds the same mass, but oxidation removes more as the extra methane grows, about a tenth of it per year. After a few decades removal matches input, and the store is in equilibrium. Rising steadily forgets oxidation; falling to zero treats 10 years as a fixed lifespan, though the herd keeps emitting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it rises for a few decades, then levels off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The question: is cutting methane a better way to slow global warming than cutting carbon dioxide?"
+        },
+        {
+          "type": "text",
+          "text": "For methane first. Methane is oxidized within about a decade, so cutting emissions lowers its atmospheric store, and the warming, within years. Many cuts are cheap: fixing leaks from gas wells and pipelines, capturing gas from landfill and manure, or draining rice paddies part-way through the season, as the graph above showed."
+        },
+        {
+          "type": "text",
+          "text": "Against relying on it. Much of each tonne of $\\ce{CO2}$ stays in the air for centuries, so it accumulates and keeps warming. Fossil methane also ends up as extra $\\ce{CO2}$. Methane from rice and livestock is tied to food for billions of people, so cuts there can cost farmers yield or income."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the time frame (decades or centuries), the source (fossil methane adds new carbon; methane from crops and livestock returns recent carbon), who pays (gas companies or small rice farmers), and enforcement (voluntary pledges or binding laws)."
+        },
+        {
+          "type": "text",
+          "text": "A technocentric view backs leak-detecting satellites, feed additives for cattle and gas capture. An anthropocentric view would manage the trade-off, for example by paying farmers to change water use. An ecocentric view would cut consumption, such as eating less beef, rather than engineer the problem away."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-methane-extent",
+          "question": "To what extent is cutting methane emissions a better way to slow global warming than cutting carbon dioxide emissions? [9]",
+          "steps": [
+            "Plan. Definitions: methane, a potent greenhouse gas with a residence time of about 10 years. Claim: methane cuts slow warming fastest (Global Methane Pledge, 2021). Counterclaim: carbon dioxide keeps accumulating for centuries (IPCC, 2021). Judgement: better for the next few decades, not overall, because it depends on the time frame.",
+            "Claim (with example). Methane causes 27 to 30 times as much warming per tonne as carbon dioxide over 100 years, yet it is oxidized within about a decade. So a cut lowers the warming within years. The Global Methane Pledge, launched at COP26 in 2021, aims to cut methane emissions by at least 30% from 2020 levels by 2030. Its backers say this could avoid at least 0.2 °C of warming by 2050.",
+            "Counterclaim (with example). Much of each tonne of carbon dioxide stays in the air for centuries, so it accumulates. The IPCC's 2021 assessment found warming rises almost in step with total carbon dioxide emitted, about 1.65 °C per 1,000 billion tonnes of carbon, however far methane falls. Through an economics and law lens, the Methane Pledge is voluntary and carries no penalties, so its cuts are not guaranteed."
+          ],
+          "answer": "Conclusion (judgement). Cutting methane is the better short-term lever, because its short residence time turns cuts into lower temperatures within decades. It is not a substitute: only carbon dioxide cuts stop long-term warming, and fossil methane itself becomes carbon dioxide. So it depends on the time frame, and on whether methane cuts come alongside carbon dioxide cuts or instead of them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "methane cuts better in the short term, not a substitute for CO2 cuts; depends on the time frame and whether cuts are added or substituted",
+            "requires": [
+              [
+                "short-term",
+                "short term"
+              ],
+              "residence time",
+              "depends on",
+              "time frame",
+              "not a substitute"
+            ],
+            "forbids": [
+              "methane stays in the air for centuries"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: precise terms (residence time, oxidized), a dated example on each side, balanced analysis with an HL lens, and a judgement with its condition."
+        },
+        {
+          "type": "check",
+          "id": "check-leak-counterclaim",
+          "prompt": "A gas company says: \"Fixing the leaks in our pipelines is the best first step to cut the warming our gas causes.\" Which statement is a counterclaim to this?",
+          "hint": "For each statement, ask whether it makes fixing leaks look more worthwhile or less.",
+          "options": [
+            {
+              "text": "over a century, customers burning the gas cause more warming than leaked methane",
+              "correct": true
+            },
+            {
+              "text": "a tonne of leaked methane traps far more heat than a tonne of CO₂",
+              "correct": false
+            },
+            {
+              "text": "leaked methane is oxidized within about ten years",
+              "correct": false
+            },
+            {
+              "text": "the leaked methane's carbon comes from a fossil store",
+              "correct": false
+            }
+          ],
+          "explain": "Carbon dioxide from burning the gas accumulates for centuries, so leaks may not be the biggest part of the company's warming: a reason against the claim. Methane's potency and fossil carbon make fixing leaks more worthwhile. Its short residence time does too: a cut lowers warming within years, and \"gone in ten years\" does not mean harmless.",
+          "verify": {
+            "kind": "choice",
+            "truth": "over a century, customers burning the gas cause more warming than leaked methane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Lithosphere carbon stores: limestone (calcium carbonate, $\\ce{CaCO3}$, inorganic; the largest carbon store on Earth) and fossil fuels (organic). Left unmined, carbon can stay in them for hundreds of millions of years.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Methane ($\\ce{CH4}$): residence time in the atmosphere about 10 years, then oxidized to $\\ce{CO2}$. Per tonne, a far more potent greenhouse gas than $\\ce{CO2}$ (27 to 30 times over 100 years).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Methanogenesis: methanogenic bacteria turn dead organic matter into methane, only in anaerobic conditions (swamps, flooded rice paddies, the stomachs of cattle and other ruminants). With oxygen, decomposers release $\\ce{CO2}$ instead.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Coal: partially decomposed land plants from waterlogged, anaerobic swamps. Oil and natural gas: partially decomposed marine organisms, trapped in porous rock. Significant stores formed in particular eras and took tens of millions of years to build up.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Diagram: rock carbon. Label stores (atmosphere, ocean, shells and skeletons, limestone; land plants, dead organic matter, fossil fuels). Transformations: photosynthesis, shell building, fossilization, combustion, volcanoes and cement making. Transfers: dissolving, death, sedimentation.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying fossil fuels formed from dinosaurs. Coal formed from land plants and oil and gas mostly from marine plankton; large animals add almost nothing.",
+    "Calling shells or coral skeletons organic carbon because living things made them. Calcium carbonate is inorganic carbon wherever it sits.",
+    "Writing that any decomposition makes methane. With oxygen present, decomposers release carbon dioxide; methane forms only where methanogens work without oxygen.",
+    "Saying methane does no lasting harm because it is gone in about 10 years. It is oxidized to carbon dioxide, and fossil methane leaves extra carbon dioxide that lasts far longer."
+  ],
+  "examTips": [
+    "Asked to identify an inorganic carbon store, name limestone, the atmosphere or the ocean. The May 2024 mark scheme also accepted fossil fuels, but the 2026 guide counts them as organic, so avoid that answer.",
+    "\"Explain\" methane production with four linked parts: anaerobic conditions, methanogenic bacteria, dead organic matter and a named setting. The May 2026 scheme credited ruminants and rice paddies as methane sources.",
+    "Give residence times with a size and a unit: about 10 years for methane, hundreds of millions of years for limestone and unburned fossil fuels.",
+    "In a 9-mark \"To what extent\" answer on carbon, HL markbands reward lens content: compare a voluntary pledge with a binding law, and say what the judgement depends on."
+  ],
+  "readingMinutes": 25
+}

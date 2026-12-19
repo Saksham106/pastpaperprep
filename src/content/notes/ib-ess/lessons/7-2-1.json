@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "7.2.1",
+  "slug": "energy-sources-and-energy-choices",
+  "title": "Energy sources and energy choices",
+  "level": "SL",
+  "topic": 7,
+  "summary": "Energy comes from [[renewable-energy|renewable]] and non-renewable sources, and much of it becomes electricity. Demand keeps rising, [[fossil-fuel|fossil fuels]] still supply most of it, and every source has an environmental cost. Countries choose different mixes, use [[energy-storage|energy storage]] for intermittent supply, and cut demand by [[energy-conservation|conservation]] and [[energy-efficiency|efficiency]].",
+  "goals": [
+    {
+      "text": "Sort energy sources into renewable and non-renewable, and trace how they become electricity.",
+      "bullets": [
+        "7.2.1"
+      ]
+    },
+    {
+      "text": "Describe and explain changes in energy use, and why fossil fuels still supply most energy.",
+      "bullets": [
+        "7.2.2"
+      ]
+    },
+    {
+      "text": "Compare the environmental costs of fossil fuels, nuclear, solar, tidal power and [[rare-earth-elements|rare earth elements]].",
+      "bullets": [
+        "7.2.3"
+      ]
+    },
+    {
+      "text": "Explain why two named countries, Iceland and Poland, made very different energy choices.",
+      "bullets": [
+        "7.2.4"
+      ]
+    },
+    {
+      "text": "Explain why wind and solar need storage, using pumped hydroelectric storage as the example.",
+      "bullets": [
+        "7.2.5"
+      ]
+    },
+    {
+      "text": "Judge how effective conservation and efficiency are at cutting demand and imports.",
+      "bullets": [
+        "7.2.6"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3.2",
+    "2.2.1",
+    "2.3.1",
+    "7.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "renewable vs non-renewable energy sources",
+    "why countries choose different energy mixes",
+    "pumped hydro and battery energy storage",
+    "energy conservation vs energy efficiency",
+    "sustainability of energy sources",
+    "intermittent renewables and peak shaving"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-town-electricity",
+      "prompt": "An invented town used 250 GWh of electricity in 2015 and 215 GWh in 2025. What was the percentage change? Give your answer to 1 decimal place, with a minus sign for a decrease.",
+      "hint": "Divide the change by the starting value.",
+      "answer": {
+        "value": -14,
+        "tolerance": 0
+      },
+      "explain": "(215 − 250) ÷ 250 × 100 = −14.0%. Dividing by 215 instead gives −16.3%. Revise it in {{lesson:1.3.2}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "(215-250)/250*100",
+        "dp": 1,
+        "signed": true
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-power-station-heat",
+      "prompt": "In an invented gas power station, 40% of the fuel's chemical energy leaves as electricity. What happens to most of the rest?",
+      "hint": "Think about what every energy transformation does to some of the energy.",
+      "options": [
+        {
+          "text": "it is lost as heat to the surroundings",
+          "correct": true
+        },
+        {
+          "text": "it is destroyed when the gas burns",
+          "correct": false
+        },
+        {
+          "text": "it stays stored in the waste gases as fuel",
+          "correct": false
+        },
+        {
+          "text": "it is recycled back into the gas supply",
+          "correct": false
+        }
+      ],
+      "explain": "Each transformation loses some energy as heat, which warms the air and cooling water. Energy is never destroyed or recycled. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it is lost as heat to the surroundings"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sources-demand",
+      "heading": "Energy sources and rising demand",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An invented city's offshore wind farm, coal power station and rooftop solar panels all feed one grid."
+        },
+        {
+          "type": "definition",
+          "term": "renewable energy",
+          "statement": "Energy from sources that are replenished naturally, so using them at a sustainable rate does not use them up: wind, solar, tidal, hydropower, geothermal and wood. Wood counts as renewable only while it is harvested no faster than it regrows.",
+          "plain": "Energy that won't run out if it is used sensibly."
+        },
+        {
+          "type": "text",
+          "text": "Non-renewable sources are fossil fuels (coal, oil, natural gas) and nuclear fuel (uranium): finite stocks that form far more slowly than we use them, or not at all. Nuclear is low-carbon but still non-renewable."
+        },
+        {
+          "type": "text",
+          "text": "Much of this energy is turned into electricity. In a power station, chemical or nuclear energy → heat → steam spins a turbine → generator → electricity. Wind, tides and falling water spin turbines directly. Every step loses some energy as heat ([[second-law-of-thermodynamics|second law of thermodynamics]])."
+        },
+        {
+          "type": "check",
+          "id": "check-brannock-mix",
+          "prompt": "Electricity generated in Brannock, an invented country, in one year: $\\begin{array}{lc} \\text{Source} & \\text{TWh} \\\\ \\hline \\text{coal} & 15 \\\\ \\text{peat} & 4 \\\\ \\text{natural gas} & 9 \\\\ \\text{nuclear} & 13 \\\\ \\text{hydropower} & 11 \\\\ \\text{wind} & 6 \\\\ \\text{geothermal} & 2 \\end{array}$ What percentage of Brannock's electricity came from renewable sources? Give your answer to 1 decimal place.",
+          "hint": "Sort each source as renewable or non-renewable first, then divide the renewable total by the total generated.",
+          "answer": {
+            "value": 31.7,
+            "tolerance": 0
+          },
+          "explain": "Renewable: hydropower, wind and geothermal = 11 + 6 + 2 = 19 TWh of 60 TWh, so 19 ÷ 60 × 100 = 31.7%. Counting nuclear as renewable because it is low-carbon gives 53.3%; counting peat gives 38.3%; dividing by the non-renewable total (41 TWh) instead of the whole gives 46.3%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(11+6+2)/(15+4+9+13+11+6+2)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Global energy use keeps rising for two reasons: more people, and more use per person as incomes rise and people buy cars, fridges and air conditioners."
+        },
+        {
+          "type": "text",
+          "text": "Total energy use = population × energy use per person. So total use can rise even where the population is steady."
+        },
+        {
+          "type": "text",
+          "text": "Fossil fuels still supplied about four-fifths of the world's primary energy in 2023, though renewables are growing fastest. Dependence will likely last, because three heavy industries use fossil fuels for more than electricity."
+        },
+        {
+          "type": "text",
+          "text": "Steel: blast furnaces use coke, made from coal, to strip oxygen from iron ore. Concrete: cement kilns burn fossil fuels to reach about 1450 °C. Fertiliser: the Haber process takes its hydrogen from natural gas."
+        },
+        {
+          "type": "text",
+          "text": "Meeting growing demand means changing how energy is produced and cutting how much is used."
+        },
+        {
+          "type": "example",
+          "id": "ex-kestova-energy-use",
+          "question": "Data for Kestova, an invented country: $\\begin{array}{lccc} & 2000 & 2012 & 2024 \\\\ \\hline \\text{Population (millions)} & 40 & 46 & 50 \\\\ \\text{Energy use per person (GJ per year)} & 30 & 42 & 54 \\\\ \\text{Total energy use (PJ per year)} & 1200 & 1932 & 2700 \\\\ \\text{Energy from fossil fuels (\\%)} & 92 & 88 & 79 \\end{array}$ Describe how Kestova's energy use changed from 2000 to 2024, and suggest two reasons for the change. [4]",
+          "steps": [
+            "Total use rose from 1200 to 2700 PJ per year: (2700 − 1200) ÷ 1200 × 100 = 125%.",
+            "Drivers. Population rose 25% (40 to 50 million), but use per person rose 80% (30 to 54 GJ), so use per person drove more of the growth.",
+            "Fossil fuels. Their share fell from 92% to 79%, yet fossil energy rose from 0.92 × 1200 = 1104 PJ to 0.79 × 2700 = 2133 PJ: a falling share hid rising use.",
+            "Reasons. Rising incomes bring more cars, appliances and air conditioning. The fossil share fell as renewables got cheaper and climate targets pushed new wind and solar."
+          ],
+          "answer": "Total energy use rose 125%, from 1200 to 2700 PJ per year, driven more by use per person (up 80%) than by population (up 25%). The fossil fuel share fell from 92% to 79%, yet fossil energy still rose. Reasons: rising incomes; cheaper renewables and climate targets.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "total up 125% (1200 to 2700 PJ), per person up 80% vs population up 25%, fossil share 92% to 79% but amount rose; reasons rising incomes, cheaper renewables/targets",
+            "requires": [
+              "125%",
+              "2700",
+              "80%",
+              "25%",
+              "92% to 79%",
+              "rising incomes"
+            ],
+            "forbids": [
+              "fossil fuel use fell",
+              "fossil energy fell"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-per-person-reverse",
+          "prompt": "Between 2005 and 2025, an invented country's total energy use rose by 62% and its population rose by 35%. By what percentage did its energy use per person change? Give your answer to 1 decimal place.",
+          "hint": "Write each change as a growth factor, then use total = population × use per person.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "Use per person = total ÷ population, so its growth factor is 1.62 ÷ 1.35 = 1.20, a rise of 20.0%. Subtracting the percentages (62 − 35 = 27.0%) is the usual slip.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1.62/1.35-1)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sustainability",
+      "heading": "How sustainable is each source?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every source has an environmental cost. Judge each over its whole life: extraction, processing, building devices, running them, then recycling and restoring the land."
+        },
+        {
+          "type": "text",
+          "text": "Fossil fuels. Mining and drilling destroy habitats and risk oil spills. Refining crude oil releases sulfur dioxide. Liquefying natural gas means cooling it to about −162 °C, which uses much energy. Finite and high-carbon, they are the least sustainable."
+        },
+        {
+          "type": "text",
+          "text": "Nuclear. Reactors release little carbon dioxide, but uranium mining leaves radioactive waste rock, and spent fuel stays dangerous for thousands of years."
+        },
+        {
+          "type": "text",
+          "text": "Solar. Sunlight never runs out and panels release nothing while running. But purifying silicon needs very high temperatures, and old panels' glass, metals and silicon are hard to separate for recycling."
+        },
+        {
+          "type": "text",
+          "text": "Wind. Turbines are low-carbon, but their huge blades are hard to transport, and their glass-fibre composites are hard to recycle, so many old blades go to landfill."
+        },
+        {
+          "type": "definition",
+          "term": "rare earth elements",
+          "statement": "A group of 17 metallic elements (the lanthanides plus scandium and yttrium), such as neodymium and dysprosium, used in strong permanent magnets for many wind turbine generators and electric vehicle motors. They are a [[non-renewable-resource|non-renewable resource]], mined and processed in few countries, and processing them releases toxic and often radioactive waste.",
+          "plain": "The metals hidden in the magnets of green technology."
+        },
+        {
+          "type": "text",
+          "text": "Rare earths are not an energy source, but many renewable devices need them. Separating them uses much acid, and the waste can pollute soil and water. Most processing is in China, so supply depends on one country."
+        },
+        {
+          "type": "text",
+          "text": "Restoration costs too: replanting old mines, dismantling nuclear stations and removing turbine foundations from the seabed."
+        },
+        {
+          "type": "example",
+          "id": "ex-rance-tidal",
+          "question": "Outline two advantages and two disadvantages of generating electricity with a named tidal barrage. [4]",
+          "steps": [
+            "Name it. The Rance tidal power station, a barrage across the Rance estuary in Brittany, France, has generated electricity since 1966 (240 MW).",
+            "Advantage 1. Tides are driven by the Moon and Sun, so output is predictable years ahead, unlike wind.",
+            "Advantage 2. It burns no fuel, so running it releases no carbon dioxide and needs no imported fuel.",
+            "Disadvantage 1. The barrage changes the estuary: silting has built up behind it, and sand-eels and plaice have disappeared.",
+            "Disadvantage 2. Output follows tides, not demand, and building a barrage is costly and suits only a few estuaries with a large tidal range."
+          ],
+          "answer": "Advantages: predictable output, as tides are driven by the Moon and Sun; it burns no fuel, so releases no carbon dioxide while running. Disadvantages: silting and habitat loss in the estuary (sand-eels and plaice at La Rance); output follows tides, not demand, and building costs are high.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: predictable (Moon and Sun), no fuel/no CO2 when running; disadvantages: silting/habitat change (La Rance), output follows tides not demand, high cost",
+            "requires": [
+              "predictable",
+              "Moon",
+              "burns no fuel",
+              "silting",
+              "follows tides",
+              "costs"
+            ],
+            "forbids": [
+              "tides are intermittent"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lifecycle-table",
+          "prompt": "Median greenhouse gases released over the whole life of each source, per unit of electricity (IPCC, 2014): $\\begin{array}{lc} \\text{Source} & \\text{g CO}_2\\text{e per kWh} \\\\ \\hline \\text{coal} & 820 \\\\ \\text{natural gas} & 490 \\\\ \\text{solar (large-scale)} & 48 \\\\ \\text{hydropower} & 24 \\\\ \\text{nuclear} & 12 \\\\ \\text{onshore wind} & 11 \\end{array}$ Which conclusion do these data support?",
+          "hint": "Test each statement against the numbers in the table.",
+          "options": [
+            {
+              "text": "renewable devices still release some greenhouse gases over their life",
+              "correct": true
+            },
+            {
+              "text": "nuclear releases more greenhouse gases than solar panels",
+              "correct": false
+            },
+            {
+              "text": "switching from coal to gas would end power station emissions",
+              "correct": false
+            },
+            {
+              "text": "every renewable source releases less than nuclear",
+              "correct": false
+            }
+          ],
+          "explain": "Solar, hydropower and wind are all above zero, mostly from making the devices. Nuclear (12) is below solar (48) and hydropower (24); gas still releases 490, about 60% of coal's 820.",
+          "verify": {
+            "kind": "choice",
+            "truth": "renewable devices still release some greenhouse gases over their life"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "HL adds energy security, fossil fuel depletion, nuclear power's risks and waste, and battery minerals.",
+          "lesson": "7.2.2"
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "heading": "Why countries choose different energy mixes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A country's energy mix is the share of each source in its supply. Several factors shape it."
+        },
+        {
+          "type": "text",
+          "text": "Availability: coal seams, fast rivers, strong winds, sunshine or volcanic heat. Economic cost: wind and solar cost a lot to build but need no fuel; fossil fuel plants must keep buying fuel."
+        },
+        {
+          "type": "text",
+          "text": "Energy security: reliable, affordable supply that doesn't depend on one supplier abroad. Pollution and [[sustainability|sustainability]]: air quality and climate targets. Energy efficiency: old coal plants waste most of their fuel's energy as heat."
+        },
+        {
+          "type": "text",
+          "text": "Politics matters too: after the Fukushima accident in 2011, Germany phased out nuclear power, closing its last reactors on 15 April 2023."
+        },
+        {
+          "type": "text",
+          "text": "Iceland lies on a volcanic hotspot with heavy rain and glaciers. It makes almost all its electricity from hydropower (about seven-tenths) and geothermal power (about three-tenths); {{lesson:7.1.1}} shows why it heats homes the same way."
+        },
+        {
+          "type": "text",
+          "text": "Poland has large coal and lignite deposits and a long mining tradition. Coal still made about half its electricity in 2025 (51%), down from about nine-tenths twenty years earlier. EU carbon prices and smog push it towards wind, solar and a planned nuclear plant."
+        },
+        {
+          "type": "example",
+          "id": "ex-iceland-poland",
+          "question": "Explain how the availability of resources and energy security lead Iceland and Poland to different electricity choices. [4]",
+          "steps": [
+            "Availability, Iceland. Volcanic heat and glacial rivers make geothermal power and hydropower cheap there.",
+            "Availability, Poland. Large coal and lignite deposits made coal the cheapest local source.",
+            "Security, Iceland. Using its own heat and water, it imports no fuel for electricity, so foreign price shocks can't reach its power.",
+            "Security, Poland. Burning its own coal helps limit imports of gas, a worry since Russia cut supplies in 2022, so energy security slows its move away from coal."
+          ],
+          "answer": "Iceland uses its own geothermal power and hydropower, so its electricity is almost all renewable and imports no fuel. Poland uses its own coal, which still makes about half its electricity, because it is available at home and helps limit imports of gas; energy security slows Poland's move away from coal.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Iceland: geothermal and hydropower available, no imported fuel; Poland: own coal (about half), limits gas imports, energy security slows change",
+            "requires": [
+              "geothermal",
+              "hydropower",
+              "coal",
+              "imports no fuel",
+              "limit imports",
+              "energy security"
+            ],
+            "forbids": [
+              "Iceland imports"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-durnia-choice",
+          "prompt": "Durnia, an invented landlocked country, imports 90% of its gas from one neighbour. It has lignite (brown coal) and fast mountain rivers, but little sunshine. After the neighbour cut gas supplies one winter, Durnia chose to build hydropower dams and keep its lignite power stations open for 15 more years. Which factor best explains the whole decision?",
+          "hint": "Ask which factor both parts of the plan serve.",
+          "options": [
+            {
+              "text": "energy security",
+              "correct": true
+            },
+            {
+              "text": "cutting air pollution",
+              "correct": false
+            },
+            {
+              "text": "cutting carbon emissions",
+              "correct": false
+            },
+            {
+              "text": "higher energy efficiency",
+              "correct": false
+            }
+          ],
+          "explain": "Both parts replace imported gas with home resources: energy security. Keeping old lignite plants open adds pollution and carbon dioxide and wastes fuel energy, so the other factors can't explain it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "energy security"
+          }
+        }
+      ]
+    },
+    {
+      "id": "storage-saving",
+      "heading": "Storage, conservation and efficiency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Wind and solar output rises and falls with weather and time of day: it is intermittent. Demand often peaks in the evening, after solar output has gone."
+        },
+        {
+          "type": "definition",
+          "term": "energy storage",
+          "statement": "Systems that store surplus energy when supply is greater than demand and release it when demand is greater, so intermittent renewable supply can meet demand. Examples are batteries, pumped hydroelectric storage, fuel cells and thermal storage.",
+          "plain": "A savings account for electricity."
+        },
+        {
+          "type": "figure",
+          "id": "7-2-1-daily-supply-demand",
+          "alt": "Line graph for one invented day on the island of Pellan. Time of day in hours from 0 to 24 on the horizontal axis, with tick marks every 2 hours; power in megawatts on the vertical axis from 200 to 700, with gridlines every 50 MW. The demand line starts at 300 at hour 0, dips to 260 at hour 4, rises to 420 at hour 8, 450 at hour 12 and 480 at hour 16, peaks at 620 at hour 20 and falls to 330 at hour 24. The dashed renewable supply line, wind plus solar, is 240 to 270 from hour 0 to hour 6, rises to 380 at hour 8, 520 at hour 10 and a peak of 640 at hour 12, then falls to 600 at hour 14, 470 at hour 16, 300 at hour 18 and 230 at hour 20, and is 250 at hour 24. Supply is above demand from just before hour 9 to just before hour 16 (a surplus) and below demand for the rest of the day, with the largest shortfall at the evening demand peak at hour 20.",
+          "caption": "Demand and wind-plus-solar supply on Pellan, an invented island, over one day (invented data)."
+        },
+        {
+          "type": "text",
+          "text": "Peak-shaving levels out peaks in demand. Energy stored during the surplus covers the evening peak, so fewer fossil fuel plants run just for those hours."
+        },
+        {
+          "type": "text",
+          "text": "Batteries respond in under a second but hold only a few hours' supply. Fuel cells turn hydrogen, made with surplus electricity, back into electricity. Thermal storage keeps heat, in molten salt or hot-water tanks."
+        },
+        {
+          "type": "text",
+          "text": "Pumped hydroelectric storage (PHS) pumps water up to a high reservoir when electricity is spare, and lets it flow back through turbines at the peak. Dinorwig in Wales, opened in 1984, pumps water from Llyn Peris up to Marchlyn Mawr."
+        },
+        {
+          "type": "example",
+          "id": "ex-storage-phs",
+          "question": "Explain why electricity grids that rely on wind and solar power need energy storage, and how pumped hydroelectric storage helps supply meet demand. [7]",
+          "steps": [
+            "Wind and solar output is intermittent: it depends on wind speed, cloud and daylight, which nobody controls.",
+            "Demand follows people's routines, so the peaks differ: solar peaks at midday, demand often in the evening.",
+            "Supply must match use at every moment, so without storage the midday surplus is wasted and fossil fuel plants fill the evening gap.",
+            "Pumped hydroelectric storage uses surplus electricity to pump water from a lower to an upper reservoir, storing it as gravitational potential energy.",
+            "At peak demand, water flows down through turbines that drive generators, turning it back into electricity within minutes.",
+            "This peak-shaving takes the peaks off other plants, so a grid can use more renewables and fewer fossil fuel plants.",
+            "Some energy is lost as heat in the pumps and turbines on each cycle, and a site needs two reservoirs at different heights, so PHS suits only hilly areas."
+          ],
+          "answer": "Wind and solar are intermittent and peak at different times from demand, so storage keeps surplus electricity until needed. PHS pumps water uphill with the surplus, storing gravitational potential energy, and releases it through turbines at peak demand. Some energy is lost as heat, and sites need two reservoirs at different heights.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "intermittent supply peaks at different times from demand; PHS pumps water up with surplus (gravitational potential energy), releases through turbines at peak; heat losses, needs hilly site",
+            "requires": [
+              "intermittent",
+              "surplus",
+              "gravitational potential energy",
+              "turbines",
+              "peak demand",
+              "lost as heat"
+            ],
+            "forbids": [
+              "creates energy",
+              "produces energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pellan-surplus",
+          "prompt": "Using the figure, estimate the largest surplus of wind-plus-solar supply over demand during the day on Pellan, in MW, to the nearest 10 MW.",
+          "hint": "Find the time when the supply line is furthest above the demand line, then read both lines at that time.",
+          "answer": {
+            "value": 190,
+            "tolerance": 20
+          },
+          "explain": "At hour 12, supply is about 640 MW and demand about 450 MW: 640 − 450 = 190 MW. Answers within 20 MW (under half a gridline) are accepted. The evening gap, 620 − 230 = 390 MW, is a shortfall, not a surplus.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "640-450",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 20
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phs-transfer",
+          "prompt": "In an invented pumped storage scheme, which of these energy changes is a transfer rather than a transformation?",
+          "hint": "A transfer changes where energy is; a transformation changes its form.",
+          "options": [
+            {
+              "text": "electricity carried along power lines to a city",
+              "correct": true
+            },
+            {
+              "text": "a pump motor using electricity to lift water",
+              "correct": false
+            },
+            {
+              "text": "water speeding up as it falls down a shaft",
+              "correct": false
+            },
+            {
+              "text": "a generator turning a shaft's motion into electricity",
+              "correct": false
+            }
+          ],
+          "explain": "Along power lines, energy moves but stays electrical: a transfer. The pump (electrical to potential), falling water (potential to kinetic) and the generator (kinetic to electrical) all change the form: transformations.",
+          "verify": {
+            "kind": "choice",
+            "truth": "electricity carried along power lines to a city"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Storage moves supply in time. Cutting demand also helps, and it means importing less fuel, so energy security improves."
+        },
+        {
+          "type": "definition",
+          "term": "energy conservation",
+          "statement": "Reducing energy use by changing behaviour, such as switching off lights, turning heating or air conditioning down, and travelling less by fuel-driven vehicles.",
+          "plain": "Choosing to use less."
+        },
+        {
+          "type": "definition",
+          "term": "energy efficiency",
+          "statement": "Getting the same useful output (light, warmth, transport) from less energy input, through better technology or design: LED lighting, insulated homes, buildings designed to stay cool, ships with sails, and goods designed for recycling (a circular economy).",
+          "plain": "The same result from less energy."
+        },
+        {
+          "type": "text",
+          "text": "Japan's Cool Biz campaign (from 2005) is conservation: offices set air conditioning to 28 °C, and staff drop jackets and ties to stay comfortable."
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: can saving energy cut imports?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For efficiency: technology locks in savings → no daily effort → less fuel to import for as long as the device lasts."
+        },
+        {
+          "type": "text",
+          "text": "For conservation: free and immediate → helps most in a sudden supply crisis → imports fall within weeks."
+        },
+        {
+          "type": "text",
+          "text": "Against: efficiency needs money up front and years to replace old stock, and the rebound effect (cheaper running tempts people to use more) shrinks it. Conservation fades without prices, feedback or rules. And saving cuts imports only by what is saved: a country with little fuel of its own still imports the rest."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on the time frame, whether prices or rules hold behaviour in place and limit rebound, and whether the country has domestic sources for the energy it still uses."
+        },
+        {
+          "type": "text",
+          "text": "A more [[technocentric|technocentric]] view favours efficiency, smart grids and storage. A more [[ecocentric|ecocentric]] view stresses using less and simpler lifestyles. A more [[anthropocentric|anthropocentric]] view seeks a policy mix: efficiency standards, campaigns, fair prices. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-saving-imports",
+          "question": "To what extent can energy conservation and energy efficiency make a country less dependent on imported energy? [9]",
+          "steps": [
+            "Plan. Definitions: energy conservation (using less by changing behaviour); energy efficiency (same output, less energy, through technology). Claim: cutting demand cuts imports (EU gas cut, 2022–23; EU bulb phase-out). Counterclaim: rebound can eat efficiency gains (Jevons, 1865). Judgement: to a large extent, depending on rebound and domestic sources.",
+            "Claim (with example). Energy a country saves is energy it need not buy abroad. After Russia cut gas supplies in 2022, EU countries agreed a voluntary 15% cut in gas demand from August 2022 to March 2023 and beat it, helped by lower thermostats, high prices and a mild winter. Efficiency locks savings in: LED lamps, which replaced incandescent bulbs after the EU phase-out of 2009–2012, use at least 75% less electricity.",
+            "Counterclaim (with example). Efficiency makes energy cheaper to use, so people may use more: the rebound effect. In 1865 the economist William Stanley Jevons observed that Britain's coal use had soared after James Watt's more efficient steam engine made coal power cheaper. And saving cuts imports only by what is saved: a country with little fuel of its own still imports the rest."
+          ],
+          "answer": "Conclusion (judgement). Conservation and efficiency make a country less dependent on imported energy to a large extent, and they are the fastest, cheapest route in a supply crisis. But rebound can erode efficiency gains, and saving never ends imports alone. So it depends on prices or rules limiting the rebound effect, and on domestic sources for the energy still needed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: to a large extent (fast in a crisis, lasting through efficiency); depends on limiting the rebound effect and on domestic sources for the rest",
+            "requires": [
+              "Conclusion (judgement)",
+              "large extent",
+              "rebound effect",
+              "domestic sources"
+            ],
+            "forbids": [
+              "efficiency is behaviour",
+              "conservation is technology",
+              "saving ends all imports"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "This answer meets the markband descriptors: defined terms, specific dated examples, a balanced claim and counterclaim, and a conclusion saying what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-insulation-claim",
+          "prompt": "Claim: \"Insulating homes always saves more energy than behaviour campaigns.\" In an invented town, two similar groups of 500 homes were compared; after insulation, Group A's homes were kept warmer than before. $\\begin{array}{lcc} \\text{Heating energy compared with before} & \\text{Year 1} & \\text{Year 3} \\\\ \\hline \\text{Group A: walls and roofs insulated} & -15\\% & -6\\% \\\\ \\text{Group B: smart meters and a campaign} & -10\\% & -11\\% \\end{array}$ Which conclusion do the data best support?",
+          "hint": "Compare the two groups in each year, then test each statement against the numbers.",
+          "options": [
+            {
+              "text": "behaviour change gave the larger saving by year 3",
+              "correct": true
+            },
+            {
+              "text": "insulation gave the larger saving in both years",
+              "correct": false
+            },
+            {
+              "text": "the campaign's saving faded, as behaviour savings usually do",
+              "correct": false
+            },
+            {
+              "text": "insulation failed, because Group A now uses more energy than before",
+              "correct": false
+            }
+          ],
+          "explain": "By year 3, Group B saved 11% and Group A only 6%, so the claim fails here. Warmer homes (rebound) ate most of A's saving, while smart meters kept B's saving going (10% to 11%). A still used 6% less than before, so insulation saved less but didn't fail.",
+          "verify": {
+            "kind": "choice",
+            "truth": "behaviour change gave the larger saving by year 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Renewable: wind, solar, tidal, hydropower, geothermal, and wood if harvested no faster than it regrows. Non-renewable: fossil fuels and nuclear (low-carbon but finite). Much of the energy from both becomes electricity."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Total energy use = population × energy use per person. Growth factors divide: per-person factor = total factor ÷ population factor."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Every source has a life-cycle cost: extraction, processing, building devices, running, recycling and restoring land. Rare earth elements (magnets in many wind turbines and electric vehicles) come from few countries and leave toxic waste."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Energy choices depend on availability, cost, energy security, pollution, efficiency and politics: Iceland (hydropower and geothermal, almost all its electricity) vs Poland (coal, about half in 2025)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Intermittent wind and solar need energy storage (batteries, pumped hydroelectric storage, fuel cells, thermal storage): store the surplus, release it at peak demand (peak-shaving). Storage returns less energy than it takes in."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Energy conservation: using less by changing behaviour. Energy efficiency: the same output from less energy, through technology. Both cut demand, and so can cut imports; the rebound effect can shrink efficiency savings."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling nuclear renewable because it is low-carbon. Uranium is a finite stock, so nuclear is non-renewable.",
+    "Explaining a rise in wind power with \"wind is renewable\" or \"it is greener\". That describes the source, not a cause; the May 2022 Paper 1 scheme refused it. Give a cause: cheaper technology, a target, subsidies or changing values.",
+    "Calling solar or wind \"cheap\" without saying which cost: building them is expensive; running them is cheap, with no fuel.",
+    "Writing that storage produces energy. Storage only shifts energy in time, and it returns less than it took in because some is lost as heat."
+  ],
+  "examTips": [
+    "\"Outline two advantages and two disadvantages\" of a named source: name the source and place, then give each point with its effect (\"predictable, because tides follow the Moon\"), one mark each.",
+    "Conservation or efficiency? May 2026 schemes accepted insulating buildings as conservation (Paper 2 TZ3) and under both headings (Paper 1 TZ3). Say what the measure does (\"insulation cuts heat loss, so less heating is needed\").",
+    "\"Describe\" a trend in energy data: direction, start and end values with years and units, and any change in trend. A May 2026 Paper 2 scheme gave no mark without the date range."
+  ],
+  "readingMinutes": 29
+}
