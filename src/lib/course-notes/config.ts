@@ -41,6 +41,13 @@ export type GateLint = "readingMinutes" | "duplicateCheatSheetFlags" | "numberSe
 /** A calculator model the course's calculator blocks give keystrokes for. */
 export type CalculatorModel = { id: string; name: string };
 
+/**
+ * Optional course-home grouping for option courses (IB History: Paper 1 subjects, Paper 2 topics, Paper 3 regions).
+ * A topic names its group with `group`; a group with `regions` splits its topics by region (topic `group` = a region id).
+ * `pick` is how many units a student studies; `level` hides the group in the base view. Courses without groups keep the flat list.
+ */
+export type CourseGroup = { id: string; name: string; note?: string; pick?: number; level?: string; regions?: { id: string; name: string }[] };
+
 export type CourseConfig = {
   slug: string;
   name: string;
@@ -62,5 +69,7 @@ export type CourseConfig = {
   calculators: CalculatorModel[];
   copy: CourseCopy;
   /** `label` is the syllabus's own name for the topic number where it has one ("Structure 1"); pages fall back to "Topic n". */
-  topics: { n: number; slug: string; name: string; label?: string }[];
+  topics: { n: number; slug: string; name: string; label?: string; group?: string; core?: boolean }[];
+  /** Course-home groups (see CourseGroup); `core` topics (exam skills) always show, the rest are the student's options. */
+  groups?: CourseGroup[];
 };

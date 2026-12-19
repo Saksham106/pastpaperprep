@@ -92,6 +92,18 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/ib-math-ai", label: "78 lessons" });
   });
 
+  it("keeps IB History 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "ib-history-hl" || bank.slug === "ib-history-sl"))[0];
+    const restore = setCoursePublishedForTests(false, "ib-history");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(getCourse("ib-history")!.lessons).toHaveLength(126);
+    expect(row().notes).toEqual({ href: "/revision-notes/ib-history", label: "126 lessons" });
+  });
+
   it("keeps IGCSE Computer Science 0478 'Coming soon' while its course is unpublished, and links it once visible", () => {
     const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-computer-science-0478"))[0];
     const restore = setCoursePublishedForTests(false, "igcse-computer-science-0478");
@@ -162,7 +174,7 @@ describe("notes home", () => {
   });
 
   it("renders a link for courses with notes and an unlinked 'Coming soon' row for the rest", () => {
-    // Every IGCSE and IB course except IB History (new 2026-12-16) has notes, so hide one more to see its "Coming soon" row.
+    // Every IGCSE and IB course has notes, so hide one to see its "Coming soon" row.
     const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
     try {
       const { container } = render(<NotesHome banks={banks} />);
@@ -170,7 +182,7 @@ describe("notes home", () => {
       const aa = container.querySelector('[data-notes="ib-hl"], [data-notes="ib-sl"]') as HTMLAnchorElement;
       expect(aa.getAttribute("href")).toBe("/revision-notes/ib-math-aa");
       const soon = [...container.querySelectorAll("[data-notes-soon]")];
-      expect(soon.map((row) => row.getAttribute("data-notes-soon"))).toEqual(["igcse-economics-0455", "ib-history-hl"]);
+      expect(soon.map((row) => row.getAttribute("data-notes-soon"))).toEqual(["igcse-economics-0455"]);
       for (const row of soon) {
         expect(row.tagName).not.toBe("A");
         expect(within(row as HTMLElement).getByText("Coming soon")).toBeTruthy();

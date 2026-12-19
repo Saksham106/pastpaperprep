@@ -5,6 +5,7 @@ import { readStoredLevel, useNotesLevel } from "./LevelSwitch";
 import { LessonItemContext, useCourse } from "./notes-context";
 import { trackLessonView } from "./track";
 import styles from "./course-notes.module.css";
+import { toneOf } from "@/lib/course-notes/tone";
 
 /**
  * Page root: carries the student's level as `data-view` (the course's label) and `data-base-view` in the base view, so CSS
@@ -21,7 +22,7 @@ export function LessonShell({ topic, lesson, children }: { topic: number; lesson
   }, [lesson, course]);
   return (
     <LessonItemContext.Provider value={lesson}>
-      <div className={`${styles.lessonPage} shell`} data-view={course.levels.labels[level]} data-base-view={level === "base" ? "" : undefined} style={{ "--tone": `var(--t${topic})`, "--tone-ink": `var(--t${topic}-ink)` } as CSSProperties}>
+      <div className={`${styles.lessonPage} shell`} data-view={course.levels.labels[level]} data-base-view={level === "base" ? "" : undefined} style={{ "--tone": `var(--t${toneOf(topic)})`, "--tone-ink": `var(--t${toneOf(topic)}-ink)` } as CSSProperties}>
         {children}
       </div>
     </LessonItemContext.Provider>
