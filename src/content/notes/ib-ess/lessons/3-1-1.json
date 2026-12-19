@@ -574,26 +574,29 @@
         {
           "type": "example",
           "id": "ex-orchard-method",
-          "question": "The grass under an invented cider orchard is mown every month; the grass under a similar orchard nearby is mown once a year, in September. Outline how a student could compare the species diversity of flowering plants in the two orchards. [4]",
+          "question": "An invented nature reserve stops mowing half of its grassland; the other half is still mown. Outline how a student could find out whether the species diversity of ground beetles in the unmown half changes over the next five years. [4]",
           "steps": [
-            "One marking point per sentence: where the samples go, keeping the two orchards alike, what is counted, and how the counts become a comparison."
+            "One marking point per sentence: how the beetles are caught, what stays the same each year, what is counted, and how the counts show a change that mowing, not weather, caused."
           ],
-          "answer": "Place 10 quadrats in each orchard at random coordinates from a random number generator, to avoid bias. Use the same quadrat size and number in both orchards, in the same week of July, before the yearly cut. In each quadrat, count the individuals of every plant species; species need only be told apart, not named. Pool each orchard's counts and calculate Simpson's reciprocal index for each: the orchard with the higher D has the higher species diversity.",
+          "answer": "Sink 10 pitfall traps (cups level with the soil surface) at random coordinates in each half, to avoid bias. Use the same traps, set for the same number of days in the same week of July every year, because beetle activity changes with season and weather. Count the individuals of every beetle species caught, then release them; species need only be told apart, not named. Calculate Simpson's reciprocal index for each half each year: a rising D in the unmown half, but not in the mown half, shows that stopping mowing raised diversity.",
           "video": null,
           "verify": {
             "kind": "explanation",
-            "truth": "random quadrats in each orchard; same size, number and week; count individuals of every species, told apart; pool and calculate Simpson's index, higher D more diverse",
+            "truth": "random pitfall traps in each half; same traps, days and week each year; count individuals of every species, told apart; Simpson's index each year, mown half as a control",
             "requires": [
               "random",
-              "same quadrat size",
+              "pitfall",
               [
                 "same week",
-                "same time"
+                "same number of days"
               ],
-              "every plant species",
+              "every beetle species",
               "told apart",
               "Simpson's reciprocal index",
-              "higher D"
+              [
+                "mown half",
+                "control"
+              ]
             ],
             "forbids": [
               "Lincoln index"
@@ -766,12 +769,12 @@
   ],
   "mistakes": [
     "Dropping the $-1$ in Simpson's index. Work out $n(n-1)$ for every species (one individual gives 0) and $N(N-1)$ for the total; $n^2$ and $N^2$ give a different, wrong D.",
-    "Writing that isolation alone makes a new species or explains high endemism. Add that the isolated population adapts differently and in time can no longer interbreed; the May 2026 Paper 1 mark scheme did not accept \"geographical isolation\" or \"remote island\" on its own.",
+    "Writing that isolation alone makes a new species or explains high endemism. Add that the isolated population adapts differently and in time can no longer interbreed; the May 2026 HL Paper 1 mark scheme did not accept \"geographical isolation\" or \"remote island\" on its own.",
     "Saying organisms evolve because they need to, or that one animal changes during its life. The variation is already there; the environment decides which variants survive and breed.",
     "Saying a place has high biodiversity just because it has many habitats. Make the link: more habitats provide more niches, so more species can live there."
   ],
   "examTips": [
-    "\"Calculate\" Simpson's index: write the formula with your numbers substituted, then the answer to the precision asked. The May 2026 Paper 2 mark scheme gave one mark for laying the data out in the formula and one for the answer; recent schemes refuse wrong rounding.",
+    "\"Calculate\" Simpson's index: write the formula with your numbers substituted, then the answer to the precision asked. The May 2026 HL Paper 2 mark scheme gave one mark for laying the data out in the formula and one for the answer; recent schemes refuse wrong rounding.",
     "\"Outline how species diversity is measured\": name the index, describe random sampling and counting each species, and explain every symbol. The November 2023 Paper 2 mark scheme credited the formula only when all its symbols were explained."
   ],
   "readingMinutes": 30

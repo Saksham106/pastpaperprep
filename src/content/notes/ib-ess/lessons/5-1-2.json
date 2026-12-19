@@ -292,16 +292,16 @@
         {
           "type": "check",
           "id": "check-jar-silt",
-          "prompt": "The figure shows invented jar B after settling, with the height of each boundary above the base. Calculate the percentage of silt in this soil, to 1 decimal place.",
+          "prompt": "The figure shows invented jar B after settling, with the height of each boundary above the base. Calculate the percentage of clay in this soil, to 1 decimal place.",
           "hint": "First turn the boundary heights into layer thicknesses.",
           "answer": {
-            "value": 27.6,
+            "value": 19.0,
             "tolerance": 0
           },
-          "explain": "Silt is $47 - 31 = 16$ mm thick and the settled layers total $58$ mm, so $16 \\div 58 \\times 100 \\approx 27.6\\%$. Taking $47$ mm as the silt thickness gives $81.0\\%$; dividing by the $95$ mm column gives $16.8\\%$.",
+          "explain": "Clay is the top mineral layer, $58 - 47 = 11$ mm thick, and the settled layers total $58$ mm, so $11 \\div 58 \\times 100 \\approx 19.0\\%$. Dividing by the $95$ mm column gives $11.6\\%$; taking $47$ mm, the height of the clay's lower boundary, as its thickness gives $81.0\\%$.",
           "verify": {
             "kind": "numeric",
-            "truth": "(47-31)/58*100",
+            "truth": "(58-47)/58*100",
             "dp": 1
           }
         }

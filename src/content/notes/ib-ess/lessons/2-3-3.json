@@ -349,31 +349,31 @@
         },
         {
           "type": "check",
-          "id": "check-drained-soil-process",
-          "prompt": "A waterlogged field is drained and ploughed. Soil tests (mg per kg) show: $\\begin{array}{lcc} & \\text{Ammonium} & \\text{Nitrate} \\\\ \\hline \\text{Before draining} & 14 & 3 \\\\ \\text{Six weeks after} & 4 & 17 \\end{array}$ Which process best explains the change?",
-          "hint": "Ask which compound each process uses up and which it makes, and whether it needs oxygen.",
+          "id": "check-litter-hollow-process",
+          "prompt": "Leaves rot all autumn in a waterlogged hollow of an invented wood. Soil tests (mg N per kg): $\\begin{array}{lccc} & \\text{Organic N} & \\text{Ammonium} & \\text{Nitrate} \\\\ \\hline \\text{October} & 420 & 6 & 1 \\\\ \\text{December} & 370 & 44 & 1 \\end{array}$ Which process best explains the change?",
+          "hint": "Find which store fell and which rose, then ask which process links them and whether it needs oxygen.",
           "options": [
             {
-              "text": "nitrification",
+              "text": "ammonification",
               "correct": true
             },
             {
-              "text": "denitrification",
-              "correct": false
-            },
-            {
-              "text": "ammonification",
+              "text": "nitrification",
               "correct": false
             },
             {
               "text": "nitrogen fixation",
               "correct": false
+            },
+            {
+              "text": "denitrification",
+              "correct": false
             }
           ],
-          "explain": "Draining lets air in, so nitrifying bacteria turn ammonium into nitrate. Denitrification would lower nitrate; ammonification and fixation make ammonium, so they would raise it.",
+          "explain": "Organic nitrogen fell and ammonium rose: decomposers turned leaf protein into ammonium. Nitrification needs oxygen, so nitrate stayed at 1. Fixation adds nitrogen from air, and denitrification removes nitrate.",
           "verify": {
             "kind": "choice",
-            "truth": "nitrification"
+            "truth": "ammonification"
           }
         }
       ]
