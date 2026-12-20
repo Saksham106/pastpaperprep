@@ -6,10 +6,11 @@ import overlayJson from "@/data/aa-official-subtopics/overlay.json";
 import retrieval0580Json from "@/data/igcse-0580-section-retrieval-v3.json";
 import retrieval0606Json from "@/data/igcse-0606-section-retrieval-v3.json";
 import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
+import { hasPublishedExplanations } from "@/lib/explanations";
 import type { BankSlug } from "@/lib/banks";
 import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import type { PracticeConfig } from "./config";
-import { isExtension, lessonPath, type Course } from "./course";
+import { bankFor, isExtension, lessonPath, type Course } from "./course";
 import { GROUPS as GROUP_LIST, type Group } from "./groups";
 import { inlineToPlainText } from "./plain-text";
 import { bankTopicHref, subtopicPracticeFile, subtopicPracticeHref } from "./subtopic-practice";
@@ -176,10 +177,17 @@ export type PracticeInfo = {
   more?: { name: string; counts: PerView<number>; hrefs: PerView<string>; free?: PerView<number> }[];
   /** The item is stored at the course's extension level (AA: AHL), not merely empty in one view. */
   extensionOnly: boolean;
+  /** Whether each view's bank has published worked explanations; the band promises one only where true. */
+  explained?: PerView<boolean>;
 };
 
 /** A lesson page's practise band, or undefined when the course has nowhere to practise the item. */
 export function lessonPractice(course: Course, item: string): PracticeInfo | undefined {
+  const info = practiceFor(course, item);
+  return info && { ...info, explained: perView((view) => hasPublishedExplanations(bankFor(course, view))) };
+}
+
+function practiceFor(course: Course, item: string): PracticeInfo | undefined {
   const practice = course.practice;
   if (practice.kind === "aa-items") {
     const group = practiceGroupForItem(item);

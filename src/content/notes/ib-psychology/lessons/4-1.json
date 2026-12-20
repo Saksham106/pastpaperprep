@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "4.1",
+  "slug": "experiments",
+  "title": "Experiments",
+  "level": "SL",
+  "topic": 4,
+  "summary": "An experiment tests cause and effect: the researcher changes one variable, measures another and keeps the rest the same. You'll learn the four types, the three designs and the controls that make a causal conclusion believable, and how to write about your own experiment in Paper 2.",
+  "goals": [
+    {
+      "text": "Tell true, field, quasi- and [[natural-experiment|natural experiments]] apart by who set the conditions.",
+      "bullets": [
+        "4.1.1"
+      ]
+    },
+    {
+      "text": "Operationalize the IV and DV and write a testable [[hypothesis|hypothesis]] and its null.",
+      "bullets": [
+        "4.1.1"
+      ]
+    },
+    {
+      "text": "Choose an experimental design and the controls that suit it.",
+      "bullets": [
+        "4.1.2"
+      ]
+    },
+    {
+      "text": "Spot extraneous and [[confounding-variable|confounding variables]] and judge when a result supports a causal claim.",
+      "bullets": [
+        "4.1.3"
+      ]
+    },
+    {
+      "text": "Weigh the strengths and limits of experiments, decide when to use one, and write about your own in Paper 2.",
+      "bullets": [
+        "4.1.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "IV and DV psychology",
+    "true vs quasi experiment",
+    "field and natural experiments",
+    "repeated measures vs independent samples",
+    "counterbalancing",
+    "operationalized hypothesis"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-construct",
+      "prompt": "Which of these is a [[construct|construct]]: something inferred from behaviour, so it must be operationalized before it can be measured?",
+      "hint": "For each option, ask what you would actually write down to record it.",
+      "options": [
+        {
+          "text": "seconds taken to finish a maze",
+          "correct": false
+        },
+        {
+          "text": "number of words written down",
+          "correct": false
+        },
+        {
+          "text": "self-confidence",
+          "correct": true
+        },
+        {
+          "text": "heart beats per minute",
+          "correct": false
+        }
+      ],
+      "explain": "Self-confidence can't be seen, so a study must turn it into a measure, such as a rating-scale score. The others are already measures. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "self-confidence"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-fair-test",
+      "prompt": "Lena runs 400 m in her old shoes on a windy day and in new shoes on a calm day, and is 6 seconds quicker. Why is this not a fair test of the new shoes?",
+      "hint": "List everything that differs between the two runs.",
+      "options": [
+        {
+          "text": "the weather changed as well as the shoes",
+          "correct": true
+        },
+        {
+          "text": "time is the wrong way to measure speed",
+          "correct": false
+        },
+        {
+          "text": "she should have worn the same shoes twice",
+          "correct": false
+        },
+        {
+          "text": "the run should have been longer than 400 m",
+          "correct": false
+        }
+      ],
+      "explain": "Wind and shoes changed together, so either could explain the 6 seconds. Same shoes twice would remove what is being tested. This lesson calls the wind a confounding variable.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the weather changed as well as the shoes"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "variables",
+      "heading": "Variables, operationalization and hypotheses",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Priya thinks she remembers vocabulary better when she pictures each word than when she repeats it. An experiment can test that: change one thing, measure another and keep everything else the same."
+        },
+        {
+          "type": "text",
+          "text": "A [[research-method|research method]] is a specific way of collecting data. Experiments are [[quantitative-research|quantitative research]]: they turn behaviour into numbers and test a prediction statistically. [[qualitative-research|Qualitative research]] collects words and meanings instead, as many interviews do ({{lesson:4.3}})."
+        },
+        {
+          "type": "definition",
+          "term": "independent variable (IV)",
+          "statement": "The variable whose effect is tested. The researcher changes it to create the conditions or, in quasi- and natural experiments, compares groups that already differ on it.",
+          "plain": "What you change or compare."
+        },
+        {
+          "type": "definition",
+          "term": "dependent variable (DV)",
+          "statement": "The variable measured in each condition to see whether the IV affected it.",
+          "plain": "What you measure."
+        },
+        {
+          "type": "text",
+          "text": "A [[controlled-variable|controlled variable]] is kept the same in every condition, such as the word list or the time allowed, so it cannot explain a difference between conditions."
+        },
+        {
+          "type": "text",
+          "text": "For Priya, the IV is how words are learned and the DV is how many are remembered. Both need pinning down."
+        },
+        {
+          "type": "definition",
+          "term": "operationalization",
+          "statement": "Stating exactly how a variable will be manipulated or measured, so others can test it and repeat the study. It turns a construct such as memory into something observable.",
+          "plain": "Saying precisely what you will do and what you will count."
+        },
+        {
+          "type": "text",
+          "text": "1. The IV as conditions: picture each word for 5 seconds, or repeat it silently for 5 seconds."
+        },
+        {
+          "type": "text",
+          "text": "2. The DV as a measure: how many of the 20 words are written down correctly in 2 minutes, after a 1-minute distraction task."
+        },
+        {
+          "type": "definition",
+          "term": "hypothesis",
+          "statement": "A precise, testable prediction about the relationship between operationalized variables, such as the effect of an IV on a DV. It is a statement, not an aim or a question.",
+          "plain": "Your exact prediction, in measurable terms."
+        },
+        {
+          "type": "text",
+          "text": "A directional hypothesis says which condition will do better; use one when earlier research points one way. A non-directional one predicts only a difference. The null hypothesis predicts no difference: any gap is due to chance."
+        },
+        {
+          "type": "example",
+          "id": "ex-hypothesis-nap",
+          "question": "Write a directional, operationalized hypothesis and its null hypothesis for this aim: to investigate whether a 20-minute nap after learning improves memory for faces.",
+          "steps": [
+            "IV: a 20-minute nap, or the same 20 minutes awake, reading.",
+            "DV: how many of 30 studied faces are correctly picked out from among 30 new faces an hour later.",
+            "The aim expects the nap to help, so the hypothesis is directional; the null predicts no difference."
+          ],
+          "answer": "Hypothesis: participants who nap for 20 minutes after studying 30 faces will correctly recognize more of them, shown among 30 new faces an hour later, than participants who stay awake reading for the same 20 minutes. Null hypothesis: there will be no difference between the two conditions in the number of faces correctly recognized; any difference will be due to chance.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Directional: nap group recognizes more of 30 faces than awake group; null: no difference, chance.",
+            "requires": [
+              "nap for 20 minutes",
+              "more",
+              "stay awake",
+              "30",
+              "no difference",
+              "chance"
+            ],
+            "forbids": [
+              "whether"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-best-hypothesis",
+          "prompt": "Which of these is a fully operationalized hypothesis?",
+          "hint": "Check each for a prediction first, then for exact conditions and an exact measure.",
+          "options": [
+            {
+              "text": "Students given 10 minutes of exercise will solve more of 12 puzzles in 5 minutes than students who sit quietly.",
+              "correct": true
+            },
+            {
+              "text": "Students given 10 minutes of exercise beforehand will think better and feel sharper than students who sit quietly.",
+              "correct": false
+            },
+            {
+              "text": "The aim is to investigate whether 10 minutes of exercise changes how many of 12 puzzles students solve.",
+              "correct": false
+            },
+            {
+              "text": "Will students given 10 minutes of exercise solve more of 12 puzzles in 5 minutes than students who rest?",
+              "correct": false
+            }
+          ],
+          "explain": "\"Think better and feel sharper\" can't be measured as written. An aim and a question predict nothing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Students given 10 minutes of exercise will solve more of 12 puzzles in 5 minutes than students who sit quietly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "heading": "True, field, quasi- and natural experiments",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Priya can draw names from a hat to decide who pictures and who repeats. A researcher comparing teenagers with adults can't: nobody can be put into an age group."
+        },
+        {
+          "type": "definition",
+          "term": "true experiment",
+          "statement": "An experiment in which the researcher manipulates the IV, controls other variables and lets chance decide who goes into which condition (or, if everyone does every condition, the order). It can support a causal conclusion in a laboratory or an everyday setting.",
+          "plain": "You set the conditions, and chance decides who goes where."
+        },
+        {
+          "type": "definition",
+          "term": "random allocation",
+          "statement": "Using chance, such as a random number generator or names drawn from a hat, to decide which condition each participant goes into, so [[participant-variables|participant variables]] are likely to be spread evenly. It is not random sampling, which decides who takes part at all.",
+          "plain": "Chance decides each person's condition."
+        },
+        {
+          "type": "definition",
+          "term": "field experiment",
+          "statement": "An experiment in which the researcher manipulates the IV in an everyday setting, such as a street, a shop or a school, rather than a laboratory. Participants often don't know they are being studied.",
+          "plain": "A real place, but the researcher still sets the conditions."
+        },
+        {
+          "type": "definition",
+          "term": "quasi-experiment",
+          "statement": "A study that compares conditions without random allocation, because the groups already differ (age, culture, a diagnosis) or already exist (two school classes). Other group differences may explain the result, so a causal conclusion is weak.",
+          "plain": "The groups come ready-made."
+        },
+        {
+          "type": "definition",
+          "term": "natural experiment",
+          "statement": "A study in which a real-world event or decision, such as a new law, changes the IV and the researcher only measures its effect. Nobody is allocated, so it is a kind of quasi-experiment.",
+          "plain": "Life changes the IV; the researcher measures what follows."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|l|l|l} \\text{Type} & \\text{Who sets the IV} & \\text{Who decides the condition} & \\text{Setting} \\\\ \\hline \\text{Laboratory (true)} & \\text{researcher} & \\text{chance} & \\text{controlled} \\\\ \\text{Field} & \\text{researcher} & \\text{chance, or not} & \\text{everyday} \\\\ \\text{Quasi-} & \\text{existing difference, or researcher} & \\text{already fixed} & \\text{any} \\\\ \\text{Natural} & \\text{real-world event} & \\text{already fixed} & \\text{everyday} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "The guide sorts experiments into true and quasi-. Ask who decided each participant's condition. Chance: true. An existing characteristic, an existing group or an outside event: quasi-, even in a laboratory."
+        },
+        {
+          "type": "text",
+          "text": "Laboratory. Loftus and Palmer (1974) changed one verb in a question about filmed car crashes, such as \"smashed\" or \"hit\", and compared speed estimates ({{lesson:8.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Field. Piliavin, Rodin and Piliavin (1969) staged a man collapsing on New York subway trains, with a cane in some trials and seeming drunk in others. He was helped more often with the cane; passengers never knew they were studied."
+        },
+        {
+          "type": "text",
+          "text": "Quasi-. Masuda and Nisbett (2001) compared how Japanese and American students described animated underwater scenes ({{lesson:3.7}}); nobody can be allocated to a culture. Some later studies found weaker or no cultural differences, so the pattern is debated."
+        },
+        {
+          "type": "text",
+          "text": "Natural. Williams (1986) studied a Canadian town before and after television first arrived, alongside two towns that already had it. Children's aggressive behaviour increased after it came, and the researchers did not decide when."
+        },
+        {
+          "type": "check",
+          "id": "check-which-quasi",
+          "prompt": "Which of these studies is a quasi-experiment?",
+          "hint": "For each study, ask what decided which condition a participant was in.",
+          "options": [
+            {
+              "text": "a laboratory test of recall after a coin toss decides who hears music",
+              "correct": false
+            },
+            {
+              "text": "a laboratory test of reaction times in people aged 20 and people aged 70",
+              "correct": true
+            },
+            {
+              "text": "a street test of helping after a coin toss decides the confederate's clothes",
+              "correct": false
+            },
+            {
+              "text": "a school study correlating each pupil's hours of sleep with test scores",
+              "correct": false
+            }
+          ],
+          "explain": "Age comes with the participants, so nobody is allocated: quasi-. The coin tosses are random allocation, in a laboratory and a field experiment. Correlating sleep with scores compares no conditions: a correlational study ({{lesson:4.5}}).",
+          "verify": {
+            "kind": "choice",
+            "truth": "a laboratory test of reaction times in people aged 20 and people aged 70"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-start-time",
+          "prompt": "A region moves its secondary schools' start time from 8:00 to 9:00 a.m. A researcher compares pupils' attendance in the year before and the year after with a neighbouring region that kept 8:00. What type of experiment is this?",
+          "hint": "Ask who changed the start time.",
+          "options": [
+            {
+              "text": "a natural experiment",
+              "correct": true
+            },
+            {
+              "text": "a field experiment",
+              "correct": false
+            },
+            {
+              "text": "a true experiment",
+              "correct": false
+            }
+          ],
+          "explain": "The authority changed the time; the researcher only measured. A field experiment needs the researcher to manipulate the IV, and nobody was randomly allocated.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a natural experiment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "designs",
+      "heading": "Experimental designs and controls",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Priya has 20 volunteers. Should each learn one list by picturing and one by repeating, or should half do each? That is the experimental design."
+        },
+        {
+          "type": "definition",
+          "term": "independent samples design",
+          "statement": "Different participants take part in each condition, usually placed by random allocation. Nobody's score is affected by having done another condition, but the groups may differ in participant variables.",
+          "plain": "One group per condition."
+        },
+        {
+          "type": "definition",
+          "term": "repeated measures design",
+          "statement": "The same participants take part in every condition, so differences between people cannot explain differences between conditions. Doing one condition can change performance in the next: order effects.",
+          "plain": "Everyone does every condition."
+        },
+        {
+          "type": "text",
+          "text": "Order effects. Practice: people do better later because they have learned the task. Fatigue or boredom: they do worse. Carry-over: a strategy from one condition leaks into the next."
+        },
+        {
+          "type": "definition",
+          "term": "counterbalancing",
+          "statement": "Running the conditions in different orders across participants, such as half doing A then B and half B then A, so practice and fatigue fall equally on each condition. It balances order effects but does not stop them.",
+          "plain": "Swap the order for half the people."
+        },
+        {
+          "type": "text",
+          "text": "Counterbalancing can't fix carry-over that runs one way. Someone who has pictured words may keep picturing them when told to repeat, but not the reverse. So Priya should use independent samples."
+        },
+        {
+          "type": "definition",
+          "term": "matched pairs design",
+          "statement": "Participants are paired with someone similar on a variable that could affect the DV, such as a memory pre-test score, and chance decides which member of each pair goes into which condition. It reduces participant differences without order effects, but no match is perfect.",
+          "plain": "Pairs of look-alikes by score, one in each condition."
+        },
+        {
+          "type": "check",
+          "id": "check-pretest-pairs",
+          "prompt": "Before comparing two revision methods, 24 students take a vocabulary test. The two highest scorers form a pair, then the next two, and so on down the list. A random draw decides which member of each pair uses which method. Which design is this?",
+          "hint": "Ask how many conditions each student does, and what the test scores were used for.",
+          "options": [
+            {
+              "text": "independent samples design",
+              "correct": false
+            },
+            {
+              "text": "matched pairs design",
+              "correct": true
+            },
+            {
+              "text": "repeated measures design",
+              "correct": false
+            }
+          ],
+          "explain": "Pairs formed on a relevant score are split across the conditions. Each student uses one method, so it is not repeated measures, and independent samples involves no pairing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "matched pairs design"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-order-table",
+          "prompt": "Twenty participants each learned one word list in silence and another with music playing. Group 1 (10 people) did silence first; Group 2 (10 people) did music first. Mean words recalled out of 20: $\\begin{array}{l|c|c} \\text{Group} & \\text{Silence} & \\text{Music} \\\\ \\hline \\text{1: silence first} & 11 & 9 \\\\ \\text{2: music first} & 13 & 7 \\end{array}$ Using both groups, by how many words does the silence mean exceed the music mean? Give a whole number.",
+          "hint": "Find each condition's mean across the two equal groups, then subtract.",
+          "explain": "Silence: (11 + 13) ÷ 2 = 12. Music: (9 + 7) ÷ 2 = 8, a gap of 4. Each group alone gives 2 or 6, because both conditions scored 2 more when done second: a practice effect that counterbalancing shares out.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(11+13)/2 - (9+7)/2",
+            "dp": 0
+          },
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "Controls. Standardized procedures give everyone the same instructions, materials and timing. Two more controls deal with expectations."
+        },
+        {
+          "type": "definition",
+          "term": "placebo",
+          "statement": "An inactive treatment made to look like the real one, such as a sugar pill, given to a control group so that the effect of expecting to be treated can be separated from the treatment's own effect.",
+          "plain": "A fake treatment that looks real."
+        },
+        {
+          "type": "text",
+          "text": "In a single-blind design, participants don't know their condition, which reduces demand characteristics: behaviour changing because participants guess what the study expects ({{lesson:4.8}})."
+        },
+        {
+          "type": "definition",
+          "term": "double-blind design",
+          "statement": "Neither the participants nor the researchers who run the sessions and record the results know who is in which condition. It controls the expectations of both.",
+          "plain": "Nobody in the room knows who got what."
+        },
+        {
+          "type": "text",
+          "text": "[[wait-listing|Wait-listing]]. In a treatment study, the control group gets the treatment once the study ends. It gives an untreated comparison without denying anyone the treatment for good."
+        },
+        {
+          "type": "check",
+          "id": "check-tablet-blind",
+          "prompt": "In a trial of a herbal tablet for exam nerves, participants are randomly given the tablet or an identical-looking dummy. Participants don't know which they got, but the researcher who hands them out and later rates each person's nervousness does. What problem remains?",
+          "hint": "Match each control in the trial to the expectations it handles, then see whose are left.",
+          "options": [
+            {
+              "text": "participants' expectations could affect their nerves",
+              "correct": false
+            },
+            {
+              "text": "the groups could start with different levels of nerves",
+              "correct": false
+            },
+            {
+              "text": "without an untreated group there is no control condition",
+              "correct": false
+            },
+            {
+              "text": "the researcher's expectations could affect the ratings",
+              "correct": true
+            }
+          ],
+          "explain": "The dummy is the control and handles participants' expectations; random allocation spreads starting nerves. The rater still knows who got the tablet: a double-blind design fixes that.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the researcher's expectations could affect the ratings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "causality",
+      "heading": "Extraneous variables and causality",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Suppose Priya tests her imagery group at 9 a.m. in a quiet library and her repetition group after lunch in a noisy canteen. The imagery group recalls more. Was it the picturing, the quiet or the time of day?"
+        },
+        {
+          "type": "definition",
+          "term": "extraneous variable",
+          "statement": "Any variable other than the IV that could affect the DV, such as noise, time of day, the instructions or participants' mood.",
+          "plain": "Anything else that could change the results."
+        },
+        {
+          "type": "definition",
+          "term": "confounding variable",
+          "statement": "An extraneous variable that changes along with the IV, so its effect on the DV cannot be separated from the IV's.",
+          "plain": "A second difference hiding inside the IV."
+        },
+        {
+          "type": "text",
+          "text": "In Priya's plan, noise and time of day are confounded with the learning method. Testing both groups at the same time in the same room makes them controlled variables again."
+        },
+        {
+          "type": "text",
+          "text": "Extraneous variables come from the situation, the participants and the researcher. Standardized procedures, random allocation and blind procedures control each in turn."
+        },
+        {
+          "type": "text",
+          "text": "An experiment supports a causal claim when three things hold."
+        },
+        {
+          "type": "text",
+          "text": "1. The IV changed before the DV was measured."
+        },
+        {
+          "type": "text",
+          "text": "2. The conditions differed only in the IV: random allocation and controls rule out other explanations."
+        },
+        {
+          "type": "text",
+          "text": "3. The difference is unlikely to be chance, which an inferential statistical test checks."
+        },
+        {
+          "type": "text",
+          "text": "A result reaches [[statistical-significance|statistical significance]] when a difference this large would rarely arise by chance if the null hypothesis were true; the usual cut-off is under 5% of the time (p < 0.05). Significant means the gap is unlikely to be chance alone, not that it is large or important."
+        },
+        {
+          "type": "text",
+          "text": "Quasi- and natural experiments miss point 2: Japanese and American students differ in much more than culture. Even a true experiment shows a cause only for its sample, setting and measures ({{lesson:4.8}})."
+        },
+        {
+          "type": "check",
+          "id": "check-stretching-confound",
+          "prompt": "To test whether 15 minutes of stretching before an exam lowers anxiety, a teacher runs an optional stretching session. Students who come are compared with students who don't. The stretching group reports lower anxiety. What is the main reason the teacher can't conclude that stretching lowered anxiety?",
+          "hint": "Ask how each student ended up stretching or not.",
+          "options": [
+            {
+              "text": "there was no fake stretching session",
+              "correct": false
+            },
+            {
+              "text": "anxiety was rated by the students themselves",
+              "correct": false
+            },
+            {
+              "text": "the stretching was not operationalized",
+              "correct": false
+            },
+            {
+              "text": "students chose whether to stretch",
+              "correct": true
+            }
+          ],
+          "explain": "Calmer students may be the ones who come, so choosing is confounded with stretching. A fake session or a better measure would not fix that; random allocation would.",
+          "verify": {
+            "kind": "choice",
+            "truth": "students chose whether to stretch"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-significance-read",
+          "prompt": "With 2,000 participants, a study finds a mean of 12.1 words out of 20 recalled with imagery and 11.8 with repetition, p = 0.03. Which statement is correct?",
+          "hint": "Separate two questions: could the gap be chance, and is it big?",
+          "options": [
+            {
+              "text": "a large difference that is unlikely to be due to chance",
+              "correct": false
+            },
+            {
+              "text": "a small difference that is unlikely to be due to chance",
+              "correct": true
+            },
+            {
+              "text": "a small difference that is likely to be due to chance",
+              "correct": false
+            },
+            {
+              "text": "a difference with a 3% chance that the hypothesis is true",
+              "correct": false
+            }
+          ],
+          "explain": "p = 0.03 is below 0.05, so a gap this size would rarely appear by chance alone. But 0.3 words out of 20 is tiny. A p-value is not the chance that the hypothesis is true.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a small difference that is unlikely to be due to chance"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing and evaluating the method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Choose an experiment when the question is about cause and effect, the IV can be manipulated ethically and the DV can be measured in numbers. Otherwise use a quasi-experiment or a correlational study ({{lesson:4.5}}), or an interview to explore experiences ({{lesson:4.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Causality, a strength. Random allocation and controls let a true experiment rule out other explanations better than any other method, which is why treatments are tested this way."
+        },
+        {
+          "type": "text",
+          "text": "Measurement, a strength and a risk. Counted or timed DVs are objective and repeatable, but a narrow DV on an artificial task may lack ecological validity ({{lesson:4.8}})."
+        },
+        {
+          "type": "text",
+          "text": "Bias, a limitation. Participants who know they are studied may guess the aim and act to fit it (demand characteristics, a participant bias), and student volunteers are a sampling bias that limits generalizability."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility, a limitation. Some IVs would be harmful to manipulate, such as severe or lasting stress. Field experiments often run without consent ({{lesson:4.7}}), and control groups go without treatment for a time, which wait-listing eases."
+        },
+        {
+          "type": "check",
+          "id": "check-choose-method",
+          "prompt": "Which research question is best answered with a true experiment?",
+          "hint": "For each, ask whether a researcher could ethically set the IV and let chance decide who gets it.",
+          "options": [
+            {
+              "text": "Does living in a city rather than the countryside raise stress?",
+              "correct": false
+            },
+            {
+              "text": "How do students experience moving to a new country?",
+              "correct": false
+            },
+            {
+              "text": "Are hours of part-time work linked to lower exam grades?",
+              "correct": false
+            },
+            {
+              "text": "Does a 10-minute breathing exercise lower heart rate before a presentation?",
+              "correct": true
+            }
+          ],
+          "explain": "A breathing exercise can be given to a randomly chosen half. Nobody can be allocated to a home or a job, and experiences are explored by interview.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Does a 10-minute breathing exercise lower heart rate before a presentation?"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-measurement-practical",
+          "question": "Paper 2 Section A style. Explain the concept of measurement in relation to the experiment you carried out as a class practical. [4]",
+          "steps": [
+            "Define the concept, then tie one strength (reliability) and one limit (validity) to the practical's DV.",
+            "Band: 3–4, as every point uses the practical."
+          ],
+          "answer": "Measurement is how a variable is turned into data, and whether that data is consistent (reliable) and measures what it should (valid). In our practical, memory, a construct, was operationalized as the number of the 20 words written down correctly in 2 minutes after a 1-minute distraction task. Counting correct words needs little judgement, so two markers should get the same total, and everyone had the same list, timing and instructions: both make the DV reliable. The limit is validity: recalling one word list a few minutes after learning it captures only part of memory, so our imagery advantage may not hold for remembering meaningful material over days.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Measurement defined (reliability, validity); DV operationalized as correct words out of 20; objective count and standardized procedure make it reliable; one word list soon after learning is a narrow measure of memory, limiting validity.",
+            "requires": [
+              "operationalized",
+              "20 words",
+              [
+                "reliable",
+                "reliability"
+              ],
+              [
+                "valid",
+                "validity"
+              ],
+              "construct",
+              "our practical"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-causality",
+          "prompt": "Paper 2 Section A: \"Explain the concept of causality in relation to your experiment class practical. [4]\" Which answer is most likely to reach the 3–4 band?",
+          "hint": "Check each answer for what the concept means and for a detail from the practical.",
+          "options": [
+            {
+              "text": "links drawing names, which spread ability across the conditions, to the recall gap",
+              "correct": true
+            },
+            {
+              "text": "defines causality as one variable changing another, with an example from medicine",
+              "correct": false
+            },
+            {
+              "text": "lists the practical's aim, hypothesis, sample of 20, word list and recall test",
+              "correct": false
+            },
+            {
+              "text": "calls experiments the most scientific method, as they test cause and effect",
+              "correct": false
+            }
+          ],
+          "explain": "The 3–4 band needs the concept developed and clearly linked to the practical. An outside example gives no link; a list of the procedure never explains causality.",
+          "verify": {
+            "kind": "choice",
+            "truth": "links drawing names, which spread ability across the conditions, to the recall gap"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-survey",
+          "question": "Paper 2 Section A style. Compare and contrast the research methodology of the experiment in your class practical with that of a survey. [6]",
+          "steps": [
+            "Plan: two similarities and two differences, each explained with the practical's details.",
+            "Band: 5–6, as both sides are discussed in detail with accurate terms."
+          ],
+          "answer": "Both can be quantitative. Our experiment gave each participant a score, words recalled out of 20, and a survey's closed questions or rating scales also give numbers that can be averaged and compared. Both also use standardized procedures: our participants heard the same instructions, as respondents get the same questions. The key difference is control. We manipulated the IV and randomly allocated participants, so a difference in recall could be put down to imagery. A survey measures attitudes or behaviour as they already are, so it shows whether variables are related, not which causes which. The data differ too: our DV was observed performance, whereas a survey relies on self-report, which social desirability can distort.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Similarities: quantitative data, standardized procedures. Differences: manipulation and random allocation vs measuring as is; performance vs self-report.",
+            "requires": [
+              "both",
+              "quantitative",
+              "randomly allocated",
+              "self-report",
+              "whereas",
+              "causes"
+            ],
+            "forbids": [
+              "survey can show cause"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-design-closeness",
+          "question": "Paper 2 Section A style. Your survey class practical asked whether sharing personal information is linked to how close students feel to a classmate. Design an experiment on that topic. [6]",
+          "steps": [
+            "Hypothesis, design and allocation, sample, procedure and DV, ethics.",
+            "Band: 5–6 when each choice is explained with accurate terms."
+          ],
+          "answer": "Hypothesis: pairs of students who take turns answering increasingly personal questions for 10 minutes will rate feeling closer to their partner than pairs who answer small-talk questions. Sample: an opportunity sample of 20 Grade 11 and 12 students, each paired with someone they don't know well, so friendships don't affect closeness. Design: independent samples; a draw of lots randomly allocates each pair to personal or small-talk question cards. Procedure: the same scripted instructions, room and 10 minutes for every pair; then each person privately rates closeness to their partner from 1 (not at all) to 7 (very), the DV. Ethics: consent, questions checked so none is too private, the right to skip or withdraw, anonymous ratings and a debrief.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Hypothesis; independent samples with random allocation of pairs; standardized 10 minutes; closeness rated 1 to 7; consent, withdrawal, debrief.",
+            "requires": [
+              "hypothesis",
+              "independent samples",
+              "randomly allocates",
+              "from 1",
+              "consent",
+              "debrief"
+            ],
+            "forbids": [
+              "random sample"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-unseen-walk",
+          "question": "Paper 2 Section B style. Unseen study: to test whether a short walk outside improves attention, a school had one Grade 9 class walk for 10 minutes at the start of each day for four weeks, while another Grade 9 class stayed indoors. Both then did the same timed task, crossing out every letter E on a page; the walking class crossed out more correctly. Discuss the study, referring to at least two of these concepts: responsibility, measurement, bias, causality. [15] Write only the causality paragraph.",
+          "steps": [
+            "Whole classes, so quasi-: name the confounds this allows, judge the claim, suggest a fix. Each link to causality uses the study's details: a top-band move."
+          ],
+          "answer": "The researchers manipulated the IV, walking, but gave each condition to a whole class instead of randomly allocating individual students, so this is a quasi-experiment and its causal claim is weak. Different teachers, timetables or average ability could each be confounding variables that explain why one class crossed out more letters. The walking class also knew it was doing something special and may have tried harder. The result is consistent with walking improving attention but cannot rule out these alternatives. Randomly allocating students from several classes to walk or to sit outside for the same 10 minutes would separate the walk from the class and from simply being outdoors.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Intact classes, so quasi-experiment; confounds (teachers, timetable, ability, expectations); consistent with but not proof; random allocation of students would fix it.",
+            "requires": [
+              "quasi-experiment",
+              "confounding",
+              "randomly allocating",
+              "teachers",
+              "consistent with"
+            ],
+            "forbids": [
+              "proves",
+              "caused the improvement"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "True experiment: the researcher manipulates the IV and chance decides each participant's condition (or, if everyone does every condition, the order), so it can support a causal claim for that sample and set-up. Quasi-experiment: no random allocation, so a causal claim is weak.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Field experiment: the researcher manipulates the IV in an everyday setting. Natural experiment: a real-world event changes the IV and the researcher only measures its effect, a kind of quasi-experiment.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "IV: what is changed or compared. DV: what is measured. Operationalization: exactly how each is manipulated or measured. Hypothesis: a testable prediction stated in those terms; the null predicts no difference or no relationship.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Independent samples: different people per condition (risk: participant variables; use random allocation). Repeated measures: the same people (risk: order effects; counterbalance). Matched pairs: similar people paired across conditions (no match is perfect).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Confounding variable: an extraneous variable that changes with the IV, so the effect can't be put down to the IV. A placebo controls participants' expectations; a double-blind design controls theirs and the researchers'.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling every laboratory study a true experiment. Check how people got into the conditions: a lab study comparing existing groups is a quasi-experiment.",
+    "Saying counterbalancing removes order effects. It balances practice and fatigue across the conditions; they still happen, and carry-over that runs one way is not balanced."
+  ],
+  "examTips": [
+    "Compare and contrast (Paper 2 Section A, 6 marks): explain at least one similarity and one difference, each with a detail from your practical. Detail on only the similarities or only the differences fits the 3–4 band at best.",
+    "Discuss an unseen study (Paper 2 Section B, 15 marks): for causality, first find how participants got into the conditions, then name the confounds that allows, using the study's details."
+  ],
+  "readingMinutes": 32
+}

@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "4.4",
+  "slug": "surveys-and-questionnaires",
+  "title": "Surveys and questionnaires",
+  "level": "SL",
+  "topic": 4,
+  "summary": "A [[survey|survey]], or questionnaire, puts the same written questions to many people at once, measuring attitudes and reported behaviour quickly and cheaply. You'll learn to write good items and rating scales, design, pilot and check a questionnaire, and judge when a survey fits, including for your human relationships class practical.",
+  "goals": [
+    {
+      "text": "Write closed and open items, and build a [[likert-scale|Likert scale]] with reverse-scored items.",
+      "bullets": [
+        "4.4.1"
+      ]
+    },
+    {
+      "text": "Spot and fix wording faults such as a [[leading-question|leading question]] or a double-barrelled item.",
+      "bullets": [
+        "4.4.1"
+      ]
+    },
+    {
+      "text": "Plan a questionnaire from aim to analysis, including the pilot, sample and [[response-rate|response rate]].",
+      "bullets": [
+        "4.4.2"
+      ]
+    },
+    {
+      "text": "Check a scale's reliability and validity.",
+      "bullets": [
+        "4.4.2"
+      ]
+    },
+    {
+      "text": "Weigh up the strengths, limits and ethics of surveys, and answer Paper 2 questions on a survey practical.",
+      "bullets": [
+        "4.4.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.3"
+  ],
+  "papers": [
+    "P2",
+    "P3"
+  ],
+  "synonyms": [
+    "questionnaire design",
+    "Likert scale psychology",
+    "response rate",
+    "leading questions",
+    "reverse scoring",
+    "survey research method"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-belonging-measure",
+      "prompt": "A researcher wants to measure students' sense of belonging at school. Which of these is an [[operationalization|operationalization]] of it?",
+      "hint": "Picture recording each option for one student: what exactly would you write down?",
+      "options": [
+        {
+          "text": "how strongly each student feels that they belong at their school",
+          "correct": false
+        },
+        {
+          "text": "each student's total across five rated statements about fitting in at school",
+          "correct": true
+        },
+        {
+          "text": "whether each student's form tutor runs weekly group activities",
+          "correct": false
+        },
+        {
+          "text": "each student's year group and how long they have attended",
+          "correct": false
+        }
+      ],
+      "explain": "A total across rated statements says exactly what is recorded, so another researcher could repeat it. \"How strongly each student feels\" restates the [[construct|construct]] without saying how to measure it; tutor activities might affect belonging but don't measure it, and year group describes who the student is. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "each student's total across five rated statements about fitting in at school"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-named-form",
+      "prompt": "Staff complete a named form that goes straight to their manager. One item asks how often they arrived late in the last month. Most write \"never\", but the door-entry records show many late arrivals. Which bias best explains the gap?",
+      "hint": "Ask who sees the answers and how that could change what people write.",
+      "options": [
+        {
+          "text": "an interviewer effect",
+          "correct": false
+        },
+        {
+          "text": "sampling bias",
+          "correct": false
+        },
+        {
+          "text": "social desirability bias",
+          "correct": true
+        }
+      ],
+      "explain": "Staff know their manager reads named answers, so they under-report a disapproved behaviour. There is no interviewer, and every member of staff was asked, so neither alternative explains the gap. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "social desirability bias"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "items",
+      "heading": "Questionnaire items, rating scales and wording",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your school wants to know what 900 students think of a new lunchtime timetable. Interviewing each one would take weeks; a questionnaire handed out in tutor time takes ten minutes."
+        },
+        {
+          "type": "definition",
+          "term": "survey (questionnaire)",
+          "statement": "A [[research-method|research method]] that collects [[self-reported-data|self-reported data]] by giving every respondent the same fixed set of questions, usually answered in writing on paper or online, about their attitudes, behaviour, experiences or traits.",
+          "plain": "The same written questions for everyone, usually answered without a researcher asking them aloud."
+        },
+        {
+          "type": "text",
+          "text": "Each question is an item; the people who answer are respondents. In IB Psychology, \"survey\" and \"questionnaire\" mean the same thing. Read aloud, fixed items come close to a [[structured-interview|structured interview]] ({{lesson:4.3}}), but most questionnaires are completed alone."
+        },
+        {
+          "type": "text",
+          "text": "Closed items fix the possible answers, giving quantitative data that are quick to count and compare: yes or no, one category from a list, a checklist (tick all that apply), a ranking (put options in order) or a rating scale. Categories must give every answer exactly one place: \"0–1 hours, 1–2 hours\" fails for someone who studies for exactly 1 hour."
+        },
+        {
+          "type": "text",
+          "text": "Open items (\"What do you enjoy most about lunchtime?\") give qualitative data in respondents' own words, coded into themes later. They catch answers the researcher didn't foresee, but are slower to analyse and often left blank (see [[open-and-closed-questions|open and closed questions]] in {{lesson:4.3}})."
+        },
+        {
+          "type": "definition",
+          "term": "Likert scale",
+          "statement": "A rating scale that measures one attitude or trait with several statements, each answered on the same ordered agreement scale (for example 1 strongly disagree to 5 strongly agree), with the answers added into one total after any negatively worded items are reverse-scored.",
+          "plain": "Several agree–disagree statements on one topic, added up into one score."
+        },
+        {
+          "type": "text",
+          "text": "Rensis Likert introduced this method in 1932 to measure attitudes. One statement with its agreement scale is a Likert-type item. Several items on one [[construct|construct]] give more consistent scores than one question, because a single misread item moves the total less."
+        },
+        {
+          "type": "text",
+          "text": "Reverse-scoring. Some items are worded the other way. On a 1–5 trust scale, \"I keep things from my friend\" is reversed: score it as 6 minus the answer, so a 5 counts as 1. Mixing the two wordings helps catch and offset acquiescence, the habit of agreeing with every statement."
+        },
+        {
+          "type": "text",
+          "text": "Two limits. Likert answers are ordinal: the gap between \"agree\" and \"strongly agree\" may not equal the gap between \"neutral\" and \"agree\". And some people avoid the ends or use the midpoint as \"don't know\" (central tendency bias); an even number of points removes the midpoint but forces neutral people to lean."
+        },
+        {
+          "type": "definition",
+          "term": "leading question",
+          "statement": "A question whose wording suggests the answer the researcher expects or wants, so it pushes responses in that direction; in eyewitness research a leading question can also change what people remember.",
+          "plain": "A question that hints at the answer it wants."
+        },
+        {
+          "type": "text",
+          "text": "Wording changes answers, so check every item. \"Don't you agree the new timetable is better?\" leads; \"How would you rate the new timetable?\" does not. In Loftus and Palmer (1974), changing one verb in a question about a filmed car crash changed speed estimates ({{lesson:8.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Other faults: double-barrelled items ask two things at once (\"How satisfied are you with your teachers and your timetable?\"); loaded words carry emotion (\"wasting money on trips\"); vague words such as \"often\" mean different things to different people, so give a time frame (\"In the last 7 days…\"). Avoid double negatives and jargon. Even the answer categories can shift replies."
+        },
+        {
+          "type": "text",
+          "text": "Study: Schwarz, Hippler, Deutsch and Strack (1985). Aim. To test whether the range of a closed item's answer categories changes the behaviour people report."
+        },
+        {
+          "type": "text",
+          "text": "Method. A survey experiment: German adults were randomly given one of two versions of an item on daily TV viewing. One version's categories ran from \"up to half an hour\" to \"more than two and a half hours\"; the other's from \"up to two and a half hours\" to \"more than four and a half hours\"."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Far more people reported over two and a half hours a day when the categories ran higher. Conclusion. People who haven't counted a routine behaviour seem to treat the middle of the scale as typical and place themselves relative to it."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength (causality): random allocation to the versions means the difference in reports can be put down to the categories. Limitation (measurement): different reports from two versions don't show which, if either, matches how much people actually watched."
+        },
+        {
+          "type": "check",
+          "id": "check-wording-fault",
+          "prompt": "A pilot item reads: \"In the last month, how often did you argue with your parents about pocket money and bedtimes? Never / Once / 2–3 times / 4 or more times.\" What is the main problem with it?",
+          "hint": "Test the item by answering it as several different teenagers.",
+          "options": [
+            {
+              "text": "it suggests which answer is expected",
+              "correct": false
+            },
+            {
+              "text": "its answer categories overlap",
+              "correct": false
+            },
+            {
+              "text": "it gives no time frame",
+              "correct": false
+            },
+            {
+              "text": "it asks about two topics in one item",
+              "correct": true
+            }
+          ],
+          "explain": "It is double-barrelled: a teenager who argues about pocket money but never bedtimes has no correct answer. The wording is neutral, the categories don't overlap, and \"in the last month\" sets the time frame.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it asks about two topics in one item"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reverse-score",
+          "prompt": "A 4-item \"trust in my best friend\" scale is scored from 1 (strongly disagree) to 5 (strongly agree). Item 3, \"I worry my friend tells others my secrets\", is negatively worded, so it is reverse-scored. Mia answers 4, 5, 2 and 3 to items 1 to 4. What is her total trust score? Give a whole number.",
+          "hint": "Convert the reversed item's answer first, then add the four scores.",
+          "explain": "Item 3 scores 6 − 2 = 4, so the total is 4 + 5 + 4 + 3 = 16. Adding the raw answers gives 14, which counts her disagreement with a distrustful statement as low trust.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "4 + 5 + (6 - 2) + 3",
+            "dp": 0
+          },
+          "answer": {
+            "value": 16,
+            "tolerance": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "heading": "Designing and checking a questionnaire",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Imagine you want to know whether 16–18-year-olds who feel more supported by friends report less exam worry."
+        },
+        {
+          "type": "text",
+          "text": "1. Turn the aim into measures. Friend support and exam worry are constructs, so [[operationalization|operationalize]] each one, here as the total on a Likert scale."
+        },
+        {
+          "type": "text",
+          "text": "2. Choose or write the items. A published scale comes with evidence of its reliability and validity. Otherwise write several items per construct with mixed wording, put sensitive items later and one open item at the end."
+        },
+        {
+          "type": "text",
+          "text": "3. Write a first page: the aim, the time it takes, anonymity, the right to skip items or not take part, and where to find support for exam stress."
+        },
+        {
+          "type": "text",
+          "text": "4. Run a [[pilot-study|pilot study]] with three or four people like the sample but not in it. Time it, ask what each item meant to them, and reword or drop items everyone answers the same way: they tell you nothing."
+        },
+        {
+          "type": "text",
+          "text": "5. Choose the sample ({{lesson:4.6}}) and how to give the form out: an online link reaches more people cheaply, but only those who choose to click reply."
+        },
+        {
+          "type": "text",
+          "text": "6. Reverse-score, total each scale and test for a correlation. Count the closed answers and [[coding|code]] the open ones into themes."
+        },
+        {
+          "type": "definition",
+          "term": "response rate",
+          "statement": "The percentage of the people invited to complete a survey who actually complete it; when it is low, respondents may differ from non-respondents, so the sample can be biased however large it is.",
+          "plain": "Of everyone asked, how many answered."
+        },
+        {
+          "type": "text",
+          "text": "Response rate = completed ÷ invited × 100, so 150 forms from 200 invitations is 75%. Report it. Those with strong views or more interest tend to reply more, so 2,000 replies from 20,000 invitations can represent a population worse than 150 from 200. Short forms, reminders and collecting in person raise the rate."
+        },
+        {
+          "type": "text",
+          "text": "Reliability of a scale. A [[reliability|reliable]] scale gives consistent scores. [[test-retest-reliability|Test-retest reliability]]: the same people complete it twice, weeks apart, and the two sets of scores are correlated; this suits stable traits, not today's mood."
+        },
+        {
+          "type": "text",
+          "text": "Internal consistency: items on one construct should agree. Someone who agrees with \"Exams make me tense\" should usually agree with \"I lose sleep before exams\". A split-half check correlates the totals of two halves of the items; an item that disagrees with the rest is reworded or dropped."
+        },
+        {
+          "type": "text",
+          "text": "Validity of a scale. A [[validity|valid]] scale measures the construct it claims to. [[face-validity|Face validity]]: the items look right to respondents or experts. [[content-validity|Content validity]]: they cover every part of the construct; an exam-worry scale with no items on physical symptoms misses part of it."
+        },
+        {
+          "type": "text",
+          "text": "[[construct-validity|Construct validity]]: scores behave as the construct predicts, for example higher in students who report more sleep problems before exams and unrelated to vocabulary scores. Reliable does not mean valid: a scale can give the same scores every time and still measure reading ability instead of worry."
+        },
+        {
+          "type": "text",
+          "text": "Study: Hazan and Shaver (1987). Aim. To find out whether the attachment types seen in infants have counterparts in how adults experience romantic love."
+        },
+        {
+          "type": "text",
+          "text": "Method. A survey. A \"love quiz\" in a Denver newspaper, the Rocky Mountain News, asked readers to mail in their answers, so the sample was self-selected and its response rate unknown. The key item asked which of three short paragraphs best described their feelings in close relationships: secure, avoidant or anxious/ambivalent. A second study used university students."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Just over half chose the secure description, and the three types' shares were roughly like those in studies of American infants. Conclusion. Adult romantic love may show attachment styles like infants'."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength (bias): the university students gave similar shares, so the pattern was not just a product of who answers newspaper quizzes. Limitation (measurement): one forced choice between three paragraphs is a single item that can't show degrees of security or be checked for internal consistency. Later multi-item rating scales addressed this, such as Brennan, Clark and Shaver's (1998) 36 items on attachment anxiety and avoidance."
+        },
+        {
+          "type": "example",
+          "id": "ex-describe-survey",
+          "question": "Paper 2 Section A style. Describe how your class practical used a questionnaire, including its aim and procedure. [4]",
+          "steps": [
+            "An invented human relationships practical, where the survey is the class practical: a forgiveness questionnaire.",
+            "Give the aim, then what was done in order: items and scoring, pilot, sample, consent, how the form was given out. Every sentence is about this survey, not surveys in general.",
+            "Band: this meets the 3–4 band for knowledge and understanding: detailed, accurate methodology terms tied to what we did."
+          ],
+          "answer": "Our aim was to investigate whether Grade 12 students who have known their best friend longer report more willingness to forgive that friend. We used a paper questionnaire: a 6-item Likert scale on forgiveness, each item rated from 1 (strongly disagree) to 5 (strongly agree), with two items reverse-scored so totals ran from 6 to 30, and one closed item with four non-overlapping categories for how long they had known the friend. A pilot with two Grade 11 students showed that one item asked about two things, so we reworded it. We used an opportunity sample of 14 Grade 12 students in one lunchtime. The first page gave the aim and the right to skip items or withdraw, and asked for no names; each student gave consent, completed the form alone and left it in a collection box.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Aim; paper questionnaire; 6-item Likert scale scored 1 to 5 with two reverse-scored items; closed friendship-length item; pilot that fixed a double-barrelled item; opportunity sample of 14; consent page, no names, completed alone and left in a collection box.",
+            "requires": [
+              "aim",
+              "questionnaire",
+              "Likert",
+              [
+                "reverse-scored",
+                "reverse scored"
+              ],
+              "pilot",
+              "opportunity sample",
+              "consent"
+            ],
+            "forbids": [
+              "random sample",
+              "random allocation",
+              "independent variable"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-explain-measurement",
+          "question": "Paper 2 Section A style. Explain how the concept of measurement applies to the survey in your class practical. [4]",
+          "steps": [
+            "Same invented practical: the forgiveness survey.",
+            "Say what measurement means, then show where it mattered in this survey: how the construct became a score, what helped, and what limited it.",
+            "Band: this meets the 3–4 band: the concept is explained and every point is tied to this survey."
+          ],
+          "answer": "Measurement concerns whether a tool records the intended construct accurately and consistently. Willingness to forgive can't be observed directly, so we operationalized it as the total on a 6-item Likert scale. Six items rather than one question meant a single misread item moved the total less, and two reverse-scored items, such as \"I hold a grudge for days\", showed whether anyone simply agreed with everything. But the totals are ordinal: the gap between \"agree\" and \"strongly agree\" may not equal the gap between \"neutral\" and \"agree\", so we used a rank-based correlation with friendship length. The scale also recorded what students said they would do, not what they did after a real argument. We gave the form once, so we couldn't check its test-retest reliability.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Measurement defined; forgiveness operationalized as a Likert total; several items and reverse-scoring help; ordinal data; says not does; no test-retest check.",
+            "requires": [
+              "measurement",
+              "operationalized",
+              "Likert",
+              "reverse-scored",
+              "ordinal",
+              "test-retest"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-club-rate",
+          "prompt": "A researcher emails a questionnaire link to all 480 members of a city running club. After two reminders, 84 members complete it. What is the response rate? Give your answer as a percentage to 1 decimal place.",
+          "hint": "Divide the number who took part by the number who were asked.",
+          "explain": "84 ÷ 480 × 100 = 17.5%. Dividing the other way (480 ÷ 84 ≈ 5.7) gives invitations per reply, not a percentage. More than four in five members did not reply, so the 84 may be the keenest runners.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "84/480*100",
+            "dp": 1
+          },
+          "answer": {
+            "value": 17.5,
+            "tolerance": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-optimism-items",
+          "prompt": "A researcher writes a 10-item optimism scale, with some items reversed. Across 60 students, those who agree with \"I expect good things to happen to me\" mostly also agree with the other positively worded items and disagree with the reversed ones. What does this pattern support?",
+          "hint": "Work out what is being compared with what in this pattern.",
+          "options": [
+            {
+              "text": "the scale's test-retest reliability",
+              "correct": false
+            },
+            {
+              "text": "the scale's internal consistency",
+              "correct": true
+            },
+            {
+              "text": "the scale's construct validity",
+              "correct": false
+            },
+            {
+              "text": "the scale's content validity",
+              "correct": false
+            }
+          ],
+          "explain": "Items answered on one occasion agree with each other: internal consistency. Test-retest needs two occasions. Agreeing items could all measure good mood rather than optimism, so construct validity needs links to other measures; content validity is about covering every part of optimism.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the scale's internal consistency"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "heading": "Choosing and evaluating the method",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Strengths. Bias: a survey reaches hundreds of people quickly and cheaply, so a well-drawn sample can represent its population."
+        },
+        {
+          "type": "text",
+          "text": "With no interviewer and no names, people admit more on sensitive topics, so [[social-desirability-bias|social desirability bias]] is usually weaker than in an interview, though not absent."
+        },
+        {
+          "type": "text",
+          "text": "Measurement: identical items in the same order make answers comparable, the survey repeatable and a scale's reliability checkable. Change: the same questionnaire given before and after an intervention, or every year, tracks change in attitudes and reported behaviour."
+        },
+        {
+          "type": "text",
+          "text": "Limitations. Measurement: answers show what people say, shaped by memory, self-insight and habits such as agreeing with everything, and no one can probe a misread item. Perspective: closed items allow only the researcher's categories, and a translated questionnaire may not mean the same thing in another culture ({{lesson:3.9}})."
+        },
+        {
+          "type": "text",
+          "text": "Bias: a low response rate can leave only the most interested ([[sampling-bias|sampling bias]]), and online surveys miss people with little internet access. Causality: most surveys measure variables as they are, so they show correlations, not causes; a survey experiment that randomly allocates versions, like Schwarz et al. (1985), is the exception."
+        },
+        {
+          "type": "text",
+          "text": "Ethics (responsibility). Surveys carry less risk than many methods, but consent is still needed, on an information page before the first item. Use anonymity where you can, let people skip items, store data securely and delete it afterwards, and give support details after sensitive items. Under-16s also need parental consent ({{lesson:4.7}})."
+        },
+        {
+          "type": "text",
+          "text": "Anonymous answers can't be traced to a person. That protects respondents but makes withdrawing after submission hard, so plan for it at the design stage."
+        },
+        {
+          "type": "text",
+          "text": "When to choose a survey: to describe attitudes or self-reported behaviour in many people, or to look for correlations between them. To test a cause, use an experiment; to see what people do, an observation; for depth on a few people's experiences, an interview."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, Paper 3 sources often report questionnaire results as means, percentages or graphs, and Q1 asks what limits their interpretation.",
+          "lesson": "9.4"
+        },
+        {
+          "type": "example",
+          "id": "ex-compare-observation",
+          "question": "Paper 2 Section A style. Compare and contrast the methodology of your survey class practical with that of a naturalistic observation. [6]",
+          "steps": [
+            "Same invented practical: the forgiveness survey.",
+            "Pair each point, our survey then the observation, and say why it matters; include similarities.",
+            "Band: this meets the 5–6 band: similarities and differences are explained in detail with accurate research terms."
+          ],
+          "answer": "Similarities. Both can give quantitative data: our forgiveness totals, and an observer's tallies of behaviour categories. Both need a pilot: ours showed that one item asked about two things, and an observation pilot would show which categories observers can't apply consistently. Differences. Our survey recorded what students said about forgiving, so it relied on their self-insight and was open to social desirability bias. A naturalistic observation of how friends make up after disagreements would record what people actually do, but not their feelings or friendship length, which our form asked directly. Our form took about ten minutes, so 14 students took part in one lunchtime; an observation might need many hours to see a few reconciliations, and two observers to check inter-rater reliability.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Similarities: quantitative data, piloting. Differences: self-report and social desirability versus what people actually do; feelings asked only by the survey; time and inter-rater reliability.",
+            "requires": [
+              "similarities",
+              "both",
+              "self-insight",
+              "social desirability",
+              "actually do",
+              "inter-rater reliability"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-design-survey",
+          "question": "Paper 2 Section A style. Your class practical was an experiment testing whether self-testing or rereading leads to better recall of 20 facts. Design a survey to investigate the same topic. [6]",
+          "steps": [
+            "Give the aim and why a survey fits, then the items, pilot, sample, procedure, analysis and ethics, each choice linked to the aim.",
+            "Band: this meets the 5–6 band: a workable design with the method's own features, explained in detail."
+          ],
+          "answer": "Aim: to investigate how often 16–18-year-olds use self-testing and rereading when revising, and which they believe works better. Method: a questionnaire, which reaches many students quickly with identical items. Items: a checklist of revision methods used in the last 7 days; a frequency item for each, from never to every day; a 5-item Likert scale on the belief that self-testing helps, with two items reverse-scored; and an open item, \"Why do you choose the methods you use?\" Pilot it with four students outside the sample and reword unclear items. Sample: 60 students stratified by Grades 11 and 12 in proportion to each year's size, picked at random from each year's list. Procedure: paper forms handed out and collected in tutor time to keep the response rate high. Analysis: percentages, scale totals and open answers coded into themes. Ethics: informed consent (parental for under-16s), no names, the right to skip items, forms destroyed after analysis.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Aim; questionnaire with reason; checklist, frequency items, Likert scale with reverse-scoring and an open item; pilot; stratified sample; administration and response rate; analysis; ethics.",
+            "requires": [
+              "aim",
+              "questionnaire",
+              "Likert",
+              "reverse-scored",
+              "open item",
+              "pilot",
+              "stratified",
+              "response rate",
+              "coded",
+              "consent"
+            ],
+            "forbids": [
+              "random allocation",
+              "independent variable"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-unseen-buddy",
+          "question": "Paper 2 Section B style. Unseen study: to see whether a school's buddy scheme reduces loneliness, researchers emailed a questionnaire to all 300 students who had joined the school in the past two years, and 45 completed it. Those who had chosen to have a buddy scored lower on the researchers' own 10-item loneliness scale. The researchers concluded that the scheme reduces loneliness. Discuss the study, referring to at least two of these concepts: causality, responsibility, bias, measurement. [15] Write only the bias paragraph.",
+          "steps": [
+            "Name the form of bias, tie it to the study's own figures, explain which way it could push the result, and say what would reduce it.",
+            "Band: a paragraph like this, with the concept linked to specific details of the study, supports the top band (13–15) if the rest of the essay keeps it up."
+          ],
+          "answer": "Bias is the study's main weakness: only 45 of 300 students replied, a response rate of 15%, and those who replied chose themselves. Students who felt the scheme had helped, or felt connected enough to answer school emails, may have replied more readily than the loneliest students, so the gap between students with and without a buddy could reflect who replied rather than the scheme. Social desirability bias may add to this: the school that runs the scheme sent the questionnaire, so students with buddies may have under-reported loneliness to avoid seeming ungrateful. The researchers should compare respondents with all 300 students by year group and buddy status, raise the rate with reminders, and use an anonymous form.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Bias: 15% response rate, self-selected respondents, which way non-response could push the result; social desirability from a school-run survey; compare respondents with the population, raise the rate, anonymity.",
+            "requires": [
+              "bias",
+              "response rate of 15%",
+              "chose themselves",
+              "who replied",
+              "social desirability",
+              "anonymous"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-compare",
+          "prompt": "Paper 2 Section A: \"Compare and contrast your survey's methodology with that of a semi-structured interview. [6]\" A student writes: \"Our survey gave quantitative data from 14 students in one lunchtime, while an interview gives qualitative data from fewer people. An interviewer can probe vague answers, which our form could not. Our anonymous form also reduced social desirability bias.\" What mainly keeps this answer out of the 5–6 band?",
+          "hint": "Check the answer against each half of the command term.",
+          "options": [
+            {
+              "text": "it gives no similarities between the methods",
+              "correct": true
+            },
+            {
+              "text": "it names no published study using either method",
+              "correct": false
+            },
+            {
+              "text": "it makes no judgement about the better method",
+              "correct": false
+            },
+            {
+              "text": "it relies on its practical rather than general points",
+              "correct": false
+            }
+          ],
+          "explain": "Every point is a difference, so only half of compare and contrast is done. The question is about your practical, so no published study is needed and its details help; nor is a verdict required.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it gives no similarities between the methods"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anonymous-withdraw",
+          "prompt": "A student's survey practical uses an anonymous paper form on arguments with siblings. Two days later, one respondent asks for her answers to be removed, but nothing on the forms shows whose is whose. What should the student have done when designing the survey?",
+          "hint": "Look for the plan that keeps both the anonymity and the right to withdraw.",
+          "options": [
+            {
+              "text": "asked respondents to write their names on the forms",
+              "correct": false
+            },
+            {
+              "text": "given each respondent a code to quote if withdrawing",
+              "correct": true
+            },
+            {
+              "text": "left out consent, since the forms were anonymous",
+              "correct": false
+            },
+            {
+              "text": "planned to discard every form if anyone withdrew",
+              "correct": false
+            }
+          ],
+          "explain": "A code only the respondent knows lets one form be found and removed without names. Names end the anonymity, anonymous forms still need consent, and discarding every form wastes everyone else's data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "given each respondent a code to quote if withdrawing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Survey (questionnaire): the same fixed questions put to many respondents, usually answered in writing, giving self-reported data. Closed items (yes or no, categories, checklists, rankings, ratings) give quantitative data; open items give qualitative data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Likert scale: several statements on one attitude or trait, each rated on the same agreement scale and totalled. Reverse-score negatively worded items first (on a 1–5 scale, score = 6 − answer). The answers are ordinal data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Response rate = completed ÷ invited × 100. A low rate risks a biased sample, however many people replied, because respondents chose themselves."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Scale reliability: test-retest (same people twice, scores correlated) and internal consistency (items on one construct agree). Validity: face, content, construct. Reliable is not necessarily valid."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Wording faults: leading, double-barrelled, loaded, vague and double-negative items. Answer categories shift reports too (Schwarz et al., 1985: higher TV-time categories, higher reported viewing)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Hazan and Shaver (1987): in a newspaper love-quiz survey, just over half the respondents chose the secure description; the sample was self-selected and the key measure a single forced-choice item."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Adding up a Likert scale without reverse-scoring the negatively worded items. Reverse them first (on a 1–5 scale, 6 minus the answer), or agreeing and disagreeing answers cancel out.",
+    "Saying only who was in the sample, not how they were chosen. Old Paper 3 schemes from November 2023 to May 2026 gave no marks for that; when you describe your practical, give both."
+  ],
+  "examTips": [
+    "Describe (Paper 2 Section A, 4 marks): say what you did in your own survey, with one real item and the numbers; the 2027 specimen scheme keeps answers about the method in general in the low band.",
+    "Unseen survey study (Paper 2 Section B, 15 marks): check the response rate, who chose to reply, how each construct was measured, and whether a causal conclusion rests on correlational data; tie each point to those details."
+  ],
+  "readingMinutes": 32
+}

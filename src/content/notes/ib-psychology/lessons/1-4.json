@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "1.4",
+  "slug": "neurotransmission",
+  "title": "Neurotransmission",
+  "level": "SL",
+  "topic": 1,
+  "summary": "Neurons pass signals to each other with chemicals: an electrical impulse releases a [[neurotransmitter|neurotransmitter]], which crosses the [[synapse|synapse]] and excites or inhibits the next neuron. Drugs that strengthen ([[agonist|agonists]]) or weaken ([[antagonist|antagonists]]) this signal treat depression, psychosis and Parkinson's disease, and let researchers test what a neurotransmitter does in behaviour.",
+  "goals": [
+    {
+      "text": "Describe the steps of synaptic transmission, from action potential to [[reuptake|reuptake]], including excitation and inhibition.",
+      "bullets": [
+        "1.4.1"
+      ]
+    },
+    {
+      "text": "Classify a substance as an agonist or antagonist from its action at the synapse.",
+      "bullets": [
+        "1.4.2"
+      ]
+    },
+    {
+      "text": "Explain how drug treatments and drug studies use [[neurotransmission|neurotransmission]] to improve health, with one study on [[serotonin|serotonin]].",
+      "bullets": [
+        "1.4.3"
+      ]
+    },
+    {
+      "text": "Evaluate neurotransmitter research with the concepts, and answer Paper 1 questions with explained examples.",
+      "bullets": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2",
+    "1.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "synaptic transmission",
+    "agonists and antagonists",
+    "neurotransmitters and behaviour",
+    "SSRIs and serotonin",
+    "acetylcholine and memory",
+    "reuptake"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-fmri-lag",
+      "prompt": "[[fmri|fMRI]] locates activity to a few millimetres but lags it by seconds. Does it suit comparing two neighbouring areas while volunteers spend ten minutes learning a route?",
+      "hint": "Weigh what the question needs in time and in place against what fMRI offers.",
+      "options": [
+        {
+          "text": "No: fMRI shows only the structure of each area, not activity",
+          "correct": false
+        },
+        {
+          "text": "Yes: the learning lasts minutes and fMRI tells the areas apart",
+          "correct": true
+        },
+        {
+          "text": "No: a lag of seconds makes fMRI useless for any learning task",
+          "correct": false
+        },
+        {
+          "text": "Yes: fMRI records each neuron firing at the moment it fires",
+          "correct": false
+        }
+      ],
+      "explain": "Learning a route changes activity over minutes, so a lag of seconds hardly matters, and millimetre precision separates neighbouring areas. MRI is the structural scan; fMRI follows blood oxygen, not firing. Revise it in {{lesson:1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "Yes: the learning lasts minutes and fMRI tells the areas apart"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-ltp-effect",
+      "prompt": "A pianist practises the same passage every day, and long-term potentiation strengthens the synapses it uses. What changes at those synapses?",
+      "hint": "Recall what [[ltp|LTP]] changes, and at which synapses.",
+      "options": [
+        {
+          "text": "New synapses form where there were none before",
+          "correct": false
+        },
+        {
+          "text": "Weak synapses nearby are removed to save energy",
+          "correct": false
+        },
+        {
+          "text": "Another area of cortex takes over playing the passage",
+          "correct": false
+        },
+        {
+          "text": "The same signal has a bigger effect on the receiving neuron",
+          "correct": true
+        }
+      ],
+      "explain": "LTP makes an existing synapse pass the same signal more strongly. New synapses are synaptogenesis, removing weak ones is pruning, and another area taking over is cortical remapping. Revise it in {{lesson:1.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "The same signal has a bigger effect on the receiving neuron"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "synaptic-transmission",
+      "heading": "How a signal crosses a synapse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You touch a hot pan and pull your hand away before you notice the pain. In that moment the signal passed along several neurons. At each gap between them it changed from electrical to chemical and back."
+        },
+        {
+          "type": "definition",
+          "term": "neurotransmission",
+          "statement": "The passing of a signal from one neuron to the next: an electrical impulse travels along the sending neuron, then a chemical carries the signal across the gap to the next cell.",
+          "plain": "Electrical along a neuron, chemical between neurons."
+        },
+        {
+          "type": "definition",
+          "term": "synapse",
+          "statement": "The junction where one neuron passes a signal to another cell. It is made up of the sending neuron's axon terminal, a tiny gap called the synaptic cleft, and the membrane of the receiving cell.",
+          "plain": "The meeting point of two neurons, including the gap between them."
+        },
+        {
+          "type": "definition",
+          "term": "neurotransmitter",
+          "statement": "A chemical that a neuron releases into a synapse, where it binds to [[receptor|receptors]] on the next cell and changes that cell's activity. It acts locally and within milliseconds, unlike a hormone, which travels in the blood.",
+          "plain": "The chemical message that crosses the gap."
+        },
+        {
+          "type": "definition",
+          "term": "receptor",
+          "statement": "A protein, usually on the receiving cell, that only particular chemicals fit, like a key in a lock. When a neurotransmitter or a drug shaped like it binds, the receiving cell becomes more or less likely to fire.",
+          "plain": "The lock on the next neuron that the chemical key fits."
+        },
+        {
+          "type": "text",
+          "text": "The process runs in five steps. The sending neuron is presynaptic; the receiving one is postsynaptic."
+        },
+        {
+          "type": "text",
+          "text": "1. Action potential. An electrical impulse travels down the axon of the presynaptic neuron. It is all-or-none: the neuron either fires fully or not at all."
+        },
+        {
+          "type": "text",
+          "text": "2. Release. When the impulse reaches the axon terminal, calcium ions flow in. Small sacs called vesicles fuse with the terminal's membrane and empty their neurotransmitter into the synaptic cleft."
+        },
+        {
+          "type": "text",
+          "text": "3. Binding. The neurotransmitter crosses the cleft and binds to receptors on the postsynaptic neuron. Each receptor accepts only certain chemicals."
+        },
+        {
+          "type": "text",
+          "text": "4. Excitation or inhibition. Binding changes the electrical charge of the postsynaptic neuron. The neuron adds up all the inputs arriving from many synapses. It fires its own action potential only if the total reaches a threshold."
+        },
+        {
+          "type": "text",
+          "text": "5. Ending the signal. The neurotransmitter is cleared from the cleft. Most neurotransmitters are mainly taken back into the presynaptic neuron (reuptake); acetylcholine is instead broken down by an enzyme, acetylcholinesterase. The synapse is then ready for the next signal."
+        },
+        {
+          "type": "definition",
+          "term": "excitatory and inhibitory neurotransmitters",
+          "statement": "Excitatory neurotransmission makes the receiving neuron more likely to fire; glutamate usually works this way. Inhibitory neurotransmission makes it less likely to fire; GABA usually works this way. The receptor a chemical binds to, not the chemical alone, decides the effect.",
+          "plain": "Some signals say go, some say stop."
+        },
+        {
+          "type": "text",
+          "text": "The receptor matters. Acetylcholine makes skeletal muscle contract, but at the heart a different receptor type lets it slow the heartbeat."
+        },
+        {
+          "type": "definition",
+          "term": "reuptake",
+          "statement": "The return of a neurotransmitter from the synaptic cleft into the neuron that released it, through transporter proteins, which ends its action and lets it be reused. It is different from breakdown by enzymes.",
+          "plain": "The sending neuron vacuums its chemical back up."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-reuptake",
+          "question": "Paper 1 Section A style. Explain the role of reuptake in neurotransmission, with reference to one example. [4]",
+          "steps": [
+            "Plan: what reuptake does, then one example explained and linked back. This meets the 3–4 band."
+          ],
+          "answer": "Reuptake ends a neurotransmitter's signal. After the neurotransmitter has bound to receptors on the postsynaptic neuron, transporter proteins carry it from the synaptic cleft back into the presynaptic neuron, where it is stored and reused. So reuptake controls how long a neurotransmitter keeps acting on the next neuron. One example is a selective serotonin reuptake inhibitor (SSRI), such as fluoxetine, used to treat depression. It blocks the serotonin transporter, so serotonin is cleared from the cleft more slowly. Serotonin stays in the synapse for longer and keeps binding to receptors, which increases serotonin transmission. The example shows that when reuptake is slowed the signal lasts longer, which is why reuptake normally limits a neurotransmitter's effect.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "reuptake: transporter proteins return the neurotransmitter from the cleft to the presynaptic neuron, ending the signal; SSRIs block the serotonin transporter so serotonin stays longer and transmission increases",
+            "requires": [
+              [
+                "transporter"
+              ],
+              [
+                "presynaptic"
+              ],
+              [
+                "synaptic cleft"
+              ],
+              [
+                "SSRI"
+              ],
+              [
+                "stays in the synapse for longer"
+              ],
+              [
+                "blocks the serotonin transporter"
+              ]
+            ],
+            "forbids": [
+              "blocks serotonin receptors",
+              "breaks down serotonin"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-blocked-release",
+          "prompt": "Imagine a toxin that stops the vesicles in an axon terminal from emptying. Action potentials still reach the terminal as normal. What happens to the postsynaptic neuron?",
+          "hint": "Follow the five steps in order and find the first one that cannot happen.",
+          "options": [
+            {
+              "text": "It fires more often as the signal builds up",
+              "correct": false
+            },
+            {
+              "text": "It gets no signal from that synapse",
+              "correct": true
+            },
+            {
+              "text": "It takes up neurotransmitter faster than before",
+              "correct": false
+            },
+            {
+              "text": "It does not need the chemical, as the impulse jumps the gap",
+              "correct": false
+            }
+          ],
+          "explain": "With no release, nothing crosses the cleft and no receptors are bound. The impulse cannot jump the gap: between neurons the signal is chemical. Reuptake is done by the presynaptic neuron.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It gets no signal from that synapse"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-summation",
+          "prompt": "Neuron K receives two inputs at the same moment. One releases glutamate onto excitatory receptors; the other releases GABA onto inhibitory receptors, and the GABA input is much stronger. What does K most likely do?",
+          "hint": "Add up the inputs before deciding.",
+          "options": [
+            {
+              "text": "It fires because any excitatory input is enough",
+              "correct": false
+            },
+            {
+              "text": "It fires a weaker action potential than usual",
+              "correct": false
+            },
+            {
+              "text": "It treats the GABA as an excitatory signal",
+              "correct": false
+            },
+            {
+              "text": "It stays quiet because inhibition outweighs excitation",
+              "correct": true
+            }
+          ],
+          "explain": "The stronger inhibitory input keeps the total below threshold. A weaker action potential is impossible: firing is all-or-none. GABA's effect on an inhibitory receptor does not flip.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It stays quiet because inhibition outweighs excitation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "agonists-antagonists",
+      "heading": "Agonists and antagonists",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Many smokers say a cigarette helps them concentrate. Nicotine does this by fitting the same receptors as acetylcholine, a neurotransmitter involved in attention, memory and muscle movement."
+        },
+        {
+          "type": "definition",
+          "term": "agonist",
+          "statement": "A substance that increases the effect of a neurotransmitter at the synapse, either by binding to its receptors and activating them or indirectly, for example by raising its release or slowing its reuptake or breakdown.",
+          "plain": "It turns the neurotransmitter's signal up."
+        },
+        {
+          "type": "definition",
+          "term": "antagonist",
+          "statement": "A substance that reduces the effect of a neurotransmitter at the synapse, usually by binding to its receptors without activating them, so the neurotransmitter cannot bind there.",
+          "plain": "It turns the neurotransmitter's signal down, often by sitting in the lock."
+        },
+        {
+          "type": "text",
+          "text": "Agonists work in four main ways."
+        },
+        {
+          "type": "text",
+          "text": "1. Mimic. Bind to the receptor and activate it as the neurotransmitter would. Nicotine activates one type of acetylcholine receptor."
+        },
+        {
+          "type": "text",
+          "text": "2. Increase release. Make the presynaptic neuron release more neurotransmitter. Amphetamine raises the amount of [[dopamine|dopamine]] released."
+        },
+        {
+          "type": "text",
+          "text": "3. Block reuptake. Leave the neurotransmitter in the cleft for longer. SSRIs do this for serotonin; cocaine does it for dopamine."
+        },
+        {
+          "type": "text",
+          "text": "4. Block breakdown. Stop the enzyme that breaks the neurotransmitter down."
+        },
+        {
+          "type": "text",
+          "text": "Antagonists mostly work by occupying the receptor. The receptor is filled but not switched on, so the neurotransmitter's message is lost. Most antipsychotic drugs block one type of dopamine receptor; scopolamine blocks one type of acetylcholine receptor."
+        },
+        {
+          "type": "mistake",
+          "text": "Calling every drug that \"blocks\" something an antagonist. SSRIs block reuptake but increase serotonin's effect, so they are indirect agonists (the May 2021 and May 2025 schemes call them serotonin agonists). Ask whether the neurotransmitter's effect goes up or down."
+        },
+        {
+          "type": "text",
+          "text": "Study: Antonova et al. (2011)."
+        },
+        {
+          "type": "text",
+          "text": "Aim. To find out whether blocking acetylcholine changes activity in the hippocampus while people learn a spatial layout."
+        },
+        {
+          "type": "text",
+          "text": "Method. A double-blind, placebo-controlled lab experiment with a repeated measures design. Healthy young men were tested twice, once after scopolamine and once after a placebo. In an [[fmri|fMRI]] scanner they learned where a hidden target was in a virtual arena."
+        },
+        {
+          "type": "text",
+          "text": "Findings. With scopolamine, hippocampal activity while they learned (encoded) the location was lower than with the placebo."
+        },
+        {
+          "type": "text",
+          "text": "Conclusion. Acetylcholine seems to support the hippocampal activity involved in forming spatial memories."
+        },
+        {
+          "type": "text",
+          "text": "Strength. Double-blind placebo control rules out expectation effects, and each man was his own control, so the drug is the likeliest cause of the difference (causality)."
+        },
+        {
+          "type": "text",
+          "text": "Limitation. A small all-male sample limits generalizability to women and older adults (bias)."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-antagonist",
+          "question": "Paper 1 Section A style. Explain how an antagonist changes neurotransmission, with reference to one example. [4]",
+          "steps": [
+            "Plan: what an antagonist does, then one example explained and linked back. This meets the 3–4 band."
+          ],
+          "answer": "An antagonist reduces the effect of a neurotransmitter at the synapse. Most antagonists bind to the neurotransmitter's receptors without activating them. While they occupy the receptors, the neurotransmitter cannot bind, so the receiving neuron gets a weaker signal. Scopolamine is an antagonist at acetylcholine receptors. Antonova et al. (2011) gave healthy young men scopolamine or a placebo before an fMRI scan while they learned locations in a virtual arena. With scopolamine, activity in the hippocampus during learning was lower than with the placebo. Because scopolamine stops acetylcholine from binding, this suggests that acetylcholine transmission supports the hippocampal activity needed to encode spatial memories. So the example shows the antagonist working as the term predicts: a blocked receptor means less of the neurotransmitter's normal effect.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "antagonist binds receptors without activating them so the neurotransmitter cannot bind; scopolamine blocks acetylcholine receptors and lowered hippocampal activity during spatial encoding (Antonova et al. 2011)",
+            "requires": [
+              [
+                "without activating"
+              ],
+              [
+                "cannot bind"
+              ],
+              [
+                "scopolamine"
+              ],
+              [
+                "acetylcholine"
+              ],
+              [
+                "hippocampus",
+                "hippocampal"
+              ],
+              [
+                "placebo"
+              ]
+            ],
+            "forbids": [
+              "scopolamine is an agonist",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-enzyme-blocker",
+          "prompt": "A medicine for memory problems blocks the enzyme that breaks down acetylcholine in the synapse. How does it change acetylcholine transmission?",
+          "hint": "Decide whether the neurotransmitter's effect rises or falls, then check how the medicine gets there.",
+          "options": [
+            {
+              "text": "It is an agonist: acetylcholine lasts longer in the cleft",
+              "correct": true
+            },
+            {
+              "text": "It is an antagonist: it blocks part of the synapse",
+              "correct": false
+            },
+            {
+              "text": "It is an agonist: it binds to acetylcholine receptors",
+              "correct": false
+            },
+            {
+              "text": "It has no effect: reuptake still clears the synapse",
+              "correct": false
+            }
+          ],
+          "explain": "Acetylcholine is broken down more slowly, so it keeps binding and its effect rises: an indirect agonist. \"It blocks something\" is the slip that leads to antagonist. The medicine acts on the enzyme, not the receptor, and acetylcholine is cleared mainly by breakdown.",
+          "verify": {
+            "kind": "choice",
+            "truth": "It is an agonist: acetylcholine lasts longer in the cleft"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-overdose-drug",
+          "prompt": "Paramedics give a drug that binds to opioid receptors without switching them on. It pushes heroin off the receptors and reverses an overdose. What kind of substance is the drug?",
+          "hint": "Ask what it does to the receptor and to the effect of whatever normally binds there.",
+          "options": [
+            {
+              "text": "an agonist",
+              "correct": false
+            },
+            {
+              "text": "a reuptake inhibitor",
+              "correct": false
+            },
+            {
+              "text": "an antagonist",
+              "correct": true
+            },
+            {
+              "text": "an excitatory neurotransmitter",
+              "correct": false
+            }
+          ],
+          "explain": "It occupies the receptor without activating it, so the opioid's effect falls: an antagonist. Heroin itself is the agonist here. A reuptake inhibitor acts on transporters, not receptors.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an antagonist"
+          }
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "heading": "Using neurotransmission to improve health",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Medicines for depression, psychosis and Parkinson's disease each change one step of neurotransmission."
+        },
+        {
+          "type": "definition",
+          "term": "serotonin",
+          "statement": "A neurotransmitter involved in mood, sleep, appetite, impulse control and social behaviour. The idea that low serotonin on its own causes depression is an oversimplification the evidence does not support.",
+          "plain": "A chemical messenger linked to mood and to how we treat others."
+        },
+        {
+          "type": "definition",
+          "term": "dopamine",
+          "statement": "A neurotransmitter involved in movement, motivation and reward. Research suggests it signals wanting and expected reward more than pleasure itself.",
+          "plain": "A chemical messenger for wanting and for movement."
+        },
+        {
+          "type": "text",
+          "text": "1. Depression. SSRIs block serotonin reuptake. They help many patients, though the average benefit over a placebo is modest. {{lesson:5.8}} covers them as a treatment."
+        },
+        {
+          "type": "text",
+          "text": "2. Psychosis. Most antipsychotic drugs are dopamine antagonists: they block one type of dopamine receptor and reduce symptoms such as hallucinations."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-health",
+          "question": "Paper 1 Section A style. Explain how understanding neurotransmission can improve health, with reference to one example. [4]",
+          "steps": [
+            "Plan: what knowing the steps lets psychologists do, then one treatment explained and linked back. This meets the 3–4 band."
+          ],
+          "answer": "Knowing the steps of neurotransmission lets psychologists find which step has gone wrong, such as too little of a neurotransmitter being released, and choose a drug that changes that step. In Parkinson's disease, neurons that make dopamine die, so less dopamine is released in the brain circuits that control movement, and people develop tremor, stiffness and slow movement. Dopamine swallowed as a pill cannot pass from the blood into the brain, but L-dopa, the chemical the brain builds dopamine from, can. Brain cells turn it into dopamine, so more is released and binds to dopamine receptors, and movement improves for many patients: L-dopa acts as an agonist by raising release. The example shows how understanding one step, release, led to a treatment, although L-dopa eases the symptoms without stopping the neurons from dying.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "knowing the steps shows which one fails and which drug can change it; in Parkinson's disease dopamine neurons die so less dopamine is released; L-dopa crosses into the brain, is turned into dopamine, raises release and binding at dopamine receptors, so movement improves; it eases symptoms but does not stop neuron loss",
+            "requires": [
+              [
+                "dopamine"
+              ],
+              [
+                "L-dopa"
+              ],
+              [
+                "less dopamine is released"
+              ],
+              [
+                "more is released"
+              ],
+              [
+                "receptors"
+              ],
+              [
+                "movement"
+              ],
+              [
+                "agonist"
+              ]
+            ],
+            "forbids": [
+              "L-dopa is an antagonist",
+              "cures Parkinson",
+              "proves",
+              "more dopamine is released in Parkinson"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Drug studies use the same logic to test what a neurotransmitter does in behaviour."
+        },
+        {
+          "type": "text",
+          "text": "Study: Crockett et al. (2010)."
+        },
+        {
+          "type": "text",
+          "text": "Aim. To find out whether serotonin affects moral judgement and social decisions."
+        },
+        {
+          "type": "text",
+          "text": "Method. A double-blind, placebo-controlled lab experiment. Each healthy volunteer came to three sessions at least a week apart and took a single dose of citalopram (an SSRI), a placebo or atomoxetine (a drug that acts on noradrenaline instead), one per session, in counterbalanced order. They judged moral dilemmas and played the ultimatum game, accepting or rejecting another player's split of a sum of money."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Under citalopram, volunteers judged harming one person to save several as less acceptable in personal, emotionally vivid dilemmas. They also rejected fewer unfair offers, and rejecting an offer costs the other player money. Atomoxetine had neither effect."
+        },
+        {
+          "type": "text",
+          "text": "Conclusion. Increasing serotonin's effect seems to make people more averse to harming others."
+        },
+        {
+          "type": "text",
+          "text": "Strength. The atomoxetine condition shows the effect came from the serotonin drug, not from any drug that changes brain chemistry (causality)."
+        },
+        {
+          "type": "text",
+          "text": "Limitation. Hypothetical dilemmas and a money game in a lab may not reflect real moral behaviour (measurement)."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, dopamine's role in wanting and reward comes back in research on motivation.",
+          "lesson": "9.2"
+        },
+        {
+          "type": "check",
+          "id": "check-gaba-insomnia",
+          "prompt": "Imagine a sleep medicine that increases GABA's effect helps many people with insomnia. A classmate concludes that insomnia is caused by too little GABA. What is the best response?",
+          "hint": "Ask what a treatment that works can and cannot tell you.",
+          "options": [
+            {
+              "text": "The classmate goes too far, as drugs also help where the system is healthy",
+              "correct": true
+            },
+            {
+              "text": "GABA is excitatory, so the drug should cause wakefulness",
+              "correct": false
+            },
+            {
+              "text": "The classmate is right, since the drug helped many",
+              "correct": false
+            },
+            {
+              "text": "The drug is an antagonist, so GABA activity fell",
+              "correct": false
+            }
+          ],
+          "explain": "A drug can act on a system that was never faulty, so its success does not show the cause. GABA is usually inhibitory, which is why boosting it (an agonist) aids sleep.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The classmate goes too far, as drugs also help where the system is healthy"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-caffeine",
+          "question": "Paper 1 Section B style, health and well-being. Mira, 17, drinks two cans of a caffeinated energy drink after dinner so she can revise late. She feels alert for the first hour, but most nights she is still awake after 1 a.m. On Sundays, when she skips the drinks, she wakes with a headache and feels tired all morning. Explain Mira's experiences with reference to neurotransmission. [6]",
+          "steps": [
+            "Plan: the mechanism (adenosine and its receptors), then each step applied to a detail of the scenario: the first hour, the late nights, the Sundays. This meets the 5–6 band; generic caffeine facts with no link to Mira stay lower."
+          ],
+          "answer": "While Mira is awake, her brain builds up adenosine, a chemical messenger that binds to adenosine receptors and dampens the activity of neurons that keep her alert. The longer she revises, the more adenosine binds, so the pressure to sleep grows. Caffeine is an adenosine antagonist: it binds to the same receptors without activating them, so adenosine cannot bind. With less of this damping, Mira feels alert in the first hour after her two cans. Caffeine stays active in the body for several hours, so drinks taken after dinner are still blocking her adenosine receptors at bedtime, which fits her still being awake after 1 a.m. Because she drinks them most nights, her brain has adapted to caffeine. When she skips them on Sundays, adenosine's effect is no longer blocked, and headaches and tiredness are well-documented withdrawal symptoms in regular users.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "adenosine builds up and promotes sleepiness via its receptors; caffeine is an adenosine antagonist so Mira feels alert; caffeine lasts hours so after-dinner drinks keep her awake past 1 a.m.; regular use leads to adaptation and Sunday withdrawal headaches and tiredness",
+            "requires": [
+              [
+                "adenosine"
+              ],
+              [
+                "antagonist"
+              ],
+              [
+                "without activating"
+              ],
+              [
+                "after dinner"
+              ],
+              [
+                "1 a.m."
+              ],
+              [
+                "Sundays"
+              ],
+              [
+                "withdrawal"
+              ]
+            ],
+            "forbids": [
+              "caffeine is an agonist",
+              "caffeine increases adenosine"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality, a strength. A double-blind, placebo-controlled drug study in which every volunteer takes each drug, in counterbalanced order, is a true experiment, so a difference in behaviour can be put down to the drug, within that sample and task (Crockett et al., 2010)."
+        },
+        {
+          "type": "text",
+          "text": "Causality, a limitation. A drug that helps does not show the cause of the problem. Moncrieff et al. (2022) found no consistent evidence linking depression to low serotonin, though others dispute this."
+        },
+        {
+          "type": "text",
+          "text": "Measurement. Synapses in a living person cannot be sampled, so a neurotransmitter's role is inferred from drug effects, [[brain-imaging|brain imaging]] or chemicals in blood. Claims about synaptic levels rest on indirect measures."
+        },
+        {
+          "type": "text",
+          "text": "Bias. Many drug studies use small samples of healthy young adults; Antonova et al. (2011) tested only men. Results may not generalize to women, older people or patients."
+        },
+        {
+          "type": "text",
+          "text": "Perspective. Thoughts, relationships and life events also shape mood, and psychological treatments help too ({{lesson:5.9}}). Reducing behaviour to one chemical leaves these out."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility. Drug studies can cause side effects, so volunteers need full information and the right to withdraw. Telling patients they simply have a \"chemical imbalance\" goes beyond the evidence."
+        },
+        {
+          "type": "check",
+          "id": "check-which-concept",
+          "prompt": "A study tests a mood drug on 30 students aged 18 to 22 at one university, then claims the drug improves mood in adults generally. Which concept does this weakness show most directly?",
+          "hint": "Compare what the study did with what it claims.",
+          "options": [
+            {
+              "text": "causality",
+              "correct": false
+            },
+            {
+              "text": "measurement",
+              "correct": false
+            },
+            {
+              "text": "perspective",
+              "correct": false
+            },
+            {
+              "text": "bias",
+              "correct": true
+            }
+          ],
+          "explain": "The sample is narrow, so applying the result to all adults is a sampling bias problem: older or unwell adults may respond differently. Causality would be the issue if there were no placebo control, which the prompt does not say.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bias"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-band",
+          "prompt": "Section A: \"Explain how an agonist changes neurotransmission, with one example. [4]\" W: \"An agonist increases a neurotransmitter's effect. Morphine is an agonist used to treat severe pain.\" X: \"An agonist blocks receptors so the neurotransmitter cannot bind, as morphine does to endorphins.\" Y: \"An agonist increases a neurotransmitter's effect. Morphine binds to and activates opioid receptors as endorphins do, so the pain-dampening signal gets stronger.\" Z: \"Morphine reduces pain, and people who use it often can become addicted.\" Which is the only one that can reach the 3–4 band?",
+          "hint": "Check each answer's knowledge, then whether its example is explained and linked to the term.",
+          "options": [
+            {
+              "text": "Answer W",
+              "correct": false
+            },
+            {
+              "text": "Answer X",
+              "correct": false
+            },
+            {
+              "text": "Answer Z",
+              "correct": false
+            },
+            {
+              "text": "Answer Y",
+              "correct": true
+            }
+          ],
+          "explain": "Y defines the term and explains how morphine acts at the receptor. W names an example without explaining it, which stays low. X describes an antagonist; Z gives behaviour with no mechanism.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Answer Y"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan. \"In the context of health and well-being, to what extent has research on neurotransmission improved health?\" [15] The question names no concept: the answer chooses its own."
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write argument 2 at the 13–15 band's standard (concept explained, applied to evidence, judged).",
+          "steps": [
+            "Claim. To a large extent for treatment, much less for explaining causes.",
+            "Argument 1, causality (strength). Double-blind drug experiments show a neurotransmitter change alters behaviour (Crockett et al., 2010); SSRIs and antipsychotics help many patients.",
+            "Argument 2, causality (limitation). A working treatment does not reveal a cause: the paragraph below.",
+            "Argument 3, measurement. Synaptic levels cannot be measured directly in living people.",
+            "Counter-argument, perspective. Psychological treatments also work; chemistry is one level of explanation.",
+            "Conclusion. Answer \"to what extent\" from these arguments (next example)."
+          ],
+          "answer": "Drug treatments show that changing serotonin transmission can reduce the symptoms of depression, but this does not show that a lack of serotonin caused the depression. A headache eased by a painkiller was not caused by a lack of painkiller; in the same way, a drug that helps does not reveal the cause. SSRIs block serotonin reuptake within hours, yet improvement usually takes several weeks, which suggests that slower changes in the brain, not simply more serotonin, lie behind recovery. Moncrieff et al. (2022) reviewed earlier reviews and found no consistent evidence that depression is linked to low serotonin, though other researchers dispute how far this goes. So for causality, research on neurotransmission has improved treatment more than it has explained why people develop depression, and claims of a simple chemical imbalance go beyond the evidence.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "a working treatment does not show the cause; SSRIs act within hours but help over weeks; Moncrieff et al. 2022 found no consistent link between depression and low serotonin; research improved treatment more than causal explanation",
+            "requires": [
+              [
+                "does not show"
+              ],
+              [
+                "several weeks"
+              ],
+              [
+                "Moncrieff"
+              ],
+              [
+                "causality"
+              ],
+              [
+                "improved treatment"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "chemical imbalance is the cause"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments and with no new evidence, as the 13–15 band asks."
+          ],
+          "answer": "Overall, research on neurotransmission has improved health and well-being to a considerable extent through treatment: placebo-controlled experiments give fairly strong causal evidence that drugs acting at synapses change mood and behaviour for many people. It has done much less to establish what causes problems such as depression, because a working treatment does not identify a cause and synaptic activity cannot be measured directly in living people. Its best use is therefore as one part of care, alongside psychological and social approaches, rather than as a complete explanation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "considerable extent for treatment via placebo-controlled causal evidence; limited for causes because a working treatment does not identify a cause and synapses cannot be measured directly; one part of care with psychological approaches",
+            "requires": [
+              [
+                "considerable extent"
+              ],
+              [
+                "placebo"
+              ],
+              [
+                "does not identify a cause"
+              ],
+              [
+                "measured directly"
+              ],
+              [
+                "psychological"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Neurotransmission: an action potential reaches the axon terminal, vesicles release neurotransmitter into the synaptic cleft, it binds to receptors on the next neuron, and the signal ends by reuptake or enzyme breakdown.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "An agonist increases a neurotransmitter's effect (it activates the receptor, or raises release, or slows reuptake or breakdown); an antagonist reduces it, usually by occupying the receptor without activating it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Excitatory input makes the next neuron more likely to fire and inhibitory input less likely; the receptor decides the effect, and the neuron fires, all-or-none, only if its summed input reaches threshold.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Antonova et al. (2011): scopolamine, an acetylcholine antagonist, lowered hippocampal activity while healthy young men learned a virtual spatial task (fMRI, double-blind, placebo-controlled).",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Crockett et al. (2010): a single dose of the SSRI citalopram made healthy volunteers judge harming others as less acceptable and reject fewer unfair offers, linking serotonin to harm aversion.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "A drug that relieves symptoms shows that changing a neurotransmitter can help, not that a lack of it caused the problem (causality).",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the electrical impulse jumps the synapse. The signal is electrical along a neuron, chemical between neurons.",
+    "Arguing that because SSRIs help, low serotonin causes depression. A working treatment does not identify the cause."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks), \"Explain ... with reference to one example\": define the term, say how it works at the synapse, then explain the example and link it back. A study or a hypothetical example both count.",
+    "Paper 1 Section B (6 marks): apply each step of the mechanism to a detail of the scenario. The 5–6 band needs knowledge applied, not listed beside the scenario.",
+    "Old bank questions (2019 guide) ask for one agonist or antagonist's effect on behaviour with one study. The May 2025 Paper 1 schemes credited only the first one named, so pick one and develop it."
+  ],
+  "readingMinutes": 32
+}

@@ -162,8 +162,7 @@ describe("notes home", () => {
   });
 
   it("renders a link for courses with notes and an unlinked 'Coming soon' row for the rest", () => {
-      // One row per course: HL and SL merge into a single row.
-      expect(soon.map((row) => row.getAttribute("data-notes-soon"))).toEqual(["igcse-economics-0455", "ib-psychology-hl", "ib-history-hl", "ib-ess-hl"]);
+    // Every IGCSE and IB course has notes now, so hide one to see its "Coming soon" row.
     const restore = setCoursePublishedForTests(false, "igcse-economics-0455");
     try {
       const { container } = render(<NotesHome banks={banks} />);
@@ -171,7 +170,7 @@ describe("notes home", () => {
       const aa = container.querySelector('[data-notes="ib-hl"], [data-notes="ib-sl"]') as HTMLAnchorElement;
       expect(aa.getAttribute("href")).toBe("/revision-notes/ib-math-aa");
       const soon = [...container.querySelectorAll("[data-notes-soon]")];
-    // IB Psychology, IB History and IB ESS (launched 2026-12-16) have no notes yet; every other IGCSE and IB course does, so hide one more.
+      expect(soon.map((row) => row.getAttribute("data-notes-soon"))).toEqual(["igcse-economics-0455"]);
       for (const row of soon) {
         expect(row.tagName).not.toBe("A");
         expect(within(row as HTMLElement).getByText("Coming soon")).toBeTruthy();
