@@ -24,6 +24,11 @@ export function hasPublishedExplanations(bank: string): boolean {
   return (availableByBank.get(bank)?.size ?? 0) > 0;
 }
 
+/** How many of a bank's questions have a published worked explanation. */
+export function publishedExplanationCount(bank: string): number {
+  return availableByBank.get(bank)?.size ?? 0;
+}
+
 export function explanationObjectPath(bank: string, questionId: string): string {
   const path = `explanations/${bank}/${questionId}.json`;
   if (!EXPLANATION_PATH.test(path)) throw new Error("Explanation path is invalid");

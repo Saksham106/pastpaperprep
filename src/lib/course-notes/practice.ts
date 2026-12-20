@@ -7,6 +7,8 @@ import retrieval0580Json from "@/data/igcse-0580-section-retrieval-v3.json";
 import retrieval0606Json from "@/data/igcse-0606-section-retrieval-v3.json";
 import { hasFreeTier, isPreviewQuestion } from "@/lib/access";
 import type { BankSlug } from "@/lib/banks";
+import { getCatalogBank } from "@/lib/catalog";
+import { publishedExplanationCount } from "@/lib/explanations";
 import { CURRENT_SYLLABUS_TAG_FILES } from "@/lib/current-syllabus-tags.mjs";
 import type { PracticeConfig } from "./config";
 import { isExtension, lessonPath, type Course } from "./course";
@@ -159,6 +161,15 @@ const perView = <T,>(make: (view: ViewLevel) => T): PerView<T> => ({ base: make(
 
 export type FreeTopic = { name: string; href: string; free: number };
 
+/** Worked-explanation coverage of a bank, so practice copy promises only what is published. */
+export type ExplanationCoverage = "all" | "some" | "none";
+export function explanationCoverage(bank: string): ExplanationCoverage {
+  const explained = publishedExplanationCount(bank);
+  if (explained === 0) return "none";
+  const total = getCatalogBank(bank)?.questionCount;
+  return total !== undefined && explained >= total ? "all" : "some";
+}
+
 export type PracticeInfo = {
   /** Sent with practice clicks: the AA taxonomy group, or the section's item for an official-codes course. */
   group: string;
@@ -176,10 +187,17 @@ export type PracticeInfo = {
   more?: { name: string; counts: PerView<number>; hrefs: PerView<string>; free?: PerView<number> }[];
   /** The item is stored at the course's extension level (AA: AHL), not merely empty in one view. */
   extensionOnly: boolean;
+  /** Worked-explanation coverage of each view's bank (absent: say nothing about explanations). */
+  explained?: PerView<ExplanationCoverage>;
 };
 
 /** A lesson page's practise band, or undefined when the course has nowhere to practise the item. */
 export function lessonPractice(course: Course, item: string): PracticeInfo | undefined {
+  const info = practiceForItem(course, item);
+  return info && { ...info, explained: perView((view) => explanationCoverage(course.banks[course.levels.labels[view]])) };
+}
+
+function practiceForItem(course: Course, item: string): PracticeInfo | undefined {
   const practice = course.practice;
   if (practice.kind === "aa-items") {
     const group = practiceGroupForItem(item);
