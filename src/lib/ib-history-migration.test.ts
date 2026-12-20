@@ -80,7 +80,8 @@ describe("IB History release migration", () => {
 
   it("re-adds practice_results_bank with every catalogue bank and every earlier slug", () => {
     const slugs = practiceResultsSlugs(sql);
-    expect(slugs).toEqual(expect.arrayContaining(BANK_CATALOG.map((bank) => bank.slug)));
+    // IB ESS's release migration (20261216020000) comes after this one and adds its own slugs, so they are not here.
+    expect(slugs).toEqual(expect.arrayContaining(BANK_CATALOG.map((bank) => bank.slug).filter((slug) => !slug.startsWith("ib-ess-"))));
     const earlier = practiceResultsSlugs(readFileSync(join(dir, "20261204150000_practice_results.sql"), "utf8"));
     expect(earlier.length).toBeGreaterThan(30);
     expect(slugs).toEqual(expect.arrayContaining(earlier));
