@@ -17,4 +17,27 @@ describe("lesson footer neighbours", () => {
     }
     expect(checked).toBeGreaterThan(600);
   });
+
+  it("honours My options in grouped courses: the per-topic trimmed list picks what the whole course would", () => {
+    let checked = 0;
+    for (const course of COURSES.filter((entry) => entry.groups?.length)) {
+      const options = course.topics.filter((topic) => !topic.core).map((topic) => topic.n);
+      const base = course.levels.base;
+      // No options, each single option, and a few spread-out pairs (P1.4 with only "Rights and protest" chosen is the reviewed case).
+      const choices = [[], ...options.map((n) => [n]), ...options.map((n, i) => [n, options[(i * 7 + 3) % options.length]])];
+      for (const lesson of course.lessons) {
+        const trimmed = footerLessons(course.lessons, lesson.item, base, (entry) => entry.topic);
+        for (const picked of choices) {
+          const chosen = new Set(picked);
+          const shown = (entry: { topic: number }) => !options.includes(entry.topic) || !chosen.size || entry.topic === lesson.topic || chosen.has(entry.topic);
+          for (const extensionView of [false, true]) {
+            const pick = (list: typeof course.lessons) => prevNext(list, lesson.item, base, extensionView, shown);
+            expect(pick(trimmed), `${course.slug} ${lesson.item} [${picked}]`).toEqual(pick(course.lessons));
+            checked += 1;
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(1000);
+  });
 });

@@ -80,6 +80,32 @@ describe("IB History course", () => {
     }
   });
 
+  it("spreads the correct answers across the option positions, so no position is a safe guess", () => {
+    const keyPositions = (node: unknown, out: number[]): number[] => {
+      if (Array.isArray(node)) node.forEach((child) => keyPositions(child, out));
+      else if (node && typeof node === "object") {
+        const block = node as { type?: string; options?: { correct?: boolean }[] };
+        if (block.type === "check" && block.options) out.push(block.options.findIndex((option) => option.correct));
+        Object.values(node).forEach((child) => keyPositions(child, out));
+      }
+      return out;
+    };
+    const all: number[] = [];
+    for (const lesson of course.lessons) {
+      const keys = keyPositions(lesson, []);
+      expect(keys.every((at) => at >= 0), lesson.item).toBe(true);
+      // A lesson with four or more checks never keys them all to one position.
+      if (keys.length >= 4) expect(new Set(keys).size, lesson.item).toBeGreaterThan(1);
+      all.push(...keys);
+    }
+    expect(all.length).toBeGreaterThan(500);
+    for (let at = 0; at < 4; at += 1) {
+      const share = all.filter((key) => key === at).length / all.length;
+      expect(share, `position ${at + 1}`).toBeGreaterThan(0.15);
+      expect(share, `position ${at + 1}`).toBeLessThan(0.4);
+    }
+  });
+
   it("renders a lesson under the preview flag", async () => {
     process.env.NOTES_PREVIEW = "1";
     const restore = setCourseLessonsForTests(course.slug, { ...lessonFixture, sections: [{ id: "s", heading: "The League's response", blocks: [{ type: "text", text: "The Lytton Commission reported in October 1932." }] }], before: [] }, ["PS3.3"]);
@@ -88,6 +114,9 @@ describe("IB History course", () => {
       expect(lessonPath(course, lesson)).toMatch(/^\/revision-notes\/ib-history\/the-move-to-global-war\/ps3-3-/);
       const html = renderToStaticMarkup(<>{await lessonRoute.default({ params: Promise.resolve(lessonParams(lessonPath(course, lesson))) })}</>);
       expect(html).toContain("The Lytton Commission reported in October 1932.");
+      // The History banks have no worked explanations yet, so the practise band promises the mark scheme only.
+      expect(html).toContain("bank, each with a mark scheme.");
+      expect(html).not.toContain("worked explanation");
       expect((await homeRoute.generateMetadata()).alternates?.canonical).toBe("/revision-notes/ib-history");
     } finally {
       restore();

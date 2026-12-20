@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import type { CourseGroup } from "@/lib/course-notes/config";
 import { toneOf } from "@/lib/course-notes/tone";
 import { LessonSearch, type HomeItem } from "./LessonSearch";
 import { LevelSwitch, useNotesLevel } from "./LevelSwitch";
 import { useCourse } from "./notes-context";
-import { createPersistedStore } from "./persisted-store";
+import { useNotesOptions } from "./useNotesOptions";
 import { useNotesProgress } from "./useNotesProgress";
 import styles from "./course-notes.module.css";
 
@@ -84,26 +84,6 @@ function TopicCard({ topic, items, level, shownIn, understood, next, open, onTog
   );
 }
 
-// "My options" for grouped courses: the topic numbers a student studies, comma-separated, per device.
-const optionStores = new Map<string, ReturnType<typeof createPersistedStore>>();
-function optionStore(slug: string) {
-  const key = `notes-options:${slug}`;
-  let store = optionStores.get(key);
-  if (!store) {
-    store = createPersistedStore(key, `${key}-change`);
-    optionStores.set(key, store);
-  }
-  return store;
-}
-
-function useOptions(slug: string): [Set<number>, (next: Set<number>) => void] {
-  const store = optionStore(slug);
-  const raw = useSyncExternalStore(store.subscribe, store.read, () => null);
-  const chosen = useMemo(() => new Set((raw ?? "").split(",").map(Number).filter((n) => Number.isInteger(n) && n > 0)), [raw]);
-  const set = useCallback((next: Set<number>) => store.write([...next].sort((a, b) => a - b).join(",")), [store]);
-  return [chosen, set];
-}
-
 function OptionsPicker({ groups, topics, chosen, onChange, onDone, level }: { groups: CourseGroup[]; topics: TopicInfo[]; chosen: Set<number>; onChange: (next: Set<number>) => void; onDone: () => void; level: "base" | "extension" }) {
   const { levels } = useCourse();
   const toggle = (n: number) => {
@@ -160,7 +140,7 @@ export function CourseHomeView({ name, base, crumbs, guide, topics, items, group
   const [level, setLevel] = useNotesLevel();
   const { understood } = useNotesProgress();
   const [toggled, setToggled] = useState<Record<number, boolean>>({});
-  const [chosen, setChosen] = useOptions(course.slug);
+  const [chosen, setChosen] = useNotesOptions(course.slug);
   const [picking, setPicking] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const grouped = Boolean(groups?.length);
