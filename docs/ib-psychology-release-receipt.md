@@ -1,6 +1,6 @@
 # IB Psychology HL and SL: release receipt (16 December 2026)
 
-The owner approved the private R2 upload and the free-bucket copy for this release overnight (15–16 December 2026). The billing migration is written and tested, **not applied**: it waits for the owner.
+The owner approved the private R2 upload and the free-bucket copy for this release overnight (15–16 December 2026). The billing migration was applied to production on 20 December 2026, with the owner's direct approval.
 
 ## Source
 - Workspace: `ib-psychology-topic-practice` at commit `68f41ae` (local git). Source pins: `SOURCE_SHA256` in `scripts/generate-ib-psychology-runtime.mjs`.
@@ -43,7 +43,15 @@ Finalized content seals (`finalizedContentSha256`): HL `152b7b957239a9606ab29e01
 - Copy log SHA-256 `967d3109952158c96d0ca791affb5a96d3c2f05d1d5b37392dc7354d0944c6fa`; verify log SHA-256 `2ca3fdbd60563f174495f5a863082c177da846a5f5c028f8ebb9accb69e3b20f`.
 - The only free objects also used by paid questions are generic markband crops (12 HL, 15 SL), printed identically in many sessions. No question, mark scheme or stimulus crop is shared.
 
-## Billing migration (not applied)
-- `supabase/migrations/20261216000000_ib_psychology_release.sql` (SHA-256 `9d89ac57d7696e4d1fc03015f6a4bc70309f5be7943dc1f9f65225a024b8015d`).
-- Copies the latest definitions (`20261205000000_exam_pass.sql`, `20261129000000_cbse_commerce_banks.sql`, `20261204150000_practice_results.sql`) and adds `bank_ib_psychology_hl` / `_sl` and their slugs. Price catalog rows are copied from the generic `bank_igcse` rows. No Stripe object is created or changed.
-- Apply only after the owner says yes, then read back `schema_migrations`, the two products, their 3 price rows each, and `is_valid_custom_bank_ids` for both slugs.
+## Billing migration (applied 20 December 2026)
+- `supabase/migrations/20261216000000_ib_psychology_release.sql` (SHA-256 `9d89ac57d7696e4d1fc03015f6a4bc70309f5be7943dc1f9f65225a024b8015d`, identical to the PR head) was applied to production on 20 December 2026, with the owner's direct approval, through the linked Supabase CLI (`db query --linked -f`).
+  - Production was on `20261212000000` beforehand, and nothing on `main` after `20261205000000` redefines an object this file replaces.
+  - Psychology went first of three; History (`20261216010000`) and ESS (`20261216020000`) follow, each re-declaring the bank lists with the earlier banks.
+  - `migration repair` needs the file in the linked checkout, so the history row was inserted directly (`version 20261216000000`, `name ib_psychology_release`, `statements` NULL).
+- It copies the latest definitions (`20261205000000_exam_pass.sql`, `20261129000000_cbse_commerce_banks.sql`, `20261204150000_practice_results.sql`) and adds `bank_ib_psychology_hl` / `_sl` and their slugs. Price catalog rows are copied from the generic `bank_igcse` rows. No Stripe object was created or changed.
+- Read back from production:
+  - `schema_migrations` contains `20261216000000 ib_psychology_release`;
+  - both products are active, with 3 `stripe_price_catalog` rows each (the same as `bank_igcse`);
+  - `is_valid_custom_bank_ids` accepts both slugs and rejects an unknown one;
+  - `saved_questions_bank`, `attempts_bank`, `practice_results_bank`, `products_known_id`, `stripe_subscriptions_product` and `stripe_price_catalog_product_id_check` list both banks;
+  - the three billing functions name the new products.
