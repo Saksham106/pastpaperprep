@@ -13,11 +13,7 @@ describe("practice_results migration", () => {
       .map((file) => readFileSync(join(directory, file), "utf8")).filter((text) => /constraint practice_results_bank check/.test(text)).at(-1) ?? "";
     const list = /constraint practice_results_bank check \(bank_slug in \(([\s\S]*?)\)\)/.exec(latest)?.[1] ?? "";
     const banks = [...list.matchAll(/'([^']+)'/g)].map((match) => match[1]).sort();
-    const catalog: string[] = BANK_CATALOG.map((bank) => bank.slug).sort();
-    expect(banks).toEqual(expect.arrayContaining(catalog));
-    // A release migration may also carry a same-day sibling release's slugs before that bank's catalogue entry lands
-    // (IB History's migration keeps IB Psychology's, #681); nothing else.
-    expect(banks.filter((slug) => !catalog.includes(slug)).every((slug) => slug.startsWith("ib-psychology-"))).toBe(true);
+    expect(banks).toEqual(BANK_CATALOG.map((bank) => bank.slug).sort());
   });
 
   it("lets students read their own results but never write them", () => {

@@ -26,8 +26,8 @@ export function pdfSessionLabel(bankSlug: BankSlug, session: string): string {
 
 /** Where a question came from, e.g. "2024 May/June · Paper 22 · Q5". */
 export function pdfSourceLabel(question: Pick<PdfLabelQuestion, "bankSlug" | "year" | "session" | "paper" | "component" | "zone" | "id" | "number">): string {
-  // IB Business Management and IB Psychology and History papers run in several time zones with different questions, so the zone is part of the citation (TZ0 is not shown).
-  if (question.bankSlug === "ib-business-management-hl" || question.bankSlug === "ib-business-management-sl" || question.bankSlug === "ib-psychology-hl" || question.bankSlug === "ib-psychology-sl" || question.bankSlug === "ib-history-hl" || question.bankSlug === "ib-history-sl") {
+  // IB Business Management and IB Psychology and History and IB ESS papers run in several time zones with different questions, so the zone is part of the citation (TZ0 is not shown).
+  if (question.bankSlug === "ib-business-management-hl" || question.bankSlug === "ib-business-management-sl" || question.bankSlug === "ib-psychology-hl" || question.bankSlug === "ib-psychology-sl" || question.bankSlug === "ib-history-hl" || question.bankSlug === "ib-history-sl" || question.bankSlug === "ib-ess-hl" || question.bankSlug === "ib-ess-sl") {
     const zone = /^TZ[1-3]$/.exec(question.zone ?? "")?.[0];
     const region = question.bankSlug.startsWith("ib-history-") && question.paper === 3 ? IB_HISTORY_P3_REGIONS[/-p3-([a-z]+)-tz\d/.exec(question.id)?.[1] ?? ""] : undefined;
     return [`${question.year} ${question.session}`, `Paper ${question.paper}${region ? ` (${region})` : ""}`, zone, `Q${question.number}`].filter(Boolean).join(" · ");

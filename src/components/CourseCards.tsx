@@ -45,6 +45,7 @@ const SUBJECTS: readonly { name: string; tone: CourseTone; matches: (bank: Bank)
   { name: "Computer Science", tone: "computer-science", matches: (bank) => bank.subject.includes("Computer Science") },
   { name: "Psychology", tone: "psychology", matches: (bank) => bank.subject.includes("Psychology") },
   { name: "History", tone: "history", matches: (bank) => bank.subject.includes("History") },
+  { name: "Environmental Systems and Societies", tone: "environment", matches: (bank) => bank.subject.includes("Environmental Systems and Societies") },
 ];
 
 /** Banks grouped into the subject cards students recognise, in a fixed subject order. */

@@ -5,7 +5,7 @@ import { IB_BIOLOGY_NOTES_HREF, IB_BUSINESS_MANAGEMENT_NOTES_HREF, IB_CHEMISTRY_
 export const metadata: Metadata = {
   title: "IB Past Papers and Question Banks by Topic",
   description:
-    "IB Diploma past-paper questions by topic for Maths AA and AI, Biology, Chemistry, Physics, Economics, Computer Science, Business Management and Psychology, HL and SL.",
+    "IB Diploma past-paper questions by topic for Maths AA and AI, Biology, Chemistry, Physics, Economics, Computer Science, Business Management, Psychology and Environmental Systems and Societies, HL and SL.",
   alternates: { canonical: "/ib" },
   openGraph: { url: "/ib", type: "website", ...socialPreview("ib") },
 };

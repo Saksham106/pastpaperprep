@@ -13,8 +13,8 @@ import {
 
 export type EconomicsBankSlug = "ib-economics-hl" | "ib-economics-sl";
 // "IGCSE release" is the historical name of the shared gated, private-storage release machinery
-// (sealed runtimes, R2 assets, one release gate). It also covers the IB Computer Science, IB Business Management, IB Psychology and IB History banks.
-export type IGCSEReleaseBankSlug = "igcse-biology-0610" | "igcse-economics-0455" | "igcse-chemistry-0620" | "igcse-physics-0625" | "igcse-coordinated-sciences-0654" | "igcse-computer-science-0478" | "ib-computer-science-hl" | "ib-computer-science-sl" | "ib-business-management-hl" | "ib-business-management-sl" | "ib-psychology-hl" | "ib-psychology-sl" | "ib-history-hl" | "ib-history-sl" | "a-level-maths-9709" | "a-level-physics-9702" | "a-level-chemistry-9701" | "a-level-biology-9700" | "a-level-economics-9708" | "a-level-computer-science-9618" | "a-level-further-maths-9231" | "cbse-12-chemistry" | "cbse-10-science" | "cbse-12-physics" | "cbse-12-biology" | "cbse-10-maths" | "cbse-12-maths" | "cbse-12-economics" | "cbse-12-accountancy";
+// (sealed runtimes, R2 assets, one release gate). It also covers the IB Computer Science, IB Business Management, IB Psychology, IB History and IB ESS banks.
+export type IGCSEReleaseBankSlug = "igcse-biology-0610" | "igcse-economics-0455" | "igcse-chemistry-0620" | "igcse-physics-0625" | "igcse-coordinated-sciences-0654" | "igcse-computer-science-0478" | "ib-computer-science-hl" | "ib-computer-science-sl" | "ib-business-management-hl" | "ib-business-management-sl" | "ib-psychology-hl" | "ib-psychology-sl" | "ib-history-hl" | "ib-history-sl" | "ib-ess-hl" | "ib-ess-sl" | "a-level-maths-9709" | "a-level-physics-9702" | "a-level-chemistry-9701" | "a-level-biology-9700" | "a-level-economics-9708" | "a-level-computer-science-9618" | "a-level-further-maths-9231" | "cbse-12-chemistry" | "cbse-10-science" | "cbse-12-physics" | "cbse-12-biology" | "cbse-10-maths" | "cbse-12-maths" | "cbse-12-economics" | "cbse-12-accountancy";
 /**
  * CBSE banks are held (pendingStorage) until their content lands. Each joins the private release lane (IGCSE_RELEASE_SLUGS,
  * with runtime pins in igcse-runtime.ts) in the commit that adds its runtime (Class 12 Chemistry first); none uses public storage.
@@ -71,6 +71,8 @@ const IGCSE_RELEASE_SLUGS = new Set<BankSlug>([
   "ib-psychology-sl",
   "ib-history-hl",
   "ib-history-sl",
+  "ib-ess-hl",
+  "ib-ess-sl",
   // Not IGCSE either: Cambridge A Level Maths 9709 uses the same gated private-storage lane.
   "a-level-maths-9709",
   "a-level-physics-9702",

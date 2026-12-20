@@ -39,6 +39,9 @@ export const PARTIAL_EXPLANATION_BANKS: Readonly<Record<string, string>> = {
   // IB History (2026-12-16), the same launch-first rule: the banks go live first, explanations follow if they are used.
   "ib-history-hl": "IB History HL launches without explanations (2026-12-16).",
   "ib-history-sl": "IB History SL launches without explanations (2026-12-16).",
+  // IB Environmental Systems and Societies HL and SL launch without explanations (2026-12-16), as IB Business Management did; same launch-first rule.
+  "ib-ess-hl": "IB Environmental Systems and Societies HL launches without explanations (2026-12-16).",
+  "ib-ess-sl": "IB Environmental Systems and Societies SL launches without explanations (2026-12-16).",
 };
 
 describe("article claim: every IGCSE and IB question has a worked explanation", () => {

@@ -71,6 +71,8 @@ const LOCAL_FOLDERS: Record<string, string[]> = {
   "ib-psychology-sl": ["ib-psychology-topic-practice"],
   "ib-history-hl": ["ib-history-topic-practice"],
   "ib-history-sl": ["ib-history-topic-practice"],
+  "ib-ess-hl": ["ib-ess-topic-practice"],
+  "ib-ess-sl": ["ib-ess-topic-practice"],
   "ib-economics-hl": ["ib-economics-topic-practice"],
   "ib-economics-sl": ["ib-economics-topic-practice"],
   "a-level-maths-9709": ["cambridge-a-level-mathematics-9709-topic-practice"],

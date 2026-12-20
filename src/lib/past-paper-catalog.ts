@@ -27,6 +27,8 @@ export const SUBJECT_SLUGS: Record<BankSlug, string> = {
   'ib-psychology-sl': 'ib-psychology-sl',
   'ib-history-hl': 'ib-history-hl',
   'ib-history-sl': 'ib-history-sl',
+  'ib-ess-hl': 'ib-ess-hl',
+  'ib-ess-sl': 'ib-ess-sl',
   'igcse-economics-0455': 'igcse-economics-0455',
   'ib-hl': 'ib-math-aa-hl',
   'ib-sl': 'ib-math-aa-sl',

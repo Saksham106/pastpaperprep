@@ -247,6 +247,16 @@ function rawAlsoIn(value: unknown): QuestionSet[] {
   });
 }
 
+/** A runtime row's other printings (an IB ESS prompt set identically in two time zones is one row): each must be complete. */
+function rawAlsoIn(value: unknown): QuestionSet[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const item = record(entry);
+    const set = { year: integer(item.year), session: text(item.session), zone: text(item.zone), paper: integer(item.paper) };
+    return set.year && set.session && set.zone && set.paper ? [set] : [];
+  });
+}
+
 function nullableText(value: unknown): string | null {
   const valueText = text(value).trim();
   return valueText || null;
