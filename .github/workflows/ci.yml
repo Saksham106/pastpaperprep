@@ -111,13 +111,18 @@ jobs:
       - run: npm ci
       # Runs prebuild generation, next build and the postbuild private-sourcemap check.
       - name: Build
-        run: npm run build -- --experimental-debug-memory-usage
+        run: npm run build
         env:
           # Vercel builds with NODE_ENV=production; the IB Economics gate requires it.
           # Set here, not job-wide, so `npm ci` still installs devDependencies.
           NODE_ENV: production
       # Every served bank has an asset manifest, search entries and a public bank index; staged (pending-storage,
       # src/lib/held-banks.mjs) banks have none of these and are absent from the bank index registry.
+      - name: DIAG NEXT_PUBLIC values are inlined in client chunks
+        run: |
+          echo "client chunks with placeholder.supabase.co: $(grep -rl 'placeholder.supabase.co' .next/static | wc -l)"
+          echo "client chunks still reading process.env.NEXT_PUBLIC: $(grep -rlE 'process\.env\.NEXT_PUBLIC_' .next/static | wc -l)"
+          ls .next/server/app | head -5; find .next/server/app -name '*.html' | wc -l
       - name: Every served bank has an asset manifest and search entries
         run: npx tsx scripts/check-served-bank-coverage.mts
         env:

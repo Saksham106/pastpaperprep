@@ -25,6 +25,7 @@ import { join } from "node:path";
 
 export const MAIN_HEAP_MB = 4096;
 export const WORKER_HEAP_MB = 2560;
+export const TSC_HEAP_MB = 6144;
 const SAMPLE_MS = 2000;
 
 // `next build` is always a production build, regardless of client flags or NODE_ENV.
@@ -121,41 +122,50 @@ function procStatus(pid) {
     return ["VmRSS", "RssAnon", "RssFile", "RssShmem", "VmSwap", "Threads"].map((k) => { const m = new RegExp(`^${k}:\\s+(.*)$`, "m").exec(t); return m ? `${k}=${m[1].replace(/\s+/g, "")}` : ""; }).join(" ");
   } catch { return "n/a"; }
 }
+// Runs one step as a child process, sampling its whole process tree's memory; resolves with the exit code.
+function runStep(label, args, env, peak) {
+  return new Promise((resolve) => {
+    console.log(`next-build: ${label}`);
+    const child = spawn(process.execPath, args, { env, stdio: "inherit" });
+    let tick = 0;
+    const timer = setInterval(() => {
+      const now = sampleTree(child.pid);
+      if (now && now.totalMb > peak.value.totalMb) peak.value = { ...now, step: label };
+      const d = diagSample(child.pid);
+      if (d && ++tick % 15 === 0) console.log(`diag ${label} t=${tick * 2}s total=${d.total} ` + d.list.slice(0, 3).map((r) => `[${r.mb}MB ${r.args.replace(/\/\S*\//g, "").slice(0, 50)}]`).join(" "));
+    }, SAMPLE_MS);
+    child.on("exit", (code) => { clearInterval(timer); resolve(code ?? 1); });
+  });
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   assertNoPublicExplanationFixtures();
   const heap = heapOptions();
   console.log(`next-build: heap options ${heap.join(" ")}`);
   const nodeOptions = [process.env.NODE_OPTIONS, ...heap].filter(Boolean).join(" ");
-  const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
-  const child = spawn(process.execPath, [nextBin, "build", ...process.argv.slice(2)], {
-    env: { ...process.env, NODE_OPTIONS: nodeOptions },
-    stdio: "inherit",
-  });
-  let peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "" };
-  let diagPeak = null; let tick = 0;
-  const timer = setInterval(() => {
-    const now = sampleTree(child.pid);
-    if (now && now.totalMb > peak.totalMb) peak = now;
-    const d = diagSample(child.pid);
-    if (d && (!diagPeak || d.total > diagPeak.total)) diagPeak = { ...d, status: d.list.slice(0, 3).map((r) => `${r.pid}: ${procStatus(r.pid)}`) };
-    if (d && ++tick % 10 === 0) console.log(`diag t=${tick * 2}s total=${d.total} ` + d.list.slice(0, 4).map((r) => `[${r.mb}MB pid=${r.pid} ppid=${r.ppid} d=${r.depth} ${r.args.slice(0, 70)}]`).join(" "));
-  }, SAMPLE_MS);
-  child.on("exit", (code) => {
-    clearInterval(timer);
-    if (peak.totalMb) {
-      console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB): ${peak.detail}`);
-    }
-    if (diagPeak) {
-      console.log(`diag PEAK total=${diagPeak.total}`);
-      for (const r of diagPeak.list.slice(0, 8)) console.log(`diag PEAK ${r.mb}MB pid=${r.pid} ppid=${r.ppid} depth=${r.depth} ${r.args}`);
-      for (const line of diagPeak.status) console.log(`diag PEAK status ${line}`);
-    }
-    if (code !== 0) process.exit(code ?? 1);
-    const failure = budgetFailure(peak.totalMb, Number(process.env.NEXT_BUILD_MEMORY_BUDGET_MB) || 0);
-    if (failure) {
-      console.error(process.env.GITHUB_ACTIONS ? `::error::${failure}` : failure);
-      process.exit(1);
-    }
-    process.exit(0);
-  });
+  const env = { ...process.env, NODE_OPTIONS: nodeOptions };
+  const require = createRequire(import.meta.url);
+  const nextBin = require.resolve("next/dist/bin/next");
+  const tscBin = require.resolve("typescript/bin/tsc");
+  const extra = process.argv.slice(2);
+  const peak = { value: { totalMb: 0, largestMb: 0, processes: 0, detail: "", step: "" } };
+  const steps = [
+    ["compile", [nextBin, "build", "--experimental-build-mode=compile", ...extra], env],
+    ["typecheck", [`--max-old-space-size=${TSC_HEAP_MB}`, tscBin, "--noEmit"], { ...process.env, NODE_OPTIONS: process.env.NODE_OPTIONS ?? "" }],
+    ["generate", [nextBin, "build", "--experimental-build-mode=generate", ...extra], env],
+  ];
+  let code = 0;
+  for (const [label, args, stepEnv] of steps) {
+    code = await runStep(label, args, stepEnv, peak);
+    if (code !== 0) { console.error(`next-build: ${label} failed (exit ${code})`); break; }
+  }
+  const p = peak.value;
+  if (p.totalMb) console.log(`next-build: peak memory ${p.totalMb} MB across ${p.processes} processes (largest ${p.largestMb} MB, during ${p.step}): ${p.detail}`);
+  if (code !== 0) process.exit(code);
+  const failure = budgetFailure(p.totalMb, Number(process.env.NEXT_BUILD_MEMORY_BUDGET_MB) || 0);
+  if (failure) {
+    console.error(process.env.GITHUB_ACTIONS ? `::error::${failure}` : failure);
+    process.exit(1);
+  }
+  process.exit(0);
 }
