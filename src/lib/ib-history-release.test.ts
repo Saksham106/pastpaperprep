@@ -20,7 +20,9 @@ import { courseToneForBank } from "@/components/CourseIcon";
 import { subjectGroups } from "@/components/CourseCards";
 import { inferredPdfDpiForBank } from "@/lib/pdf-export";
 import { pdfSourceLabel } from "@/lib/pdf-labels";
-import { createPublicBankIndex } from "@/lib/question-index";
+import { createPublicBankIndex, publicMetadataToQuestion, type PublicQuestionMetadata } from "@/lib/question-index";
+import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
+import { filterQuestions, questionPrintings } from "@/lib/question-filter";
 
 const ROOT = process.cwd();
 const sha = (value: unknown) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
@@ -31,6 +33,7 @@ type RuntimeQuestion = {
   primaryTopic: string; secondaryTopics: string[]; subtopics: string[]; officialCodeRefs: string[];
   stimulusId?: string; stimulusImageCount?: number; stimulusKey?: string; markbandId?: string; accessibleText: string;
   questionImages: string[]; markschemeImages: string[]; questionImageHashes: string[]; markschemeImageHashes: string[]; officialMarkscheme: { images: string[] };
+  alsoIn?: Array<{ year: number; session: string; zone: string; paper: number }>;
   classificationProvenance: { primaryCode: string; secondaryCodes: string[]; earlierCodes: string[]; appearances: string[] };
   sourceQuestionUrl: string; sourceMarkSchemeUrl: string; publicationStatus: string; classificationReviewStatus: string; rightsStatus: string;
 };
@@ -81,14 +84,16 @@ const BANKS = [
     slug: "ib-history-hl", product: "bank_ib_history_hl", level: "HL", title: "IB History Higher Level", shortName: "History HL",
     rows: 3703, papers: 138, sectionsShown: 140, freeQuestions: 764, freeObjects: 1671, stimulusObjects: 188, markbandObjects: 180, objects: 8065,
     papersByNumber: { 1: 360, 2: 571, 3: 2772 }, topics: [...P1_TOPICS, ...P2_TOPICS, ...P3_TOPICS],
-    candidate: "bfcc6d1a5733f15db4f00014bdb8f96d773f9b3a00c7321ebe210fbac6f186aa", prefix: "ib-history-hl/releases/full3703-v1-bfcc6d1a5733",
+    candidate: "e227903ee67fb61c7ea3fb68dc3401dfaaa09d8c469cb5d114c22731b4ec5301", firstCandidate: "bfcc6d1a5733", prefix: "ib-history-hl/releases/full3703-v1-bfcc6d1a5733",
+    alternatePrintings: 785,
     runtime: hlRuntime as unknown as Runtime, index: hlIndex,
   },
   {
     slug: "ib-history-sl", product: "bank_ib_history_sl", level: "SL", title: "IB History Standard Level", shortName: "History SL",
     rows: 931, papers: 49, sectionsShown: 66, freeQuestions: 188, freeObjects: 489, stimulusObjects: 188, markbandObjects: 69, objects: 2389,
     papersByNumber: { 1: 360, 2: 571 }, topics: [...P1_TOPICS, ...P2_TOPICS],
-    candidate: "5a9c8a9d1540688fecad4d07c0848b5918725a0e6f99165029c804b8bc7111f9", prefix: "ib-history-sl/releases/full931-v1-5a9c8a9d1540",
+    candidate: "5ff7b343db77fa6ad62fa9b50ada8408775b56787c56258492efa2f08d944d62", firstCandidate: "5a9c8a9d1540", prefix: "ib-history-sl/releases/full931-v1-5a9c8a9d1540",
+    alternatePrintings: 173,
     runtime: slRuntime as unknown as Runtime, index: slIndex,
   },
 ] as const;
@@ -218,10 +223,57 @@ describe.each(BANKS)("IB History $level release", (bank) => {
   });
 
   it("cites the time zone in worksheet PDFs, except TZ0", () => {
-    const tz2 = production.questions.find((question) => question.zone === "TZ2")!;
+    const tz2 = production.questions.find((question) => question.zone === "TZ2" && question.paper !== 3)!;
     expect(pdfSourceLabel(tz2 as never)).toBe(`${tz2.year} ${tz2.session} · Paper ${tz2.paper} · TZ2 · Q${tz2.number}`);
     const tz0 = production.questions.find((question) => question.zone === "TZ0")!;
     expect(pdfSourceLabel(tz0 as never)).toBe(`${tz0.year} ${tz0.session} · Paper ${tz0.paper} · Q${tz0.number}`);
+    // Paper 3 is four regional papers on the same session, zone and numbers: the region tells them apart.
+    const p3 = production.questions.filter((question) => question.paper === 3);
+    const labels = new Map<string, number>();
+    for (const question of p3) labels.set(pdfSourceLabel(question as never), (labels.get(pdfSourceLabel(question as never)) ?? 0) + 1);
+    expect([...labels.values()].filter((count) => count > 1)).toEqual([]);
+    const eu = p3.find((question) => question.id === "ibhist-2026-may-p3-eu-tz1-q1");
+    if (bank.level === "HL") expect(pdfSourceLabel(eu as never)).toBe("2026 May · Paper 3 (Europe) · TZ1 · Q1");
+  });
+
+  it("lists every other time zone a question was printed in, so the filters find it under each printing", () => {
+    let printings = 0;
+    for (const question of production.questions) {
+      const others = question.classificationProvenance.appearances.slice(1);
+      expect((question.alsoIn ?? []).length, question.id).toBe(others.length);
+      for (const [index, set] of (question.alsoIn ?? []).entries()) {
+        expect(set, question.id).toEqual({ year: question.year, session: question.session, zone: `TZ${/-tz(\d)$/.exec(others[index])![1]}`, paper: question.paper });
+        expect(set.zone, question.id).not.toBe(question.zone);
+      }
+      printings += others.length;
+    }
+    expect(printings).toBe(bank.alternatePrintings);
+    // The server-side loader keeps them too (paper pages, Pepper and the private index read normalized rows).
+    const normalized = normalizeBankQuestions(bank.slug as never, production.questions as never);
+    expect(normalized.reduce((sum, question) => sum + (question.alsoIn?.length ?? 0), 0)).toBe(bank.alternatePrintings);
+    expect(createPublicBankIndex(bank.slug as never, normalized).questions.reduce((sum, row) => sum + (row.alsoIn?.length ?? 0), 0)).toBe(bank.alternatePrintings);
+    // May 2019 Paper 2 prints the same sentence as Q1 and Q7: the TZ2 Q7 repeat belongs to Q7, not Q1.
+    const byId = new Map(production.questions.map((question) => [question.id, question]));
+    expect(byId.get("ibhist-2019-may-p2-tz1-q1")!.classificationProvenance.appearances).toEqual(["ibhist-2019-may-p2-tz1", "ibhist-2019-may-p2-tz2"]);
+    expect(byId.get("ibhist-2019-may-p2-tz1-q7")!.classificationProvenance.appearances).toEqual(["ibhist-2019-may-p2-tz1", "ibhist-2019-may-p2-tz2"]);
+  });
+
+  it("finds every printing through the committed static index and the bank's real filter", () => {
+    const file = (PUBLIC_BANK_INDEX_FILES as Record<string, string>)[bank.slug];
+    const index = JSON.parse(readFileSync(join(ROOT, "public/bank-index", file), "utf8")) as { questions: PublicQuestionMetadata[] };
+    const questions = index.questions.map((row) => publicMetadataToQuestion(row, bank.slug as never));
+    expect(questions).toHaveLength(bank.rows);
+    const byPrinting = Map.groupBy(questions.flatMap((question) => questionPrintings(question).map((set) => ({ set, id: question.id }))), ({ set }) => `${set.year}|${set.session}|${set.zone}|${set.paper}`);
+    let checked = 0;
+    for (const [key, rows] of byPrinting) {
+      const [year, session, zone, paper] = key.split("|");
+      const found = new Set(filterQuestions(questions, { years: [year], sessions: [session], zones: [zone], papers: [paper] } as never).map((question) => question.id));
+      for (const { id } of rows) expect(found.has(id), `${id} under ${key}`).toBe(true);
+      checked += rows.length;
+    }
+    expect(checked).toBe(bank.rows + bank.alternatePrintings);
+    const repeat = questions.find((question) => question.id === "ibhist-2026-may-p2-tz1-q1")!;
+    expect(filterQuestions(questions, { years: ["2026"], sessions: ["May"], zones: ["TZ2"], papers: ["2"] } as never).map((question) => question.id)).toContain(repeat.id);
   });
 
   it("labels every question with sections of its own paper, primary first, and every shown section has questions", () => {
@@ -349,7 +401,9 @@ describe.each(BANKS)("IB History $level release", (bank) => {
     expect(meta.sourceSha256).toEqual(SOURCE_SHA256);
     expect(Object.values(SOURCE_SHA256).every((value) => /^[a-f0-9]{64}$/.test(value as string))).toBe(true);
     expect(RELEASE_BANKS[bank.slug]).toMatchObject({ originalCandidateRuntimeSha256: bank.candidate, candidateSeal: "blanked-v1", prefix: bank.prefix });
-    expect(bank.prefix).toBe(`${bank.slug}/releases/full${bank.rows}-v1-${bank.candidate.slice(0, 12)}`);
+    // The prefix is named for the first candidate, whose crops were uploaded; the review fix (alternate printings) changed
+    // metadata only, so the crops and prefix stay and the candidate pin moves (as IB Business Management did).
+    expect(bank.prefix).toBe(`${bank.slug}/releases/full${bank.rows}-v1-${bank.firstCandidate}`);
     expect(PRIVATE_RUNTIME_OBJECT_PREFIXES[bank.slug]).toBe(`${bank.prefix}/`);
     const runtimeSource = readFileSync(join(ROOT, "src/lib/igcse-runtime.ts"), "utf8");
     expect(runtimeSource.match(new RegExp(`"${bank.slug}": "${bank.candidate}"`, "g"))).toHaveLength(2);

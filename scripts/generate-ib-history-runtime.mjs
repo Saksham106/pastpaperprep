@@ -45,6 +45,32 @@ export const SOURCE_SHA256 = {
   earlier: "5c7fc30166f21135f57ed937c5c1e91e495e1dc2156f3b715052e1c7ee8b590d",
   acquisitionManifest: "98e85c8f4f8dd75c6a15443199fd6c3c03621dc1976a2d52c0f047ff85f213e5",
 };
+/**
+ * Time-zone dedupe matched on text alone. May 2019 Paper 2 prints the same sentence ("Evaluate the role of women in two
+ * societies, each from a different region.") as Q1 (Topic 1) and Q7 (Topic 4) in both time zones, so TZ2 Q7 was merged
+ * into TZ1 Q1 instead of TZ1 Q7. This moves that one printing to the question it repeats; every other repeat keeps its
+ * printed number, which toQuestion now checks.
+ */
+export const APPEARANCE_CORRECTIONS = [
+  { from: "ibhist-2019-may-p2-tz1-q1", to: "ibhist-2019-may-p2-tz1-q7", paperId: "ibhist-2019-may-p2-tz2", number: 7 },
+];
+
+function correctAppearances(questions) {
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const moved = new Map();
+  for (const fix of APPEARANCE_CORRECTIONS) {
+    const from = byId.get(fix.from), to = byId.get(fix.to);
+    if (!from || !to) throw new Error(`IB History appearance correction names an unknown question: ${fix.from} -> ${fix.to}`);
+    const matches = (entry) => entry.paper_id === fix.paperId && entry.number === fix.number;
+    const fromAppearances = moved.get(fix.from) ?? from.appearances, toAppearances = moved.get(fix.to) ?? to.appearances;
+    const hit = fromAppearances.filter(matches);
+    if (hit.length !== 1 || toAppearances.some(matches) || to.number !== fix.number) throw new Error(`IB History appearance correction ${fix.from} -> ${fix.to} no longer matches the source`);
+    moved.set(fix.from, fromAppearances.filter((entry) => !matches(entry)));
+    moved.set(fix.to, [...toAppearances, hit[0]]);
+  }
+  return questions.map((question) => (moved.has(question.id) ? { ...question, appearances: moved.get(question.id) } : question));
+}
+
 export const EXPECTED = { sourceQuestions: 3703, papers: 143, stimuli: 90, markbands: 138, years: "2017-2026", sections: { HL: 140, SL: 66 } };
 export const TAXONOMY_OUTPUT = "src/data/ib-history-taxonomy.json";
 
@@ -153,7 +179,7 @@ const markbandKey = (markbandId, asset) => keyFor(new RegExp(`^assets/${escape(m
 const ownKey = (kind, paperId, asset) => keyFor(new RegExp(`^assets/${escape(paperId)}/${kind}/([a-z0-9-]+\\.webp)$`), `${kind}/${paperId}`, asset, kind);
 
 function toQuestion(bank, question, context) {
-  const { paper, label, sections, stimulus, markband, provenance } = context;
+  const { paper, papers, label, sections, stimulus, markband, provenance } = context;
   const codes = [label.primary, ...label.secondaries, ...label.earlier];
   if (new Set(codes).size !== codes.length) throw new Error(`IB History ${question.id} repeats a label`);
   const resolved = codes.map((code) => {
@@ -166,6 +192,19 @@ function toQuestion(bank, question, context) {
   if (!(question.marks > 0)) throw new Error(`IB History ${question.id} has no positive printed marks`);
   const month = { may: "May", nov: "November" }[question.month];
   if (!month) throw new Error(`Unknown IB History session: ${question.month}`);
+  // A time-zone repeat is one question; its other printings go in alsoIn so the year/session/zone/paper filters find it
+  // under every paper it was printed in (as CBSE does for questions shared between sets).
+  if (question.appearances[0]?.paper_id !== question.paper_id) throw new Error(`IB History ${question.id}: its own paper must be its first appearance`);
+  const alsoIn = question.appearances.slice(1).map((entry) => {
+    const other = papers.get(entry.paper_id);
+    if (!other) throw new Error(`IB History ${question.id} appears in unknown paper ${entry.paper_id}`);
+    if (entry.number !== question.number) throw new Error(`IB History ${question.id}: its repeat in ${entry.paper_id} is printed as Q${entry.number}, not Q${question.number}`);
+    if (other.year !== question.year || other.month !== question.month || other.paper !== question.paper || (other.region ?? null) !== (paper.region ?? null) || other.tz !== entry.tz) {
+      throw new Error(`IB History ${question.id}: appearance ${entry.paper_id} is not the same exam in another time zone`);
+    }
+    return { year: other.year, session: month, zone: `TZ${entry.tz}`, paper: other.paper };
+  });
+  if (new Set([`TZ${question.tz}`, ...alsoIn.map((set) => set.zone)]).size !== alsoIn.length + 1) throw new Error(`IB History ${question.id} lists a time zone twice`);
   if (![1, 2, 3].includes(question.paper)) throw new Error(`IB History ${question.id} paper ${question.paper}`);
   if (question.paper === 3 && bank !== "ib-history-hl") throw new Error(`IB History ${question.id}: Paper 3 is HL only`);
   if (!(paper.printed_max > 0)) throw new Error(`IB History ${paper.paper_id} has no printed total`);
@@ -208,6 +247,7 @@ function toQuestion(bank, question, context) {
     session: month,
     zone: `TZ${question.tz}`,
     timezone: `TZ${question.tz}`,
+    ...(alsoIn.length ? { alsoIn } : {}),
     level: BANKS[bank].level,
     component: `P${question.paper}`,
     courseEra: "2017",
@@ -318,7 +358,7 @@ export async function buildRuntimes({ sourceRoot = sourceRootPath() } = {}) {
   const sections = new Map(draft.topics.flatMap((topic) => topic.sections.map((section) => [section.id, { topic, section }])));
   const usedByBank = Object.fromEntries(Object.keys(BANKS).map((bank) => [bank, new Set()]));
   const bankOf = (level) => Object.keys(BANKS).find((slug) => BANKS[slug].level === level);
-  const served = questions.filter((question) => labels.has(question.id));
+  const served = correctAppearances(questions).filter((question) => labels.has(question.id));
   for (const question of served) {
     const label = labels.get(question.id);
     const expectedBanks = question.paper === 3 ? ["HL"] : ["HL", "SL"];
@@ -338,6 +378,7 @@ export async function buildRuntimes({ sourceRoot = sourceRootPath() } = {}) {
       if (!paper) throw new Error(`IB History ${question.id} has no paper ${question.paper_id}`);
       rows.push(toQuestion(bank, question, {
         paper,
+        papers,
         label: labels.get(question.id),
         sections,
         stimulus: question.stimulus_id ? stimuli.get(question.stimulus_id) : null,
@@ -450,6 +491,7 @@ export function createPrivateIndex(artifact) {
       subtopics: [...question.subtopics],
       subject: question.subject,
       zone: question.zone,
+      ...(question.alsoIn ? { alsoIn: question.alsoIn.map((set) => ({ ...set })) } : {}),
       component: question.component,
       marks: question.marks,
     })),

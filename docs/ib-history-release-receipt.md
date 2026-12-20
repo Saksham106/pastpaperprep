@@ -5,7 +5,7 @@ The owner approved the private R2 upload and the free-bucket copy for the Histor
 ## Source
 - Workspace: `ib-history-topic-practice` at commit 126923e (local git, not pushed).
 - Papers: IB Docs and papers.xtremepape.rs, May 2017 to May 2026. That is 18 sessions, because there was no May 2020 exam. 143 source papers.
-- Time-zone repeats: a question printed in more than one time zone is one question that lists every paper it appeared in. This merged 5 later papers completely, so HL has 138 papers.
+- Time-zone repeats: a question printed in more than one time zone is one question. Its other printings are in `alsoIn` (785 HL, 173 SL), so the year, session and time-zone filters find it under every paper it was printed in. This merged 5 later papers completely, so HL has 138 papers.
 - Held: none. All 3,703 segmented questions are labelled and served.
 - Rights: user-attested (`user_attested_rights_authorized`).
 - Free years: 2017 and 2018 (May and November of each).
@@ -15,12 +15,12 @@ The owner approved the private R2 upload and the free-bucket copy for the Histor
 ## Banks
 | Bank | Questions | Papers | Crops | Bytes | Candidate | Finalized runtime |
 |---|---:|---:|---:|---:|---|---|
-| ib-history-hl | 3,703 | 138 | 8,065 | 151,107,304 | `bfcc6d1a…` | `e291fc2d4774dc01c8cda60fc919e5e48f07aff65649d1187c6e2fb2b248482d` |
-| ib-history-sl | 931 | 49 | 2,389 | 64,437,542 | `5a9c8a9d…` | `b04724131cdb7508f323d1969edbde80bab186ee13cfd17ac803321e0eca9333` |
+| ib-history-hl | 3,703 | 138 | 8,065 | 151,107,304 | `e227903e…` | `e187cab1800eadea025281f72b26bfc691af8c5e5bab7c08b7838ac9a502bfd3` |
+| ib-history-sl | 931 | 49 | 2,389 | 64,437,542 | `5ff7b343…` | `3b8a30d9913e979efc1953e52bd8367b816e0ff55c6b7ae7c40505194770b753` |
 
 Finalized content seals (`finalizedContentSha256`):
-- HL `ff15ad811a2c0d3e95641d769d5c6209b493f2c1fbe053c9a68ed6fa62c1c052`
-- SL `5d9f4f3e105e72c3c8cc5ce8aed32b6b0d171b5d80d571c4bb8d2ff192ffd490`
+- HL `c1141c4f24d8388254440dae21680575858518a2341e7228e26f43ec981310ce`
+- SL `a1add0700fc905354de7aca25ccd942cf765116aa624bdf0969e82270bb7f42e`
 
 ### Questions by paper
 | | P1 | P2 | P3 Africa & Middle East | P3 Americas | P3 Asia & Oceania | P3 Europe |
@@ -63,7 +63,7 @@ Finalized content seals (`finalizedContentSha256`):
 - Results: 8,065 of 8,065 (HL) and 2,389 of 2,389 (SL) verified. 0 failed, 0 existed before.
 - Logs: `docs/ib-history-{hl,sl}-r2-upload-log.jsonl`. Receipts: `data/storage/ib-history-{hl,sl}.receipt.json`.
 - Log hashes: HL `8f97f49d976c107f6645919efa4efa7415801f9cb4972983e345b831e7596f0c`, SL `4ace82ef6f4597f6dfeca2e56af02e4e3005dd5a5c072e6d6c60beaa764be026`.
-- Asset manifest hashes: HL `2266c988511ea47f9024ecfc93c29e3a6e64f68d0a9bb9adb9defc0ddbf1159e`, SL `c396ee7b9227571562fa8cd06f91ce768992bb800027e305d45286dba0bde7cf`.
+- Asset manifest hashes: HL `f4000524ceb0342bc41be1c77a69c3f1297e0875f252a2cacf8fa131258348c1`, SL `ee1eb6f76282b233b8a994a105349500eac17afc8ca43b19ddc0ee4dad751c04`.
 - Both runtimes were finalized with `node scripts/generate-igcse-release.mjs --finalize <bank>`, and `pendingStorage` was removed from both catalog entries.
 
 ## Free bucket (`free.pastpaperprep.com`)
@@ -86,3 +86,9 @@ Finalized content seals (`finalizedContentSha256`):
   - Apply them in version order. If Psychology's were applied after this one, it would drop History from the lists.
 - It inserts only the two History products, and copies the three generic `bank_igcse` price rows for each. It creates or changes no Stripe object.
 - Apply it before the merge deploys. Without it, production's database does not know the two History products, so a History purchase could not be recorded as an entitlement.
+
+## Review fixes (20 December 2026)
+- **Time-zone filter.** Repeats were findable only under their first time zone. The generator now writes each question's other printings as `alsoIn`. The runtime loader and the static index both carry it, and the static index uses a row's own `alsoIn` before CBSE's alias-derived sets. A test drives every printing (HL 4,488, SL 1,104) through the committed static index and the bank's real filter.
+- **One wrong merge.** May 2019 Paper 2 prints the same sentence as Q1 (Topic 1) and Q7 (Topic 4) in both time zones, and the text-only dedupe attached TZ2 Q7 to TZ1 Q1. A pinned correction in the generator moves that printing to TZ1 Q7. A new check requires every repeat to keep its printed number, and no other repeat breaks it.
+- **Paper 3 PDF labels** name the region, for example "2026 May · Paper 3 (Europe) · TZ1 · Q1", so the four regional papers' labels are distinct.
+- **Storage unchanged.** The metadata change moved both candidate seals (HL `bfcc6d1a…` → `e227903e…`, SL `5a9c8a9d…` → `5ff7b343…`). The storage prefixes keep the first candidate's name, as IB Business Management's did. Every manifest object key, hash and size is identical. Both receipts were re-sealed offline from the **unchanged** upload logs (same log SHA-256, every row re-checked against the manifest), and both runtimes were re-finalized. No object was uploaded, replaced or deleted.

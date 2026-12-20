@@ -17,6 +17,12 @@ declare const data: {
     zone: string;
     component: string;
     marks: number;
+    alsoIn?: Array<{
+      year: number;
+      session: string;
+      zone: string;
+      paper: number;
+    }>;
   }>;
 };
 export default data;

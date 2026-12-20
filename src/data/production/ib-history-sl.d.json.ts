@@ -84,6 +84,12 @@ declare const data: {
     marks_ready: boolean;
     rightsStatus: string;
     markbandId?: string;
+    alsoIn?: Array<{
+      year: number;
+      session: string;
+      zone: string;
+      paper: number;
+    }>;
   }>;
   publicationStatus: string;
   assetVerification: string;

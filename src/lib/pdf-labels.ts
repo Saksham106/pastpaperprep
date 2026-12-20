@@ -16,6 +16,8 @@ const CAMBRIDGE_SESSIONS: Record<string, string> = {
   november: "Oct/Nov", w: "Oct/Nov", "october/november": "Oct/Nov",
 };
 const catalogEntry = (bankSlug: BankSlug) => BANK_CATALOG.find((entry) => entry.slug === bankSlug);
+// IB History Paper 3 is four regional papers sitting the same session, zone and numbers; the id names the region.
+const IB_HISTORY_P3_REGIONS: Record<string, string> = { am: "Americas", ame: "Africa and the Middle East", ao: "Asia and Oceania", eu: "Europe" };
 
 export function pdfSessionLabel(bankSlug: BankSlug, session: string): string {
   const qualification = catalogEntry(bankSlug)?.qualification;
@@ -27,7 +29,8 @@ export function pdfSourceLabel(question: Pick<PdfLabelQuestion, "bankSlug" | "ye
   // IB Business Management and History papers run in several time zones with different questions, so the zone is part of the citation (TZ0 is not shown).
   if (question.bankSlug === "ib-business-management-hl" || question.bankSlug === "ib-business-management-sl" || question.bankSlug === "ib-history-hl" || question.bankSlug === "ib-history-sl") {
     const zone = /^TZ[1-3]$/.exec(question.zone ?? "")?.[0];
-    return [`${question.year} ${question.session}`, `Paper ${question.paper}`, zone, `Q${question.number}`].filter(Boolean).join(" · ");
+    const region = question.bankSlug.startsWith("ib-history-") && question.paper === 3 ? IB_HISTORY_P3_REGIONS[/-p3-([a-z]+)-tz\d/.exec(question.id)?.[1] ?? ""] : undefined;
+    return [`${question.year} ${question.session}`, `Paper ${question.paper}${region ? ` (${region})` : ""}`, zone, `Q${question.number}`].filter(Boolean).join(" · ");
   }
   // CBSE prints each paper as sets ("55/1/1"): the set is the citation, as students quote it.
   if (question.bankSlug?.startsWith("cbse-") && question.component) return `${question.year} ${question.session} · Set ${question.component} · Q${question.number}`;

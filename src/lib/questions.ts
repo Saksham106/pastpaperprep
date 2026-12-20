@@ -242,6 +242,17 @@ function nullableText(value: unknown): string | null {
   return valueText || null;
 }
 
+/** Other printings a runtime row records itself (IB History time-zone repeats); CBSE derives its own from alias ids. */
+function questionSets(value: unknown): QuestionSet[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((set) => {
+    if (!set || typeof set !== "object") return [];
+    const row = set as Record<string, unknown>;
+    const out = { year: integer(row.year), session: text(row.session), zone: text(row.zone), paper: integer(row.paper) };
+    return out.year > 0 && out.session && out.zone && out.paper > 0 ? [out] : [];
+  });
+}
+
 function integer(value: unknown): number {
   return typeof value === "number" ? value : Number.parseInt(String(value), 10) || 0;
 }
@@ -384,6 +395,7 @@ function normalizeQuestion(slug: BankSlug, raw: RawQuestion, economicsAssetMode:
     markschemeImages,
     questionImageCount: questionImages.length,
     markschemeImageCount: markschemeImages.length,
+    ...(questionSets(raw.alsoIn).length ? { alsoIn: questionSets(raw.alsoIn) } : {}),
     ...(text(raw.stimulusId) && integer(raw.stimulusImageCount) > 0 && integer(raw.stimulusImageCount) < questionImages.length
       ? { stimulusId: text(raw.stimulusId), stimulusImageCount: integer(raw.stimulusImageCount), ...(text(raw.stimulusKey) ? { stimulusKey: text(raw.stimulusKey) } : {}) } : {}),
     questionAssetPaths: isPrivateRuntimeBank(slug)

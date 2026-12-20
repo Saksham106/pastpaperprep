@@ -80,13 +80,13 @@ export const RELEASE_BANKS = {
     prefix: 'ib-history-hl/releases/full3703-v1-bfcc6d1a5733',
     sourceRootEnv: 'PASTPAPERPREP_IB_HISTORY_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: 'bfcc6d1a5733f15db4f00014bdb8f96d773f9b3a00c7321ebe210fbac6f186aa',
+    originalCandidateRuntimeSha256: 'e227903ee67fb61c7ea3fb68dc3401dfaaa09d8c469cb5d114c22731b4ec5301',
   },
   'ib-history-sl': {
     prefix: 'ib-history-sl/releases/full931-v1-5a9c8a9d1540',
     sourceRootEnv: 'PASTPAPERPREP_IB_HISTORY_SOURCE_ROOT',
     candidateSeal: 'blanked-v1',
-    originalCandidateRuntimeSha256: '5a9c8a9d1540688fecad4d07c0848b5918725a0e6f99165029c804b8bc7111f9',
+    originalCandidateRuntimeSha256: '5ff7b343db77fa6ad62fa9b50ada8408775b56787c56258492efa2f08d944d62',
   },
   // Cambridge International A Level Mathematics 9709 rides the same lane: 2,118 rows, crops from one segmentation lane.
   // The prefix is named for the first candidate (191db74b...); crop revision v2 adds .v2.webp keys beside the byte-identical

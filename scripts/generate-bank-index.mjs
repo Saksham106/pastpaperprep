@@ -384,8 +384,11 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
     // A question printed in every route's papers (CBSE Class 10 Maths Standard and Basic); see resolveCourseRoute.
     ...(raw.syllabusRoute === "both" ? { syllabusRoute: "both" } : {}),
   };
-  // A CBSE question printed in other sets lists them, as src/lib/question-index.ts does for the private index.
-  const alsoIn = cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
+  // A question printed in other sets lists them, as src/lib/question-index.ts does for the private index: rows that
+  // record their own printings (IB History time-zone repeats) keep them; CBSE derives them from its alias ids.
+  const own = Array.isArray(raw.alsoIn) ? raw.alsoIn.filter((set) => set && integer(set.year) > 0 && typeof set.session === "string" && set.session && typeof set.zone === "string" && set.zone && integer(set.paper) > 0)
+    .map((set) => ({ year: integer(set.year), session: set.session, zone: set.zone, paper: integer(set.paper) })) : [];
+  const alsoIn = own.length ? own : cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
   if (alsoIn.length) metadata.alsoIn = alsoIn;
   return metadata;
 }
