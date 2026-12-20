@@ -20,7 +20,9 @@ import { qualificationOfBank, SUBJECT_SLUGS } from "@/lib/past-paper-catalog";
 import { courseToneForBank } from "@/components/CourseIcon";
 import { inferredPdfDpiForBank } from "@/lib/pdf-export";
 import { pdfSourceLabel } from "@/lib/pdf-labels";
-import { createPublicBankIndex } from "@/lib/question-index";
+import { createPublicBankIndex, publicMetadataToQuestion, type PublicQuestionMetadata } from "@/lib/question-index";
+import { filterQuestions } from "@/lib/question-filter";
+import { metadataFromRaw } from "../../scripts/generate-bank-index.mjs";
 
 const ROOT = process.cwd();
 const sha = (value: unknown) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
@@ -222,6 +224,20 @@ describe.each(BANKS)("IB ESS $level release", (bank) => {
       expect(new Set(zones).size, source.id).toBe(zones.length);
       expect(source.alsoIn!.every((printing) => printing.year === source.year && printing.session === source.session && printing.paper === source.paper), source.id).toBe(true);
     }
+    // The bank page filters the static public index (scripts/generate-bank-index.mjs), not the runtime: every printing,
+    // home and alternate, must be found there by its own year, session, paper and zone.
+    const projected = (production.questions as unknown as Array<Record<string, unknown>>)
+      .map((raw) => publicMetadataToQuestion(metadataFromRaw(raw, { bank: bank.slug }) as PublicQuestionMetadata, bank.slug as never));
+    let alternates = 0;
+    for (const source of production.questions) {
+      const printings = [{ year: source.year, session: source.session, zone: source.zone, paper: source.paper }, ...(source.alsoIn ?? [])];
+      alternates += printings.length - 1;
+      for (const printing of printings) {
+        const found = filterQuestions(projected, { years: [String(printing.year)], sessions: [printing.session], papers: [String(printing.paper)], zones: [printing.zone] });
+        expect(found.some((question) => question.id === source.id), `${source.id} ${printing.zone}`).toBe(true);
+      }
+    }
+    expect(alternates).toBe(bank.repeated);
     const sample = questions.find((question) => question.id === repeated[0].id)!;
     expect(questionPrintings(sample).length).toBeGreaterThan(1);
     expect(pdfSourceLabel(sample)).toBe(`${sample.year} ${sample.session} · Paper ${sample.paper} · ${sample.zone} · Q${sample.number}`);

@@ -384,10 +384,22 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
     // A question printed in every route's papers (CBSE Class 10 Maths Standard and Basic); see resolveCourseRoute.
     ...(raw.syllabusRoute === "both" ? { syllabusRoute: "both" } : {}),
   };
-  // A CBSE question printed in other sets lists them, as src/lib/question-index.ts does for the private index.
-  const alsoIn = cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
+  // A question printed in other time zones or sets lists them, as src/lib/question-index.ts does for the private index:
+  // the runtime's own `alsoIn` (validated as src/lib/questions.ts does), else the CBSE set aliases.
+  const ownAlsoIn = rawAlsoIn(raw.alsoIn);
+  const alsoIn = ownAlsoIn.length ? ownAlsoIn : cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
   if (alsoIn.length) metadata.alsoIn = alsoIn;
   return metadata;
+}
+
+/** Same rule as rawAlsoIn in src/lib/questions.ts: keep only complete printings (year, session, zone, paper). */
+function rawAlsoIn(value) {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const item = entry && typeof entry === "object" ? entry : {};
+    const set = { year: integer(item.year), session: typeof item.session === "string" ? item.session : "", zone: typeof item.zone === "string" ? item.zone : "", paper: integer(item.paper) };
+    return set.year && set.session && set.zone && set.paper ? [set] : [];
+  });
 }
 
 function sortQuestions(a, b) {
