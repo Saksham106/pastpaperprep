@@ -16,11 +16,6 @@
 // every process capped at 3 GB: workers peaked at 1.6 GB each, the main process at 2.2 GB (while compiling, ~100 MB
 // during page generation), the whole build at 3.0 GB, and it took 144 s. Uncapped, the same build peaked at 5.8 GB.
 //
-// Why the main limit is 3 GB: with 4 GB, the main process began holding ~4 GB (RSS up to 4.6 GB) into page
-// generation in most CI builds from 2026-12-20, pushing the total past the 7 GB budget once the page set reached
-// 7,258. Its real need is ~2.2 GB while compiling and ~100 MB while pages are generated (measured above), so a
-// 3 GB limit makes V8 collect before the workers start instead of letting the heap sit at its limit.
-//
 // The wrapper also samples the build's memory (RSS of every build process) and prints the peak, so every build log
 // shows how close it came. With NEXT_BUILD_MEMORY_BUDGET_MB set (CI), a peak above that budget fails the build.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
@@ -28,7 +23,7 @@ import { createRequire } from "node:module";
 import { lstatSync } from "node:fs";
 import { join } from "node:path";
 
-export const MAIN_HEAP_MB = 3072;
+export const MAIN_HEAP_MB = 4096;
 export const WORKER_HEAP_MB = 2560;
 const SAMPLE_MS = 2000;
 
