@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { prevNext, type Neighbour } from "@/lib/course-notes/neighbours";
-import type { ExplanationCoverage, PracticeInfo } from "@/lib/course-notes/practice";
+import type { PracticeInfo } from "@/lib/course-notes/practice";
 import type { ViewLevel } from "@/lib/course-notes/types";
 import { useNotesLevel } from "./LevelSwitch";
 import { useCourse, useNotesContext } from "./notes-context";
@@ -14,10 +14,6 @@ import styles from "./course-notes.module.css";
 export type { PracticeInfo };
 
 const plural = (n: number) => `${n} past-paper question${n === 1 ? "" : "s"}`;
-
-/** What comes with each question: always the mark scheme, and a worked explanation only where the bank has them. */
-const withAnswers = (coverage: ExplanationCoverage | undefined) =>
-  coverage === "all" ? "each with a mark scheme and a worked explanation" : coverage === "some" ? "each with a mark scheme, and worked explanations where published" : "each with a mark scheme";
 
 /** `bankPrefix` names the bank in the copy with the level label: "AA" gives "in the AA SL bank". */
 export function PractiseBand({ practice, bankPrefix }: { practice: PracticeInfo; bankPrefix: string }) {
@@ -44,12 +40,12 @@ export function PractiseBand({ practice, bankPrefix }: { practice: PracticeInfo;
           <p>No past-paper questions on {topic} yet.</p>
         ) : bankLevel !== level ? (
           practice.extensionOnly ? (
-            <p>{practice.items}{` is ${course.levels.labels.extensionOnly}. `}<b>{plural(shown)}</b>{practice.name ? <> on {practice.name}</> : null}{` in the ${bankPrefix} `}{course.levels.labels[bankLevel]}{` bank, ${withAnswers(practice.explained?.[bankLevel])}.`}</p>
+            <p>{practice.items}{` is ${course.levels.labels.extensionOnly}. `}<b>{plural(shown)}</b>{practice.name ? <> on {practice.name}</> : null}{` in the ${bankPrefix} `}{course.levels.labels[bankLevel]} bank, each with a mark scheme{practice.explained?.[bankLevel] ? " and a worked explanation" : ""}.</p>
           ) : (
             <p>{`No ${course.levels.labels[level]} questions on ${topic} yet; `}<b>{shown}</b>{` ${course.bankPhrase.replace("{level}", course.levels.labels[bankLevel])}.`}</p>
           )
         ) : (
-          <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]}{` bank, ${withAnswers(practice.explained?.[level])}.`}</p>
+          <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]} bank, each with a mark scheme{practice.explained?.[bankLevel] ? " and a worked explanation" : ""}.</p>
         )}
         {planOnly ? (
           <p className={styles.practiseMore}>

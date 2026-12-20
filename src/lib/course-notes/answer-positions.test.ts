@@ -1,7 +1,7 @@
 // Multiple-choice keys must not sit in one position. The renderer shows options in authored order (no shuffle, so a
 // check never reorders on rerender), and writers tend to put the key first: before this test, "always pick the first
 // option" scored 95% in IB Psychology. Rebalance authored options with the key attached
-// (`python3 -I scripts/notes/rebalance-keys.py . <course>`), then drop the course from PENDING.
+// (`scripts/notes/balance-keys.mjs`, added with the IB ESS notes), then drop the course from PENDING.
 import { describe, expect, it } from "vitest";
 import { COURSES } from "./course";
 

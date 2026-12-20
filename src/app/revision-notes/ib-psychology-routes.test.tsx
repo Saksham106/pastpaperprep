@@ -21,7 +21,7 @@ import { resetPersistedStoresForTests } from "@/components/course-notes/persiste
 import { clientCourse } from "@/lib/course-notes/client-course";
 import { coursePaths, getCourse, lessonPath } from "@/lib/course-notes/course";
 import { notesCardForBank, notesLinksForBank } from "@/lib/course-notes/group-lessons";
-import { explanationCoverage, lessonPractice, topicStages } from "@/lib/course-notes/practice";
+import { lessonPractice, topicStages } from "@/lib/course-notes/practice";
 import { courseNotesVisible } from "@/lib/course-notes/visibility";
 import { setCourseLessonsForTests, setCoursePublishedForTests } from "@/lib/course-notes/test-visibility";
 import { lessonFixture } from "@/lib/course-notes/__fixtures__/lesson";
@@ -84,9 +84,7 @@ describe("IB Psychology course", () => {
   });
 
   it("promises mark schemes but no worked explanations while the banks have none", () => {
-    expect(explanationCoverage("ib-psychology-sl")).toBe("none");
-    expect(explanationCoverage("ib-psychology-hl")).toBe("none");
-    expect(explanationCoverage("ib-physics-hl")).toBe("all");
+    expect(lessonPractice(course, "1.1")!.explained).toEqual({ base: false, extension: false });
     for (const level of ["SL", "HL"] as const) {
       window.localStorage.setItem("notes-level:ib-psychology", level);
       resetPersistedStoresForTests();
