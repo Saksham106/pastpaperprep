@@ -15,12 +15,13 @@ import { getBillingPlan, isStripePriceAllowedForProduct, validateStripeConfig } 
 import { PRIVATE_RUNTIME_OBJECT_PREFIXES } from "@/lib/private-runtime-mapping";
 import { getControlledSubtopics, getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { normalizeBankQuestions } from "@/lib/questions";
-import { questionPrintings } from "@/lib/question-filter";
+import { filterQuestions, questionPrintings } from "@/lib/question-filter";
 import { qualificationOfBank, SUBJECT_SLUGS } from "@/lib/past-paper-catalog";
 import { courseToneForBank } from "@/components/CourseIcon";
 import { inferredPdfDpiForBank } from "@/lib/pdf-export";
 import { pdfSourceLabel } from "@/lib/pdf-labels";
-import { createPublicBankIndex } from "@/lib/question-index";
+import { createPublicBankIndex, publicMetadataToQuestion, type PublicQuestionMetadata } from "@/lib/question-index";
+import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
 
 const ROOT = process.cwd();
 const sha = (value: unknown) => createHash("sha256").update(typeof value === "string" ? value : JSON.stringify(value)).digest("hex");
@@ -231,6 +232,28 @@ describe.each(BANKS)("IB Psychology $level release", (bank) => {
     expect(questionPrintings(may2019).map((printing) => printing.zone)).toEqual(["TZ1", "TZ2"]);
     // The citation names the zone the row is filed under (TZ0 is not shown).
     expect(pdfSourceLabel(may2019)).toBe("2019 May · Paper 1 · TZ1 · Q2");
+  });
+
+  it("finds every printing of every question through the committed static bank index and the bank filter", () => {
+    // The bank page reads public/bank-index, not the runtime: every placement must survive that projection.
+    const file = PUBLIC_BANK_INDEX_FILES[bank.slug as keyof typeof PUBLIC_BANK_INDEX_FILES];
+    const text = readFileSync(join(ROOT, "public/bank-index", file), "utf8");
+    expect(file).toBe(`${bank.slug}.v1-${sha(text).slice(0, 12)}.json`);
+    const index = JSON.parse(text) as { questions: PublicQuestionMetadata[] };
+    expect(index.questions).toHaveLength(bank.rows);
+    const questions = index.questions.map((question) => publicMetadataToQuestion(question, bank.slug as never));
+    let alternates = 0;
+    for (const source of production.questions) {
+      const printings = [{ year: source.year, session: source.session, zone: source.zone, paper: source.paper }, ...(source.alsoIn ?? [])];
+      alternates += printings.length - 1;
+      for (const printing of printings) {
+        const found = filterQuestions(questions, { years: [String(printing.year)], sessions: [printing.session], zones: [printing.zone], papers: [String(printing.paper)] });
+        expect(found.some((question) => question.id === source.id), `${source.id} under ${printing.year} ${printing.session} ${printing.zone} P${printing.paper}`).toBe(true);
+      }
+    }
+    expect(alternates).toBe(24);
+    const may2019 = questions.find((question) => question.id === "ibpsy-2019-may-p1-tz1-hlsl-q2")!;
+    expect(filterQuestions([may2019], { years: ["2019"], sessions: ["May"], zones: ["TZ2"] })).toHaveLength(1);
   });
 
   it("labels every question with valid sections, primary first, and every shown section has questions", () => {
