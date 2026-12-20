@@ -43,9 +43,11 @@ describe("PDF images from a blocked storage host", () => {
     expect(requested).toHaveLength(3);
   });
 
-  it("still fails when the relay fails too, and never relays other images", async () => {
-    stubImages(() => true);
+  it("still fails when the relay fails too, without preferring it, and never relays other images", async () => {
+    const requested = stubImages(() => true);
     await expect(loadAssetImage(R2)).rejects.toThrow();
+    expect(assetRelayPreferred()).toBe(false);
     await expect(loadAssetImage("https://free.pastpaperprep.com/q1.webp")).rejects.toThrow();
+    expect(requested).toEqual([R2, relayedAssetUrl(R2), "https://free.pastpaperprep.com/q1.webp"]);
   });
 });

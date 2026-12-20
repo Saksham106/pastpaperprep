@@ -4,7 +4,7 @@ import { formatMcqAnswer, type McqAnswer } from "@/lib/mcq-answer";
 import type { SignedAsset } from "@/lib/signed-assets";
 import type { SourcePrintSegment } from "@/lib/print-geometry";
 import { fetchVerifiedImageBlob } from "@/lib/verified-asset-bytes";
-import { deliverableAssetUrl, isRelayableAssetUrl, preferAssetRelay, relayedAssetUrl } from "@/lib/asset-relay";
+import { loadWithAssetRelay } from "@/lib/asset-relay";
 import { calculatorBadgeText } from "@/lib/calculator-policy.mjs";
 import { verify0606PdfMetadata } from "@/lib/verified-0606-client";
 import type { BankSlug } from "@/lib/catalog";
@@ -283,16 +283,9 @@ function loadImage(source: string): Promise<HTMLImageElement> {
   });
 }
 
-/** A signed question or mark-scheme image; one that can't connect is tried once through the same-site relay. */
-export async function loadAssetImage(source: string): Promise<HTMLImageElement> {
-  const first = deliverableAssetUrl(source);
-  try {
-    return await loadImage(first);
-  } catch (error) {
-    if (first !== source || !isRelayableAssetUrl(source)) throw error;
-    preferAssetRelay("pdf", source);
-    return loadImage(relayedAssetUrl(source));
-  }
+/** A signed question or mark-scheme image; one the storage host won't serve is tried through the same-site relay. */
+export function loadAssetImage(source: string): Promise<HTMLImageElement> {
+  return loadWithAssetRelay(source, loadImage);
 }
 
 function imageData(image: HTMLImageElement, format: "image/jpeg" | "image/png" = "image/jpeg"): { data: string; width: number; height: number } {

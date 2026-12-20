@@ -9,13 +9,15 @@ import { fetchFreeAssets, preferSignedFreeAssets } from "@/lib/signed-assets";
 import { isPreviewQuestion } from "@/lib/access";
 import { prepareQuestionsForDelivery } from "@/lib/question-delivery";
 import { loadBankQuestions } from "@/lib/question-fixtures";
+import { resetAssetRelayForTests } from "@/lib/asset-relay";
 
 const access = { authenticated: true, bankAccess: true, canExportPdf: true };
 const entitlement = [{ productId: "bank_igcse", status: "active", startsAt: "2026-01-01T00:00:00Z", expiresAt: null }] as const;
 const failures = () => trackProductEvent.mock.calls.filter(([name]) => name === "asset_load_failed").map(([, properties]) => properties);
 
 describe("QuestionExplorer image failure telemetry", () => {
-  afterEach(() => { vi.unstubAllGlobals(); trackProductEvent.mockReset(); });
+  // Each test starts with direct links and no relay preference or pause left by another.
+  afterEach(() => { vi.unstubAllGlobals(); trackProductEvent.mockReset(); window.localStorage.clear(); resetAssetRelayForTests(); });
 
   it("re-signs an expired link, then a failed valid link once, then reports a real failure, naming the store but not the URL", async () => {
     let issued = 0;
@@ -32,6 +34,11 @@ describe("QuestionExplorer image failure telemetry", () => {
     try {
       fireEvent.error(first);
       await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain("-v2.webp"));
+      // A valid link that fails is first tried through the same-site relay (blocked storage host)...
+      fireEvent.error(screen.getByRole("img", { name: /original question/i }));
+      await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain(`/api/assets/relay?u=${encodeURIComponent("https://abc123")}`));
+      expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain(encodeURIComponent("-v2.webp"));
+      // ...and when that fails too, it is signed again once, as before.
       fireEvent.error(screen.getByRole("img", { name: /original question/i }));
       await waitFor(() => expect(screen.getByRole("img", { name: /original question/i }).getAttribute("src")).toContain("-v3.webp"));
       expect(screen.queryByText("Some question images could not load.")).toBeNull();
@@ -45,6 +52,66 @@ describe("QuestionExplorer image failure telemetry", () => {
     ]);
     expect(await screen.findByText("Some question images could not load.")).toBeTruthy();
     expect(JSON.stringify(trackProductEvent.mock.calls)).not.toMatch(/secret|abc123/);
+  });
+
+  it("loads a valid link the storage host won't serve through the relay, without re-signing or touching loaded images", async () => {
+    window.localStorage.clear();
+    resetAssetRelayForTests();
+    const signed: string[][] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      signed.push(body.requests.map((request: { questionId: string }) => request.questionId));
+      return new Response(JSON.stringify({ expiresIn: 600, assets: body.requests.map((request: { questionId: string; kind: string }) => ({ ...request, urls: [`https://abc123.r2.cloudflarestorage.com/${request.questionId}.webp?X-Amz-Signature=secret`] })) }), { status: 200 });
+    }));
+    const [loaded, blocked] = prepareQuestionsForDelivery(loadBankQuestions("igcse").filter((item) => item.questionImageCount === 1).slice(0, 2), [...entitlement]);
+    render(<QuestionExplorer questions={[loaded, blocked]} bankSlug="igcse" access={access} />);
+    const imageOf = (id: string) => screen.getAllByRole("img", { name: /original question/i }).find((image) => image.getAttribute("src")?.includes(encodeURIComponent(id)) || image.getAttribute("src")?.includes(id));
+    await waitFor(() => expect(imageOf(blocked.id)).toBeTruthy());
+    const signingRequests = signed.length;
+    fireEvent.load(imageOf(loaded.id)!);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    fireEvent.error(imageOf(blocked.id)!);
+    await waitFor(() => expect(imageOf(blocked.id)!.getAttribute("src")).toContain("/api/assets/relay?u="));
+    fireEvent.load(imageOf(blocked.id)!);
+    await waitFor(() => expect(trackProductEvent).toHaveBeenCalledWith("asset_relay_enabled", { reason: "image", host: "r2" }));
+
+    expect(imageOf(loaded.id)!.getAttribute("src")).not.toContain("/api/assets/relay");
+    expect(signed).toHaveLength(signingRequests);
+    expect(failures()).toEqual([]);
+    expect(screen.queryByText("Some question images could not load.")).toBeNull();
+  });
+
+  it("re-signs only the expired question that failed, leaving a loaded one alone", async () => {
+    window.localStorage.clear();
+    resetAssetRelayForTests();
+    let issued = 0;
+    const signed: string[][] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      issued += 1;
+      signed.push(body.requests.map((request: { questionId: string }) => request.questionId));
+      return new Response(JSON.stringify({ expiresIn: 600, assets: body.requests.map((request: { questionId: string; kind: string }) => ({ ...request, urls: [`https://abc123.r2.cloudflarestorage.com/${request.questionId}-v${issued}.webp?X-Amz-Signature=secret`] })) }), { status: 200 });
+    }));
+    const [first, second] = prepareQuestionsForDelivery(loadBankQuestions("igcse").filter((item) => item.questionImageCount === 1).slice(0, 2), [...entitlement]);
+    render(<QuestionExplorer questions={[first, second]} bankSlug="igcse" access={access} />);
+    const imageOf = (id: string) => screen.getAllByRole("img", { name: /original question/i }).find((image) => image.getAttribute("src")?.includes(id));
+    await waitFor(() => expect(imageOf(second.id)).toBeTruthy());
+    fireEvent.load(imageOf(first.id)!);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const before = signed.length;
+    const firstSrc = imageOf(first.id)!.getAttribute("src");
+
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 11 * 60_000);
+    try {
+      const stale = imageOf(second.id)!;
+      fireEvent.error(stale);
+      await waitFor(() => expect(signed.length).toBe(before + 1));
+    } finally { now.mockRestore(); }
+
+    expect(signed.at(-1)).toEqual([second.id]);
+    expect(imageOf(first.id)!.getAttribute("src")).toBe(firstSrc);
+    expect(failures()).toEqual([{ bank: "igcse", question_id: second.id, kind: "question", outcome: "expired_resign", host: "r2" }]);
   });
 
   it("re-signs an expired multi-page question once instead of failing it on the second page's error", async () => {
