@@ -433,3 +433,26 @@
   .lesson { font-size: 16.5px; }
   .tkGrid { grid-template-columns: 1fr; }
 }
+
+/* Grouped course home (option courses such as IB History): paper groups, region sub-groups, the "My options" picker. */
+.optionsBar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
+.optionsBar span { flex: 1 1 260px; }
+.optionsBar button, .optionsDone { font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-raised); color: var(--ink); cursor: pointer; }
+.optionsBar button:hover, .optionsDone:hover { border-color: var(--cobalt); color: var(--cobalt-strong); }
+.optionsBar button[aria-pressed="true"] { border-color: var(--ink); }
+.optionsPicker { margin: 0 0 18px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.optionsPicker h2 { margin: 0 0 4px; font: 400 22px/1.2 var(--font-serif); }
+.optionsPicker h3 { margin: 10px 0 4px; font-size: 14px; font-weight: 600; }
+.optionGroup { margin: 14px 0 0; padding: 0; border: 0; }
+.optionGroup legend { font-weight: 600; font-size: 15px; }
+.optionGroup legend small { margin-left: 8px; font-weight: 400; color: var(--muted); }
+.optionList { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; }
+.optionRow { display: flex; gap: 8px; align-items: baseline; font-size: 14.5px; line-height: 1.35; cursor: pointer; }
+.optionRow small { display: block; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.optionsDone { margin-top: 16px; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.paperGroup { margin: 0 0 26px; }
+.paperHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; }
+.paperHead h2 { margin: 0; font: 400 24px/1.2 var(--font-serif); }
+.paperHead .meta { margin: 0; }
+.regionGroup { margin-top: 16px; }
+.regionGroup h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }

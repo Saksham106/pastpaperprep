@@ -92,6 +92,18 @@ describe("notes home", () => {
     expect(row().notes).toEqual({ href: "/revision-notes/ib-math-ai", label: "78 lessons" });
   });
 
+  it("keeps IB History 'Coming soon' while its course is unpublished, and links it once visible", () => {
+    const row = () => notesRows(banks.filter((bank) => bank.slug === "ib-history-hl" || bank.slug === "ib-history-sl"))[0];
+    const restore = setCoursePublishedForTests(false, "ib-history");
+    try {
+      expect(row().notes).toBeUndefined();
+    } finally {
+      restore();
+    }
+    expect(getCourse("ib-history")!.lessons).toHaveLength(306);
+    expect(row().notes).toEqual({ href: "/revision-notes/ib-history", label: "306 lessons" });
+  });
+
   it("keeps IGCSE Computer Science 0478 'Coming soon' while its course is unpublished, and links it once visible", () => {
     const row = () => notesRows(banks.filter((bank) => bank.slug === "igcse-computer-science-0478"))[0];
     const restore = setCoursePublishedForTests(false, "igcse-computer-science-0478");

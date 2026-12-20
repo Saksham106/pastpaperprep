@@ -261,6 +261,20 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "IB ESS notes" })).toHaveAttribute("href", "/revision-notes/ib-ess");
   });
 
+  it("links the IB History notes only while that course is visible", () => {
+    vi.stubEnv("NOTES_PREVIEW", "");
+    const restore = setCoursePublishedForTests(false, "ib-history");
+    try {
+      const view = render(<SiteFooter />);
+      expect(screen.queryByRole("link", { name: "IB History notes" })).not.toBeInTheDocument();
+      view.unmount();
+    } finally {
+      restore();
+    }
+    render(<SiteFooter />);
+    expect(screen.getByRole("link", { name: "IB History notes" })).toHaveAttribute("href", "/revision-notes/ib-history");
+  });
+
   it("shows no cookie settings control while there is no consent banner", () => {
     render(<SiteFooter />);
     expect(screen.queryByRole("button", { name: "Cookie settings" })).not.toBeInTheDocument();
