@@ -36,6 +36,14 @@ describe("adoptRenewalPaymentMethod", () => {
     expect(update).not.toHaveBeenCalled();
   });
 
+  it("leaves a card the student sets while the recovery runs alone", async () => {
+    // First read sees the failed card; the student picks pm_newer before the write.
+    retrieveSub.mockResolvedValueOnce(sub()).mockResolvedValueOnce(sub({ default_payment_method: "pm_newer" }));
+    await expect(adoptRenewalPaymentMethod(stripe, invoice)).resolves.toBe("skipped");
+    expect(retrieveSub).toHaveBeenCalledTimes(2);
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it("ignores a late event for an older invoice", async () => {
     retrieveSub.mockResolvedValue(sub({ latest_invoice: { id: "in_2" } }));
     await expect(adoptRenewalPaymentMethod(stripe, invoice)).resolves.toBe("skipped");

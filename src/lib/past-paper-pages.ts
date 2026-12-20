@@ -8,13 +8,20 @@ import type { WholePaperDetail, WholePaperSummary } from './whole-paper-types';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLIC_BANK_INDEX_FILES } from './bank-index-manifest';
-import { archiveQuestions, archivePaperKey, questionPaperKey, type PaperQuestion } from './paper-question-links';
+import { archiveQuestions, archivePaperKey, paperTopicHref, questionPaperKey, type PaperQuestion } from './paper-question-links';
 import type { Explanation } from './explanation-format';
 import { freeExplanations } from './free-explanations';
 import { paperIndexing, type PaperIndexing } from './past-paper-indexing';
 import { archiveBanks } from './past-paper-boards';
 import { demandPage, previewExplanations } from './paper-previews';
 import { completeInventory } from './past-paper-insights';
+import { isPreviewQuestion } from './access';
+import { filterQuestions } from './question-filter';
+import { parseExplorerState } from './explorer-state';
+import { matchesCourseRoute } from './course-route';
+import { publicMetadataToQuestion } from './question-index';
+import type { PublicQuestionMetadata } from './question-index';
+import type { UnifiedQuestion } from './questions';
 import reprintAliases from '@/data/reprint-question-aliases.json';
 
 /** Resolves public /past-papers URLs for pages, static params and the sitemap.
@@ -31,7 +38,7 @@ export type PaperNumberView = { kind: 'paperNumber'; bank: CatalogBank; paper: s
 export type WorkedAnswer = { number: number; marks: number | null; topics: readonly string[]; explanation: Explanation };
 /** `complete`: `questions` is the whole paper (completeInventory), so whole-paper shares can be stated. */
 /** `preview`: the worked answers are a free preview of a paid paper (demand-listed), not a free year's full set. */
-export type PaperView = { kind: 'paper'; bank: CatalogBank; detail: WholePaperDetail; all: WholePaperSummary[]; practice: boolean; questions?: PaperQuestion[]; complete?: boolean; workedAnswers?: WorkedAnswer[]; preview?: boolean; indexing?: PaperIndexing };
+export type PaperView = { kind: 'paper'; bank: CatalogBank; detail: WholePaperDetail; all: WholePaperSummary[]; practice: boolean; questions?: PaperQuestion[]; complete?: boolean; reportTopicHrefs?: Record<string, string>; workedAnswers?: WorkedAnswer[]; preview?: boolean; indexing?: PaperIndexing };
 export type ListView = SubjectView | YearView | PaperNumberView;
 
 async function availableBanks(): Promise<{ bank: CatalogBank; papers: WholePaperSummary[] }[]> {
@@ -73,7 +80,47 @@ export async function resolveEntry(slug: string, entry: string): Promise<YearVie
   const free = paperWorkedAnswers(bank.slug, questions);
   const preview = free.length ? [] : paperPreviewAnswers(bank.slug, detail.summary.id, questions);
   const workedAnswers = free.length ? free : preview;
-  return { kind: 'paper', bank, detail, all, practice, questions, complete: completeInventory(detail.summary, questions), workedAnswers, preview: preview.length > 0, indexing: indexingFor(bank.slug, detail.summary, free, preview) };
+  return { kind: 'paper', bank, detail, all, practice, questions, complete: completeInventory(detail.summary, questions), reportTopicHrefs: detail.summary.reportAvailable && detail.summary.maxMarks !== null ? reportTopicHrefs(bank.slug, detail, questions) : undefined, workedAnswers, preview: preview.length > 0, indexing: indexingFor(bank.slug, detail.summary, free, preview) };
+}
+
+const FREE_QUESTIONS = new Map<BankSlug, UnifiedQuestion[] | null>();
+/** The bank's free questions as the explorer sees them, kept once per bank. The full index is read and dropped (unless
+ * held papers already cached it), so a build worker keeps only the free subset. Null when no index is available. */
+function freeBankQuestions(slug: BankSlug): UnifiedQuestion[] | null {
+  if (FREE_QUESTIONS.has(slug)) return FREE_QUESTIONS.get(slug)!;
+  let index: IndexQuestion[] | undefined = BANK_INDEXES.get(slug);
+  if (!index) {
+    const file = (PUBLIC_BANK_INDEX_FILES as Partial<Record<BankSlug, string>>)[slug];
+    try { index = file ? JSON.parse(readFileSync(join(process.cwd(), 'public/bank-index', file), 'utf8')).questions ?? [] : []; } catch { index = []; }
+  }
+  const free = index!.length ? index!.filter(q => isPreviewQuestion(slug, q.id)).map(q => publicMetadataToQuestion(q as unknown as PublicQuestionMetadata, slug)) : null;
+  FREE_QUESTIONS.set(slug, free);
+  return free;
+}
+
+/** Whether a practice link's free preview lists anything: the explorer's own URL parsing, route and filter over the
+ * bank's free questions. Undefined when the bank index is unavailable (the link keeps free=1, as before). */
+export function freeListing(slug: BankSlug): (href: string) => boolean | undefined {
+  const cache = new Map<string, boolean>();
+  return (href) => {
+    const free = freeBankQuestions(slug);
+    if (!free) return undefined;
+    const cached = cache.get(href);
+    if (cached !== undefined) return cached;
+    const url = new URL(href, 'https://pastpaperprep.com');
+    const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank: slug });
+    const routed = free.filter(q => matchesCourseRoute(q.syllabusRoute, state.courseRoute));
+    const listed = filterQuestions(routed, { ...state.filters, mainTopicOnly: !state.partialTopics }).length > 0;
+    cache.set(href, listed);
+    return listed;
+  };
+}
+
+/** The self-marking report's practice link per topic: the paper's tier and depth, free preview only where it lists something. */
+function reportTopicHrefs(slug: BankSlug, detail: WholePaperDetail, questions: readonly PaperQuestion[]): Record<string, string> {
+  const listing = freeListing(slug);
+  const topics = [...new Set(detail.questions.flatMap(q => q.topics))];
+  return Object.fromEntries(topics.map(topic => [topic, paperTopicHref(slug, topic, questions, { route: detail.summary.route, freeListing: listing })]));
 }
 
 /** Each paper's questions when they are the whole paper (completeInventory), else empty: for topic tables. */

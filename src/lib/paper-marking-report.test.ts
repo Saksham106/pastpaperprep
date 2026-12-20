@@ -81,4 +81,23 @@ describe('lesson recommendation', () => {
     const second = report.priorities[1].topic;
     expect(topicLessonRecommendation(report.priorities, { [second]: { href: '/n', label: 'Notes' } })).toEqual({ topic: second, href: '/n', label: 'Notes' });
   });
+  it('never ranks a generic status bucket as a topic to revise, but keeps named earlier-syllabus chapters', () => {
+    const questions = [
+      { id: 'a', number: 1, maxMarks: 2, topics: ['Earlier syllabus topics'] },
+      { id: 'b', number: 2, maxMarks: 2, topics: ['Earlier syllabus content', 'Smoking (earlier syllabus)'] },
+      { id: 'c', number: 3, maxMarks: 2, topics: ['Questions needing section review', 'Kinetics'] },
+    ];
+    const report = createPaperMarkingReport({ maxMarks: 6, questions }, { a: 0, b: 0, c: 0 });
+    expect(report.priorities.map(t => t.topic).sort()).toEqual(['Kinetics', 'Smoking (earlier syllabus)']);
+    expect(report.successfulTopics).toEqual([]);
+  });
+  it('builds a practice link that keeps tier and depth and can drop the free preview', () => {
+    const url = new URL(topicPracticeHref('States of matter', 'igcse-chemistry-0620', { route: 'core', partial: true, free: false }), 'https://pastpaperprep.com');
+    expect(url.searchParams.get('route')).toBe('core');
+    expect(url.searchParams.get('partial')).toBe('1');
+    // free=0, not a missing param: guests default to free-only and would land on the empty free list.
+    expect(url.searchParams.get('free')).toBe('0');
+    expect(parseExplorerState(Object.fromEntries(url.searchParams), { bank: 'igcse-chemistry-0620', defaultFreeOnly: true })).toMatchObject({ courseRoute: 'core', partialTopics: true, freeOnly: false });
+    expect(new URL(topicPracticeHref('States of matter', 'igcse-chemistry-0620', { free: null }), 'https://x.test').searchParams.has('free')).toBe(false);
+  });
 });

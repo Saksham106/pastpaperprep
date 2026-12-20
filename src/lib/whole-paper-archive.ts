@@ -7,6 +7,7 @@ import { paperSlug, subjectSlugForBank } from './past-paper-catalog';
 import { approvedPapers, paperMappingDigest, paperObjectUrl, paperObjectsDigest, validPublicReadback } from './whole-paper-public';
 import type { WholePaperManifest, WholePaperBankSummary, WholePaperSummary, WholePaperDetail, WholePaperDocumentKind } from './whole-paper-types';
 import { assessableArchiveQuestion } from './reviewed-science-removed-part-marks';
+import { reviewedArchiveTopics } from './reviewed-ib-chemistry-labels';
 
 export function wholePaperPreviewEnabled() { return process.env.NODE_ENV === 'development' && process.env.LOCAL_PAPER_PREVIEW === 'true'; }
 const SAFE_ID = /^[a-z0-9][a-z0-9-]{0,159}$/;
@@ -64,6 +65,24 @@ export function withAssessableMarks(manifest: WholePaperManifest, slug: string):
   });
   return changed ? { ...manifest, papers } : manifest;
 }
+/** The committed archives snapshot topic labels; where a reviewed label exists (IB Chemistry 2016-2019) it wins at read time. */
+export function withReviewedTopics(manifest: WholePaperManifest, slug: string): WholePaperManifest {
+  if (!slug.startsWith('ib-chemistry-')) return manifest;
+  let changed = false;
+  const papers = manifest.papers.map((paper) => {
+    let paperChanged = false;
+    const questions = paper.questions.map((question) => {
+      const topics = reviewedArchiveTopics(slug, question.id, question.topics);
+      if (topics === question.topics) return question;
+      paperChanged = true;
+      return { ...question, topics: [...topics] };
+    });
+    if (!paperChanged) return paper;
+    changed = true;
+    return { ...paper, questions };
+  });
+  return changed ? { ...manifest, papers } : manifest;
+}
 /** Static generation renders ~2,700 pages from 19 manifests, so each validated manifest is parsed once.
  * The key includes the file's identity and mtime, so a rebuilt or replaced manifest is always re-read. */
 const MANIFESTS = new Map<string, { stamp: string; manifest: WholePaperManifest }>();
@@ -77,7 +96,7 @@ function readManifest(slug: string): WholePaperManifest | null {
     if (cached?.stamp === stamp) return cached.manifest;
     const value: unknown = JSON.parse(checkedRead(path, 16 * 1024 * 1024).toString('utf8'));
     if (!validManifest(value, slug)) return null;
-    const manifest = withAssessableMarks(value, slug);
+    const manifest = withReviewedTopics(withAssessableMarks(value, slug), slug);
     MANIFESTS.set(path, { stamp, manifest });
     return manifest;
   } catch { return null; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildSubscriptionSync, getSubscriptionEventReference } from "@/lib/stripe-subscriptions";
+import { buildSubscriptionSync, getSubscriptionEventReference, pastDueGraceSeconds, SEVEN_DAY_GRACE_FROM_UNIX } from "@/lib/stripe-subscriptions";
 
 const userId = "150a3d0e-4c34-45cc-9748-68252f0fb8f1";
 
@@ -194,6 +194,23 @@ describe("Stripe subscription event normalization", () => {
       startsAt: new Date(1_799_000_000 * 1000).toISOString(),
       expiresAt: new Date((1_799_000_000 + 7 * 24 * 60 * 60) * 1000).toISOString(),
     }));
+  });
+
+  it("keeps the 14-day cut-off for renewals that started before the 7-day grace went live", () => {
+    const at = (start: number) => {
+      const pastDue = event();
+      pastDue.data.object.status = "past_due";
+      pastDue.data.object.items.data[0].current_period_start = start;
+      pastDue.data.object.items.data[0].current_period_end = start + 31 * 86_400;
+      return buildSubscriptionSync(pastDue, allowedPrice)?.expiresAt;
+    };
+    // Live cases from 2026-12-12: a Dec 4 renewal keeps Dec 18, a Dec 12 18:10 one gets 7 days.
+    const dec4 = Date.UTC(2026, 11, 4, 18, 30) / 1000;
+    expect(at(dec4)).toBe(new Date(Date.UTC(2026, 11, 18, 18, 30)).toISOString());
+    const dec12 = Date.UTC(2026, 11, 12, 18, 10) / 1000;
+    expect(at(dec12)).toBe(new Date(Date.UTC(2026, 11, 19, 18, 10)).toISOString());
+    expect(pastDueGraceSeconds(SEVEN_DAY_GRACE_FROM_UNIX - 1)).toBe(14 * 86_400);
+    expect(pastDueGraceSeconds(SEVEN_DAY_GRACE_FROM_UNIX)).toBe(7 * 86_400);
   });
 
   it("never extends past-due grace beyond the current period", () => {
