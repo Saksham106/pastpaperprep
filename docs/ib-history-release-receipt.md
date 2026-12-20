@@ -1,6 +1,6 @@
 # IB History HL and SL: release receipt (16 December 2026)
 
-The owner approved the private R2 upload and the free-bucket copy for the History banks (overnight instruction of 15–16 December 2026). The billing migration is written and tested but **not applied**; it and the merge wait for the owner.
+The owner approved the private R2 upload and the free-bucket copy for the History banks (overnight instruction of 15–16 December 2026). The billing migration was applied to production on 20 December 2026, with the owner's direct approval, second of three after IB Psychology's. The merge waits for the release PR.
 
 ## Source
 - Workspace: `ib-history-topic-practice` at commit 126923e (local git, not pushed).
@@ -75,7 +75,7 @@ Finalized content seals (`finalizedContentSha256`):
 - No free object is shared with a paid question.
 - Image sizes: all 8,065 HL and 2,389 SL crops are sized. The free ones were read from the bucket and cross-checked against the local copies.
 
-## Billing migration (NOT applied)
+## Billing migration (applied 20 December 2026)
 - File: `supabase/migrations/20261216010000_ib_history_release.sql` (SHA-256 `be790eb79fe2d45d52c59e8e7284f88035a5b4c0ab2fbbcab0e208c571959142`).
   - Its version comes after IB Psychology's `20261216000000_ib_psychology_release.sql` (PR #681); two migrations can't share a version.
 - It copies every object from its latest definition, Psychology's migration, and adds `bank_ib_history_hl` / `bank_ib_history_sl` and `ib-history-hl` / `ib-history-sl` straight after IB Psychology SL in all ten lists:
@@ -85,10 +85,21 @@ Finalized content seals (`finalizedContentSha256`):
 - The Psychology ids stay in every list. So applying the two migrations in version order is safe, and applying this one alone is harmless: the Psychology ids are only allowed values, and their products are inserted by Psychology's own migration.
   - Apply them in version order. If Psychology's were applied after this one, it would drop History from the lists.
 - It inserts only the two History products, and copies the three generic `bank_igcse` price rows for each. It creates or changes no Stripe object.
-- Apply it before the merge deploys. Without it, production's database does not know the two History products, so a History purchase could not be recorded as an entitlement.
 
 ## Review fixes (20 December 2026)
 - **Time-zone filter.** Repeats were findable only under their first time zone. The generator now writes each question's other printings as `alsoIn`. The runtime loader and the static index both carry it, and the static index uses a row's own `alsoIn` before CBSE's alias-derived sets. A test drives every printing (HL 4,488, SL 1,104) through the committed static index and the bank's real filter.
 - **One wrong merge.** May 2019 Paper 2 prints the same sentence as Q1 (Topic 1) and Q7 (Topic 4) in both time zones, and the text-only dedupe attached TZ2 Q7 to TZ1 Q1. A pinned correction in the generator moves that printing to TZ1 Q7. A new check requires every repeat to keep its printed number, and no other repeat breaks it.
 - **Paper 3 PDF labels** name the region, for example "2026 May · Paper 3 (Europe) · TZ1 · Q1", so the four regional papers' labels are distinct.
 - **Storage unchanged.** The metadata change moved both candidate seals (HL `bfcc6d1a…` → `e227903e…`, SL `5a9c8a9d…` → `5ff7b343…`). The storage prefixes keep the first candidate's name, as IB Business Management's did. Every manifest object key, hash and size is identical. Both receipts were re-sealed offline from the **unchanged** upload logs (same log SHA-256, every row re-checked against the manifest), and both runtimes were re-finalized. No object was uploaded, replaced or deleted.
+
+## Billing migration applied (20 December 2026)
+- Applied to production with the owner's direct approval, through the linked Supabase CLI (`db query --linked -f`).
+  - It ran as one transaction, with the history row inserted inside it: `20261216010000 ib_history_release`, with the file's SQL as its one statement (file SHA-256 `be790eb79fe2d45d52c59e8e7284f88035a5b4c0ab2fbbcab0e208c571959142`, unchanged since review).
+  - Production was on `20261216000000 ib_psychology_release` beforehand. No migration on main after 20261205000000 redefines any of the ten objects, so nothing newer was rolled back.
+- Read back from production:
+  - `bank_ib_history_hl` / `_sl` and `bank_ib_psychology_hl` / `_sl` are active, each with 3 `stripe_price_catalog` rows identical to the generic `bank_igcse` rows;
+  - products_known_id, stripe_subscriptions_product, stripe_price_catalog_product_id_check, saved_questions_bank, attempts_bank, practice_results_bank, is_valid_custom_bank_ids, confirm_addon_billing_checkout, confirm_billing_checkout and apply_stripe_subscription_event each contain all four `ib-psychology-*` / `ib-history-*` ids;
+  - `is_valid_custom_bank_ids` accepts History and Psychology slugs and rejects an unknown one;
+  - function execute grants are unchanged: the billing functions are service_role only, and is_valid_custom_bank_ids is revoked from every role, as since 20260910000000.
+- ESS's `20261216020000` goes third.
+- No Stripe object was created or changed.
