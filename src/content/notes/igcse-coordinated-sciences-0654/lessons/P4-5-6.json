@@ -187,10 +187,6 @@
           "hint": "Decide which coil must be the input if the output voltage is to be smaller.",
           "options": [
             {
-              "text": "connect the supply to the coil with more turns",
-              "correct": true
-            },
-            {
               "text": "wind more turns onto the output coil",
               "correct": false
             },
@@ -201,6 +197,10 @@
             {
               "text": "run the input coil from a battery instead",
               "correct": false
+            },
+            {
+              "text": "connect the supply to the coil with more turns",
+              "correct": true
             }
           ],
           "explain": "Step-down needs fewer turns on the output than on the input, so the coil with more turns must become the primary. Swapping the supply wires only reverses the current, so it still steps up. A battery's steady current makes a steady field, which induces nothing in the other coil.",
@@ -455,16 +455,16 @@
           "hint": "Use $P = IV$ for the cables with the power fixed, then think about the heating.",
           "options": [
             {
-              "text": "the cable current would be larger, and so would the heating of the cables",
-              "correct": true
-            },
-            {
               "text": "the cable current would be smaller, and so would the heating of the cables",
               "correct": false
             },
             {
               "text": "nothing that matters, as the step-down transformers still give the homes 230 V",
               "correct": false
+            },
+            {
+              "text": "the cable current would be larger, and so would the heating of the cables",
+              "correct": true
             }
           ],
           "explain": "At $11\\ \\text{kV}$ instead of hundreds of kilovolts, $I = \\frac{P}{V}$ is many times larger, and the $I^2R$ heating grows with the square of the current. \"Smaller current\" makes the current follow the voltage, but with the power fixed it does the opposite. \"Nothing\" looks only at the two ends: the homes still get $230\\ \\text{V}$, but far more energy is lost on the way.",
@@ -505,12 +505,12 @@
           "hint": "Work out what each change does to $I$ and to $R$ in $P = I^2R$.",
           "options": [
             {
-              "text": "doubling the voltage",
-              "correct": true
-            },
-            {
               "text": "halving the resistance",
               "correct": false
+            },
+            {
+              "text": "doubling the voltage",
+              "correct": true
             },
             {
               "text": "both cut it by the same amount",

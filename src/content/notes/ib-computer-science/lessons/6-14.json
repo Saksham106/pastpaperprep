@@ -65,12 +65,12 @@
       "hint": "Indexes start at 0 in both languages.",
       "options": [
         {
-          "text": "the second item",
-          "correct": true
-        },
-        {
           "text": "the first item",
           "correct": false
+        },
+        {
+          "text": "the second item",
+          "correct": true
         },
         {
           "text": "the third item",
@@ -90,16 +90,16 @@
       "hint": "The loop stops before `i` reaches the end value.",
       "options": [
         {
-          "text": "from 0 up to 4",
-          "correct": true
-        },
-        {
           "text": "from 1 up to 5",
           "correct": false
         },
         {
           "text": "from 0 up to 5",
           "correct": false
+        },
+        {
+          "text": "from 0 up to 4",
+          "correct": true
         }
       ],
       "explain": "Both loops start at 0 and stop once `i` would equal 5, so `i` takes 0, 1, 2, 3 and 4. Revise it in {{lesson:6.11}}.",
@@ -115,10 +115,6 @@
       "hint": "Double n and think about what happens to the number of steps.",
       "options": [
         {
-          "text": "linear, O(n)",
-          "correct": true
-        },
-        {
           "text": "constant, O(1)",
           "correct": false
         },
@@ -129,6 +125,10 @@
         {
           "text": "logarithmic, O(log n)",
           "correct": false
+        },
+        {
+          "text": "linear, O(n)",
+          "correct": true
         }
       ],
       "explain": "The work grows in proportion to n, so it is O(n). Revise it in {{lesson:6.13}}.",
@@ -260,12 +260,12 @@
           "hint": "Does the loop condition let `i` reach the last index, 3?",
           "options": [
             {
-              "text": "Ticket 2259 is valid",
-              "correct": true
-            },
-            {
               "text": "Ticket 2259 was not sold",
               "correct": false
+            },
+            {
+              "text": "Ticket 2259 is valid",
+              "correct": true
             },
             {
               "text": "Ticket 3 is valid",
@@ -304,12 +304,12 @@
           "hint": "How many items must it check before it can say the value is missing?",
           "options": [
             {
-              "text": "O(n): it compares every item",
-              "correct": true
-            },
-            {
               "text": "O(log n): it halves the list each time",
               "correct": false
+            },
+            {
+              "text": "O(n): it compares every item",
+              "correct": true
             },
             {
               "text": "O(1): it stops after one comparison",
@@ -497,10 +497,6 @@
           "hint": "Trace the search for 26. What are `low` and `high` when the loop stops?",
           "options": [
             {
-              "text": "the loop condition",
-              "correct": true
-            },
-            {
               "text": "the calculation of mid",
               "correct": false
             },
@@ -511,6 +507,10 @@
             {
               "text": "the value returned when the target is missing",
               "correct": false
+            },
+            {
+              "text": "the loop condition",
+              "correct": true
             }
           ],
           "explain": "After `low` becomes 4, `low` and `high` are both 4: one item is left, but `low < high` is false, so the loop stops without checking it. The condition must be `low <= high`.",
@@ -639,10 +639,6 @@
           "hint": "Each comparison halves the part of the list still in play.",
           "options": [
             {
-              "text": "logarithmic, O(log n)",
-              "correct": true
-            },
-            {
               "text": "linear, O(n)",
               "correct": false
             },
@@ -653,6 +649,10 @@
             {
               "text": "linearithmic, O(n log n)",
               "correct": false
+            },
+            {
+              "text": "logarithmic, O(log n)",
+              "correct": true
             }
           ],
           "explain": "The part in play halves at each step, so about log₂ n steps are needed: O(log n). O(1) is its best case, and O(n) is the linear search's worst case.",
@@ -668,12 +668,12 @@
           "hint": "What order are the records in, and is it the order of the field being searched?",
           "options": [
             {
-              "text": "a linear search, because the data is not sorted by email address",
-              "correct": true
-            },
-            {
               "text": "a binary search, because 3,000 records is a large list",
               "correct": false
+            },
+            {
+              "text": "a linear search, because the data is not sorted by email address",
+              "correct": true
             },
             {
               "text": "a binary search, after sorting the members by joining date",

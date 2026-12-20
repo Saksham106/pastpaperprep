@@ -64,6 +64,7 @@ if (checkOnly) {
   process.exit(balanced(byCount) ? 0 : 1);
 }
 
+const moved = new Map();
 const hash = (id) => createHash("sha256").update(`${course}:${id}`).digest("hex");
 const groups = new Map();
 for (const entry of all) {
@@ -78,13 +79,66 @@ for (const [n, entries] of groups) {
     const key = check.options[keyIndex(check)];
     const distractors = check.options.filter((option) => !option.correct);
     const target = rank % n;
+    const order = check.options.map((_, index) => index).filter((index) => !check.options[index].correct);
+    order.splice(target, 0, keyIndex(check));
+    if (order.some((from, to) => from !== to)) moved.set(check, order);
     check.options = [...distractors.slice(0, target), key, ...distractors.slice(target)];
   });
 }
 
+// Move the option entries inside the original text, so the rest of the file keeps its exact formatting
+// (some lessons keep short arrays on one line). Falls back to a full rewrite, and says so, if the patch
+// doesn't parse back to exactly the reordered data.
+const lastNonSpace = (text, i) => { while (/\s/.test(text[i])) i--; return i; };
+function optionSpans(text, open) {
+  const spans = [];
+  let depth = 0, inString = false, start = -1;
+  for (let i = open; i < text.length; i++) {
+    const c = text[i];
+    if (inString) { if (c === "\\") i++; else if (c === '"') inString = false; continue; }
+    if (depth === 1 && start < 0 && !/[\s,\]]/.test(c)) start = i;
+    if (c === '"') { inString = true; continue; }
+    if (c === "[" || c === "{") { depth++; continue; }
+    if (c === "]" || c === "}") {
+      depth--;
+      if (depth === 0) { if (start >= 0) spans.push([start, lastNonSpace(text, i - 1) + 1]); return spans; }
+      continue;
+    }
+    if (c === "," && depth === 1) { spans.push([start, lastNonSpace(text, i - 1) + 1]); start = -1; }
+  }
+  return null;
+}
+const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function patchText(lesson) {
+  let text = lesson.text;
+  for (const check of checks(lesson.data)) {
+    const order = moved.get(check);
+    if (!order) continue;
+    const anchors = [...text.matchAll(new RegExp(`"id"\\s*:\\s*${escapeRe(JSON.stringify(check.id))}`, "g"))];
+    if (anchors.length !== 1) return null;
+    const optionsKey = /"options"\s*:\s*\[/g;
+    optionsKey.lastIndex = anchors[0].index;
+    const found = optionsKey.exec(text);
+    if (!found) return null;
+    const spans = optionSpans(text, found.index + found[0].length - 1);
+    if (!spans || spans.length !== order.length) return null;
+    const pieces = spans.map(([a, b]) => text.slice(a, b));
+    let out = text.slice(0, spans[0][0]);
+    spans.forEach(([, end], to) => {
+      out += pieces[order[to]];
+      if (to + 1 < spans.length) out += text.slice(end, spans[to + 1][0]);
+    });
+    text = out + text.slice(spans[spans.length - 1][1]);
+  }
+  return JSON.stringify(JSON.parse(text)) === JSON.stringify(lesson.data) ? text : null;
+}
+
 const positional = /\b(first|second|third|fourth|last|top|bottom) (option|answer|choice)\b|\boption [A-D]\b|; the last\b|\bthe (first|second|third|last) (gives|shows|is|names|states)\b|\bonly the (first|second|third|last)\b|\bthe next two\b/i;
 for (const lesson of lessons) {
-  const out = JSON.stringify(lesson.data, null, 2) + (lesson.text.endsWith("\n") ? "\n" : "");
+  const patched = patchText(lesson);
+  if (patched === null) console.log(`rewrote whole file (text patch failed): ${lesson.name}`);
+  const out = patched ?? JSON.stringify(lesson.data, null, 2) + (lesson.text.endsWith("\n") ? "\n" : "");
   if (out !== lesson.text) writeFileSync(lesson.file, out);
   for (const check of checks(lesson.data)) {
     for (const field of ["explain", "hint", "prompt"]) {

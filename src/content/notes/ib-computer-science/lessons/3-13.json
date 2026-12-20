@@ -85,12 +85,12 @@
       "hint": "Is the problem who can see the data, or whether the data can be trusted?",
       "options": [
         {
-          "text": "integrity, because the data is no longer accurate and consistent",
-          "correct": true
-        },
-        {
           "text": "security, because someone could read the data",
           "correct": false
+        },
+        {
+          "text": "integrity, because the data is no longer accurate and consistent",
+          "correct": true
         },
         {
           "text": "normalization, because the tables are too large",
@@ -178,16 +178,16 @@
           "hint": "Look for a job where two separate changes must both happen.",
           "options": [
             {
-              "text": "a ticket sale that adds a Booking record and lowers SeatsLeft",
-              "correct": true
-            },
-            {
               "text": "printing a list of every member's name",
               "correct": false
             },
             {
               "text": "changing one member's email address",
               "correct": false
+            },
+            {
+              "text": "a ticket sale that adds a Booking record and lowers SeatsLeft",
+              "correct": true
             },
             {
               "text": "sorting a query's results by surname",
@@ -465,12 +465,12 @@
           "hint": "Which property is about the rules set for the data?",
           "options": [
             {
-              "text": "consistency",
-              "correct": true
-            },
-            {
               "text": "isolation",
               "correct": false
+            },
+            {
+              "text": "consistency",
+              "correct": true
             },
             {
               "text": "durability",
@@ -562,12 +562,12 @@
           "hint": "Which items did PlayerID 1 own before the purchase?",
           "options": [
             {
-              "text": "Lantern",
-              "correct": true
-            },
-            {
               "text": "Compass Lantern",
               "correct": false
+            },
+            {
+              "text": "Lantern",
+              "correct": true
             },
             {
               "text": "Rope",
@@ -615,16 +615,16 @@
           "hint": "Which transaction ended with COMMIT, and which with ROLLBACK? Does a ROLLBACK reach back past a COMMIT?",
           "options": [
             {
-              "text": "nova 450 pixel 120 zed 600",
-              "correct": true
-            },
-            {
               "text": "nova 450 pixel 120 zed 800",
               "correct": false
             },
             {
               "text": "nova 500 pixel 120 zed 600",
               "correct": false
+            },
+            {
+              "text": "nova 450 pixel 120 zed 600",
+              "correct": true
             },
             {
               "text": "nova 500 pixel 120 zed 800",
@@ -679,10 +679,6 @@
           "hint": "Work out each player's new balance from the table, then list them in PlayerID order.",
           "options": [
             {
-              "text": "nova 300 pixel 270",
-              "correct": true
-            },
-            {
               "text": "nova 300 pixel 120",
               "correct": false
             },
@@ -693,6 +689,10 @@
             {
               "text": "pixel 270 nova 300",
               "correct": false
+            },
+            {
+              "text": "nova 300 pixel 270",
+              "correct": true
             }
           ],
           "explain": "nova goes from 450 to 300 and pixel from 120 to 270, and COMMIT keeps both. nova 300 with pixel 120 forgets the second UPDATE, nova 450 with pixel 120 acts as if the transaction were rolled back, and pixel first ignores ORDER BY PlayerID.",

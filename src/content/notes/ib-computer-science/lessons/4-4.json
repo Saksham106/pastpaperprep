@@ -62,16 +62,16 @@
       "hint": "Which value does the model learn to output?",
       "options": [
         {
-          "text": "the label the model learns to predict",
-          "correct": true
-        },
-        {
           "text": "one of the input features",
           "correct": false
         },
         {
           "text": "an outlier to be removed",
           "correct": false
+        },
+        {
+          "text": "the label the model learns to predict",
+          "correct": true
         },
         {
           "text": "a value the model ignores",
@@ -91,12 +91,12 @@
       "hint": "Could the ID number tell the model anything about the grade?",
       "options": [
         {
-          "text": "filter it out as irrelevant",
-          "correct": true
-        },
-        {
           "text": "normalize it to the range 0 to 1",
           "correct": false
+        },
+        {
+          "text": "filter it out as irrelevant",
+          "correct": true
         },
         {
           "text": "impute the mean ID into any gaps",
@@ -191,16 +191,16 @@
           "hint": "Irrelevant features say nothing about the cost. A redundant one says something useful, but nothing new.",
           "options": [
             {
-              "text": "the mass in grams",
-              "correct": true
-            },
-            {
               "text": "the colour of the label",
               "correct": false
             },
             {
               "text": "the distance in kilometres",
               "correct": false
+            },
+            {
+              "text": "the mass in grams",
+              "correct": true
             },
             {
               "text": "none, since every feature adds information",
@@ -289,10 +289,6 @@
           "hint": "Does a negative correlation mean a weak link?",
           "options": [
             {
-              "text": "temperature and rainfall",
-              "correct": true
-            },
-            {
               "text": "temperature only",
               "correct": false
             },
@@ -303,6 +299,10 @@
             {
               "text": "all four, since a filter keeps every feature",
               "correct": false
+            },
+            {
+              "text": "temperature and rainfall",
+              "correct": true
             }
           ],
           "explain": "The sizes are 0.62, 0.55, 0.21 and 0.04, so temperature and rainfall pass. Keeping only temperature ignores that rainfall's strong link is just negative. Wind speed is below 0.3 in size, and a filter exists to drop features.",
@@ -530,10 +530,6 @@
           "hint": "When did the selection happen: before training, around many trainings, or inside one?",
           "options": [
             {
-              "text": "an embedded method",
-              "correct": true
-            },
-            {
               "text": "a filter method",
               "correct": false
             },
@@ -544,6 +540,10 @@
             {
               "text": "backward elimination",
               "correct": false
+            },
+            {
+              "text": "an embedded method",
+              "correct": true
             }
           ],
           "explain": "The weights reached 0 during one training run, so the selection is embedded. A filter scores features before any training. A wrapper, and backward elimination as one kind of wrapper, retrain the model on many subsets.",
@@ -659,12 +659,12 @@
           "hint": "Compare the number of features with the number of records.",
           "options": [
             {
-              "text": "overfitting from too many features for the records available",
-              "correct": true
-            },
-            {
               "text": "underfitting because the model is too simple",
               "correct": false
+            },
+            {
+              "text": "overfitting from too many features for the records available",
+              "correct": true
             },
             {
               "text": "the new data set was too large to test",
@@ -775,10 +775,6 @@
           "hint": "Low scores on both sets is a sign of one particular problem.",
           "options": [
             {
-              "text": "features carrying useful information were removed, so it underfits",
-              "correct": true
-            },
-            {
               "text": "the model now overfits the training data",
               "correct": false
             },
@@ -789,6 +785,10 @@
             {
               "text": "the model is slower because of the reduction",
               "correct": false
+            },
+            {
+              "text": "features carrying useful information were removed, so it underfits",
+              "correct": true
             }
           ],
           "explain": "Poor scores on both sets mean the model can't capture the pattern: too much information was cut. Overfitting would score high in training. Fewer features ease the curse and speed training up.",

@@ -241,16 +241,16 @@
           "hint": "Which side can hold one value per record and still be right?",
           "options": [
             {
-              "text": "add HarbourID to BERTH as a foreign key",
-              "correct": true
-            },
-            {
               "text": "add BerthID to HARBOUR as a foreign key",
               "correct": false
             },
             {
               "text": "add a linking table with HarbourID and BerthID",
               "correct": false
+            },
+            {
+              "text": "add HarbourID to BERTH as a foreign key",
+              "correct": true
             },
             {
               "text": "make HarbourID the primary key of BERTH",
@@ -270,16 +270,16 @@
           "hint": "Which pair can never repeat, and does Position repeat across playlists?",
           "options": [
             {
-              "text": "PlaylistID and SongID, both foreign keys, as a composite key",
-              "correct": true
-            },
-            {
               "text": "Position alone",
               "correct": false
             },
             {
               "text": "a new EntryID, with no foreign keys",
               "correct": false
+            },
+            {
+              "text": "PlaylistID and SongID, both foreign keys, as a composite key",
+              "correct": true
             },
             {
               "text": "SongID alone",
@@ -431,10 +431,6 @@
           "hint": "Which combination does the rule stop from repeating?",
           "options": [
             {
-              "text": "RoomNo and CheckInDate together",
-              "correct": true
-            },
-            {
               "text": "GuestID and RoomNo together",
               "correct": false
             },
@@ -445,6 +441,10 @@
             {
               "text": "CheckInDate alone",
               "correct": false
+            },
+            {
+              "text": "RoomNo and CheckInDate together",
+              "correct": true
             }
           ],
           "explain": "The rule makes the room and start date unique as a pair. A returning guest can repeat GuestID and RoomNo, one guest has many stays, and many rooms share a check-in date.",
@@ -561,12 +561,12 @@
           "hint": "What does each row of WALKS stand for?",
           "options": [
             {
-              "text": "Priya's details can't be stored until her first walk",
-              "correct": true
-            },
-            {
               "text": "Priya's name is stored twice",
               "correct": false
+            },
+            {
+              "text": "Priya's details can't be stored until her first walk",
+              "correct": true
             },
             {
               "text": "Mo's walks are deleted",
@@ -590,12 +590,12 @@
           "hint": "Look at what one field of one record holds.",
           "options": [
             {
-              "text": "one value per field",
-              "correct": true
-            },
-            {
               "text": "a primary key",
               "correct": false
+            },
+            {
+              "text": "one value per field",
+              "correct": true
             },
             {
               "text": "one entity per table",
@@ -702,12 +702,12 @@
           "hint": "Find SaleLine's primary key, then compare this row with the lines that already exist.",
           "options": [
             {
-              "text": "entity integrity",
-              "correct": true
-            },
-            {
               "text": "referential integrity",
               "correct": false
+            },
+            {
+              "text": "entity integrity",
+              "correct": true
             },
             {
               "text": "domain integrity",

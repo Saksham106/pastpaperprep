@@ -101,12 +101,12 @@
           "correct": false
         },
         {
-          "text": "$\\frac{6 + 3x + x^2}{x(x + 2)}$",
-          "correct": false
-        },
-        {
           "text": "$\\frac{6 + 3x - x^2}{x(x + 2)}$",
           "correct": true
+        },
+        {
+          "text": "$\\frac{6 + 3x + x^2}{x(x + 2)}$",
+          "correct": false
         },
         {
           "text": "$\\frac{3 - x}{2x + 2}$",
@@ -189,12 +189,12 @@
               "correct": false
             },
             {
-              "text": "$\\tan x$",
-              "correct": false
-            },
-            {
               "text": "$\\sin x$",
               "correct": true
+            },
+            {
+              "text": "$\\tan x$",
+              "correct": false
             }
           ],
           "explain": "$\\tan x + \\sin x = \\sin x\\left(\\frac{1}{\\cos x} + 1\\right) = \\sin x\\,(\\sec x + 1)$, and $\\sec x + 1$ cancels, leaving $\\sin x$. Splitting it as $\\frac{\\tan x}{\\sec x} + \\frac{\\sin x}{1}$ gives $2\\sin x$, but a fraction can't be split over a sum in its denominator. Reading $\\sec x$ as $\\cos x$ gives $\\tan x$.",
@@ -237,6 +237,10 @@
           "hint": "Expand the bracket in full, use a Pythagorean identity, then divide by $\\tan x$ written in sines and cosines.",
           "options": [
             {
+              "text": "$2\\cos^2 x$",
+              "correct": true
+            },
+            {
               "text": "$0$",
               "correct": false
             },
@@ -247,10 +251,6 @@
             {
               "text": "$\\cos^2 x$",
               "correct": false
-            },
-            {
-              "text": "$2\\cos^2 x$",
-              "correct": true
             }
           ],
           "explain": "$(\\sin x + \\cos x)^2 = \\sin^2 x + 2\\sin x\\cos x + \\cos^2 x = 1 + 2\\sin x\\cos x$, so the top is $2\\sin x\\cos x$. Dividing by $\\tan x$ multiplies by $\\frac{\\cos x}{\\sin x}$, giving $2\\cos^2 x$. Dropping the middle term $2\\sin x\\cos x$ gives $0$; multiplying by $\\tan x$ instead gives $2\\sin^2 x$.",
@@ -320,12 +320,12 @@
               "correct": false
             },
             {
-              "text": "$\\sec x + \\tan x$",
-              "correct": true
-            },
-            {
               "text": "$\\cos x - \\cot x$",
               "correct": false
+            },
+            {
+              "text": "$\\sec x + \\tan x$",
+              "correct": true
             }
           ],
           "explain": "$(\\sec x - \\tan x)(\\sec x + \\tan x) = \\sec^2 x - \\tan^2 x = 1$, because $\\sec^2 x = 1 + \\tan^2 x$. So the fraction is $\\frac{\\sec x + \\tan x}{1}$. Taking $\\sec^2 x - \\tan^2 x$ as $-1$ gives $-\\sec x - \\tan x$. Turning each term over to get $\\cos x - \\cot x$ is not allowed: $\\frac{1}{a - b}$ is not $\\frac{1}{a} - \\frac{1}{b}$.",
@@ -353,12 +353,12 @@
               "correct": false
             },
             {
-              "text": "$-\\tan x$",
-              "correct": true
-            },
-            {
               "text": "$1 - \\sec x$",
               "correct": false
+            },
+            {
+              "text": "$-\\tan x$",
+              "correct": true
             }
           ],
           "explain": "$\\sec^2 x - 1 = \\tan^2 x$, so the root is $|\\tan x|$. Between $90^\\circ$ and $180^\\circ$, $\\tan x$ is negative, so $|\\tan x| = -\\tan x$. $\\tan x$ is the positive-root slip: here it is negative, and a square root never is. $\\sec x - 1$ and $1 - \\sec x$ take the root of each term separately, which is not allowed."
@@ -402,12 +402,12 @@
           "hint": "Replace the left side by the simpler expression, write it in $\\cos x$ and clear the fraction.",
           "options": [
             {
-              "text": "$x = 45^{\\circ} \\text{ or } x = 315^{\\circ}$",
-              "correct": false
-            },
-            {
               "text": "$x = 45^{\\circ} \\text{ or } x = 135^{\\circ} \\text{ or } x = 225^{\\circ} \\text{ or } x = 315^{\\circ}$",
               "correct": true
+            },
+            {
+              "text": "$x = 45^{\\circ} \\text{ or } x = 315^{\\circ}$",
+              "correct": false
             },
             {
               "text": "$x = 60^{\\circ} \\text{ or } x = 120^{\\circ} \\text{ or } x = 240^{\\circ} \\text{ or } x = 300^{\\circ}$",

@@ -62,10 +62,6 @@
       "hint": "The code mixes letters, digits and a hyphen, and has several symbols.",
       "options": [
         {
-          "text": "string",
-          "correct": true
-        },
-        {
           "text": "integer",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "Boolean",
           "correct": false
+        },
+        {
+          "text": "string",
+          "correct": true
         }
       ],
       "explain": "A string holds any sequence of characters. An integer holds whole numbers only, a character one symbol, a Boolean true or false. Revise it in {{lesson:6.1}}.",
@@ -397,10 +397,6 @@
           "hint": "Which dot does `find` (Java: `indexOf`) return: the first or the last?",
           "options": [
             {
-              "text": "tar.gz",
-              "correct": true
-            },
-            {
               "text": "gz",
               "correct": false
             },
@@ -411,6 +407,10 @@
             {
               "text": "archive",
               "correct": false
+            },
+            {
+              "text": "tar.gz",
+              "correct": true
             }
           ],
           "explain": "`find` returns the first dot, index 7, so the slice keeps everything from index 8: `tar.gz`. gz would need the last dot; .tar.gz forgets the + 1; archive is the part before it.",
@@ -459,16 +459,16 @@
           "hint": "Which spaces are written inside the strings being joined?",
           "options": [
             {
-              "text": "Seat C7",
-              "correct": true
-            },
-            {
               "text": "Seat C 7",
               "correct": false
             },
             {
               "text": "SeatC7",
               "correct": false
+            },
+            {
+              "text": "Seat C7",
+              "correct": true
             },
             {
               "text": "Seat 7C",
@@ -577,12 +577,12 @@
           "hint": "Each pass puts the next character in front of `result`.",
           "options": [
             {
-              "text": "EVIL",
-              "correct": true
-            },
-            {
               "text": "LIVE",
               "correct": false
+            },
+            {
+              "text": "EVIL",
+              "correct": true
             },
             {
               "text": "EVI",
@@ -686,10 +686,6 @@
           "hint": "Write down `text[:1]` and `text[2:]` first.",
           "options": [
             {
-              "text": "BELT",
-              "correct": true
-            },
-            {
               "text": "BEOLT",
               "correct": false
             },
@@ -700,6 +696,10 @@
             {
               "text": "BOELT",
               "correct": false
+            },
+            {
+              "text": "BELT",
+              "correct": true
             }
           ],
           "explain": "The part before index 1 is `B` and the part after it is `LT`, so the result is `BELT`. BEOLT keeps the old character (the after-part started at `i`, not `i + 1`); EOLT changes index 0; BOELT inserts after the old character.",
@@ -770,12 +770,12 @@
           "hint": "The comparison is exact. Check index 0 carefully.",
           "options": [
             {
-              "text": "Sazzy",
-              "correct": true
-            },
-            {
               "text": "zazzy",
               "correct": false
+            },
+            {
+              "text": "Sazzy",
+              "correct": true
             },
             {
               "text": "Sazsy",
@@ -850,12 +850,12 @@
           "hint": "List the values of `i`, then the index each pass reads with `i + 1`.",
           "options": [
             {
-              "text": "it crashes with an index error on the last pass",
-              "correct": true
-            },
-            {
               "text": "it returns false, as the correct loop does",
               "correct": false
+            },
+            {
+              "text": "it crashes with an index error on the last pass",
+              "correct": true
             },
             {
               "text": "it skips the last pair and returns false",

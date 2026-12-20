@@ -55,12 +55,12 @@
       "hint": "One register points at a location; another holds what comes back.",
       "options": [
         {
-          "text": "the memory address register (MAR)",
-          "correct": true
-        },
-        {
           "text": "the memory data register (MDR)",
           "correct": false
+        },
+        {
+          "text": "the memory address register (MAR)",
+          "correct": true
         },
         {
           "text": "the instruction register (IR)",
@@ -84,16 +84,16 @@
       "hint": "What is travelling is the value itself, not where it lives.",
       "options": [
         {
-          "text": "the data bus",
-          "correct": true
-        },
-        {
           "text": "the address bus",
           "correct": false
         },
         {
           "text": "the control bus",
           "correct": false
+        },
+        {
+          "text": "the data bus",
+          "correct": true
         }
       ],
       "explain": "Values travel on the [[data-bus|data bus]]. The [[address-bus|address bus]] only carries addresses, from the CPU to memory. Revise it in {{lesson:1.1}}.",
@@ -204,16 +204,16 @@
           "hint": "Which of the two must survive with no power?",
           "options": [
             {
-              "text": "start-up program in ROM, readings in RAM",
-              "correct": true
-            },
-            {
               "text": "start-up program in RAM, readings in ROM",
               "correct": false
             },
             {
               "text": "both in RAM, which is reloaded after the power cut",
               "correct": false
+            },
+            {
+              "text": "start-up program in ROM, readings in RAM",
+              "correct": true
             },
             {
               "text": "both in cache, because it is the fastest",
@@ -355,10 +355,6 @@
           "hint": "Start inside the core and move outwards.",
           "options": [
             {
-              "text": "registers, L1 cache, L3 cache, RAM",
-              "correct": true
-            },
-            {
               "text": "L1 cache, registers, L3 cache, RAM",
               "correct": false
             },
@@ -369,9 +365,13 @@
             {
               "text": "RAM, L3 cache, L1 cache, registers",
               "correct": false
+            },
+            {
+              "text": "registers, L1 cache, L3 cache, RAM",
+              "correct": true
             }
           ],
-          "explain": "Registers, inside the core, beat even L1. L3 is larger than L1 but slower, and the last list runs slowest to fastest.",
+          "explain": "Registers, inside the core, beat even L1. L3 is larger than L1 but slower, and the reversed list runs slowest to fastest.",
           "verify": {
             "kind": "choice",
             "truth": "registers, L1 cache, L3 cache, RAM"
@@ -529,12 +529,12 @@
           "hint": "A hit depends on what the cache can hold.",
           "options": [
             {
-              "text": "a larger cache on the CPU chip",
-              "correct": true
-            },
-            {
               "text": "more RAM",
               "correct": false
+            },
+            {
+              "text": "a larger cache on the CPU chip",
+              "correct": true
             },
             {
               "text": "a larger solid-state drive",
@@ -648,10 +648,6 @@
           "hint": "RAM is empty at switch-on, and there is no drive to load from.",
           "options": [
             {
-              "text": "the ROM",
-              "correct": true
-            },
-            {
               "text": "the RAM",
               "correct": false
             },
@@ -662,6 +658,10 @@
             {
               "text": "the hard disk drive",
               "correct": false
+            },
+            {
+              "text": "the ROM",
+              "correct": true
             }
           ],
           "explain": "The firmware in ROM runs first and looks for a drive to load the operating system from. RAM and cache are volatile, so they are empty, and the drive is gone.",

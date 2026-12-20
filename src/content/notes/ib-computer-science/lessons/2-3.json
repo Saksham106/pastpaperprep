@@ -63,12 +63,12 @@
       "hint": "Which device moves data between different networks?",
       "options": [
         {
-          "text": "a router",
-          "correct": true
-        },
-        {
           "text": "a switch",
           "correct": false
+        },
+        {
+          "text": "a router",
+          "correct": true
         },
         {
           "text": "a wireless access point",
@@ -92,10 +92,6 @@
       "hint": "One is hardware and links; the other is a service that runs on them.",
       "options": [
         {
-          "text": "the web is a service of linked pages that runs on the internet",
-          "correct": true
-        },
-        {
           "text": "the internet and the web are two names for the same thing",
           "correct": false
         },
@@ -106,6 +102,10 @@
         {
           "text": "the web is the cables and routers that link networks",
           "correct": false
+        },
+        {
+          "text": "the web is a service of linked pages that runs on the internet",
+          "correct": true
         }
       ],
       "explain": "The internet is the global network of networks; the web is one service on it. Revise it in {{lesson:2.1}}.",
@@ -194,10 +194,6 @@
           "hint": "Does it serve one application, or move any data?",
           "options": [
             {
-              "text": "the application layer",
-              "correct": true
-            },
-            {
               "text": "the transport layer",
               "correct": false
             },
@@ -208,6 +204,10 @@
             {
               "text": "the network interface layer",
               "correct": false
+            },
+            {
+              "text": "the application layer",
+              "correct": true
             }
           ],
           "explain": "It serves one application, so it is an application-layer protocol. The lower layers only carry, route and transmit its data.",
@@ -384,10 +384,6 @@
           "hint": "Which segment does the browser never acknowledge?",
           "options": [
             {
-              "text": "the server resends segment 4, because the browser never acknowledges it",
-              "correct": true
-            },
-            {
               "text": "the browser shows the page with segment 4's part missing",
               "correct": false
             },
@@ -398,6 +394,10 @@
             {
               "text": "nothing, because TCP doesn't track which segments arrived",
               "correct": false
+            },
+            {
+              "text": "the server resends segment 4, because the browser never acknowledges it",
+              "correct": true
             }
           ],
           "explain": "Segment 4 is never acknowledged, so the server resends it. A gap is what UDP might leave, other segments can't rebuild a lost one, and TCP tracks every segment by number.",
@@ -530,12 +530,12 @@
           "hint": "Capturing packets and reading them are different things.",
           "options": [
             {
-              "text": "no, because the packets are encrypted and the attacker lacks the key",
-              "correct": true
-            },
-            {
               "text": "no, because HTTPS stops the packets from being captured",
               "correct": false
+            },
+            {
+              "text": "no, because the packets are encrypted and the attacker lacks the key",
+              "correct": true
             },
             {
               "text": "yes, because HTTPS only checks the server's identity",
@@ -645,10 +645,6 @@
           "hint": "Does the server know the phone has gone?",
           "options": [
             {
-              "text": "at 12:30, when the lease ends unrenewed",
-              "correct": true
-            },
-            {
               "text": "at 11:00, as soon as the phone leaves",
               "correct": false
             },
@@ -659,6 +655,10 @@
             {
               "text": "only when a member of staff frees it by hand",
               "correct": false
+            },
+            {
+              "text": "at 12:30, when the lease ends unrenewed",
+              "correct": true
             }
           ],
           "explain": "The server isn't told the phone left, so the address stays lent until the lease ends unrenewed. Leases are never for good, and the server frees the address itself.",
@@ -754,12 +754,12 @@
           "hint": "Both programs are on the same device, with the same IP and MAC addresses.",
           "options": [
             {
-              "text": "the transport-layer header, through its port number",
-              "correct": true
-            },
-            {
               "text": "the internet-layer header, through its IP address",
               "correct": false
+            },
+            {
+              "text": "the transport-layer header, through its port number",
+              "correct": true
             },
             {
               "text": "the network-interface-layer header, through its MAC address",

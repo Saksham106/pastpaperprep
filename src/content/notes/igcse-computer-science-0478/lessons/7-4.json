@@ -63,12 +63,12 @@
       "hint": "Ask whether each item comes into the program, is worked out by it, goes out of it, or doesn't matter.",
       "options": [
         {
-          "text": "the number of passengers",
-          "correct": true
-        },
-        {
           "text": "each person's share shown on screen",
           "correct": false
+        },
+        {
+          "text": "the number of passengers",
+          "correct": true
         },
         {
           "text": "dividing the cost between the passengers",
@@ -121,12 +121,12 @@
       "hint": "Compare who each kind of language is designed to suit.",
       "options": [
         {
-          "text": "its English-like statements are easier to read and write",
-          "correct": true
-        },
-        {
           "text": "it gives direct control of the hardware",
           "correct": false
+        },
+        {
+          "text": "its English-like statements are easier to read and write",
+          "correct": true
         },
         {
           "text": "the processor runs it without any translation",
@@ -243,16 +243,16 @@
           "hint": "Follow the lines in order with Hours holding 4, and test the IF condition exactly as written.",
           "options": [
             {
-              "text": "How many hours? 4 hours cost 12 pounds",
-              "correct": true
-            },
-            {
               "text": "How many hours? 4 hours cost 10 pounds",
               "correct": false
             },
             {
               "text": "4 hours cost 12 pounds",
               "correct": false
+            },
+            {
+              "text": "How many hours? 4 hours cost 12 pounds",
+              "correct": true
             },
             {
               "text": "How many hours? Hours hours cost Cost pounds",
@@ -273,10 +273,6 @@
           "hint": "For each option, ask what is worked out and where the result ends up.",
           "options": [
             {
-              "text": "Points ← Points + 10",
-              "correct": true
-            },
-            {
               "text": "Points ← 10",
               "correct": false
             },
@@ -287,6 +283,10 @@
             {
               "text": "Points + 10",
               "correct": false
+            },
+            {
+              "text": "Points ← Points + 10",
+              "correct": true
             }
           ],
           "explain": "`Points ← Points + 10` adds 10 to the current value and stores it back in `Points`. `Points ← 10` throws the old score away. With `=`, pseudocode compares the two sides, so nothing is stored. `Points + 10` works out a value but never stores it.",
@@ -381,12 +381,12 @@
           "hint": "Trace it with Total, Item and Price columns, then test the IF condition with the final Total.",
           "options": [
             {
-              "text": "Enter the number of items, then each price Amount to pay: 30 pounds",
-              "correct": true
-            },
-            {
               "text": "Enter the number of items, then each price Amount to pay: 34 pounds",
               "correct": false
+            },
+            {
+              "text": "Enter the number of items, then each price Amount to pay: 30 pounds",
+              "correct": true
             },
             {
               "text": "Enter the number of items, then each price Amount to pay: 25 pounds",
@@ -411,16 +411,16 @@
           "hint": "Work backwards through the IF statement, trying both of its outcomes.",
           "options": [
             {
-              "text": "28 pounds or 32 pounds",
-              "correct": true
-            },
-            {
               "text": "28 pounds only",
               "correct": false
             },
             {
               "text": "32 pounds only",
               "correct": false
+            },
+            {
+              "text": "28 pounds or 32 pounds",
+              "correct": true
             },
             {
               "text": "32 pounds or 36 pounds",
@@ -544,10 +544,6 @@
           "hint": "Dry-run it with a number of your own, such as 352, and compare the output with the input.",
           "options": [
             {
-              "text": "It outputs how many digits the number has",
-              "correct": true
-            },
-            {
               "text": "It outputs the number divided by 10",
               "correct": false
             },
@@ -558,9 +554,13 @@
             {
               "text": "It divides N by 10 and adds 1 to C until N is 0, then outputs C",
               "correct": false
+            },
+            {
+              "text": "It outputs how many digits the number has",
+              "correct": true
             }
           ],
-          "explain": "352 becomes 35, 3, then 0, and C counts 3 passes: one per digit. The last option is true, but it repeats the lines instead of saying what they achieve. Dividing by 10 happens on every pass, not once, and the last digit would need MOD, not DIV.",
+          "explain": "352 becomes 35, 3, then 0, and C counts 3 passes: one per digit. The step-by-step option is true, but it repeats the lines instead of saying what they achieve. Dividing by 10 happens on every pass, not once, and the last digit would need MOD, not DIV.",
           "verify": {
             "kind": "choice",
             "truth": "It outputs how many digits the number has"
@@ -573,12 +573,12 @@
           "hint": "Match each phrase to a line of the algorithm, and check whether that line is inside or outside the loop.",
           "options": [
             {
-              "text": "C is set to 0; N is divided by 10, keeping the whole-number part, and 1 is added to C; this repeats until N is 0; then C is output",
-              "correct": true
-            },
-            {
               "text": "C is set to 0; N is replaced by its remainder when divided by 10, and 1 is added to C; this repeats until N is 0; then C is output",
               "correct": false
+            },
+            {
+              "text": "C is set to 0; N is divided by 10, keeping the whole-number part, and 1 is added to C; this repeats until N is 0; then C is output",
+              "correct": true
             },
             {
               "text": "C is set to 0; N is divided by 10, keeping the whole-number part; this repeats until N is 0; then 1 is added to C and C is output",
@@ -589,7 +589,7 @@
               "correct": false
             }
           ],
-          "explain": "Lines in order: `C ← 0`, then inside the REPEAT `N ← DIV(N, 10)` and `C ← C + 1`, until N = 0, then `OUTPUT C`. Adding 1 after the loop would make C 1 for every input, such as 1 for 352. The remainder is MOD, not DIV. The last option states the purpose, not the processes.",
+          "explain": "Lines in order: `C ← 0`, then inside the REPEAT `N ← DIV(N, 10)` and `C ← C + 1`, until N = 0, then `OUTPUT C`. Adding 1 after the loop would make C 1 for every input, such as 1 for 352. The remainder is MOD, not DIV. The \"works out how many digits\" option states the purpose, not the processes.",
           "verify": {
             "kind": "choice",
             "truth": "C is set to 0; N is divided by 10, keeping the whole-number part, and 1 is added to C; this repeats until N is 0; then C is output"

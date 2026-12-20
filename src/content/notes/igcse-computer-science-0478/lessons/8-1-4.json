@@ -58,10 +58,6 @@
       "hint": "Ask whether the value has a fractional part.",
       "options": [
         {
-          "text": "REAL",
-          "correct": true
-        },
-        {
           "text": "INTEGER",
           "correct": false
         },
@@ -72,6 +68,10 @@
         {
           "text": "BOOLEAN",
           "correct": false
+        },
+        {
+          "text": "REAL",
+          "correct": true
         }
       ],
       "explain": "4.75 has a fractional part, so it needs [[real|REAL]]. An [[integer|INTEGER]] holds whole numbers only, a CHAR one character and a [[boolean|BOOLEAN]] only TRUE or FALSE. Revise it in {{lesson:8.1.1}}.",
@@ -180,12 +180,12 @@
           "hint": "Work out the operators in their order of working, not from left to right.",
           "options": [
             {
-              "text": "19.25",
-              "correct": true
-            },
-            {
               "text": "4",
               "correct": false
+            },
+            {
+              "text": "19.25",
+              "correct": true
             },
             {
               "text": "0.5",
@@ -287,12 +287,12 @@
           "hint": "Work out each bracket for each year, then apply AND before OR.",
           "options": [
             {
-              "text": "2000 is a leap year 2030 is not a leap year",
-              "correct": true
-            },
-            {
               "text": "2000 is not a leap year 2030 is not a leap year",
               "correct": false
+            },
+            {
+              "text": "2000 is a leap year 2030 is not a leap year",
+              "correct": true
             },
             {
               "text": "2000 is a leap year 2030 is a leap year",
@@ -313,12 +313,12 @@
           "hint": "Test each option with a number just inside and just outside each limit.",
           "options": [
             {
-              "text": "(Row > 0) AND (Row < 19)",
-              "correct": true
-            },
-            {
               "text": "(Row >= 0) AND (Row <= 19)",
               "correct": false
+            },
+            {
+              "text": "(Row > 0) AND (Row < 19)",
+              "correct": true
             },
             {
               "text": "(Row > 1) AND (Row < 18)",
@@ -483,10 +483,6 @@
           "hint": "Find the smallest and largest values `RANDOM()` can return, and follow each one through the statement.",
           "options": [
             {
-              "text": "from 5 to 20",
-              "correct": true
-            },
-            {
               "text": "from 5 to 15",
               "correct": false
             },
@@ -497,6 +493,10 @@
             {
               "text": "from 5 to 19",
               "correct": false
+            },
+            {
+              "text": "from 5 to 20",
+              "correct": true
             }
           ],
           "explain": "`RANDOM()` can return 0 or 1. Then $0 \\times 15 + 5 = 5$ and $1 \\times 15 + 5 = 20$. Reading 15 as the top value forgets the + 5 shift; 0 to 20 adds the 5 to the top value only. Stopping at 19 treats the range like Python's `range`, which leaves out its end, but RANDOM can return 1.",
@@ -519,16 +519,16 @@
           "hint": "Follow the smallest and largest values `RANDOM()` can return through line 6, then test line 7 with one odd and one even spin.",
           "options": [
             {
-              "text": "line 6 should be Spin ← ROUND(RANDOM() * 7, 0) + 1",
-              "correct": true
-            },
-            {
               "text": "line 6 should be Spin ← ROUND(RANDOM() * 8, 0)",
               "correct": false
             },
             {
               "text": "line 7 should be IF DIV(Spin, 2) = 1",
               "correct": false
+            },
+            {
+              "text": "line 6 should be Spin ← ROUND(RANDOM() * 7, 0) + 1",
+              "correct": true
             },
             {
               "text": "line 7 should be IF MOD(Spin, 2) = 0",

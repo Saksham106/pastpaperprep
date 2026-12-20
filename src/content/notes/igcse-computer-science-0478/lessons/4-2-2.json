@@ -56,12 +56,12 @@
       "hint": "Think about the only kind of instruction a CPU can carry out directly.",
       "options": [
         {
-          "text": "it must be translated into machine code",
-          "correct": true
-        },
-        {
           "text": "it must be translated into assembly language by an assembler",
           "correct": false
+        },
+        {
+          "text": "it must be translated into machine code",
+          "correct": true
         },
         {
           "text": "nothing, because the CPU can execute English-like statements",
@@ -85,16 +85,16 @@
       "hint": "Match the translator to the kind of language it accepts.",
       "options": [
         {
-          "text": "an assembler",
-          "correct": true
-        },
-        {
           "text": "a compiler",
           "correct": false
         },
         {
           "text": "an interpreter",
           "correct": false
+        },
+        {
+          "text": "an assembler",
+          "correct": true
         }
       ],
       "explain": "Assembly language is turned into machine code by an assembler. Compilers and interpreters translate high-level languages. Revise it in {{lesson:4.2.1}}.",
@@ -195,10 +195,6 @@
           "hint": "Ask whether any line ran before the errors were reported, and how many errors were reported at once.",
           "options": [
             {
-              "text": "a compiler was used, and it translated the whole program before reporting",
-              "correct": true
-            },
-            {
               "text": "an interpreter was used, and it stopped at line 5",
               "correct": false
             },
@@ -209,6 +205,10 @@
             {
               "text": "an interpreter was used, and it produced an executable file",
               "correct": false
+            },
+            {
+              "text": "a compiler was used, and it translated the whole program before reporting",
+              "correct": true
             }
           ],
           "explain": "Three errors reported together, with nothing run, is a compiler's error report: it translates the whole program first, and with errors it makes no executable file. An interpreter would have run lines 1 to 4 and then stopped at line 5, reporting only that one error. A compiler runs no lines while it translates.",
@@ -287,12 +287,12 @@
           "hint": "Match each option to the translator it is true of.",
           "options": [
             {
-              "text": "it makes an executable file of the 3 procedures to test",
-              "correct": false
-            },
-            {
               "text": "it lets her run the 3 procedures before the other 5 are written",
               "correct": true
+            },
+            {
+              "text": "it makes an executable file of the 3 procedures to test",
+              "correct": false
             },
             {
               "text": "it lists the errors in all 3 procedures in one report",
@@ -440,16 +440,16 @@
           "hint": "For each event, decide whether the IDE suggested, fixed or reformatted something.",
           "options": [
             {
-              "text": "1 auto-completion, 2 auto-correction, 3 prettyprint",
-              "correct": true
-            },
-            {
               "text": "1 auto-correction, 2 auto-completion, 3 prettyprint",
               "correct": false
             },
             {
               "text": "1 auto-completion, 2 error diagnostics, 3 prettyprint",
               "correct": false
+            },
+            {
+              "text": "1 auto-completion, 2 auto-correction, 3 prettyprint",
+              "correct": true
             },
             {
               "text": "1 auto-completion, 2 auto-correction, 3 code editor",
@@ -469,16 +469,16 @@
           "hint": "Decide whether the IDE is fixing the code, reformatting it or reporting a problem.",
           "options": [
             {
-              "text": "error diagnostics",
-              "correct": true
-            },
-            {
               "text": "auto-correction",
               "correct": false
             },
             {
               "text": "prettyprint",
               "correct": false
+            },
+            {
+              "text": "error diagnostics",
+              "correct": true
             },
             {
               "text": "run-time environment",

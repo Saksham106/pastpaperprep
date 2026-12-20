@@ -51,10 +51,6 @@
       "hint": "End point minus start point: $\\overrightarrow{\\mathrm{AB}} = \\boldsymbol{b} - \\boldsymbol{a}$.",
       "options": [
         {
-          "text": "$\\begin{pmatrix}-3\\\\5\\\\4\\end{pmatrix}$",
-          "correct": true
-        },
-        {
           "text": "$\\begin{pmatrix}3\\\\-5\\\\-4\\end{pmatrix}$",
           "correct": false
         },
@@ -65,6 +61,10 @@
         {
           "text": "$\\begin{pmatrix}1\\\\3\\\\5\\end{pmatrix}$",
           "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}-3\\\\5\\\\4\\end{pmatrix}$",
+          "correct": true
         }
       ],
       "explain": "$\\overrightarrow{\\mathrm{AB}} = \\begin{pmatrix}1 - 4\\\\3 - (-2)\\\\5 - 1\\end{pmatrix} = \\begin{pmatrix}-3\\\\5\\\\4\\end{pmatrix}$. Subtracting the other way round reverses the direction, and $\\begin{pmatrix}1\\\\3\\\\5\\end{pmatrix}$ is the [[position-vector|position vector]] of B. Revise it in {{lesson:3.10}}.",
@@ -96,12 +96,12 @@
       "hint": "Parallel vectors are scalar multiples of each other: every component is multiplied by the same number.",
       "options": [
         {
-          "text": "$\\begin{pmatrix}4\\\\-1\\\\6\\end{pmatrix}$",
-          "correct": false
-        },
-        {
           "text": "$\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix}$",
           "correct": true
+        },
+        {
+          "text": "$\\begin{pmatrix}4\\\\-1\\\\6\\end{pmatrix}$",
+          "correct": false
         },
         {
           "text": "$\\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix}$",
@@ -222,19 +222,19 @@
               "correct": false
             },
             {
-              "text": "$\\boldsymbol{r} = \\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix} + \\lambda\\begin{pmatrix}2\\\\3\\\\-4\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\boldsymbol{r} = \\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix} + \\lambda\\begin{pmatrix}8\\\\1\\\\0\\end{pmatrix}$",
               "correct": false
             },
             {
               "text": "$\\boldsymbol{r} = \\begin{pmatrix}2\\\\3\\\\-4\\end{pmatrix} + \\lambda\\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\boldsymbol{r} = \\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix} + \\lambda\\begin{pmatrix}2\\\\3\\\\-4\\end{pmatrix}$",
+              "correct": true
             }
           ],
-          "explain": "$\\overrightarrow{\\mathrm{PQ}} = \\begin{pmatrix}5 - 3\\\\2 - (-1)\\\\-2 - 2\\end{pmatrix} = \\begin{pmatrix}2\\\\3\\\\-4\\end{pmatrix}$. Using $\\begin{pmatrix}5\\\\2\\\\-2\\end{pmatrix}$ treats Q's position vector as a direction, and the last option swaps the point and the direction."
+          "explain": "$\\overrightarrow{\\mathrm{PQ}} = \\begin{pmatrix}5 - 3\\\\2 - (-1)\\\\-2 - 2\\end{pmatrix} = \\begin{pmatrix}2\\\\3\\\\-4\\end{pmatrix}$. Using $\\begin{pmatrix}5\\\\2\\\\-2\\end{pmatrix}$ treats Q's position vector as a direction, and the answer starting at $\\begin{pmatrix}2\\\\3\\\\-4\\end{pmatrix}$ swaps the point and the direction."
         },
         {
           "type": "check",
@@ -368,16 +368,16 @@
               "correct": false
             },
             {
-              "text": "$\\boldsymbol{r} = \\begin{pmatrix}1\\\\6\\\\3\\end{pmatrix} + \\lambda\\begin{pmatrix}-4\\\\0\\\\2\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\boldsymbol{r} = \\begin{pmatrix}-4\\\\0\\\\2\\end{pmatrix} + \\lambda\\begin{pmatrix}1\\\\6\\\\3\\end{pmatrix}$",
               "correct": false
             },
             {
               "text": "$\\boldsymbol{r} = \\begin{pmatrix}1\\\\6\\\\3\\end{pmatrix} + \\lambda\\begin{pmatrix}4\\\\0\\\\2\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\boldsymbol{r} = \\begin{pmatrix}1\\\\6\\\\3\\end{pmatrix} + \\lambda\\begin{pmatrix}-4\\\\0\\\\2\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "The constants $1$, $6$ and $3$ give the point. The coefficients of $\\lambda$ are $-4$, $0$ and $2$: $y$ stays at $6$, so the line never moves in the $y$-direction. The sign of $-4\\lambda$ belongs in the direction."

@@ -67,12 +67,12 @@
       "hint": "Find the modulus with Pythagoras. Then decide which quadrant the point $(1, -1)$ is in.",
       "options": [
         {
-          "text": "$\\sqrt{2}\\,\\mathrm{cis}\\,\\frac{\\pi}{4}$",
-          "correct": false
-        },
-        {
           "text": "$\\sqrt{2}\\,\\mathrm{cis}\\left(-\\frac{\\pi}{4}\\right)$",
           "correct": true
+        },
+        {
+          "text": "$\\sqrt{2}\\,\\mathrm{cis}\\,\\frac{\\pi}{4}$",
+          "correct": false
         },
         {
           "text": "$2\\,\\mathrm{cis}\\left(-\\frac{\\pi}{4}\\right)$",
@@ -197,16 +197,16 @@
               "correct": false
             },
             {
-              "text": "$-4 - 7\\mathrm{i}$",
-              "correct": true
-            },
-            {
               "text": "$4 + 7\\mathrm{i}$",
               "correct": false
             },
             {
               "text": "$7 - 4\\mathrm{i}$",
               "correct": false
+            },
+            {
+              "text": "$-4 - 7\\mathrm{i}$",
+              "correct": true
             }
           ],
           "explain": "Real coefficients mean the conjugate, $-4 - 7\\mathrm{i}$, must be a root too. Only the imaginary part changes sign."
@@ -330,12 +330,12 @@
               "correct": false
             },
             {
-              "text": "$\\sqrt{3} - \\mathrm{i}$",
-              "correct": false
-            },
-            {
               "text": "$16\\sqrt{3} - 16\\mathrm{i}$",
               "correct": true
+            },
+            {
+              "text": "$\\sqrt{3} - \\mathrm{i}$",
+              "correct": false
             },
             {
               "text": "$16\\sqrt{3} + 16\\mathrm{i}$",
@@ -385,6 +385,10 @@
             "hint": "Collect the terms with $\\mathrm{i}$ in them, then drop the $\\mathrm{i}$.",
             "options": [
               {
+                "text": "$4\\cos^{3}\\theta\\sin\\theta - 4\\cos\\theta\\sin^{3}\\theta$",
+                "correct": true
+              },
+              {
                 "text": "$4\\cos^{3}\\theta\\sin\\theta + 4\\cos\\theta\\sin^{3}\\theta$",
                 "correct": false
               },
@@ -395,10 +399,6 @@
               {
                 "text": "$\\cos^{3}\\theta\\sin\\theta - \\cos\\theta\\sin^{3}\\theta$",
                 "correct": false
-              },
-              {
-                "text": "$4\\cos^{3}\\theta\\sin\\theta - 4\\cos\\theta\\sin^{3}\\theta$",
-                "correct": true
               }
             ],
             "explain": "The terms with $\\mathrm{i}$ are $4\\mathrm{i}c^{3}s - 4\\mathrm{i}cs^{3}$. The imaginary part is the real number that multiplies $\\mathrm{i}$, so $\\sin 4\\theta = 4\\cos^{3}\\theta\\sin\\theta - 4\\cos\\theta\\sin^{3}\\theta$."
@@ -486,16 +486,16 @@
               "correct": false
             },
             {
-              "text": "$\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\mathrm{i}$",
-              "correct": true
-            },
-            {
               "text": "$-\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\mathrm{i}$",
               "correct": false
             },
             {
               "text": "$\\frac{\\sqrt{3}}{2} - \\frac{1}{2}\\mathrm{i}$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\mathrm{i}$",
+              "correct": true
             }
           ],
           "explain": "The power is $\\cos\\left(-\\frac{\\pi}{3}\\right) + \\mathrm{i}\\sin\\left(-\\frac{\\pi}{3}\\right) = \\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\mathrm{i}$."
@@ -550,12 +550,12 @@
           "hint": "Write $z - z^{-1}$ in terms of $\\sin\\theta$ first. Cube that, then expand $(z - z^{-1})^{3}$ and pair the powers.",
           "options": [
             {
-              "text": "$\\frac{1}{4}\\sin(3\\theta) + \\frac{3}{4}\\sin\\theta$",
-              "correct": false
-            },
-            {
               "text": "$\\frac{3}{4}\\sin\\theta - \\frac{1}{4}\\sin(3\\theta)$",
               "correct": true
+            },
+            {
+              "text": "$\\frac{1}{4}\\sin(3\\theta) + \\frac{3}{4}\\sin\\theta$",
+              "correct": false
             },
             {
               "text": "$\\frac{1}{4}\\sin(3\\theta) - \\frac{3}{4}\\sin\\theta$",
@@ -631,10 +631,6 @@
           "hint": "Here $p = 2$ and $q = 3$. Square each cube root. You should get three values, each with modulus $8^{\\frac{2}{3}} = 4$.",
           "options": [
             {
-              "text": "$2 + 2\\sqrt{3}\\mathrm{i}, \\; 2 - 2\\sqrt{3}\\mathrm{i}, \\; -4$",
-              "correct": true
-            },
-            {
               "text": "$\\sqrt{3} + \\mathrm{i}, \\; -\\sqrt{3} + \\mathrm{i}, \\; -2\\mathrm{i}$",
               "correct": false
             },
@@ -645,6 +641,10 @@
             {
               "text": "$2 + 2\\sqrt{3}\\mathrm{i}$",
               "correct": false
+            },
+            {
+              "text": "$2 + 2\\sqrt{3}\\mathrm{i}, \\; 2 - 2\\sqrt{3}\\mathrm{i}, \\; -4$",
+              "correct": true
             }
           ],
           "explain": "Square each cube root: $(\\sqrt{3} + \\mathrm{i})^{2} = 2 + 2\\sqrt{3}\\mathrm{i}$, $(-\\sqrt{3} + \\mathrm{i})^{2} = 2 - 2\\sqrt{3}\\mathrm{i}$ and $(-2\\mathrm{i})^{2} = -4$. In polar form they are $4\\,\\mathrm{cis}\\,\\frac{2(\\frac{\\pi}{2} + 2\\pi k)}{3}$ for $k = 0, 1, 2$. Giving only one value misses the other two."
@@ -773,12 +773,12 @@
               "correct": false
             },
             {
-              "text": "$-3 + \\mathrm{i}$",
-              "correct": false
-            },
-            {
               "text": "$-1 + 3\\mathrm{i}$",
               "correct": true
+            },
+            {
+              "text": "$-3 + \\mathrm{i}$",
+              "correct": false
             },
             {
               "text": "$1 + 3\\mathrm{i}$",

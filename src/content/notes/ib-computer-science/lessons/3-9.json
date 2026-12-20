@@ -56,16 +56,16 @@
       "hint": "It refers to a key in another table.",
       "options": [
         {
-          "text": "a foreign key",
-          "correct": true
-        },
-        {
           "text": "the primary key of PERFORMANCE",
           "correct": false
         },
         {
           "text": "a composite key",
           "correct": false
+        },
+        {
+          "text": "a foreign key",
+          "correct": true
         },
         {
           "text": "a duplicate field that should be removed",
@@ -376,10 +376,6 @@
           "hint": "List the artists who play on the Main stage first. Then test each name for an a anywhere in it.",
           "options": [
             {
-              "text": "Kofi Ansah Marisol Vega Paper Comets",
-              "correct": true
-            },
-            {
               "text": "Marisol Vega",
               "correct": false
             },
@@ -390,6 +386,10 @@
             {
               "text": "Kofi Ansah Lumen Tide Marisol Vega Paper Comets",
               "correct": false
+            },
+            {
+              "text": "Kofi Ansah Marisol Vega Paper Comets",
+              "correct": true
             }
           ],
           "explain": "The Main-stage artists are Kofi Ansah, Marisol Vega, Paper Comets and Lumen Tide. '%a%' means an a anywhere, so it isn't only names ending in a (Marisol Vega alone). Lumen Tide has no a. Bea Okafor has one, but plays only on the Tent stage.",
@@ -457,10 +457,6 @@
           "hint": "AND is applied first, so the condition reads: Saturday, OR (Sunday AND not the UK).",
           "options": [
             {
-              "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Paper Comets Main 19:00 Kofi Ansah Tent 16:45",
-              "correct": true
-            },
-            {
               "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Kofi Ansah Tent 16:45",
               "correct": false
             },
@@ -471,9 +467,13 @@
             {
               "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Paper Comets Main 19:00 Lumen Tide Main 17:30 Kofi Ansah Tent 16:45",
               "correct": false
+            },
+            {
+              "text": "Marisol Vega Main 21:15 Bea Okafor Tent 19:45 Paper Comets Main 19:00 Kofi Ansah Tent 16:45",
+              "correct": true
             }
           ],
-          "explain": "AND binds first, so every Saturday set passes, even Paper Comets from the UK, and Sunday sets pass only for artists outside the UK, so Bea Okafor stays and Lumen Tide goes. The second option is the bracketed answer; the third drops Sunday altogether; the last ignores the country test.",
+          "explain": "AND binds first, so every Saturday set passes, even Paper Comets from the UK, and Sunday sets pass only for artists outside the UK, so Bea Okafor stays and Lumen Tide goes. The answer without Paper Comets is the bracketed one; the one without Bea Okafor drops Sunday altogether; the one with Lumen Tide ignores the country test.",
           "verify": {
             "kind": "output",
             "truth": "code-weekend-no-brackets",
@@ -575,12 +575,12 @@
           "hint": "How many artist names are in the UK group?",
           "options": [
             {
-              "text": "ArtistName is selected but is not in the GROUP BY list",
-              "correct": true
-            },
-            {
               "text": "the join condition should use Country",
               "correct": false
+            },
+            {
+              "text": "ArtistName is selected but is not in the GROUP BY list",
+              "correct": true
             },
             {
               "text": "GROUP BY must come before the JOIN",
@@ -625,12 +625,12 @@
           "hint": "Form the (Country, PerfDay) groups first, then drop the UK groups.",
           "options": [
             {
-              "text": "Ghana Fri Ghana Sat Ghana Sun Spain Sat",
-              "correct": true
-            },
-            {
               "text": "Ghana Fri Ghana Sat Ghana Sun Spain Sat UK Fri UK Sat UK Sun",
               "correct": false
+            },
+            {
+              "text": "Ghana Fri Ghana Sat Ghana Sun Spain Sat",
+              "correct": true
             },
             {
               "text": "Ghana Fri Ghana Sat Ghana Sun Norway Sat Spain Sat",

@@ -75,12 +75,12 @@
       "hint": "Subtract matching coordinates, square each difference, add, then take the square root.",
       "options": [
         {
-          "text": "$7$",
-          "correct": true
-        },
-        {
           "text": "$49$",
           "correct": false
+        },
+        {
+          "text": "$7$",
+          "correct": true
         },
         {
           "text": "$\\sqrt{5}$",
@@ -236,16 +236,16 @@
           "hint": "Which of $\\boldsymbol{i}$, $\\boldsymbol{j}$, $\\boldsymbol{k}$ doesn't appear? That entry is 0.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}6\\\\0\\\\-4\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}6\\\\-4\\\\0\\end{pmatrix}$",
               "correct": false
             },
             {
               "text": "$\\begin{pmatrix}6\\\\-4\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}6\\\\0\\\\-4\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "The $\\boldsymbol{j}$ entry is empty, so the middle number is 0. A $\\boldsymbol{k}$ term makes it 3D, so the column needs all three entries.",
@@ -344,16 +344,16 @@
           "hint": "Add the two forces. $\\boldsymbol{F}$ must cancel that sum.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}-25\\\\-55\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}25\\\\55\\end{pmatrix}$",
               "correct": false
             },
             {
               "text": "$\\begin{pmatrix}-55\\\\5\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}-25\\\\-55\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "The two forces add to $\\begin{pmatrix}25\\\\55\\end{pmatrix}$. The third force is its negative, $\\begin{pmatrix}-25\\\\-55\\end{pmatrix}$, so all three add to $\\boldsymbol{0}$.",
@@ -519,16 +519,16 @@
           "hint": "What do the size and the sign of $k$ each do?",
           "options": [
             {
-              "text": "Twice as fast, in the opposite direction",
-              "correct": true
-            },
-            {
               "text": "Half as fast, in the opposite direction",
               "correct": false
             },
             {
               "text": "Twice as fast, in the same direction",
               "correct": false
+            },
+            {
+              "text": "Twice as fast, in the opposite direction",
+              "correct": true
             }
           ],
           "explain": "$\\lvert -2\\rvert = 2$ doubles the length, and the minus sign reverses the direction.",
@@ -715,16 +715,16 @@
           "hint": "Find the magnitude first, then divide each component by it.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}\\frac{8}{17}\\\\-\\frac{15}{17}\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}\\frac{8}{23}\\\\-\\frac{15}{23}\\end{pmatrix}$",
               "correct": false
             },
             {
               "text": "$\\begin{pmatrix}-\\frac{8}{7}\\\\\\frac{15}{7}\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}\\frac{8}{17}\\\\-\\frac{15}{17}\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "$\\sqrt{8^{2} + (-15)^{2}} = \\sqrt{289} = 17$. Dividing by $8 + 15$ or by $8 - 15$ does not give length 1.",
@@ -795,19 +795,19 @@
           "hint": "Normalise the direction first, then multiply by the speed.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}-1.2\\\\0.9\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}-6\\\\4.5\\end{pmatrix}$",
               "correct": false
             },
             {
               "text": "$\\begin{pmatrix}-0.8\\\\0.6\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}-1.2\\\\0.9\\end{pmatrix}$",
+              "correct": true
             }
           ],
-          "explain": "$\\lvert -4\\boldsymbol{i} + 3\\boldsymbol{j}\\rvert = 5$, so the velocity is $\\frac{1.5}{5}\\begin{pmatrix}-4\\\\3\\end{pmatrix} = \\begin{pmatrix}-1.2\\\\0.9\\end{pmatrix}$. The second option skips normalising; the third is only the unit vector.",
+          "explain": "$\\lvert -4\\boldsymbol{i} + 3\\boldsymbol{j}\\rvert = 5$, so the velocity is $\\frac{1.5}{5}\\begin{pmatrix}-4\\\\3\\end{pmatrix} = \\begin{pmatrix}-1.2\\\\0.9\\end{pmatrix}$. $\\begin{pmatrix}-6\\\\4.5\\end{pmatrix}$ skips normalising; $\\begin{pmatrix}-0.8\\\\0.6\\end{pmatrix}$ is only the unit vector.",
           "verify": {
             "kind": "vector",
             "truth": "1.5*Matrix([-4, 3])/sqrt((-4)**2 + 3**2)"

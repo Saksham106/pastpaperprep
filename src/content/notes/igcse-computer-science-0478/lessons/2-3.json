@@ -54,12 +54,12 @@
       "hint": "Think about how a network handles a large message on its way to another country.",
       "options": [
         {
-          "text": "split into packets that pass through many routers",
-          "correct": true
-        },
-        {
           "text": "as one block along a private wire to the server",
           "correct": false
+        },
+        {
+          "text": "split into packets that pass through many routers",
+          "correct": true
         },
         {
           "text": "straight to the server without passing other devices",
@@ -170,10 +170,6 @@
           "hint": "Decide what encryption changes about the data, and what it can't change about the network.",
           "options": [
             {
-              "text": "the copy of the data is meaningless to the attacker without the key",
-              "correct": true
-            },
-            {
               "text": "the attacker is blocked from making a copy of the data",
               "correct": false
             },
@@ -184,6 +180,10 @@
             {
               "text": "the data is made smaller so that it is sent faster",
               "correct": false
+            },
+            {
+              "text": "the copy of the data is meaningless to the attacker without the key",
+              "correct": true
             }
           ],
           "explain": "Encryption doesn't stop the copy being made: the attacker still has the data, but only as ciphertext they can't understand. Checking for errors is the job of parity checks and checksums, and making data smaller is compression.",
@@ -285,12 +285,12 @@
           "hint": "Think about which key decrypts in symmetric encryption, and who now holds it.",
           "options": [
             {
-              "text": "decrypt the file and read it, using the copied key",
-              "correct": true
-            },
-            {
               "text": "nothing, because this key can only encrypt data",
               "correct": false
+            },
+            {
+              "text": "decrypt the file and read it, using the copied key",
+              "correct": true
             },
             {
               "text": "read the file only if they also find a private key",
@@ -314,10 +314,6 @@
           "hint": "Move each letter forward one place at a time, counting 5 places, and go back round to A after Z.",
           "options": [
             {
-              "text": "BFD",
-              "correct": true
-            },
-            {
               "text": "RVT",
               "correct": false
             },
@@ -328,6 +324,10 @@
             {
               "text": "CGE",
               "correct": false
+            },
+            {
+              "text": "BFD",
+              "correct": true
             }
           ],
           "explain": "W moves on to X, Y, Z, A, B; A moves on to F; Y moves on to Z, A, B, C, D. So WAY becomes BFD. RVT moves each letter back 5, which is how the receiver decrypts, not how the sender encrypts. AEC and CGE use keys 4 and 6.",
@@ -430,12 +430,12 @@
           "hint": "Match each key in the description to the role it plays in the two methods you have learnt.",
           "options": [
             {
-              "text": "asymmetric, and the key the board never sends",
-              "correct": true
-            },
-            {
               "text": "asymmetric, and the key on the website",
               "correct": false
+            },
+            {
+              "text": "asymmetric, and the key the board never sends",
+              "correct": true
             },
             {
               "text": "symmetric, and the key on the website",
@@ -488,12 +488,12 @@
           "hint": "Ask which key the attacker holds, and what that key can and can't do.",
           "options": [
             {
-              "text": "No, it needs Lin's private key to decrypt it",
-              "correct": true
-            },
-            {
               "text": "Yes, the public key can decrypt what it encrypted",
               "correct": false
+            },
+            {
+              "text": "No, it needs Lin's private key to decrypt it",
+              "correct": true
             },
             {
               "text": "Yes, if they also get a copy of Kofi's private key",

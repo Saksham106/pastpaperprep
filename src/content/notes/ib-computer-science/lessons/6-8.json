@@ -62,12 +62,12 @@
    "hint": "Think about when the memory for an array is set aside.",
    "options": [
     {
-     "text": "it stays fixed at 50 slots",
-     "correct": true
-    },
-    {
      "text": "it grows by one slot each time a value is stored",
      "correct": false
+    },
+    {
+     "text": "it stays fixed at 50 slots",
+     "correct": true
     },
     {
      "text": "it shrinks when a slot is set back to 0",
@@ -87,16 +87,16 @@
    "hint": "Which index does the first item have?",
    "options": [
     {
-     "text": "5, because indexes start at 0",
-     "correct": true
-    },
-    {
      "text": "6, the number of items",
      "correct": false
     },
     {
      "text": "1, counting back from the end",
      "correct": false
+    },
+    {
+     "text": "5, because indexes start at 0",
+     "correct": true
     }
    ],
    "explain": "Indexes run from 0 to one less than the number of items, so 0 to 5. Revise it in {{lesson:6.6}}.",
@@ -190,16 +190,16 @@
      "hint": "Write the stack from bottom to top after each operation.",
      "options": [
       {
-       "text": "8, the second item pushed",
-       "correct": true
-      },
-      {
        "text": "3, the first item pushed",
        "correct": false
       },
       {
        "text": "6, the last item pushed",
        "correct": false
+      },
+      {
+       "text": "8, the second item pushed",
+       "correct": true
       },
       {
        "text": "5, the first item popped",
@@ -358,10 +358,6 @@
      "hint": "Trace the first push onto an empty stack, where `top` is -1.",
      "options": [
       {
-       "text": "it stores the item before moving top up",
-       "correct": true
-      },
-      {
        "text": "it tests for a full stack before storing",
        "correct": false
       },
@@ -372,6 +368,10 @@
       {
        "text": "it should test for an empty stack instead",
        "correct": false
+      },
+      {
+       "text": "it stores the item before moving top up",
+       "correct": true
       }
      ],
      "explain": "With `top` at -1, the first item goes to index -1: Java throws an exception, and Python writes to the last slot. Testing for full first is right, push must add 1, and push never needs a non-empty stack.",
@@ -485,12 +485,12 @@
      "hint": "Where might the value be, and what must happen to every item above it?",
      "options": [
       {
-       "text": "linear, O(n)",
-       "correct": true
-      },
-      {
        "text": "constant, O(1)",
        "correct": false
+      },
+      {
+       "text": "linear, O(n)",
+       "correct": true
       },
       {
        "text": "logarithmic, O(log n)",
@@ -514,10 +514,6 @@
      "hint": "After three pushes, what is `top`, and what is the capacity minus 1?",
      "options": [
       {
-       "text": "an error, because the stack is full",
-       "correct": true
-      },
-      {
        "text": "the array grows to four slots",
        "correct": false
       },
@@ -528,6 +524,10 @@
       {
        "text": "7 is placed at the bottom",
        "correct": false
+      },
+      {
+       "text": "an error, because the stack is full",
+       "correct": true
       }
      ],
      "explain": "`top` is 2, the last index, so `is_full()` is true and push raises an error: stack overflow. A static array can't grow, push never overwrites, and nothing goes in at the bottom.",
@@ -664,16 +664,16 @@
      "hint": "Which task needs the most recent item first?",
      "options": [
       {
-       "text": "undoing a player's last moves in a puzzle game",
-       "correct": true
-      },
-      {
        "text": "serving customers in the order they joined a line",
        "correct": false
       },
       {
        "text": "finding a student's record from their ID number",
        "correct": false
+      },
+      {
+       "text": "undoing a player's last moves in a puzzle game",
+       "correct": true
       },
       {
        "text": "printing every score from the first entry to the last",

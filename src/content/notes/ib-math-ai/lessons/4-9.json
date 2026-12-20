@@ -214,16 +214,16 @@
           "hint": "Look for a continuous measurement that clusters symmetrically around an average.",
           "options": [
             {
-              "text": "The heights of adult women in one country",
-              "correct": true
-            },
-            {
               "text": "The number of cars owned by each household",
               "correct": false
             },
             {
               "text": "The annual incomes of workers in a city",
               "correct": false
+            },
+            {
+              "text": "The heights of adult women in one country",
+              "correct": true
             }
           ],
           "explain": "Heights are continuous and roughly symmetric about the mean. Car counts are discrete, and incomes are skewed: a few people earn far more than the rest.",
@@ -264,12 +264,12 @@
           "hint": "How much area lies to the left of the mean?",
           "options": [
             {
-              "text": "Above 50",
-              "correct": true
-            },
-            {
               "text": "Below 50",
               "correct": false
+            },
+            {
+              "text": "Above 50",
+              "correct": true
             },
             {
               "text": "Exactly at 50",
@@ -378,12 +378,12 @@
           "hint": "$195 = \\mu + \\sigma$. Outside $\\mu \\pm \\sigma$ lies $1 - 0.68$, shared by two tails.",
           "options": [
             {
-              "text": "$0.16$",
-              "correct": true
-            },
-            {
               "text": "$0.32$",
               "correct": false
+            },
+            {
+              "text": "$0.16$",
+              "correct": true
             },
             {
               "text": "$0.34$",
@@ -408,10 +408,6 @@
           "hint": "Where is $\\mu + 2\\sigma$? What fraction of the model lies above it?",
           "options": [
             {
-              "text": "About 2.5% of marks would be above 50, which is impossible",
-              "correct": true
-            },
-            {
               "text": "About 5% of marks would be above 50, which is impossible",
               "correct": false
             },
@@ -422,6 +418,10 @@
             {
               "text": "No marks can be above 50, so the model fits well",
               "correct": false
+            },
+            {
+              "text": "About 2.5% of marks would be above 50, which is impossible",
+              "correct": true
             }
           ],
           "explain": "$50 = 40 + 2 \\times 5 = \\mu + 2\\sigma$, and about $2.5\\%$ of a normal distribution lies above $\\mu + 2\\sigma$. A real mark can't exceed $50$, so the model is not fully realistic at the top end.",
@@ -556,16 +556,16 @@
           "hint": "The second number is the variance. What is $\\sigma$?",
           "options": [
             {
-              "text": "$\\approx 0.894$",
-              "correct": true
-            },
-            {
               "text": "$\\approx 0.623$",
               "correct": false
             },
             {
               "text": "$\\approx 0.106$",
               "correct": false
+            },
+            {
+              "text": "$\\approx 0.894$",
+              "correct": true
             }
           ],
           "explain": "$\\sigma = \\sqrt{16} = 4$, and normal cdf from $25$ to $10^{99}$ gives $0.894350\\ldots$ The value $0.623$ uses $\\sigma = 16$. The value $0.106$ is $\\mathrm{P}(X < 25)$.",

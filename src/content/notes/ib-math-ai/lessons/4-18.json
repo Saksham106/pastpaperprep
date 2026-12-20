@@ -106,12 +106,12 @@
       "hint": "Reject $\\mathrm{H}_0$ only when the p-value is less than the significance level.",
       "options": [
         {
-          "text": "Reject H₀",
-          "correct": false
-        },
-        {
           "text": "Do not reject H₀",
           "correct": true
+        },
+        {
+          "text": "Reject H₀",
+          "correct": false
         },
         {
           "text": "H₀ is proved true",
@@ -201,16 +201,16 @@
             "hint": "Is $39.915$ in the critical region?",
             "options": [
               {
-                "text": "Reject H₀: evidence that the mean length has changed",
-                "correct": true
-              },
-              {
                 "text": "Do not reject H₀: the mean length is 40 mm",
                 "correct": false
               },
               {
                 "text": "Do not reject H₀: 39.915 is close to 40",
                 "correct": false
+              },
+              {
+                "text": "Reject H₀: evidence that the mean length has changed",
+                "correct": true
               }
             ],
             "explain": "$39.915 < 39.923$, so it is in the critical region: reject $\\mathrm{H}_0$. There is evidence at the $1\\%$ level that the mean length has changed.",
@@ -338,16 +338,16 @@
           "hint": "Was the $4.1$ ml given for the population or found from the sample?",
           "options": [
             {
-              "text": "A t-test, because σ is unknown",
-              "correct": true
-            },
-            {
               "text": "A z-test, because the sample is large",
               "correct": false
             },
             {
               "text": "A z-test, because the population is normal",
               "correct": false
+            },
+            {
+              "text": "A t-test, because σ is unknown",
+              "correct": true
             }
           ],
           "explain": "The $4.1$ ml comes from the sample, so $\\sigma$ is unknown: use a t-test, whatever the sample size.",
@@ -576,12 +576,12 @@
               "correct": false
             },
             {
-              "text": "$X \\ge 9$",
-              "correct": true
-            },
-            {
               "text": "$X \\ge 10$",
               "correct": false
+            },
+            {
+              "text": "$X \\ge 9$",
+              "correct": true
             }
           ],
           "explain": "$\\mathrm{P}(X \\ge 8) = 0.0866 > 0.05$ but $\\mathrm{P}(X \\ge 9) = 0.0403 < 0.05$. $X \\ge 10$ is also below $0.05$, but $X \\ge 9$ has the larger probability.",
@@ -695,10 +695,6 @@
           "hint": "Hypotheses are about the population, and $\\mathrm{H}_1$ follows the direction of the claim.",
           "options": [
             {
-              "text": "H₀: no population correlation; H₁: negative population correlation",
-              "correct": true
-            },
-            {
               "text": "H₀: no sample correlation; H₁: negative sample correlation",
               "correct": false
             },
@@ -709,6 +705,10 @@
             {
               "text": "H₀: negative population correlation; H₁: no population correlation",
               "correct": false
+            },
+            {
+              "text": "H₀: no population correlation; H₁: negative population correlation",
+              "correct": true
             }
           ],
           "explain": "This is negative correlation in the population: $\\mathrm{H}_0$: $\\rho = 0$, $\\mathrm{H}_1$: $\\rho < 0$. Hypotheses never use the sample $r$.",
@@ -724,16 +724,16 @@
           "hint": "Compare the p-value with $0.05$.",
           "options": [
             {
-              "text": "Do not reject H₀: insufficient evidence of positive correlation",
-              "correct": true
-            },
-            {
               "text": "Reject H₀: r = 0.41 shows positive correlation",
               "correct": false
             },
             {
               "text": "Do not reject H₀: this proves there is no correlation",
               "correct": false
+            },
+            {
+              "text": "Do not reject H₀: insufficient evidence of positive correlation",
+              "correct": true
             }
           ],
           "explain": "$0.12 > 0.05$, so do not reject $\\mathrm{H}_0$. A positive $r$ in the sample is not enough on its own.",
@@ -856,12 +856,12 @@
           "hint": "A Type I error rejects $\\mathrm{H}_0$ when it is true.",
           "options": [
             {
-              "text": "Deciding it fails the standards when it actually meets them",
-              "correct": true
-            },
-            {
               "text": "Deciding it meets the standards when it actually fails them",
               "correct": false
+            },
+            {
+              "text": "Deciding it fails the standards when it actually meets them",
+              "correct": true
             },
             {
               "text": "Deciding it fails the standards when it actually fails them",

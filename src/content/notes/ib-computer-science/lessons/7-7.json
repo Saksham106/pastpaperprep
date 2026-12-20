@@ -63,16 +63,16 @@
       "hint": "The signature is what tells two methods with the same name apart.",
       "options": [
         {
-          "text": "the number, types and order of its parameters",
-          "correct": true
-        },
-        {
           "text": "its return type",
           "correct": false
         },
         {
           "text": "the names of its local variables",
           "correct": false
+        },
+        {
+          "text": "the number, types and order of its parameters",
+          "correct": true
         },
         {
           "text": "its access modifier, such as public",
@@ -195,10 +195,6 @@
           "hint": "For a Swim object, whose `calories` does `summary` end up calling? Does that version use `super`?",
           "options": [
             {
-              "text": "12 min, 90 kcal",
-              "correct": true
-            },
-            {
               "text": "12 min, 60 kcal",
               "correct": false
             },
@@ -209,6 +205,10 @@
             {
               "text": "12 min, 30 kcal",
               "correct": false
+            },
+            {
+              "text": "12 min, 90 kcal",
+              "correct": true
             }
           ],
           "explain": "Swim's version runs: Workout's formula through `super` gives 5 × 12 = 60, plus 30 makes 90. 60 is Workout's version alone (but the object is a Swim), 120 is Run's version, and 30 drops the value that the `super` call returned.",
@@ -267,12 +267,12 @@
           "hint": "Work out Workout's value for 18 minutes first, then apply Hiit's change.",
           "options": [
             {
-              "text": "18 min, 180 kcal",
-              "correct": true
-            },
-            {
               "text": "18 min, 90 kcal",
               "correct": false
+            },
+            {
+              "text": "18 min, 180 kcal",
+              "correct": true
             },
             {
               "text": "18 min, 360 kcal",
@@ -301,12 +301,12 @@
           "hint": "Does Walk now have a method whose name matches the call exactly?",
           "options": [
             {
-              "text": "50, from Workout's version",
-              "correct": true
-            },
-            {
               "text": "30, from Walk's version",
               "correct": false
+            },
+            {
+              "text": "50, from Workout's version",
+              "correct": true
             },
             {
               "text": "an error, because Walk has no calories method",
@@ -468,10 +468,6 @@
           "hint": "Which version of `calories` will the loop call for a Row object?",
           "options": [
             {
-              "text": "nothing in the loop: just put Row objects in the list",
-              "correct": true
-            },
-            {
               "text": "an if statement in the loop that tests for Row",
               "correct": false
             },
@@ -482,6 +478,10 @@
             {
               "text": "the list's type, which must become Row",
               "correct": false
+            },
+            {
+              "text": "nothing in the loop: just put Row objects in the list",
+              "correct": true
             }
           ],
           "explain": "The loop calls `calories` on each object, and a Row object runs Row's own version. An if statement testing the type is exactly what polymorphism removes, Workout's method stays the default, and a `Workout[]` array can already hold a Row because a Row is a Workout.",
@@ -568,10 +568,6 @@
           "hint": "Count sessions, not calls, and multiply the minutes by the sessions.",
           "options": [
             {
-              "text": "6 sessions, 70 min",
-              "correct": true
-            },
-            {
               "text": "3 sessions, 70 min",
               "correct": false
             },
@@ -582,6 +578,10 @@
             {
               "text": "3 sessions, 40 min",
               "correct": false
+            },
+            {
+              "text": "6 sessions, 70 min",
+              "correct": true
             }
           ],
           "explain": "The two one-argument calls add 1 session of 15 minutes each; `add(10, 4)` adds 4 sessions of 10 minutes. That is 6 sessions and 15 + 15 + 40 = 70 minutes. 3 counts calls instead of sessions, and 40 adds 10 minutes once instead of 4 times.",
@@ -630,10 +630,6 @@
           "hint": "The compiler must be able to tell the methods apart from a call alone.",
           "options": [
             {
-              "text": "one with the same two int parameters but a double return type",
-              "correct": true
-            },
-            {
               "text": "one with a single int parameter",
               "correct": false
             },
@@ -644,6 +640,10 @@
             {
               "text": "one with three int parameters",
               "correct": false
+            },
+            {
+              "text": "one with the same two int parameters but a double return type",
+              "correct": true
             }
           ],
           "explain": "A call such as `total(2, 5)` shows the arguments but not the return type, so a method that differs only in return type clashes and won't compile. A different number of parameters (one or three) or different types (double, then int) gives a different signature: a valid overload.",
@@ -730,10 +730,6 @@
           "hint": "Compare its parameter list with the `calories` Swim already has.",
           "options": [
             {
-              "text": "an overload: same name, different parameter list",
-              "correct": true
-            },
-            {
               "text": "an override of Workout's calories",
               "correct": false
             },
@@ -744,6 +740,10 @@
             {
               "text": "a compile error: two methods can't share a name",
               "correct": false
+            },
+            {
+              "text": "an overload: same name, different parameter list",
+              "correct": true
             }
           ],
           "explain": "Its parameter list differs, so it is a new overload beside `calories()`, not an override of either version. Java allows it. In Python, a second `def calories` would replace the first instead, so calls of `calories()` with no argument would fail.",

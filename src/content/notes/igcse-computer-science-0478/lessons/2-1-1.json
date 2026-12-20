@@ -47,10 +47,6 @@
       "hint": "Think about who needs to receive it in each case.",
       "options": [
         {
-          "text": "your friend's address and yours",
-          "correct": true
-        },
-        {
           "text": "your friend's address only",
           "correct": false
         },
@@ -61,6 +57,10 @@
         {
           "text": "the post office's address",
           "correct": false
+        },
+        {
+          "text": "your friend's address and yours",
+          "correct": true
         }
       ],
       "explain": "Your friend's address gets it delivered. Your own address is needed to send it back if delivery fails, so writing only one of them covers only one of the two jobs.",
@@ -76,16 +76,16 @@
       "hint": "Ask what is printed on every page that is different for each one.",
       "options": [
         {
-          "text": "the page number printed on each page",
-          "correct": true
-        },
-        {
           "text": "the title printed on the first page",
           "correct": false
         },
         {
           "text": "the order you pick the pages up in",
           "correct": false
+        },
+        {
+          "text": "the page number printed on each page",
+          "correct": true
         }
       ],
       "explain": "Each page carries its own number, so the order can be rebuilt however the pages landed. The order you pick them up in is just the order they fell.",
@@ -203,12 +203,12 @@
           "hint": "Decide which device is sending each packet and which is receiving it.",
           "options": [
             {
-              "text": "the originator's address in the header",
-              "correct": true
-            },
-            {
               "text": "the destination address in the header",
               "correct": false
+            },
+            {
+              "text": "the originator's address in the header",
+              "correct": true
             },
             {
               "text": "the packet number in the header",
@@ -232,10 +232,6 @@
           "hint": "Go through the header items one at a time and ask whether each one changes from piece to piece.",
           "options": [
             {
-              "text": "the packet number",
-              "correct": true
-            },
-            {
               "text": "the destination address",
               "correct": false
             },
@@ -246,6 +242,10 @@
             {
               "text": "none of them, because both packets go to the same server",
               "correct": false
+            },
+            {
+              "text": "the packet number",
+              "correct": true
             }
           ],
           "explain": "Both packets go from the same tablet to the same server, so the destination address and the originator's address are the same in both. The packet number gives each packet its place in the order, so it changes: 1, then 2. Not every header item is the same.",
@@ -379,16 +379,16 @@
           "hint": "Tick off each marking point of a full answer that the student has already made, then test each option against what is left.",
           "options": [
             {
-              "text": "Routers choose the route that each packet takes.",
-              "correct": true
-            },
-            {
               "text": "The sending phone chooses the route for every packet.",
               "correct": false
             },
             {
               "text": "Each packet can travel along a different path.",
               "correct": false
+            },
+            {
+              "text": "Routers choose the route that each packet takes.",
+              "correct": true
             },
             {
               "text": "The packets are put back in order as each one arrives.",

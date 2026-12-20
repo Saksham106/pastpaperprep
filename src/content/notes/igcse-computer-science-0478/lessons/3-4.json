@@ -90,16 +90,16 @@
       "hint": "Recall the three parts of a packet and what each one carries.",
       "options": [
         {
-          "text": "the header",
-          "correct": true
-        },
-        {
           "text": "the payload",
           "correct": false
         },
         {
           "text": "the trailer",
           "correct": false
+        },
+        {
+          "text": "the header",
+          "correct": true
         }
       ],
       "explain": "The header carries the destination address, along with the sender's address and the packet number. The payload is a piece of the email itself, and the trailer comes last, often with an error check. Revise it in {{lesson:2.1.1}}.",
@@ -235,12 +235,12 @@
           "hint": "Split each address into its two halves, then compare the matching halves.",
           "options": [
             {
-              "text": "same manufacturer, different serial codes",
-              "correct": true
-            },
-            {
               "text": "different manufacturers, same serial code",
               "correct": false
+            },
+            {
+              "text": "same manufacturer, different serial codes",
+              "correct": true
             },
             {
               "text": "same network, different routers",
@@ -335,12 +335,12 @@
           "hint": "Think about what happens to the laptops if the server's address is different tomorrow.",
           "options": [
             {
-              "text": "a static IP address, so it is the same every day",
-              "correct": true
-            },
-            {
               "text": "a dynamic IP address, so it is the same every day",
               "correct": false
+            },
+            {
+              "text": "a static IP address, so it is the same every day",
+              "correct": true
             },
             {
               "text": "a dynamic IP address, so it is new each time it connects",
@@ -583,10 +583,6 @@
           "hint": "For each role, ask whether the things that still work would be possible without it.",
           "options": [
             {
-              "text": "connecting the home network to the internet",
-              "correct": true
-            },
-            {
               "text": "assigning IP addresses to the home devices",
               "correct": false
             },
@@ -597,6 +593,10 @@
             {
               "text": "giving each device's NIC its MAC address",
               "correct": false
+            },
+            {
+              "text": "connecting the home network to the internet",
+              "correct": true
             }
           ],
           "explain": "Printing and file sharing need IP addresses and packets forwarded inside the home, so those roles still work. Only the link out of the home network has failed. A router never gives out MAC addresses: they are set when each NIC is made.",
@@ -612,16 +612,16 @@
           "hint": "Work out which device each address in the header belongs to, and where the packet is going.",
           "options": [
             {
-              "text": "the destination IP address, which is the web server's",
-              "correct": true
-            },
-            {
               "text": "the source IP address, which is the laptop's",
               "correct": false
             },
             {
               "text": "the MAC address of the laptop's NIC",
               "correct": false
+            },
+            {
+              "text": "the destination IP address, which is the web server's",
+              "correct": true
             }
           ],
           "explain": "The packets are going to the web server, so the router forwards them by the destination IP address. The laptop's IP address is the source: it tells the server where to send the reply. A MAC address identifies the laptop's NIC, not where the packet is heading.",

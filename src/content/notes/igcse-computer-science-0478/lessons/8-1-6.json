@@ -58,16 +58,16 @@
       "hint": "Work out whether the condition is TRUE or FALSE for 7.",
       "options": [
         {
-          "text": "Keep going",
-          "correct": true
-        },
-        {
           "text": "Gold",
           "correct": false
         },
         {
           "text": "Gold Keep going",
           "correct": false
+        },
+        {
+          "text": "Keep going",
+          "correct": true
         }
       ],
       "explain": "$7 > 10$ is FALSE, so only the ELSE branch runs. An IF runs one branch, never both. Revise it in {{lesson:8.1.2}}.",
@@ -147,16 +147,16 @@
           "hint": "Decide which outer branch runs first, then test only the inner IF inside that branch.",
           "options": [
             {
-              "text": "Heating on",
-              "correct": true
-            },
-            {
               "text": "Heating off",
               "correct": false
             },
             {
               "text": "Heating on Heating off",
               "correct": false
+            },
+            {
+              "text": "Heating on",
+              "correct": true
             }
           ],
           "explain": "`Home = 'Y'` is TRUE, so only the inner IF under THEN runs, and $15 < 19$ is TRUE. Heating off compares 15 with 12, the limit from the branch that is skipped. Each IF runs one branch, so two lines are never output.",
@@ -173,10 +173,6 @@
           "hint": "Find the line that outputs this message, then list every condition that must hold to reach it.",
           "options": [
             {
-              "text": "N, then 9",
-              "correct": true
-            },
-            {
               "text": "Y, then 9",
               "correct": false
             },
@@ -187,6 +183,10 @@
             {
               "text": "N, then 17",
               "correct": false
+            },
+            {
+              "text": "N, then 9",
+              "correct": true
             }
           ],
           "explain": "Frost guard on needs `Home = 'Y'` FALSE and then `RoomTemp < 12` TRUE. With Y the outer THEN runs, so 9 gives Heating on. $12 < 12$ is FALSE, so 12 gives Heating off. 17 is below the home limit of 19 but not below 12.",
@@ -279,16 +279,16 @@
           "hint": "Find the inner loop's end value on this pass of the outer loop, then work out which variables change next and in what order.",
           "options": [
             {
-              "text": "Pots 4, Layer 3, Pot 1",
-              "correct": true
-            },
-            {
               "text": "Pots 4, Layer blank, Pot 3",
               "correct": false
             },
             {
               "text": "Pots 4, Layer blank, Pot 1",
               "correct": false
+            },
+            {
+              "text": "Pots 4, Layer 3, Pot 1",
+              "correct": true
             },
             {
               "text": "Pots 1, Layer 3, Pot 1",
@@ -319,10 +319,6 @@
           "hint": "Run it for two ovens and watch what `OvenTotal` holds when oven 2 starts.",
           "options": [
             {
-              "text": "line 5 should go between lines 6 and 7",
-              "correct": true
-            },
-            {
               "text": "line 5 should go between lines 7 and 8",
               "correct": false
             },
@@ -333,6 +329,10 @@
             {
               "text": "line 11 should go after line 12",
               "correct": false
+            },
+            {
+              "text": "line 5 should go between lines 6 and 7",
+              "correct": true
             }
           ],
           "explain": "Line 5 runs once, so oven 2's loaves are added on top of oven 1's. Between lines 7 and 8 it would reset on every tray, so each total would be the last tray alone. Moving line 11 changes how often totals are output, not the totals.",
@@ -478,16 +478,16 @@
           "hint": "Work through one ball at a time, and test each score in the UNTIL before it is added.",
           "options": [
             {
-              "text": "Scores for player 1 Total 24 prize Scores for player 2 Total 15",
-              "correct": true
-            },
-            {
               "text": "Scores for player 1 Total 27 prize Scores for player 2 Total 18 prize",
               "correct": false
             },
             {
               "text": "Scores for player 1 Total 24 prize Scores for player 2 Total 39 prize",
               "correct": false
+            },
+            {
+              "text": "Scores for player 1 Total 24 prize Scores for player 2 Total 15",
+              "correct": true
             },
             {
               "text": "Scores for player 1 Total 16 Scores for player 2 Total 18 prize",

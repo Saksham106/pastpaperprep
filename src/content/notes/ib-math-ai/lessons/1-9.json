@@ -58,12 +58,12 @@
       "hint": "A logarithm is the missing exponent. Which log has base $\\mathrm{e}$?",
       "options": [
         {
-          "text": "$x = \\ln 7$",
-          "correct": true
-        },
-        {
           "text": "$x = \\log_{10} 7$",
           "correct": false
+        },
+        {
+          "text": "$x = \\ln 7$",
+          "correct": true
         },
         {
           "text": "$x = \\mathrm{e}^{7}$",
@@ -83,12 +83,12 @@
       "hint": "Multiplying powers of the same base adds the exponents.",
       "options": [
         {
-          "text": "$10^{3}$",
-          "correct": true
-        },
-        {
           "text": "$10^{-4}$",
           "correct": false
+        },
+        {
+          "text": "$10^{3}$",
+          "correct": true
         },
         {
           "text": "$100^{3}$",
@@ -198,12 +198,12 @@
           "hint": "Use the product law, then ask: $10$ to what power gives the result?",
           "options": [
             {
-              "text": "$2$",
-              "correct": true
-            },
-            {
               "text": "$\\log_{10} 29$",
               "correct": false
+            },
+            {
+              "text": "$2$",
+              "correct": true
             },
             {
               "text": "$100$",
@@ -223,10 +223,6 @@
           "hint": "Write $\\log_{10}(100Q)$ with the product law.",
           "options": [
             {
-              "text": "It increases by 2.",
-              "correct": true
-            },
-            {
               "text": "It is multiplied by 100.",
               "correct": false
             },
@@ -237,6 +233,10 @@
             {
               "text": "It increases by 100.",
               "correct": false
+            },
+            {
+              "text": "It increases by 2.",
+              "correct": true
             }
           ],
           "explain": "$\\log_{10}(100Q) = \\log_{10} 100 + \\log_{10} Q = 2 + \\log_{10} Q$. Multiplying $Q$ by $100$ adds $2$ to its base-$10$ log, which is why log scales squeeze huge ranges into small ones.",
@@ -252,10 +252,6 @@
           "hint": "Bring the $2$ inside as a power first. Then add logs by multiplying and subtract by dividing.",
           "options": [
             {
-              "text": "$\\ln\\left(\\frac{x^{2}(x + 3)}{x - 1}\\right)$",
-              "correct": true
-            },
-            {
               "text": "$\\ln\\left(\\frac{2x(x + 3)}{x - 1}\\right)$",
               "correct": false
             },
@@ -266,6 +262,10 @@
             {
               "text": "$\\ln\\left(x^{2}(x + 3)(x - 1)\\right)$",
               "correct": false
+            },
+            {
+              "text": "$\\ln\\left(\\frac{x^{2}(x + 3)}{x - 1}\\right)$",
+              "correct": true
             }
           ],
           "explain": "$2\\ln x = \\ln x^{2}$, so the expression is $\\ln\\left(\\frac{x^{2}(x + 3)}{x - 1}\\right)$. Writing $2x$ instead of $x^{2}$ misuses the power law, adding or subtracting the insides is the log-of-a-sum mistake, and multiplying by $x - 1$ ignores the minus sign in front of $\\ln(x - 1)$.",
@@ -281,16 +281,16 @@
           "hint": "Split the fraction with the quotient law and the top with the product law. Then write the root as a power and use the power law on each log.",
           "options": [
             {
+              "text": "$2 + 3\\ln p - \\frac{1}{2}\\ln q$",
+              "correct": true
+            },
+            {
               "text": "$2 + 3\\ln p - 2\\ln q$",
               "correct": false
             },
             {
               "text": "$6\\ln p - \\frac{1}{2}\\ln q$",
               "correct": false
-            },
-            {
-              "text": "$2 + 3\\ln p - \\frac{1}{2}\\ln q$",
-              "correct": true
             },
             {
               "text": "$2 + 3\\ln p + \\frac{1}{2}\\ln q$",
@@ -387,12 +387,12 @@
           "hint": "Use the product law, then the power law with $\\ln \\mathrm{e} = 1$.",
           "options": [
             {
-              "text": "$\\ln P = \\ln 800 + 0.05t$",
-              "correct": true
-            },
-            {
               "text": "$\\ln P = 0.05t\\ln 800$",
               "correct": false
+            },
+            {
+              "text": "$\\ln P = \\ln 800 + 0.05t$",
+              "correct": true
             },
             {
               "text": "$\\ln P = \\ln 800 + \\ln(0.05t)$",

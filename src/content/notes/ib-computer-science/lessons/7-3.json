@@ -62,10 +62,6 @@
       "hint": "They sit in the header, waiting for values.",
       "options": [
         {
-          "text": "parameters",
-          "correct": true
-        },
-        {
           "text": "arguments",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "global variables",
           "correct": false
+        },
+        {
+          "text": "parameters",
+          "correct": true
         }
       ],
       "explain": "They are parameters: names in the header that receive the values a call passes in. In the call `area(4, 7)`, the values 4 and 7 are the arguments. Revise it in {{lesson:6.12}}.",
@@ -91,12 +91,12 @@
       "hint": "One template, many things made from it.",
       "options": [
         {
-          "text": "Song is the class and each stored song is an object",
-          "correct": true
-        },
-        {
           "text": "each stored song is a class and Song is an object",
           "correct": false
+        },
+        {
+          "text": "Song is the class and each stored song is an object",
+          "correct": true
         },
         {
           "text": "Song is both the class and its only object",
@@ -488,16 +488,16 @@
           "hint": "The count starts at 0 in the constructor; each call adds 1.",
           "options": [
             {
-              "text": "31 Ines 2",
-              "correct": true
-            },
-            {
               "text": "31 Ines 0",
               "correct": false
             },
             {
               "text": "31 Ines 1",
               "correct": false
+            },
+            {
+              "text": "31 Ines 2",
+              "correct": true
             },
             {
               "text": "Ines 31 2",
@@ -554,10 +554,6 @@
           "hint": "Look at the line that handles the price in the constructor. Where does the value end up?",
           "options": [
             {
-              "text": "the price is never stored in the object",
-              "correct": true
-            },
-            {
               "text": "the seat is never stored in the object",
               "correct": false
             },
@@ -568,6 +564,10 @@
             {
               "text": "nothing: the price returned is 9",
               "correct": false
+            },
+            {
+              "text": "the price is never stored in the object",
+              "correct": true
             }
           ],
           "explain": "Java: `price = price;` copies the parameter onto itself, so the attribute stays 0 and `getPrice()` returns 0. Python: `_price = price` makes a local variable, so `get_price()` crashes because the object has no `_price`. Fix: `this.price = price;` or `self._price = price`.",

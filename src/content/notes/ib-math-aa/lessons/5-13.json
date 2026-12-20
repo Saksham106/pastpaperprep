@@ -57,12 +57,12 @@
       "hint": "Differentiate the outside, then multiply by the derivative of the inside, $3x$.",
       "options": [
         {
-          "text": "$-3\\sin(3x)$",
-          "correct": true
-        },
-        {
           "text": "$-\\sin(3x)$",
           "correct": false
+        },
+        {
+          "text": "$-3\\sin(3x)$",
+          "correct": true
         },
         {
           "text": "$3\\sin(3x)$",
@@ -177,16 +177,16 @@
           "hint": "Substituting gives $\\frac{0}{0}$. Differentiate the top and the bottom separately, with the chain rule on $\\mathrm{e}^{4x}$.",
           "options": [
             {
-              "text": "$4$",
-              "correct": true
-            },
-            {
               "text": "$1$",
               "correct": false
             },
             {
               "text": "$\\frac{1}{4}$",
               "correct": false
+            },
+            {
+              "text": "$4$",
+              "correct": true
             },
             {
               "text": "$0$",
@@ -206,16 +206,16 @@
               "correct": false
             },
             {
+              "text": "$2$",
+              "correct": true
+            },
+            {
               "text": "$4$",
               "correct": false
             },
             {
               "text": "$\\frac{1}{2}$",
               "correct": false
-            },
-            {
-              "text": "$2$",
-              "correct": true
             }
           ],
           "explain": "Substituting gives $\\frac{0 + 4}{1 + 1} = 2$, an ordinary number, so that is the limit. Using l'Hôpital's rule here is wrong: it gives $\\frac{1}{\\mathrm{e}^{0}} = 1$. Taking $\\mathrm{e}^{0}$ as $0$ gives $4$."
@@ -341,10 +341,6 @@
           "hint": "The bottom tends to 0, so the top must too. Then apply the rule twice.",
           "options": [
             {
-              "text": "$a = 2, \\; L = 1$",
-              "correct": true
-            },
-            {
               "text": "$a = 2, \\; L = 0$",
               "correct": false
             },
@@ -355,6 +351,10 @@
             {
               "text": "$a = 1, \\; L = \\frac{1}{2}$",
               "correct": false
+            },
+            {
+              "text": "$a = 2, \\; L = 1$",
+              "correct": true
             }
           ],
           "explain": "At $x = 0$ the top is $2 - a$, so $a = 2$. Two rounds give $\\frac{\\mathrm{e}^{x} - \\mathrm{e}^{-x}}{2x}$, then $\\frac{\\mathrm{e}^{x} + \\mathrm{e}^{-x}}{2} \\to 1$."
@@ -453,10 +453,6 @@
           "hint": "Write $\\arctan x = x - \\frac{x^{3}}{3} + \\ldots$ and watch the signs when you subtract.",
           "options": [
             {
-              "text": "$\\frac{1}{3}$",
-              "correct": true
-            },
-            {
               "text": "$-\\frac{1}{3}$",
               "correct": false
             },
@@ -467,6 +463,10 @@
             {
               "text": "$0$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{1}{3}$",
+              "correct": true
             }
           ],
           "explain": "$x - \\arctan x = \\frac{x^{3}}{3} - \\frac{x^{5}}{5} + \\ldots$, so dividing by $x^{3}$ gives $\\frac{1}{3} - \\frac{x^{2}}{5} + \\ldots \\to \\frac{1}{3}$."
@@ -519,16 +519,16 @@
           "hint": "Replace $x$ by $-x^{2}$ in the series for $\\mathrm{e}^{x}$. Keep terms up to $x^{4}$.",
           "options": [
             {
-              "text": "$\\frac{1}{2}$",
-              "correct": true
-            },
-            {
               "text": "$-\\frac{1}{2}$",
               "correct": false
             },
             {
               "text": "$1$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{1}{2}$",
+              "correct": true
             },
             {
               "text": "$0$",

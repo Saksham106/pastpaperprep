@@ -68,12 +68,12 @@
       "hint": "The top is the derivative of the bottom.",
       "options": [
         {
-          "text": "$\\ln(x^{2} + 5) + C$",
-          "correct": true
-        },
-        {
           "text": "$2x\\ln(x^{2} + 5) + C$",
           "correct": false
+        },
+        {
+          "text": "$\\ln(x^{2} + 5) + C$",
+          "correct": true
         },
         {
           "text": "$\\frac{1}{2}\\ln(x^{2} + 5) + C$",
@@ -89,16 +89,16 @@
       "hint": "Split it as $\\frac{A}{x} + \\frac{B}{x + 2}$ first.",
       "options": [
         {
-          "text": "$\\ln\\lvert x\\rvert - \\ln\\lvert x + 2\\rvert + C$",
-          "correct": true
-        },
-        {
           "text": "$\\ln\\lvert x\\rvert + \\ln\\lvert x + 2\\rvert + C$",
           "correct": false
         },
         {
           "text": "$2\\ln\\lvert x\\rvert - 2\\ln\\lvert x + 2\\rvert + C$",
           "correct": false
+        },
+        {
+          "text": "$\\ln\\lvert x\\rvert - \\ln\\lvert x + 2\\rvert + C$",
+          "correct": true
         }
       ],
       "explain": "$\\frac{2}{x(x + 2)} = \\frac{1}{x} - \\frac{1}{x + 2}$, so the integral is $\\ln\\lvert x\\rvert - \\ln\\lvert x + 2\\rvert + C$. Revise it in {{lesson:5.15}}."
@@ -110,16 +110,16 @@
       "hint": "Use parts with $u = x$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x} = \\mathrm{e}^{-x}$, so $v = -\\mathrm{e}^{-x}$.",
       "options": [
         {
-          "text": "$-x\\mathrm{e}^{-x} - \\mathrm{e}^{-x} + C$",
-          "correct": true
-        },
-        {
           "text": "$-x\\mathrm{e}^{-x} + \\mathrm{e}^{-x} + C$",
           "correct": false
         },
         {
           "text": "$-\\frac{1}{2}x^{2}\\mathrm{e}^{-x} + C$",
           "correct": false
+        },
+        {
+          "text": "$-x\\mathrm{e}^{-x} - \\mathrm{e}^{-x} + C$",
+          "correct": true
         }
       ],
       "explain": "$\\int x\\mathrm{e}^{-x}\\,\\mathrm{d}x = -x\\mathrm{e}^{-x} + \\int \\mathrm{e}^{-x}\\,\\mathrm{d}x = -x\\mathrm{e}^{-x} - \\mathrm{e}^{-x} + C$. Revise it in {{lesson:5.16}}."
@@ -180,16 +180,16 @@
           "hint": "Differentiate each one and compare the result with $-3$ times the function.",
           "options": [
             {
-              "text": "$y = 4\\mathrm{e}^{-3x}$",
-              "correct": true
-            },
-            {
               "text": "$y = \\mathrm{e}^{-3x} + 4$",
               "correct": false
             },
             {
               "text": "$y = 4\\mathrm{e}^{3x}$",
               "correct": false
+            },
+            {
+              "text": "$y = 4\\mathrm{e}^{-3x}$",
+              "correct": true
             }
           ],
           "explain": "$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(4\\mathrm{e}^{-3x}\\right) = -12\\mathrm{e}^{-3x} = -3\\left(4\\mathrm{e}^{-3x}\\right)$. Adding $4$ breaks it: the derivative stays the same, but $-3y$ changes by $-12$."
@@ -270,12 +270,12 @@
           "hint": "Separate to $\\int \\frac{1}{y}\\,\\mathrm{d}y = \\int (2x + 1)\\,\\mathrm{d}x$.",
           "options": [
             {
-              "text": "$y = 4\\mathrm{e}^{x^{2} + x}$",
-              "correct": true
-            },
-            {
               "text": "$y = \\mathrm{e}^{x^{2} + x} + 3$",
               "correct": false
+            },
+            {
+              "text": "$y = 4\\mathrm{e}^{x^{2} + x}$",
+              "correct": true
             },
             {
               "text": "$y = x^{2} + x + 4$",
@@ -379,16 +379,16 @@
           "hint": "Write it as $\\frac{A}{n} + \\frac{B}{10 - n}$, then put $n = 0$, then $n = 10$.",
           "options": [
             {
-              "text": "$\\frac{1}{10}\\left(\\frac{1}{n} + \\frac{1}{10 - n}\\right)$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{1}{n} + \\frac{1}{10 - n}$",
               "correct": false
             },
             {
               "text": "$\\frac{1}{10}\\left(\\frac{1}{n} - \\frac{1}{10 - n}\\right)$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{1}{10}\\left(\\frac{1}{n} + \\frac{1}{10 - n}\\right)$",
+              "correct": true
             }
           ],
           "explain": "$1 = A(10 - n) + Bn$. Putting $n = 0$ gives $A = \\frac{1}{10}$, and $n = 10$ gives $B = \\frac{1}{10}$."
@@ -501,12 +501,12 @@
           "hint": "After substituting, you should reach $x\\frac{\\mathrm{d}v}{\\mathrm{d}x} = 1$.",
           "options": [
             {
-              "text": "$y = x\\ln x + Cx$",
-              "correct": true
-            },
-            {
               "text": "$y = \\ln x + Cx$",
               "correct": false
+            },
+            {
+              "text": "$y = x\\ln x + Cx$",
+              "correct": true
             },
             {
               "text": "$y = x\\ln x + C$",
@@ -625,10 +625,6 @@
           "hint": "Integrate $P(x) = 3x^{2}$, then put the result in the exponent.",
           "options": [
             {
-              "text": "$\\mathrm{e}^{x^{3}}$",
-              "correct": true
-            },
-            {
               "text": "$\\mathrm{e}^{3x^{2}}$",
               "correct": false
             },
@@ -639,6 +635,10 @@
             {
               "text": "$x^{3}$",
               "correct": false
+            },
+            {
+              "text": "$\\mathrm{e}^{x^{3}}$",
+              "correct": true
             }
           ],
           "explain": "$\\int 3x^{2}\\,\\mathrm{d}x = x^{3}$, so $I(x) = \\mathrm{e}^{x^{3}}$. The exponent is the integral of $P$, not $P$ itself."
@@ -819,12 +819,12 @@
           "hint": "Differentiate $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = y^{2}$ with respect to $x$ to find the sign of $\\frac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}$.",
           "options": [
             {
-              "text": "It is an underestimate: the curve is concave up, so its tangents lie below it",
-              "correct": true
-            },
-            {
               "text": "It is an overestimate: the curve is concave up, so its tangents lie above it",
               "correct": false
+            },
+            {
+              "text": "It is an underestimate: the curve is concave up, so its tangents lie below it",
+              "correct": true
             },
             {
               "text": "It is an overestimate: the curve is concave down, so its tangents lie above it",

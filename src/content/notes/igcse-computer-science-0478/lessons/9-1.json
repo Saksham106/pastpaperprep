@@ -59,10 +59,6 @@
       "hint": "Can a team score part of a goal?",
       "options": [
         {
-          "text": "integer",
-          "correct": true
-        },
-        {
           "text": "real",
           "correct": false
         },
@@ -73,6 +69,10 @@
         {
           "text": "Boolean",
           "correct": false
+        },
+        {
+          "text": "integer",
+          "correct": true
         }
       ],
       "explain": "A number of goals is always a whole number, so integer. Real allows a decimal part that can never happen here, and a [[string|string]] would hold the digits as text. Revise it in {{lesson:8.1.1}}.",
@@ -88,10 +88,6 @@
       "hint": "Ask what the form tests about the box: its pattern, its length, its type, or something else.",
       "options": [
         {
-          "text": "a presence check",
-          "correct": true
-        },
-        {
           "text": "a length check",
           "correct": false
         },
@@ -102,6 +98,10 @@
         {
           "text": "a type check",
           "correct": false
+        },
+        {
+          "text": "a presence check",
+          "correct": true
         }
       ],
       "explain": "The form only tests that the box is not empty, so it is a [[presence-check|presence check]]. A [[length-check|length check]] counts characters against set limits, and a [[format-check|format check]] tests a pattern; the form tests neither. Revise it in {{lesson:7.7}}.",
@@ -197,16 +197,16 @@
           "hint": "For each change, decide whether it adds a column or a row.",
           "options": [
             {
-              "text": "5 fields and 135 records",
-              "correct": true
-            },
-            {
               "text": "4 fields and 135 records",
               "correct": false
             },
             {
               "text": "19 fields and 121 records",
               "correct": false
+            },
+            {
+              "text": "5 fields and 135 records",
+              "correct": true
             },
             {
               "text": "135 fields and 5 records",
@@ -304,10 +304,6 @@
           "hint": "Ask whether the value is ever used in a calculation, and what happens to its first digit.",
           "options": [
             {
-              "text": "text/alphanumeric",
-              "correct": true
-            },
-            {
               "text": "integer",
               "correct": false
             },
@@ -318,6 +314,10 @@
             {
               "text": "character",
               "correct": false
+            },
+            {
+              "text": "text/alphanumeric",
+              "correct": true
             }
           ],
           "explain": "A contact number is never added up or compared as an amount, and as an integer 07700900461 would lose its leading 0. So it is text/alphanumeric. Integer is the tempting slip because every character is a digit. Character holds only one character, not eleven.",
@@ -333,10 +333,6 @@
           "hint": "Count how many different values each field could hold.",
           "options": [
             {
-              "text": "Vegan, which records if the dish is vegan",
-              "correct": true
-            },
-            {
               "text": "Spice, which records if the dish is mild, medium or hot",
               "correct": false
             },
@@ -347,6 +343,10 @@
             {
               "text": "Allergen, which records a one-letter allergy code",
               "correct": false
+            },
+            {
+              "text": "Vegan, which records if the dish is vegan",
+              "correct": true
             }
           ],
           "explain": "A dish is either vegan or not, so Vegan has only two values: TRUE or FALSE. Spice sounds like a choice, but it has three values, so it is text. Calories is a number with many values (integer), and a one-letter code is character.",
@@ -444,12 +444,12 @@
           "hint": "Decide what one record is about, then ask of each field whether two records could ever hold the same value.",
           "options": [
             {
-              "text": "ShowingCode",
-              "correct": true
-            },
-            {
               "text": "FilmCode",
               "correct": false
+            },
+            {
+              "text": "ShowingCode",
+              "correct": true
             },
             {
               "text": "StartTime",
@@ -473,16 +473,16 @@
           "hint": "Use the definition: what must be true of every value in a primary key?",
           "options": [
             {
-              "text": "add a new field that holds a different code for each cake",
-              "correct": true
-            },
-            {
               "text": "make Flavour the primary key and add a presence check to it",
               "correct": false
             },
             {
               "text": "make Price the primary key, because a price is a number",
               "correct": false
+            },
+            {
+              "text": "add a new field that holds a different code for each cake",
+              "correct": true
             },
             {
               "text": "choose whichever existing field has the fewest repeated values",
@@ -598,12 +598,12 @@
           "hint": "For each check, say what it tests, then test K2O4B against it.",
           "options": [
             {
-              "text": "a format check",
-              "correct": true
-            },
-            {
               "text": "a length check",
               "correct": false
+            },
+            {
+              "text": "a format check",
+              "correct": true
             },
             {
               "text": "a presence check",

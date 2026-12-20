@@ -70,16 +70,16 @@
           "correct": false
         },
         {
-          "text": "$-\\frac{1}{4}\\cos(4x) + C$",
-          "correct": true
-        },
-        {
           "text": "$-4\\cos(4x) + C$",
           "correct": false
         },
         {
           "text": "$4\\cos(4x) + C$",
           "correct": false
+        },
+        {
+          "text": "$-\\frac{1}{4}\\cos(4x) + C$",
+          "correct": true
         }
       ],
       "explain": "$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\cos(4x) = -4\\sin(4x)$, so you need $-\\frac{1}{4}\\cos(4x)$. Revise it in {{lesson:5.10}}."
@@ -180,16 +180,16 @@
               "correct": false
             },
             {
-              "text": "$2\\ln(1 + \\sqrt{x}) + C$",
-              "correct": true
-            },
-            {
               "text": "$\\ln(1 + \\sqrt{x}) + C$",
               "correct": false
             },
             {
               "text": "$2\\ln(x + \\sqrt{x}) + C$",
               "correct": false
+            },
+            {
+              "text": "$2\\ln(1 + \\sqrt{x}) + C$",
+              "correct": true
             }
           ],
           "explain": "$\\int \\frac{2u}{u^{2} + u}\\,\\mathrm{d}u = \\int \\frac{2}{u + 1}\\,\\mathrm{d}u = 2\\ln(u + 1) + C$. No modulus is needed, since $u + 1 > 0$. Then put $u = \\sqrt{x}$ back."
@@ -262,12 +262,12 @@
               "correct": false
             },
             {
-              "text": "$\\frac{\\pi}{4}$",
-              "correct": false
-            },
-            {
               "text": "$\\frac{\\sqrt{2}}{2}$",
               "correct": true
+            },
+            {
+              "text": "$\\frac{\\pi}{4}$",
+              "correct": false
             },
             {
               "text": "$\\frac{5\\sqrt{2}}{12}$",
@@ -384,12 +384,12 @@
               "correct": false
             },
             {
-              "text": "$x\\ln(x + 2) + C$",
-              "correct": false
-            },
-            {
               "text": "$(x + 2)\\ln(x + 2) - x + C$",
               "correct": true
+            },
+            {
+              "text": "$x\\ln(x + 2) + C$",
+              "correct": false
             },
             {
               "text": "$(x + 2)\\ln(x + 2) + x + C$",
@@ -456,12 +456,12 @@
               "correct": false
             },
             {
-              "text": "$\\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{\\pi}{4} - \\ln 2$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$",
+              "correct": true
             }
           ],
           "explain": "$\\big[x\\tan x\\big]_{0}^{\\frac{\\pi}{4}} - \\int_{0}^{\\frac{\\pi}{4}} \\tan x\\,\\mathrm{d}x = \\frac{\\pi}{4} + \\big[\\ln(\\cos x)\\big]_{0}^{\\frac{\\pi}{4}} = \\frac{\\pi}{4} + \\ln\\frac{1}{\\sqrt{2}} = \\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$."
@@ -536,16 +536,16 @@
               "correct": false
             },
             {
-              "text": "$-\\mathrm{e}^{-x}(x^{2} + 2x + 2) + C$",
-              "correct": true
-            },
-            {
               "text": "$-\\mathrm{e}^{-x}(x^{2} + 2x) + C$",
               "correct": false
             },
             {
               "text": "$-\\mathrm{e}^{-x}(x^{2} - 2x + 2) + C$",
               "correct": false
+            },
+            {
+              "text": "$-\\mathrm{e}^{-x}(x^{2} + 2x + 2) + C$",
+              "correct": true
             }
           ],
           "explain": "Round 1: $-x^{2}\\mathrm{e}^{-x} + \\int 2x\\mathrm{e}^{-x}\\,\\mathrm{d}x$. Round 2: $\\int 2x\\mathrm{e}^{-x}\\,\\mathrm{d}x = -2x\\mathrm{e}^{-x} - 2\\mathrm{e}^{-x}$. Together: $-\\mathrm{e}^{-x}(x^{2} + 2x + 2) + C$."
@@ -565,12 +565,12 @@
               "correct": false
             },
             {
-              "text": "$\\frac{1}{5}\\mathrm{e}^{x}\\left(\\sin(2x) - 2\\cos(2x)\\right) + C$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{1}{3}\\mathrm{e}^{x}\\left(\\sin(2x) - 2\\cos(2x)\\right) + C$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{1}{5}\\mathrm{e}^{x}\\left(\\sin(2x) - 2\\cos(2x)\\right) + C$",
+              "correct": true
             }
           ],
           "explain": "Two rounds give $I = \\mathrm{e}^{x}\\sin(2x) - 2\\mathrm{e}^{x}\\cos(2x) - 4I$. So $5I = \\mathrm{e}^{x}\\left(\\sin(2x) - 2\\cos(2x)\\right)$, then divide by $5$."

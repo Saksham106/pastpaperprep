@@ -56,16 +56,16 @@
       "hint": "Put each height into both halves of the condition. One TRUE half is enough for OR.",
       "options": [
         {
-          "text": "height 196",
-          "correct": true
-        },
-        {
           "text": "height 195",
           "correct": false
         },
         {
           "text": "height 120",
           "correct": false
+        },
+        {
+          "text": "height 196",
+          "correct": true
         },
         {
           "text": "height 150",
@@ -85,10 +85,6 @@
       "hint": "Ask what is wrong with the input: its size, its length, or what kind of data it is.",
       "options": [
         {
-          "text": "type check",
-          "correct": true
-        },
-        {
           "text": "range check",
           "correct": false
         },
@@ -99,6 +95,10 @@
         {
           "text": "presence check",
           "correct": false
+        },
+        {
+          "text": "type check",
+          "correct": true
         }
       ],
       "explain": "`seven` is text, not an integer, so a [[type-check|type check]] rejects it. A [[range-check|range check]] only compares numbers with limits, and the field is not empty, so a presence check passes it. Revise it in {{lesson:7.7}}.",
@@ -295,10 +295,6 @@
           "hint": "Change the hours to minutes, then decide whether the limit itself is accepted.",
           "options": [
             {
-              "text": "239 minutes",
-              "correct": true
-            },
-            {
               "text": "240 minutes",
               "correct": false
             },
@@ -309,6 +305,10 @@
             {
               "text": "20 minutes",
               "correct": false
+            },
+            {
+              "text": "239 minutes",
+              "correct": true
             }
           ],
           "explain": "4 hours is 240 minutes, and \"less than\" rejects 240, so the largest accepted stay is 239 minutes. 240 minutes reads \"less than\" as if it included the limit; 230 is accepted but not at the edge; 20 minutes is extreme data at the bottom, not the top.",
@@ -324,10 +324,6 @@
           "hint": "Decide whether each limit itself is accepted, then find the rejected value next to the lower one.",
           "options": [
             {
-              "text": "1000 steps",
-              "correct": true
-            },
-            {
               "text": "999 steps",
               "correct": false
             },
@@ -338,6 +334,10 @@
             {
               "text": "30001 steps",
               "correct": false
+            },
+            {
+              "text": "1000 steps",
+              "correct": true
             }
           ],
           "explain": "\"More than 1000\" rejects 1000 itself, and 1001 is the smallest accepted goal, so 1000 is the rejected half of the lower boundary pair. 999 reads \"more than\" as if 1000 were accepted. 1001 is the accepted half, the extreme value. 30001 is just outside the upper limit, not the lower one.",
@@ -357,16 +357,16 @@
           "hint": "Count the characters in each username, then compare each count with the limits.",
           "options": [
             {
-              "text": "SilverFoxRunner",
-              "correct": true
-            },
-            {
               "text": "MoonlitHarbour",
               "correct": false
             },
             {
               "text": "QuietPandaGamer1",
               "correct": false
+            },
+            {
+              "text": "SilverFoxRunner",
+              "correct": true
             },
             {
               "text": "Ruby",
@@ -471,16 +471,16 @@
           "hint": "Count each name's characters, then find the one the faulty program treats differently from the rule.",
           "options": [
             {
-              "text": "GARDENHOSE",
-              "correct": true
-            },
-            {
               "text": "BIRDTABLE",
               "correct": false
             },
             {
               "text": "WATERINGCAN",
               "correct": false
+            },
+            {
+              "text": "GARDENHOSE",
+              "correct": true
             },
             {
               "text": "SPADE",

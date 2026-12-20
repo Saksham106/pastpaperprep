@@ -57,10 +57,6 @@
       "hint": "Look at what is inside the value, not just the digits.",
       "options": [
         {
-          "text": "STRING",
-          "correct": true
-        },
-        {
           "text": "INTEGER",
           "correct": false
         },
@@ -71,6 +67,10 @@
         {
           "text": "CHAR",
           "correct": false
+        },
+        {
+          "text": "STRING",
+          "correct": true
         }
       ],
       "explain": "It is several characters in double quotes, including a colon, so it is a STRING. It isn't a number you calculate with, and a [[char|CHAR]] holds one character only. Revise it in {{lesson:8.1.1}}.",
@@ -193,12 +193,12 @@
           "hint": "Work out what each side of `=` holds when the user types oslo, then when they type Oslo.",
           "options": [
             {
-              "text": "UCASE(Answer) = \"OSLO\"",
-              "correct": true
-            },
-            {
               "text": "UCASE(Answer) = \"Oslo\"",
               "correct": false
+            },
+            {
+              "text": "UCASE(Answer) = \"OSLO\"",
+              "correct": true
             },
             {
               "text": "Answer = UCASE(\"oslo\")",
@@ -505,10 +505,6 @@
           "hint": "Trace the loop for \"level\", writing down which two positions are compared on each pass.",
           "options": [
             {
-              "text": "line 11: Size - Index should be Size - Index + 1",
-              "correct": true
-            },
-            {
               "text": "line 10: Size DIV 2 should be Size MOD 2",
               "correct": false
             },
@@ -519,6 +515,10 @@
             {
               "text": "line 9: Same ← TRUE should be Same ← FALSE",
               "correct": false
+            },
+            {
+              "text": "line 11: Size - Index should be Size - Index + 1",
+              "correct": true
             }
           ],
           "explain": "When `Index` is 1, `Size - Index` is 4, one before the last character, so \"level\" compares l with e and fails. Adding 1 compares position 1 with position 5. MOD gives the remainder, 1, so the loop would make only one pass. Changing `<>` to `=` happens to pass \"level\", but it sets `Same` to FALSE only when a pair matches, so \"lever\" would also be called a palindrome.",
@@ -541,16 +541,16 @@
           "hint": "Go through the lines in order, writing down what `Word` holds after each assignment.",
           "options": [
             {
-              "text": "Enter a word noon is a palindrome",
-              "correct": true
-            },
-            {
               "text": "Enter a word Noon is a palindrome",
               "correct": false
             },
             {
               "text": "Enter a word Noon is not a palindrome",
               "correct": false
+            },
+            {
+              "text": "Enter a word noon is a palindrome",
+              "correct": true
             },
             {
               "text": "Enter a word noon is not a palindrome",
