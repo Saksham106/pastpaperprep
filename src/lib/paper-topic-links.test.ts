@@ -11,6 +11,7 @@ import { paperTierRoute, paperTopicHref, type PaperQuestion } from './paper-ques
 import { filterQuestions } from './question-filter';
 import { loadBankQuestions } from './question-fixtures';
 import type { BankSlug } from './catalog';
+import type { UnifiedQuestion } from './questions';
 import type { WholePaperManifest } from './whole-paper-types';
 import { withReviewedTopics } from './whole-paper-archive';
 
@@ -77,8 +78,14 @@ describe('report links never strand a guest', () => {
   const indexFile = (bank: BankSlug) => (PUBLIC_BANK_INDEX_FILES as Partial<Record<BankSlug, string>>)[bank];
   const present = (bank: BankSlug) => { const file = indexFile(bank); return Boolean(file && existsSync(`public/bank-index/${file}`)); };
   /** What a signed-out student sees from a link: the explorer's parsing (guests default to free-only), route and filter. */
+  // Parsed once per bank: the sweeps below check hundreds of links each.
+  const banks = new Map<BankSlug, UnifiedQuestion[]>();
+  const bankQuestions = (bank: BankSlug) => {
+    if (!banks.has(bank)) banks.set(bank, (JSON.parse(readFileSync(`public/bank-index/${indexFile(bank)}`, 'utf8')).questions as PublicQuestionMetadata[]).map(q => publicMetadataToQuestion(q, bank)));
+    return banks.get(bank)!;
+  };
   function guestListed(bank: BankSlug, href: string) {
-    const all = (JSON.parse(readFileSync(`public/bank-index/${indexFile(bank)}`, 'utf8')).questions as PublicQuestionMetadata[]).map(q => publicMetadataToQuestion(q, bank));
+    const all = bankQuestions(bank);
     const url = new URL(href, 'https://pastpaperprep.com');
     const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank, defaultFreeOnly: true });
     const routed = all.filter(q => matchesCourseRoute(q.syllabusRoute, state.courseRoute));
