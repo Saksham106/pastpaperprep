@@ -1,0 +1,703 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.4.1",
+  "slug": "water-pollution-water-quality-bod-and-eutrophication",
+  "title": "Water pollution, water quality, BOD and eutrophication",
+  "level": "SL",
+  "topic": 4,
+  "summary": "Water is polluted by sewage, farm and urban run-off, industry, solid waste and oil, and floating plastic gathers in ocean gyres. You judge the damage by measuring [[water-quality|water quality]], including BOD, an indirect measure of organic matter. Extra nitrates and phosphates can trigger [[eutrophication|eutrophication]], a chain from [[algal-bloom|algal bloom]] to oxygen loss that feeds itself, which is managed at three levels.",
+  "goals": [
+    {
+      "text": "Name the six main sources of water [[pollution|pollution]] and give a detailed account of one named case.",
+      "bullets": [
+        "4.4.1"
+      ]
+    },
+    {
+      "text": "Explain how ocean plastic gathers in gyres and how [[microplastics|microplastics]] carry toxins into food chains.",
+      "bullets": [
+        "4.4.2"
+      ]
+    },
+    {
+      "text": "Choose methods to measure water quality, and calculate and interpret BOD.",
+      "bullets": [
+        "4.4.3",
+        "4.4.4"
+      ]
+    },
+    {
+      "text": "Explain when nutrients cause an algal bloom, the sequence and positive feedback that follow, and the services lost.",
+      "bullets": [
+        "4.4.5",
+        "4.4.6",
+        "4.4.7"
+      ]
+    },
+    {
+      "text": "Evaluate managing eutrophication by changing activities, controlling release, and cleaning up.",
+      "bullets": [
+        "4.4.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.2",
+    "2.2.2",
+    "4.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "eutrophication sequence and positive feedback",
+    "how to calculate BOD",
+    "oxygen sag curve below a sewage outfall",
+    "sources of water pollution",
+    "great pacific garbage patch microplastics",
+    "three levels of pollution management"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shrub-water",
+      "prompt": "Seedlings of an invented desert shrub grow in pots in a sunny glasshouse. Pots given extra water grow fast; pots given fertilizer but no extra water barely grow. Which factor limits their growth?",
+      "hint": "Ask which change made the growth rate rise.",
+      "options": [
+        {
+          "text": "soil nutrients",
+          "correct": false
+        },
+        {
+          "text": "light",
+          "correct": false
+        },
+        {
+          "text": "water",
+          "correct": true
+        },
+        {
+          "text": "temperature",
+          "correct": false
+        }
+      ],
+      "explain": "Only extra water sped up growth, so water was in shortest supply. Adding fertilizer did nothing because nutrients were not the factor holding growth back. Revise it in {{lesson:2.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "water"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-osprey-pesticide",
+      "prompt": "A pesticide that is not broken down is measured in an invented estuary (ppm): water 0.0001, shrimp 0.04, flounder 0.9, osprey 12. What is the rise in concentration from shrimp to flounder to osprey called?",
+      "hint": "Ask whether the rise is inside one organism over time or from one feeding level to the next.",
+      "options": [
+        {
+          "text": "bioaccumulation",
+          "correct": false
+        },
+        {
+          "text": "decomposition",
+          "correct": false
+        },
+        {
+          "text": "biomagnification",
+          "correct": true
+        },
+        {
+          "text": "biodegradation",
+          "correct": false
+        }
+      ],
+      "explain": "The concentration rises at each higher trophic level along the chain: biomagnification. Bioaccumulation is the build-up inside one organism over its lifetime. Revise it in {{lesson:2.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "biomagnification"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "sources",
+      "heading": "Where water pollution comes from",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Follow a river through a city to the sea. On the way it can pick up waste from farms, streets, factories, homes, rubbish tips and ships."
+        },
+        {
+          "type": "definition",
+          "term": "pollution",
+          "statement": "The addition of a substance or form of energy (such as heat) to the environment by human activity, at a rate faster than the environment can break it down, disperse it or make it harmless, so that it harms organisms or [[ecosystem|ecosystems]].",
+          "plain": "Harmful stuff added faster than nature can deal with it."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lll} \\text{Source} & \\text{Adds} & \\text{Main impact} \\\\ \\hline \\text{Sewage} & \\text{organic matter, nitrates, phosphates, pathogens} & \\text{oxygen loss, disease} \\\\ \\text{Agricultural run-off} & \\text{fertilizer, manure, pesticides, soil} & \\text{eutrophication, poisoning, turbid water} \\\\ \\text{Industrial effluent} & \\text{heavy metals, toxic chemicals, hot water} & \\text{poisoning, less oxygen in warm water} \\\\ \\text{Urban run-off} & \\text{oil, metals from roads, litter, salt} & \\text{toxic to animals, litter} \\\\ \\text{Solid waste disposal} & \\text{plastics, leachate from landfill} & \\text{entanglement, ingestion, toxins} \\\\ \\text{Oil spills} & \\text{crude oil from tankers, rigs, pipelines} & \\text{coats feathers and fur, smothers shores} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "A single outfall pipe is a point source: easy to trace, measure and regulate. Run-off from thousands of fields or streets is non-point (diffuse): spread out, so much harder to control."
+        },
+        {
+          "type": "text",
+          "text": "Exams ask for one named case in detail: place, source, impacts and management. The tidal River Thames in London is a clear one."
+        },
+        {
+          "type": "example",
+          "id": "ex-thames-account",
+          "question": "For a named example of water pollution, outline its location and source, two impacts on the environment and one management strategy. [4]",
+          "steps": [
+            "Choose a case you can pin down with a place, a source and a date.",
+            "Give one sentence per marking point: location and source, first impact, second impact, strategy."
+          ],
+          "answer": "The tidal River Thames in London was polluted mainly by sewage from the growing city, including untreated sewage that overflows from its sewers in heavy rain. Decomposers breaking down the organic matter used up the dissolved oxygen, so in 1957 scientists declared long stretches biologically dead. Fish disappeared, and anaerobic decomposition made the river smell of hydrogen sulfide. Upgraded sewage works brought fish back, and the 25 km Thames Tideway Tunnel, begun in 2016, has captured storm overflows for treatment since 2024.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Thames, London: sewage and storm overflows; low dissolved oxygen, biologically dead 1957; fish lost and hydrogen sulfide smell; upgraded sewage works and Tideway Tunnel",
+            "requires": [
+              "Thames",
+              "sewage",
+              "dissolved oxygen",
+              "biologically dead",
+              [
+                "fish disappeared",
+                "fish returned"
+              ],
+              "Tideway Tunnel"
+            ],
+            "forbids": [
+              "sewage adds oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-storm-stream",
+          "prompt": "A stream draining an invented town centre is sampled on a dry day and just after a storm. $\\begin{array}{lcc} & \\text{Dry day} & \\text{After storm} \\\\ \\hline \\text{Oil (mg dm}^{-3}\\text{)} & 0.02 & 1.80 \\\\ \\text{Zinc (mg dm}^{-3}\\text{)} & 0.01 & 0.35 \\\\ \\text{Nitrate (mg dm}^{-3}\\text{)} & 1.1 & 1.3 \\\\ \\text{Faecal bacteria (per 100 cm}^{3}\\text{)} & 40 & 55 \\end{array}$ Which source most likely caused the change?",
+          "hint": "Look at which readings rose sharply, and when.",
+          "options": [
+            {
+              "text": "untreated sewage",
+              "correct": false
+            },
+            {
+              "text": "agricultural run-off",
+              "correct": false
+            },
+            {
+              "text": "urban run-off",
+              "correct": true
+            },
+            {
+              "text": "industrial effluent",
+              "correct": false
+            }
+          ],
+          "explain": "Oil rose 90-fold and zinc 35-fold, washed off roads and roofs by the storm. Sewage would raise faecal bacteria and nitrate sharply, but they barely changed. A factory pipe flows in dry weather too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "urban run-off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "plastics",
+      "heading": "Plastic in the oceans",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Plastic lasts for centuries. Litter, lost fishing gear and river-borne waste reach the sea, where plastic does not biodegrade: it only breaks into smaller pieces."
+        },
+        {
+          "type": "text",
+          "text": "Harm to wildlife. Turtles, seals and seabirds get tangled in nets and rings and drown or starve. Animals mistake plastic for food, so their stomachs fill with material they cannot digest. Floating debris also carries invasive species to new coasts."
+        },
+        {
+          "type": "text",
+          "text": "Gyres gather it. A gyre is a huge system of rotating ocean currents. The currents draw floating debris towards the gyre's centre and hold it there, forming a garbage patch. The best known, the Great Pacific Garbage Patch, lies in the North Pacific between Hawaii and California."
+        },
+        {
+          "type": "text",
+          "text": "A garbage patch is not a floating island. Most of its pieces, by count, are [[microplastics|microplastics]]: particles under 5 mm, from broken-down litter, clothing fibres and microbeads."
+        },
+        {
+          "type": "text",
+          "text": "Microplastics carry toxins. [[persistent-pollutant|Persistent pollutants]] such as PCBs stick to their surfaces, so the particles collect toxins from the water and carry them across oceans. Zooplankton and filter feeders eat them; the toxins undergo [[bioaccumulation|bioaccumulation]] in each animal and [[biomagnification|biomagnification]] up the food chain to fish, seabirds and people."
+        },
+        {
+          "type": "text",
+          "text": "Management works at both ends. Remove plastic from the supply chain: the USA's Microbead-Free Waters Act of 2015 banned rinse-off cosmetics containing plastic microbeads, and bag charges cut litter. Clear up existing plastic with river barriers, beach cleans and nets pulled from reefs. Microplastics are too small and scattered to collect, so stopping new plastic matters most."
+        },
+        {
+          "type": "check",
+          "id": "check-gyre-survey",
+          "prompt": "An invented survey counts floating plastic pieces across one ocean. $\\begin{array}{lc} \\text{Site} & \\text{Pieces per km}^{2} \\\\ \\hline \\text{W: near a port city} & 38\\,000 \\\\ \\text{X: gyre edge, 500 km offshore} & 9\\,000 \\\\ \\text{Y: gyre centre, 2000 km from land} & 190\\,000 \\\\ \\text{Z: current flowing out of the gyre} & 4\\,000 \\end{array}$ Which best explains why site Y has the most plastic?",
+          "hint": "Think about what moves objects across an ocean's surface.",
+          "options": [
+            {
+              "text": "ships dump most of their rubbish far out at sea",
+              "correct": false
+            },
+            {
+              "text": "plastic breaks down fastest close to the coast",
+              "correct": false
+            },
+            {
+              "text": "rotating currents carry floating plastic inwards and trap it",
+              "correct": true
+            },
+            {
+              "text": "plastic sinks in the shallow water near land",
+              "correct": false
+            }
+          ],
+          "explain": "Site Y has five times the count at the port ($190\\,000 \\div 38\\,000 = 5$), though it is furthest from where plastic enters. The gyre's currents converge on its centre and hold debris there. Ship dumping would not explain the low count at X.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rotating currents carry floating plastic inwards and trap it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "heading": "Measuring water quality and BOD",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Is a river safe to drink from, or to keep trout in? Both questions need numbers."
+        },
+        {
+          "type": "definition",
+          "term": "water quality",
+          "statement": "The chemical, physical and biological characteristics of water, judged against what it is used for (drinking, swimming, wildlife). It varies from place to place and over time.",
+          "plain": "How clean and healthy the water is, measured."
+        },
+        {
+          "type": "text",
+          "text": "Each [[abiotic-factor|abiotic factor]] has a standard method. The last column shows the change pollution usually causes."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lll} \\text{Factor} & \\text{Method} & \\text{Polluted water} \\\\ \\hline \\text{Dissolved oxygen} & \\text{oxygen probe or Winkler titration} & \\text{lower} \\\\ \\text{pH} & \\text{pH probe or indicator strips} & \\text{higher or lower} \\\\ \\text{Temperature} & \\text{thermometer or probe} & \\text{higher below hot effluent} \\\\ \\text{Turbidity} & \\text{Secchi disc: depth where it vanishes} & \\text{disc vanishes nearer the surface} \\\\ \\text{Nitrate, phosphate} & \\text{test kit (colour change) or probe} & \\text{higher} \\\\ \\text{Total suspended solids} & \\text{filter a set volume, dry, weigh} & \\text{higher} \\\\ \\text{Metals} & \\text{laboratory analysis} & \\text{higher} \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "water quality index (WQI)",
+          "statement": "A single score made from a weighted average of several water quality test results, such as dissolved oxygen, pH, nitrate and turbidity, showing how contaminated a sample is. Many WQIs run from 0 to 100, with higher meaning cleaner.",
+          "plain": "Many test results rolled into one number."
+        },
+        {
+          "type": "text",
+          "text": "One number makes it easy to compare sites and to report to the public. Monitoring informs management: samples above and below an outfall show who is polluting, and repeated samples show whether a new rule is working."
+        },
+        {
+          "type": "definition",
+          "term": "biochemical oxygen demand (BOD)",
+          "statement": "The amount of dissolved oxygen that microorganisms use to decompose the organic matter in a water sample, usually in milligrams of oxygen per litre (mg dm⁻³) over five days in the dark at 20 °C. It indirectly measures how much organic matter, such as sewage, the water holds.",
+          "plain": "How much oxygen the microbes in a sample will use up."
+        },
+        {
+          "type": "text",
+          "text": "To measure it, fill two dark bottles from the same sample. Measure the dissolved oxygen in one now. Keep the other sealed in the dark at 20 °C for five days, then measure it. The dark stops photosynthesis adding oxygen."
+        },
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": false,
+          "tex": "\\text{BOD} = \\text{DO at start} - \\text{DO after 5 days in the dark at } 20^{\\circ}\\text{C} \\quad (\\text{both in mg dm}^{-3})"
+        },
+        {
+          "type": "text",
+          "text": "High BOD means a lot of organic matter, so decomposers will strip oxygen from the river. Clean upland water has a low BOD; raw sewage has a far higher one."
+        },
+        {
+          "type": "example",
+          "id": "ex-bod-dairy",
+          "question": "Samples are taken above and below an invented cheese factory's outfall. Dissolved oxygen, in mg dm⁻³: $\\begin{array}{lcc} & \\text{At start} & \\text{After 5 days} \\\\ \\hline \\text{Site A (above)} & 9.6 & 8.4 \\\\ \\text{Site B (below)} & 8.1 & 1.9 \\end{array}$ Calculate the percentage increase in BOD from site A to site B, to the nearest whole number.",
+          "steps": [
+            "BOD at each site is the oxygen used: A: $9.6 - 8.4 = 1.2\\text{ mg dm}^{-3}$; B: $8.1 - 1.9 = 6.2\\text{ mg dm}^{-3}$.",
+            "Percentage change = (new − old) ÷ old × 100, with site A as the old value: $\\dfrac{6.2 - 1.2}{1.2} \\times 100 = 416.66\\ldots$",
+            "So the BOD below the outfall is about five times that above it: the factory adds organic matter. Comparing the raw end readings instead ($1.9$ against $8.4$) gives $-77\\%$, which is not BOD at all."
+          ],
+          "answer": "$\\text{percentage increase} \\approx 417\\%$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "((8.1-1.9)-(9.6-8.4))/(9.6-8.4)*100",
+            "dp": 0
+          },
+          "check": {
+            "type": "check",
+            "id": "check-bod-start",
+            "prompt": "At a third site the BOD is $2.9\\text{ mg dm}^{-3}$, and the bottle held $4.6\\text{ mg dm}^{-3}$ of oxygen after five days. What was the dissolved oxygen at the start, in mg dm⁻³, to 1 decimal place?",
+            "hint": "Write the BOD equation, then rearrange it for the start value.",
+            "answer": {
+              "value": 7.5,
+              "tolerance": 0
+            },
+            "explain": "Start = end + oxygen used $= 4.6 + 2.9 = 7.5\\text{ mg dm}^{-3}$. Subtracting instead gives $4.6 - 2.9 = 1.7$, less than the oxygen left at the end, which is impossible.",
+            "verify": {
+              "kind": "numeric",
+              "truth": "4.6+2.9",
+              "dp": 1
+            }
+          }
+        },
+        {
+          "type": "figure",
+          "id": "4-4-1-oxygen-sag",
+          "alt": "Line graph of dissolved oxygen and BOD along an invented river, with distance downstream of a sewage outfall on the x-axis from minus 2 to 20 km and concentration in mg per cubic decimetre on the y-axis from 0 to 16. A dashed vertical line at 0 km marks the sewage outfall. Dissolved oxygen, the solid line, is 9.0 at minus 2 km and 8.9 at 0 km, falls to 7.6 at 1 km, 4.2 at 3 km and a minimum of 2.6 at 6 km, then rises to 3.4 at 9 km, 5.4 at 12 km, 7.4 at 16 km and 8.3 at 20 km. BOD, the dashed line, is 1.4 at minus 2 km and 1.5 at 0 km, jumps to a peak of 14.0 at 1 km, then falls to 10.5 at 3 km, 7.0 at 6 km, 4.6 at 9 km, 3.1 at 12 km, 2.1 at 16 km and 1.7 at 20 km.",
+          "caption": "Figure 1. Invented data from a river below a sewage outfall: dissolved oxygen (solid) and BOD (dashed)."
+        },
+        {
+          "type": "example",
+          "id": "ex-oxygen-sag",
+          "question": "Using Figure 1, describe and explain the changes in dissolved oxygen downstream of the outfall. [4]",
+          "steps": [
+            "Describe with values and units: start, lowest point and where, end.",
+            "Explain the fall with BOD, then explain the recovery."
+          ],
+          "answer": "Dissolved oxygen falls from 8.9 mg dm⁻³ at the outfall to a minimum of 2.6 mg dm⁻³ at 6 km, then recovers to 8.3 mg dm⁻³ at 20 km. The sewage adds organic matter, so BOD jumps to 14.0 mg dm⁻³ at 1 km. Aerobic decomposers use oxygen in respiration as they break it down, and the water flows on while they work, so the oxygen minimum lies downstream of the BOD peak. As the organic matter is used up BOD falls, and oxygen dissolving from the air restores the level.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "DO 8.9 at outfall to minimum 2.6 at 6 km, recovers to 8.3 at 20 km; sewage organic matter raises BOD; decomposers respire using oxygen; recovery as BOD falls and oxygen dissolves from air",
+            "requires": [
+              "8.9",
+              "2.6",
+              "6 km",
+              "8.3",
+              "organic matter",
+              "decomposers",
+              "respiration",
+              [
+                "dissolving from the air",
+                "photosynthesis"
+              ]
+            ],
+            "forbids": [
+              "sewage adds oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-wqi-hidden",
+          "prompt": "An invented agency scores its rivers on a WQI from 0 to 100 (100 is best). $\\begin{array}{lcc} & \\text{River R} & \\text{River S} \\\\ \\hline \\text{WQI} & 74 & 71 \\\\ \\text{Nitrate (mg dm}^{-3}\\text{)} & 0.8 & 14.5 \\\\ \\text{Dissolved oxygen (mg dm}^{-3}\\text{)} & 8.9 & 9.4 \\end{array}$ The agency's safe limit for nitrate is $10\\text{ mg dm}^{-3}$. Which limitation of a WQI does River S show?",
+          "hint": "Compare what the score says about River S with each value behind it.",
+          "options": [
+            {
+              "text": "a score needs many separate tests to calculate",
+              "correct": false
+            },
+            {
+              "text": "a single score hides one dangerous result",
+              "correct": true
+            },
+            {
+              "text": "scores cannot be used to compare two rivers",
+              "correct": false
+            },
+            {
+              "text": "the index only measures living organisms",
+              "correct": false
+            }
+          ],
+          "explain": "River S scores almost as well as R, yet its nitrate is above the safe limit: good readings elsewhere average the bad one away. Needing many tests is true of a WQI, but these data don't show it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a single score hides one dangerous result"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "HL adds the pollutants in more detail, harmful algal blooms, dead zones, the stages of sewage treatment, biotic indices and how a WQI is calculated.",
+          "lesson": "4.4.2"
+        }
+      ]
+    },
+    {
+      "id": "eutrophication",
+      "heading": "Eutrophication: causes, sequence and services",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In late summer a clear farm lake can turn pea-green within a week, then smell of rotten eggs as dead fish wash up. The cause usually lies upstream."
+        },
+        {
+          "type": "definition",
+          "term": "eutrophication",
+          "statement": "The enrichment of a lake, estuary or coastal water with mineral nutrients, especially nitrates and phosphates, causing excessive growth of [[phytoplankton|phytoplankton]]. It happens only if one of those nutrients was limiting their growth; their death and decomposition can then use up the dissolved oxygen and kill aquatic life.",
+          "plain": "Too many nutrients make algae boom, and then the water runs out of oxygen."
+        },
+        {
+          "type": "definition",
+          "term": "algal bloom",
+          "statement": "A rapid increase in the population of phytoplankton (algae and cyanobacteria) in a water body, often colouring the water. It often happens when a nutrient that was limiting their growth, such as phosphate or nitrate, becomes plentiful.",
+          "plain": "A sudden explosion of algae."
+        },
+        {
+          "type": "text",
+          "text": "Nitrate ($\\ce{NO3-}$) and phosphate ($\\ce{PO4^3-}$) come from fertilizer and manure washed off fields, from sewage, and from detergents containing phosphate. A bloom follows only if that nutrient was the [[limiting-factor|limiting factor]]: adding nitrate to water short of phosphate changes little."
+        },
+        {
+          "type": "text",
+          "text": "The sequence, step by step: 1. Nutrients rise, so [[phytoplankton|phytoplankton]] grow fast: an algal bloom. 2. The bloom makes the water turbid and shades the bottom, so rooted [[macrophyte|macrophytes]] die. 3. Phytoplankton live only days, so huge numbers die. 4. Aerobic [[decomposer|decomposers]] break down the dead matter and use dissolved oxygen in respiration. 5. Oxygen falls to hypoxic (low) or anoxic (none) levels, so fish and invertebrates that need oxygen die."
+        },
+        {
+          "type": "text",
+          "text": "Each death feeds the next. Decomposing dead organisms releases more nutrients and uses more oxygen, so more organisms die: two [[positive-feedback|positive feedback]] loops that amplify the change. Without oxygen, anaerobic bacteria release hydrogen sulfide ($\\ce{H2S}$), the rotten-egg smell."
+        },
+        {
+          "type": "figure",
+          "id": "4-4-1-eutrophication-loops",
+          "alt": "Systems model of eutrophication drawn as two positive feedback loops sharing two boxes. Loop 1 runs round the top: nutrients, plus sign, to phytoplankton growth; phytoplankton growth, plus sign, to dead organisms; dead organisms, plus sign, to decomposition; decomposition, plus sign, back to nutrients, labelled nutrients released. Loop 2 runs below: dead organisms, plus sign, to decomposition; decomposition, minus sign, to dissolved oxygen, labelled decomposers respire; dissolved oxygen, minus sign, back to dead organisms, labelled fish suffocate. A marker in the middle of each loop reads positive feedback.",
+          "caption": "Figure 2. A systems model of eutrophication. A + link means both change in the same direction; a − link means opposite directions. Each loop has an even number of − links, so both are positive feedback."
+        },
+        {
+          "type": "text",
+          "text": "Eutrophication costs people [[ecosystem-services|ecosystem services]]. Fisheries lose catches in fish kills. Recreation suffers when swimming and boating are banned. Aesthetics: green scum and smells drive visitors away. Health: some blooms make toxins that can poison drinking water, swimmers and shellfish eaters."
+        },
+        {
+          "type": "example",
+          "id": "ex-pig-farm-lake",
+          "question": "Each spring, manure-rich run-off from an invented pig farm drains into a lake. Explain the changes that can follow in the lake ecosystem, including any feedback. [7]",
+          "steps": [
+            "Plan seven linked points: input, bloom, light, death, decomposition and oxygen, animal deaths, feedback.",
+            "Write one developed point per sentence, each with its cause."
+          ],
+          "answer": "The run-off adds nitrates and phosphates to the lake, and the manure itself adds organic matter. If phytoplankton growth had been limited by these nutrients, the phytoplankton multiply rapidly into an algal bloom. The bloom makes the water turbid, so less light reaches submerged macrophytes, which die. The short-lived phytoplankton also die in large numbers, adding much dead organic matter. Aerobic decomposers break this matter down and use dissolved oxygen in respiration, so the water becomes hypoxic or anoxic. Fish and invertebrates that need oxygen die, and anaerobic decomposition releases hydrogen sulfide. Their bodies are decomposed in turn, releasing more nutrients and using more oxygen: positive feedback that amplifies the change.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "nutrients (nitrate, phosphate) added; bloom if they were limiting; turbidity kills macrophytes; algae die; decomposers respire, deplete dissolved oxygen; fish die; decomposition releases nutrients and uses oxygen: positive feedback",
+            "requires": [
+              "nitrates and phosphates",
+              "limited",
+              "algal bloom",
+              "light",
+              "decomposers",
+              "dissolved oxygen",
+              "die",
+              "positive feedback"
+            ],
+            "forbids": [
+              "negative feedback",
+              "algae use up all the oxygen"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-ponds",
+          "prompt": "Two invented ponds both receive washing water rich in phosphate-based detergent. Concentrations in mg dm⁻³: $\\begin{array}{lcc} & \\text{Pond J} & \\text{Pond K} \\\\ \\hline \\text{Nitrate} & 2.4 & 0.03 \\\\ \\text{Phosphate before} & 0.004 & 0.004 \\\\ \\text{Phosphate after 6 weeks} & 0.09 & 0.09 \\\\ \\text{Algal bloom?} & \\text{yes} & \\text{no} \\end{array}$ Which best explains why pond K had no bloom?",
+          "hint": "Check which nutrients each pond had plenty of after the washing water arrived.",
+          "options": [
+            {
+              "text": "nitrate was too scarce for the algae in pond K",
+              "correct": true
+            },
+            {
+              "text": "the phosphate never reached the algae in pond K",
+              "correct": false
+            },
+            {
+              "text": "the algae in pond K had used up the phosphate",
+              "correct": false
+            },
+            {
+              "text": "decomposers in pond K used up the oxygen",
+              "correct": false
+            }
+          ],
+          "explain": "Phosphate rose equally in both ponds, so it was no longer short in either. Pond K has 80 times less nitrate ($2.4 \\div 0.03 = 80$), so nitrate became the limiting factor. Oxygen loss follows a bloom; it does not prevent one.",
+          "verify": {
+            "kind": "choice",
+            "truth": "nitrate was too scarce for the algae in pond K"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-beach-closures",
+          "prompt": "An invented holiday lake is sampled in July of two years. $\\begin{array}{lcc} & 2022 & 2025 \\\\ \\hline \\text{Bottom-water dissolved oxygen (mg dm}^{-3}\\text{)} & 7.8 & 0.9 \\\\ \\text{Algal toxin in surface water } (\\mu\\text{g dm}^{-3}) & 0.3 & 14.2 \\\\ \\text{Fish caught per angler per day} & 3.6 & 1.1 \\\\ \\text{Days the beach was closed} & 0 & 41 \\end{array}$ Which best explains the 41 days of beach closures?",
+          "hint": "Match each row that changed to who or what it harms.",
+          "options": [
+            {
+              "text": "the low oxygen made the water unsafe for swimmers",
+              "correct": false
+            },
+            {
+              "text": "nitrates and phosphates at these levels poison swimmers",
+              "correct": false
+            },
+            {
+              "text": "toxins from the bloom made the water unsafe for swimmers",
+              "correct": true
+            },
+            {
+              "text": "far fewer fish could be caught by visitors",
+              "correct": false
+            }
+          ],
+          "explain": "Toxin rose about 47-fold ($14.2 \\div 0.3 \\approx 47$); toxins from some blooms harm people who swallow or touch the water, so health and recreation are both lost. Low oxygen kills fish, but swimmers breathe air, so it closes no beach. The fall in catch is a lost fishery, true but not the reason for closures.",
+          "verify": {
+            "kind": "choice",
+            "truth": "toxins from the bloom made the water unsafe for swimmers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: managing eutrophication at three levels",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "three levels of pollution management",
+          "statement": "Pollution management strategies grouped by where they act: altering the human activity that produces the pollutant, controlling the release of the pollutant into the environment, and removing the pollutant and restoring the damaged ecosystem. The first tackles the cause; the last treats the effects.",
+          "plain": "Stop making it, stop it escaping, or clean it up."
+        },
+        {
+          "type": "text",
+          "text": "Level 1, alter the activity: phosphate-free detergents, fertilizer applied in smaller, well-timed doses, fewer livestock per hectare. It removes the cause, but farmers bear costs, and diffuse sources are hard to police."
+        },
+        {
+          "type": "text",
+          "text": "Level 2, control release: wastewater treatment that removes nitrates and phosphates, buffer strips of plants beside streams, wetlands that trap run-off. It works well on point sources like sewage works, but plants cost a lot to build and run."
+        },
+        {
+          "type": "text",
+          "text": "Level 3, clean up and restore: dredge nutrient-rich mud from the lake bed, pump air into the water, reintroduce plants and fish. Results are quick and visible, but costly, and the lake turns green again if inputs continue."
+        },
+        {
+          "type": "text",
+          "text": "The same levels fit other pollution. For plastics, a microbead ban is level 1, a litter barrier across a river level 2, and a beach clean level 3."
+        },
+        {
+          "type": "text",
+          "text": "The best mix depends on whether the source is point or diffuse, who pays and who benefits, the time frame, and enforcement. An [[ecocentric|ecocentric]] view favours level 1: farm and consume differently. A [[technocentric|technocentric]] view trusts better treatment plants and restoration. An [[anthropocentric|anthropocentric]] view seeks regulations, taxes and deals between farmers, towns and water users."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-nutrients-always",
+          "question": "To what extent do nutrient inputs from human activity always cause eutrophication? [9]",
+          "steps": [
+            "Plan. Definitions: eutrophication, limiting nutrient. Claim: phosphorus from sewage and detergents made Lake Erie eutrophic, and cutting it brought recovery (1960s–1980s). Counterclaim: nutrients trigger a bloom only if they were limiting (Lake 226, 1973). Judgement: usually in still, sunlit water, because it depends on which nutrient limits growth.",
+            "Claim (with example). Extra nitrates and phosphates very often trigger eutrophication. In the 1960s Lake Erie, the shallowest and warmest of the Great Lakes, received large loads of phosphorus from sewage and detergents. Algal blooms spread, its bottom waters lost oxygen and it was called a dead lake. After Canada and the USA signed the Great Lakes Water Quality Agreement in 1972, phosphorus loads fell to under half by the mid-1980s and many problems eased.",
+            "Counterclaim (with example). Nutrients cause a bloom only if they were limiting growth. In 1973 scientists split Lake 226, in Canada's Experimental Lakes Area, with a plastic curtain. Both halves received carbon and nitrogen, but only one also received phosphorus, and only that half developed an algal bloom. Nitrogen alone changed little. Shaded, cold or fast-flushed water can also receive nutrients without a bloom."
+          ],
+          "answer": "Conclusion (judgement). To a large extent in still, sunlit lakes and coastal waters, because run-off and sewage usually add the nutrient that limits growth, as at Lake Erie. It is not always true: whether a bloom follows depends on which nutrient limits growth, as Lake 226 showed, and on light, temperature and flushing. So managers should cut the limiting nutrient first.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent in still, sunlit waters (Lake Erie); not always: depends on which nutrient limits growth (Lake 226), light, temperature, flushing",
+            "requires": [
+              "Conclusion",
+              "to a large extent",
+              "not always",
+              "depends on",
+              "limits growth"
+            ],
+            "forbids": [
+              "always cause eutrophication"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and terminology, two dated named examples, balanced claim and counterclaim, and a conclusion stating what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-orsa-detergent",
+          "prompt": "A council claims: \"Banning phosphate detergents will end the algal blooms in the invented Lake Orsa.\" Sources of the lake's phosphorus: $\\begin{array}{lc} \\text{Source} & \\text{Share} \\\\ \\hline \\text{Farm fertilizer and manure} & 64\\% \\\\ \\text{Sewage works effluent (a third of it from detergents)} & 24\\% \\\\ \\text{Urban run-off} & 8\\% \\\\ \\text{Rain and dust} & 4\\% \\end{array}$ Which statement is a counterclaim?",
+          "hint": "For each statement, ask whether it makes the council's plan more or less likely to work.",
+          "options": [
+            {
+              "text": "detergent phosphate feeds the same algae as fertilizer",
+              "correct": false
+            },
+            {
+              "text": "phosphate-free detergents are cheap and widely sold",
+              "correct": false
+            },
+            {
+              "text": "the blooms grew worse as the town's population rose",
+              "correct": false
+            },
+            {
+              "text": "detergents supply about 8% of the phosphorus",
+              "correct": true
+            }
+          ],
+          "explain": "A third of 24% is 8% ($24 \\div 3 = 8$), while farms supply 64%, so a ban leaves over nine-tenths of the phosphorus. The other statements support the plan: detergent phosphate feeds algae, a ban is practical, and a bigger town sends more detergent to the sewage works.",
+          "verify": {
+            "kind": "choice",
+            "truth": "detergents supply about 8% of the phosphorus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tag": "learn",
+          "cheatSheet": true,
+          "tex": "\\text{BOD} = \\text{DO at start} - \\text{DO after 5 days in the dark at } 20^{\\circ}\\text{C} \\quad (\\text{both in mg dm}^{-3})"
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "High BOD means much organic matter (such as sewage) for microorganisms to decompose, so dissolved oxygen will fall."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Eutrophication: nitrates and phosphates added → algal bloom (only if that nutrient was limiting) → light blocked, plants die → algae die → aerobic decomposers respire and use up dissolved oxygen → fish die."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: eutrophication systems model. Label nutrients → phytoplankton growth → dead organisms → decomposition → more nutrients, and decomposition → less dissolved oxygen → more deaths; both loops are positive feedback."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Three levels of pollution management: alter the human activity, control the release, clean up and restore. For eutrophication: phosphate-free detergents; nutrient removal from wastewater; dredging mud and restocking."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Gyres draw floating plastic to their centres. Microplastics (under 5 mm) carry persistent pollutants on their surfaces into food chains, where those pollutants bioaccumulate and biomagnify."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that the algae use up all the oxygen. The crash comes mainly from aerobic decomposers respiring as they break down dead algae and plants; say so to earn the mark.",
+    "Reading a high BOD as clean, oxygen-rich water. A high BOD means plenty of organic matter that microorganisms will decompose, so the river's dissolved oxygen falls.",
+    "Calling the eutrophication loop negative feedback because oxygen falls. Each death leads to more decomposition, less oxygen and more deaths, so the loop amplifies the change: positive feedback.",
+    "Saying microplastics biodegrade in the sea. They only fragment into smaller pieces, which persist and carry toxins further."
+  ],
+  "examTips": [
+    "\"Describe\" a trend in data: quote the start, the highest or lowest value with where it occurs, and the end, each with units. \"Explain\" then needs a cause for each change.",
+    "\"Outline ways water quality could be measured\": pair each factor with its method. The May 2026 Paper 1 mark scheme credited pairs such as turbidity with a Secchi disc and dissolved oxygen with a probe.",
+    "Name the pollutant precisely. The May 2026 Paper 2 HL mark scheme did not credit \"nitrogen\" or \"phosphorus\" on their own; write nitrates, phosphates, fertilizer or sewage."
+  ],
+  "readingMinutes": 28
+}

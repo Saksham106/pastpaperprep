@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { QualificationHub } from "@/components/SearchLanding";
 import { socialPreview } from "@/lib/seo";
-import { IB_BIOLOGY_NOTES_HREF, IB_BUSINESS_MANAGEMENT_NOTES_HREF, IB_CHEMISTRY_NOTES_HREF, IB_COMPUTER_SCIENCE_NOTES_HREF, IB_ECONOMICS_NOTES_HREF, IB_MATHS_AI_NOTES_HREF, IB_PHYSICS_NOTES_HREF, IB_PSYCHOLOGY_NOTES_HREF, NOTES_INDEX_HREF, aaNotesVisible, ibBiologyNotesVisible, ibBusinessManagementNotesVisible, ibChemistryNotesVisible, ibComputerScienceNotesVisible, ibEconomicsNotesVisible, ibMathsAiNotesVisible, ibPhysicsNotesVisible, ibPsychologyNotesVisible } from "@/lib/course-notes/visibility";
+import { IB_BIOLOGY_NOTES_HREF, IB_BUSINESS_MANAGEMENT_NOTES_HREF, IB_CHEMISTRY_NOTES_HREF, IB_COMPUTER_SCIENCE_NOTES_HREF, IB_ECONOMICS_NOTES_HREF, IB_ESS_NOTES_HREF, IB_MATHS_AI_NOTES_HREF, IB_PHYSICS_NOTES_HREF, IB_PSYCHOLOGY_NOTES_HREF, NOTES_INDEX_HREF, aaNotesVisible, ibBiologyNotesVisible, ibBusinessManagementNotesVisible, ibChemistryNotesVisible, ibComputerScienceNotesVisible, ibEconomicsNotesVisible, ibEssNotesVisible, ibMathsAiNotesVisible, ibPhysicsNotesVisible, ibPsychologyNotesVisible } from "@/lib/course-notes/visibility";
 export const metadata: Metadata = {
   title: "IB Past Papers and Question Banks by Topic",
   description:
@@ -22,6 +22,7 @@ export default function IbPage() {
       computerScienceNotesHref={ibComputerScienceNotesVisible() ? IB_COMPUTER_SCIENCE_NOTES_HREF : undefined}
       businessManagementNotesHref={ibBusinessManagementNotesVisible() ? IB_BUSINESS_MANAGEMENT_NOTES_HREF : undefined}
       psychologyNotesHref={ibPsychologyNotesVisible() ? IB_PSYCHOLOGY_NOTES_HREF : undefined}
+      essNotesHref={ibEssNotesVisible() ? IB_ESS_NOTES_HREF : undefined}
       mathsAiNotesHref={ibMathsAiNotesVisible() ? IB_MATHS_AI_NOTES_HREF : undefined}
       intro="Real IB Diploma past-paper questions sorted by topic, with mark schemes, for Maths AA and AI, the sciences, Economics and Computer Science at HL and SL."
     />

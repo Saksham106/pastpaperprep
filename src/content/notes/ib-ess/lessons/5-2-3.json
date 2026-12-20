@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "5.2.3",
+  "slug": "alternative-farming-sustainable-diets-and-food-distribution",
+  "title": "Alternative farming, sustainable diets and food distribution",
+  "level": "AHL",
+  "topic": 5,
+  "summary": "Soil and climate push farmers in one biome towards very different choices. Alternatives such as [[regenerative-agriculture|regenerative agriculture]], [[permaculture|permaculture]] and zero tillage rebuild soils, while high-tech greenhouses and [[vertical-farming|vertical farming]] give huge yields that may depend on fossil fuels. A diet's sustainability depends on how its food is grown, moved and chosen, and food that is badly shared or poor in nutrients causes [[malnutrition|malnutrition]] and famine even when the world grows enough.",
+  "goals": [
+    {
+      "text": "Explain how soil and climate lead to two contrasting farming choices within one biome.",
+      "bullets": [
+        "5.2.13"
+      ]
+    },
+    {
+      "text": "Describe regenerative farming, permaculture, zero tillage and other alternatives, and weigh up the animals they use.",
+      "bullets": [
+        "5.2.14",
+        "5.2.15"
+      ]
+    },
+    {
+      "text": "Evaluate high-tech greenhouses and vertical farms, including how far they rely on fossil fuels.",
+      "bullets": [
+        "5.2.16"
+      ]
+    },
+    {
+      "text": "Judge how supply chains, food miles, meat eating and the planetary health diet change a diet's sustainability, and plan a food survey.",
+      "bullets": [
+        "5.2.17"
+      ]
+    },
+    {
+      "text": "Weigh traditional wild harvests and low-productivity systems against the need to feed everyone.",
+      "bullets": [
+        "5.2.18",
+        "5.2.19"
+      ]
+    },
+    {
+      "text": "Explain how the way food is shared and its quality lead to undernourishment, overnourishment and famine.",
+      "bullets": [
+        "5.2.20"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "2.2.2",
+    "5.1.1",
+    "5.2.1",
+    "5.2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "regenerative agriculture and permaculture",
+    "mob grazing pros and cons",
+    "vertical farming advantages and disadvantages",
+    "food miles and sustainable diets",
+    "planetary health diet EAT-Lancet",
+    "famine causes and malnutrition"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-shed-dairy-classify",
+      "prompt": "An invented farm keeps 300 dairy cows in sheds on 40 hectares, buys in most of their feed and fertilizer for its grass, and sells all the milk to a dairy company. Which description fits it best?",
+      "hint": "Classify it by inputs per hectare, by what it produces, and by why it produces it.",
+      "options": [
+        {
+          "text": "extensive commercial pastoral",
+          "correct": false
+        },
+        {
+          "text": "intensive subsistence pastoral",
+          "correct": false
+        },
+        {
+          "text": "intensive commercial pastoral",
+          "correct": true
+        },
+        {
+          "text": "intensive commercial arable",
+          "correct": false
+        }
+      ],
+      "explain": "Bought feed, fertilizer and 300 cows on 40 hectares are high inputs per hectare, so it is intensive; selling the milk makes it commercial; dairy cows make it pastoral. Buying feed crops does not make it arable: it grows no crops for sale or to eat. Revise it in {{lesson:5.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "intensive commercial pastoral"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-straw-change",
+      "prompt": "Which of these flows on a farm changes the chemical nature of the matter, rather than only moving it?",
+      "hint": "Ask whether the matter ends up as a different substance or just in a different place.",
+      "options": [
+        {
+          "text": "rainwater soaking down into the soil",
+          "correct": false
+        },
+        {
+          "text": "a tractor carrying hay bales to the barn",
+          "correct": false
+        },
+        {
+          "text": "fungi breaking straw down into carbon dioxide",
+          "correct": true
+        },
+        {
+          "text": "wind blowing dry topsoil off a field",
+          "correct": false
+        }
+      ],
+      "explain": "Decomposition turns the straw's organic carbon into carbon dioxide, a new substance, so it is a transformation. Soaking in, carrying hay and wind erosion only move matter: they are transfers. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "fungi breaking straw down into carbon dioxide"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "one-biome-two-choices",
+      "heading": "One biome, two farming choices",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a hot desert. A herder walks goats across stony scrub, while a few kilometres away a farmer grows tomatoes beside a river. Same biome, same sun: different choices, decided by the soil and the water supply. {{lesson:5.2.1}} compared whole biomes; here the contrast sits inside one."
+        },
+        {
+          "type": "text",
+          "text": "Desert soils are aridisols. Sparse plants → little dead matter → little humus. Rain is too light to leach salts and calcium carbonate down, so they collect near the surface. Evaporation far exceeds rainfall, so rain-fed crops fail."
+        },
+        {
+          "type": "text",
+          "text": "Choice 1: extensive ranching. Herds roam wide areas eating scrub people cannot digest. Inputs are low, so is food per hectare, and too many animals overgraze → bare soil → wind erosion and desertification."
+        },
+        {
+          "type": "text",
+          "text": "Choice 2: irrigated crops. Water from a river or aquifer turns the same soil into high-yield fields of dates, vegetables or fodder. Pumping faster than recharge lowers the water table, pumps burn fuel, and evaporation leaves salts behind as [[salinization|salinization]]."
+        },
+        {
+          "type": "text",
+          "text": "Other biomes give other pairs: cereals and ranching on prairie mollisols, soya and cattle on rainforest oxisols, mixed farming on temperate brown earths."
+        },
+        {
+          "type": "example",
+          "id": "ex-desert-choices",
+          "question": "In an invented desert basin with aridisols, herders graze goats and camels on native scrub, while farmers near the river pump groundwater to grow vegetables and dates. $\\begin{array}{lcc} & \\text{Ranching} & \\text{Irrigated crops} \\\\ \\hline \\text{Food energy (MJ per ha per year)} & 60 & 42\\,000 \\\\ \\text{Irrigation water (m}^3\\text{ per ha per year)} & 0 & 12\\,000 \\\\ \\text{Fall in water table (m per year)} & 0 & 1.5 \\end{array}$ Using the data, outline two differences between the two choices and explain how the soil and climate lead to each. [4]",
+          "steps": [
+            "Quote both values for each difference, then link each choice to its soil or climate."
+          ],
+          "answer": "Irrigated crops give 700 times as much food energy per hectare as ranching (42,000 against 60 MJ per ha per year), so ranching needs a far larger area to feed the same people. Ranching suits the aridisol because the rainfall is too low for crops, and roaming animals can eat sparse scrub that people cannot digest. Irrigated crops use 12,000 m³ of water per hectare each year, against none for ranching, and the water table falls 1.5 m a year. Water must be added because evaporation far exceeds rainfall, and pumping faster than the aquifer recharges cannot last.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "irrigated 700x food energy per ha so ranching needs far larger area; ranching suits low rainfall and scrub; irrigation uses 12,000 m3/ha and water table falls 1.5 m/yr; evaporation exceeds rainfall, pumping exceeds recharge",
+            "requires": [
+              "700 times",
+              "far larger area",
+              "rainfall is too low",
+              "water table falls",
+              "evaporation far exceeds rainfall",
+              "recharges"
+            ],
+            "forbids": [
+              "ranching gives more food"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-valley-clay",
+          "prompt": "An invented mixed farm in a temperate forest region has brown earths. The farmer ploughs the well-drained loam on gentle slopes for barley, but keeps the flat valley-floor clay, wet until late spring, under grass for cattle. Which factor best explains this choice?",
+          "hint": "Find the property that differs between the two fields, and ask which use it rules out.",
+          "options": [
+            {
+              "text": "the steepness of the slopes",
+              "correct": false
+            },
+            {
+              "text": "the nutrients held by the clay",
+              "correct": false
+            },
+            {
+              "text": "waterlogging of the clay soil",
+              "correct": true
+            },
+            {
+              "text": "the cold winters of the region",
+              "correct": false
+            }
+          ],
+          "explain": "Wet clay cannot be ploughed or sown in spring, and machinery compacts it; grass tolerates it. The ploughed land is the gentle slope, clay's nutrients would favour crops, and both fields share the same winters.",
+          "verify": {
+            "kind": "choice",
+            "truth": "waterlogging of the clay soil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alternative-farming",
+      "heading": "Alternative farming: rebuilding soils",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Decades of ploughing and synthetic fertilizer have left many fields with thin, compacted soil. Alternative approaches aim to reverse that while still producing food."
+        },
+        {
+          "type": "definition",
+          "term": "regenerative agriculture",
+          "statement": "Farming that aims to rebuild soil organic matter, soil life and biodiversity while producing food, using methods such as [[cover-crops|cover crops]], zero tillage, diverse rotations and planned grazing like mob grazing.",
+          "plain": "Farming that leaves the soil better than it found it."
+        },
+        {
+          "type": "definition",
+          "term": "permaculture",
+          "statement": "A way of designing farms and gardens on the pattern of natural ecosystems: often perennial plants in layers, plants and animals that each do several jobs, and wastes recycled within the system, so it needs few outside inputs.",
+          "plain": "A farm designed to work like a woodland."
+        },
+        {
+          "type": "text",
+          "text": "Zero tillage. Seeds are drilled straight into the last crop's stubble, with no ploughing → soil structure, fungi and organic carbon stay in place → less erosion and run-off. The trap: weeds are often killed with herbicides instead."
+        },
+        {
+          "type": "text",
+          "text": "[[rewilding|Rewilding]] lets parts of a farm return to natural processes. Non-commercial cropping grows food to eat or share, not sell, in allotments and community gardens."
+        },
+        {
+          "type": "text",
+          "text": "They tackle soil restoration, water quality (less soil and nitrate washing into rivers), local economic stability (fewer bought inputs, local sales) and food sustainability."
+        },
+        {
+          "type": "check",
+          "id": "check-stream-below-wheat",
+          "prompt": "An invented wheat farm on a gentle slope changed one practice. Stream samples below its fields: $\\begin{array}{lcc} & \\text{Before} & \\text{3 years after} \\\\ \\hline \\text{Suspended sediment (mg dm}^{-3}) & 85 & 30 \\\\ \\text{Herbicide residue (}\\mu\\text{g dm}^{-3}) & 0.04 & 0.11 \\end{array}$ Which change in practice best explains both results?",
+          "hint": "For each practice, ask what it would do to the sediment and what it would do to the herbicide.",
+          "options": [
+            {
+              "text": "switching to zero tillage",
+              "correct": true
+            },
+            {
+              "text": "ploughing along the contours",
+              "correct": false
+            },
+            {
+              "text": "planting a grass strip beside the stream",
+              "correct": false
+            },
+            {
+              "text": "spreading more synthetic fertilizer",
+              "correct": false
+            }
+          ],
+          "explain": "Only zero tillage fits both rows: unploughed stubble holds the soil, so sediment fell from 85 to 30, but weeds are then sprayed, so herbicide nearly tripled. Contour ploughing explains only the sediment, a grass strip would trap herbicide too, and fertilizer is not herbicide.",
+          "verify": {
+            "kind": "choice",
+            "truth": "switching to zero tillage"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Animals do much of the work. In mob grazing, a large herd grazes one small paddock for a day or two, then moves on, and the paddock rests for weeks. Pigs rooting and chickens scratching clear weeds and turn the soil before planting."
+        },
+        {
+          "type": "figure",
+          "id": "5-2-3-mob-grazing",
+          "alt": "Systems diagram of the matter flows in an invented mob-grazed paddock, inside a dashed system boundary. Four storages: grass (living, green) at the upper left; cattle (living, green) at the upper right; soil minerals (non-living, brown) at the lower left; soil organic matter (non-living, brown) at the lower right. Inputs: carbon dioxide enters the grass through photosynthesis, a transformation drawn dashed. Outputs: methane made by microbes in the rumen leaves the cattle, a transformation; cattle sold leave the paddock, a transfer; carbon dioxide from decomposers' respiration leaves the soil organic matter, a transformation; leaching carries minerals out of the soil, a transfer. Internal flows: grazing moves grass into the cattle, a transfer; trampled grass and dead roots move from the grass to the soil organic matter, a transfer; dung and urine move from the cattle to the soil organic matter, a transfer; decomposition turns soil organic matter into soil minerals, a transformation; uptake by roots moves minerals from the soil into the grass, a transfer. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "Matter flows in an invented mob-grazed paddock. Living storages are green; non-living storages are brown. Solid arrows are transfers; dashed arrows are transformations."
+        },
+        {
+          "type": "check",
+          "id": "check-soil-carbon-store",
+          "prompt": "Look at the figure. The farmer claims that mob grazing is making the paddock's soil organic matter a growing carbon store. Which must be true of the flows for the claim to hold?",
+          "hint": "Find the flows into and out of the soil organic matter store.",
+          "options": [
+            {
+              "text": "photosynthesis takes in more carbon than grazing removes",
+              "correct": false
+            },
+            {
+              "text": "carbon added in litter and dung exceeds carbon lost to decomposition",
+              "correct": true
+            },
+            {
+              "text": "uptake by roots exceeds the minerals lost by leaching",
+              "correct": false
+            },
+            {
+              "text": "the cattle sold carry away more carbon than the methane",
+              "correct": false
+            }
+          ],
+          "explain": "A store grows only when inputs exceed outputs. Soil organic matter gains trampled grass, roots and dung, and loses matter to decomposition and respiration. Photosynthesis against grazing concerns the grass store, not the soil's.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carbon added in litter and dung exceeds carbon lost to decomposition"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Most of the food from a permaculture food forest is plant food: fruit, nuts, vegetables and legumes. Animals are kept in small numbers for the jobs they do. Diets richer in plants need less land per person, which frees land to regenerate or rewild."
+        },
+        {
+          "type": "example",
+          "id": "ex-livestock-regenerative",
+          "question": "Explain the advantages and disadvantages of using livestock in regenerative and permaculture farming systems. [7]",
+          "steps": [
+            "One developed point per sentence, each with its process; cover both sides."
+          ],
+          "answer": "In mob grazing, a large herd grazes a paddock briefly and moves on, so the grass gets a long rest and regrows deeper roots that add organic matter to the soil. Hooves trample uneaten grass onto the surface, and dung and urine are spread evenly, returning nutrients and building humus that holds water. Pigs rooting and chickens scratching clear weeds and loosen the soil before planting, replacing a tractor's fossil fuel and herbicides. Chickens also eat insect pests and weed seeds, and their manure replaces synthetic fertilizer. However, moving animals daily needs portable fencing, water points and skilled labour, which raises running costs. If animals stay too long or are too many, they overgraze and compact the soil, and pigs on wet ground make mud that erodes into streams. Cattle and sheep still release methane, and meat needs more land per unit of food than plants eaten directly, so plant-based diets with a few working animals use land more efficiently.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantages: rest and deeper roots; trampling and dung build humus; pigs and chickens clear and loosen soil instead of machines and herbicides; chickens eat pests, manure replaces fertilizer. disadvantages: labour and fencing; overgrazing, compaction, erosion; methane and land per unit food, so plant-based diets with few animals",
+            "requires": [
+              "rest",
+              "deeper roots",
+              "trample",
+              "dung",
+              "pigs",
+              "chickens",
+              "labour",
+              "overgraze",
+              "methane",
+              "plant-based"
+            ],
+            "forbids": [
+              "animals produce energy",
+              "respiration from the cattle"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tech-and-diets",
+      "heading": "High-tech farms and sustainable diets",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "High-tech greenhouses control heat, light, water and even the $\\ce{CO2}$ level, so crops such as tomatoes yield far more than outdoors."
+        },
+        {
+          "type": "definition",
+          "term": "vertical farming",
+          "statement": "Growing crops indoors in stacked layers under LED lighting, with temperature, humidity and nutrients controlled, usually by hydroponics, without soil. Yields per square metre of land are very high, but lighting and climate control use much electricity.",
+          "plain": "A farm in a building, shelf on shelf."
+        },
+        {
+          "type": "text",
+          "text": "Gains: very high yield per square metre, recycled water, few pesticides, and food grown beside urban buyers. Cost: electricity for lights, pumps and cooling; if it comes from fossil fuels, its emissions can outweigh the land and water it saves."
+        },
+        {
+          "type": "example",
+          "id": "ex-desert-city-greens",
+          "question": "An invented desert city, Qamar, compares two ways of supplying salad greens. Its electricity comes mainly from gas-fired power stations. $\\begin{array}{lcc} \\text{Per kg of greens} & \\text{Vertical farm in Qamar} & \\text{Field farm abroad} \\\\ \\hline \\text{Land (m}^2) & 0.03 & 0.6 \\\\ \\text{Water (litres)} & 3 & 220 \\\\ \\text{Electricity (kWh)} & 11 & 0.4 \\\\ \\text{Distance to shops (km)} & 20 & 1900 \\\\ \\text{Emissions (kg CO}_2\\text{e)} & 5.2 & 0.7 \\end{array}$ Using the data, evaluate the vertical farm as a source of salad greens for Qamar. [4]",
+          "steps": [
+            "A strength with values, a limitation with values, then a weighed conclusion."
+          ],
+          "answer": "Strength: the vertical farm uses about 73 times less water per kilogram (3 against 220 litres), vital in a desert city. It needs 20 times less land (0.03 against 0.6 m²), and its greens travel 20 km, not 1,900 km, so supply is fresher and more secure. Limitation: it uses 11 kWh of electricity per kilogram against 0.4 kWh, and with a gas-fired grid its emissions are about 7 times higher (5.2 against 0.7 kg CO₂e). Conclusion: it is more sustainable for water and land but less so for the climate, unless it switches to low-carbon electricity such as solar, and it grows salad, not staple foods.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strength: 73x less water, 20x less land, 20 km vs 1900 km; limitation: 11 vs 0.4 kWh so 7x emissions from gas grid; conclusion: better for water and land, worse for climate unless low-carbon power; salad not staples",
+            "requires": [
+              "73 times less water",
+              "20 times less land",
+              "11 kWh",
+              "7 times higher",
+              "Conclusion",
+              "low-carbon electricity",
+              "staple"
+            ],
+            "forbids": [
+              "no emissions"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Diets differ in sustainability. Supply chains have three lengths: physical (kilometres), economic (how many businesses take a share) and social (how well eaters know the growers)."
+        },
+        {
+          "type": "text",
+          "text": "Short chains, such as farm shops, keep more money with farmers and need less packaging and cold storage. Eating every food all year needs heated greenhouses or imports, sometimes by air, so energy use rises."
+        },
+        {
+          "type": "text",
+          "text": "Rising incomes often bring more meat → more land for feed and pasture, more methane. In some richer countries, vegetarian, vegan and flexitarian diets are spreading, lowering land use per person."
+        },
+        {
+          "type": "text",
+          "text": "The planetary health diet (PHD), published in 2019 by the EAT-Lancet Commission, is a diet meant to feed about 10 billion people by 2050 within planetary limits. It is mostly vegetables, fruit, whole grains, legumes and nuts, with small amounts of fish, poultry and dairy, and little red meat or sugar."
+        },
+        {
+          "type": "check",
+          "id": "check-winter-tomatoes",
+          "prompt": "Winter tomatoes sold in an invented cold country: $\\begin{array}{lcc} \\text{Source} & \\text{Distance (km)} & \\text{kg CO}_2\\text{e per kg} \\\\ \\hline \\text{heated greenhouse nearby} & 40 & 2.8 \\\\ \\text{unheated field, by lorry} & 2100 & 0.8 \\\\ \\text{unheated field, by air} & 6500 & 8.4 \\end{array}$ Which conclusion do the data support?",
+          "hint": "Rank the sources by distance, then by emissions, and compare the two orders.",
+          "options": [
+            {
+              "text": "the nearest source gives the lowest emissions",
+              "correct": false
+            },
+            {
+              "text": "road transport emits more than heating a greenhouse",
+              "correct": false
+            },
+            {
+              "text": "the growing method matters more here than distance",
+              "correct": true
+            },
+            {
+              "text": "emissions rise in step with distance for every mode",
+              "correct": false
+            }
+          ],
+          "explain": "The nearby heated tomatoes emit 3.5 times as much as those trucked 2,100 km ($2.8 \\div 0.8 = 3.5$): heating outweighs the road trip. Food miles are one part of the supply chain, though air freight is worst.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the growing method matters more here than distance"
+          }
+        },
+        {
+          "type": "text",
+          "text": "To investigate food preferences and worldviews, pair diet questions with rated statements (1 = strongly disagree, 5 = strongly agree), such as \"Technology will solve food shortages\". Sample several groups, pilot the survey, and keep answers anonymous."
+        },
+        {
+          "type": "check",
+          "id": "check-diet-survey",
+          "prompt": "A student studying how food preferences vary with worldview surveys people of different ages in every area of her town. Her rated statements include \"Don't you agree that eating meat is cruel?\" and \"Surely technology will solve food shortages?\" Which change would most improve the survey?",
+          "hint": "Check the sample, the wording and what the questions measure.",
+          "options": [
+            {
+              "text": "survey more people in each area of the town",
+              "correct": false
+            },
+            {
+              "text": "replace the rating scale with yes/no answers",
+              "correct": false
+            },
+            {
+              "text": "rewrite the statements in neutral language",
+              "correct": true
+            },
+            {
+              "text": "drop the statements and ask only about diet",
+              "correct": false
+            }
+          ],
+          "explain": "Her sample already spans the town, but \"Don't you agree\" and \"Surely\" push people towards agreeing, so the answers are biased. More people only repeat that bias, yes/no answers lose the strength of opinion, and diet questions alone cannot show worldview.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rewrite the statements in neutral language"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malnutrition-famine",
+      "heading": "Food distribution, quality and malnutrition",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The world grows enough food for everyone ({{lesson:5.2.1}}), yet the global food industry sends it where people can pay: to livestock feed, biofuels and export. Poor households, remote regions and war zones go short."
+        },
+        {
+          "type": "definition",
+          "term": "malnutrition",
+          "statement": "Any imbalance between the energy and nutrients a person needs and those they take in. It includes undernourishment (too little energy, protein or micronutrients, causing wasting, stunting or deficiency diseases) and overnourishment (too much energy, causing overweight, obesity and diet-related diseases such as type 2 diabetes).",
+          "plain": "Eating too little, too much, or the wrong mix."
+        },
+        {
+          "type": "text",
+          "text": "Both forms are common. The WHO reports that in 2022, 2.5 billion adults were overweight, 890 million of them obese, while 390 million were underweight. One country, or one household, can have both."
+        },
+        {
+          "type": "text",
+          "text": "Mass is not nutrition. A tonne of polished rice and a tonne of beans differ in protein, iron and vitamins, and cheap processed foods are rich in energy but poor in nutrients."
+        },
+        {
+          "type": "text",
+          "text": "Famine is caused as much by distribution as by crop failure. A failed harvest starts the crisis; prices, poverty, conflict and politics decide who can still get food."
+        },
+        {
+          "type": "example",
+          "id": "ex-famines-distribution",
+          "question": "With reference to two named famines, explain why famine is caused as much by problems of distribution as by crop failure. [4]",
+          "steps": [
+            "For each famine, name the crop failure, then the distribution problem."
+          ],
+          "answer": "In Ireland, potato blight destroyed the potato crop from 1845 to 1849, and the rural poor depended on potatoes for most of their food. Yet Ireland kept exporting grain and livestock during the famine, because poor tenants could not afford to buy them, and about one million people died. In Somalia, failed rains in 2010 and 2011 brought drought, ruined harvests and killed livestock, so food prices rose. Conflict kept aid from many of the worst-hit areas, and about 258,000 people died between October 2010 and April 2012, half of them children under five.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Ireland 1845-49: blight destroyed potatoes but food exports continued and the poor could not afford food, about 1 million died; Somalia 2010-12: drought and failed harvests, high prices, conflict blocked aid, about 258,000 died",
+            "requires": [
+              "blight",
+              "exporting",
+              "afford",
+              "drought",
+              "food prices rose",
+              "conflict",
+              "258,000"
+            ],
+            "forbids": [
+              "famine is caused only by crop failure"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-diets-data",
+          "prompt": "Data for two invented countries: $\\begin{array}{lcc} & \\text{Country A} & \\text{Country B} \\\\ \\hline \\text{Food energy supply (kcal per person per day)} & 2900 & 2950 \\\\ \\text{Food energy from one starchy staple (\\%)} & 68 & 31 \\\\ \\text{Children under 5 stunted (\\%)} & 27 & 7 \\\\ \\text{Adults obese (\\%)} & 16 & 21 \\end{array}$ Which conclusion do the data best support?",
+          "hint": "Compare the energy supplies first, then the health measures.",
+          "options": [
+            {
+              "text": "stunting falls as the food energy supply rises",
+              "correct": false
+            },
+            {
+              "text": "Country A cannot grow enough food to feed itself",
+              "correct": false
+            },
+            {
+              "text": "high obesity shows that a country is food secure",
+              "correct": false
+            },
+            {
+              "text": "enough food energy does not ensure enough nutrients",
+              "correct": true
+            }
+          ],
+          "explain": "Both countries supply about 2,900 kcal a day, yet stunting is nearly four times higher in A, where one staple gives 68% of the energy: the gap is in nutrients. Obesity in both shows overnourishment too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "enough food energy does not ensure enough nutrients"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: wild harvests and low-input food",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Forests feed people without being cleared. Gatherers collect Brazil nuts, truffles (fungi that grow on tree roots), bamboo shoots, wild honey and edible insects such as caterpillars and termites."
+        },
+        {
+          "type": "text",
+          "text": "For. The forest stays standing → biodiversity, carbon storage and water services remain, with no ploughing or fertilizer. Within the [[sustainable-yield|sustainable yield]], the harvest lives off natural income and keeps local livelihoods and culture."
+        },
+        {
+          "type": "text",
+          "text": "Against. Yields per hectare are low, so wild foods cannot feed cities. Guns, roads and distant buyers can push a harvest past what a species replaces: hunting slow breeders such as pangolins, bears and apes for bushmeat or medicine empties forests whose trees still stand."
+        },
+        {
+          "type": "text",
+          "text": "Low-productivity subsistence and indigenous systems face the same test. They can be sustainable locally but need more land per tonne of food, so feeding 8 billion people this way could mean clearing more forest. Land sparing farms small areas intensively and protects the rest; land sharing farms gently over more land."
+        },
+        {
+          "type": "text",
+          "text": "It depends on population density, diets (less meat frees land), waste, the market each harvest reaches, and who enforces limits."
+        },
+        {
+          "type": "text",
+          "text": "A more [[ecocentric|ecocentric]] view favours traditional, low-input systems and indigenous knowledge. A [[technocentric|technocentric]] view favours land sparing with high-tech farms. An [[anthropocentric|anthropocentric]] view manages harvests through quotas, certification and laws. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-wild-harvest",
+          "question": "To what extent is gathering wild foods from a forest by traditional methods more sustainable than clearing the forest for farming? [9]",
+          "steps": [
+            "Plan. Definitions: sustainability; traditional harvesting. Claim: harvesting keeps forest standing and earning (Brazil nuts, Amazon). Counterclaim: distant markets can push a harvest past what a species replaces (pangolins, CITES 2016). Judgement: more sustainable only within the sustainable yield; depends on demand and breeding rate.",
+            "Claim (with example). Sustainability means using resources without reducing their ability to provide in future. Brazil nuts are collected almost entirely from wild trees across the Amazon Basin, because their flowers are pollinated by large-bodied bees that need intact forest. The nuts give standing forest a cash value, and felling Brazil nut trees is illegal in Brazil, Bolivia and Peru, so biodiversity and carbon stay while gatherers earn.",
+            "Counterclaim (with example). Hunting pangolins for local meat and medicine became international trafficking once distant buyers paid high prices. Pangolins usually raise one young a year, so they cannot replace a heavy take. Through a legal lens, all eight species were moved to CITES Appendix I in 2016, banning commercial international trade, but a ban works only where enforced. The method stayed traditional; the market did not."
+          ],
+          "answer": "Conclusion (judgement). Gathering wild foods is more sustainable than clearing the forest to a large extent, but only while the take stays within each species' sustainable yield. It depends on the species' breeding rate, on how far demand reaches beyond local people, and on enforcement of laws such as CITES. Fast-renewing products like nuts and honey fit; slow-breeding animals rarely do.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent, but only within the sustainable yield; depends on breeding rate, reach of demand, enforcement; fast-renewing products fit, slow-breeding animals rarely",
+            "requires": [
+              "Conclusion",
+              "large extent",
+              "sustainable yield",
+              "depends on",
+              "breeding rate",
+              "demand"
+            ],
+            "forbids": [
+              "always sustainable",
+              "never sustainable"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and terminology, specific dated examples, a legal lens (CITES), balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-forest-garden-counterclaim",
+          "prompt": "An invented charity claims: \"If every farm in the region became a low-input forest garden, the region could feed itself sustainably.\" Survey data: $\\begin{array}{lcc} & \\text{Forest garden} & \\text{Maize and soya farm} \\\\ \\hline \\text{Food (tonnes per ha per year)} & 2.0 & 7.0 \\\\ \\text{Synthetic fertilizer (kg N per ha)} & 0 & 150 \\\\ \\text{Bird species recorded} & 38 & 9 \\end{array}$ Which statement is the strongest counterclaim?",
+          "hint": "A counterclaim is evidence that the claim may fail. Then ask which one challenges it most.",
+          "options": [
+            {
+              "text": "new fruit trees take several years to start bearing",
+              "correct": false
+            },
+            {
+              "text": "the forest gardens need no synthetic fertilizer",
+              "correct": false
+            },
+            {
+              "text": "the forest gardens hold over four times as many bird species",
+              "correct": false
+            },
+            {
+              "text": "matching today's harvest would need 3.5 times the farmland",
+              "correct": true
+            }
+          ],
+          "explain": "Forest gardens yield $7.0 \\div 2.0 = 3.5$ times less food per hectare, so feeding the region means clearing more land, a lasting problem. Slow-starting trees matter only for a few years; no fertilizer and more birds support the claim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "matching today's harvest would need 3.5 times the farmland"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "One biome, two choices, set by soil and climate. Desert aridisols: extensive ranching (low inputs, little food per hectare, overgrazing risk) or irrigated crops (high yields, but falling water tables, pumping fuel, salinization)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Alternative farming: regenerative agriculture rebuilds soil (cover crops, zero tillage, mob grazing); permaculture designs a farm like an ecosystem; also rewilding and non-commercial cropping. Trap: zero tillage often relies on herbicides."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Heated, lit high-tech greenhouses and vertical farms: very high yield per square metre, little water, near cities; their energy use can outweigh those gains unless it is low-carbon, and they grow mostly salad and fruit, not staples."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diet sustainability: supply chain length (physical, economic, social), year-round supply and food miles (growing method can outweigh distance), meat (more land, methane). Planetary health diet (EAT-Lancet, 2019): mostly plants, little red meat or sugar."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Wild harvests are sustainable only while the take stays within the sustainable yield; wild harvests and low-input farming also usually need more land per tonne of food than intensive farms."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Malnutrition: undernourishment and overnourishment, often in one country; food energy is not nutrition. Famine comes as much from distribution as crop failure: Ireland 1845–49 (blight, food still exported), Somalia 2010–12 (drought, conflict blocking aid)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Blaming the carbon dioxide cattle breathe out for beef's climate impact. The May 2026 mark scheme refused it, since that carbon came from grass eaten weeks before; name methane from the rumen or forest cleared for pasture.",
+    "Writing \"more expensive\" as a disadvantage with no reason. The May 2026 mark scheme refused it bare; say what costs more and why, such as daily fencing work or electricity for lighting.",
+    "Treating food miles as a food's whole footprint. Heating, fertilizer and land clearing can outweigh transport, so compare the whole supply chain.",
+    "Calling every traditional harvest sustainable. It is sustainable only while the take stays within what the species replaces each year."
+  ],
+  "examTips": [
+    "\"Evaluate\" a farming method from data: a strength with values, a limitation with values, and a conclusion that says what it depends on, such as where the electricity comes from.",
+    "In an HL Paper 2 (c) answer, use one HL lens on purpose (a law such as CITES, a price or subsidy, an ethical argument) and say how it changes your judgement.",
+    "Paper 2 (c) on farming strategies: the May 2026 HL mark scheme rewarded breadth, so link several named strategies, such as permaculture, zero tillage or vertical farming, to both productivity and sustainability."
+  ],
+  "readingMinutes": 29
+}

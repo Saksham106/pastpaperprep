@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "8.1.2",
+  "slug": "age-sex-pyramids-dependency-ratios-and-population-pressures",
+  "title": "Age–sex pyramids, dependency ratios and population pressures",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "Rapid population growth adds to the stress on Earth's systems, but how much depends on how much each person consumes. An [[age-sex-pyramid|age–sex pyramid]] gives a country's [[dependency-ratio|dependency ratio]] and reveals its [[population-momentum|population momentum]]. Two countries at different stages of the DTM show why structures differ, and climate change is making [[environmental-migration|environmental migration]] more common.",
+  "goals": [
+    {
+      "text": "Use population projections, biocapacity disparity and the doughnut model to explain how rapid growth stresses Earth's systems.",
+      "bullets": [
+        "8.1.9"
+      ]
+    },
+    {
+      "text": "Calculate a dependency ratio from a pyramid or a table, and explain why it is high when fertility is very high or has long been very low.",
+      "bullets": [
+        "8.1.10"
+      ]
+    },
+    {
+      "text": "Explain why a population keeps growing after its fertility falls.",
+      "bullets": [
+        "8.1.10"
+      ]
+    },
+    {
+      "text": "Compare Niger and Italy, past, present and future, and give the reasons for their different population structures.",
+      "bullets": [
+        "8.1.11"
+      ]
+    },
+    {
+      "text": "Tell sudden-onset from slow-onset causes of migration with named examples, and test a population hypothesis with secondary data.",
+      "bullets": [
+        "8.1.12"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "8.1.1",
+    "1.3.2",
+    "1.3.3"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "dependency ratio calculation",
+    "population momentum",
+    "environmental migration and climate refugees",
+    "Niger and Italy population case study",
+    "sudden onset vs slow onset migration",
+    "population growth and planetary boundaries"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-island-emigration",
+      "prompt": "An invented island has a crude birth rate of 14 and a crude death rate of 8 per 1,000 per year. Each year 9 people per 1,000 emigrate, and nobody arrives. What is happening to its population?",
+      "hint": "Add every input and subtract every output, all per 1,000 per year.",
+      "options": [
+        {
+          "text": "growing, as births outnumber deaths",
+          "correct": false
+        },
+        {
+          "text": "shrinking, as deaths outnumber births",
+          "correct": false
+        },
+        {
+          "text": "shrinking, as emigration outweighs natural increase",
+          "correct": true
+        },
+        {
+          "text": "growing by 0.6% a year from natural increase",
+          "correct": false
+        }
+      ],
+      "explain": "Natural increase is $14 - 8 = 6$ per 1,000, but emigration removes 9, so the population falls by 3 per 1,000 (0.3%) a year. Births and deaths alone suggest growth of 0.6%. Revise it in {{lesson:8.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "shrinking, as emigration outweighs natural increase"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-reserve-or-deficit",
+      "prompt": "An invented country has an ecological footprint of 2.9 gha per person and a biocapacity of 4.2 gha per person. Which describes it?",
+      "hint": "Compare what each person uses with what the land renews per person.",
+      "options": [
+        {
+          "text": "a deficit of 1.3 gha per person",
+          "correct": false
+        },
+        {
+          "text": "a reserve of 7.1 gha per person",
+          "correct": false
+        },
+        {
+          "text": "a deficit of 2.9 gha per person",
+          "correct": false
+        },
+        {
+          "text": "a reserve of 1.3 gha per person",
+          "correct": true
+        }
+      ],
+      "explain": "$4.2 - 2.9 = 1.3$ gha per person is positive, so the country uses less than its land and water renew: a reserve. Swapping them gives a deficit; adding them gives 7.1. Revise it in {{lesson:1.3.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a reserve of 1.3 gha per person"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "pressures",
+      "heading": "Population growth and stress on Earth's systems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "World population passed 8 billion in November 2022, more than three times its 1950 level."
+        },
+        {
+          "type": "text",
+          "text": "Projections. In the UN's 2024 medium scenario ({{lesson:8.1.1}}), population peaks at about 10.3 billion in the mid-2080s, so by about 2075, 50 years on, it is close to its peak. By 2100, where the UN's projections stop, it has dipped to about 10.2 billion. A 2020 study in The Lancet (Vollset and colleagues) projected an earlier, lower peak: 9.73 billion in 2064, then 8.79 billion by 2100."
+        },
+        {
+          "type": "text",
+          "text": "Factors that change projections. Fertility matters most: girls' schooling, contraception, the growth of cities, culture and religion. Mortality matters too: [[life-expectancy|life expectancy]], pandemics, wars and famines. Policies can push either way. Migration changes a country's projection, not the world's."
+        },
+        {
+          "type": "text",
+          "text": "How growth adds stress. More people need more food, so forests are cleared for farms, destroying habitat and releasing carbon. They use more energy and water, so emissions and water stress rise. Each chain is multiplied by consumption per person."
+        },
+        {
+          "type": "text",
+          "text": "Biocapacity disparity. Where populations grow fastest, often in low-income countries, each person's share of [[biocapacity|biocapacity]] shrinks, though footprints per person are small. Many slow-growing, high-income countries have footprints several times their biocapacity per person, and imports cover the gap."
+        },
+        {
+          "type": "text",
+          "text": "The [[doughnut-economics-model|doughnut model]] ({{lesson:1.3.3}}) shows both edges. Rapid growth in a poor country makes it harder to lift everyone above the [[social-foundation|social foundation]]. High consumption pushes the world through its [[planetary-boundary|planetary boundaries]]: six of nine were transgressed by 2023. A 2018 study (O'Neill and colleagues) found no country meeting its people's basic needs at a sustainable level of resource use."
+        },
+        {
+          "type": "check",
+          "id": "check-biocapacity-disparity",
+          "prompt": "Data for three invented countries: $\\begin{array}{lccc} & \\text{J} & \\text{K} & \\text{L} \\\\ \\hline \\text{Population growth (\\% per year)} & 2.75 & 0.15 & 1.25 \\\\ \\text{Ecological footprint (gha per person)} & 1.36 & 7.12 & 1.88 \\\\ \\text{Biocapacity (gha per person)} & 0.74 & 2.91 & 3.57 \\end{array}$ Which statement do the data best support?",
+          "hint": "Work out footprint minus biocapacity for each country, then think about what growth does to biocapacity per person.",
+          "options": [
+            {
+              "text": "J puts most pressure on Earth's systems, as its population grows fastest",
+              "correct": false
+            },
+            {
+              "text": "K puts most pressure per person on Earth's systems, though it barely grows",
+              "correct": true
+            },
+            {
+              "text": "J lives within its biocapacity, as its footprint per person is the smallest",
+              "correct": false
+            },
+            {
+              "text": "J's deficit per person will shrink as its population keeps growing",
+              "correct": false
+            }
+          ],
+          "explain": "Footprint minus biocapacity is $1.36 - 0.74 = 0.62$ gha for J and $7.12 - 2.91 = 4.21$ gha for K; L has a reserve of 1.69 gha. So each person in K overshoots almost 7 times as much as one in J. J is in deficit too, and as it grows its biocapacity per person falls, widening the deficit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "K puts most pressure per person on Earth's systems, though it barely grows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "heading": "Dependency ratio and population momentum",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture two invented countries: in one, nearly half the people are children; in the other, a quarter are aged 65 or over. Both have many to support."
+        },
+        {
+          "type": "definition",
+          "term": "dependency ratio",
+          "statement": "The number of people of dependent age (under 15 and over 64) for every 100 people of working age (15–64) in a population. It is a ratio of ages, so it ignores who actually works.",
+          "plain": "How many children and older people there are for every 100 people of working age."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{dependency ratio} = \\dfrac{\\text{people aged 0–14} + \\text{people aged 65 and over}}{\\text{people aged 15–64}} \\times 100",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Read the numbers or percentages off an age–sex pyramid, adding both sexes. A ratio of 50 means two people of working age for each dependant."
+        },
+        {
+          "type": "text",
+          "text": "Why it is high at both ends. Very high fertility (DTM stage 2) gives a wide base of children. Very low fertility for decades, with long lives (stage 5), gives many older people. In between, births have fallen while earlier large cohorts are of working age, so the ratio is lowest."
+        },
+        {
+          "type": "text",
+          "text": "A high ratio means more spending per worker on schools, or on pensions and health care. A low one can give a demographic dividend, if there are jobs for the many workers."
+        },
+        {
+          "type": "example",
+          "id": "ex-country-h-dependency",
+          "question": "The population of invented Country H, in thousands: $\\begin{array}{lcc} \\text{Group} & \\text{Males} & \\text{Females} \\\\ \\hline \\text{Young dependants} & 2350 & 2270 \\\\ \\text{Working age} & 2580 & 2530 \\\\ \\text{Old dependants} & 120 & 150 \\end{array}$ Calculate the dependency ratio of Country H, to 1 decimal place. [2]",
+          "steps": [
+            "Add both sexes in each group. Dependants: $2350 + 2270 + 120 + 150 = 4890$ thousand. Working age: $2580 + 2530 = 5110$ thousand.",
+            "Divide dependants by the working-age group and multiply by 100: $\\dfrac{4890}{5110} \\times 100 = 95.69\\ldots$",
+            "So about 96 dependants per 100 people of working age, almost all children (the young part alone is $\\frac{4620}{5110} \\times 100 \\approx 90.4$): very high fertility. Dividing the other way round gives 104.5; dividing by the whole population gives 48.9."
+          ],
+          "answer": "$\\text{dependency ratio} \\approx 95.7$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(2350+2270+120+150)/(2580+2530)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "figure",
+          "id": "8-1-2-country-v-pyramid",
+          "alt": "Age–sex pyramid for invented Country V. Males are on the left and females on the right, in five-year age groups from 0–4 at the bottom to 80+ at the top, as percentages of the total population, on an axis from 0 to 5% each side with ticks every 1%. The three youngest bars, ages 0–14, are the narrowest on the chart, about 2% for each sex. The bars widen upwards to the widest at 50–59, close to 4%. Above 60 they narrow again to about 2.5 to 3.5%, except the open-ended 80+ bar for females, which is about 4.5%.",
+          "caption": "Age–sex pyramid for invented Country V, as a percentage of the total population. The top bar, 80+, is an open-ended group."
+        },
+        {
+          "type": "check",
+          "id": "check-country-v-dependency",
+          "prompt": "Using the figure, estimate the dependency ratio of invented Country V, to the nearest whole number.",
+          "hint": "Add the bars for the dependent age groups on both sides, then take the working-age share as whatever is left of 100%.",
+          "answer": {
+            "value": 63,
+            "tolerance": 5
+          },
+          "explain": "Under 15: $2.0 + 2.2 + 2.4 + 1.9 + 2.1 + 2.3 = 12.9\\%$. Aged 65 and over: $3.2 + 2.9 + 2.5 + 3.0 + 3.4 + 3.2 + 2.9 + 4.6 = 25.7\\%$. Working age: $100 - 38.6 = 61.4\\%$, so the ratio is $\\frac{38.6}{61.4} \\times 100 \\approx 63$. Answers from 58 to 68 are accepted, since 14 bars are read by eye. Leaving out the 80+ bars gives about 45. The ratio is high, like Country H's, but here older people drive it.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(2.0+2.2+2.4+1.9+2.1+2.3+3.2+2.9+2.5+3.0+3.4+3.2+2.9+4.6)/(100-(2.0+2.2+2.4+1.9+2.1+2.3+3.2+2.9+2.5+3.0+3.4+3.2+2.9+4.6))*100",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 5
+          }
+        },
+        {
+          "type": "definition",
+          "term": "population momentum",
+          "statement": "The tendency of a population with a young age structure to keep growing for decades after its total fertility rate falls, even to replacement level or below, because the number of women of reproductive age is still rising.",
+          "plain": "Yesterday's large generation of children becomes today's parents, so births stay high even when families are small."
+        },
+        {
+          "type": "text",
+          "text": "How it works: past high fertility leaves large cohorts of children, then fertility falls. Those cohorts grow up, so the number of women of childbearing age keeps rising. Many women with fewer children each still give more births than deaths. Growth slows only as those cohorts age, decades later."
+        },
+        {
+          "type": "text",
+          "text": "On a pyramid, momentum shows as a wide base and wide bars up to about age 30: people who are, or soon will be, parents. It works in reverse too: after decades of very low fertility, each generation of young women is smaller than the last, so births keep falling."
+        },
+        {
+          "type": "check",
+          "id": "check-momentum-structure",
+          "prompt": "Two invented countries have just cut their total fertility rate to replacement level, and have no migration. Their populations by age (% of total): $\\begin{array}{lcc} \\text{Age} & \\text{Country S} & \\text{Country T} \\\\ \\hline \\text{Under 25} & 55 & 27 \\\\ \\text{25–54} & 37 & 42 \\\\ \\text{55 and over} & 8 & 31 \\end{array}$ Which statement about the next 30 years do the data best support?",
+          "hint": "Work out which age groups will be having children over the next 30 years, rather than looking at today's fertility.",
+          "options": [
+            {
+              "text": "S keeps growing, as its large young cohorts reach childbearing age",
+              "correct": true
+            },
+            {
+              "text": "both stop growing, as their fertility is now at replacement level",
+              "correct": false
+            },
+            {
+              "text": "T grows faster, as a larger share of its people are adults",
+              "correct": false
+            },
+            {
+              "text": "S shrinks, as its many young dependants hold back its growth",
+              "correct": false
+            }
+          ],
+          "explain": "In S, 55% of people are under 25, so the number of women of childbearing age keeps rising for decades: even at replacement fertility, births outnumber deaths. That is population momentum. T has only 27% under 25 and 31% aged 55 and over, so its births will fall as deaths rise: momentum in reverse. Replacement fertility stops growth only once the age structure evens out. T's larger share of adults (73% against 45%) includes many past childbearing age, and S's many children add to its dependency ratio, not to its decline.",
+          "verify": {
+            "kind": "choice",
+            "truth": "S keeps growing, as its large young cohorts reach childbearing age"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-countries",
+      "heading": "Two countries in contrast: Niger and Italy",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The guide asks for two named countries at different stages of the DTM, traced from at least 30 years ago to at least 30 years ahead. Niger, in the Sahel of West Africa, and Italy make a sharp pair."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lcccc} & \\text{Niger 1990} & \\text{Niger 2023} & \\text{Italy 1990} & \\text{Italy 2023} \\\\ \\hline \\text{Population (millions)} & 8.3 & 26.2 & 56.7 & 59.0 \\\\ \\text{Births per woman} & 7.8 & 6.1 & 1.3 & 1.2 \\\\ \\text{Aged 0–14 (\\%)} & 47 & 47 & 16 & 12 \\\\ \\text{Aged 65+ (\\%)} & 2.1 & 2.6 & 15 & 24 \\\\ \\text{Dependency ratio} & 96 & 98 & 46 & 57 \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "Source: World Bank. Niger is in stage 2: child deaths have fallen but births stay very high. Its population tripled in 33 years, and with fertility still high and a very young population, it is projected to keep growing fast beyond 2050."
+        },
+        {
+          "type": "text",
+          "text": "Italy is in stage 5. Its fertility was already far below replacement in 1990, and its share aged 65 and over rose from 15% to 24%. It is projected to shrink and age further by the 2050s."
+        },
+        {
+          "type": "text",
+          "text": "Reasons in Niger. Economic: farming by hand makes children labour and support in old age. Social: few girls finish secondary school, and contraception use is low. Cultural and religious: early marriage is common and large families are valued. Historical: child deaths have fallen faster than births."
+        },
+        {
+          "type": "text",
+          "text": "Reasons in Italy. Economic: insecure jobs and high housing costs delay children. Social: women are educated and in paid work, but childcare is scarce. Religious: despite a Catholic tradition, its fertility is among Europe's lowest. Political: a universal child allowance (2022) has not raised births so far."
+        },
+        {
+          "type": "example",
+          "id": "ex-niger-italy",
+          "question": "With reference to two named countries at different stages of the DTM, explain the reasons for the differences in their population structures. [7]",
+          "steps": [
+            "Plan seven developed points: place both countries on the DTM with data, then pair a reason with the feature of the pyramid it explains, across several kinds of reason."
+          ],
+          "answer": "Niger is in stage 2 of the DTM, with 6.1 births per woman and 47% of people under 15 in 2023, while Italy is in stage 5, with 1.2 births per woman and 24% aged 65 or over. In Niger most people farm by hand, so children are useful labour and support in old age, keeping the birth rate high and the base wide. In Italy, insecure jobs and high housing costs make couples delay children and have fewer, so the base is narrow. Few girls in Niger finish secondary school and contraception use is low, while most Italian women are educated and in paid work, so each child costs more in lost earnings. Early marriage in Niger means women start having children young, with more years in which to have them. Falling child deaths with births still high give Niger rapid growth, while good health care has raised Italy's life expectancy and widened the top of its pyramid. Italy's universal child allowance, begun in 2022, has not raised fertility, while weak rural services in Niger limit access to schools and clinics.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Niger stage 2 vs Italy stage 5 with data; farm labour and old-age support; job and housing costs; girls' schooling and contraception; early marriage; falling child deaths vs rising life expectancy; child allowance and weak services",
+            "requires": [
+              "stage 2",
+              "stage 5",
+              "labour",
+              "housing costs",
+              "girls",
+              "contraception",
+              "Early marriage",
+              "life expectancy",
+              "child allowance"
+            ],
+            "forbids": [
+              "Niger is in stage 5",
+              "Italy is in stage 2"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Testing a pattern. Data from many countries test whether a link holds in general. The World Bank, Gapminder and Our World in Data give socio-economic and demographic indicators for almost every country."
+        },
+        {
+          "type": "example",
+          "id": "ex-hypothesis-test",
+          "question": "Describe how secondary data could be used to test the hypothesis that countries where women spend more years in school have lower total fertility rates. [4]",
+          "steps": [
+            "Plan four steps: the data and source, the sample, the statistical tool, and how to read the result."
+          ],
+          "answer": "Download each country's mean years of schooling for women and its total fertility rate for the same year from a secondary source such as the World Bank. Use a large sample, ideally every country with both values, to avoid bias. Plot a scatter graph and calculate Spearman's rank correlation coefficient with an online calculator. If the coefficient is negative and its p-value is below 0.05, reject the null hypothesis of no correlation, but a correlation does not prove that schooling causes lower fertility.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "same-year data from a named secondary source; large unbiased sample; scatter graph and Spearman's rank; negative coefficient with p below 0.05 rejects the null; correlation not causation",
+            "requires": [
+              "same year",
+              "World Bank",
+              "sample",
+              "scatter graph",
+              "Spearman",
+              "null hypothesis",
+              "0.05",
+              "does not prove"
+            ],
+            "forbids": [
+              "proves that schooling causes"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-spearman-result",
+          "prompt": "A student tests the hypothesis that countries with a higher GDP per person have a lower crude death rate, using 30 countries. An online calculator gives a Spearman's rank coefficient of $-0.12$ with $p = 0.53$. Which conclusion is valid?",
+          "hint": "Decide first what the p-value says, then what the sign of the coefficient can add.",
+          "options": [
+            {
+              "text": "the hypothesis is supported, as the coefficient is negative",
+              "correct": false
+            },
+            {
+              "text": "a strong correlation, as the p-value is above 0.5",
+              "correct": false
+            },
+            {
+              "text": "no significant correlation: these data don't support the hypothesis",
+              "correct": true
+            },
+            {
+              "text": "income has no effect on death rates in any country",
+              "correct": false
+            }
+          ],
+          "explain": "A p-value of 0.53 is far above 0.05, so the result could easily be chance: keep the null hypothesis. A negative sign means nothing without significance, and a p-value is not a strength. No correlation in one sample doesn't prove no effect anywhere: ageing rich countries have high crude death rates, which can hide a link.",
+          "verify": {
+            "kind": "choice",
+            "truth": "no significant correlation: these data don't support the hypothesis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "migration",
+      "heading": "Environmental migration",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In March 2019 Cyclone Idai struck central Mozambique near Beira, flooding farms and homes. Six weeks later Cyclone Kenneth hit the north. Many thousands of people had to leave."
+        },
+        {
+          "type": "definition",
+          "term": "environmental migration",
+          "statement": "The movement of people, within a country or across a border, for a short time or for good, mainly because sudden or gradual environmental change harms their lives or livelihoods.",
+          "plain": "Moving because the land, water or weather where you live has changed for the worse."
+        },
+        {
+          "type": "text",
+          "text": "Sudden-onset events strike within hours or days: floods, intensified storms, forest fires and sudden droughts. They displace many people at once, often over short distances, and many return when they can."
+        },
+        {
+          "type": "text",
+          "text": "Slow-onset change builds over years or decades: desertification, sea-level rise, and saltwater in soils and wells. People leave gradually, more often for good, and for mixed reasons, so it is harder to measure. It is a growing share of the total."
+        },
+        {
+          "type": "text",
+          "text": "Tuvalu, a Pacific nation of low coral atolls, faces rising seas and saltwater in its soils and groundwater. New Zealand's Pacific Access Category ballot offers residence to up to 75 Tuvaluans a year who have a job offer there. {{lesson:6.2.1}} covers Tuvalu's treaty with Australia."
+        },
+        {
+          "type": "text",
+          "text": "The law lags behind. The 1951 Refugee Convention covers persecution, not environmental harm. In a decision published in January 2020, the UN Human Rights Committee rejected Ioane Teitiota's case (Kiribati) but said states must not return people where climate change puts their lives at real risk."
+        },
+        {
+          "type": "example",
+          "id": "ex-onset-compare",
+          "question": "Outline the similarities and differences between sudden-onset and slow-onset causes of environmental migration. [4]",
+          "steps": [
+            "Plan one similarity and three differences, one marking point per sentence."
+          ],
+          "answer": "Both are environmental changes that make it hard to live or earn a living in a place, and climate change can intensify both. Sudden-onset events, such as cyclones and floods, strike within hours or days, while slow-onset changes, such as sea-level rise and desertification, build over years or decades. Sudden events displace many people at once, often over short distances, and many return, while slow-onset change causes a gradual flow that is more often permanent. A move after a sudden event is easy to link to its cause, while slow-onset migration is mixed with economic reasons and so is harder to measure.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "similarity: both harm lives and livelihoods, both intensified by climate change; differences: hours or days vs years or decades, mass and often temporary vs gradual and more often permanent, easy vs hard to measure",
+            "requires": [
+              "Both",
+              "climate change",
+              "hours or days",
+              "years or decades",
+              "at once",
+              "more often permanent",
+              "harder to measure"
+            ],
+            "forbids": [
+              "slow-onset changes strike within hours"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-district-migration",
+          "prompt": "Data from an invented coastal farming district, where a cyclone struck in 2020: $\\begin{array}{lcccccccc} \\text{Year} & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\\\ \\hline \\text{Rainfall (mm)} & 640 & 610 & 590 & 1350 & 560 & 530 & 500 & 480 \\\\ \\text{Out-migrants per 1,000} & 4 & 5 & 6 & 31 & 8 & 9 & 11 & 12 \\end{array}$ Which statement best describes the pattern?",
+          "hint": "Compare each year's out-migration with that year's rainfall, and with the cyclone year.",
+          "options": [
+            {
+              "text": "a one-year spike from the cyclone, then a slow rise set off by its damage",
+              "correct": false
+            },
+            {
+              "text": "a sudden-onset spike only, after which migration fell back to its 2017 level",
+              "correct": false
+            },
+            {
+              "text": "slow-onset migration only, as rainfall fell in every year",
+              "correct": false
+            },
+            {
+              "text": "a one-year spike from a sudden event on top of a slow rise as rainfall fell",
+              "correct": true
+            }
+          ],
+          "explain": "Out-migration jumped from 6 to 31 per 1,000 in the cyclone year, then fell back to 8: a sudden-onset spike. Outside 2020 it tripled, from 4 to 12, as rainfall fell from 640 to 480 mm: a slow-onset trend. That rise began before 2020, so the cyclone did not set it off. The data show a link in time, not proof of cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a one-year spike from a sudden event on top of a slow rise as rainfall fell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: population or consumption?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Is the stress on Earth's systems mainly about how many people there are, or how much each uses?"
+        },
+        {
+          "type": "text",
+          "text": "Population matters. Total impact is roughly the number of people times the impact of each. Growth also shrinks biocapacity per person, and momentum locks in decades of further growth."
+        },
+        {
+          "type": "text",
+          "text": "Consumption matters more. Footprints per person differ many times over between countries, and most growth is in low-income countries with small footprints."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the time frame (consumption can change faster than momentum lets growth slow), the scale (the planet, or one town's farmland), whether incomes rise where growth is fast, and technology."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the answer. Technocentrists expect technology to raise biocapacity. Anthropocentrists stress fair shares, backing education and family planning as rights. Ecocentrists want a smaller population over time and far lower consumption. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-population-consumption",
+          "question": "To what extent is population growth, rather than rising consumption, the main cause of stress on Earth's systems? [9]",
+          "steps": [
+            "Plan. Definitions: population growth, ecological footprint, biocapacity. Claim: growth multiplies demand and shrinks biocapacity per person (Niger tripled from 1990 to 2023). Counterclaim: consumption per person drives more of the stress (richest 10% caused 52% of emissions, 1990–2015). Judgement: consumption is the bigger cause today, because it depends on time frame and scale.",
+            "Claim (with example). Population growth multiplies every person's demand for food, water and energy, and divides a country's biocapacity among more people. In Niger it rose from 8.3 million in 1990 to 26.2 million in 2023 (World Bank), so the same dry farmland must feed three times as many people. Even if its fertility falls, momentum means growth will continue for decades.",
+            "Counterclaim (with example). Stress depends more on consumption per person than on headcount. Oxfam found that between 1990 and 2015 the richest 10% of people caused 52% of the carbon emissions added to the atmosphere, and the poorest half only 7%. Most growth now happens in low-income countries such as Niger, where footprints per person are small, so it adds less stress than the consumption of slow-growing rich countries."
+          ],
+          "answer": "Conclusion (judgement). Rising consumption is the bigger cause of stress today, but population growth is a real multiplier. Through an ethics lens, blaming growth in poor countries shifts responsibility away from those causing most emissions. The balance depends on the time frame and scale: if incomes in fast-growing countries rise to rich-world levels of consumption, growth will matter far more.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: consumption is the bigger cause today, population a multiplier; depends on time frame and scale (rising incomes in fast-growing countries)",
+            "requires": [
+              "Conclusion (judgement)",
+              "bigger cause",
+              "depends on",
+              "time frame",
+              "ethics lens"
+            ],
+            "forbids": [
+              "population growth is the only cause"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands met: knowledge and understanding, terminology, specific dated examples, balanced claim and counterclaim, an HL ethics lens and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-valley-counterclaim",
+          "prompt": "A report claims: \"In invented Valley R, forest loss since 2000 was caused mainly by population growth.\" Which evidence would best support a counterclaim?",
+          "hint": "A counterclaim is evidence against the report's claim: test each option against that claim.",
+          "options": [
+            {
+              "text": "R's population doubled, and each new family cleared a plot to farm",
+              "correct": false
+            },
+            {
+              "text": "R's forest was lost fastest in the years its population grew fastest",
+              "correct": false
+            },
+            {
+              "text": "R's population stayed level while beef exports from cleared land tripled",
+              "correct": true
+            },
+            {
+              "text": "the food grown on R's new farms is eaten mostly within the valley",
+              "correct": false
+            }
+          ],
+          "explain": "If the population stayed level while exports tripled, consumption elsewhere, not local growth, drove the clearing. The other three all link the clearing to more local people: new family plots, clearing that tracks growth, and food grown for local mouths.",
+          "verify": {
+            "kind": "choice",
+            "truth": "R's population stayed level while beef exports from cleared land tripled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Dependency ratio $= \\dfrac{\\text{aged 0–14} + \\text{aged 65 and over}}{\\text{aged 15–64}} \\times 100$, using numbers or percentages of the same population. It counts ages, not who actually works."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The dependency ratio is high when fertility is very high (many children) or has been very low for decades with long lives (many older people). It is lowest in between, while large earlier cohorts are of working age."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Population momentum: a population with a young age structure keeps growing for decades after its fertility falls, even to replacement level or below, because the number of women of childbearing age is still rising."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Environmental migration: sudden-onset events (cyclones, floods, fires) displace many people at once, often briefly; slow-onset change (sea-level rise, desertification) drives a gradual, more often permanent flow, as from Tuvalu to New Zealand."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stress on Earth's systems scales with population times consumption per person. Fast growth shrinks biocapacity per person, but many slow-growing high-income countries have footprints several times their biocapacity per person (biocapacity disparity)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the wrong age bands. The dependent groups are under 15 and 65 and over; working age is 15–64, so a 64-year-old counts as working age.",
+    "Dividing dependants by the whole population. Divide by the working-age group only; dividing by the total roughly halves the ratio of a young country.",
+    "Naming migration as a reason world population projections are uncertain. Moves between countries don't change the world total; only births and deaths do.",
+    "Reading a significant correlation as proof of cause. Spearman's rank shows that two variables vary together, not that one drives the other."
+  ],
+  "examTips": [
+    "\"Calculate\" a dependency ratio: write dependants over the working-age total, times 100, then the value. The May 2026 Paper 1 HL scheme gives the dependent ages as under 15 and over 64.",
+    "\"Explain the role of population momentum\": growth continues after fertility falls, because of a large young population and a rising number of women who can have children. The May 2026 Paper 2 HL scheme credited each point.",
+    "\"Discuss\" how a policy that raises births changes the dependency ratio: extra births first raise it (more under-15s), and cut the share of older dependants only once those children reach 15. The May 2026 Paper 2 HL scheme credited both effects."
+  ],
+  "readingMinutes": 29
+}

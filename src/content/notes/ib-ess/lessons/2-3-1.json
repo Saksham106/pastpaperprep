@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.3.1",
+  "slug": "the-carbon-cycle-stores-flows-sinks-and-ocean-acidification",
+  "title": "The carbon cycle: stores, flows, sinks and ocean acidification",
+  "level": "SL",
+  "topic": 2,
+  "summary": "Carbon moves between living (organic) and non-living (inorganic) stores by [[photosynthesis|photosynthesis]], feeding, respiration, death and decomposition. A store gaining carbon overall is a [[sink|sink]]; one losing it is a [[source|source]]. Burning [[fossil-fuel|fossil fuels]] releases carbon locked away for millions of years faster than forests and oceans can absorb it, and the extra dissolved carbon dioxide is acidifying the oceans.",
+  "goals": [
+    {
+      "text": "Describe the carbon cycle's organic and inorganic stores, and tell a store in equilibrium from a sink or a source.",
+      "bullets": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3"
+      ]
+    },
+    {
+      "text": "Calculate [[residence-time|residence time]] and an ecosystem's net carbon gain or loss from given [[flow|flows]].",
+      "bullets": [
+        "2.3.3",
+        "2.3.6"
+      ]
+    },
+    {
+      "text": "Draw a [[system|systems]] diagram of the carbon cycle, marking each flow as a [[transfer|transfer]] or a [[transformation|transformation]].",
+      "bullets": [
+        "2.3.4"
+      ]
+    },
+    {
+      "text": "Explain how forests, farms and fossil fuels act as carbon stores, sinks or sources, and what [[carbon-sequestration|carbon sequestration]] means.",
+      "bullets": [
+        "2.3.5",
+        "2.3.6",
+        "2.3.7",
+        "2.3.8"
+      ]
+    },
+    {
+      "text": "Explain how the ocean takes up carbon dioxide and how [[ocean-acidification|ocean acidification]] harms corals and molluscs.",
+      "bullets": [
+        "2.3.9",
+        "2.3.10"
+      ]
+    },
+    {
+      "text": "Compare measures that reduce human impact on the carbon cycle, and evaluate how far they can be relied on.",
+      "bullets": [
+        "2.3.1",
+        "2.3.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "2.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "carbon cycle diagram",
+    "carbon sinks and sources",
+    "residence time of carbon",
+    "carbon sequestration",
+    "ocean acidification",
+    "is a forest a carbon sink"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-earth-closed",
+      "prompt": "Taken as a whole, the Earth gains energy from sunlight and loses heat to space, but almost no matter crosses its outer boundary. What kind of system is the global carbon cycle?",
+      "hint": "Ask what crosses the boundary: energy, matter, or both.",
+      "options": [
+        {
+          "text": "open: energy crosses the boundary",
+          "correct": false
+        },
+        {
+          "text": "open: carbon moves between stores",
+          "correct": false
+        },
+        {
+          "text": "closed: energy crosses, matter stays in",
+          "correct": true
+        },
+        {
+          "text": "closed: no energy or matter crosses",
+          "correct": false
+        }
+      ],
+      "explain": "A [[closed-system|closed system]] exchanges energy but not matter across its boundary. Carbon moving between stores stays inside the boundary, so it does not make the system open. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "closed: energy crosses, matter stays in"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-leaf-uptake",
+      "prompt": "On a bright day a leaf takes in more carbon dioxide than it gives out. What explains this?",
+      "hint": "Which process takes carbon dioxide in, and which gives it out?",
+      "options": [
+        {
+          "text": "photosynthesis is faster than respiration",
+          "correct": true
+        },
+        {
+          "text": "the leaf stops respiring in the light",
+          "correct": false
+        },
+        {
+          "text": "respiration takes in carbon dioxide",
+          "correct": false
+        }
+      ],
+      "explain": "Leaf cells respire all the time, giving out carbon dioxide. In bright light, photosynthesis takes it in faster, so there is a net uptake. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "photosynthesis is faster than respiration"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "stores",
+      "heading": "Stores, sinks and sources",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Breathe out, and some carbon in that breath may be part of an oak leaf next summer, then a caterpillar, then the soil. Carbon atoms are never used up. They move round and round between stores."
+        },
+        {
+          "type": "definition",
+          "term": "biogeochemical cycle",
+          "statement": "The movement of a chemical element, such as carbon or nitrogen, between living and non-living stores, which keeps it available to living organisms.",
+          "plain": "Nature's recycling of the elements life is built from."
+        },
+        {
+          "type": "text",
+          "text": "Each place carbon is held is a [[storage|storage]], usually called a store. Organic stores hold carbon in compounds made by living things: organisms, dead organic matter and fossil fuels (coal, crude oil and natural gas). Inorganic stores hold it as carbon dioxide or carbonate: the atmosphere, the oceans and soils. Soils hold both kinds: carbonate from rocks (inorganic) and dead organic matter (organic)."
+        },
+        {
+          "type": "text",
+          "text": "Humans now move carbon out of fossil stores far faster than natural flows return it. Stores then change size, and ecosystems that rely on them may stop being sustainable."
+        },
+        {
+          "type": "definition",
+          "term": "sink",
+          "statement": "A store that is gaining an element overall: it absorbs more of the element than it releases, so the element accumulates.",
+          "plain": "Carbon in beats carbon out."
+        },
+        {
+          "type": "definition",
+          "term": "source",
+          "statement": "A store that is losing an element overall: it releases more of the element than it absorbs.",
+          "plain": "Carbon out beats carbon in."
+        },
+        {
+          "type": "text",
+          "text": "A store whose absorption and release balance is in equilibrium: it acts as a store, neither sink nor source. These words describe the balance of flows, not the size of the store. A huge old forest can be in equilibrium while a small young one is a sink."
+        },
+        {
+          "type": "definition",
+          "term": "residence time",
+          "statement": "The average length of time an atom or molecule of a substance, such as carbon or water, stays in a store before it leaves.",
+          "plain": "How long carbon usually waits in one place."
+        },
+        {
+          "type": "text",
+          "text": "Carbon in a leaf may leave within a year. Left unmined, carbon in fossil fuels would stay for hundreds of millions of years."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{residence time} = \\dfrac{\\text{size of store}}{\\text{rate of flow in (= rate of flow out)}} \\qquad \\text{(store in equilibrium)}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-soil-residence",
+          "question": "In an invented meadow, the soil holds $9600 \\text{ g C m}^{-2}$ of organic carbon. Each year it gains $230 \\text{ g C m}^{-2}$ from dead leaves and stems and $90 \\text{ g C m}^{-2}$ from dead roots, and decomposition releases $320 \\text{ g C m}^{-2}$. Calculate the residence time of carbon in this soil store. [2]",
+          "steps": [
+            "Check the store is in equilibrium: inputs $230 + 90 = 320 \\text{ g C m}^{-2}\\text{ year}^{-1}$, equal to the output. So the soil is neither a sink nor a source.",
+            "Divide the store by the flow through it: $\\dfrac{9600}{320} = 30$.",
+            "Units: $\\text{g C m}^{-2} \\div \\text{g C m}^{-2}\\text{ year}^{-1}$ leaves years."
+          ],
+          "answer": "$\\text{residence time} = 30 \\text{ years}$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "9600/(230+90)"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-pine-residence",
+          "prompt": "Carbon in the living wood of an invented mature pine forest is in equilibrium. The wood holds $14\\,200 \\text{ g C m}^{-2}$, and the residence time of carbon in it is 46 years. How much carbon flows into the wood each year, in $\\text{g C m}^{-2}\\text{ year}^{-1}$? Give your answer to the nearest whole number.",
+          "hint": "Rearrange the residence time formula to make the flow the subject.",
+          "answer": {
+            "value": 309,
+            "tolerance": 0
+          },
+          "explain": "Flow $= \\dfrac{14\\,200}{46} = 308.7\\ldots \\approx 309 \\text{ g C m}^{-2}\\text{ year}^{-1}$. Multiplying instead gives $653\\,200$, far more carbon each year than the whole store holds.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "14200/46",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "flows",
+      "heading": "Carbon flows and the systems diagram",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On a grazed hillside, carbon enters grass from the air, passes to sheep, and returns to the air by several routes. Each route is a [[flow|flow]]."
+        },
+        {
+          "type": "text",
+          "text": "A [[transfer|transfer]] moves carbon to a new place without changing its form. A [[transformation|transformation]] changes its chemical form or its state."
+        },
+        {
+          "type": "text",
+          "text": "Transformations. [[photosynthesis|Photosynthesis]] turns carbon dioxide into glucose and then [[biomass|biomass]]. [[cellular-respiration|Cellular respiration]] turns glucose back into carbon dioxide. Decomposition is respiration by [[decomposer|decomposers]] feeding on dead matter. Combustion burns organic matter to carbon dioxide, and fossilization slowly turns buried dead matter into coal, oil or gas."
+        },
+        {
+          "type": "text",
+          "text": "Transfers. Feeding moves carbon compounds from the eaten to the eater. Defecation moves undigested food out as faeces. Death moves a body's carbon into dead organic matter. Dissolving moves carbon dioxide gas into water, where it is still carbon dioxide, so it is classed as a transfer (the May 2025 Paper 2 mark scheme listed it among carbon transfers); its later reaction with water to form carbonic acid is a transformation."
+        },
+        {
+          "type": "figure",
+          "id": "2-3-1-carbon-cycle",
+          "alt": "Systems diagram of the carbon cycle inside a dashed system boundary. Storages: the atmosphere (carbon dioxide) at the top; producers and the ocean (dissolved carbon dioxide) in the middle row; consumers, dead organic matter (litter, faeces and bodies) and fossil fuels along the bottom. Organic stores are green; inorganic stores are blue. Transformations, drawn dashed: photosynthesis from the atmosphere to producers; respiration from producers and from consumers to the atmosphere; decomposition from dead organic matter to the atmosphere; fossilization from dead organic matter to fossil fuels; combustion from fossil fuels to the atmosphere. Transfers, drawn solid: feeding from producers to consumers; death from producers and from consumers to dead organic matter; defecation from consumers to dead organic matter; dissolving from the atmosphere into the ocean, and release out of solution from the ocean back to the atmosphere. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "The carbon cycle as a systems diagram. Boxes are stores (green: organic, blue: inorganic); solid arrows are transfers and dashed arrows transformations."
+        },
+        {
+          "type": "examTip",
+          "text": "Draw stores as labelled boxes and flows as arrows named with their process. The May 2024 mark scheme gave one mark for labelled stores and one for labelled flows in both directions."
+        },
+        {
+          "type": "example",
+          "id": "ex-sheep-path",
+          "question": "On a grazed hillside, outline how a carbon atom can pass from the atmosphere through grass and a sheep and back to the atmosphere. For each flow, state whether it is a transfer or a transformation. [4]",
+          "steps": [
+            "Name each flow in order, with the store it leaves and the store it enters.",
+            "For each, ask what changes: the place only (transfer), or the chemical form (transformation)."
+          ],
+          "answer": "Photosynthesis in the grass turns atmospheric carbon dioxide into glucose and then biomass, a transformation. Feeding moves the carbon in grass biomass into the sheep, a transfer. Cellular respiration in the sheep's cells turns that carbon back into carbon dioxide, which is breathed out, a transformation. Alternatively, carbon the sheep does not digest leaves in dung by defecation, a transfer, and decomposers then respire it to carbon dioxide, a transformation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "photosynthesis (transformation), feeding (transfer), respiration (transformation); or defecation (transfer) then decomposition (transformation)",
+            "requires": [
+              "Photosynthesis",
+              "Feeding",
+              "respiration",
+              "a transfer",
+              "a transformation"
+            ],
+            "forbids": [
+              "produces energy",
+              "creates carbon"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-decomposer-loss",
+          "prompt": "A disease kills most of the decomposers in a woodland soil for several years. Using the figure, which store grows?",
+          "hint": "Find the flow decomposers carry out, then the store that flow empties.",
+          "options": [
+            {
+              "text": "the atmosphere",
+              "correct": false
+            },
+            {
+              "text": "the producers",
+              "correct": false
+            },
+            {
+              "text": "fossil fuels",
+              "correct": false
+            },
+            {
+              "text": "dead organic matter",
+              "correct": true
+            }
+          ],
+          "explain": "Decomposition is the main flow out of dead organic matter, so litter piles up. Less decomposition releases less carbon dioxide, so the atmosphere does not gain, and fossilization takes millions of years.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dead organic matter"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecosystems",
+      "heading": "Forests, farms and fossil fuels",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Three invented plots of one pine forest: replanted ten years ago, never felled, and burned last summer. The same trees play three different roles."
+        },
+        {
+          "type": "text",
+          "text": "An ecosystem's role depends on its total carbon inputs and outputs. If photosynthesis takes in more carbon dioxide than respiration by plants, animals and decomposers gives out, there is a net uptake."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{net carbon exchange} = \\text{carbon taken in} - \\text{carbon released} \\qquad (> 0 \\text{: sink}, \\; < 0 \\text{: source}, \\; \\approx 0 \\text{: store in equilibrium})",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The young plot grows fast, so photosynthesis outstrips respiration: a sink. The never-felled plot has stopped gaining biomass, because growth is balanced by death and decay: a store. The burned plot released carbon dioxide in the fire and keeps releasing it as dead trees decay: a source."
+        },
+        {
+          "type": "definition",
+          "term": "carbon sequestration",
+          "statement": "Capturing gaseous carbon dioxide, from the atmosphere or from waste gases, and storing it in solid or liquid form. It happens naturally, as when trees build biomass, and artificially, as when captured gas is pumped deep underground.",
+          "plain": "Taking carbon out of the air and locking it away."
+        },
+        {
+          "type": "definition",
+          "term": "fossil fuel",
+          "statement": "Coal, oil or natural gas: a carbon store formed from the remains of organisms in past eras. Left unmined, its carbon has an almost unlimited residence time; burned, it becomes a carbon source.",
+          "plain": "Ancient carbon locked in rock, until we burn it."
+        },
+        {
+          "type": "text",
+          "text": "Fossil fuels formed when ancient swamps and shallow seas were sinks: dead matter built up faster than it decayed and was buried. Burning them releases in decades carbon that took millions of years to lock away."
+        },
+        {
+          "type": "text",
+          "text": "Farms can be sinks or sources too. No-till farming, cover crops grown between harvests and crop rotation add roots and residues and leave soil undisturbed, so soil carbon tends to build up. Heavy tillage and draining wetlands let oxygen reach organic matter, so decomposers respire it faster; monoculture, often with bare soil between crops, adds fewer roots and residues. Both tend to make the soil a source."
+        },
+        {
+          "type": "text",
+          "text": "Timber crops work the same way over longer timescales. A plantation is a sink while it grows; after harvest, timber built into houses keeps its carbon for decades, while wood burned as fuel releases it at once."
+        },
+        {
+          "type": "example",
+          "id": "ex-tillage-data",
+          "question": "Soil organic carbon in the top 30 cm of two invented maize fields, in tonnes of carbon per hectare. Field A was ploughed every year; field B was never ploughed and grew a rye cover crop each winter. $\\begin{array}{lccc} \\text{Field} & \\text{Year 0} & \\text{Year 5} & \\text{Year 10} \\\\ \\hline \\text{A (ploughed)} & 52.0 & 50.2 & 48.6 \\\\ \\text{B (no-till, cover crop)} & 52.0 & 54.1 & 56.3 \\end{array}$ Describe the changes in soil carbon and explain the difference between the fields. [4]",
+          "steps": [
+            "Describe each trend with values and units: the start, the end and the change.",
+            "Explain each trend with the flows into and out of the soil store."
+          ],
+          "answer": "Field A's soil carbon fell steadily from 52.0 to 48.6 tonnes per hectare, a loss of 3.4 tonnes in 10 years, so the soil acted as a source. Field B's rose from 52.0 to 56.3 tonnes per hectare, a gain of 4.3 tonnes, so it acted as a sink. Ploughing breaks up the soil and lets in oxygen, so decomposers respire organic matter faster and release carbon dioxide. In field B the soil stays undisturbed and the rye photosynthesises through winter, adding roots and residues, so more carbon enters the soil than leaves it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A fell 52.0 to 48.6 (loss 3.4), source; B rose 52.0 to 56.3 (gain 4.3), sink; ploughing lets oxygen in so decomposition faster; cover crop adds carbon, soil undisturbed",
+            "requires": [
+              "48.6",
+              "3.4",
+              "56.3",
+              "4.3",
+              "source",
+              "sink",
+              "oxygen",
+              [
+                "rye",
+                "cover crop"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-heath-budget",
+          "prompt": "Carbon flows on an invented heathland in a drought year, in $\\text{g C m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lc} \\text{Flow} & \\text{Carbon} \\\\ \\hline \\text{photosynthesis} & 820 \\\\ \\text{respiration by plants} & 390 \\\\ \\text{respiration by animals} & 60 \\\\ \\text{respiration by decomposers} & 410 \\end{array}$ Calculate the net carbon exchange of the heathland in $\\text{g C m}^{-2}\\text{ year}^{-1}$, counting uptake as positive and release as negative. Give your answer to the nearest whole number.",
+          "hint": "Total every flow out of the ecosystem before you subtract.",
+          "answer": {
+            "value": -40,
+            "tolerance": 0
+          },
+          "explain": "Release $= 390 + 60 + 410 = 860$, so $820 - 860 = -40$: this year the heathland is a source. Leaving out the decomposers gives $+370$, a sink, the opposite conclusion.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "820-(390+60+410)",
+            "dp": 0,
+            "signed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "oceans",
+      "heading": "The ocean sink and ocean acidification",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Carbon dioxide dissolves into the ocean surface and comes back out of solution as a gas. Cold water holds more dissolved gas than warm water, so cold polar seas tend to take carbon dioxide up and warm tropical seas give some out."
+        },
+        {
+          "type": "text",
+          "text": "Overall the ocean is a sink. NOAA estimates that it absorbs about 30% of the carbon dioxide humans release. But burning fossil fuels releases carbon faster than the ocean can absorb it, so carbon dioxide still builds up in the air."
+        },
+        {
+          "type": "definition",
+          "term": "ocean acidification",
+          "statement": "The fall in the pH of seawater as it absorbs more carbon dioxide, which reacts with water to form carbonic acid. It makes it harder for corals and molluscs to deposit the calcium carbonate of their skeletons and shells.",
+          "plain": "More carbon dioxide in, lower pH, weaker shells."
+        },
+        {
+          "type": "text",
+          "text": "1. Dissolved $\\ce{CO2}$ reacts with water to form carbonic acid, which releases hydrogen ions, so pH falls. 2. Hydrogen ions combine with carbonate ions, leaving fewer free carbonate ions. 3. Corals and molluscs need carbonate ions to deposit calcium carbonate, so they grow more slowly and their shells are thinner."
+        },
+        {
+          "type": "text",
+          "text": "NOAA reports that surface ocean pH has fallen by about 0.1 since the start of the Industrial Revolution, about a 30% rise in acidity. Small falls like this are enough to slow calcium carbonate deposition."
+        },
+        {
+          "type": "example",
+          "id": "ex-reef-acid",
+          "question": "Explain how rising carbon dioxide emissions can harm a coral reef ecosystem through ocean acidification. [7]",
+          "steps": [
+            "Plan a chain: emissions, dissolving, pH, carbonate ions, calcium carbonate, reef structure, the wider ecosystem.",
+            "Make each link one marking point, with its cause and its effect."
+          ],
+          "answer": "Burning fossil fuels raises the concentration of carbon dioxide in the atmosphere, so more dissolves into surface seawater. The dissolved carbon dioxide reacts with water to form carbonic acid, which releases hydrogen ions and lowers the pH of the water. The hydrogen ions combine with carbonate ions, so fewer carbonate ions are available to marine organisms. Corals need carbonate ions to deposit the calcium carbonate of their skeletons, so they grow more slowly and build weaker skeletons. Reef growth can then fall behind erosion by waves and grazing animals, so the reef's structure shrinks. Fewer crevices and surfaces mean fewer habitats and niches, so populations of reef fish and invertebrates decline and biodiversity falls. Molluscs such as giant clams also struggle to build shells, weakening the food webs that depend on them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "more CO2 dissolves; carbonic acid releases hydrogen ions, pH falls; fewer carbonate ions; less calcium carbonate deposited by corals; reef structure shrinks; fewer habitats, biodiversity falls; molluscs' shells weaker",
+            "requires": [
+              "carbonic acid",
+              "hydrogen ions",
+              "pH",
+              "carbonate ions",
+              "calcium carbonate",
+              [
+                "habitats",
+                "habitat"
+              ],
+              "biodiversity"
+            ],
+            "forbids": [
+              "acid rain",
+              "ozone"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-snail-shells",
+          "prompt": "Data from an invented monitoring site in the open ocean, far from any coast or industry: $\\begin{array}{lccc} \\text{Year} & 2000 & 2010 & 2020 \\\\ \\hline \\text{surface pH} & 8.11 & 8.09 & 8.07 \\\\ \\text{water temperature (}^{\\circ}\\text{C)} & 14.2 & 14.3 & 14.2 \\\\ \\text{mean shell thickness of a sea snail } (\\mu\\text{m}) & 12.4 & 11.5 & 10.6 \\end{array}$ Which cause best explains the thinner shells?",
+          "hint": "Test each cause against every row of the table and against the site's location.",
+          "options": [
+            {
+              "text": "more dissolved CO₂ forming carbonic acid",
+              "correct": true
+            },
+            {
+              "text": "acid rain from sulfur dioxide",
+              "correct": false
+            },
+            {
+              "text": "more UV light through the ozone hole",
+              "correct": false
+            },
+            {
+              "text": "warmer water dissolving more CO₂",
+              "correct": false
+            }
+          ],
+          "explain": "The pH fell while the temperature barely changed: more dissolved carbon dioxide formed carbonic acid, leaving fewer carbonate ions for shells. Acid rain falls downwind of industry and is not what lowers ocean pH, and warm water holds less carbon dioxide, not more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "more dissolved CO₂ forming carbonic acid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measures",
+      "heading": "Measures to protect the carbon cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Measures work in two ways: put less carbon into the atmosphere, or take more out."
+        },
+        {
+          "type": "text",
+          "text": "1. Low-carbon technologies. Wind, solar and hydroelectric power, and electric transport, replace burning fossil fuels."
+        },
+        {
+          "type": "text",
+          "text": "2. Less disruption. Burn less fossil fuel (better insulation, public transport), plough less, and stop deforestation, so existing stores stay locked up."
+        },
+        {
+          "type": "text",
+          "text": "3. Reforestation. Replanting cleared land creates young forests that act as sinks while they grow."
+        },
+        {
+          "type": "text",
+          "text": "4. Artificial sequestration. Carbon capture and storage (CCS) separates carbon dioxide from waste gases and pumps it into porous rock deep underground. At Norway's Sleipner gas field, carbon dioxide removed from natural gas has been injected under the North Sea since 1996: more than 19 million tonnes by the end of 2020."
+        },
+        {
+          "type": "examTip",
+          "text": "To outline a measure, say how it works, not just its name. The May 2024 mark scheme wanted more than \"reforestation\": add that new trees absorb carbon dioxide by photosynthesis and store the carbon as biomass."
+        },
+        {
+          "type": "example",
+          "id": "ex-clearing-ban",
+          "question": "An invented province, P, banned forest clearing in 2015. Its neighbour, Q, did not. Forest cleared each year, in thousand hectares: $\\begin{array}{lcccc} \\text{Year} & 2014 & 2016 & 2018 & 2020 \\\\ \\hline \\text{P (ban)} & 48 & 21 & 15 & 12 \\\\ \\text{Q (no ban)} & 30 & 38 & 44 & 47 \\end{array}$ Using the data, evaluate the ban as a way to reduce carbon release. [3]",
+          "steps": [
+            "Give a strength with values from the table.",
+            "Give a limitation with values, then a conclusion that weighs the two."
+          ],
+          "answer": "Strength: clearing in P fell from 48 to 12 thousand hectares a year, a 75% fall, so far less forest carbon is released by burning and decay and more forest stays as a store. Limitation: clearing in Q rose from 30 to 47 thousand hectares, so some clearing seems to have moved across the border; the two provinces together fell only from 78 to 59, about 24%. Conclusion: the ban worked where it applied, but its effect on the carbon cycle depends on neighbours adopting it too and on enforcement.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strength: P fell 48 to 12, 75%; limitation: Q rose 30 to 47, total only 78 to 59 (about 24%); conclusion: depends on neighbours and enforcement",
+            "requires": [
+              "75%",
+              "47",
+              [
+                "59",
+                "24%"
+              ],
+              "depends on"
+            ],
+            "forbids": [
+              "no effect at all"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-country-measures",
+          "prompt": "Yearly carbon flows for an invented country, in million tonnes of carbon: $\\begin{array}{lc} \\text{Flow} & \\text{Carbon} \\\\ \\hline \\text{burning coal for power} & 42 \\\\ \\text{burning vehicle fuel} & 24 \\\\ \\text{forest clearing} & 34 \\\\ \\text{uptake by regrowing forest} & 12 \\end{array}$ Each measure below changes only the flow it names. Which one cuts the country's net carbon release the most?",
+          "hint": "Work out how many million tonnes each measure changes.",
+          "options": [
+            {
+              "text": "replace a third of coal power with solar",
+              "correct": false
+            },
+            {
+              "text": "double the regrowing forest's uptake",
+              "correct": false
+            },
+            {
+              "text": "cut vehicle fuel use by a quarter",
+              "correct": false
+            },
+            {
+              "text": "halve forest clearing",
+              "correct": true
+            }
+          ],
+          "explain": "Halving clearing saves $34 \\div 2 = 17$; solar saves $42 \\div 3 = 14$; doubling uptake removes another $12$; the fuel cut saves $24 \\div 4 = 6$ million tonnes. Coal is the biggest source, but replacing a third of it saves less than halving clearing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "halve forest clearing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For relying on forests: growing forests take up carbon as they add biomass, protecting them is cheap compared with engineering, and their wood and soil hold carbon for decades."
+        },
+        {
+          "type": "text",
+          "text": "Against: fire, pests, drought and logging can turn a sink into a source within a season, and warming makes these more common. Forests also cannot absorb carbon as fast as fossil fuels release it."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on the time frame, on how often forests are disturbed, on whether laws against clearing are enforced, and on how much the climate warms."
+        },
+        {
+          "type": "text",
+          "text": "An [[ecocentric|ecocentric]] view protects forests and lets them regrow naturally. An [[anthropocentric|anthropocentric]] view weighs the timber and jobs they give people. A [[technocentric|technocentric]] view trusts technology more, backing artificial sequestration alongside forests. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-forest-sinks",
+          "question": "To what extent can the world's forests be relied on to remain carbon sinks? [9]",
+          "steps": [
+            "Plan. Definitions: sink, source, net carbon exchange. Claim: forests take up a large share of emissions (2011 global estimate). Counterclaim: disturbance turns forests into sources (British Columbia pine beetle). Judgement: only in part, because it depends on fire, pests, clearing and warming.",
+            "Claim (with example). A forest is a sink when photosynthesis exceeds respiration, so it gains carbon overall. Forests have done this on a huge scale: a 2011 study using forest inventories estimated that the world's forests took up 2.4 billion tonnes of carbon a year between 1990 and 2007. Growing forests lock this carbon in wood and soil for decades or longer.",
+            "Counterclaim (with example). A sink becomes a source when trees die faster than they grow. In British Columbia, Canada, a mountain pine beetle outbreak struck 374,000 square kilometres of forest. A 2008 study estimated it would cost the region 270 million tonnes of carbon from 2000 to 2020, turning the forest from a small net sink into a large net source. Climate change helped the outbreak spread."
+          ],
+          "answer": "Conclusion (judgement). Forests can be relied on as sinks only in part. Globally they still take up a large amount of carbon, but each forest stays a sink only while growth beats death and decay. It depends on preventing fires, pests and clearing, on enforcing protection, and on how fast the climate warms, so forests support emission cuts but cannot replace them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only in part: forests are a large global sink now, but disturbance can make any forest a source; depends on fires, pests, clearing, enforcement and warming",
+            "requires": [
+              "only in part",
+              "depends on",
+              "sink",
+              [
+                "fires",
+                "fire"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: definitions and terminology, two specific dated examples with figures, a balanced claim and counterclaim, and a judgement that says what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-bus-counterclaim",
+          "prompt": "A town council claims: \"Replacing our 120 diesel buses with electric buses will cut the town's carbon dioxide emissions.\" Which statement is a counterclaim to this?",
+          "hint": "A counterclaim gives a reason the claim might be wrong.",
+          "options": [
+            {
+              "text": "electric motors waste less energy as heat",
+              "correct": false
+            },
+            {
+              "text": "electric buses cost more to buy than diesel ones",
+              "correct": false
+            },
+            {
+              "text": "the old buses burn diesel, a fossil fuel",
+              "correct": false
+            },
+            {
+              "text": "most of the town's electricity comes from coal",
+              "correct": true
+            }
+          ],
+          "explain": "If the electricity comes from burning coal, the carbon dioxide is released at the power station instead of the bus, so emissions may barely fall. The higher price is a reason against the plan, but not against the claim that emissions will fall. The other two statements are reasons the claim is right.",
+          "verify": {
+            "kind": "choice",
+            "truth": "most of the town's electricity comes from coal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "formula",
+          "tex": "\\text{residence time} = \\dfrac{\\text{size of store}}{\\text{rate of flow in (= rate of flow out)}} \\qquad \\text{(store in equilibrium)}",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Net carbon exchange = carbon taken in − carbon released. Positive: a sink (net accumulation). Negative: a source (net release). About zero: a store in equilibrium."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Carbon transformations: photosynthesis, respiration, decomposition, combustion, fossilization. Carbon transfers: feeding, defecation, death, dissolving into water."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Young, growing forest: sink. Mature forest whose growth is balanced by death and decay: store in equilibrium. Forest burned or cleared: source. No-till, cover crops and crop rotation tend to make farm soil a sink; heavy tillage, monoculture and wetland drainage tend to make it a source."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ocean acidification: more dissolved $\\ce{CO2}$ forms carbonic acid, pH falls, fewer carbonate ions remain, so corals and molluscs deposit less calcium carbonate. Acid rain is not the cause."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: carbon cycle. Draw stores as labelled boxes (atmosphere, producers, consumers, dead organic matter, fossil fuels, ocean) and flows as arrows named with their process."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Calling photosynthesis or respiration a transfer because carbon moves between stores. Both also change carbon's chemical form, so they are transformations; a flow is a transfer only when the form stays the same.",
+    "Blaming acid rain for ocean acidification. Sulfur dioxide and nitrogen oxides cause acid deposition, and the May 2023 mark scheme refused them for ocean pH; the cause is dissolved carbon dioxide forming carbonic acid.",
+    "Dividing the flow by the store to find residence time. Divide the size of the store by the yearly flow, so the answer comes out in years.",
+    "Naming plants, animals or a flow such as combustion when asked for an inorganic carbon store. The May 2024 mark scheme refused these; give the atmosphere or the oceans, which it credited along with soils and rock."
+  ],
+  "examTips": [
+    "\"Describe how forests act as stores, sinks and sources\": the May 2026 mark scheme wanted holding for a store, absorbing for a sink and releasing for a source, and refused answers as brief as \"trees store carbon dioxide\".",
+    "\"Calculate the net gain\" of a store: add every input and every output first, then subtract, and give the units, such as $\\text{g C m}^{-2}\\text{ year}^{-1}$.",
+    "A 7-mark \"Explain\" on the carbon cycle rewards a chain: make each link (cause, what it changes, effect on organisms) its own sentence."
+  ],
+  "readingMinutes": 30
+}

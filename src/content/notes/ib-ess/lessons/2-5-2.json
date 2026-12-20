@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.5.2",
+  "slug": "succession-in-depth-productivity-r-and-k-strategists-and-climax-debates",
+  "title": "Succession in depth: productivity, r- and K-strategists and climax debates",
+  "level": "AHL",
+  "topic": 2,
+  "summary": "Where a [[succession|succession]] ends depends on more than climate: bedrock, slope, drainage, fire and herbivores all steer it. As succession runs, gross productivity rises but community respiration catches up, so net productivity peaks part-way and falls towards zero at the climax, while [[k-strategist|K-strategists]] replace [[r-strategist|r-strategists]]. The single-climax idea is debated, and people can hold a community as a [[plagioclimax|plagioclimax]].",
+  "goals": [
+    {
+      "text": "Explain how climate, bedrock, slope, drainage, fire and consumers decide the community a succession ends in.",
+      "bullets": [
+        "2.5.9"
+      ]
+    },
+    {
+      "text": "Describe and explain, from data, how GP, R and NP change between pioneer and climax stages.",
+      "bullets": [
+        "2.5.10"
+      ]
+    },
+    {
+      "text": "Explain why r-strategists dominate early stages and K-strategists dominate climax communities.",
+      "bullets": [
+        "2.5.11"
+      ]
+    },
+    {
+      "text": "Discuss why ecologists doubt a single climax, using the Vera wood-pasture hypothesis and alternative stable states.",
+      "bullets": [
+        "2.5.12"
+      ]
+    },
+    {
+      "text": "Recognise a [[plagioclimax|plagioclimax]] and evaluate whether to maintain one.",
+      "bullets": [
+        "2.5.13"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.5.1",
+    "2.2.2",
+    "2.1.5"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "plagioclimax examples",
+    "GPP and NPP during succession",
+    "r and K strategists in succession",
+    "Vera wood pasture hypothesis",
+    "alternative stable states",
+    "factors affecting the climax community"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-np-plantation",
+      "prompt": "An invented young pine plantation has GP $= 24\\,500 \\text{ kJ m}^{-2}\\text{ year}^{-1}$ and loses $9\\,800 \\text{ kJ m}^{-2}\\text{ year}^{-1}$ to respiration. What is its NP, in $\\text{kJ m}^{-2}\\text{ year}^{-1}$?",
+      "hint": "Net means what is left after the loss.",
+      "options": [
+        {
+          "text": "$\\text{NP} = 34300$",
+          "correct": false
+        },
+        {
+          "text": "$\\text{NP} = 14700$",
+          "correct": true
+        },
+        {
+          "text": "$\\text{NP} = 0.4$",
+          "correct": false
+        }
+      ],
+      "explain": "NP $=$ GP $- R = 24\\,500 - 9\\,800 = 14\\,700$. Adding gives $34\\,300$, and $9\\,800 \\div 24\\,500 = 0.4$ is the share respired, not NP. Revise it in {{lesson:2.2.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "24500-9800"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-seabird-strategy",
+      "prompt": "On an invented sea cliff, a petrel lays one egg every two years and feeds its chick for six months. A gull on the same cliff lays three eggs every year and feeds its chicks for six weeks. Which bird is nearer the K-strategist end of the spectrum, and why?",
+      "hint": "Compare how many young each bird raises and how much care each one gets.",
+      "options": [
+        {
+          "text": "the gull: it breeds more often, so it is more stable",
+          "correct": false
+        },
+        {
+          "text": "the gull: more eggs mean more of its young survive",
+          "correct": false
+        },
+        {
+          "text": "the petrel: breeding rarely means a short life",
+          "correct": false
+        },
+        {
+          "text": "the petrel: few young, each given long care",
+          "correct": true
+        }
+      ],
+      "explain": "K-strategists put a lot of care into few offspring, as the petrel does. Breeding often with many eggs and short care is the r end, and rare breeding goes with a long life, not a short one. The labels are relative: the gull is only nearer r than the petrel. Revise it in {{lesson:2.1.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the petrel: few young, each given long care"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "final-community",
+      "heading": "What decides the final community",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two hillsides in the same climate can end their successions in very different places. Climate sets the broad biome; local conditions decide what actually grows at the end ({{lesson:2.5.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Bedrock and soil. Rock weathers into the soil's minerals. Ultra-basic rocks such as serpentine give soils low in calcium and major nutrients but high in magnesium and toxic metals like nickel. Only sparse, tolerant specialists grow on them."
+        },
+        {
+          "type": "text",
+          "text": "Geomorphology. On steep slopes, soil slips and washes downhill, so it stays thin. On flat ground that drains badly, water fills the soil's air spaces, roots run short of oxygen, and a bog replaces woodland."
+        },
+        {
+          "type": "text",
+          "text": "Fire and weather. Fires, droughts, gales and floods reset parts of a succession. Where they recur, the community stays at an earlier stage or is made of species that survive them."
+        },
+        {
+          "type": "text",
+          "text": "Top-down influences. Consumers steer the outcome too. African elephants push over and eat young trees, keeping savannah open ({{lesson:2.1.4}}). After wolves were reintroduced to Yellowstone in 1995, elk numbers fell and willows grew taller in some valleys, though how much of this the wolves caused is still debated."
+        },
+        {
+          "type": "example",
+          "id": "ex-island-local-factors",
+          "question": "On an invented island with a mild, wet climate, succession on deep, well-drained soil ends in oak woodland. Outline four ways in which local conditions could make succession at other sites on the island end in a different community. [4]",
+          "steps": [
+            "Give four different factors, one per sentence, each with its effect on what can grow."
+          ],
+          "answer": "On steep slopes, soil keeps slipping downhill, so it stays thin and only grasses, heather or scattered shrubs can root. On flat ground with poor drainage, the soil becomes waterlogged and short of oxygen, so tree roots die and a bog of mosses and sedges develops. Where the bedrock is ultra-basic, such as serpentine, the soil is poor in nutrients and rich in magnesium and nickel, so only a sparse community of tolerant specialists grows. On exposed headlands, frequent gales and salt spray kill tree shoots, so the community stays as low grassland or scrub.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "steep slopes keep soil thin; poor drainage causes waterlogging and bog; ultra-basic bedrock gives toxic, nutrient-poor soil; gales and salt spray stop trees",
+            "requires": [
+              [
+                "steep slopes",
+                "steep"
+              ],
+              "waterlogged",
+              [
+                "ultra-basic",
+                "serpentine"
+              ],
+              [
+                "gales",
+                "salt spray"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hillside-top-down",
+          "prompt": "Four invented plots on one hillside share a climate and were cleared 90 years ago. $\\begin{array}{lcccc} \\text{Plot} & \\text{Soil depth (cm)} & \\text{Deer per km}^2 & \\text{Fires since clearing} & \\text{Tree cover (\\%)} \\\\ \\hline \\text{P} & 62 & 2 & 0 & 85 \\\\ \\text{Q} & 60 & 27 & 0 & 9 \\\\ \\text{R} & 14 & 3 & 0 & 31 \\\\ \\text{S} & 58 & 2 & 4 & 22 \\end{array}$ Which plot's low tree cover is best explained by a top-down influence?",
+          "hint": "Compare each low-cover plot with plot P, then decide which difference comes from another trophic level.",
+          "options": [
+            {
+              "text": "plot R",
+              "correct": false
+            },
+            {
+              "text": "plot Q",
+              "correct": true
+            },
+            {
+              "text": "plot S",
+              "correct": false
+            }
+          ],
+          "explain": "Plot Q differs from P only in deer: browsing herbivores, a higher trophic level, eat the seedlings. Plot R's thin soil limits trees from below, an abiotic factor, and plot S's repeated fires are a disturbance.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plot Q"
+          }
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "heading": "GP, R and NP through succession",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Here R is the respiration of the whole community: producers, consumers and decomposers. So NP $=$ GP $- R$ ({{lesson:2.2.2}}) is the community's net gain in biomass per unit area per year."
+        },
+        {
+          "type": "text",
+          "text": "Early stages. Producers are few and conditions are harsh, so GP is low. Little biomass and few consumers respire, so most of GP is kept: NP is a high share of GP and biomass builds up. When the guide and mark schemes say early NP is \"high\", they mean this share, not the amount: a small GP gives a small NP in kJ."
+        },
+        {
+          "type": "text",
+          "text": "Later stages. Plant cover, soil and consumers all increase, so GP rises and may be high in the [[climax-community|climax community]]. But the huge standing biomass and the many consumers and decomposers respire almost all of it. R catches up with GP, so NP approaches zero: the climax stores a lot but no longer grows."
+        },
+        {
+          "type": "text",
+          "text": "Data from an invented [[primary-succession|primary succession]] on spoil heaps left by an old coal mine, in thousand $\\text{kJ m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lccccc} \\text{Years since tipping stopped} & 10 & 40 & 80 & 150 & 300 \\\\ \\hline \\text{GP} & 3.0 & 16.0 & 28.0 & 36.0 & 38.0 \\\\ R & 0.9 & 6.4 & 15.4 & 28.8 & 37.0 \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "2-5-2-productivity-succession",
+          "alt": "Line graph of invented data from a primary succession on spoil heaps left by an old coal mine. The x-axis is time since tipping stopped, from 0 to 300 years; the y-axis is productivity in thousand kJ per square metre per year, from 0 to 40. Each line has points at 10, 40, 80, 150 and 300 years. Gross productivity (GP, solid line) rises 3.0, 16.0, 28.0, 36.0, 38.0 and levels off. Community respiration (R, dashed line) rises 0.9, 6.4, 15.4, 28.8, 37.0 and almost meets GP at 300 years. Net productivity (NP, second solid line) rises 2.1, 9.6, to a peak of 12.6 at 80 years, then falls to 7.2 and 1.0.",
+          "caption": "Invented data: GP levels off while community respiration keeps rising, so NP rises, peaks and then falls."
+        },
+        {
+          "type": "example",
+          "id": "ex-spoil-np",
+          "question": "Using the table and the figure, describe and explain how NP changes during this succession. [4]",
+          "steps": [
+            "Work out NP $=$ GP $- R$ at each age: $2.1, 9.6, 12.6, 7.2, 1.0$ thousand $\\text{kJ m}^{-2}\\text{ year}^{-1}$.",
+            "Share of GP respired: $\\frac{0.9}{3.0} \\times 100 = 30\\%$ at 10 years; $\\frac{37.0}{38.0} \\times 100 \\approx 97\\%$ at 300 years.",
+            "Describe with values and units, then give a reason for each phase."
+          ],
+          "answer": "NP rises from 2.1 thousand kJ m⁻² year⁻¹ at 10 years to a peak of 12.6 at 80 years, then falls to 1.0 at 300 years. At first few producers grow on the bare spoil, so GP is low, but only 30% of it is respired, so NP is a high proportion of GP (70%) and most of the gain is stored as new biomass. GP then rises faster than R as plant cover and soil build up, so NP grows. Later the large standing biomass and a bigger community of consumers and decomposers respire about 97% of GP, so NP approaches zero and biomass stops increasing.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "NP rises from 2.1 to a peak of 12.6 at 80 years then falls to 1.0; low respiration share early; R catches up with GP later so NP approaches zero",
+            "requires": [
+              "12.6",
+              "80 years",
+              "1.0",
+              "respired",
+              "approaches zero"
+            ],
+            "forbids": [
+              "energy is recycled",
+              "produces energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-climax-stage",
+          "prompt": "Four stages of another invented succession are listed in random order, in thousand $\\text{kJ m}^{-2}\\text{ year}^{-1}$: $\\begin{array}{lcccc} \\text{Stage} & \\text{W} & \\text{X} & \\text{Y} & \\text{Z} \\\\ \\hline \\text{GP} & 33.5 & 4.2 & 41.0 & 37.5 \\\\ R & 21.0 & 1.5 & 31.0 & 36.6 \\end{array}$ Which stage is most likely the climax community?",
+          "hint": "Work out what each stage keeps after respiration.",
+          "options": [
+            {
+              "text": "stage Y",
+              "correct": false
+            },
+            {
+              "text": "stage Z",
+              "correct": true
+            },
+            {
+              "text": "stage W",
+              "correct": false
+            }
+          ],
+          "explain": "NP is W $12.5$, X $2.7$, Y $10.0$ and Z $0.9$. Only Z respires almost all its GP, the climax pattern. Y has the highest GP but still gains $10.0$ a year, so it is still growing; W gains the most, a middle stage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "stage Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "strategists",
+      "heading": "From r-strategists to K-strategists",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "You met [[r-strategist|r-strategists]] and [[k-strategist|K-strategists]] in {{lesson:2.1.5}}. Succession sorts them in time: conditions at each stage favour one strategy."
+        },
+        {
+          "type": "text",
+          "text": "Early on, the [[pioneer-community|pioneer community]] is made of whoever gets there first and breeds fastest. Later, populations sit near [[carrying-capacity|carrying capacity]], and the winners are whoever survives crowding and shade. Each stage changes the conditions, and competition decides who replaces whom."
+        },
+        {
+          "type": "example",
+          "id": "ex-landslide-strategists",
+          "question": "On bare rubble left by an invented landslide in a temperate forest, succession runs from mosses to birch scrub to beech woodland. Explain how, during this succession, K-strategists come to replace r-strategists. [7]",
+          "steps": [
+            "Seven marks: walk through the stages in order, one developed point per sentence, linking each trait to the conditions of its stage."
+          ],
+          "answer": "The fresh rubble is open and sunny but short of soil, water and nutrients, and no competitors are there yet. r-strategists arrive first because they make huge numbers of small spores or seeds that wind carries far, such as moss spores and birch seeds. They grow fast, mature early and tolerate harsh conditions, so they colonize before anything else can. As the pioneers die, their remains add humus and their roots break up the rock, so the soil deepens and holds more water and nutrients. Larger, longer-lived plants can then establish, and their canopy shades the ground. Light-demanding seedlings cannot grow in this shade, while beech seedlings live on the food stored in their large nuts and tolerate shade, so beech outcompetes the birch. Near the climax, conditions are stable and resources are used close to carrying capacity, so K-strategists, with few well-provisioned offspring that mostly survive, dominate.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "pioneers are r-strategists: many small wind-dispersed seeds, fast maturity, tolerate harsh conditions; they build soil; taller plants shade; large-seeded K-strategists outcompete in shade; stable conditions near carrying capacity favour few, well-provisioned offspring",
+            "requires": [
+              "wind",
+              [
+                "mature early",
+                "grow fast"
+              ],
+              "humus",
+              "shade",
+              [
+                "outcompete",
+                "outcompetes"
+              ],
+              [
+                "large nuts",
+                "food stored"
+              ],
+              "carrying capacity",
+              "few"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-oldest-plot",
+          "prompt": "Four invented plots on an abandoned quarry floor were surveyed in the same summer. $\\begin{array}{lccc} \\text{Plot} & \\text{Plant species} & \\text{Annuals (\\% of species)} & \\text{Mean seed mass (mg)} \\\\ \\hline \\text{J} & 12 & 75 & 0.4 \\\\ \\text{K} & 31 & 40 & 3.5 \\\\ \\text{L} & 26 & 8 & 58 \\\\ \\text{M} & 22 & 55 & 1.2 \\end{array}$ Which plot has most likely been undergoing succession for longest?",
+          "hint": "Ask which columns show the life strategies of the plants, and which strategy wins late in succession.",
+          "options": [
+            {
+              "text": "plot L",
+              "correct": true
+            },
+            {
+              "text": "plot K",
+              "correct": false
+            },
+            {
+              "text": "plot J",
+              "correct": false
+            }
+          ],
+          "explain": "Plot L has the fewest short-lived annuals and the heaviest seeds, signs of K-strategists in a stable community. K has the most species, but diversity often peaks before the climax, as dominant species shade others out. J has few species but mostly annuals with tiny seeds: a pioneer stage.",
+          "verify": {
+            "kind": "choice",
+            "truth": "plot L"
+          }
+        }
+      ]
+    },
+    {
+      "id": "climax-debates",
+      "heading": "One climax or many, and the plagioclimax",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The classic view was that each climate leads, through a fixed series of [[seral-stage|seral stages]], to one climax community. Ecologists now doubt this. Almost no land has escaped human influence, so we often cannot know what would grow without people."
+        },
+        {
+          "type": "text",
+          "text": "The Vera wood-pasture hypothesis. In his 2000 book Grazing Ecology and Forest History, the Dutch ecologist Frans Vera argued that lowland Europe before farming was not closed forest. He saw a shifting mosaic of grassland, scrub and groves, kept open by large wild grazers such as aurochs, European bison, red deer and wild horses."
+        },
+        {
+          "type": "text",
+          "text": "For it: oak and hazel pollen is common in early records, yet oak seedlings need light and hazel flowers well only in sunlight. Against it: Ireland, with few large grazers, shows similar oak and hazel pollen, and fossil beetles of open ground are present but scarce. So open patches existed, but how much is still argued."
+        },
+        {
+          "type": "text",
+          "text": "Alternative stable states. Random events can send the same site to different stable communities. A fire in a dry year may turn young woodland into grassland; dry grass burns easily, and repeated fires kill tree seedlings, a feedback that holds the grassland. Woodland nearby shades out grass and stays damp, so it rarely burns. A switch between such states is a [[regime-shift|regime shift]] ({{lesson:1.2.2}})."
+        },
+        {
+          "type": "check",
+          "id": "check-bracken-clearings",
+          "prompt": "Two invented clearings in the same forest have the same soil, slope and climate, and were cleared in the same year. In clearing 1, bracken, a fern, happened to arrive first; its dense shade and thick litter stop tree seedlings growing. In clearing 2, birch seeds arrived first, and it is now birch and oak woodland. Sixty years later, clearing 1 is still bracken. Which statement best explains the difference?",
+          "hint": "Rule out the explanations the stated facts contradict.",
+          "options": [
+            {
+              "text": "clearing 1 is a seral stage that will become woodland within a few years",
+              "correct": false
+            },
+            {
+              "text": "the soils of the two clearings must differ in nutrients or drainage",
+              "correct": false
+            },
+            {
+              "text": "an early chance event left each clearing in a different stable state",
+              "correct": true
+            },
+            {
+              "text": "clearing 1 is a plagioclimax caused by the way it was cleared",
+              "correct": false
+            }
+          ],
+          "explain": "Soil, slope, climate and clearing were the same, so only the order of arrival differs, and bracken's shade is a feedback that has held clearing 1 for sixty years. Calling it a seral stage assumes one climax; calling it a plagioclimax needs ongoing human activity, which there is none of.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an early chance event left each clearing in a different stable state"
+          }
+        },
+        {
+          "type": "definition",
+          "term": "plagioclimax",
+          "statement": "A community whose succession has been stopped or diverted by human activity, such as livestock grazing, burning, cutting or the removal of top carnivores, so it differs from the climax that would otherwise develop. It usually lasts only while the activity continues.",
+          "plain": "A stage people hold in place, which moves on when they stop."
+        },
+        {
+          "type": "text",
+          "text": "Livestock grazing eats tree seedlings, so upland sheep pasture stays as grass. On many British grouse moors, small patches of heather are burned in rotation: grouse get young shoots, and tree seedlings die. Mowing and cutting hold road verges and reedbeds in the same way."
+        },
+        {
+          "type": "text",
+          "text": "Removing top carnivores works indirectly: herbivores multiply and browse young trees. When the activity stops, [[secondary-succession|secondary succession]] usually moves on again, though not always to the old climax. Wild herbivores at natural numbers and lightning fires, by contrast, shape natural communities, not plagioclimaxes."
+        },
+        {
+          "type": "example",
+          "id": "ex-valley-deer",
+          "question": "Two invented upland valleys lie in a climate where pine forest is the expected climax. In valley A, wolves still hunt the red deer, which keep a few grassy glades open among the pines. In valley B, the last wolves were shot 200 years ago; deer numbers have grown, the valley floor is grass and heather, and young pines grow thickly only inside a deer-proof fence put up 20 years ago. Explain why valley B's grass and heather is a plagioclimax but valley A's glades are not. [3]",
+          "steps": [
+            "Three marks: the human cause in valley B and how it stops succession, the evidence from the fence, and what keeps valley A's glades open instead."
+          ],
+          "answer": "In valley B, shooting the wolves, a human activity, removed the top-down control on the deer, so their numbers rose and they eat pine seedlings and saplings, stopping succession towards the pine-forest climax. The fence shows that succession resumes once browsing stops, so the grass and heather are held there by human action. In valley A, the glades are kept open by wild deer held at natural numbers by their predators, so they are part of a natural community, not a plagioclimax.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "B: human removal of wolves lets deer increase; deer eat seedlings so succession to pine forest stops; fenced plot shows succession resumes, so it is human-held. A: wild deer at natural numbers under predators, a natural community",
+            "requires": [
+              "human",
+              [
+                "seedlings",
+                "saplings"
+              ],
+              "succession",
+              "fence",
+              "natural numbers"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-which-plagioclimax",
+          "prompt": "Each community below is in a climate where the climax is broadleaf woodland. Which one is a plagioclimax?",
+          "hint": "Ask what holds each community where it is, and whether it will last.",
+          "options": [
+            {
+              "text": "a bog on a flat plateau where rainwater never drains away",
+              "correct": false
+            },
+            {
+              "text": "grassland under a power line, where crews keep cutting back the saplings",
+              "correct": true
+            },
+            {
+              "text": "a grassland kept open by herds of wild bison",
+              "correct": false
+            },
+            {
+              "text": "a field abandoned fifteen years ago, now thick with birch saplings",
+              "correct": false
+            }
+          ],
+          "explain": "Cutting saplings is a human activity that stops succession, so the strip is a plagioclimax. The bog is held by waterlogging and the grassland by wild grazers, both natural. The abandoned field is a seral stage of secondary succession, moving on now that people have left.",
+          "verify": {
+            "kind": "choice",
+            "truth": "grassland under a power line, where crews keep cutting back the saplings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: keep the plagioclimax or let succession run?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For keeping it. Many specialists live only in the open, early-stage community. Stop the management and scrub shades them out, so they vanish locally. Some plagioclimaxes also carry cultural value and livelihoods, such as grazing, reed for thatch or grouse shooting."
+        },
+        {
+          "type": "text",
+          "text": "For letting succession run. A plagioclimax needs work for ever, which costs money and labour. The climax usually stores more carbon and runs itself, and restoring natural processes is what rewilding aims for ({{lesson:3.3.1}})."
+        },
+        {
+          "type": "text",
+          "text": "It depends on whether the specialists have refuges elsewhere, the scale (a landscape can keep a mosaic of both), the time frame, who pays and who benefits, and the decision makers' [[environmental-value-system|environmental value system]]."
+        },
+        {
+          "type": "text",
+          "text": "An [[ecocentric|ecocentric]] view may favour letting natural processes run, or may defend the species a plagioclimax shelters. An [[anthropocentric|anthropocentric]] view weighs livelihoods, landscape and carbon for people. A [[technocentric|technocentric]] view may trust cutting or controlled burning guided by monitoring. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-plagioclimax-law",
+          "question": "To what extent should conservation law protect plagioclimax communities, rather than let succession continue? [9]",
+          "steps": [
+            "Plan. Definitions: plagioclimax, climax community. Claim: law should protect plagioclimaxes whose specialists live nowhere else (Dorset heaths). Counterclaim: law should stop management that harms a more valuable natural community (England's 2021 burning rules on deep peat). Judgement: to a large extent, because it depends on what each community holds and what its upkeep damages.",
+            "Claim (with example). Lowland heath is a plagioclimax: people cleared the forest, and grazing, cutting and burning kept trees out. The Dorset heaths hold all six native British reptile species, including two heathland specialists, the sand lizard and smooth snake. Through the lens of environmental law, the Dorset Heaths were made a Special Area of Conservation under the EU Habitats Directive (1992), so scrub is cut to hold back succession.",
+            "Counterclaim (with example). Protecting one plagioclimax can harm a rarer community. Grouse moors are burned to keep young heather, but on blanket bog burning damages the peat. So England's Heather and Grass Burning Regulations 2021 banned unlicensed burning on peat deeper than 40 cm in protected sites, and a 2025 amendment cut this to 30 cm. Here the law sides with the bog."
+          ],
+          "answer": "Conclusion (judgement). Law should protect plagioclimax communities to a large extent, but not all of them. Protection is justified where specialist species have nowhere else to live, as on the Dorset heaths, but not where the upkeep damages a rarer or more carbon-rich community, as burning does on deep peat. It depends on what each community holds and what its management harms.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: to a large extent but not all; protect where specialists have nowhere else, not where upkeep damages a rarer or carbon-rich community; depends on what each holds and what management harms",
+            "requires": [
+              "Conclusion",
+              "to a large extent",
+              "depends on",
+              [
+                "nowhere else",
+                "specialist"
+              ],
+              [
+                "peat",
+                "carbon"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "This meets the markbands: knowledge and understanding, ESS terminology, dated examples, balanced claim and counterclaim, an HL law lens and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-reedbed-counterclaim",
+          "prompt": "The invented Marrow Fen reserve is a reedbed, cut every winter so it does not turn into wet woodland. A manager argues: \"We should keep cutting the reedbed.\" Which statement is a counterclaim to this argument?",
+          "hint": "A counterclaim gives a reason for the opposite decision.",
+          "options": [
+            {
+              "text": "left uncut, it would become wet willow woodland, now rarer in the county",
+              "correct": true
+            },
+            {
+              "text": "bitterns, a rare heron, nest here only among young, dense reed stems",
+              "correct": false
+            },
+            {
+              "text": "the cut reed is sold to thatchers, which pays for the winter cutting",
+              "correct": false
+            },
+            {
+              "text": "the reeds here have been cut every winter for more than a century",
+              "correct": false
+            }
+          ],
+          "explain": "Wet woodland being rarer is a reason to stop cutting and let succession run. The bitterns and the thatch income both support cutting. A century of cutting shows the reedbed is a plagioclimax; at most it adds cultural value, which also supports cutting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "left uncut, it would become wet willow woodland, now rarer in the county"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Productivity in succession (R = community respiration, NP = GP − R): early, GP is low but NP is a high proportion of it, so biomass builds up; NP usually peaks in middle stages; at the climax R nearly equals GP, so NP approaches zero."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Pioneer stages favour r-strategists (many small, widely dispersed offspring, fast maturity, tolerance of harsh conditions); stable climax communities favour K-strategists (few large, well-provisioned offspring that mostly survive), which outcompete them in shade."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The final community depends on climate plus local factors: bedrock and soil (ultra-basic soils), slope (thin soil), drainage (waterlogging gives bog), fire and storms, and top-down effects of herbivores and predators."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Plagioclimax: a community held or diverted from the climax by human activity (livestock grazing, burning, cutting, removing top carnivores). Wild grazers kept at natural numbers by their predators, and lightning fires, do not make one."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The single climax is challenged: random events can lead to alternative stable states, and Vera's wood-pasture hypothesis (2000) says large wild grazers kept prehistoric lowland Europe a mosaic of grassland, scrub and groves."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: GP, R and NP against time in succession. Label both axes with units; GP rises then levels off, R rises to meet it, NP rises then falls towards zero."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Listing any r-strategist trait to explain why pioneers are r-strategists. Link each trait to colonizing bare ground: many offspring, wide dispersal, early maturity, tolerance of harsh conditions. The May 2019 Paper 2 mark scheme did not credit a trait such as a short life span on its own.",
+    "Saying the climax has the highest NP because it holds the most biomass. Biomass is a storage and NP is a rate: the big storage respires almost all of GP, so NP is near zero.",
+    "Answering \"how does a pioneer community develop?\" with climax-stage features. Stick to the early stage: spores and seeds arrive, rock weathers and dead pioneers start a thin soil. The November 2024 Paper 1 mark scheme did not credit answers about climax communities there.",
+    "Treating the climax as fixed by climate alone. Soil, slope, drainage, disturbance, consumers and chance events can all give a different stable community in the same climate."
+  ],
+  "examTips": [
+    "\"Explain how succession leads to changes in …\" [7]: give one change per sentence, from pioneer to climax, each paired with its cause. The May 2023 Paper 2 mark scheme credited causes such as better soil fertility and nutrient cycling raising GP.",
+    "\"Identify differences between a pioneer and a climax community\": one comparison per point, such as more niches, longer food chains, deeper soil or more K-strategists at the climax. The May 2025 Paper 2 mark scheme accepted the converse of each statement.",
+    "\"Describe\" a productivity graph: give the pattern with values and units at two or more stages, including where NP peaks. \"Explain\" then needs the reason for each phase, such as R catching up with GP."
+  ],
+  "readingMinutes": 28
+}

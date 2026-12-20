@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.3.1",
+  "slug": "aquatic-food-production-overfishing-msy-and-aquaculture",
+  "title": "Aquatic food production, overfishing, MSY and aquaculture",
+  "level": "SL",
+  "topic": 4,
+  "summary": "[[phytoplankton|Phytoplankton]] and [[macrophyte|macrophytes]] power aquatic [[food-web|food webs]], which people harvest. Rising demand has driven destructive fishing and collapses such as the Grand Banks cod. Catches last only at or below the maximum [[sustainable-yield|sustainable yield]], helped by quotas, marine [[protected-area|protected areas]] and well-managed [[aquaculture|aquaculture]], while warming and acidification add stress.",
+  "goals": [
+    {
+      "text": "Explain how phytoplankton and macrophytes power aquatic food webs, and name local and global aquatic foods.",
+      "bullets": [
+        "4.3.1",
+        "4.3.2"
+      ]
+    },
+    {
+      "text": "Use evidence to explain rising demand for aquatic food and the destructive methods it encourages.",
+      "bullets": [
+        "4.3.3",
+        "4.3.4"
+      ]
+    },
+    {
+      "text": "Explain how [[overexploitation|overexploitation]] led to the collapse of the Grand Banks cod fishery.",
+      "bullets": [
+        "4.3.5"
+      ]
+    },
+    {
+      "text": "Read the MSY from a yield–effort graph, and outline rules, labels and marine protected areas that protect stocks.",
+      "bullets": [
+        "4.3.6",
+        "4.3.8",
+        "4.3.9"
+      ]
+    },
+    {
+      "text": "Explain how warming and acidification stress aquatic ecosystems, and plan an acidification experiment.",
+      "bullets": [
+        "4.3.7"
+      ]
+    },
+    {
+      "text": "Evaluate aquaculture with a named example, its impacts and a technique that reduces them.",
+      "bullets": [
+        "4.3.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.2.1",
+    "2.2.2",
+    "2.3.1",
+    "3.2.1",
+    "3.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "maximum sustainable yield graph",
+    "overfishing and fishery collapse",
+    "Newfoundland cod collapse",
+    "aquaculture impacts and management",
+    "marine protected areas spillover",
+    "coral bleaching Great Barrier Reef"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-deep-seabed",
+      "prompt": "No light reaches a muddy seabed 3000 m deep, far from any hydrothermal vent, yet worms and fish live there. Where did the energy in their food first come from?",
+      "hint": "Follow the food back, link by link, to where its energy first entered.",
+      "options": [
+        {
+          "text": "heat released by the respiration of decomposers in the mud",
+          "correct": false
+        },
+        {
+          "text": "sunlight captured by producers in the surface waters above",
+          "correct": true
+        },
+        {
+          "text": "energy recycled again and again by bacteria on the seabed",
+          "correct": false
+        },
+        {
+          "text": "chemical energy the animals produce in their own respiration",
+          "correct": false
+        }
+      ],
+      "explain": "Dead plankton and faeces sink from the sunlit surface, carrying energy fixed in photosynthesis. Energy flows one way and is lost as heat; nothing recycles or produces it. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "sunlight captured by producers in the surface waters above"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-hatchery-shells",
+      "prompt": "An invented oyster hatchery pumps in upwelled seawater rich in dissolved carbon dioxide, and its larvae struggle to form shells. Which explains this best?",
+      "hint": "Think about what dissolved carbon dioxide does to the chemistry of seawater.",
+      "options": [
+        {
+          "text": "acid rain from industry has dissolved the young shells",
+          "correct": false
+        },
+        {
+          "text": "fewer carbonate ions are free to build calcium carbonate",
+          "correct": true
+        },
+        {
+          "text": "the carbon dioxide has warmed the water past their limit",
+          "correct": false
+        },
+        {
+          "text": "the water holds too little dissolved carbon to make shells",
+          "correct": false
+        }
+      ],
+      "explain": "Dissolved $\\ce{CO2}$ forms carbonic acid, whose hydrogen ions combine with carbonate ions, leaving fewer for shells. No acid rain is involved. Revise it in {{lesson:2.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "fewer carbonate ions are free to build calcium carbonate"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "producers-demand",
+      "heading": "Who feeds aquatic food webs, and who eats from them",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a tropical bay. In open water the only [[producer|producers]] are cells too small to see; near the shore, seagrass covers the sandy bed."
+        },
+        {
+          "type": "definition",
+          "term": "phytoplankton",
+          "statement": "Microscopic plankton that photosynthesize, drifting in the sunlit surface water of oceans, seas, lakes and rivers. They are the main producers of open-water food webs.",
+          "plain": "Floating producers too small to see."
+        },
+        {
+          "type": "definition",
+          "term": "macrophyte",
+          "statement": "An aquatic plant big enough to see with the naked eye. It may be emergent (rooted, with shoots above the surface, such as reeds), submerged (such as seagrass) or floating (such as water lilies and duckweed).",
+          "plain": "A water plant you can see."
+        },
+        {
+          "type": "text",
+          "text": "Both are producers: they fix light energy in photosynthesis and pass it on as food. Phytoplankton feed zooplankton and then small fish; macrophytes feed grazers such as turtles and shelter young fish. Submerged macrophytes need clear, shallow water, so murky water starves them first."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-1-bay-web",
+          "alt": "Food web for an invented tropical bay, with arrows pointing from the eaten to the eater. Producers: phytoplankton and seagrass. Zooplankton eat phytoplankton. Sea urchins and green turtles eat seagrass. Sardines eat zooplankton. Triggerfish eat sea urchins. Terns eat sardines. Tiger sharks eat green turtles and triggerfish.",
+          "caption": "Figure 1. An invented tropical bay. Two producers start two energy pathways; each box is coloured by its highest [[trophic-level|trophic level]]."
+        },
+        {
+          "type": "check",
+          "id": "check-seagrass-loss",
+          "prompt": "Using Figure 1: a marine heatwave kills most of the seagrass. Which change is most likely?",
+          "hint": "Follow the arrows out of the seagrass, then one step further.",
+          "options": [
+            {
+              "text": "triggerfish decrease, as the sea urchins they eat lose their food",
+              "correct": true
+            },
+            {
+              "text": "terns decrease, as their food chain starts with the seagrass",
+              "correct": false
+            },
+            {
+              "text": "the whole web collapses, as one of its two producers has died",
+              "correct": false
+            },
+            {
+              "text": "green turtles increase, as urchins no longer compete with them",
+              "correct": false
+            }
+          ],
+          "explain": "Urchins lose their food, so the triggerfish that eat them decline. The terns' chain starts with phytoplankton, which is unharmed, so the web does not collapse; turtles lose food too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "triggerfish decrease, as the sea urchins they eat lose their food"
+          }
+        },
+        {
+          "type": "text",
+          "text": "People eat from both pathways. Global examples: skipjack tuna, canned worldwide, and nori seaweed (Pyropia), farmed in Japan, Korea and China. Learn a local one too: in Bangladesh, hilsa (Tenualosa ilisha) from the Padma and Meghna rivers; in South-East Asia, water spinach, a floating macrophyte grown as a vegetable."
+        },
+        {
+          "type": "text",
+          "text": "Demand keeps rising: there are more people, and more choose fish as healthy protein as incomes grow. FAO data show yearly consumption of aquatic animal foods rose from about 9.1 kg per person in 1961 to 20.7 kg in 2022. In 2022 farms produced more aquatic animals than wild capture for the first time."
+        },
+        {
+          "type": "check",
+          "id": "check-velan-demand",
+          "prompt": "Seafood data for the invented country of Velan: $\\begin{array}{lcc} & 2005 & 2025 \\\\ \\hline \\text{Population (millions)} & 30 & 36 \\\\ \\text{Seafood eaten per person (kg per year)} & 12 & 21 \\end{array}$ Which statement do the data support?",
+          "hint": "Work out the percentage change in each row, then the total for each year.",
+          "options": [
+            {
+              "text": "population growth drove most of the extra demand",
+              "correct": false
+            },
+            {
+              "text": "a rise in seafood per person drove most of the extra demand",
+              "correct": true
+            },
+            {
+              "text": "total demand rose by about 20%, the same as the population",
+              "correct": false
+            },
+            {
+              "text": "total demand rose by 95%, the two increases added together",
+              "correct": false
+            }
+          ],
+          "explain": "Population rose $20\\%$, seafood per person $75\\%$. Total use rose from $30 \\times 12 = 360$ to $36 \\times 21 = 756$ thousand tonnes, $110\\%$: percentage changes multiply, they do not add.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a rise in seafood per person drove most of the extra demand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "overexploitation",
+      "heading": "Destructive fishing and fishery collapse",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Rising demand pays for bigger boats and sonar, so fleets catch fish faster than stocks replace themselves: [[overexploitation|overexploitation]]. In open-access waters the [[tragedy-of-the-commons|tragedy of the commons]] makes it worse. Some methods also destroy habitats."
+        },
+        {
+          "type": "definition",
+          "term": "bottom trawling",
+          "statement": "Towing a weighted net along the seabed to catch fish and shellfish. It crushes seabed habitats such as coral and sponge beds and catches many non-target animals.",
+          "plain": "Dragging a net across the sea floor."
+        },
+        {
+          "type": "definition",
+          "term": "ghost fishing",
+          "statement": "Lost or abandoned nets, lines and traps that go on trapping and killing marine animals, often for years.",
+          "plain": "Lost nets that keep on killing."
+        },
+        {
+          "type": "text",
+          "text": "Poisons and explosives. Cyanide stuns reef fish for the live-fish and aquarium trades but kills corals; blast fishing shatters the reef that shelters young fish."
+        },
+        {
+          "type": "definition",
+          "term": "fishery collapse",
+          "statement": "A sharp, long-lasting fall in a commercial fish stock, so far that it fails to recover for many years, even after fishing is stopped or cut back.",
+          "plain": "The fish are gone, and they stay gone."
+        },
+        {
+          "type": "text",
+          "text": "The Grand Banks cod, met as an [[ecosystem-collapse|ecosystem collapse]] in {{lesson:1.3.1}}. Off Newfoundland, Canada, factory trawlers from the 1960s took cod faster than the stock replaced itself, under quotas set too high. By 1992 the northern cod was about 1% of its historic level, and Canada closed the fishery."
+        },
+        {
+          "type": "text",
+          "text": "With few adults left, few young joined the stock, so it fell further: positive feedback. Shrimp and snow crab, once eaten by cod, increased, and commercial cod fishing reopened only in 2024."
+        },
+        {
+          "type": "example",
+          "id": "ex-collapse-seven",
+          "question": "Explain how overexploitation can lead to the collapse of a fishery. [7]",
+          "steps": [
+            "Plan seven points: demand and technology, catch above sustainable yield, open access, lost breeders, positive feedback, habitat damage, no recovery."
+          ],
+          "answer": "Rising demand from a growing, wealthier population raises fish prices, so fleets invest in bigger boats, sonar and larger nets. Catches then exceed the stock's sustainable yield, so the stock shrinks each year. In open-access waters each boat gains from catching more while the cost is shared, so no one holds back: the tragedy of the commons. Large adults are taken first and young fish are caught before they breed, so fewer eggs are laid. This is positive feedback: a smaller breeding stock produces fewer young, so the stock shrinks faster still. Bottom trawling also destroys the seabed habitat where young fish shelter, slowing any recovery. Other species can then take the stock's place in the food web, as shrimp and snow crab did after the Newfoundland cod collapsed, so the stock fails to recover even when fishing stops.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "demand and technology raise catches; catch exceeds sustainable yield; open access, tragedy of the commons; breeders and young removed; positive feedback, fewer young; bottom trawling destroys nursery habitat; other species replace it, no recovery (Newfoundland cod)",
+            "requires": [
+              "sustainable yield",
+              "tragedy of the commons",
+              "before they breed",
+              "positive feedback",
+              "Bottom trawling",
+              "fails to recover"
+            ],
+            "forbids": [
+              "negative feedback"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-seabed-sites",
+          "prompt": "Divers survey four invented seabed sites: $\\begin{array}{ll} \\text{Site} & \\text{What divers find} \\\\ \\hline \\text{P} & \\text{long parallel scars, sponges flattened over 2 km} \\\\ \\text{Q} & \\text{round craters of broken coral, many dead fish} \\\\ \\text{R} & \\text{crabs and a turtle tangled in an old net} \\\\ \\text{S} & \\text{corals still standing, but dead and white in crevices} \\end{array}$ Which site was most likely damaged by bottom trawling?",
+          "hint": "Picture what each fishing method does to the seabed while it is being used.",
+          "options": [
+            {
+              "text": "site Q",
+              "correct": false
+            },
+            {
+              "text": "site R",
+              "correct": false
+            },
+            {
+              "text": "site P",
+              "correct": true
+            },
+            {
+              "text": "site S",
+              "correct": false
+            }
+          ],
+          "explain": "A weighted net dragged along the bed leaves long scars and flattens everything in its path. Craters and dead fish point to explosives, the tangled net to ghost fishing, and dead corals in crevices to cyanide.",
+          "verify": {
+            "kind": "choice",
+            "truth": "site P"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msy-management",
+      "heading": "Maximum sustainable yield, fishing rules and marine protected areas",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "How many fish can be taken every year without running a stock down? That is the [[maximum-sustainable-yield|maximum sustainable yield (MSY)]] from {{lesson:2.2.2}}, and catches are capped at or below it through quotas."
+        },
+        {
+          "type": "definition",
+          "term": "fishing quota",
+          "statement": "A legal limit on how much of a species a country, fleet or boat may catch in a set period. For the stock to last, all quotas together must not exceed the MSY.",
+          "plain": "Your share, and no more."
+        },
+        {
+          "type": "text",
+          "text": "On a yield–effort graph, the sustainable catch rises with effort to a peak, the MSY. Beyond it the stock is held below the size at which it grows fastest, so it adds fewer fish each year and the sustainable catch falls."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-1-yield-effort",
+          "alt": "Line graph of sustainable yield against fishing effort for an invented fishery. The x-axis is fishing effort in thousand boat-days per year, from 0 to 20. The y-axis is sustainable yield in thousand tonnes per year, from 0 to 45, with gridlines every 10. The curve is an arch: it rises from zero at no effort to a peak of 40 thousand tonnes per year at an effort of 10 thousand boat-days, then falls back to zero at 20 thousand boat-days. The peak is labelled MSY, with dotted lines from it to both axes. A dashed vertical line at 16 thousand boat-days is labelled Current effort.",
+          "caption": "Figure 2. Sustainable yield against fishing effort for an invented fishery. The MSY is the peak of the curve."
+        },
+        {
+          "type": "text",
+          "text": "Many real fleets fish well to the right of the peak. The MSY is also only an estimate, so careful managers set catches below it."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also measure fish stocks, weigh the risks of fishing at the MSY and study how stocks recover.",
+          "lesson": "4.3.2"
+        },
+        {
+          "type": "example",
+          "id": "ex-msy-graph",
+          "question": "Using Figure 2: (a) State the MSY and the fishing effort that gives it. [2] (b) The fleet now fishes at 16 thousand boat-days per year. Outline two measures that would cut its effort to that level. [2]",
+          "steps": [
+            "(a) Read across and down from the peak of the curve.",
+            "(b) At 16 the curve gives only about 26 thousand tonnes: more work for less fish. Choose measures that cut boats or days."
+          ],
+          "answer": "(a) The MSY is 40 thousand tonnes per year, reached at an effort of 10 thousand boat-days per year. (b) Issue fewer fishing permits, so fewer boats can fish. Close the fishery for a season each year, such as the spawning months, so each boat fishes on fewer days.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "(a) MSY 40 thousand tonnes per year at 10 thousand boat-days per year; (b) fewer permits so fewer boats; closed season so fewer days",
+            "requires": [
+              "40 thousand tonnes",
+              "10 thousand boat-days",
+              "permits",
+              "season"
+            ],
+            "forbids": [
+              "16 thousand boat-days gives the MSY"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-msy-target",
+          "prompt": "The managers in Figure 2 aim for a steady 30 thousand tonnes per year with the least risk to the stock. Read from the graph the fishing effort they should set, in thousand boat-days per year, to the nearest whole number.",
+          "hint": "Read across from 30 on the yield axis; the line may meet the curve more than once.",
+          "answer": {
+            "value": 5,
+            "tolerance": 0.5
+          },
+          "explain": "The line at 30 meets the curve at about 5 and 15 (half a unit either way is fine). At 5 the stock is larger, so the same catch takes less effort and leaves a margin; 15 is on the overfished side.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "10-sqrt(100*(1-30/40))",
+            "dp": 0,
+            "reading": true,
+            "maxTolerance": 0.5
+          }
+        },
+        {
+          "type": "text",
+          "text": "Rules work at three levels. International: regional bodies set limits for stocks that cross borders, such as ICCAT for Atlantic bluefin tuna. National: permits, quotas, closed seasons when fish spawn, a minimum mesh size so young fish escape, and gear zones."
+        },
+        {
+          "type": "text",
+          "text": "Local and individual: eco-labels, such as the Marine Stewardship Council's, show which fish come from certified sustainable fisheries, and shoppers' choices shift demand."
+        },
+        {
+          "type": "definition",
+          "term": "marine protected area (MPA)",
+          "statement": "An area of sea or coast where human activities, especially fishing, are restricted to protect its ecosystems; in a no-take zone all fishing is banned.",
+          "plain": "A nature reserve in the sea."
+        },
+        {
+          "type": "text",
+          "text": "An MPA, a [[protected-area|protected area]] at sea, helps waters beyond its edge. Inside, fish grow older and larger, and large females lay far more eggs. Larvae drift out and adults cross the boundary, a spillover that restocks fished waters. Protected reefs and mangroves also shelter young fish and spawning groups."
+        },
+        {
+          "type": "check",
+          "id": "check-reserve-traps",
+          "prompt": "An invented rocky coast closed one bay to all fishing in 2012. Mean catch of reef fish per trap per day (kg), at distances from the bay's edge: $\\begin{array}{lcccc} \\text{Distance (km)} & 0.5 & 2 & 5 & 10 \\\\ \\hline \\text{2011} & 1.8 & 1.7 & 1.9 & 1.8 \\\\ \\text{2022} & 4.6 & 3.1 & 2.0 & 1.8 \\end{array}$ Which conclusion do the data best support?",
+          "hint": "Compare the change at each distance, then ask which cause would give that pattern.",
+          "options": [
+            {
+              "text": "fish moving out of the closed bay raised catches near its edge",
+              "correct": true
+            },
+            {
+              "text": "the closed bay raised catches by the same amount at every distance",
+              "correct": false
+            },
+            {
+              "text": "warmer water across the region raised catches near the bay",
+              "correct": false
+            },
+            {
+              "text": "fishers set more traps near the edge, which raised these catches",
+              "correct": false
+            }
+          ],
+          "explain": "At 0.5 km the catch per trap rose from $1.8$ to $4.6$ kg, at 10 km it stayed $1.8$: the gain fades with distance from the bay, the mark of spillover. A regional warming would change the far sites too. Catch is per trap, so setting more traps cannot raise it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "fish moving out of the closed bay raised catches near its edge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "climate-acidification",
+      "heading": "Climate change and ocean acidification",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "On the Great Barrier Reef, off north-east Australia, weeks of unusually warm water make corals expel the algae in their tissues that supply most of their food. They turn white: [[coral-bleaching|coral bleaching]]."
+        },
+        {
+          "type": "text",
+          "text": "Corals recover if the heat eases, but long or repeated heat kills them. The reef bleached en masse in 1998 and 2002, then five times from 2016 to 2024. Dead coral crumbles, so fish lose shelter and breeding sites, and fisheries and tourism decline."
+        },
+        {
+          "type": "text",
+          "text": "Warming also lowers dissolved oxygen and moves fish towards the poles. [[ocean-acidification|Ocean acidification]] slows shell and skeleton building in corals and oysters ({{lesson:2.3.1}}). Stresses acting together can push a population to collapse."
+        },
+        {
+          "type": "example",
+          "id": "ex-plan-acid-snails",
+          "question": "Plan an experiment to investigate the effect of seawater pH on the shells of a marine snail. [6]",
+          "steps": [
+            "Name what you change, measure and keep the same, how you make results reliable, and an ethical point."
+          ],
+          "answer": "Hypothesis: the lower the pH, the less the shells will thicken. The independent variable is pH: 8.1 (near today's seawater), 7.8 and 7.5, set by bubbling carbon dioxide into the tanks and checked daily with a pH meter. The dependent variable is the increase in shell thickness, measured with callipers at a marked point at the start and after eight weeks. Control variables: temperature, salinity, light, food and starting snail size. Use three tanks at each pH with ten snails in each, and calculate a mean for each pH. Use no more snails than you need, and keep them fed and healthy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "hypothesis; IV pH set by bubbling carbon dioxide, checked with meter; DV increase in shell thickness over eight weeks; controls temperature, salinity, light, food, volume, size; three tanks per pH, ten snails, mean; ethics",
+            "requires": [
+              "independent variable",
+              "carbon dioxide",
+              "dependent variable",
+              "Control variables",
+              "three tanks",
+              "mean"
+            ],
+            "forbids": [
+              "acid rain"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-snail-tanks",
+          "prompt": "A student tests how pH affects shell growth in an invented marine snail: $\\begin{array}{lccc} \\text{Tank} & \\text{A} & \\text{B} & \\text{C} \\\\ \\hline \\text{pH} & 8.1 & 7.8 & 7.5 \\\\ \\text{Temperature (}^{\\circ}\\text{C)} & 15 & 17 & 19 \\\\ \\text{Snails per tank} & 5 & 5 & 5 \\\\ \\text{Mean increase in shell thickness (mm)} & 0.42 & 0.30 & 0.11 \\end{array}$ The student concludes that lower pH slows shell growth. Which change would most improve the validity of this conclusion?",
+          "hint": "Look for any factor besides pH that changes from A to C.",
+          "options": [
+            {
+              "text": "measure shell thickness to more decimal places",
+              "correct": false
+            },
+            {
+              "text": "add a fourth tank at an even lower pH",
+              "correct": false
+            },
+            {
+              "text": "run the experiment for a shorter time",
+              "correct": false
+            },
+            {
+              "text": "control the temperature of the tanks",
+              "correct": true
+            }
+          ],
+          "explain": "Temperature rose as pH fell, so either could explain the slower growth. More decimal places improve precision, not validity, and a fourth tank would share the flaw.",
+          "verify": {
+            "kind": "choice",
+            "truth": "control the temperature of the tanks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aquaculture",
+      "heading": "Aquaculture: food, impacts and management",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "aquaculture",
+          "statement": "The farming of fish, shellfish such as mussels and prawns, and aquatic plants such as seaweed, in ponds, tanks or net pens, with people controlling their breeding, feeding or protection.",
+          "plain": "Farming in water."
+        },
+        {
+          "type": "text",
+          "text": "It is expanding to supply food, jobs and export income as wild catches level off."
+        },
+        {
+          "type": "text",
+          "text": "Example: shrimp farming in Thailand. From the mid-1980s intensive shrimp ponds spread along the coast, many on cleared mangroves, and Thailand's mangrove area roughly halved between 1961 and 1993. Disease soon closed many ponds, leaving salty, polluted land."
+        },
+        {
+          "type": "text",
+          "text": "Habitat and pollution. Cleared mangroves lose their fish nurseries and storm protection. Uneaten feed and faeces add nutrients, and bacteria decomposing them use up oxygen under pens; anti-fouling paints on nets leak toxic copper."
+        },
+        {
+          "type": "text",
+          "text": "Medicines, disease and escapees. Antibiotics enter the water, diseases and parasites spread to wild animals, and escaped fish, some selectively bred or genetically modified, compete or interbreed with wild ones."
+        },
+        {
+          "type": "text",
+          "text": "Management. Integrated multi-trophic aquaculture grows fed fish beside mussels, which filter out waste particles, and seaweed, which absorbs dissolved nutrients. Closed tanks that recycle water, vaccines instead of antibiotics, and mangrove belts around ponds also help."
+        },
+        {
+          "type": "example",
+          "id": "ex-village-tilapia",
+          "question": "An invented lakeside village dug tilapia ponds in part of its wetland five years ago. The pond feed contains fishmeal made from wild-caught fish. $\\begin{array}{lcc} & \\text{Before ponds} & \\text{After 5 years} \\\\ \\hline \\text{Fish eaten per person (kg per year)} & 6 & 15 \\\\ \\text{Families earning from fish} & 20 & 55 \\\\ \\text{Wetland area (ha)} & 120 & 85 \\\\ \\text{Feed bought (tonnes per year)} & 0 & 90 \\end{array}$ Evaluate the value of the ponds to the village, using the data. [4]",
+          "steps": [
+            "A strength and a limitation, each with values, then a conclusion that says what it depends on."
+          ],
+          "answer": "Strength: fish eaten per person rose from 6 to 15 kg a year, a much better protein supply. Strength: families earning from fish rose from 20 to 55. Limitation: 35 ha of wetland, about 29% of it, was lost with its fish nurseries and flood storage, and 90 tonnes of feed a year costs money and takes wild fish from elsewhere. Conclusion: the ponds are valuable for food and income now, but sustainable only if no more wetland is dug and feed and waste are managed, for example with plant-based feed.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strengths: fish eaten 6 to 15 kg per person; families 20 to 55; limitations: 35 ha (29%) wetland lost, 90 t feed with wild fishmeal; conclusion: valuable now, sustainable only if no more wetland lost and feed managed",
+            "requires": [
+              "6 to 15",
+              "20 to 55",
+              "35 ha",
+              "Conclusion",
+              "sustainable only if"
+            ],
+            "forbids": [
+              "no environmental impact"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nitrogen-groups",
+          "prompt": "An invented coastal region farms four groups. Nitrogen added to its bay per tonne produced, where a negative value means nitrogen is removed: $\\begin{array}{lc} \\text{Farmed group} & \\text{Nitrogen (kg per tonne)} \\\\ \\hline \\text{salmon} & 45 \\\\ \\text{shrimp} & 60 \\\\ \\text{tilapia} & 52 \\\\ \\text{mussels} & -8 \\end{array}$ The region will expand the group that adds the least nitrogen. Which should it choose?",
+          "hint": "Rank all four values from lowest to highest, as the question asks.",
+          "options": [
+            {
+              "text": "salmon, which adds the least of the fed groups",
+              "correct": false
+            },
+            {
+              "text": "tilapia, which can be fed pellets made from plants",
+              "correct": false
+            },
+            {
+              "text": "mussels, which take nitrogen out of the bay",
+              "correct": true
+            }
+          ],
+          "explain": "Mussels are not fed: they filter particles, and harvesting them takes their nitrogen out of the bay, hence $-8$, the lowest value. Salmon adds the least of the fed groups, $45$, but still adds some, and tilapia adds $52$ whatever its pellets are made of.",
+          "verify": {
+            "kind": "choice",
+            "truth": "mussels, which take nitrogen out of the bay"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: who gains when fishing is restricted?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For strict protection. No-take reserves and low quotas let stocks rebuild, giving larger sustainable catches later, and keep nurseries and spawning grounds working."
+        },
+        {
+          "type": "text",
+          "text": "Against. Fishers lose income at once while benefits come years later. Closing one area can push boats into the next, and rules fail without enforcement or support."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on the time frame, who bears the costs and who gains, how much of the fishing ground is protected, how well rules are enforced, and whether fishers have another income."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view trusts stock models, satellite tracking of boats and better aquaculture. An [[anthropocentric|anthropocentric]] view manages fish for people through quotas, the MSY and labels. An [[ecocentric|ecocentric]] view favours large no-take reserves, small-scale fishing and eating less fish. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-reserves",
+          "question": "To what extent do no-take marine reserves benefit the people who earn their living from the waters they close? [9]",
+          "steps": [
+            "Plan. Definitions: marine protected area, no-take zone, spillover. Claim: rebuilt stocks and tourism repay local people (Cabo Pulmo, Mexico). Counterclaim: costs come at once and may outweigh gains (Phoenix Islands, Kiribati). Judgement: to a large extent in the long term; it depends on the time frame and who shares the new income.",
+            "Claim (with example). A no-take reserve lets fish grow old and large, so the stock spills over its edges and attracts visitors. Cabo Pulmo National Park, in Mexico's Gulf of California, was created in 1995; between 1999 and 2009 its total fish biomass rose by 463%. Local people now earn from diving tourism on the recovered reef.",
+            "Counterclaim (with example). The costs fall at once and can outweigh the gains. Kiribati, whose government relies on fishing licences sold to foreign tuna fleets, closed its Phoenix Islands Protected Area, over 400,000 km², to commercial fishing in 2015. In 2021 it announced it would reopen it, saying the closure had cost almost 150 million dollars in licence fees. Tuna roam whole oceans, so one reserve rebuilds them slowly."
+          ],
+          "answer": "Conclusion (judgement). To a large extent for coastal communities over the long term: protected reefs rebuild stocks that spill over and draw tourists, as at Cabo Pulmo. It is not true everywhere: where income depends on wide-ranging fish, as in Kiribati, the cost comes first and the gain is uncertain. It depends on the time frame and on whether the people who lose access share in the new income.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "to a large extent long term for coastal communities (Cabo Pulmo); not everywhere, cost first where income depends on wide-ranging fish (Kiribati); depends on time frame and whether those who lose access share the new income",
+            "requires": [
+              "Conclusion",
+              "to a large extent",
+              "long term",
+              "not true everywhere",
+              "depends on",
+              "share in the new income"
+            ],
+            "forbids": [
+              "always benefit"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and understanding, correct terminology, specific dated examples with figures, balanced claim and counterclaim, and a supported, conditional conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-label-evidence",
+          "prompt": "A student judges: \"Eco-labels on fish in the invented country of Marlow have made its fisheries more sustainable.\" Which evidence best supports this judgement?",
+          "hint": "Ask which piece of evidence measures the outcome the judgement claims.",
+          "options": [
+            {
+              "text": "most shoppers say they recognise the label on the packs",
+              "correct": false
+            },
+            {
+              "text": "labelled fish sell for a higher price than unlabelled fish",
+              "correct": false
+            },
+            {
+              "text": "the number of labelled products on sale has doubled",
+              "correct": false
+            },
+            {
+              "text": "stocks of the labelled species have risen since labelling began",
+              "correct": true
+            }
+          ],
+          "explain": "Only rising stocks show the claimed outcome. Recognition, prices and product numbers show the label is used, not that any stock is fished sustainably.",
+          "verify": {
+            "kind": "choice",
+            "truth": "stocks of the labelled species have risen since labelling began"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "MSY: the largest catch that can be taken every year without shrinking the stock. On a yield–effort graph it is the peak; more effort beyond it lowers the sustainable yield. Quotas should total no more than the MSY, and safer below it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Fishery collapse: a dramatic, lasting fall in a stock that does not recover for many years, even when fishing stops (Grand Banks cod, moratorium 1992). Fewer breeders give fewer young: positive feedback."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Management: international catch limits; national permits, quotas, closed seasons, mesh sizes and zones; eco-labels. MPAs restock nearby waters by spillover and protect nurseries."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Aquaculture impacts: habitat loss, feed and faeces pollution, anti-fouling agents, medicines, disease, escapees. Reduce them with integrated multi-trophic aquaculture or closed recirculating tanks."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that fishing restrictions \"help fish thrive\"; the May 2024 Paper 1 scheme refused it. Name the rule and how it works: a minimum mesh size lets young fish escape and breed.",
+    "Blaming the algae for the oxygen loss under fish pens. Bacteria decomposing uneaten feed and faeces use up the oxygen in aerobic respiration.",
+    "Saying a marine reserve helps fish only inside it. Add the spillover of adults and larvae, and the young fish its nurseries supply to fished waters."
+  ],
+  "examTips": [
+    "\"Evaluate\" a strategy from data: a strength and a limitation, each with values, then a conclusion. The November 2025 Paper 2 schemes gave a mark for a balanced conclusion.",
+    "\"Plan\" an experiment: independent and dependent variables, how you set and measure them, controls, replicates and an ethical point."
+  ],
+  "readingMinutes": 29
+}

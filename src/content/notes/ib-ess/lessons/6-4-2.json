@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "6.4.2",
+  "slug": "ozone-depletion-chemistry-polar-ozone-holes-and-hfcs",
+  "title": "Ozone depletion chemistry, polar ozone holes and HFCs",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "CFCs and other [[ozone-depleting-substance|ozone-depleting substances]] drift up to the stratosphere, where UV frees chlorine and bromine atoms that destroy ozone again and again. Each spring, [[polar-stratospheric-clouds|polar stratospheric clouds]] and returning sunlight turn this into deep [[ozone-hole|ozone holes]] over the poles. [[hydrofluorocarbon|HFCs]] replaced CFCs and spare the ozone, but they are potent greenhouse gases, so the [[kigali-amendment|Kigali Amendment]] phases them down; air conditioning, their biggest use, has cleaner alternatives.",
+  "goals": [
+    {
+      "text": "Write equations for ozone's natural formation and breakdown, and for the chlorine cycle that CFCs add.",
+      "bullets": [
+        "6.4.10"
+      ]
+    },
+    {
+      "text": "Explain how halogens released from CFCs, halons and other ODSs break down [[stratospheric-ozone|stratospheric ozone]].",
+      "bullets": [
+        "6.4.10"
+      ]
+    },
+    {
+      "text": "Explain why ozone holes open over the poles each spring, including the roles of polar stratospheric clouds and volcanic [[aerosol|aerosols]].",
+      "bullets": [
+        "6.4.11"
+      ]
+    },
+    {
+      "text": "Explain why HFCs replaced CFCs, why they leak, and why the Kigali Amendment now phases them down.",
+      "bullets": [
+        "6.4.12"
+      ]
+    },
+    {
+      "text": "Review alternatives to air conditioning and suggest reasons why its use per person differs between societies.",
+      "bullets": [
+        "6.4.13"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.3.1",
+    "6.1.1",
+    "6.4.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "ozone depletion equations chlorine",
+    "why does the ozone hole form in spring",
+    "polar stratospheric clouds",
+    "HFCs and the Kigali Amendment",
+    "alternatives to air conditioning",
+    "CFC replacement refrigerants"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-uv-surface",
+      "prompt": "Satellite data show that stratospheric ozone above an invented island thinned by 8% over a decade. Which change at the island's surface follows directly from this?",
+      "hint": "Ask which kind of solar radiation the ozone layer absorbs.",
+      "options": [
+        {
+          "text": "the air near the ground warms up",
+          "correct": false
+        },
+        {
+          "text": "more visible light reaches the plants",
+          "correct": false
+        },
+        {
+          "text": "less infrared radiation escapes to space",
+          "correct": false
+        },
+        {
+          "text": "more UVB radiation reaches the ground",
+          "correct": true
+        }
+      ],
+      "explain": "Stratospheric ozone absorbs most incoming UVB, so thinner ozone lets more reach the surface. Ozone loss is not a cause of global warming, and visible light passes through the ozone layer anyway. Revise it in {{lesson:6.4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "more UVB radiation reaches the ground"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-residence-time",
+      "prompt": "In an invented model, the atmosphere holds 4500 tonnes of a long-lived gas, and 90 tonnes of it are broken down each year. If inputs equal outputs, what is the gas's [[residence-time|residence time]]?",
+      "hint": "Residence time compares the size of the store with the flow out of it.",
+      "options": [
+        {
+          "text": "$0.02\\text{ years}$",
+          "correct": false
+        },
+        {
+          "text": "$4410\\text{ years}$",
+          "correct": false
+        },
+        {
+          "text": "$405000\\text{ years}$",
+          "correct": false
+        },
+        {
+          "text": "$50\\text{ years}$",
+          "correct": true
+        }
+      ],
+      "explain": "Residence time $=$ store $\\div$ outflow $= 4500 \\div 90 = 50$ years. Dividing the flow by the store gives 0.02, and subtracting gives 4410. Long residence times are why CFCs released decades ago still destroy ozone. Revise it in {{lesson:2.3.1}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "4500/90"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "halogens",
+      "heading": "How CFCs release halogens that destroy ozone",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a fridge built in 1980 and dumped in 1995 without its gas being collected. As it corrodes, the [[chlorofluorocarbon|CFC]] inside escapes into the air."
+        },
+        {
+          "type": "text",
+          "text": "CFCs are very unreactive in the lower atmosphere. They don't dissolve in rain or break down, so over several years they mix upwards into the stratosphere, and they stay in the atmosphere for decades."
+        },
+        {
+          "type": "text",
+          "text": "First, the natural balance. High in the stratosphere, UV splits oxygen molecules, and each free oxygen atom joins another oxygen molecule to make ozone. UV and oxygen atoms also break ozone down again. Both run at the same time, so the amount of [[stratospheric-ozone|stratospheric ozone]] stays in a steady state."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{formation: } \\ce{O2 ->[UV] 2O} \\quad \\ce{O + O2 -> O3} \\qquad \\text{breakdown: } \\ce{O3 ->[UV] O2 + O} \\quad \\ce{O + O3 -> 2O2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "Then the CFC arrives. Strong UV breaks a carbon–chlorine bond and frees a chlorine atom, a highly reactive halogen. Chlorine opens a fast extra breakdown route, so destruction outpaces formation and the steady state shifts to less ozone."
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{CFCl3 ->[UV] CFCl2 + Cl} \\qquad \\ce{Cl + O3 -> ClO + O2} \\qquad \\ce{ClO + O -> Cl + O2}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "The chlorine atom comes out of the last reaction unchanged, so it acts as a catalyst. It goes round the loop again and again; one atom can destroy around 100,000 ozone molecules. It stops only when it is locked away in a reservoir gas such as hydrogen chloride ($\\ce{HCl}$) or chlorine nitrate ($\\ce{ClONO2}$)."
+        },
+        {
+          "type": "figure",
+          "id": "6-4-2-chlorine-cycle",
+          "alt": "Diagram of how chlorine from a CFC destroys stratospheric ozone. Four boxes stand for chemical species: the CFC source gas in beige, the two forms of active chlorine in red and the inactive reservoir gases in blue; every arrow is a reaction, a transformation. Top left, a CFC molecule such as CFCl3; an arrow labelled UV splits off Cl leads down to a central box, the chlorine atom (Cl). From the chlorine atom an arrow to the right, labelled reacts with O3, gives O2, leads to a box for chlorine monoxide (ClO). From chlorine monoxide an arrow back to the chlorine atom is labelled reacts with an O atom, gives O2, so the chlorine atom is released again and the two arrows form a loop. Below the chlorine atom, an arrow labelled locked away leads to a box of reservoir gases, HCl and ClONO2, and an arrow labelled freed on polar clouds in winter, split by sunlight in spring leads back up to the chlorine atom.",
+          "caption": "Boxes are chemical species and every arrow is a reaction (a transformation): beige is the source gas, red is active chlorine, blue is chlorine locked in reservoirs. The Cl–ClO loop is what makes chlorine a catalyst."
+        },
+        {
+          "type": "text",
+          "text": "CFCs release fluorine too. Fluorine is very reactive, but it is quickly locked away as stable hydrogen fluoride, so it destroys little ozone. Bromine, from halons in old fire extinguishers and from the pesticide methyl bromide, is even more destructive per atom than chlorine."
+        },
+        {
+          "type": "example",
+          "id": "ex-chlorine-catalyst",
+          "question": "Using equations, explain why a single chlorine atom released from a CFC can destroy many ozone molecules. [3]",
+          "steps": [
+            "Write the two chlorine reactions, then find the species that comes out unchanged."
+          ],
+          "answer": "A chlorine atom reacts with ozone: $\\ce{Cl + O3 -> ClO + O2}$. The chlorine monoxide then reacts with a free oxygen atom, $\\ce{ClO + O -> Cl + O2}$, which releases the chlorine atom again. Because chlorine is regenerated, it acts as a catalyst and repeats the cycle, destroying thousands of ozone molecules until it is locked away in a reservoir gas such as HCl.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Cl + O3 -> ClO + O2; ClO + O -> Cl + O2; chlorine regenerated, a catalyst, repeats until locked in a reservoir",
+            "requires": [
+              "ClO",
+              "regenerated",
+              "catalyst",
+              [
+                "reservoir",
+                "locked away"
+              ]
+            ],
+            "forbids": [
+              "chlorine is used up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-halon-catalyst",
+          "prompt": "Halon-1301 ($\\ce{CBrF3}$) leaks from an old fire-suppression system and reaches the stratosphere. Three reactions follow: $\\ce{CBrF3 ->[UV] CF3 + Br}$, then $\\ce{Br + O3 -> BrO + O2}$, then $\\ce{BrO + O -> Br + O2}$. Which species acts as the catalyst for ozone loss?",
+          "hint": "A catalyst takes part in the reactions but is left at the end, ready to react again.",
+          "options": [
+            {
+              "text": "bromine monoxide (BrO)",
+              "correct": false
+            },
+            {
+              "text": "oxygen atoms (O)",
+              "correct": false
+            },
+            {
+              "text": "bromine atoms (Br)",
+              "correct": true
+            },
+            {
+              "text": "the CF₃ fragment",
+              "correct": false
+            }
+          ],
+          "explain": "Br is used in the second reaction and made again in the third, so it cycles. BrO is only an in-between product: it is made, then used up. Oxygen atoms are used up, and CF₃ takes no part in destroying ozone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "bromine atoms (Br)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "polar-holes",
+      "heading": "Why polar ozone holes open in spring",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ozone has thinned over the whole Earth, but over Antarctica it collapses each September and October. Chlorine is much the same everywhere, so the poles add something extra."
+        },
+        {
+          "type": "text",
+          "text": "1. Winter darkness. With no sunlight, the polar stratosphere cools sharply. A ring of strong winds, the polar vortex, circles the pole and isolates the air inside it."
+        },
+        {
+          "type": "definition",
+          "term": "polar stratospheric clouds",
+          "statement": "Thin clouds of ice and nitric acid crystals that form in the polar stratosphere only when winter temperatures fall below about −78 °C. Reactions on their surfaces turn stable chlorine reservoir gases into chlorine that destroys ozone once sunlight returns in spring.",
+          "plain": "Rare, icy clouds that prime the stratosphere to destroy ozone."
+        },
+        {
+          "type": "text",
+          "text": "2. Active surfaces. On the cloud crystals, the reservoir gases react: $\\ce{HCl + ClONO2 -> Cl2 + HNO3}$. Chlorine gas ($\\ce{Cl2}$) builds up through the dark winter. The crystals also take up nitrogen compounds that would normally lock chlorine away again."
+        },
+        {
+          "type": "text",
+          "text": "3. Spring sunlight. When the Sun returns, light splits each $\\ce{Cl2}$ into two chlorine atoms. Inside the still-isolated vortex they destroy ozone fast, through the cycle above."
+        },
+        {
+          "type": "text",
+          "text": "4. Break-up. By November and December the stratosphere warms, the clouds disappear and the vortex breaks up. Ozone-rich air from lower latitudes mixes in and the hole fills."
+        },
+        {
+          "type": "text",
+          "text": "Volcanic aerosols do the same job. A large eruption puts sulfate droplets into the stratosphere, giving extra active surfaces even where it is too warm for polar clouds. After Mount Pinatubo in the Philippines erupted in 1991, ozone fell to record lows in 1992–93, then recovered over a few years as the droplets settled out."
+        },
+        {
+          "type": "text",
+          "text": "The Arctic usually loses less ozone. Its stratosphere is warmer and its vortex weaker and shorter-lived, so fewer polar stratospheric clouds form. In an unusually cold, stable Arctic winter, the loss can still be severe."
+        },
+        {
+          "type": "example",
+          "id": "ex-spring-not-winter",
+          "question": "Explain why the Antarctic ozone hole forms in early spring rather than in midwinter, when the polar stratosphere is coldest. [4]",
+          "steps": [
+            "Separate what the cold does from what the light does."
+          ],
+          "answer": "In midwinter the polar vortex isolates very cold air, and below about −78 °C polar stratospheric clouds form. On the cloud surfaces, the reservoir gases HCl and ClONO₂ react to release chlorine gas, $\\ce{Cl2}$, which builds up through the dark winter. Splitting $\\ce{Cl2}$ into chlorine atoms needs sunlight, so little ozone is lost while the pole is dark. When sunlight returns in early spring, it splits the $\\ce{Cl2}$ into chlorine atoms, which destroy ozone catalytically inside the still-isolated vortex.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "cold vortex lets PSCs form; reservoirs release Cl2 on cloud surfaces in the dark; spring sunlight splits Cl2 into Cl atoms that destroy ozone in the isolated vortex",
+            "requires": [
+              "polar vortex",
+              "polar stratospheric clouds",
+              "Cl2",
+              "sunlight",
+              "chlorine atoms",
+              "spring"
+            ],
+            "forbids": [
+              "cold destroys ozone",
+              "UV is strongest in winter"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "6-4-2-spring-ozone",
+          "alt": "Line graph of total ozone above an invented Antarctic research station, invented data, not real measurements. The horizontal axis shows the months July to December. The vertical axis is total ozone in Dobson units, from 0 to 350. A dashed horizontal line at 220 Dobson units marks the ozone hole threshold. The 1970s mean line stays between 285 and 325 all through: 295 in July, 290 in August, 285 in September, 300 in October, 325 in November and 315 in December. The 2000s mean line is 265 in July and 240 in August, falls to 165 in September and to its lowest value, 135, in October, then rises to 190 in November and 260 in December. The 2000s line is below the threshold in September, October and November.",
+          "caption": "Invented data for an invented station. The 220 DU line is the usual threshold for calling a region an ozone hole."
+        },
+        {
+          "type": "check",
+          "id": "check-steepest-fall",
+          "prompt": "Use the figure. What is the largest fall in the 2000s mean between two neighbouring months?",
+          "hint": "Read the 2000s value for each month, then subtract neighbouring months.",
+          "options": [
+            {
+              "text": "$25\\text{ DU}$",
+              "correct": false
+            },
+            {
+              "text": "$75\\text{ DU}$",
+              "correct": true
+            },
+            {
+              "text": "$30\\text{ DU}$",
+              "correct": false
+            },
+            {
+              "text": "$105\\text{ DU}$",
+              "correct": false
+            }
+          ],
+          "explain": "The biggest drop is August to September: $240 - 165 = 75$ DU, as returning sunlight frees chlorine atoms. July to August is only 25 DU and September to October 30 DU; 105 DU is August to October, two months, not neighbours.",
+          "verify": {
+            "kind": "exact",
+            "truth": "240-165"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-mild-arctic",
+          "prompt": "In an invented Arctic winter, the stratosphere stays warmer than −70 °C and the polar vortex breaks up early, in February. Chlorine levels are the same as in the very cold winter before. What would you predict for Arctic ozone that spring, compared with the spring before?",
+          "hint": "Work through the four steps and see which one fails this winter.",
+          "options": [
+            {
+              "text": "a smaller loss, as chlorine stays in its reservoir gases",
+              "correct": true
+            },
+            {
+              "text": "a larger loss, as warmer air speeds up the reactions",
+              "correct": false
+            },
+            {
+              "text": "the same loss, as the chlorine level is unchanged",
+              "correct": false
+            },
+            {
+              "text": "a smaller loss, as warm air holds less chlorine",
+              "correct": false
+            }
+          ],
+          "explain": "Above −70 °C, few polar stratospheric clouds form, so most chlorine stays locked in HCl and ClONO₂, and the early break-up lets ozone-rich air in. The prompt says chlorine levels are unchanged, so \"warm air holds less chlorine\" contradicts the data.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a smaller loss, as chlorine stays in its reservoir gases"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-volcanic-dip",
+          "prompt": "Invented data from a station at 45° N, far from the polar vortex: annual mean total ozone as a % difference from its 1980s average. $\\begin{array}{lcccccc} \\text{Year} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{Difference (\\%)} & -2 & -2 & -5 & -4 & -2 & -2 \\end{array}$ Chlorine levels in the stratosphere stayed about the same all six years. Which event just before Year 3 best explains the dip?",
+          "hint": "Test each option against every condition the prompt gives: the place, the chlorine level and how long the dip lasts.",
+          "options": [
+            {
+              "text": "a far-off eruption lofted acid droplets 25 km up",
+              "correct": true
+            },
+            {
+              "text": "an unusually cold winter formed polar stratospheric clouds there",
+              "correct": false
+            },
+            {
+              "text": "more HFCs leaked from newly fitted air conditioners",
+              "correct": false
+            },
+            {
+              "text": "city traffic raised ground-level ozone sharply",
+              "correct": false
+            }
+          ],
+          "explain": "Volcanic sulfate droplets give chlorine extra active surfaces even where it is too warm for polar clouds, and ozone recovers as they settle out over a few years, as after Pinatubo. Polar stratospheric clouds need the cold, isolated vortex, and one cold winter would not last two years. HFCs contain no chlorine, and ground-level ozone is tropospheric: more of it adds to the column rather than thinning the layer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a far-off eruption lofted acid droplets 25 km up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hfcs-cooling",
+      "heading": "HFCs, the Kigali Amendment and the cost of cooling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "By the late 1980s, fridge and air-conditioner makers needed a CFC replacement that worked the same way in cooling circuits. HCFCs, which still contain some chlorine, were a stopgap and are now being phased out under the [[montreal-protocol|Montreal Protocol]]. HFCs became the main long-term substitute."
+        },
+        {
+          "type": "definition",
+          "term": "hydrofluorocarbon (HFC)",
+          "statement": "A compound of hydrogen, fluorine and carbon, developed to replace CFCs as a coolant and aerosol propellant. It contains no chlorine or bromine, so it causes little or no [[ozone-depletion|ozone depletion]], but many HFCs are potent greenhouse gases.",
+          "plain": "The fridge gas that spares the ozone layer but warms the planet."
+        },
+        {
+          "type": "text",
+          "text": "The catch. HFC molecules absorb infrared radiation strongly, and some last for decades. Over 100 years, a kilogram of HFC-134a, widely used in fridges and car air conditioners, traps over 1,000 times as much heat as a kilogram of $\\ce{CO2}$."
+        },
+        {
+          "type": "text",
+          "text": "Leaks. Refrigerants seep from working units and servicing, and most of all from redundant appliances scrapped without the gas being collected. Recovery schemes pump it out and recycle or destroy it first."
+        },
+        {
+          "type": "definition",
+          "term": "Kigali Amendment",
+          "statement": "The 2016 amendment to the Montreal Protocol that phases down the production and use of HFCs because they are potent greenhouse gases. It aims to cut them by more than 80% by 2047.",
+          "plain": "The ozone treaty's rule for cutting climate-warming fridge gases."
+        },
+        {
+          "type": "text",
+          "text": "It was agreed in Kigali, Rwanda, in October 2016 and came into force on 1 January 2019. Richer countries cut first; most developing countries freeze their use later. UNEP estimates that, fully applied, it could avoid up to 0.4 °C of warming by 2100."
+        },
+        {
+          "type": "example",
+          "id": "ex-hfc-tradeoff",
+          "question": "Explain how the switch from CFCs to HFCs in refrigeration and air conditioning helped the ozone layer but created a climate problem, and how this problem is being tackled. [7]",
+          "steps": [
+            "Seven developed points: why CFCs were used and removed, why HFCs replaced them, why HFCs spare ozone, why they warm, how they escape, and the response."
+          ],
+          "answer": "CFCs were used as coolants in fridges and air conditioners and as aerosol propellants because they are stable, non-toxic and non-flammable. In the stratosphere, UV splits them and frees chlorine atoms that catalytically destroy ozone, so the Montreal Protocol phased them out. HFCs replaced them because they work the same way in cooling circuits and sprays. HFC molecules contain no chlorine or bromine, so they release no ozone-destroying halogen and cause little or no ozone depletion. However, HFCs absorb infrared radiation strongly: a kilogram of HFC-134a traps over 1,000 times as much heat over 100 years as a kilogram of carbon dioxide, so they are potent greenhouse gases. As demand for cooling grew, HFCs leaked from working units and from redundant appliances that were not collected, adding to the enhanced greenhouse effect. The Kigali Amendment (2016) to the Montreal Protocol now phases down HFCs by more than 80% by 2047, moving industry to low-warming refrigerants such as propane, while recovery schemes collect the gas from old appliances.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CFCs as coolants/propellants destroyed ozone and were phased out; HFCs work the same way but have no chlorine, so little ozone depletion; they absorb infrared, potent GHGs; leak from units and dumped appliances; Kigali Amendment phases them down, plus recovery",
+            "requires": [
+              "coolants",
+              "Montreal Protocol",
+              "no chlorine",
+              "little or no ozone depletion",
+              "infrared",
+              "greenhouse gases",
+              "leaked",
+              "Kigali Amendment",
+              [
+                "collect",
+                "recovery"
+              ]
+            ],
+            "forbids": [
+              "HFCs destroy ozone",
+              "ozone depletion causes global warming"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-refrigerant-table",
+          "prompt": "An invented table of four refrigerants: $\\begin{array}{lccc} \\text{Refrigerant} & \\text{Elements} & \\text{Ozone depletion} & \\text{Warming per kg (}\\ce{CO2}\\text{ = 1)} \\\\ \\hline \\text{P} & \\text{C, Cl, F} & \\text{high} & 4800 \\\\ \\text{Q} & \\text{C, H, Cl, F} & \\text{low} & 1800 \\\\ \\text{R} & \\text{C, H, F} & \\text{none} & 1500 \\\\ \\text{S} & \\text{C, H} & \\text{none} & 3 \\end{array}$ Which refrigerant belongs to the group that the Montreal Protocol controls only through its Kigali Amendment?",
+          "hint": "Name the type of compound each row is from its elements, then ask which treaty step covers that type.",
+          "options": [
+            {
+              "text": "refrigerant R",
+              "correct": true
+            },
+            {
+              "text": "refrigerant P",
+              "correct": false
+            },
+            {
+              "text": "refrigerant Q",
+              "correct": false
+            },
+            {
+              "text": "refrigerant S",
+              "correct": false
+            }
+          ],
+          "explain": "R has hydrogen, fluorine and carbon but no chlorine, so it is an HFC: no ozone depletion, high warming, and brought under the Montreal Protocol only by Kigali. P is a CFC and Q an HCFC, both phased out as ozone-depleting substances. S, a hydrocarbon, warms very little, so neither step targets it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "refrigerant R"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Air conditioning, the biggest use of these gases, harms the environment three ways: it is energy-intensive, often on fossil-fuel electricity; its refrigerant leaks (CFCs or HCFCs in older units, HFCs in newer ones); and it pumps heat into the street."
+        },
+        {
+          "type": "text",
+          "text": "Hotter streets make people run units harder, dumping more heat outside: a positive feedback loop. Rising incomes and heatwaves push demand up."
+        },
+        {
+          "type": "text",
+          "text": "Alternatives. Substitute refrigerants: natural ones such as propane, ammonia and $\\ce{CO2}$ have little or no warming effect, and more efficient units use less electricity. Improved building design: shading, insulation, light-coloured cool roofs, cross-ventilation and thick walls that soak up daytime heat."
+        },
+        {
+          "type": "text",
+          "text": "Greening and rewilding cities: street trees, parks and green roofs shade surfaces and cool the air by evapotranspiration. These cut the need for cooling before any unit is switched on."
+        },
+        {
+          "type": "text",
+          "text": "Why use per person differs. Ownership is high where summers are hot and households can afford both the units and the electricity. It is low where summers are cool, where incomes are low or the grid is unreliable, or where buildings stay cool without it. Plot ownership against climate and income to see the pattern."
+        },
+        {
+          "type": "example",
+          "id": "ex-aircon-reasons",
+          "question": "Data for three invented countries: $\\begin{array}{lccc} & \\text{Varenia} & \\text{Tolsa} & \\text{Merrin} \\\\ \\hline \\text{Mean daily maximum, hottest month (°C)} & 35 & 36 & 23 \\\\ \\text{Income per person (thousand dollars)} & 62 & 4 & 58 \\\\ \\text{Homes with air conditioning (\\%)} & 91 & 7 & 6 \\end{array}$ Outline possible reasons for the differences in air conditioning between the three countries. [3]",
+          "steps": [
+            "Compare two countries that differ in one factor only, then the next pair."
+          ],
+          "answer": "Varenia and Tolsa are about equally hot, yet 91% of Varenian homes have air conditioning against 7% in Tolsa. Varenia's income per person is about 15 times Tolsa's, so far more households can afford to buy units and pay for the electricity to run them, and Tolsa may also have less reliable grid supply. Merrin is nearly as rich as Varenia, but only 6% of its homes have air conditioning because its hottest month averages 23 °C, so there is little need for cooling.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Varenia vs Tolsa: same heat, income 15 times higher so units and electricity affordable; Merrin: rich but cool (23 °C), little need",
+            "requires": [
+              "91%",
+              "7%",
+              "afford",
+              "electricity",
+              "6%",
+              "23",
+              [
+                "little need",
+                "less need"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hot-rich-low-ac",
+          "prompt": "An invented fourth country, Quessa, has a hottest-month mean daily maximum of 34 °C and an income of 41 thousand dollars per person, yet only 12% of its homes have air conditioning. Which is the most likely reason?",
+          "hint": "Test each option: would it change how many households want a unit, or only how the units are made or powered?",
+          "options": [
+            {
+              "text": "homes built with thick walls, shade and breezes",
+              "correct": true
+            },
+            {
+              "text": "its electricity comes mostly from solar power",
+              "correct": false
+            },
+            {
+              "text": "it has ratified the Kigali Amendment",
+              "correct": false
+            },
+            {
+              "text": "its city population is growing fast",
+              "correct": false
+            }
+          ],
+          "explain": "Buildings that stay cool without units remove the need for them. Solar power makes running units cleaner, not less wanted. Kigali limits HFCs, not the number of units, and fast city growth would raise demand.",
+          "verify": {
+            "kind": "choice",
+            "truth": "homes built with thick walls, shade and breezes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: cooling cities without warming the planet",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For relying on air conditioning. It cools any room quickly and protects ill and elderly people in extreme heat. Efficient units with low-warming refrigerants on renewable power remove most of its harm."
+        },
+        {
+          "type": "text",
+          "text": "For greening and design. They cool whole streets with little or no energy, last for decades, add habitat and carbon storage, and cut the work left for any units."
+        },
+        {
+          "type": "text",
+          "text": "It depends on how severe the heatwaves are, who is vulnerable and whether they can afford cooling, how clean the electricity is, and the time frame: trees take years to give shade, while a unit works the day it is fitted."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view trusts better technology: efficient units, low-warming refrigerants and clean power. An [[ecocentric|ecocentric]] view favours greening, rewilding and lower consumption. An [[anthropocentric|anthropocentric]] view favours managed rules: building codes, refrigerant controls and help for vulnerable households. Most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-greening-vs-ac",
+          "question": "To what extent can greening and better building design replace air conditioning in keeping a hot city's residents safe from heat? [9]",
+          "steps": [
+            "Plan. Definitions: air conditioning, greening, passive building design. Claim: greening cools whole streets with little energy (Medellín's green corridors). Counterclaim: in extreme heatwaves, cooled rooms save lives (Chicago, 1995). Judgement: they can replace much everyday cooling but not emergency cooling; it depends on how extreme the heat is and who is vulnerable.",
+            "Claim (with example). Greening and design lower the heat people face without the electricity use and refrigerant leaks of air conditioning. Between 2016 and 2019, Medellín in Colombia turned 18 roads and 12 waterways into green corridors, and the city reported air temperatures along them up to about 2 °C lower. Through the environmental ethics lens, this is fairer: street shade cools everyone, including households that cannot afford to run a unit.",
+            "Counterclaim (with example). Shade cannot cool a closed room enough in an extreme heatwave. Chicago's July 1995 heatwave caused at least 700 excess deaths. A 1996 study found that people with a working air conditioner at home had about a third of the risk of heat death of those without one. Most who died were ill, isolated people indoors, out of reach of street trees."
+          ],
+          "answer": "Conclusion (judgement). Greening and design can replace much, but not all, air conditioning. They cut everyday cooling demand for everyone and make remaining units work less, but cooled rooms are still needed for the most vulnerable in extreme heat. So it depends on how severe the heatwaves are and who is vulnerable; the best plan combines both, keeping efficient, low-warming units for those at risk.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "much but not all: greening cuts everyday demand, but cooled rooms are still needed for the vulnerable in extreme heat; depends on heatwave severity and who is vulnerable",
+            "requires": [
+              [
+                "much, but not all",
+                "not all"
+              ],
+              "depends on",
+              "vulnerable",
+              "extreme heat"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Meets: knowledge and understanding, terminology, dated examples with figures, balanced claim and counterclaim, an HL ethics lens and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-street-trees-counterclaim",
+          "prompt": "Sarrow, an invented hot, dry city, plans to plant 50,000 street trees instead of subsidising efficient air conditioners, to keep residents cool in summer. Which statement is a counterclaim to this plan?",
+          "hint": "Decide whether each statement makes the plan more or less likely to keep residents cool.",
+          "options": [
+            {
+              "text": "tree shade cools the streets for people who cannot run a unit",
+              "correct": false
+            },
+            {
+              "text": "summer water rationing would leave young trees unwatered in heatwaves",
+              "correct": true
+            },
+            {
+              "text": "planting costs less per street than a year of running units",
+              "correct": false
+            },
+            {
+              "text": "mature street trees keep cooling the air for decades",
+              "correct": false
+            }
+          ],
+          "explain": "Trees cool the air mainly by evapotranspiration, which needs water. In a dry city where water is rationed, young trees may wilt or die just when the heat peaks, so the plan may fail its aim. The other three are benefits of the plan, so they support it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "summer water rationing would leave young trees unwatered in heatwaves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ozone steady state: $\\ce{O2 ->[UV] 2O}$, $\\ce{O + O2 -> O3}$ (formation); $\\ce{O3 ->[UV] O2 + O}$, $\\ce{O + O3 -> 2O2}$ (breakdown). Formation and breakdown balance unless ODSs speed up breakdown."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Chlorine cycle: $\\ce{CFCl3 ->[UV] CFCl2 + Cl}$, $\\ce{Cl + O3 -> ClO + O2}$, $\\ce{ClO + O -> Cl + O2}$. Chlorine is regenerated (a catalyst), so one atom destroys many ozone molecules until it is locked in a reservoir gas such as HCl."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Polar spring ozone holes need: chlorine from ODSs, an isolated polar vortex, polar stratospheric clouds (below about −78 °C) whose surfaces release $\\ce{Cl2}$ in the dark, then returning sunlight to split it. Volcanic sulfate aerosols add extra surfaces."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "HFCs contain no chlorine or bromine, so they cause little or no ozone depletion, but many are potent greenhouse gases. CFCs and HCFCs are phased out under the Montreal Protocol; HFCs are phased down under its Kigali Amendment (2016)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Air conditioning: energy-intensive, leaks refrigerants and dumps heat outdoors. Alternatives: low-warming refrigerants and efficient units, building design (shade, insulation, cool roofs, ventilation), and greening and rewilding cities."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Naming fluorine as the halogen that destroys most ozone. CFCs do release fluorine, but it is quickly locked away as stable hydrogen fluoride; chlorine and bromine do the damage.",
+    "Saying the ozone hole is deepest in winter because that is the coldest time. The cold prepares the chlorine in the dark; the ozone is destroyed when sunlight returns in spring.",
+    "Writing that chlorine is used up as it destroys ozone. It is regenerated each time round the cycle, so one atom destroys many ozone molecules until a reservoir gas locks it away.",
+    "Giving global warming as an impact of ozone loss. The impact is more UVB at the surface; a May 2025 mark scheme refused global warming as an impact.",
+    "Writing \"use less air conditioning\" or \"improve energy efficiency\" as a strategy without saying how. Name the measure, such as cool roofs or street trees, and its effect; the November 2025 mark scheme refused vague strategies."
+  ],
+  "examTips": [
+    "\"Outline how CFCs affect ozone\": give the source (leaks from old fridges, air conditioners or aerosols), UV splitting the CFC to free chlorine, and chlorine breaking down ozone. The May 2026 HL mark scheme also credited the equations.",
+    "\"Explain how human activities affect stratospheric ozone\" [7]: the November 2021 mark scheme credited the mechanism step by step (UV splits the ODS, the halogen breaks ozone, the halogen is released to repeat) as well as the uses, controls and recycling of ODSs, so give both.",
+    "\"Describe\" an ozone graph: give the direction of change with years and values for each stage. The May 2023 mark schemes did not credit describing projected values when the recorded data were asked for."
+  ],
+  "readingMinutes": 29
+}

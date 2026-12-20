@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "9.2",
+  "slug": "environmental-economics",
+  "title": "Environmental economics",
+  "level": "AHL",
+  "topic": 9,
+  "summary": "Free markets leave pollution and resource loss off the price, so they overuse nature. [[environmental-economics|Environmental economics]] fixes this inside today's system: make the polluter pay, value nature in money, decouple growth from damage. [[ecological-economics|Ecological economics]] puts the economy inside the [[biosphere|biosphere]], so rich countries may need slower growth or [[degrowth|degrowth]].",
+  "goals": [
+    {
+      "text": "Explain [[market-failure|market failure]] and how taxes, fines, quotas, permits and certification make the polluter pay.",
+      "bullets": [
+        "HL.b.1",
+        "HL.b.2",
+        "HL.b.3",
+        "HL.b.4"
+      ]
+    },
+    {
+      "text": "Spot [[greenwashing|greenwashing]], and explain the [[tragedy-of-the-commons|tragedy of the commons]] and Ostrom's Swiss pastures.",
+      "bullets": [
+        "HL.b.5",
+        "HL.b.6"
+      ]
+    },
+    {
+      "text": "Explain why valuing nature in money is hard, and how surveys measure [[non-use-value|non-use values]].",
+      "bullets": [
+        "HL.b.7",
+        "HL.b.8"
+      ]
+    },
+    {
+      "text": "Measure [[economic-growth|economic growth]] and GDP per capita, and judge [[decoupling|decoupling]] from data.",
+      "bullets": [
+        "HL.b.11",
+        "HL.b.12",
+        "HL.b.13",
+        "HL.b.14"
+      ]
+    },
+    {
+      "text": "Contrast the two schools: paying to keep forests, degrowth, the [[circular-economy|circular economy]] and the doughnut.",
+      "bullets": [
+        "HL.b.2",
+        "HL.b.9",
+        "HL.b.10",
+        "HL.b.15",
+        "HL.b.16",
+        "HL.b.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "1.3.1",
+    "1.3.3",
+    "3.2.1",
+    "6.3.2",
+    "7.1.1",
+    "9.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "environmental economics ESS HL",
+    "economics lens IB ESS",
+    "market failure and polluter pays",
+    "greenwashing examples",
+    "environmental vs ecological economics",
+    "degrowth and decoupling"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-oyster-income",
+      "prompt": "Fishers take oysters from an invented estuary reef each year, and the reef stays the same size. Which is [[natural-income|natural income]]?",
+      "hint": "Ask which is the stock and which is what the stock yields.",
+      "options": [
+        {
+          "text": "the whole oyster reef in the estuary",
+          "correct": false
+        },
+        {
+          "text": "the boats and rakes the fishers use",
+          "correct": false
+        },
+        {
+          "text": "the oysters the reef replaces each year",
+          "correct": true
+        }
+      ],
+      "explain": "The reef is the stock, [[natural-capital|natural capital]]; the oysters it replaces each year are its yield. Boats are made by people, not natural capital. Revise it in {{lesson:7.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the oysters the reef replaces each year"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-water-decoupling",
+      "prompt": "From 2010 to 2020, an invented country's GDP rose by 25% and its water use rose by 6%. What does this show?",
+      "hint": "Ask whether the resource use rose, fell or stayed level.",
+      "options": [
+        {
+          "text": "relative decoupling",
+          "correct": true
+        },
+        {
+          "text": "absolute decoupling",
+          "correct": false
+        },
+        {
+          "text": "no decoupling",
+          "correct": false
+        }
+      ],
+      "explain": "Water use still rose, only more slowly than the economy. Absolute decoupling would need it to fall. Revise it in {{lesson:1.3.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "relative decoupling"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "markets",
+      "heading": "Markets, market failure and the polluter-pays principle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An invented dye works on a river pays for cloth, dye and labour. Its waste kills fish downstream, but nobody bills it for them."
+        },
+        {
+          "type": "definition",
+          "term": "economics",
+          "statement": "The study of how people, alone and together, produce, distribute and consume goods and services. It focuses on the supply of and demand for resources, and on what happens when buyers and sellers meet in markets.",
+          "plain": "Who makes what, who gets it, and at what price."
+        },
+        {
+          "type": "text",
+          "text": "Supply and demand set prices: a scarce resource costs more, so people use less. That works only for priced things; clean rivers and a stable climate usually have no price."
+        },
+        {
+          "type": "definition",
+          "term": "environmental economics",
+          "statement": "The use of economic tools on environmental problems within the existing market economy: it puts prices on pollution and resource use so that markets take them into account.",
+          "plain": "Fixing the market so harming nature costs money."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view trusts this: with the right prices, science and technology will keep the economy growing cleanly. More [[ecocentric|ecocentric]] views prefer [[ecological-economics|ecological economics]], which questions growth itself."
+        },
+        {
+          "type": "definition",
+          "term": "market failure",
+          "statement": "When the free market's allocation of goods and services harms the environment or society, because a cost such as pollution falls on others and is left out of the price. Society suffers a net loss of welfare at no cost to the producer.",
+          "plain": "Someone else pays the hidden cost."
+        },
+        {
+          "type": "text",
+          "text": "So the dye works' waste is an external cost. Its cloth sells below its full cost to society, so it makes more cloth and waste than society would choose. Across a country, unpriced waste and overuse raise the [[ecological-footprint|ecological footprint]] and degrade land, so it can exceed [[biocapacity|biocapacity]]: an ecological deficit."
+        },
+        {
+          "type": "definition",
+          "term": "polluter-pays principle",
+          "statement": "The principle that whoever causes pollution should pay the costs of stopping, managing and cleaning it up, rather than the public or the people harmed.",
+          "plain": "You made the mess, so you pay."
+        },
+        {
+          "type": "text",
+          "text": "The tools: a tax per tonne released; fines for breaking a limit; quotas capping each firm; tradeable permits, which cap the total and let firms trade the right to pollute; and carbon neutral certification, where a firm cuts or offsets its own emissions to earn the label."
+        },
+        {
+          "type": "example",
+          "id": "ex-dye-works-polluter-pays",
+          "question": "Several invented dye works release waste into one river, harming fisheries downstream. Explain how environmental economics could use the polluter-pays principle to correct this market failure. [7]",
+          "steps": [
+            "Seven points: three on the market failure, three tools, one condition the tools need."
+          ],
+          "answer": "Each dye works sets its price from its own costs of cloth, dye and labour. The fish killed downstream are an external cost, borne by fishing villages, not by the works. Because that cost is left out of the price, the market produces too much cloth and waste: a market failure with a net loss of welfare to society. The polluter-pays principle puts the cost of stopping and cleaning up the waste on the works instead. A tax on each tonne of waste raises each works' costs, so it treats its waste wherever that costs less than the tax. Tradeable permits cap the total waste; works that can cut cheaply sell spare permits, so the cap is met at the lowest cost. A quota for each works, with fines for breaches, sets a firm limit, but every tool works only if discharges are monitored and the charge is high enough to change behaviour.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "external cost borne by others, left out of price, overproduction, market failure/net welfare loss; polluter pays; tax per tonne; tradeable permits cap total; quota with fines; needs monitoring and a high enough charge",
+            "requires": [
+              "external cost",
+              "left out of the price",
+              "market failure",
+              "polluter-pays principle",
+              "tax",
+              "Tradeable permits",
+              "quota",
+              "monitored"
+            ],
+            "forbids": [
+              "the public pays for the clean-up"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-smelter-who-pays",
+          "prompt": "An invented copper smelter releases sulfur dioxide that acidifies lakes and soils nearby. Which measure applies the polluter-pays principle?",
+          "hint": "For each measure, ask whose money pays for the harm.",
+          "options": [
+            {
+              "text": "the government pays the smelter to fit scrubbers",
+              "correct": false
+            },
+            {
+              "text": "nearby farmers buy lime to treat their acid soils",
+              "correct": false
+            },
+            {
+              "text": "the smelter must buy a permit for each tonne it emits",
+              "correct": true
+            },
+            {
+              "text": "the town council limes acid lakes from local taxes",
+              "correct": false
+            }
+          ],
+          "explain": "Only the permits charge the smelter. A government grant for scrubbers is a subsidy paid by taxpayers. In the other two, the people harmed pay.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the smelter must buy a permit for each tonne it emits"
+          }
+        }
+      ]
+    },
+    {
+      "id": "greenwash-commons",
+      "heading": "Greenwashing and the tragedy of the commons",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "greenwashing",
+          "statement": "Marketing that gives a company, product or organization a more environmentally friendly image than its practices justify, spending on looking sustainable rather than on becoming sustainable. It is a form of misinformation, also called green sheen.",
+          "plain": "Painting a polluter green in the adverts."
+        },
+        {
+          "type": "text",
+          "text": "Oil companies advertising a move to clean energy are the classic test. In 2020 BP pledged to cut its oil and gas output by 40% by 2030; in February 2023, after record profits, it lowered that to about 25%. Judge a firm by its spending."
+        },
+        {
+          "type": "check",
+          "id": "check-halden-spending",
+          "prompt": "The invented firm Varrow Energy runs adverts headed \"Powering a clean future\". Its spending in one year, in million dollars: $\\begin{array}{lc} \\text{Item} & \\text{Spending} \\\\ \\hline \\text{advertising} & 120 \\\\ \\text{new wind and solar farms} & 90 \\\\ \\text{new oil and gas fields} & 2400 \\end{array}$ Which statement best describes Varrow?",
+          "hint": "Compare the message with the share of spending on each kind of energy.",
+          "options": [
+            {
+              "text": "its adverts sell a clean image while over 95% of its investment is in oil and gas",
+              "correct": true
+            },
+            {
+              "text": "it is not greenwashing, as it already invests in wind and solar energy",
+              "correct": false
+            },
+            {
+              "text": "it shows relative decoupling, as renewables grow alongside oil and gas",
+              "correct": false
+            },
+            {
+              "text": "it applies the polluter-pays principle by funding renewable energy",
+              "correct": false
+            }
+          ],
+          "explain": "Oil and gas take $2400 \\div (2400 + 90) \\approx 96\\%$ of its investment, so practice does not match the message. Decoupling compares growth with damage, and funding renewables is not paying for its own pollution.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its adverts sell a clean image while over 95% of its investment is in oil and gas"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markets also fail where nobody owns a resource. In the [[tragedy-of-the-commons|tragedy of the commons]], property rights are unclear and the resource has no price, so each user gains the whole benefit of taking more while the damage is shared. The resource is overused."
+        },
+        {
+          "type": "text",
+          "text": "Neither private ownership nor the state is the only way out. In the Swiss village of Törbel, families have shared summer pastures for centuries; a rule written in 1517 let no one send up more cows than they could feed through the winter."
+        },
+        {
+          "type": "text",
+          "text": "Elinor Ostrom used Törbel to show that users can run a commons themselves, with clear rules on who takes how much, mutual watching and fines."
+        },
+        {
+          "type": "example",
+          "id": "ex-clam-lagoon-commons",
+          "question": "Through the lens of economics, explain why the shared clam beds of an invented lagoon were overharvested, and outline how the fishing families could prevent it without selling the beds. [4]",
+          "steps": [
+            "Two points for the cause (no owner, no price; private gain, shared loss), two for a community fix in the style of Ostrom."
+          ],
+          "answer": "No family owns the clam beds and the clams have no market price until they are dug, so property rights are not clearly delineated. Each family gains the whole value of an extra basket, while the loss of stock is shared by everyone, so together they dig more than the beds replace. The families could agree a limit on baskets per household and open the beds in rotation, as Törbel limits cows. They would monitor each other's catch and fine anyone who breaks the rules.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "no owner/no price (property rights unclear); private gain, shared loss, take more than replaced; community limit/rotation; monitor and fine",
+            "requires": [
+              "property rights",
+              "market price",
+              "whole value",
+              "shared by everyone",
+              "limit",
+              "monitor",
+              "fine"
+            ],
+            "forbids": [
+              "sell the beds to one owner"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "valuing-nature",
+      "heading": "Putting a value on nature",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "To a shrimp farmer, a mangrove coast is land for ponds; to a fisher, a fish nursery; to an ecocentric, priceless."
+        },
+        {
+          "type": "definition",
+          "term": "environmental accounting",
+          "statement": "Also called green accounting: the attempt to put a money value on natural resources and on how much of them is used up, so that losses of natural capital show in the accounts. [[stakeholder|Stakeholders]] rarely agree on one value.",
+          "plain": "Putting nature into the accounts."
+        },
+        {
+          "type": "text",
+          "text": "Markets price use values such as timber, fish and tourist fees. [[ecosystem-services|Ecosystem services]] such as flood protection can be costed by what replacing them would cost."
+        },
+        {
+          "type": "definition",
+          "term": "non-use value",
+          "statement": "The value people place on something they do not use directly: its existence and [[intrinsic-value|intrinsic value]], its potential for use in the future, and its value to future generations.",
+          "plain": "What nature is worth to you even if you never touch it."
+        },
+        {
+          "type": "text",
+          "text": "Non-use values have no market, so economists survey people: what would they pay to protect something, or what compensation would they accept for its loss? The second figure is usually much higher."
+        },
+        {
+          "type": "text",
+          "text": "The Exxon Valdez spilled oil into Prince William Sound, Alaska, in 1989. A national survey asked US households what they would pay to prevent another such spill: the median answer was about 31 dollars. Scaled up, the lost non-use value was at least 2.8 billion dollars."
+        },
+        {
+          "type": "example",
+          "id": "ex-gorge-survey",
+          "question": "An invented river gorge holds a rare cave salamander that few people will ever see. A dam is planned. Outline how a survey could value the gorge's non-use value, and why that value could be disputed. [3]",
+          "steps": [
+            "Name the survey question, turn one answer into a total, then say why the total is contested."
+          ],
+          "answer": "A survey could ask households how much they would be willing to pay each year to keep the gorge undammed. The typical answer, multiplied by the number of households, gives a total non-use value. The value could be disputed because asking what compensation people would be willing to accept for losing the gorge usually gives a much higher figure, so stakeholders can pick the number that suits them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "willingness to pay survey; typical answer x number of households; willingness to accept gives higher value, no consensus among stakeholders",
+            "requires": [
+              "willing to pay",
+              [
+                "multiplied by the number of households",
+                "times the number of households"
+              ],
+              "willing to accept",
+              "much higher",
+              "stakeholders"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-alpine-lake-value",
+          "prompt": "An invented alpine lake benefits people in four ways. Which is a non-use value?",
+          "hint": "For each benefit, ask how the person gains it.",
+          "options": [
+            {
+              "text": "anglers value the trout they catch in it each summer",
+              "correct": false
+            },
+            {
+              "text": "people far away value knowing its rare water beetle survives",
+              "correct": true
+            },
+            {
+              "text": "the valley town values the drinking water piped from it",
+              "correct": false
+            },
+            {
+              "text": "hotels value the visitors who come to swim and walk",
+              "correct": false
+            }
+          ],
+          "explain": "Valuing the beetle's existence, without ever seeing it, is a non-use value. Trout, drinking water and swimming are direct uses, which markets can price.",
+          "verify": {
+            "kind": "choice",
+            "truth": "people far away value knowing its rare water beetle survives"
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "heading": "Economic growth, GDP and decoupling",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "economic growth",
+          "statement": "How much the total market value of a country's output of goods and services changes over a period, usually given as the yearly percentage change in [[gross-domestic-product|GDP]].",
+          "plain": "How much bigger the economy got, in percent."
+        },
+        {
+          "type": "text",
+          "text": "GDP per capita, GDP divided by population, is a better guide to living standards, since a growing population shares the output. It still hides inequality: a few can take most of the gain."
+        },
+        {
+          "type": "text",
+          "text": "Many governments treat growth as prosperity, but GDP counts goods sold in a [[linear-economy|linear economy]] of take, make and throw away, not the waste and habitat loss left behind."
+        },
+        {
+          "type": "check",
+          "id": "check-per-capita-growth",
+          "prompt": "Data for an invented country: $\\begin{array}{lcc} & 2015 & 2020 \\\\ \\hline \\text{GDP (billion dollars)} & 80 & 92 \\\\ \\text{Population (million)} & 10.0 & 11.0 \\end{array}$ Calculate the percentage change in GDP per capita from 2015 to 2020. Give your answer to 1 decimal place.",
+          "hint": "Find GDP per capita in each year first, then the percentage change.",
+          "answer": {
+            "value": 4.5,
+            "tolerance": 0
+          },
+          "explain": "GDP per capita went from $80 \\div 10.0 = 8$ to $92 \\div 11.0 \\approx 8.364$ thousand dollars, so the change is $(8.364 - 8) \\div 8 \\times 100 \\approx 4.5\\%$. Total GDP grew 15.0%, but 10.0% more people share it; $15 - 10 = 5.0$ is only an estimate.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "((92/11.0)-(80/10.0))/(80/10.0)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Growth harms and helps. Higher incomes raise use of non-renewable resources, pollution and emissions, and clear habitats; they also pay for sewage works, cleaner technology and protected areas. Who gains and who bears the damage is a question of [[environmental-justice|environmental justice]]."
+        },
+        {
+          "type": "text",
+          "text": "Eco-economic [[decoupling|decoupling]] separates growth from damage. In relative decoupling, damage rises more slowly than GDP; in absolute decoupling, damage falls while GDP rises. Endless growth seems to need endless resources, so many doubt absolute decoupling can last; technocentrics trust technology."
+        },
+        {
+          "type": "text",
+          "text": "How you count matters. Territorial emissions are released inside a country. Consumption-based emissions add those in its imports and subtract those in its exports."
+        },
+        {
+          "type": "figure",
+          "id": "9-2-decoupling-index",
+          "alt": "Line graph for the invented country of Vastra, 2000 to 2020. The x-axis is the year; the y-axis is an index with 2000 equal to 100, from 60 to 160. GDP rises steadily: 100 in 2000, 112 in 2005, 121 in 2010, 133 in 2015 and 146 in 2020. Consumption-based carbon dioxide emissions rise to a peak in 2010, then fall slightly: 100, 108, 110, 107 and 104. Territorial carbon dioxide emissions fall steadily: 100, 97, 90, 83 and 76.",
+          "caption": "GDP and two measures of $\\ce{CO2}$ emissions for the invented country of Vastra, each as an index with 2000 = 100."
+        },
+        {
+          "type": "example",
+          "id": "ex-corvel-decoupling",
+          "question": "Using the figure, describe and explain the trends in Vastra's GDP and emissions between 2000 and 2020. [4]",
+          "steps": [
+            "Give each line's first and last values, name each emission line's decoupling over the whole period, then explain the gap between them."
+          ],
+          "answer": "GDP rose by 46%, from an index of 100 in 2000 to 146 in 2020. Territorial $\\ce{CO2}$ emissions fell steadily to 76, a 24% fall, so they show absolute decoupling. Consumption-based emissions ended at 104, 4% above 2000, so over the whole period they show only relative decoupling. The gap between the two lines suggests Vastra now imports more goods made abroad, so part of its territorial cut moved emissions to other countries rather than removing them.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "GDP 100 to 146 (+46%); territorial to 76 (-24%) absolute decoupling; consumption-based 104 (+4%) relative decoupling; gap = emissions in imports moved abroad",
+            "requires": [
+              "146",
+              "76",
+              "absolute decoupling",
+              "104",
+              "relative decoupling",
+              "imports"
+            ],
+            "forbids": [
+              "consumption-based emissions show absolute decoupling over the whole period"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-corvel-2010s",
+          "prompt": "Using the figure, which describes Vastra's consumption-based emissions compared with its GDP from 2010 to 2020 only?",
+          "hint": "Read both lines at 2010 and at 2020, then ask which way each moved.",
+          "options": [
+            {
+              "text": "absolute decoupling",
+              "correct": true
+            },
+            {
+              "text": "relative decoupling",
+              "correct": false
+            },
+            {
+              "text": "no decoupling",
+              "correct": false
+            },
+            {
+              "text": "decoupling caused by a recession",
+              "correct": false
+            }
+          ],
+          "explain": "From 2010 to 2020, GDP rose from 121 to 146 while consumption-based emissions fell from 110 to 104. Over 2000 to 2020 the line shows only relative decoupling, as it ends above 100. GDP never fell, so no recession.",
+          "verify": {
+            "kind": "choice",
+            "truth": "absolute decoupling"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-nitrate-decoupling",
+          "prompt": "An exam asks: \"Describe how eco-economic decoupling might help reduce nitrate pollution in the rivers of an invented farming country. [2]\" Which answer earns both marks?",
+          "hint": "Check each answer for two things: what decoupling separates, and how the pollution itself would fall.",
+          "options": [
+            {
+              "text": "farm output keeps rising while precision spreading cuts fertilizer per tonne of crop, so less nitrate runs off",
+              "correct": true
+            },
+            {
+              "text": "the economy grows more slowly, so farmers can afford less fertilizer and less nitrate reaches rivers",
+              "correct": false
+            },
+            {
+              "text": "farm output keeps rising while nitrate runoff also rises, but more slowly than the output does",
+              "correct": false
+            },
+            {
+              "text": "farms that let nitrate run off pay fines, and the money pays to clean up the rivers afterwards",
+              "correct": false
+            }
+          ],
+          "explain": "The key separates output from nitrate pollution and cuts its cause, fertilizer runoff. Runoff rising more slowly is relative decoupling: pollution still grows. Slower growth cuts output instead of separating it from pollution, and fines with clean-up are polluter pays.",
+          "verify": {
+            "kind": "choice",
+            "truth": "farm output keeps rising while precision spreading cuts fertilizer per tonne of crop, so less nitrate runs off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecological-economics",
+      "heading": "Ecological economics, degrowth and new models",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "ecological economics",
+          "statement": "An approach that treats the economy as a subsystem of the biosphere, and society as part of ecology. Solar energy sustains the resources the economy uses, and the economy returns wastes and low-grade heat, so it must stay within what the biosphere can supply and absorb.",
+          "plain": "The economy lives inside nature."
+        },
+        {
+          "type": "figure",
+          "id": "9-2-economy-in-biosphere",
+          "alt": "Systems diagram of the ecological economics view, inside a dashed boundary labelled biosphere. Two storages: natural capital (forests, soils, fish, minerals and fossil fuels) on the left, and the economy (physical, human and financial capital) on the right. Solar energy enters natural capital from outside the boundary, drawn dashed as a transformation. A solid arrow, a transfer, carries resources as natural income from natural capital to the economy. A second solid arrow carries wastes from the economy back to natural capital, where sinks absorb them. Dashed arrows, transformations, carry heat out of the boundary from both storages. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "The economy as a subsystem of the biosphere. Green: natural capital; brown: capital made by people."
+        },
+        {
+          "type": "text",
+          "text": "So ecological economists value [[natural-capital|natural capital]] alongside physical capital (machines), human capital (skills) and financial capital (money). They aim to live on [[natural-income|natural income]] and apply the precautionary principle: if harm is possible but uncertain, avoid it rather than wait for proof."
+        },
+        {
+          "type": "text",
+          "text": "Both schools value ecosystem services, but ecological economics stresses them more: a forest stores carbon, holds soil, draws tourists and has ethical value beyond timber. So countries that used up their own natural assets may pay others to keep theirs."
+        },
+        {
+          "type": "text",
+          "text": "This creates tension. In 2010 Norway, rich from its own oil, pledged up to 1 billion dollars to Indonesia for cutting deforestation emissions. Indonesia ended the deal in September 2021, saying about 56 million dollars owed for its 2016–2017 results had not arrived."
+        },
+        {
+          "type": "definition",
+          "term": "degrowth",
+          "statement": "A planned reduction in production and consumption, mainly in high-income countries, to bring an economy within ecological limits while keeping people's well-being. Related positions call for zero growth or slow growth.",
+          "plain": "Deliberately making and using less, richest first."
+        },
+        {
+          "type": "text",
+          "text": "The target is an ecological footprint within biocapacity, not GDP. It is hard in practice: jobs and taxes depend on growth, and well-being is hard to measure objectively."
+        },
+        {
+          "type": "text",
+          "text": "Two models apply these ideas ({{lesson:1.3.3}}). The [[circular-economy|circular economy]] uses product stewardship: maker, seller and user share responsibility for a product's whole life. The [[doughnut-economics-model|doughnut]] targets inequality and injustice too; a 2018 study scored about 150 countries and found none met basic needs within a sustainable share of resources."
+        },
+        {
+          "type": "check",
+          "id": "check-circular-figure",
+          "prompt": "An invented country moves to a circular economy: products are repaired, reused and their materials recycled, while its economy stays the same size. How would the figure change for that country?",
+          "hint": "Follow what happens to materials that are kept in use instead of being thrown away.",
+          "options": [
+            {
+              "text": "thicker resource arrow, thinner waste arrow",
+              "correct": false
+            },
+            {
+              "text": "no heat arrow leaving the economy",
+              "correct": false
+            },
+            {
+              "text": "economy box moved outside the biosphere",
+              "correct": false
+            },
+            {
+              "text": "thinner resource and waste arrows, same economy",
+              "correct": true
+            }
+          ],
+          "explain": "Materials kept in use need fewer new resources and become less waste, so both arrows shrink. Using energy always releases heat, and nothing sits outside the biosphere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "thinner resource and waste arrows, same economy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: green growth or degrowth?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For green growth. Prices make polluters cut where cutting is cheap (the dye works). Growth pays for clean technology. Some countries have decoupled absolutely."
+        },
+        {
+          "type": "text",
+          "text": "Against. Decoupling is often relative, or territorial only (Vastra). Prices get lobbied down, greenwashing hides inaction, and resource use cannot fall forever while output rises."
+        },
+        {
+          "type": "text",
+          "text": "It depends on how fast damage falls, whether it is counted by consumption, who bears the costs, the time frame, and enforcement."
+        },
+        {
+          "type": "text",
+          "text": "Value systems. Technocentrics back green growth through prices and innovation; an [[anthropocentric|anthropocentric]] view wants prices and limits that share costs fairly; ecocentrics back degrowth. Most people mix these."
+        },
+        {
+          "type": "check",
+          "id": "check-esdra-panels",
+          "prompt": "A student claims: \"Making solar panel makers collect and recycle old panels will stop panels piling up as waste in the invented country of Esdra.\" Which statement is a counterclaim?",
+          "hint": "For each statement, ask whether it makes the claim more or less likely to hold.",
+          "options": [
+            {
+              "text": "most panels now on roofs were sold before the law and stay outside it",
+              "correct": true
+            },
+            {
+              "text": "makers now design panels that come apart easily for recycling",
+              "correct": false
+            },
+            {
+              "text": "recyclers sell the recovered silver, glass and silicon at a profit",
+              "correct": false
+            },
+            {
+              "text": "a collection fee is added to the price of each new panel",
+              "correct": false
+            }
+          ],
+          "explain": "Panels outside the scheme keep piling up, so the claim fails in part. Easy dismantling and profitable recycling make collection work, and a fee in the price makes users pay, so those three support it.",
+          "verify": {
+            "kind": "choice",
+            "truth": "most panels now on roofs were sold before the law and stay outside it"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-green-growth",
+          "question": "To what extent can high-income countries become sustainable by greening their economic growth rather than by reducing it? [9]",
+          "steps": [
+            "Plan. Definitions: green growth (growth with absolute decoupling), degrowth. Claim: emissions can fall as GDP rises (UK, 1990–2019). Counterclaim: decoupling is far too slow (11 high-income countries, 2013–2019). Judgement: limited, because it depends on the speed of cuts and on consumption-based emissions.",
+            "Claim (with example). Environmental economics argues that prices and technology let an economy grow while its impact falls. Between 1990 and 2019 the UK cut its territorial greenhouse gas emissions by 44% while its economy grew by 78%. That is absolute decoupling, so growth need not stop. Through the economics lens, a carbon price makes polluters pay and rewards each switch to cleaner production.",
+            "Counterclaim (with example). Ecological economics replies that decoupling is too slow and too narrow. A 2023 study by Vogel and Hickel found 11 high-income countries that decoupled emissions absolutely from 2013 to 2019, but at those rates they would take more than 220 years on average to cut emissions by 95%. Territorial figures also leave out emissions in imports, so planned cuts in consumption, degrowth, are also needed."
+          ],
+          "answer": "Conclusion (judgement). Greener growth can make high-income countries sustainable only to a limited extent. Absolute decoupling is real, as in the UK, but far slower than climate targets need. So it depends on how fast emissions fall and on whether consumption-based footprints fall within biocapacity; until they do, planned cuts in consumption are needed as well.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: only to a limited extent; decoupling real (UK) but too slow; depends on speed of cuts and consumption-based footprint within biocapacity; consumption cuts also needed",
+            "requires": [
+              "Conclusion",
+              "limited extent",
+              "depends on",
+              "how fast",
+              "consumption-based"
+            ],
+            "forbids": [
+              "growth can continue forever"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge, terminology, dated examples with figures, the HL economics lens, balanced claim and counterclaim, and a supported conclusion."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Economic growth (%) = (GDP this year − GDP last year) ÷ GDP last year × 100. GDP per capita = GDP ÷ population: a better guide to living standards, but it hides inequality."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Market failure: an external cost such as pollution is left out of the price, so too much is produced. Polluter pays can correct it: taxes, fines, quotas, tradeable permits, carbon neutral certification."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Relative decoupling: damage rises more slowly than GDP. Absolute decoupling: damage falls while GDP rises. Only absolute decoupling cuts the total, and territorial figures can hide emissions moved abroad."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Environmental economics prices nature within today's markets (technocentric leaning). Ecological economics puts the economy inside the biosphere, targets footprint within biocapacity and backs slow, zero or degrowth (ecocentric leaning)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Non-use values (existence, future use, future generations) are measured by surveys of willingness to pay or to accept compensation (Exxon Valdez, 1989); stakeholders rarely agree on a value."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tragedy of the commons: no owner and no price, so private gain and shared loss cause overuse; Törbel's community rules, monitoring and fines avoid it. Greenwashing: a green image without green practice."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying GDP growth means everyone is better off. GDP per capita can rise while most incomes stay flat, and cleaning up a spill adds to GDP.",
+    "Calling relative decoupling sustainable. Damage still rises, only more slowly than GDP; only absolute decoupling cuts the total.",
+    "Thinking polluter pays means paying polluters to stop. A government grant comes from taxpayers; the principle charges whoever pollutes."
+  ],
+  "examTips": [
+    "\"Through the lens of economics\" (May 2026 Paper 1): reason with prices, costs, profits and who pays. That mark scheme rewarded chains about profit and competition.",
+    "\"Describe how eco-economic decoupling might help reduce …\" [2]: the May 2026 mark scheme wanted a decoupling element linked to a strategy that tackles the named cause.",
+    "HL Paper 2 part (c): top markbands want HL lenses content. Name a real tax, permit scheme or valuation study, with a date and a figure."
+  ],
+  "readingMinutes": 30
+}
