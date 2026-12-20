@@ -51,10 +51,6 @@
       "hint": "Recall what the PC is used for at the start of each FDE cycle.",
       "options": [
         {
-          "text": "the address of the next instruction to fetch",
-          "correct": true
-        },
-        {
           "text": "the instruction that is being executed now",
           "correct": false
         },
@@ -65,6 +61,10 @@
         {
           "text": "the result of the last calculation",
           "correct": false
+        },
+        {
+          "text": "the address of the next instruction to fetch",
+          "correct": true
         }
       ],
       "explain": "The PC holds the address of the next instruction, and is incremented during each fetch. The instruction being executed is in the CIR, and a result is in the ACC. Revise it in {{lesson:3.1.1}}.",
@@ -80,16 +80,16 @@
       "hint": "Think about which software every computer needs before any app can run.",
       "options": [
         {
-          "text": "the operating system",
-          "correct": true
-        },
-        {
           "text": "utility software",
           "correct": false
         },
         {
           "text": "application software",
           "correct": false
+        },
+        {
+          "text": "the operating system",
+          "correct": true
         },
         {
           "text": "a device driver",
@@ -180,16 +180,16 @@
               "correct": false
             },
             {
-              "text": "a photo editor tries to use memory that a music player is using",
-              "correct": true
-            },
-            {
               "text": "the webcam is unplugged in the middle of a video call",
               "correct": false
             },
             {
               "text": "a scanner finishes sending a page to the scanning app",
               "correct": false
+            },
+            {
+              "text": "a photo editor tries to use memory that a music player is using",
+              "correct": true
             }
           ],
           "explain": "The photo editor and the music player are running programs, and their clash over one memory location is an error inside them, so the signal is a software interrupt. The key press, the unplugged webcam and the finished scan each start in a device, so they are hardware interrupts, even though a program then deals with them.",
@@ -296,10 +296,6 @@
           "hint": "At each end-of-cycle check, compare every waiting priority with the video app's.",
           "options": [
             {
-              "text": "the 6 and the 5",
-              "correct": true
-            },
-            {
               "text": "only the 6",
               "correct": false
             },
@@ -310,6 +306,10 @@
             {
               "text": "the 2 and the 3",
               "correct": false
+            },
+            {
+              "text": "the 6 and the 5",
+              "correct": true
             }
           ],
           "explain": "The 6 and the 5 are both above the video app's 4, so each makes the CPU save the app and run its ISR, the 6 first. \"Only the 6\" forgets that the queue is checked again after every FDE cycle, and 5 is still above 4. The 2 and the 3 are below 4, so they wait in the queue.",
@@ -354,10 +354,6 @@
           "hint": "Go through the handling steps in order and tick off each one the answer gives.",
           "options": [
             {
-              "text": "saving the task's register contents on the stack",
-              "correct": true
-            },
-            {
               "text": "stopping the task's current instruction straight away",
               "correct": false
             },
@@ -368,6 +364,10 @@
             {
               "text": "restarting the task from its first instruction",
               "correct": false
+            },
+            {
+              "text": "saving the task's register contents on the stack",
+              "correct": true
             }
           ],
           "explain": "Registers can only be restored if they were saved on the stack before the ISR ran. The CPU never stops mid-instruction, less urgent interrupts stay queued, and the task resumes rather than restarting.",
@@ -436,10 +436,6 @@
           "hint": "Follow the flowchart on from the ISR box, then decide what happens to an interrupt that is less urgent than the task.",
           "options": [
             {
-              "text": "restores the step counter's registers and carries on counting",
-              "correct": true
-            },
-            {
               "text": "runs the waiting interrupt's ISR, then restores the step counter",
               "correct": false
             },
@@ -450,6 +446,10 @@
             {
               "text": "deletes the waiting interrupt, then carries on counting steps",
               "correct": false
+            },
+            {
+              "text": "restores the step counter's registers and carries on counting",
+              "correct": true
             }
           ],
           "explain": "The ISR is done, so the saved registers come back from the stack and counting carries on. Running the waiting ISR first treats the queue as first come, first served, but that interrupt is less urgent than the step counter. It isn't deleted either: it stays in the queue. Starting again would lose the count.",

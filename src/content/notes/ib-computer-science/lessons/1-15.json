@@ -59,12 +59,12 @@
       "hint": "A process is a program while it is running.",
       "options": [
         {
-          "text": "only the music player",
-          "correct": true
-        },
-        {
           "text": "only the game",
           "correct": false
+        },
+        {
+          "text": "only the music player",
+          "correct": true
         },
         {
           "text": "both of them",
@@ -88,10 +88,6 @@
       "hint": "Think of a queue.",
       "options": [
         {
-          "text": "it goes to the back of the queue",
-          "correct": true
-        },
-        {
           "text": "it runs until it finishes",
           "correct": false
         },
@@ -102,6 +98,10 @@
         {
           "text": "it moves to the front of the queue",
           "correct": false
+        },
+        {
+          "text": "it goes to the back of the queue",
+          "correct": true
         }
       ],
       "explain": "It waits for its next turn at the back of the queue. Revise it in {{lesson:1.13}}.",
@@ -117,12 +117,12 @@
       "hint": "It must be able to come back to what it was doing.",
       "options": [
         {
-          "text": "saves the state of the current task",
-          "correct": true
-        },
-        {
           "text": "deletes the current task",
           "correct": false
+        },
+        {
+          "text": "saves the state of the current task",
+          "correct": true
         },
         {
           "text": "restarts the computer",
@@ -228,10 +228,6 @@
           "hint": "The editor won't give up the CPU by itself, so something outside it must step in.",
           "options": [
             {
-              "text": "a timer interrupt",
-              "correct": true
-            },
-            {
               "text": "the editor finishing its task",
               "correct": false
             },
@@ -242,6 +238,10 @@
             {
               "text": "the next process asking for the CPU",
               "correct": false
+            },
+            {
+              "text": "a timer interrupt",
+              "correct": true
             }
           ],
           "explain": "A hardware timer interrupts when the slice ends. Waiting for the editor to finish would stop multitasking; a window switch is just input; the next process isn't running, so it can't ask.",
@@ -354,10 +354,6 @@
           "hint": "Think about both how often each process gets a turn and how often the OS switches.",
           "options": [
             {
-              "text": "programs get turns sooner, but more CPU time goes on switching",
-              "correct": true
-            },
-            {
               "text": "programs get turns sooner, and less CPU time goes on switching",
               "correct": false
             },
@@ -368,6 +364,10 @@
             {
               "text": "nothing changes, because the total CPU time is the same",
               "correct": false
+            },
+            {
+              "text": "programs get turns sooner, but more CPU time goes on switching",
+              "correct": true
             }
           ],
           "explain": "Ten times as many turns means ten times as many switches, so overhead rises, and long jobs may finish later, not sooner. The total CPU time is the same, but more of it is switching.",
@@ -503,16 +503,16 @@
           "hint": "The printer can only handle one document at a time.",
           "options": [
             {
-              "text": "it spools the jobs to disk and sends them to the printer one at a time",
-              "correct": true
-            },
-            {
               "text": "it prints one page from each program in turn",
               "correct": false
             },
             {
               "text": "it sends all three jobs at once and lets the printer sort them",
               "correct": false
+            },
+            {
+              "text": "it spools the jobs to disk and sends them to the printer one at a time",
+              "correct": true
             },
             {
               "text": "it cancels two of the jobs and asks the users to resend them",
@@ -709,12 +709,12 @@
           "hint": "Try drawing a loop of waiting processes when everyone must go up the numbers.",
           "options": [
             {
-              "text": "circular wait",
-              "correct": true
-            },
-            {
               "text": "mutual exclusion",
               "correct": false
+            },
+            {
+              "text": "circular wait",
+              "correct": true
             },
             {
               "text": "hold and wait",
@@ -738,12 +738,12 @@
           "hint": "Can any process finish now? What happens when it does?",
           "options": [
             {
-              "text": "no: T can finish and release the camera, then S, then R",
-              "correct": true
-            },
-            {
               "text": "yes: every process holds a resource",
               "correct": false
+            },
+            {
+              "text": "no: T can finish and release the camera, then S, then R",
+              "correct": true
             },
             {
               "text": "yes: R and S are both waiting",

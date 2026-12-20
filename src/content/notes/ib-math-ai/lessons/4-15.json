@@ -93,16 +93,16 @@
       "hint": "In a random sample, every member has the same chance of being picked.",
       "options": [
         {
-          "text": "Number every member and use a random number generator to pick 40",
-          "correct": true
-        },
-        {
           "text": "Ask the first 40 members who arrive on Monday morning",
           "correct": false
         },
         {
           "text": "Ask 40 members who volunteer through the gym app",
           "correct": false
+        },
+        {
+          "text": "Number every member and use a random number generator to pick 40",
+          "correct": true
         }
       ],
       "explain": "Only the random number generator gives every member the same chance. Monday-morning members and volunteers are not typical of all members. Revise it in {{lesson:4.1}}.",
@@ -239,10 +239,6 @@
           "hint": "Square each standard deviation, then add.",
           "options": [
             {
-              "text": "$\\mathrm{Var}(D) = 25$",
-              "correct": true
-            },
-            {
               "text": "$\\mathrm{Var}(D) = 7$",
               "correct": false
             },
@@ -253,6 +249,10 @@
             {
               "text": "$\\mathrm{Var}(D) = 49$",
               "correct": false
+            },
+            {
+              "text": "$\\mathrm{Var}(D) = 25$",
+              "correct": true
             }
           ],
           "explain": "$\\mathrm{Var}(D) = 3^{2} + 4^{2} = 25$, so $D \\sim \\mathrm{N}(5, 25)$. Subtracting the variances gives $7$; subtracting the standard deviations gives $1$; adding them before squaring gives $49$.",
@@ -378,12 +378,12 @@
           "hint": "Divide the variance $10^{2}$ by $n$.",
           "options": [
             {
-              "text": "$\\mathrm{Var}(\\bar{X}) = 4$",
-              "correct": true
-            },
-            {
               "text": "$\\mathrm{Var}(\\bar{X}) = 0.4$",
               "correct": false
+            },
+            {
+              "text": "$\\mathrm{Var}(\\bar{X}) = 4$",
+              "correct": true
             },
             {
               "text": "$\\mathrm{Var}(\\bar{X}) = 20$",
@@ -423,16 +423,16 @@
           "hint": "Both are centred on $12$. Which one has the smaller spread?",
           "options": [
             {
-              "text": "One seedling taller than 13 cm",
-              "correct": true
-            },
-            {
               "text": "The mean of 10 seedlings more than 13 cm",
               "correct": false
             },
             {
               "text": "They are equally likely",
               "correct": false
+            },
+            {
+              "text": "One seedling taller than 13 cm",
+              "correct": true
             }
           ],
           "explain": "The mean of $10$ has standard deviation $\\frac{2.5}{\\sqrt{10}} \\approx 0.791$ cm, so it rarely strays $1$ cm from $12$. One seedling: $\\mathrm{P}(X > 13) \\approx 0.345$. The mean: $\\mathrm{P}(\\bar{X} > 13) \\approx 0.103$.",
@@ -537,16 +537,16 @@
           "hint": "Is the population normal? Is the sample large?",
           "options": [
             {
-              "text": "No: the population is not normal and the sample is too small for the central limit theorem",
-              "correct": true
-            },
-            {
               "text": "Yes: the central limit theorem works for any sample size",
               "correct": false
             },
             {
               "text": "Yes: a sample mean is always exactly normal",
               "correct": false
+            },
+            {
+              "text": "No: the population is not normal and the sample is too small for the central limit theorem",
+              "correct": true
             }
           ],
           "explain": "$\\bar{X}$ is exactly normal only when the population is normal. Otherwise you need a large sample, and with strong skew $12$ is far too few.",

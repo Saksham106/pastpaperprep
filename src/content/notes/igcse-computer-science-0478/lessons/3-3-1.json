@@ -62,10 +62,6 @@
       "hint": "Follow the address out of the CPU on the address bus. Where does it go?",
       "options": [
         {
-          "text": "from the main memory",
-          "correct": true
-        },
-        {
           "text": "from the program counter (PC)",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "from the accumulator (ACC)",
           "correct": false
+        },
+        {
+          "text": "from the main memory",
+          "correct": true
         }
       ],
       "explain": "The address goes from the MAR to memory, and the instruction comes back on the data bus. The PC only holds the address, and the CIR receives the instruction after it arrives. Revise it in {{lesson:3.1.1}}.",
@@ -91,16 +91,16 @@
       "hint": "Each bus carries one kind of thing: addresses, data or signals.",
       "options": [
         {
-          "text": "the address bus",
-          "correct": true
-        },
-        {
           "text": "the data bus",
           "correct": false
         },
         {
           "text": "the control bus",
           "correct": false
+        },
+        {
+          "text": "the address bus",
+          "correct": true
         }
       ],
       "explain": "The location is an address, so it goes on the address bus. The value itself comes back on the data bus, and the control bus carries the read signal. Revise it in {{lesson:3.1.1}}.",
@@ -235,16 +235,16 @@
           "hint": "Use the two facts given: how the CPU reaches the chip, and what happens to its contents without power.",
           "options": [
             {
-              "text": "it is volatile primary storage",
-              "correct": true
-            },
-            {
               "text": "it is non-volatile primary storage",
               "correct": false
             },
             {
               "text": "it is volatile secondary storage",
               "correct": false
+            },
+            {
+              "text": "it is volatile primary storage",
+              "correct": true
             },
             {
               "text": "it is non-volatile secondary storage",
@@ -330,16 +330,16 @@
           "hint": "Think about what RAM holds at the moment the camera is switched on.",
           "options": [
             {
-              "text": "it could not start, because RAM was emptied when the power went off",
-              "correct": true
-            },
-            {
               "text": "it would start normally, because the CPU accesses RAM directly",
               "correct": false
             },
             {
               "text": "it would start, but the photos on its memory card would be lost",
               "correct": false
+            },
+            {
+              "text": "it could not start, because RAM was emptied when the power went off",
+              "correct": true
             },
             {
               "text": "it could not start, because the CPU can't read RAM directly",
@@ -359,12 +359,12 @@
           "hint": "Think about what has to happen to the lap times during the race, and what ROM allows.",
           "options": [
             {
-              "text": "ROM can't be written to, so the lap times couldn't be stored in it",
-              "correct": true
-            },
-            {
               "text": "ROM is volatile, so the lap times would be lost",
               "correct": false
+            },
+            {
+              "text": "ROM can't be written to, so the lap times couldn't be stored in it",
+              "correct": true
             },
             {
               "text": "the CPU can't access ROM directly, so it is too slow",
@@ -459,12 +459,12 @@
           "hint": "Check that each half of each line is true for every store on its side, not just the one you meet most.",
           "options": [
             {
-              "text": "primary storage is volatile, whereas secondary storage is non-volatile",
-              "correct": true
-            },
-            {
               "text": "primary storage is faster to access, whereas secondary storage is slower",
               "correct": false
+            },
+            {
+              "text": "primary storage is volatile, whereas secondary storage is non-volatile",
+              "correct": true
             },
             {
               "text": "primary storage usually holds less data, whereas secondary storage usually holds more",
@@ -484,10 +484,6 @@
           "hint": "Find the property that primary storage never has. Test each option against ROM as well as RAM.",
           "options": [
             {
-              "text": "its data must be copied into RAM before the CPU uses it",
-              "correct": true
-            },
-            {
               "text": "it still holds its data with the power off",
               "correct": false
             },
@@ -498,6 +494,10 @@
             {
               "text": "its capacity is usually larger than the capacity of RAM",
               "correct": false
+            },
+            {
+              "text": "its data must be copied into RAM before the CPU uses it",
+              "correct": true
             }
           ],
           "explain": "Secondary storage is defined by not being directly accessed by the CPU. Keeping data without power is true of the SSD, but ROM does it too, and ROM is primary. RAM and ROM are also outside the CPU, and a larger capacity is usual but isn't what makes storage secondary.",

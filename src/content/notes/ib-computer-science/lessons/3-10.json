@@ -122,12 +122,12 @@
       "hint": "An index is a sorted list of one field's values with pointers to the records.",
       "options": [
         {
-          "text": "searching and sorting by Name",
-          "correct": true
-        },
-        {
           "text": "adding new records",
           "correct": false
+        },
+        {
+          "text": "searching and sorting by Name",
+          "correct": true
         },
         {
           "text": "deleting old records",
@@ -224,10 +224,6 @@
           "hint": "How many rabbits are there once Clover is added, and in what order does ORDER BY put them?",
           "options": [
             {
-              "text": "Clover Mango",
-              "correct": true
-            },
-            {
               "text": "Mango Clover",
               "correct": false
             },
@@ -238,6 +234,10 @@
             {
               "text": "Mango",
               "correct": false
+            },
+            {
+              "text": "Clover Mango",
+              "correct": true
             }
           ],
           "explain": "Mango was already a rabbit and Clover is added; ORDER BY Name puts Clover first. Mango then Clover is the order they were added, Clover alone forgets Mango, and Mango alone ignores the insert.",
@@ -259,16 +259,16 @@
           "hint": "Which field got no value?",
           "options": [
             {
-              "text": "Rocket NULL",
-              "correct": true
-            },
-            {
               "text": "Rocket 0",
               "correct": false
             },
             {
               "text": "Rocket Available",
               "correct": false
+            },
+            {
+              "text": "Rocket NULL",
+              "correct": true
             }
           ],
           "explain": "Age wasn't listed and has no default, so it is NULL, which isn't the same as 0. The values don't slide into the wrong fields: they match the listed fields by position.",
@@ -285,12 +285,12 @@
           "hint": "Check each listed value against the rules for its field, and the leftover field against its rule.",
           "options": [
             {
-              "text": "AnimalID 103 already belongs to Mango, and a primary key value can't repeat",
-              "correct": true
-            },
-            {
               "text": "Age is left out, and every field needs a value",
               "correct": false
+            },
+            {
+              "text": "AnimalID 103 already belongs to Mango, and a primary key value can't repeat",
+              "correct": true
             },
             {
               "text": "the field list skips Age, so the values no longer line up with the fields",
@@ -371,16 +371,16 @@
           "hint": "Was anyone already reserved before the UPDATE?",
           "options": [
             {
-              "text": "Juniper Otis",
-              "correct": true
-            },
-            {
               "text": "Otis",
               "correct": false
             },
             {
               "text": "Juniper",
               "correct": false
+            },
+            {
+              "text": "Juniper Otis",
+              "correct": true
             },
             {
               "text": "Otis Juniper",
@@ -428,16 +428,16 @@
           "hint": "Which records does an UPDATE change when it has no WHERE clause?",
           "options": [
             {
-              "text": "Adopted",
-              "correct": true
-            },
-            {
               "text": "Available",
               "correct": false
             },
             {
               "text": "NULL",
               "correct": false
+            },
+            {
+              "text": "Adopted",
+              "correct": true
             }
           ],
           "explain": "With no WHERE clause the UPDATE changes every record, Biscuit included. Available assumes only Mango changed, and nothing sets Status to NULL.",
@@ -595,10 +595,6 @@
           "hint": "Is the record being removed, or one of its fields changed?",
           "options": [
             {
-              "text": "an UPDATE setting Age to NULL for AnimalID 102",
-              "correct": true
-            },
-            {
               "text": "a DELETE of the Age field for AnimalID 102",
               "correct": false
             },
@@ -609,6 +605,10 @@
             {
               "text": "a DROP TABLE on Animal",
               "correct": false
+            },
+            {
+              "text": "an UPDATE setting Age to NULL for AnimalID 102",
+              "correct": true
             }
           ],
           "explain": "Changing a field in a record that stays is an UPDATE. DELETE can't remove one field, deleting record 102 loses Juniper, and DROP TABLE removes the whole table.",
@@ -818,16 +818,16 @@
           "hint": "Is the fragmentation light or heavy, and is there a quiet time to work in?",
           "options": [
             {
-              "text": "rebuild it on Sunday night",
-              "correct": true
-            },
-            {
               "text": "reorganise it during school hours",
               "correct": false
             },
             {
               "text": "add a second index on Surname",
               "correct": false
+            },
+            {
+              "text": "rebuild it on Sunday night",
+              "correct": true
             },
             {
               "text": "delete the index for good",

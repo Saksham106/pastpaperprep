@@ -68,16 +68,16 @@
       "hint": "Each entry is a row of the [[matrix|matrix]] times the column.",
       "options": [
         {
-          "text": "$\\begin{pmatrix}9\\\\21\\end{pmatrix}$",
-          "correct": true
-        },
-        {
           "text": "$\\begin{pmatrix}15\\\\18\\end{pmatrix}$",
           "correct": false
         },
         {
           "text": "$\\begin{pmatrix}5\\\\16\\end{pmatrix}$",
           "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}9\\\\21\\end{pmatrix}$",
+          "correct": true
         }
       ],
       "explain": "$0.5(10) + 0.2(20) = 9$ and $0.5(10) + 0.8(20) = 21$. Revise it in {{lesson:1.14}}.",
@@ -201,10 +201,6 @@
           "hint": "Column tells you where the book is now; row tells you where it is next.",
           "options": [
             {
-              "text": "A book on loan today is in repair tomorrow with probability 0.05",
-              "correct": true
-            },
-            {
               "text": "A book in repair today is on loan tomorrow with probability 0.05",
               "correct": false
             },
@@ -215,6 +211,10 @@
             {
               "text": "A book stays on loan for 0.05 days on average",
               "correct": false
+            },
+            {
+              "text": "A book on loan today is in repair tomorrow with probability 0.05",
+              "correct": true
             }
           ],
           "explain": "Column L means the book is on loan today and row R means it is in repair tomorrow. So $0.05$ is the probability that a book on loan today is in repair tomorrow.",
@@ -476,12 +476,12 @@
           "hint": "Work out $X^{2}$. For $Y$, ask whether the first state can ever be left.",
           "options": [
             {
-              "text": "X only",
-              "correct": true
-            },
-            {
               "text": "Y only",
               "correct": false
+            },
+            {
+              "text": "X only",
+              "correct": true
             },
             {
               "text": "Both X and Y",
@@ -640,10 +640,6 @@
           "hint": "Solve $0.8t + 0.5c = t$ with $t + c = 1$.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}\\frac{5}{7}\\\\\\frac{2}{7}\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}\\frac{2}{7}\\\\\\frac{5}{7}\\end{pmatrix}$",
               "correct": false
             },
@@ -654,6 +650,10 @@
             {
               "text": "$\\begin{pmatrix}0.5\\\\0.5\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}\\frac{5}{7}\\\\\\frac{2}{7}\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "$0.2t = 0.5c$, so $t : c = 5 : 2$ and $\\boldsymbol{s} = \\begin{pmatrix}\\frac{5}{7}\\\\\\frac{2}{7}\\end{pmatrix}$. Swapping the entries, or reading off a column of $T$, does not satisfy $T\\boldsymbol{s} = \\boldsymbol{s}$.",
@@ -802,10 +802,6 @@
           "hint": "Solve $(T - I)\\boldsymbol{s} = \\boldsymbol{0}$ for an eigenvector with eigenvalue $1$, then scale it so its entries add up to $1$.",
           "options": [
             {
-              "text": "$\\begin{pmatrix}\\frac{q}{p + q}\\\\\\frac{p}{p + q}\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}\\frac{p}{p + q}\\\\\\frac{q}{p + q}\\end{pmatrix}$",
               "correct": false
             },
@@ -816,6 +812,10 @@
             {
               "text": "$\\begin{pmatrix}q\\\\p\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}\\frac{q}{p + q}\\\\\\frac{p}{p + q}\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "$T - I = \\begin{pmatrix}-p & q\\\\p & -q\\end{pmatrix}$, so $-px + qy = 0$ and $\\begin{pmatrix}q\\\\p\\end{pmatrix}$ is an eigenvector. Divide by $p + q$. The machine works a fraction $\\frac{q}{p + q}$ of days: a high repair chance $q$ raises it. Swapping $p$ and $q$ gets this backwards; $\\begin{pmatrix}q\\\\p\\end{pmatrix}$ is not scaled; $\\begin{pmatrix}1 - p\\\\p\\end{pmatrix}$ is just the first column of $T$.",

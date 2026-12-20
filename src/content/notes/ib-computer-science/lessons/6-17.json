@@ -64,12 +64,12 @@
       "hint": "Indexes start at 0, and the slice starts at index 1.",
       "options": [
         {
-          "text": "every character except the first",
-          "correct": true
-        },
-        {
           "text": "the first character only",
           "correct": false
+        },
+        {
+          "text": "every character except the first",
+          "correct": true
         },
         {
           "text": "every character except the last",
@@ -109,10 +109,6 @@
       "hint": "Think about how the chain of calls ever ends.",
       "options": [
         {
-          "text": "it ends the call without calling the method again",
-          "correct": true
-        },
-        {
           "text": "it is the first call the main program makes",
           "correct": false
         },
@@ -123,6 +119,10 @@
         {
           "text": "it repeats the method until a loop ends",
           "correct": false
+        },
+        {
+          "text": "it ends the call without calling the method again",
+          "correct": true
         }
       ],
       "explain": "The base case is the input that is solved directly, so it ends without another call and the chain stops. Making the input smaller is the job of the recursive call. Revise it in {{lesson:6.16}}.",
@@ -227,10 +227,6 @@
           "hint": "Look at what each call adds, and how many calls there are before the base case.",
           "options": [
             {
-              "text": "how many times n can be halved, dropping remainders, before it reaches 1",
-              "correct": true
-            },
-            {
               "text": "half of n, with the remainder dropped",
               "correct": false
             },
@@ -241,6 +237,10 @@
             {
               "text": "the sum of n and every half of n",
               "correct": false
+            },
+            {
+              "text": "how many times n can be halved, dropping remainders, before it reaches 1",
+              "correct": true
             }
           ],
           "explain": "Each call adds 1 and halves `n`, and the base case adds nothing, so the result counts the halvings. Half of `n` is only the first call's argument. Counting digits would divide by 10, and a sum would add `n` itself.",
@@ -636,12 +636,12 @@
           "hint": "Which value of `i` does every chain of calls reach, and is there an item at that index?",
           "options": [
             {
-              "text": "when i equals the array's length, return 0",
-              "correct": true
-            },
-            {
               "text": "when i equals 0, return 0",
               "correct": false
+            },
+            {
+              "text": "when i equals the array's length, return 0",
+              "correct": true
             },
             {
               "text": "when i equals the array's length, return the item at index i",
@@ -763,16 +763,16 @@
           "hint": "The argument for an odd input passes from 1 to -1. Which test catches it?",
           "options": [
             {
-              "text": "change the base case test to n <= 0",
-              "correct": true
-            },
-            {
               "text": "change n - 2 to n + 2",
               "correct": false
             },
             {
               "text": "change the base case test to n == 1",
               "correct": false
+            },
+            {
+              "text": "change the base case test to n <= 0",
+              "correct": true
             },
             {
               "text": "remove the base case",
@@ -792,12 +792,12 @@
           "hint": "Which argument must reach 0, and can it get there by falling 1 at a time?",
           "options": [
             {
-              "text": "power(2, -1)",
-              "correct": true
-            },
-            {
               "text": "power(-2, 3)",
               "correct": false
+            },
+            {
+              "text": "power(2, -1)",
+              "correct": true
             },
             {
               "text": "power(0, 5)",

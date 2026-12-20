@@ -59,12 +59,12 @@
       "hint": "Check the order of the parts in a declaration, then the [[data-type|data type]] the value needs.",
       "options": [
         {
-          "text": "DECLARE Paid : BOOLEAN",
-          "correct": true
-        },
-        {
           "text": "DECLARE Paid : STRING",
           "correct": false
+        },
+        {
+          "text": "DECLARE Paid : BOOLEAN",
+          "correct": true
         },
         {
           "text": "DECLARE BOOLEAN : Paid",
@@ -88,10 +88,6 @@
       "hint": "Think about the word for breaking a problem into sub-systems.",
       "options": [
         {
-          "text": "decomposition",
-          "correct": true
-        },
-        {
           "text": "abstraction",
           "correct": false
         },
@@ -102,6 +98,10 @@
         {
           "text": "validation",
           "correct": false
+        },
+        {
+          "text": "decomposition",
+          "correct": true
         }
       ],
       "explain": "Breaking a system into sub-systems, then breaking those down again, is [[decomposition|decomposition]]. Abstraction removes unnecessary detail instead. Revise it in {{lesson:7.2}}.",
@@ -234,10 +234,6 @@
           "hint": "Check each part of the line in turn: the parameters, their data types and how the line ends.",
           "options": [
             {
-              "text": "PROCEDURE PrintLabel(Item : STRING, Quantity : INTEGER, Price : REAL)",
-              "correct": true
-            },
-            {
               "text": "PROCEDURE PrintLabel(Item, Quantity, Price)",
               "correct": false
             },
@@ -246,11 +242,15 @@
               "correct": false
             },
             {
+              "text": "PROCEDURE PrintLabel(Item : STRING, Quantity : INTEGER, Price : REAL)",
+              "correct": true
+            },
+            {
               "text": "PROCEDURE PrintLabel(Item : STRING, Quantity : REAL, Price : INTEGER)",
               "correct": false
             }
           ],
-          "explain": "The number of items is whole (INTEGER) and the price has a decimal part (REAL). Leaving out the data types loses marks. RETURNS belongs only on a function, and the last option swaps the two number types.",
+          "explain": "The number of items is whole (INTEGER) and the price has a decimal part (REAL). Leaving out the data types loses marks. RETURNS belongs only on a function, and the `Quantity : REAL, Price : INTEGER` option swaps the two number types.",
           "verify": {
             "kind": "choice",
             "truth": "PROCEDURE PrintLabel(Item : STRING, Quantity : INTEGER, Price : REAL)"
@@ -363,12 +363,12 @@
           "hint": "Follow what happens to each value, one line at a time.",
           "options": [
             {
-              "text": "line 5 should be Price ← TicketPrice(Age)",
-              "correct": true
-            },
-            {
               "text": "line 5 should be TicketPrice(Age) ← Price",
               "correct": false
+            },
+            {
+              "text": "line 5 should be Price ← TicketPrice(Age)",
+              "correct": true
             },
             {
               "text": "line 5 should be CALL TicketPrice(Price)",
@@ -399,16 +399,16 @@
           "hint": "Work out the value the function returns for this age, then follow each OUTPUT in order.",
           "options": [
             {
-              "text": "Enter your age Pay 9",
-              "correct": true
-            },
-            {
               "text": "Enter your age Pay 6",
               "correct": false
             },
             {
               "text": "Pay 9",
               "correct": false
+            },
+            {
+              "text": "Enter your age Pay 9",
+              "correct": true
             },
             {
               "text": "Enter your age Pay Price",
@@ -623,10 +623,6 @@
           "hint": "For each variable, find where it is declared, then check every line that uses it.",
           "options": [
             {
-              "text": "line 13: Message is local to CountVote, so the main program can't use it",
-              "correct": true
-            },
-            {
               "text": "line 5: YesVotes is global, so the procedure can't change it",
               "correct": false
             },
@@ -637,6 +633,10 @@
             {
               "text": "line 9: YesVotes must be declared inside CountVote",
               "correct": false
+            },
+            {
+              "text": "line 13: Message is local to CountVote, so the main program can't use it",
+              "correct": true
             }
           ],
           "explain": "`Message` is declared on line 2, inside `CountVote`, so it exists only while the procedure runs, and line 13 in the main program can't use it. A global variable such as `YesVotes` can be changed inside a procedure, so line 5 is fine. An IF with no ELSE does nothing when its condition is FALSE.",
@@ -659,16 +659,16 @@
           "hint": "Follow each CALL into the procedure and back, keeping track of `YesVotes`.",
           "options": [
             {
-              "text": "Vote counted Vote counted 1",
-              "correct": true
-            },
-            {
               "text": "Vote counted Vote counted 0",
               "correct": false
             },
             {
               "text": "Vote counted Vote counted 2",
               "correct": false
+            },
+            {
+              "text": "Vote counted Vote counted 1",
+              "correct": true
             },
             {
               "text": "Vote counted 1",

@@ -422,16 +422,16 @@
           "hint": "Is the second loop inside the first, or after it?",
           "options": [
             {
-              "text": "linear, O(n)",
-              "correct": true
-            },
-            {
               "text": "quadratic, O(n²)",
               "correct": false
             },
             {
               "text": "constant, O(1)",
               "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": true
             },
             {
               "text": "linear, O(2n)",
@@ -462,10 +462,6 @@
           "hint": "How many passes does the inner loop make each time, and how many times does the outer loop start it?",
           "options": [
             {
-              "text": "linearithmic, O(n log n)",
-              "correct": true
-            },
-            {
               "text": "quadratic, O(n²)",
               "correct": false
             },
@@ -476,6 +472,10 @@
             {
               "text": "linear, O(n)",
               "correct": false
+            },
+            {
+              "text": "linearithmic, O(n log n)",
+              "correct": true
             }
           ],
           "explain": "The inner loop halves `size` from n, so it makes about log₂ n passes, and the outer loop runs it n times: n × log n, O(n log n). O(n²) treats the inner loop as running n times; O(log n) ignores the outer loop; O(n) ignores the inner loop.",
@@ -565,12 +565,12 @@
           "hint": "Trace the swaps: first the two ends, then the next pair in. Indexes start at 0.",
           "options": [
             {
-              "text": "6 8",
-              "correct": true
-            },
-            {
               "text": "8 6",
               "correct": false
+            },
+            {
+              "text": "6 8",
+              "correct": true
             },
             {
               "text": "2 1",
@@ -592,12 +592,12 @@
           "hint": "Count what the method creates, not how often its loops run.",
           "options": [
             {
-              "text": "constant, O(1)",
-              "correct": true
-            },
-            {
               "text": "quadratic, O(n²)",
               "correct": false
+            },
+            {
+              "text": "constant, O(1)",
+              "correct": true
             },
             {
               "text": "linear, O(n)",

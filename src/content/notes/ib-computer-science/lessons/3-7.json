@@ -85,16 +85,16 @@
       "hint": "The key is a single field, so one kind of dependency can't happen here.",
       "options": [
         {
-          "text": "third normal form, because of a transitive dependency",
-          "correct": true
-        },
-        {
           "text": "first normal form, because a field is not atomic",
           "correct": false
         },
         {
           "text": "second normal form, because of a partial dependency",
           "correct": false
+        },
+        {
+          "text": "third normal form, because of a transitive dependency",
+          "correct": true
         },
         {
           "text": "none, because the table is already fully normalized",
@@ -210,10 +210,6 @@
           "hint": "In which table, or tables, is the venue's name actually stored?",
           "options": [
             {
-              "text": "one row in the normalized design, 64 rows in the denormalized design",
-              "correct": true
-            },
-            {
               "text": "64 rows in the normalized design, one row in the denormalized design",
               "correct": false
             },
@@ -224,6 +220,10 @@
             {
               "text": "65 rows in each design, the venue row plus every concert row",
               "correct": false
+            },
+            {
+              "text": "one row in the normalized design, 64 rows in the denormalized design",
+              "correct": true
             }
           ],
           "explain": "The normalized design stores the name once, in VENUE, and the concerts only hold the unchanged ID. The denormalized table copies the name into all 64 concert rows. The ID staying the same doesn't help, because the name copies still change; and there is no separate venue row in CONCERT_LISTING to add.",
@@ -403,10 +403,6 @@
           "hint": "Which option stores a result, so the counting is done once instead of on every view?",
           "options": [
             {
-              "text": "store an order count in each customer's row and increase it whenever they place an order",
-              "correct": true
-            },
-            {
               "text": "split the ORDERS table into two smaller tables linked by a key",
               "correct": false
             },
@@ -417,6 +413,10 @@
             {
               "text": "store every order twice, in two separate tables",
               "correct": false
+            },
+            {
+              "text": "store an order count in each customer's row and increase it whenever they place an order",
+              "correct": true
             }
           ],
           "explain": "Storing the count is a derived value: the dashboard reads one number. Splitting ORDERS is more normalizing and adds a join. Removing the foreign key loses the link the count depends on. A second copy of every order still has to be counted on each view.",
@@ -525,10 +525,6 @@
           "hint": "Pick out the rows with VenueID 2, then list each different VenueName once.",
           "options": [
             {
-              "text": "Kestrel Arena Mill Theatre",
-              "correct": true
-            },
-            {
               "text": "Kestrel Arena",
               "correct": false
             },
@@ -539,6 +535,10 @@
             {
               "text": "Kestrel Arena Mill Theatre Kestrel Arena",
               "correct": false
+            },
+            {
+              "text": "Kestrel Arena Mill Theatre",
+              "correct": true
             }
           ],
           "explain": "Rows 101, 103 and 105 have VenueID 2, holding Kestrel Arena, Mill Theatre and Kestrel Arena. DISTINCT drops the repeat, so two names print for one venue: the update anomaly in action. Kestrel Arena alone assumes every copy was changed; three names forgets DISTINCT.",
@@ -622,16 +622,16 @@
           "hint": "After the delete, where else is that instructor recorded?",
           "options": [
             {
-              "text": "the instructor's details are lost, a deletion anomaly",
-              "correct": true
-            },
-            {
               "text": "the instructor's name now differs between rows, an update anomaly",
               "correct": false
             },
             {
               "text": "every remaining query now needs an extra join",
               "correct": false
+            },
+            {
+              "text": "the instructor's details are lost, a deletion anomaly",
+              "correct": true
             },
             {
               "text": "nothing, because a denormalized table can't have anomalies",

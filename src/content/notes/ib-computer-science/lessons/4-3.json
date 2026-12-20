@@ -61,12 +61,12 @@
       "hint": "Do the past records include the right answer?",
       "options": [
         {
-          "text": "supervised learning",
-          "correct": true
-        },
-        {
           "text": "unsupervised learning",
           "correct": false
+        },
+        {
+          "text": "supervised learning",
+          "correct": true
         },
         {
           "text": "reinforcement learning",
@@ -90,10 +90,6 @@
       "hint": "A model can only learn from what it was shown.",
       "options": [
         {
-          "text": "its training data did not represent the new students",
-          "correct": true
-        },
-        {
           "text": "the model ran out of memory",
           "correct": false
         },
@@ -104,6 +100,10 @@
         {
           "text": "the second school's data is stored in another format",
           "correct": false
+        },
+        {
+          "text": "its training data did not represent the new students",
+          "correct": true
         }
       ],
       "explain": "A model learns only from its training data, so students unlike those it saw get poorer predictions. Revise it in {{lesson:4.1}}.",
@@ -215,16 +215,16 @@
           "hint": "The model can only learn what the labels tell it.",
           "options": [
             {
-              "text": "it learns some false links between leaf features and disease",
-              "correct": true
-            },
-            {
               "text": "none: the model ignores labels that disagree with the photos",
               "correct": false
             },
             {
               "text": "training stops with an error at the first wrong label",
               "correct": false
+            },
+            {
+              "text": "it learns some false links between leaf features and disease",
+              "correct": true
             },
             {
               "text": "training is slower, but predictions are unchanged",
@@ -315,12 +315,12 @@
           "hint": "Do these describe one person or two? Look at every field.",
           "options": [
             {
-              "text": "merge them into one record, keeping the most complete details",
-              "correct": true
-            },
-            {
               "text": "keep both, since more records always help a model",
               "correct": false
+            },
+            {
+              "text": "merge them into one record, keeping the most complete details",
+              "correct": true
             },
             {
               "text": "delete both, since duplicated records are errors",
@@ -406,10 +406,6 @@
           "hint": "Each date is fine on its own.",
           "options": [
             {
-              "text": "a consistency check between the two fields",
-              "correct": true
-            },
-            {
               "text": "a range check on the discharge date",
               "correct": false
             },
@@ -420,6 +416,10 @@
             {
               "text": "a duplicate check across records",
               "correct": false
+            },
+            {
+              "text": "a consistency check between the two fields",
+              "correct": true
             }
           ],
           "explain": "Only comparing the fields shows discharge before admission. Each date passes range and format checks alone, and nothing is repeated.",
@@ -435,16 +435,16 @@
           "hint": "Which field could not tell you anything about this student's reading?",
           "options": [
             {
-              "text": "the ID number of the staff member who scanned each loan",
-              "correct": true
-            },
-            {
               "text": "the subjects of the books the student borrowed before",
               "correct": false
             },
             {
               "text": "the student's year group",
               "correct": false
+            },
+            {
+              "text": "the ID number of the staff member who scanned each loan",
+              "correct": true
             },
             {
               "text": "the dates of the student's past loans",
@@ -696,16 +696,16 @@
           "hint": "What unit does a standardized value measure in?",
           "options": [
             {
-              "text": "it is 2 standard deviations below the feature's mean",
-              "correct": true
-            },
-            {
               "text": "it is 2 units below the feature's mean",
               "correct": false
             },
             {
               "text": "it is an error, because scaled values lie from 0 to 1",
               "correct": false
+            },
+            {
+              "text": "it is 2 standard deviations below the feature's mean",
+              "correct": true
             },
             {
               "text": "it is the smallest value of that feature",

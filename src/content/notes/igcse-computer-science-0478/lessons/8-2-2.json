@@ -247,12 +247,12 @@
           "hint": "Write down the value of `Door` for the first outer pass, then run the inner loop all the way through before changing it.",
           "options": [
             {
-              "text": "101 201 102 202 103 203",
-              "correct": true
-            },
-            {
               "text": "101 102 103 201 202 203",
               "correct": false
+            },
+            {
+              "text": "101 201 102 202 103 203",
+              "correct": true
             },
             {
               "text": "101 202",
@@ -486,16 +486,16 @@
           "hint": "Trace the loops for each stall in turn and compare the output with the table.",
           "options": [
             {
-              "text": "line 5 should be Worst ← Profit[Stall, 1]",
-              "correct": true
-            },
-            {
               "text": "line 5 should come before line 4",
               "correct": false
             },
             {
               "text": "line 7 should be IF Profit[Stall, Day] > Worst",
               "correct": false
+            },
+            {
+              "text": "line 5 should be Worst ← Profit[Stall, 1]",
+              "correct": true
             },
             {
               "text": "line 6 should be FOR Day ← 2 TO 4",
@@ -522,10 +522,6 @@
           "hint": "For each row, start from its Saturday 1 value and keep the smaller value at each step.",
           "options": [
             {
-              "text": "Cakes worst: 16 Books worst: -4 Plants worst: -12",
-              "correct": true
-            },
-            {
               "text": "Cakes worst: 0 Books worst: -4 Plants worst: -12",
               "correct": false
             },
@@ -536,6 +532,10 @@
             {
               "text": "Cakes worst: 42 Books worst: 18 Plants worst: 30",
               "correct": false
+            },
+            {
+              "text": "Cakes worst: 16 Books worst: -4 Plants worst: -12",
+              "correct": true
             }
           ],
           "explain": "Each row starts from its own Saturday 1 value and keeps anything smaller, so Cakes ends on its smallest value even though it is above 0. A 0 for Cakes is the faulty version's output. 50, 22 and 41 are each row's highest, which the test `>` would find. 42, 18 and 30 are the starting values, kept only if the IF never changed `Worst`.",

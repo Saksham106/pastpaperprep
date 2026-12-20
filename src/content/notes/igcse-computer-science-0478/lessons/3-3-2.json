@@ -62,10 +62,6 @@
       "hint": "Decide where each one was held, and what happens to that storage without power.",
       "options": [
         {
-          "text": "saves are in secondary storage, which is non-volatile; the running game was in RAM, which is volatile",
-          "correct": true
-        },
-        {
           "text": "saves are in RAM, which is non-volatile; the running game was in secondary storage, which is volatile",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "saves are in ROM, which the console writes to; the running game was in RAM, which is volatile",
           "correct": false
+        },
+        {
+          "text": "saves are in secondary storage, which is non-volatile; the running game was in RAM, which is volatile",
+          "correct": true
         }
       ],
       "explain": "Saved files go to secondary storage, which keeps data without power. A running program is held in RAM, which loses it. The CPU doesn't access secondary storage directly, and ROM can't be written to when you save. Revise it in {{lesson:3.3.1}}.",
@@ -190,12 +190,12 @@
           "hint": "Follow what the moving parts must do to reach each piece.",
           "options": [
             {
-              "text": "the arm must move the head across to each track, then wait for each sector",
-              "correct": true
-            },
-            {
               "text": "the platter must stop spinning each time the head moves to another track",
               "correct": false
+            },
+            {
+              "text": "the arm must move the head across to each track, then wait for each sector",
+              "correct": true
             },
             {
               "text": "the electromagnet must change direction before it can read another track",
@@ -397,12 +397,12 @@
           "hint": "Test each statement against both drives, one at a time.",
           "options": [
             {
-              "text": "it keeps working if the laptop is jolted while it saves",
-              "correct": true
-            },
-            {
               "text": "it holds on to its data with no power",
               "correct": false
+            },
+            {
+              "text": "it keeps working if the laptop is jolted while it saves",
+              "correct": true
             },
             {
               "text": "it keeps its data on tracks that are divided into sectors",
@@ -489,10 +489,6 @@
           "hint": "Mark each sentence as an examiner would, against exactly what the question asks for.",
           "options": [
             {
-              "text": "an SD card has no moving parts, whereas an HDD has spinning platters and an arm",
-              "correct": true
-            },
-            {
               "text": "an SD card has no moving parts, so it is less likely to be damaged if dropped",
               "correct": false
             },
@@ -501,11 +497,15 @@
               "correct": false
             },
             {
+              "text": "an SD card has no moving parts, whereas an HDD has spinning platters and an arm",
+              "correct": true
+            },
+            {
               "text": "an SD card uses transistors, whereas an HDD stores its data using a laser",
               "correct": false
             }
           ],
-          "explain": "Only the first gives a true feature of each device. The second describes the SD card alone, the third is a similarity, and the fourth gives the HDD a laser, which belongs to optical discs.",
+          "explain": "Only the answer with spinning platters and an arm gives a true feature of each device. The one about being dropped describes the SD card alone, the non-volatile one is a similarity, and the transistors answer gives the HDD a laser, which belongs to optical discs.",
           "verify": {
             "kind": "choice",
             "truth": "an SD card has no moving parts, whereas an HDD has spinning platters and an arm"
@@ -549,10 +549,6 @@
           "hint": "Pick out the two needs the recorder has, then test each reason against them.",
           "options": [
             {
-              "text": "magnetic, because it is cheaper per GiB and lasts through more rewrites",
-              "correct": true
-            },
-            {
               "text": "solid-state, because it has no moving parts and survives being knocked",
               "correct": false
             },
@@ -563,9 +559,13 @@
             {
               "text": "solid-state, because its flash cells last through more rewrites than magnetic",
               "correct": false
+            },
+            {
+              "text": "magnetic, because it is cheaper per GiB and lasts through more rewrites",
+              "correct": true
             }
           ],
-          "explain": "The recorder needs cheap capacity and constant rewriting, and magnetic storage gives both. No moving parts is true of solid-state but meets neither need, and the last option reverses the fact: flash cells wear out sooner. Even a Blu-ray disc holds far less than an HDD.",
+          "explain": "The recorder needs cheap capacity and constant rewriting, and magnetic storage gives both. No moving parts is true of solid-state but meets neither need, and the \"flash cells\" option reverses the fact: flash cells wear out sooner. Even a Blu-ray disc holds far less than an HDD.",
           "verify": {
             "kind": "choice",
             "truth": "magnetic, because it is cheaper per GiB and lasts through more rewrites"
@@ -578,10 +578,6 @@
           "hint": "Test each part of the description against each type of storage in turn.",
           "options": [
             {
-              "text": "magnetic, such as a hard disk drive",
-              "correct": true
-            },
-            {
               "text": "optical, such as a Blu-ray disc",
               "correct": false
             },
@@ -592,6 +588,10 @@
             {
               "text": "solid-state, such as an SSD",
               "correct": false
+            },
+            {
+              "text": "magnetic, such as a hard disk drive",
+              "correct": true
             }
           ],
           "explain": "Separate circles split into sections are tracks and sectors, so it is magnetic, such as an HDD. An optical disc also spins under a part on an arm, but its data runs along one spiral track, not separate circles. A USB flash drive is solid-state, and nothing in an SSD moves.",

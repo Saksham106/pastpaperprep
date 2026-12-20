@@ -168,16 +168,16 @@
           "hint": "Ask where each option keeps the score, and whether that place still holds it once the program has closed.",
           "options": [
             {
-              "text": "write it to a file before closing, and read it back when the program starts",
-              "correct": true
-            },
-            {
               "text": "store it in an array before closing, and read the array when the program starts",
               "correct": false
             },
             {
               "text": "declare it as a constant, so its value can't be lost when the program closes",
               "correct": false
+            },
+            {
+              "text": "write it to a file before closing, and read it back when the program starts",
+              "correct": true
             },
             {
               "text": "OUTPUT it before closing, so the screen keeps it for the next run",
@@ -325,16 +325,16 @@
           "hint": "Check each line against the task: what must happen to the postcode, and does each statement do its part?",
           "options": [
             {
-              "text": "line 4 should be OPENFILE \"Delivery.txt\" FOR WRITE",
-              "correct": true
-            },
-            {
               "text": "line 5 should be READFILE \"Delivery.txt\", Postcode",
               "correct": false
             },
             {
               "text": "line 5 should be OUTPUT Postcode",
               "correct": false
+            },
+            {
+              "text": "line 4 should be OPENFILE \"Delivery.txt\" FOR WRITE",
+              "correct": true
             },
             {
               "text": "line 4 should be OPENFILE Postcode FOR WRITE",
@@ -409,16 +409,16 @@
           "hint": "Follow the file one READFILE at a time and write down what `Customer` holds after each one.",
           "options": [
             {
-              "text": "Ben",
-              "correct": true
-            },
-            {
               "text": "Ana",
               "correct": false
             },
             {
               "text": "Ana Ben",
               "correct": false
+            },
+            {
+              "text": "Ben",
+              "correct": true
             }
           ],
           "explain": "The first READFILE puts line 1, Ana, in `Customer`, then the second reads the next line, Ben, and replaces it. Ana assumes every READFILE starts again at line 1. Ana Ben can't be output, because `Customer` holds only its latest value.",
@@ -581,16 +581,16 @@
           "hint": "Test the IF condition with the two scores, then work out what Best.txt holds when it is read at the end.",
           "options": [
             {
-              "text": "Enter your score 715",
-              "correct": true
-            },
-            {
               "text": "Enter your score New best score 715",
               "correct": false
             },
             {
               "text": "715 Enter your score 715",
               "correct": false
+            },
+            {
+              "text": "Enter your score 715",
+              "correct": true
             }
           ],
           "explain": "715 > 715 is FALSE, so the THEN part is skipped: no message, and Best.txt still holds 715. Printing New best score treats > as >=. READFILE puts the stored score in a variable without displaying it, so 715 isn't output at the start.",

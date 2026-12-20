@@ -100,16 +100,16 @@
       "hint": "Adding a constant doesn't change the spread. Multiplying by $a$ multiplies the variance by $a^{2}$.",
       "options": [
         {
-          "text": "$48$",
-          "correct": true
-        },
-        {
           "text": "$12$",
           "correct": false
         },
         {
           "text": "$19$",
           "correct": false
+        },
+        {
+          "text": "$48$",
+          "correct": true
         },
         {
           "text": "$55$",
@@ -228,10 +228,6 @@
           "hint": "What must be true of the mean and variance of a Poisson distribution?",
           "options": [
             {
-              "text": "The variance is much larger than the mean, so a Poisson model looks unsuitable",
-              "correct": true
-            },
-            {
               "text": "The data are counts, so a Poisson model must fit",
               "correct": false
             },
@@ -242,6 +238,10 @@
             {
               "text": "A Poisson model fits, with a mean of 6.8 customers per minute",
               "correct": false
+            },
+            {
+              "text": "The variance is much larger than the mean, so a Poisson model looks unsuitable",
+              "correct": true
             }
           ],
           "explain": "A Poisson model needs the mean and variance about equal, and $6.8$ is over three times $2.1$. Customers often arrive in groups, so arrivals aren't independent.",
@@ -336,10 +336,6 @@
           "hint": "$X$ is a whole number, so $X < 3$ means $X \\le 2$.",
           "options": [
             {
-              "text": "$\\mathrm{P}(X < 3) \\approx 0.623$",
-              "correct": true
-            },
-            {
               "text": "$\\mathrm{P}(X < 3) \\approx 0.819$",
               "correct": false
             },
@@ -350,6 +346,10 @@
             {
               "text": "$\\mathrm{P}(X < 3) \\approx 0.377$",
               "correct": false
+            },
+            {
+              "text": "$\\mathrm{P}(X < 3) \\approx 0.623$",
+              "correct": true
             }
           ],
           "explain": "$\\mathrm{P}(X \\le 2) = 0.622713\\ldots \\approx 0.623$. $0.819$ is $\\mathrm{P}(X \\le 3)$, $0.268$ is $\\mathrm{P}(X = 2)$, and $0.377$ is $\\mathrm{P}(X \\ge 3)$.",
@@ -476,10 +476,6 @@
           "hint": "Only one of these is a sum of independent Poisson counts.",
           "options": [
             {
-              "text": "The total number of calls to both lines in an hour",
-              "correct": true
-            },
-            {
               "text": "Twice the number of calls to line A in an hour",
               "correct": false
             },
@@ -490,6 +486,10 @@
             {
               "text": "The hourly cost of the calls, at a fixed fee plus a charge per call",
               "correct": false
+            },
+            {
+              "text": "The total number of calls to both lines in an hour",
+              "correct": true
             }
           ],
           "explain": "The total is a sum of independent Poisson counts. Doubling gives only even values, a difference can be negative, and the cost isn't a count of events: it starts at the fixed fee and rises in steps of the charge.",

@@ -106,19 +106,19 @@
           "correct": false
         },
         {
-          "text": "$(-3, -2) \\text{ and } (2, 3)$",
-          "correct": true
-        },
-        {
           "text": "$(-2, -3) \\text{ and } (3, 2)$",
           "correct": false
+        },
+        {
+          "text": "$(-3, -2) \\text{ and } (2, 3)$",
+          "correct": true
         }
       ],
       "verify": {
         "kind": "solutions",
         "truth": "solve([Eq(y, x + 1), Eq(x**2 + y**2, 13)], [x, y], dict=True)"
       },
-      "explain": "$x^2 + (x + 1)^2 = 13$ gives $2x^2 + 2x - 12 = 0$, so $(x + 3)(x - 2) = 0$. Then $x = -3$ gives $y = -2$ and $x = 2$ gives $y = 3$. Reading the roots as $x = 3$ and $x = -2$ gives the first option; swapping $x$ and $y$ gives the last. Revise it in {{lesson:8.2}}."
+      "explain": "$x^2 + (x + 1)^2 = 13$ gives $2x^2 + 2x - 12 = 0$, so $(x + 3)(x - 2) = 0$. Then $x = -3$ gives $y = -2$ and $x = 2$ gives $y = 3$. Reading the roots as $x = 3$ and $x = -2$ gives $(-2, -1)$ and $(3, 4)$; swapping $x$ and $y$ gives $(-2, -3)$ and $(3, 2)$. Revise it in {{lesson:8.2}}."
     }
   ],
   "sections": [
@@ -261,16 +261,16 @@
           "hint": "Make the $x^2$ and $y^2$ coefficients the same in both equations before you subtract.",
           "options": [
             {
+              "text": "$3x - 2y + 4 = 0$",
+              "correct": true
+            },
+            {
               "text": "$6x - 4y + 19 = 0$",
               "correct": false
             },
             {
               "text": "$x - 2y + 4 = 0$",
               "correct": false
-            },
-            {
-              "text": "$3x - 2y + 4 = 0$",
-              "correct": true
             },
             {
               "text": "$8x - 2y + 19 = 0$",
@@ -298,23 +298,23 @@
               "correct": false
             },
             {
+              "text": "$x^2 + (y - 2)^2 = 40$",
+              "correct": true
+            },
+            {
               "text": "$x^2 + (y - 2)^2 = 25$",
               "correct": false
             },
             {
               "text": "$x^2 + (y - 4)^2 = 52$",
               "correct": false
-            },
-            {
-              "text": "$x^2 + (y - 2)^2 = 40$",
-              "correct": true
             }
           ],
           "verify": {
             "kind": "equation",
             "truth": "Eq(expand((x - 2)**2 + (y - 3)**2 - 25 + solve(Eq(diff(expand((x - 2)**2 + (y - 3)**2 - 25 + k*(2*x + y - 12)), x).subs(x, 0), 0), k)[0]*(2*x + y - 12)), 0)"
           },
-          "explain": "The chord has gradient $-2$, so the line of centres has gradient $\\frac{1}{2}$: $y - 3 = \\frac{1}{2}(x - 2)$ meets the $y$-axis at $(0, 2)$. Solving $2x + y = 12$ with $C_1$ gives the ends $(2, 8)$ and $(6, 0)$, so $r^2 = 6^2 + 2^2 = 40$. Using $-\\frac{1}{2}$ gives centre $(0, 4)$ and $r^2 = 52$; using $-2$ gives $(0, 7)$; keeping $C_1$'s $r^2 = 25$ gives the second option."
+          "explain": "The chord has gradient $-2$, so the line of centres has gradient $\\frac{1}{2}$: $y - 3 = \\frac{1}{2}(x - 2)$ meets the $y$-axis at $(0, 2)$. Solving $2x + y = 12$ with $C_1$ gives the ends $(2, 8)$ and $(6, 0)$, so $r^2 = 6^2 + 2^2 = 40$. Using $-\\frac{1}{2}$ gives centre $(0, 4)$ and $r^2 = 52$; using $-2$ gives $(0, 7)$; keeping $C_1$'s $r^2 = 25$ gives $x^2 + (y - 2)^2 = 25$."
         }
       ]
     },
@@ -385,12 +385,12 @@
           "hint": "Find both centres and radii. Then compare the distance between the centres with the sum and the difference of the radii.",
           "options": [
             {
-              "text": "Two points: they cross",
-              "correct": false
-            },
-            {
               "text": "One point: they touch externally",
               "correct": true
+            },
+            {
+              "text": "Two points: they cross",
+              "correct": false
             },
             {
               "text": "One point: they touch internally",
@@ -503,16 +503,16 @@
           "hint": "A tangent is perpendicular to the radius at its point of contact. Work in that right-angled triangle, then double the angle at $B$.",
           "options": [
             {
+              "text": "$2\\sqrt{3}\\pi$",
+              "correct": true
+            },
+            {
               "text": "$\\sqrt{3}\\pi$",
               "correct": false
             },
             {
               "text": "$4\\pi$",
               "correct": false
-            },
-            {
-              "text": "$2\\sqrt{3}\\pi$",
-              "correct": true
             },
             {
               "text": "$2\\sqrt{5}\\pi$",

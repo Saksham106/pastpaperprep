@@ -71,16 +71,16 @@
       "hint": "Think about the case of the keywords and the symbol used to store a value.",
       "options": [
         {
-          "text": "Total ← Total + Price",
-          "correct": true
-        },
-        {
           "text": "total = total + price",
           "correct": false
         },
         {
           "text": "Total + Price → Total",
           "correct": false
+        },
+        {
+          "text": "Total ← Total + Price",
+          "correct": true
         },
         {
           "text": "set Total to Total + Price",
@@ -177,10 +177,6 @@
           "hint": "Write down what each variable holds after every line, in order.",
           "options": [
             {
-              "text": "9 9",
-              "correct": true
-            },
-            {
               "text": "9 14",
               "correct": false
             },
@@ -191,6 +187,10 @@
             {
               "text": "14 14",
               "correct": false
+            },
+            {
+              "text": "9 9",
+              "correct": true
             }
           ],
           "explain": "After `TopShelf ← BottomShelf`, both hold 9 and the 14 is lost. `BottomShelf ← TopShelf` then copies 9 back. Answering 9 14 treats the two lines as a swap. A correct swap first copies one value into a third variable, such as `Temp`.",
@@ -422,10 +422,6 @@
           "hint": "Look at how each value is written: the quote marks, the point and the keyword.",
           "options": [
             {
-              "text": "STRING, REAL, BOOLEAN",
-              "correct": true
-            },
-            {
               "text": "CHAR, REAL, BOOLEAN",
               "correct": false
             },
@@ -436,6 +432,10 @@
             {
               "text": "STRING, REAL, STRING",
               "correct": false
+            },
+            {
+              "text": "STRING, REAL, BOOLEAN",
+              "correct": true
             }
           ],
           "explain": "`\"K\"` is in double quotes, so it is a STRING literal even though it is one letter; a CHAR would be `'K'`. `3.0` has a point, so it is REAL, although its value is whole. TRUE without quotes is a Boolean value, not text.",
@@ -462,10 +462,6 @@
           "hint": "Work out line 8 for two scores with an odd total, then check each declaration against that value.",
           "options": [
             {
-              "text": "line 3: declare MeanScore as REAL, because / always gives a REAL",
-              "correct": true
-            },
-            {
               "text": "line 8: use DIV instead of /, so the result fits an INTEGER",
               "correct": false
             },
@@ -476,6 +472,10 @@
             {
               "text": "line 3: declare MeanScore as STRING, because it is output with text",
               "correct": false
+            },
+            {
+              "text": "line 3: declare MeanScore as REAL, because / always gives a REAL",
+              "correct": true
             }
           ],
           "explain": "Two whole scores can have an odd total, such as 7 and 10, giving a mean of 8.5, so the variable that stores it must be REAL. DIV makes the types match but gives 8, the wrong mean. Changing `Round1` leaves `MeanScore` unable to hold 8.5. OUTPUT can print a number beside text, so STRING isn't needed.",
@@ -498,16 +498,16 @@
           "hint": "Follow the lines in order, working out the brackets on line 8 first.",
           "options": [
             {
-              "text": "Round 1 score? Round 2 score? Mean: 16.5",
-              "correct": true
-            },
-            {
               "text": "Round 1 score? Round 2 score? Mean: 16",
               "correct": false
             },
             {
               "text": "Round 1 score? Round 2 score? Mean: 23",
               "correct": false
+            },
+            {
+              "text": "Round 1 score? Round 2 score? Mean: 16.5",
+              "correct": true
             },
             {
               "text": "Mean: 16.5",
@@ -539,16 +539,16 @@
           "hint": "Decide what value an INTEGER variable holds once the typed digits are stored in it.",
           "options": [
             {
-              "text": "Enter your locker code Code saved: 815",
-              "correct": true
-            },
-            {
               "text": "Enter your locker code Code saved: 0815",
               "correct": false
             },
             {
               "text": "Code saved: 815",
               "correct": false
+            },
+            {
+              "text": "Enter your locker code Code saved: 815",
+              "correct": true
             },
             {
               "text": "Enter your locker code Code saved: LockerCode",
@@ -608,10 +608,6 @@
           "hint": "Work through the lines in order, and remember which variables were declared REAL.",
           "options": [
             {
-              "text": "Bill total? Number of friends? Each of the 6 friends pays 7.5",
-              "correct": true
-            },
-            {
               "text": "Bill total? Number of friends? Each of the 6 friends pays 7",
               "correct": false
             },
@@ -622,6 +618,10 @@
             {
               "text": "Each of the 6 friends pays 7.5",
               "correct": false
+            },
+            {
+              "text": "Bill total? Number of friends? Each of the 6 friends pays 7.5",
+              "correct": true
             }
           ],
           "explain": "`45 / 6` is 7.5, and `EachPays` is REAL, so nothing is cut off: 7 drops the fractional part as if it were INTEGER. A REAL prints as 7.5, not as money with two decimal places. Both prompts are printed before the result.",
@@ -703,16 +703,16 @@
           "hint": "Follow the program line by line and work out `Distance` before the last OUTPUT.",
           "options": [
             {
-              "text": "Swimmer name? Lengths swum? Ines swam 450 metres",
-              "correct": true
-            },
-            {
               "text": "Swimmer name? Lengths swum? Ines swam 43 metres",
               "correct": false
             },
             {
               "text": "Swimmer name? Lengths swum? Ines swam 18 metres",
               "correct": false
+            },
+            {
+              "text": "Swimmer name? Lengths swum? Ines swam 450 metres",
+              "correct": true
             },
             {
               "text": "Ines swam 450 metres",

@@ -85,10 +85,6 @@
       "hint": "GROUP BY makes one group for each different value.",
       "options": [
         {
-          "text": "three, one per different colour",
-          "correct": true
-        },
-        {
           "text": "eight, one per row",
           "correct": false
         },
@@ -99,6 +95,10 @@
         {
           "text": "four, one per red row",
           "correct": false
+        },
+        {
+          "text": "three, one per different colour",
+          "correct": true
         }
       ],
       "explain": "The different colours are red, blue and green, so there are three groups and three result rows. Revise it in {{lesson:3.9}}.",
@@ -431,12 +431,12 @@
           "hint": "Total each station's fees, drop the groups under 10, then sort.",
           "options": [
             {
-              "text": "Park 26 Quay 10",
-              "correct": true
-            },
-            {
               "text": "Quay 10 Park 26",
               "correct": false
+            },
+            {
+              "text": "Park 26 Quay 10",
+              "correct": true
             },
             {
               "text": "Park 26",
@@ -461,10 +461,6 @@
           "hint": "When does WHERE run: before or after the groups are made?",
           "options": [
             {
-              "text": "the WHERE clause: a group's count belongs in HAVING",
-              "correct": true
-            },
-            {
               "text": "the GROUP BY, which must be written before WHERE",
               "correct": false
             },
@@ -475,6 +471,10 @@
             {
               "text": "nothing, because WHERE can test any condition",
               "correct": false
+            },
+            {
+              "text": "the WHERE clause: a group's count belongs in HAVING",
+              "correct": true
             }
           ],
           "explain": "WHERE filters single rows before any group exists, so it can't test a group's count; write `HAVING COUNT(*) >= 3` after GROUP BY. GROUP BY is correctly written after WHERE, and `COUNT(*)` is the right way to count rows.",
@@ -495,16 +495,16 @@
           "hint": "Apply WHERE to single rows first, then group what is left, then apply HAVING.",
           "options": [
             {
-              "text": "Park 4 Quay 2",
-              "correct": true
-            },
-            {
               "text": "Park 4 Quay 3",
               "correct": false
             },
             {
               "text": "Mill 2 Park 4 Quay 3",
               "correct": false
+            },
+            {
+              "text": "Park 4 Quay 2",
+              "correct": true
             },
             {
               "text": "Park 4",
@@ -618,12 +618,12 @@
           "hint": "Find each member's plan, then share the nine rides out between the two plans.",
           "options": [
             {
-              "text": "Standard 4 22 Student 5 16",
-              "correct": true
-            },
-            {
               "text": "Standard 4 22 Student 4 16",
               "correct": false
+            },
+            {
+              "text": "Standard 4 22 Student 5 16",
+              "correct": true
             },
             {
               "text": "Standard 2 22 Student 2 16",
@@ -685,12 +685,12 @@
           "hint": "Longest single ride, not all the rides added together. And one answer per what?",
           "options": [
             {
-              "text": "MAX(Minutes) with GROUP BY Station",
-              "correct": true
-            },
-            {
               "text": "SUM(Minutes) with GROUP BY Station",
               "correct": false
+            },
+            {
+              "text": "MAX(Minutes) with GROUP BY Station",
+              "correct": true
             },
             {
               "text": "MAX(Minutes) with no GROUP BY",

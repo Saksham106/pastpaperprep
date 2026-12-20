@@ -89,16 +89,16 @@
       "hint": "The K says how many neighbours take part.",
       "options": [
         {
-          "text": "by the majority class of its 5 closest labelled points",
-          "correct": true
-        },
-        {
           "text": "by the class of its single closest point",
           "correct": false
         },
         {
           "text": "by splitting the data into 5 groups first",
           "correct": false
+        },
+        {
+          "text": "by the majority class of its 5 closest labelled points",
+          "correct": true
         }
       ],
       "explain": "The 5 nearest labelled points vote, and the most common class wins. Revise it in {{lesson:4.6}}.",
@@ -114,16 +114,16 @@
       "hint": "Can the output take any value in a range?",
       "options": [
         {
-          "text": "a continuous value, as linear regression predicts",
-          "correct": true
-        },
-        {
           "text": "a class label, as a decision tree classifier predicts",
           "correct": false
         },
         {
           "text": "a group of similar days, as clustering finds",
           "correct": false
+        },
+        {
+          "text": "a continuous value, as linear regression predicts",
+          "correct": true
         }
       ],
       "explain": "Rainfall can take any value in a range, the kind of output regression predicts. Revise it in {{lesson:4.5}}.",
@@ -429,12 +429,12 @@
           "hint": "Which mistake hurts more: spam in the inbox, or a real email in the junk folder?",
           "options": [
             {
-              "text": "precision, since false positives hide real emails",
-              "correct": true
-            },
-            {
               "text": "recall, since every spam email must be caught",
               "correct": false
+            },
+            {
+              "text": "precision, since false positives hide real emails",
+              "correct": true
             },
             {
               "text": "accuracy, since it counts every email equally",
@@ -547,12 +547,12 @@
           "hint": "Look at the level of both scores, not only the gap between them.",
           "options": [
             {
-              "text": "underfitting, since it is poor on both sets",
-              "correct": true
-            },
-            {
               "text": "overfitting, since the test score is below the training score",
               "correct": false
+            },
+            {
+              "text": "underfitting, since it is poor on both sets",
+              "correct": true
             },
             {
               "text": "a good fit, since the two scores are close",
@@ -572,16 +572,16 @@
           "hint": "With K = 1, each training point is its own nearest neighbour.",
           "options": [
             {
-              "text": "increase K, for example to 7",
-              "correct": true
-            },
-            {
               "text": "train it on fewer examples",
               "correct": false
             },
             {
               "text": "keep K at 1, since 100% on training shows it is correct",
               "correct": false
+            },
+            {
+              "text": "increase K, for example to 7",
+              "correct": true
             }
           ],
           "explain": "It is overfitting: single noisy points decide. A larger K takes a vote that smooths out noise. Less data makes overfitting worse, and a perfect training score proves nothing about new data.",
@@ -677,12 +677,12 @@
           "hint": "Which column estimates performance on new data?",
           "options": [
             {
-              "text": "11, the best validation accuracy",
-              "correct": true
-            },
-            {
               "text": "1, the best training accuracy",
               "correct": false
+            },
+            {
+              "text": "11, the best validation accuracy",
+              "correct": true
             },
             {
               "text": "41, the smallest gap between the two scores",
@@ -702,12 +702,12 @@
           "hint": "Ask whether training changes the value.",
           "options": [
             {
-              "text": "they are learned from the training data",
-              "correct": true
-            },
-            {
               "text": "they are set by the programmer before training",
               "correct": false
+            },
+            {
+              "text": "they are learned from the training data",
+              "correct": true
             },
             {
               "text": "they only exist in K-NN models",
@@ -867,16 +867,16 @@
           "hint": "Were the two scores measured on the same data?",
           "options": [
             {
-              "text": "nothing yet: score both on the same test set and metric",
-              "correct": true
-            },
-            {
               "text": "the decision tree is better, since 96% is higher",
               "correct": false
             },
             {
               "text": "K-NN is better, since a lower score means less overfitting",
               "correct": false
+            },
+            {
+              "text": "nothing yet: score both on the same test set and metric",
+              "correct": true
             }
           ],
           "explain": "Overfitting can inflate a training score, so it can't be set against a test score, and a lower score alone doesn't show less overfitting.",

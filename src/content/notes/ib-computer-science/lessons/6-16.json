@@ -105,16 +105,16 @@
       "hint": "Count how often the inner body runs.",
       "options": [
         {
-          "text": "quadratic, O(n²)",
-          "correct": true
-        },
-        {
           "text": "linear, O(n)",
           "correct": false
         },
         {
           "text": "logarithmic, O(log n)",
           "correct": false
+        },
+        {
+          "text": "quadratic, O(n²)",
+          "correct": true
         }
       ],
       "explain": "The inner body runs n × n times: O(n²). Revise it in {{lesson:6.13}}.",
@@ -395,16 +395,16 @@
           "hint": "Only items smaller than 55 move to the front, in the order the loop finds them.",
           "options": [
             {
-              "text": "26 48 15 55 93 71",
-              "correct": true
-            },
-            {
               "text": "15 26 48 55 71 93",
               "correct": false
             },
             {
               "text": "15 26 48 55 93 71",
               "correct": false
+            },
+            {
+              "text": "26 48 15 55 93 71",
+              "correct": true
             },
             {
               "text": "26 48 15 55 71 93",
@@ -455,16 +455,16 @@
           "hint": "`low` and `high` are indexes, and indexes start at 0. Which items are inside the part?",
           "options": [
             {
-              "text": "57 12 40 88 26",
-              "correct": true
-            },
-            {
               "text": "12 26 40 57 88",
               "correct": false
             },
             {
               "text": "12 57 88 40 26",
               "correct": false
+            },
+            {
+              "text": "57 12 40 88 26",
+              "correct": true
             },
             {
               "text": "57 12 26 40 88",
@@ -489,16 +489,16 @@
           "hint": "After the first partition, `p` is 3. Which part does that call get, and where is its pivot?",
           "options": [
             {
-              "text": "it calls itself on the same part again and again until the stack overflows",
-              "correct": true
-            },
-            {
               "text": "it sorts the list correctly, only more slowly",
               "correct": false
             },
             {
               "text": "it sorts the list but loses the pivot 46",
               "correct": false
+            },
+            {
+              "text": "it calls itself on the same part again and again until the stack overflows",
+              "correct": true
             },
             {
               "text": "it sorts the list correctly but makes one extra call",
@@ -616,10 +616,6 @@
           "hint": "How many levels does the call tree have, and how much work is done on each?",
           "options": [
             {
-              "text": "linearithmic, O(n log n)",
-              "correct": true
-            },
-            {
               "text": "logarithmic, O(log n)",
               "correct": false
             },
@@ -630,6 +626,10 @@
             {
               "text": "linear, O(n)",
               "correct": false
+            },
+            {
+              "text": "linearithmic, O(n log n)",
+              "correct": true
             }
           ],
           "explain": "About log₂ n levels, each partitioning up to n items: O(n log n). O(log n) forgets the work per level; O(n²) is the worst case; O(n) is one level.",
@@ -670,16 +670,16 @@
           "hint": "The first recursive call finishes completely before the second starts.",
           "options": [
             {
-              "text": "40 20 10 10 20 10 10",
-              "correct": true
-            },
-            {
               "text": "40 20 10",
               "correct": false
             },
             {
               "text": "40 20 20 10 10 10 10",
               "correct": false
+            },
+            {
+              "text": "40 20 10 10 20 10 10",
+              "correct": true
             },
             {
               "text": "10 10 20 10 10 20 40",
@@ -757,12 +757,12 @@
           "hint": "Look for a task whose parts are smaller versions of the whole task.",
           "options": [
             {
-              "text": "listing every file inside a folder and all of its subfolders",
-              "correct": true
-            },
-            {
               "text": "adding up the prices in a shopping list",
               "correct": false
+            },
+            {
+              "text": "listing every file inside a folder and all of its subfolders",
+              "correct": true
             },
             {
               "text": "reading a text file line by line",

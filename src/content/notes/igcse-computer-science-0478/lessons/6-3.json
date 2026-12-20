@@ -59,16 +59,16 @@
       "hint": "Go through the arm's body, its electrical parts and its program, one characteristic at a time.",
       "options": [
         {
-          "text": "yes: it has the three characteristics, and a robot needs no AI",
-          "correct": true
-        },
-        {
           "text": "no: it never changes its own program, so it has no AI",
           "correct": false
         },
         {
           "text": "no: it needs engineers to change its program, so it is not automatic",
           "correct": false
+        },
+        {
+          "text": "yes: it has the three characteristics, and a robot needs no AI",
+          "correct": true
         },
         {
           "text": "yes: making exactly the same welds every time needs AI",
@@ -88,12 +88,12 @@
       "hint": "A sensor is an input device.",
       "options": [
         {
-          "text": "sends it to the microprocessor",
-          "correct": true
-        },
-        {
           "text": "decides whether the heater should switch on",
           "correct": false
+        },
+        {
+          "text": "sends it to the microprocessor",
+          "correct": true
         },
         {
           "text": "switches the heater on or off",
@@ -210,10 +210,6 @@
           "hint": "First list the characteristics the oven already has, then look for one it lacks.",
           "options": [
             {
-              "text": "it lowers its own cut-off temperature after recording which batches came out burnt",
-              "correct": true
-            },
-            {
               "text": "it stores a humidity reading alongside each temperature reading",
               "correct": false
             },
@@ -224,6 +220,10 @@
             {
               "text": "it is fitted with a faster fan that spreads the heat more evenly",
               "correct": false
+            },
+            {
+              "text": "it lowers its own cut-off temperature after recording which batches came out burnt",
+              "correct": true
             }
           ],
           "explain": "Learning and adapting means the system changes its own rules from experience, which is what lowering its own cut-off after recording burnt batches does. The oven already collects and stores data, so storing humidity too is only more data. When the baker changes the value, a person adapts the oven; it doesn't adapt itself. A faster fan is new hardware, not a characteristic of AI.",
@@ -351,10 +351,6 @@
           "hint": "Find the rules that the first answer matches, then the condition that would decide between them.",
           "options": [
             {
-              "text": "Is the soil wet?",
-              "correct": true
-            },
-            {
               "text": "Are the leaf tips brown?",
               "correct": false
             },
@@ -365,6 +361,10 @@
             {
               "text": "Has the plant been overwatered?",
               "correct": false
+            },
+            {
+              "text": "Is the soil wet?",
+              "correct": true
             }
           ],
           "explain": "Yellow leaves match the first condition of rules 1 and 2, and the soil decides between them. Rules 3 and 4 don't use leaf colour, so tips or stems don't follow from this answer. \"Overwatered\" is a conclusion the inference engine works out; it doesn't ask the user for it.",
@@ -380,16 +380,16 @@
           "hint": "Test every condition of each rule against the answers.",
           "options": [
             {
-              "text": "rule 3 only",
-              "correct": true
-            },
-            {
               "text": "rule 2 only",
               "correct": false
             },
             {
               "text": "rules 2 and 3",
               "correct": false
+            },
+            {
+              "text": "rule 3 only",
+              "correct": true
             },
             {
               "text": "none of the rules",
@@ -409,16 +409,16 @@
           "hint": "Decide what kind of item has been added, then which component stores that kind.",
           "options": [
             {
-              "text": "the knowledge base",
-              "correct": true
-            },
-            {
               "text": "the rule base",
               "correct": false
             },
             {
               "text": "the inference engine",
               "correct": false
+            },
+            {
+              "text": "the knowledge base",
+              "correct": true
             },
             {
               "text": "the interface",
@@ -536,16 +536,16 @@
           "hint": "For each system, ask who or what changes its rules, and when.",
           "options": [
             {
-              "text": "a radio app that plays fewer songs of a type you keep skipping",
-              "correct": true
-            },
-            {
               "text": "a heater that always switches on when the room is below 18 °C",
               "correct": false
             },
             {
               "text": "a help system whose rules a technician edits every month",
               "correct": false
+            },
+            {
+              "text": "a radio app that plays fewer songs of a type you keep skipping",
+              "correct": true
             },
             {
               "text": "a chess app that works out its best move from fixed rules",
@@ -565,10 +565,6 @@
           "hint": "A mark needs a detail of how it improves, not a new name for improving.",
           "options": [
             {
-              "text": "It stores which suggested words the user picks and suggests them more often",
-              "correct": true
-            },
-            {
               "text": "It is artificial intelligence, so it can think about what you mean",
               "correct": false
             },
@@ -579,6 +575,10 @@
             {
               "text": "It gets better and better at suggesting words the more it is used",
               "correct": false
+            },
+            {
+              "text": "It stores which suggested words the user picks and suggests them more often",
+              "correct": true
             }
           ],
           "explain": "Storing which suggestions are picked is feedback, and suggesting those words more often adapts its own data. \"Gets better the more it is used\" only repeats the question in new words. The inference engine sentence describes an expert system, and \"think\" is not how AI works.",

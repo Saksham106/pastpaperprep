@@ -96,12 +96,12 @@
       "hint": "Which one does training never change?",
       "options": [
         {
-          "text": "the number of hidden layers",
-          "correct": true
-        },
-        {
           "text": "the weight on one connection",
           "correct": false
+        },
+        {
+          "text": "the number of hidden layers",
+          "correct": true
         },
         {
           "text": "the bias of one node",
@@ -222,12 +222,12 @@
           "hint": "Think about where each kernel is used.",
           "options": [
             {
-              "text": "each kernel is used at every position",
-              "correct": true
-            },
-            {
               "text": "it has a separate kernel for each region",
               "correct": false
+            },
+            {
+              "text": "each kernel is used at every position",
+              "correct": true
             },
             {
               "text": "its pooling layers sort the pixels",
@@ -655,10 +655,6 @@
           "hint": "Compare how it does on photos it has seen with photos it hasn't.",
           "options": [
             {
-              "text": "overfitting: too many weights for the data",
-              "correct": true
-            },
-            {
               "text": "underfitting: the network is too simple",
               "correct": false
             },
@@ -669,6 +665,10 @@
             {
               "text": "the extra layers changed the labels",
               "correct": false
+            },
+            {
+              "text": "overfitting: too many weights for the data",
+              "correct": true
             }
           ],
           "explain": "Perfect on training data but worse on new data is overfitting: 600 photos can't pin down the weights of 20 extra layers. Underfitting is poor on both; a small stride keeps detail; layers never change labels.",
@@ -713,16 +713,16 @@
           "hint": "The loss depends on the probability given to the correct class.",
           "options": [
             {
-              "text": "glass 0.05, plastic 0.90, metal 0.05",
-              "correct": true
-            },
-            {
               "text": "glass 0.34, plastic 0.33, metal 0.33",
               "correct": false
             },
             {
               "text": "glass 0.40, plastic 0.30, metal 0.30",
               "correct": false
+            },
+            {
+              "text": "glass 0.05, plastic 0.90, metal 0.05",
+              "correct": true
             },
             {
               "text": "glass 0.90, plastic 0.05, metal 0.05",

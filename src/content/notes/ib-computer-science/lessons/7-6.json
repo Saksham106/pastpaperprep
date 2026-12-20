@@ -64,16 +64,16 @@
       "hint": "Who may use a private member?",
       "options": [
         {
-          "text": "it does not compile",
-          "correct": true
-        },
-        {
           "text": "ink becomes 50",
           "correct": false
         },
         {
           "text": "it compiles but crashes when it runs",
           "correct": false
+        },
+        {
+          "text": "it does not compile",
+          "correct": true
         },
         {
           "text": "ink stays at its default of 0 with no error",
@@ -93,10 +93,6 @@
       "hint": "Think about what `new Lamp(60)` or `Lamp(60)` does.",
       "options": [
         {
-          "text": "once, each time a Lamp object is created",
-          "correct": true
-        },
-        {
           "text": "every time a Lamp method is called",
           "correct": false
         },
@@ -107,6 +103,10 @@
         {
           "text": "only when the code calls it by name as a method",
           "correct": false
+        },
+        {
+          "text": "once, each time a Lamp object is created",
+          "correct": true
         }
       ],
       "explain": "A constructor runs automatically, once for each new object, to set its starting values. It doesn't run on other method calls or at start-up, and it is never called like an ordinary method. Revise it in {{lesson:7.3}}.",
@@ -232,12 +232,12 @@
           "hint": "Follow the arrows up from OvernightParcel to the top.",
           "options": [
             {
-              "text": "OvernightParcel, ExpressParcel and Parcel",
-              "correct": true
-            },
-            {
               "text": "OvernightParcel only",
               "correct": false
+            },
+            {
+              "text": "OvernightParcel, ExpressParcel and Parcel",
+              "correct": true
             },
             {
               "text": "OvernightParcel and Parcel",
@@ -411,10 +411,6 @@
           "hint": "Which constructor sets code and kg?",
           "options": [
             {
-              "text": "the parent's constructor never sets code and kg",
-              "correct": true
-            },
-            {
               "text": "hours is never stored in the object",
               "correct": false
             },
@@ -425,6 +421,10 @@
             {
               "text": "nothing: the parent's constructor gets the values automatically",
               "correct": false
+            },
+            {
+              "text": "the parent's constructor never sets code and kg",
+              "correct": true
             }
           ],
           "explain": "Without the super call, Parcel's constructor never gets the code and weight: Java finds no Parcel constructor with no parameters and won't compile, and Python never runs Parcel's `__init__`, so `label()` crashes later. hours is stored fine; copying code and kg into the child duplicates the parent; nothing passes values up automatically.",
@@ -470,12 +470,12 @@
           "hint": "chilled_cost starts from the inherited cost. Which values does cost use?",
           "options": [
             {
-              "text": "21",
-              "correct": true
-            },
-            {
               "text": "13",
               "correct": false
+            },
+            {
+              "text": "21",
+              "correct": true
             },
             {
               "text": "12",
@@ -557,12 +557,12 @@
           "hint": "Look up each member's modifier in Parcel's UML box.",
           "options": [
             {
-              "text": "line D",
-              "correct": true
-            },
-            {
               "text": "line B",
               "correct": false
+            },
+            {
+              "text": "line D",
+              "correct": true
             },
             {
               "text": "line A",
@@ -636,12 +636,12 @@
           "hint": "What does no modifier at all mean in Java?",
           "options": [
             {
-              "text": "no, because default access stops at the package",
-              "correct": true
-            },
-            {
               "text": "yes, because a child class can use every inherited member",
               "correct": false
+            },
+            {
+              "text": "no, because default access stops at the package",
+              "correct": true
             },
             {
               "text": "yes, because no modifier means public",
@@ -735,10 +735,6 @@
           "hint": "What does Parcel already provide?",
           "options": [
             {
-              "text": "an extends header, a constructor, and the new attribute with its methods",
-              "correct": true
-            },
-            {
               "text": "copies of Parcel's attributes and methods, plus the new attribute",
               "correct": false
             },
@@ -749,6 +745,10 @@
             {
               "text": "nothing new, because Parcel objects can already store a signer",
               "correct": false
+            },
+            {
+              "text": "an extends header, a constructor, and the new attribute with its methods",
+              "correct": true
             }
           ],
           "explain": "Only what's new: the header, a constructor that passes code and kg up with super and sets the signer, and the signer's attribute and methods. Copying Parcel's members throws away the reuse; with no constructor there's nowhere to set the signer; Parcel has no signer attribute.",

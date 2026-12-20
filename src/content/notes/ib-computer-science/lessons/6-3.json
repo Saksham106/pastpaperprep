@@ -61,10 +61,6 @@
       "hint": "Look at the quotation marks.",
       "options": [
         {
-          "text": "a string",
-          "correct": true
-        },
-        {
           "text": "an integer",
           "correct": false
         },
@@ -75,6 +71,10 @@
         {
           "text": "a real number",
           "correct": false
+        },
+        {
+          "text": "a string",
+          "correct": true
         }
       ],
       "explain": "The quotation marks make it text, so it is a string, even though every character is a digit. Arithmetic needs it converted to an integer first. Revise it in {{lesson:6.1}}.",
@@ -201,10 +201,6 @@
           "hint": "The loop doesn't run. What is the last line asked to do with `total` and the length?",
           "options": [
             {
-              "text": "a runtime error: dividing by zero stops the program",
-              "correct": true
-            },
-            {
               "text": "a syntax error, reported before the program runs",
               "correct": false
             },
@@ -215,6 +211,10 @@
             {
               "text": "a logic error: it returns a wrong mean",
               "correct": false
+            },
+            {
+              "text": "a runtime error: dividing by zero stops the program",
+              "correct": true
             }
           ],
           "explain": "`total` and the length are both 0, so the last line divides an integer by zero: Python raises `ZeroDivisionError`, Java `ArithmeticException`. Nothing is returned.",
@@ -306,16 +306,16 @@
           "hint": "Is the problem the data, the code's reasoning, or something the program depends on?",
           "options": [
             {
-              "text": "an unavailable resource",
-              "correct": true
-            },
-            {
               "text": "unexpected input",
               "correct": false
             },
             {
               "text": "a logic error",
               "correct": false
+            },
+            {
+              "text": "an unavailable resource",
+              "correct": true
             },
             {
               "text": "a syntax error",
@@ -532,10 +532,6 @@
           "hint": "Which line fails first, and which handler matches that exception?",
           "options": [
             {
-              "text": "Total must be a whole number, Bill closed",
-              "correct": true
-            },
-            {
               "text": "Each pays 6, Bill closed",
               "correct": false
             },
@@ -546,6 +542,10 @@
             {
               "text": "No people to split between, Bill closed",
               "correct": false
+            },
+            {
+              "text": "Total must be a whole number, Bill closed",
+              "correct": true
             }
           ],
           "explain": "\"12.50\" isn't a whole number, so the conversion fails and the division never runs. The first handler matches, then `Bill closed` prints. The \"Each pays\" lines are never reached.",
@@ -708,12 +708,12 @@
           "hint": "Neither handler runs. Which kind of division is used, and does finally still run?",
           "options": [
             {
-              "text": "Average: 11, Check complete",
-              "correct": true
-            },
-            {
               "text": "Average: 11.25, Check complete",
               "correct": false
+            },
+            {
+              "text": "Average: 11, Check complete",
+              "correct": true
             },
             {
               "text": "Average: 11",

@@ -57,12 +57,12 @@
       "hint": "Find two numbers that multiply to $-15$ and add to $-2$.",
       "options": [
         {
-          "text": "$(x + 5)(x - 3)$",
-          "correct": false
-        },
-        {
           "text": "$(x - 5)(x + 3)$",
           "correct": true
+        },
+        {
+          "text": "$(x + 5)(x - 3)$",
+          "correct": false
         },
         {
           "text": "$(x - 15)(x + 1)$",
@@ -153,16 +153,16 @@
               "correct": false
             },
             {
-              "text": "$\\frac{x + 1}{x^{2} - 5x + 6}$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{x + 1}{x^{2} - 6x + 9}$",
               "correct": false
             },
             {
               "text": "$\\frac{x^{2} + 1}{x^{2} - 5x + 6}$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{x + 1}{x^{2} - 5x + 6}$",
+              "correct": true
             }
           ],
           "explain": "$x^{2} - 5x + 6 = (x - 2)(x - 3)$ has two different linear factors, and the top has degree $1$. $x^{2} + 4$ doesn't factorise, $x^{2} - 6x + 9 = (x - 3)^{2}$ repeats a factor, and $\\frac{x^{2} + 1}{x^{2} - 5x + 6}$ isn't proper."
@@ -322,6 +322,10 @@
           "hint": "Take out the common factor $3$ first. What is left factorises as a difference of two squares.",
           "options": [
             {
+              "text": "$\\frac{1}{2(x - 2)} - \\frac{1}{2(x + 2)}$",
+              "correct": true
+            },
+            {
               "text": "$\\frac{3}{2(x - 2)} - \\frac{3}{2(x + 2)}$",
               "correct": false
             },
@@ -332,10 +336,6 @@
             {
               "text": "$\\frac{1}{2(x + 2)} - \\frac{1}{2(x - 2)}$",
               "correct": false
-            },
-            {
-              "text": "$\\frac{1}{2(x - 2)} - \\frac{1}{2(x + 2)}$",
-              "correct": true
             }
           ],
           "explain": "$\\frac{6}{3(x^{2} - 4)} = \\frac{2}{(x - 2)(x + 2)}$. Then $2 \\equiv A(x + 2) + B(x - 2)$. $x = 2$ gives $A = \\frac{1}{2}$, and $x = -2$ gives $B = -\\frac{1}{2}$."

@@ -93,16 +93,16 @@
       "hint": "The phone's own address is only valid inside the home.",
       "options": [
         {
-          "text": "the router's public IP address",
-          "correct": true
-        },
-        {
           "text": "the phone's private IP address",
           "correct": false
         },
         {
           "text": "the phone's MAC address",
           "correct": false
+        },
+        {
+          "text": "the router's public IP address",
+          "correct": true
         },
         {
           "text": "the website's own IP address",
@@ -210,12 +210,12 @@
           "hint": "Go down the rules from the top. Check direction, source, destination and port for each one.",
           "options": [
             {
-              "text": "rule 2, which allows it",
-              "correct": true
-            },
-            {
               "text": "rule 3, which allows it",
               "correct": false
+            },
+            {
+              "text": "rule 2, which allows it",
+              "correct": true
             },
             {
               "text": "rule 1, which blocks it",
@@ -339,16 +339,16 @@
           "hint": "Its job never changes. What should happen to traffic anywhere else?",
           "options": [
             {
-              "text": "a whitelist of the two servers",
-              "correct": true
-            },
-            {
               "text": "a blacklist of known harmful websites",
               "correct": false
             },
             {
               "text": "a blacklist of the two servers",
               "correct": false
+            },
+            {
+              "text": "a whitelist of the two servers",
+              "correct": true
             },
             {
               "text": "no firewall, as nobody browses on it",
@@ -368,16 +368,16 @@
           "hint": "Is the new page on the list yet?",
           "options": [
             {
-              "text": "it loads, as it is not listed yet",
-              "correct": true
-            },
-            {
               "text": "it is blocked, as it is not listed",
               "correct": false
             },
             {
               "text": "it is blocked, as the firewall sees it is new",
               "correct": false
+            },
+            {
+              "text": "it loads, as it is not listed yet",
+              "correct": true
             },
             {
               "text": "it loads only if the student's device has a whitelist",
@@ -453,12 +453,12 @@
           "hint": "Uploads and downloads use the same address and port.",
           "options": [
             {
-              "text": "application-layer filtering",
-              "correct": true
-            },
-            {
               "text": "packet filtering on the website's IP address",
               "correct": false
+            },
+            {
+              "text": "application-layer filtering",
+              "correct": true
             },
             {
               "text": "stateful inspection of the connections",
@@ -482,10 +482,6 @@
           "hint": "Is it a reply? Does any incoming rule name this destination?",
           "options": [
             {
-              "text": "dropped: no open connection, no rule allows it",
-              "correct": true
-            },
-            {
               "text": "allowed, as port 443 is web traffic",
               "correct": false
             },
@@ -496,6 +492,10 @@
             {
               "text": "passed to the web server instead",
               "correct": false
+            },
+            {
+              "text": "dropped: no open connection, no rule allows it",
+              "correct": true
             }
           ],
           "explain": "It isn't a reply, and rule 2 opens port 443 only on 10.0.0.5, so the default blocks it. Firewalls don't redirect packets elsewhere.",
@@ -628,12 +628,12 @@
           "hint": "Does the traffic cross the firewall, and does a rule cover it?",
           "options": [
             {
-              "text": "an outside computer connecting to the file server on a closed port",
-              "correct": true
-            },
-            {
               "text": "an employee copying client files to a USB stick",
               "correct": false
+            },
+            {
+              "text": "an outside computer connecting to the file server on a closed port",
+              "correct": true
             },
             {
               "text": "staff typing a password into a brand-new fake login page",
@@ -725,10 +725,6 @@
           "hint": "Who can now start a connection to that port?",
           "options": [
             {
-              "text": "anyone on the internet can send packets to that port of the PC",
-              "correct": true
-            },
-            {
               "text": "nothing, because NAT still hides the PC",
               "correct": false
             },
@@ -739,6 +735,10 @@
             {
               "text": "every port of every device at home is now open",
               "correct": false
+            },
+            {
+              "text": "anyone on the internet can send packets to that port of the PC",
+              "correct": true
             }
           ],
           "explain": "Port forwarding sends one public port straight to the PC, so NAT no longer drops packets to it. The private address stays hidden, and only that port opens.",

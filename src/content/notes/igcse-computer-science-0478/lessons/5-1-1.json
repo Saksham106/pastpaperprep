@@ -56,16 +56,16 @@
       "hint": "Think about how a large file is sent across a network.",
       "options": [
         {
-          "text": "it is broken into packets, and each one is routed separately",
-          "correct": true
-        },
-        {
           "text": "it is sent whole, as one block, along one fixed route",
           "correct": false
         },
         {
           "text": "it is broken into packets, and all of them follow one route",
           "correct": false
+        },
+        {
+          "text": "it is broken into packets, and each one is routed separately",
+          "correct": true
         }
       ],
       "explain": "The file is split into [[packet|packets]], and each packet can take its own route before they are put back in order. Revise it in {{lesson:2.1.1}}.",
@@ -81,12 +81,12 @@
       "hint": "Think about what encryption changes, and what it doesn't.",
       "options": [
         {
-          "text": "keep a copy, but not understand it",
-          "correct": true
-        },
-        {
           "text": "nothing, because encrypted data can't be intercepted",
           "correct": false
+        },
+        {
+          "text": "keep a copy, but not understand it",
+          "correct": true
         },
         {
           "text": "read it, because encryption only hides who sent it",
@@ -168,12 +168,12 @@
           "hint": "Ask what carries the data, then ask whether any web pages are involved.",
           "options": [
             {
-              "text": "the internet, but not the world wide web",
-              "correct": true
-            },
-            {
               "text": "the world wide web, but not the internet",
               "correct": false
+            },
+            {
+              "text": "the internet, but not the world wide web",
+              "correct": true
             },
             {
               "text": "both the internet and the world wide web",
@@ -197,10 +197,6 @@
           "hint": "Work out where each page is stored, and what the internet itself keeps.",
           "options": [
             {
-              "text": "the news site loads, but the club's page fails to load",
-              "correct": true
-            },
-            {
               "text": "the news site and the club's page both fail until the server restarts",
               "correct": false
             },
@@ -211,6 +207,10 @@
             {
               "text": "the club's page still loads, from a copy kept by the member's internet service provider (ISP)",
               "correct": false
+            },
+            {
+              "text": "the news site loads, but the club's page fails to load",
+              "correct": true
             }
           ],
           "explain": "Web pages are stored on web servers, not in the internet's cables and routers, so with its only server off the club's page can't be sent. The news site is on a different server, so it still loads. An ISP provides the connection to the internet; it doesn't store every website's pages.",
@@ -317,16 +317,16 @@
           "hint": "Work out which part of the URL identifies the server, rather than a page on it.",
           "options": [
             {
-              "text": "tickets.northgatezoo.org",
-              "correct": true
-            },
-            {
               "text": "night-safari.html",
               "correct": false
             },
             {
               "text": "events/night-safari.html",
               "correct": false
+            },
+            {
+              "text": "tickets.northgatezoo.org",
+              "correct": true
             },
             {
               "text": "http",
@@ -346,10 +346,6 @@
           "hint": "Check that each label is a real part of a URL and is matched to the right text.",
           "options": [
             {
-              "text": "protocol https; domain name www.greenlanevets.com; file name rabbits.html",
-              "correct": true
-            },
-            {
               "text": "protocol https; IP address www.greenlanevets.com; file name rabbits.html",
               "correct": false
             },
@@ -360,9 +356,13 @@
             {
               "text": "protocol https; domain name www.greenlanevets.com; web server pets",
               "correct": false
+            },
+            {
+              "text": "protocol https; domain name www.greenlanevets.com; file name rabbits.html",
+              "correct": true
             }
           ],
-          "explain": "Each part is labelled correctly in the first answer. The second calls the domain name an IP address, but an IP address is a string of numbers, and this URL holds a text domain name. The third names the protocol twice (and http isn't in this URL), so that pair earns one mark, not two. pets is a folder, not a web server.",
+          "explain": "Each part is labelled correctly in the answer ending \"file name rabbits.html\" with a domain name. The one with \"IP address\" calls the domain name an IP address, but an IP address is a string of numbers, and this URL holds a text domain name. The one naming two protocols names the protocol twice (and http isn't in this URL), so that pair earns one mark, not two. pets is a folder, not a web server.",
           "verify": {
             "kind": "choice",
             "truth": "protocol https; domain name www.greenlanevets.com; file name rabbits.html"
@@ -542,12 +542,12 @@
           "hint": "Think about what HTTPS actually changes about the data, and what it can't check.",
           "options": [
             {
-              "text": "the data sent to and from the site is encrypted",
-              "correct": true
-            },
-            {
               "text": "the company running the site is genuine and honest",
               "correct": false
+            },
+            {
+              "text": "the data sent to and from the site is encrypted",
+              "correct": true
             },
             {
               "text": "the buyer's data cannot be intercepted on the way",

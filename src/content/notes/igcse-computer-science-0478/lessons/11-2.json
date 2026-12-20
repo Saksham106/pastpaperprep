@@ -90,12 +90,12 @@
       "hint": "Check three things in each query: the fields after SELECT, the field tested in WHERE, and how a text value is written.",
       "options": [
         {
-          "text": "SELECT Title FROM SONGS WHERE Artist = \"Mira\";",
-          "correct": true
-        },
-        {
           "text": "SELECT * FROM SONGS WHERE Artist = \"Mira\";",
           "correct": false
+        },
+        {
+          "text": "SELECT Title FROM SONGS WHERE Artist = \"Mira\";",
+          "correct": true
         },
         {
           "text": "SELECT Title FROM SONGS WHERE Artist = Mira;",
@@ -106,7 +106,7 @@
           "correct": false
         }
       ],
-      "explain": "SELECT names only the field to show, and WHERE tests the Artist field against the text \"Mira\", in quotes. `SELECT *` outputs every field, not only the title. Without quotes, Mira is read as a field name, which SONGS doesn't have. The last query swaps the two fields. Revise it in {{lesson:9.2}}.",
+      "explain": "SELECT names only the field to show, and WHERE tests the Artist field against the text \"Mira\", in quotes. `SELECT *` outputs every field, not only the title. Without quotes, Mira is read as a field name, which SONGS doesn't have. The query selecting Artist swaps the two fields. Revise it in {{lesson:9.2}}.",
       "verify": {
         "kind": "choice",
         "truth": "SELECT Title FROM SONGS WHERE Artist = \"Mira\";"
@@ -149,12 +149,12 @@
           "hint": "Ask which questions accept program code at all.",
           "options": [
             {
-              "text": "only the scenario question's marks",
-              "correct": true
-            },
-            {
               "text": "the marks for both questions",
               "correct": false
+            },
+            {
+              "text": "only the scenario question's marks",
+              "correct": true
             },
             {
               "text": "only the marks for Question 3",
@@ -313,12 +313,12 @@
           "hint": "Trace the algorithm yourself, one input at a time, then compare your table with the student's column by column.",
           "options": [
             {
-              "text": "the Reps column, as 72 is missing",
-              "correct": true
-            },
-            {
               "text": "the SetNumber column, as 2 must appear twice",
               "correct": false
+            },
+            {
+              "text": "the Reps column, as 72 is missing",
+              "correct": true
             },
             {
               "text": "the Best column, as it should reach 72",
@@ -342,12 +342,12 @@
           "hint": "Ask what the question tells you to do, then test any changed line with a boundary mark.",
           "options": [
             {
-              "text": "Line 6: IF Mark >= 40",
-              "correct": true
-            },
-            {
               "text": "Line 6 is wrong because a mark of 40 is missed",
               "correct": false
+            },
+            {
+              "text": "Line 6: IF Mark >= 40",
+              "correct": true
             },
             {
               "text": "Line 6: IF Mark < 40",
@@ -358,7 +358,7 @@
               "correct": false
             }
           ],
-          "explain": "`>=` counts a mark of exactly 40, so the corrected line does what the algorithm should. The second answer finds the error but gives no correction, so it doesn't earn the mark. `< 40` counts the wrong marks, and line 8 was already correct.",
+          "explain": "`>=` counts a mark of exactly 40, so the corrected line does what the algorithm should. The \"a mark of 40 is missed\" answer finds the error but gives no correction, so it doesn't earn the mark. `< 40` counts the wrong marks, and line 8 was already correct.",
           "verify": {
             "kind": "choice",
             "truth": "Line 6: IF Mark >= 40"
@@ -422,16 +422,16 @@
           "hint": "Apply WHERE to each record first, then sort what is left.",
           "options": [
             {
-              "text": "Moreau 7; Silva 5; Okafor 4",
-              "correct": true
-            },
-            {
               "text": "Okafor 4; Silva 5; Moreau 7",
               "correct": false
             },
             {
               "text": "Moreau 7; Silva 5",
               "correct": false
+            },
+            {
+              "text": "Moreau 7; Silva 5; Okafor 4",
+              "correct": true
             },
             {
               "text": "Moreau 7; Lindqvist 6; Silva 5; Okafor 4; Haddad 2",
@@ -452,12 +452,12 @@
           "hint": "Add a working column for each bracket, then combine them row by row.",
           "options": [
             {
-              "text": "$0\\ 1\\ 0\\ 0\\ 1\\ 1\\ 0\\ 0$",
-              "correct": true
-            },
-            {
               "text": "$1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 0\\ 0$",
               "correct": false
+            },
+            {
+              "text": "$0\\ 1\\ 0\\ 0\\ 1\\ 1\\ 0\\ 0$",
+              "correct": true
             },
             {
               "text": "$1\\ 1\\ 0\\ 1\\ 1\\ 1\\ 1\\ 1$",
@@ -577,10 +577,6 @@
           "hint": "Follow each value through the REPEAT loop, then work out each growth in turn.",
           "options": [
             {
-              "text": "Enter each height in mm (0 to 400) Out of range, re-enter Red grew 100 mm Blue grew 56 mm Green grew 110 mm 2 seedlings grew at least 100 mm Most growth: Green",
-              "correct": true
-            },
-            {
               "text": "Enter each height in mm (0 to 400) Out of range, re-enter Red grew 100 mm Blue grew 56 mm Green grew 110 mm 1 seedlings grew at least 100 mm Most growth: Green",
               "correct": false
             },
@@ -591,9 +587,13 @@
             {
               "text": "Enter each height in mm (0 to 400) Red grew 100 mm Blue grew 56 mm Green grew 110 mm 2 seedlings grew at least 100 mm Most growth: Green",
               "correct": false
+            },
+            {
+              "text": "Enter each height in mm (0 to 400) Out of range, re-enter Red grew 100 mm Blue grew 56 mm Green grew 110 mm 2 seedlings grew at least 100 mm Most growth: Green",
+              "correct": true
             }
           ],
-          "explain": "−5 is rejected and replaced by 42, so the growths are 130 − 30 = 100, 98 − 42 = 56 and 160 − 50 = 110. Two are 100 or more, and Green grew most. A count of 1 is what `> 100` gives; Blue comes from `<` in the largest test; the last option forgets the error message.",
+          "explain": "−5 is rejected and replaced by 42, so the growths are 130 − 30 = 100, 98 − 42 = 56 and 160 − 50 = 110. Two are 100 or more, and Green grew most. A count of 1 is what `> 100` gives; Blue comes from `<` in the largest test; the answer with no \"Out of range, re-enter\" line forgets the error message.",
           "verify": {
             "kind": "output",
             "truth": "code-seedlings",
@@ -609,12 +609,12 @@
           "hint": "Look at what each scale rewards, and which part still has marks open.",
           "options": [
             {
-              "text": "write R3's loop, IF and count under a comment",
-              "correct": true
-            },
-            {
               "text": "check R1 and R2 again for small syntax slips",
               "correct": false
+            },
+            {
+              "text": "write R3's loop, IF and count under a comment",
+              "correct": true
             },
             {
               "text": "rewrite R1 more neatly, as it already works",

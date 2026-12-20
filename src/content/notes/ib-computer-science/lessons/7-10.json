@@ -64,12 +64,12 @@
       "hint": "Does a static variable belong to each object, or to the class?",
       "options": [
         {
-          "text": "one count belongs to the class and it holds 3",
-          "correct": true
-        },
-        {
           "text": "each object has its own count, each holding 1",
           "correct": false
+        },
+        {
+          "text": "one count belongs to the class and it holds 3",
+          "correct": true
         },
         {
           "text": "each object has its own count, holding 1, 2 and 3",
@@ -89,16 +89,16 @@
       "hint": "Which class does the object itself belong to?",
       "options": [
         {
-          "text": "Circle's version",
-          "correct": true
-        },
-        {
           "text": "Shape's version",
           "correct": false
         },
         {
           "text": "neither: the call is refused",
           "correct": false
+        },
+        {
+          "text": "Circle's version",
+          "correct": true
         }
       ],
       "explain": "The object is a Circle, so Circle's version runs, whatever the variable's declared type. Shape's abstract `area()` has no body to run. Revise it in {{lesson:7.7}} and {{lesson:7.8}}.",
@@ -174,12 +174,12 @@
           "hint": "A pattern arranges classes and objects. An algorithm is a series of steps that processes data.",
           "options": [
             {
-              "text": "making a whole program share one settings object",
-              "correct": true
-            },
-            {
               "text": "putting 50 names into alphabetical order",
               "correct": false
+            },
+            {
+              "text": "making a whole program share one settings object",
+              "correct": true
             },
             {
               "text": "finding the largest of 1000 sensor readings",
@@ -320,16 +320,16 @@
           "hint": "How many counters exist now, and where does each start?",
           "options": [
             {
-              "text": "two tills can hand out the same order number",
-              "correct": true
-            },
-            {
               "text": "the program no longer compiles",
               "correct": false
             },
             {
               "text": "getInstance returns a new object on every call",
               "correct": false
+            },
+            {
+              "text": "two tills can hand out the same order number",
+              "correct": true
             }
           ],
           "explain": "The till's own object also starts at 100, so both counters can issue 101. A public constructor is legal, so it still compiles: that's why it must stay private. `getInstance` still returns its one stored object.",
@@ -345,12 +345,12 @@
           "hint": "What does each call run when nothing tests `instance` first?",
           "options": [
             {
-              "text": "the missing null check, so every call makes a new object",
-              "correct": true
-            },
-            {
               "text": "the private constructor, which getInstance isn't allowed to call",
               "correct": false
+            },
+            {
+              "text": "the missing null check, so every call makes a new object",
+              "correct": true
             },
             {
               "text": "the static attribute, which gives each till its own copy",
@@ -461,16 +461,16 @@
           "hint": "Follow the if/else chain with \"taxi\".",
           "options": [
             {
-              "text": "an error is raised (Java: an exception is thrown)",
-              "correct": true
-            },
-            {
               "text": "it returns a BusTicket, the first branch",
               "correct": false
             },
             {
               "text": "it returns a plain Ticket object",
               "correct": false
+            },
+            {
+              "text": "an error is raised (Java: an exception is thrown)",
+              "correct": true
             }
           ],
           "explain": "\"taxi\" matches no branch, so the final `else` raises the error. The first branch runs only for \"bus\", and a plain Ticket can't exist because Ticket is abstract.",
@@ -802,12 +802,12 @@
           "hint": "Is it about how many objects exist, who is told about a change, or which class to create?",
           "options": [
             {
-              "text": "the factory pattern",
-              "correct": true
-            },
-            {
               "text": "the singleton pattern",
               "correct": false
+            },
+            {
+              "text": "the factory pattern",
+              "correct": true
             },
             {
               "text": "the observer pattern",
@@ -827,16 +827,16 @@
           "hint": "What must there be exactly one of?",
           "options": [
             {
-              "text": "the singleton pattern",
-              "correct": true
-            },
-            {
               "text": "the factory pattern",
               "correct": false
             },
             {
               "text": "the observer pattern",
               "correct": false
+            },
+            {
+              "text": "the singleton pattern",
+              "correct": true
             }
           ],
           "explain": "Every module must share one settings object: a singleton. There is only one class, so there is no choice for a factory to make. Observer would fit if modules had to be told about each change, not share the object.",

@@ -62,16 +62,16 @@
       "hint": "Think about which stage of the FDE cycle comes next, and which unit carries it out.",
       "options": [
         {
-          "text": "the control unit (CU)",
-          "correct": true
-        },
-        {
           "text": "the arithmetic logic unit (ALU)",
           "correct": false
         },
         {
           "text": "the memory data register (MDR)",
           "correct": false
+        },
+        {
+          "text": "the control unit (CU)",
+          "correct": true
         },
         {
           "text": "the program counter (PC)",
@@ -225,16 +225,16 @@
           "hint": "Work out how many cores this program can use, then compare what that core can do on each laptop.",
           "options": [
             {
-              "text": "P, because the one core the program uses runs more FDE cycles per second",
-              "correct": true
-            },
-            {
               "text": "Q, because its eight cores can process more instructions at the same time",
               "correct": false
             },
             {
               "text": "Q, because eight cores at 2.4 GHz give more cycles in total than two at 3.6 GHz",
               "correct": false
+            },
+            {
+              "text": "P, because the one core the program uses runs more FDE cycles per second",
+              "correct": true
             },
             {
               "text": "neither, because the same cache size gives the same performance",
@@ -371,16 +371,16 @@
           "hint": "Think about what the CU needs in order to decode each instruction.",
           "options": [
             {
-              "text": "it fails, because the CU matches each opcode against a different list of commands",
-              "correct": true
-            },
-            {
               "text": "it runs normally, because all machine code is binary and every CPU reads binary",
               "correct": false
             },
             {
               "text": "it runs more slowly, because the CPU first translates each instruction it doesn't know",
               "correct": false
+            },
+            {
+              "text": "it fails, because the CU matches each opcode against a different list of commands",
+              "correct": true
             },
             {
               "text": "it works, as long as the computer's clock is at least as fast as the phone's",
@@ -470,16 +470,16 @@
           "hint": "Check each characteristic of an embedded system against what the controller does after the update.",
           "options": [
             {
-              "text": "yes, because it still performs one dedicated function inside the car",
-              "correct": true
-            },
-            {
               "text": "no, because an embedded system's software can never be changed",
               "correct": false
             },
             {
               "text": "no, because anything that can be updated is a general purpose computer",
               "correct": false
+            },
+            {
+              "text": "yes, because it still performs one dedicated function inside the car",
+              "correct": true
             },
             {
               "text": "yes, because every device with a microprocessor is an embedded system",
@@ -499,10 +499,6 @@
           "hint": "Ask what each device does: one dedicated job, or many different jobs chosen by the user.",
           "options": [
             {
-              "text": "printer: embedded system; laptop: general purpose computer",
-              "correct": true
-            },
-            {
               "text": "printer: general purpose computer; laptop: general purpose computer",
               "correct": false
             },
@@ -513,6 +509,10 @@
             {
               "text": "printer: general purpose computer; laptop: embedded system",
               "correct": false
+            },
+            {
+              "text": "printer: embedded system; laptop: general purpose computer",
+              "correct": true
             }
           ],
           "explain": "The printer builds many different objects, but it always does the same one job, from one program in firmware, so it is embedded; calling it general purpose mixes up many objects with many functions. The laptop's processor is built into its case, but the laptop runs any software the user installs, so it is general purpose.",

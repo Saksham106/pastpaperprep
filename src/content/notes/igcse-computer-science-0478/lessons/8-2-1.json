@@ -76,12 +76,12 @@
       "hint": "Ask what kind of value is stored and how many characters it has.",
       "options": [
         {
-          "text": "CHAR",
-          "correct": true
-        },
-        {
           "text": "BOOLEAN",
           "correct": false
+        },
+        {
+          "text": "CHAR",
+          "correct": true
         },
         {
           "text": "INTEGER",
@@ -209,10 +209,6 @@
           "hint": "Check the data type, then count the elements each pair of bounds gives.",
           "options": [
             {
-              "text": "DECLARE Height : ARRAY[1:12] OF REAL",
-              "correct": true
-            },
-            {
               "text": "DECLARE Height : ARRAY[1:12] OF INTEGER",
               "correct": false
             },
@@ -223,6 +219,10 @@
             {
               "text": "DECLARE Height : ARRAY[1:11] OF REAL",
               "correct": false
+            },
+            {
+              "text": "DECLARE Height : ARRAY[1:12] OF REAL",
+              "correct": true
             }
           ],
           "explain": "Heights to one decimal place need REAL, and the bounds 1:12 give 12 elements numbered 1 to 12. INTEGER would lose the decimal part. The bounds 0:12 give 13 elements, and 1:11 only 11: the upper bound is the last index itself, not one less as in a Python list of 12.",
@@ -245,12 +245,12 @@
           "hint": "Write the four elements down and update them one line at a time.",
           "options": [
             {
-              "text": "oats oats",
-              "correct": true
-            },
-            {
               "text": "oats tea",
               "correct": false
+            },
+            {
+              "text": "oats oats",
+              "correct": true
             },
             {
               "text": "tea oats",
@@ -393,16 +393,16 @@
           "hint": "Write the five elements down and update them one pass of the loop at a time.",
           "options": [
             {
-              "text": "Eli Eli Eli Eli Fay",
-              "correct": true
-            },
-            {
               "text": "Ben Cai Dev Eli Fay",
               "correct": false
             },
             {
               "text": "Ana Eli Eli Eli Fay",
               "correct": false
+            },
+            {
+              "text": "Eli Eli Eli Eli Fay",
+              "correct": true
             },
             {
               "text": "Ana Ana Ben Cai Fay",
@@ -441,16 +441,16 @@
           "hint": "Trace two passes of the loop and note which element each pass adds.",
           "options": [
             {
-              "text": "line 6 should be Total ← Total + Laps[Index]",
-              "correct": true
-            },
-            {
               "text": "line 6 should be Total ← Laps[Index]",
               "correct": false
             },
             {
               "text": "line 5 should be FOR Index ← 0 TO 5",
               "correct": false
+            },
+            {
+              "text": "line 6 should be Total ← Total + Laps[Index]",
+              "correct": true
             },
             {
               "text": "line 4 should come after line 5",
@@ -604,12 +604,12 @@
           "hint": "Take each value of `First` in turn and run the inner loop for it.",
           "options": [
             {
-              "text": "1 and 5 2 and 4",
-              "correct": true
-            },
-            {
               "text": "1 and 5 2 and 4 4 and 2 5 and 1",
               "correct": false
+            },
+            {
+              "text": "1 and 5 2 and 4",
+              "correct": true
             },
             {
               "text": "1 and 5",

@@ -56,16 +56,16 @@
       "hint": "SELECT picks the columns; WHERE picks the rows.",
       "options": [
         {
-          "text": "the titles of the books with more than 300 pages",
-          "correct": true
-        },
-        {
           "text": "every field of the books with more than 300 pages",
           "correct": false
         },
         {
           "text": "the number of books with more than 300 pages",
           "correct": false
+        },
+        {
+          "text": "the titles of the books with more than 300 pages",
+          "correct": true
         },
         {
           "text": "the title of every book, longest first",
@@ -85,12 +85,12 @@
       "hint": "The date and the name are in different tables. What links a row of one to a row of the other?",
       "options": [
         {
-          "text": "to pair each order row with the customer row whose key matches",
-          "correct": true
-        },
-        {
           "text": "to copy the customer names into the order table for good",
           "correct": false
+        },
+        {
+          "text": "to pair each order row with the customer row whose key matches",
+          "correct": true
         },
         {
           "text": "to sort the orders into customer name order",
@@ -238,10 +238,6 @@
           "hint": "Which visits last at least 60 minutes? Whose are they?",
           "options": [
             {
-              "text": "Tariq Cave 70, Tariq Tower 65",
-              "correct": true
-            },
-            {
               "text": "Tariq Tower 65, Tariq Cave 70",
               "correct": false
             },
@@ -252,6 +248,10 @@
             {
               "text": "Tariq Cave 70, Tariq Tower 65, Mei Cave 55",
               "correct": false
+            },
+            {
+              "text": "Tariq Cave 70, Tariq Tower 65",
+              "correct": true
             }
           ],
           "explain": "Only visits 2 and 6 reach 60 minutes, both Tariq's, and DESC puts the longer first. The reversed order ignores DESC, one row alone reads >= as >, and adding Mei ignores WHERE.",
@@ -411,12 +411,12 @@
           "hint": "How bad would it be to show a seat that was sold a minute ago?",
           "options": [
             {
-              "text": "a virtual view, so every request sees the seats sold so far",
-              "correct": true
-            },
-            {
               "text": "a materialized view refreshed each night, so pages load faster",
               "correct": false
+            },
+            {
+              "text": "a virtual view, so every request sees the seats sold so far",
+              "correct": true
             },
             {
               "text": "a materialized view refreshed weekly, to save storage",
@@ -524,12 +524,12 @@
           "hint": "`SELECT *` on a view means every column of the view, not of the base table.",
           "options": [
             {
-              "text": "Jonas Beginner, Rosa Beginner",
-              "correct": true
-            },
-            {
               "text": "4 Jonas 555-0165 Beginner, 1 Rosa 555-0142 Beginner",
               "correct": false
+            },
+            {
+              "text": "Jonas Beginner, Rosa Beginner",
+              "correct": true
             },
             {
               "text": "Jonas, Rosa",
@@ -554,12 +554,12 @@
           "hint": "What changed, and what did not have to change?",
           "options": [
             {
-              "text": "data independence",
-              "correct": true
-            },
-            {
               "text": "security",
               "correct": false
+            },
+            {
+              "text": "data independence",
+              "correct": true
             },
             {
               "text": "performance from a stored copy",
@@ -704,16 +704,16 @@
           "hint": "For each view, can the DBMS point to exactly one stored row behind every row of the view?",
           "options": [
             {
-              "text": "ClimberID, FirstName and Level from CLIMBER, where Level is Beginner",
-              "correct": true
-            },
-            {
               "text": "each Level with COUNT of its climbers, grouped by Level",
               "correct": false
             },
             {
               "text": "the DISTINCT walls that appear in VISIT",
               "correct": false
+            },
+            {
+              "text": "ClimberID, FirstName and Level from CLIMBER, where Level is Beginner",
+              "correct": true
             },
             {
               "text": "climbers' names joined to their visits' minutes",

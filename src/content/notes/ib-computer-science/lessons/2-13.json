@@ -69,16 +69,16 @@
       "hint": "A firewall compares each packet with a list.",
       "options": [
         {
-          "text": "its rules about addresses, ports and protocols",
-          "correct": true
-        },
-        {
           "text": "the strength of the user's password",
           "correct": false
         },
         {
           "text": "the speed of the network link",
           "correct": false
+        },
+        {
+          "text": "its rules about addresses, ports and protocols",
+          "correct": true
         }
       ],
       "explain": "A firewall checks each packet against rules on IP addresses, ports and protocols. Revise it in {{lesson:2.12}}.",
@@ -365,19 +365,19 @@
           "hint": "Find the domain: the part just before the first single slash, read from its right-hand end.",
           "options": [
             {
-              "text": "https://harbourbank.com/account",
-              "correct": true
-            },
-            {
               "text": "https://harbourbank.com.account-check.net/login",
               "correct": false
             },
             {
               "text": "https://harb0urbank.com/login",
               "correct": false
+            },
+            {
+              "text": "https://harbourbank.com/account",
+              "correct": true
             }
           ],
-          "explain": "Only the first is on harbourbank.com. The second's domain is account-check.net; the third swaps an o for a zero.",
+          "explain": "Only harbourbank.com/account is on harbourbank.com. The link ending account-check.net has that as its domain; the harb0urbank one swaps an o for a zero.",
           "verify": {
             "kind": "choice",
             "truth": "https://harbourbank.com/account"
@@ -461,12 +461,12 @@
           "hint": "Encryption doesn't stop data passing through the attacker. What does it stop?",
           "options": [
             {
-              "text": "capture the encrypted packets, but not read them",
-              "correct": true
-            },
-            {
               "text": "read the data, because it passes through their device",
               "correct": false
+            },
+            {
+              "text": "capture the encrypted packets, but not read them",
+              "correct": true
             },
             {
               "text": "change the data without either side noticing",
@@ -513,12 +513,12 @@
           "hint": "The function adds a quote before the input and a quote and semicolon after it.",
           "options": [
             {
-              "text": "SELECT name, grade FROM results WHERE student_id = 'X' OR 'a'='a';",
-              "correct": true
-            },
-            {
               "text": "SELECT name, grade FROM results WHERE student_id = 'X';",
               "correct": false
+            },
+            {
+              "text": "SELECT name, grade FROM results WHERE student_id = 'X' OR 'a'='a';",
+              "correct": true
             },
             {
               "text": "SELECT name, grade FROM results WHERE student_id = 'student_id';",
@@ -593,16 +593,16 @@
           "hint": "Where was the code saved, and where did it run?",
           "options": [
             {
-              "text": "stored cross-site scripting",
-              "correct": true
-            },
-            {
               "text": "SQL injection",
               "correct": false
             },
             {
               "text": "reflected cross-site scripting",
               "correct": false
+            },
+            {
+              "text": "stored cross-site scripting",
+              "correct": true
             }
           ],
           "explain": "The script was saved in the thread and ran in visitors' browsers: stored XSS. SQL injection runs commands on the database, and reflected XSS comes from a crafted link, not a saved post.",
@@ -793,16 +793,16 @@
           "hint": "Who is the attacker trying to fool, and into doing what?",
           "options": [
             {
-              "text": "phishing, which may install malware through the attachment",
-              "correct": true
-            },
-            {
               "text": "a DDoS attack on the practice's email server",
               "correct": false
             },
             {
               "text": "SQL injection into the practice's database",
               "correct": false
+            },
+            {
+              "text": "phishing, which may install malware through the attachment",
+              "correct": true
             }
           ],
           "explain": "Urgency and a fake invoice push a person to open an attachment: phishing, possibly carrying malware. One email doesn't flood a server, and no SQL reaches a database.",

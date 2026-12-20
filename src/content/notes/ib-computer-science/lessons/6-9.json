@@ -65,12 +65,12 @@
       "hint": "Can the array get bigger once it exists?",
       "options": [
         {
-          "text": "a static data structure",
-          "correct": true
-        },
-        {
           "text": "a dynamic data structure",
           "correct": false
+        },
+        {
+          "text": "a static data structure",
+          "correct": true
         }
       ],
       "explain": "Its size is fixed when it is created, so it is static, even though the values in it can change. Revise it in {{lesson:6.5}}.",
@@ -190,12 +190,12 @@
           "hint": "Which end does each structure remove from?",
           "options": [
             {
-              "text": "the queue gives 6, the stack gives 8",
-              "correct": true
-            },
-            {
               "text": "the queue gives 8, the stack gives 6",
               "correct": false
+            },
+            {
+              "text": "the queue gives 6, the stack gives 8",
+              "correct": true
             },
             {
               "text": "both give 6",
@@ -531,10 +531,6 @@
           "hint": "Which operation makes other items move?",
           "options": [
             {
-              "text": "enqueue, as every item shifts one place to make room",
-              "correct": true
-            },
-            {
               "text": "dequeue, as every item shifts one place to close the gap",
               "correct": false
             },
@@ -545,6 +541,10 @@
             {
               "text": "neither, as the list does the moving",
               "correct": false
+            },
+            {
+              "text": "enqueue, as every item shifts one place to make room",
+              "correct": true
             }
           ],
           "explain": "Inserting at index 0 pushes every item one place along, so enqueue is O(n); removing the last item moves nothing, so dequeue is O(1). A list doesn't visit every item on every operation, and moving items still takes time.",
@@ -576,10 +576,6 @@
           "hint": "What does enqueue do when `count` equals the capacity?",
           "options": [
             {
-              "text": "Jon",
-              "correct": true
-            },
-            {
               "text": "Ida",
               "correct": false
             },
@@ -590,6 +586,10 @@
             {
               "text": "Max",
               "correct": false
+            },
+            {
+              "text": "Jon",
+              "correct": true
             }
           ],
           "explain": "After `Kim` the queue is full, so enqueuing `Leo` returns false and `Leo` is never stored. The dequeue removes `Ida`; `Max` joins at the rear, so the front is `Jon`.",
@@ -713,12 +713,12 @@
           "hint": "Pops come off newest first, and the queue keeps that order. Which item is pushed last?",
           "options": [
             {
-              "text": "A",
-              "correct": true
-            },
-            {
               "text": "C",
               "correct": false
+            },
+            {
+              "text": "A",
+              "correct": true
             },
             {
               "text": "B",
@@ -743,12 +743,12 @@
           "hint": "Which task handles items oldest first?",
           "options": [
             {
-              "text": "sending messages in the order they were written",
-              "correct": true
-            },
-            {
               "text": "undoing the latest edits in a drawing app",
               "correct": false
+            },
+            {
+              "text": "sending messages in the order they were written",
+              "correct": true
             },
             {
               "text": "going back to the previous web page",
@@ -772,12 +772,12 @@
           "hint": "Is arrival order the order patients should be seen in?",
           "options": [
             {
-              "text": "a patient who arrives later may need treatment first",
-              "correct": true
-            },
-            {
               "text": "a queue can only hold a fixed number of patients",
               "correct": false
+            },
+            {
+              "text": "a patient who arrives later may need treatment first",
+              "correct": true
             },
             {
               "text": "a queue is a static data structure",

@@ -72,16 +72,16 @@
       "hint": "Find $\\left\\lvert\\begin{pmatrix}8\\\\15\\end{pmatrix}\\right\\rvert$, then scale the direction so that its length is $34$.",
       "options": [
         {
-          "text": "$\\begin{pmatrix}16\\\\30\\end{pmatrix}$",
-          "correct": true
-        },
-        {
           "text": "$\\begin{pmatrix}8\\\\15\\end{pmatrix}$",
           "correct": false
         },
         {
           "text": "$\\begin{pmatrix}272\\\\510\\end{pmatrix}$",
           "correct": false
+        },
+        {
+          "text": "$\\begin{pmatrix}16\\\\30\\end{pmatrix}$",
+          "correct": true
         }
       ],
       "explain": "$\\left\\lvert\\begin{pmatrix}8\\\\15\\end{pmatrix}\\right\\rvert = \\sqrt{64 + 225} = 17$, so multiply the direction by $\\frac{34}{17} = 2$. $\\begin{pmatrix}8\\\\15\\end{pmatrix}$ has speed $17$, and $\\begin{pmatrix}272\\\\510\\end{pmatrix}$ multiplies by $34$ without first dividing by $17$. Revise it in {{lesson:3.10}}.",
@@ -113,16 +113,16 @@
       "hint": "Integrate, add a constant $c$, then use $y = 3$ when $t = 0$ to find $c$.",
       "options": [
         {
-          "text": "$y = 3t^{2} - 4t + 3$",
-          "correct": true
-        },
-        {
           "text": "$y = 3t^{2} - 4t$",
           "correct": false
         },
         {
           "text": "$y = 6t^{2} - 4t + 3$",
           "correct": false
+        },
+        {
+          "text": "$y = 3t^{2} - 4t + 3$",
+          "correct": true
         },
         {
           "text": "$y = 6$",
@@ -224,12 +224,12 @@
               "correct": false
             },
             {
-              "text": "$\\approx 316.4^{\\circ}$",
-              "correct": true
-            },
-            {
               "text": "$\\approx 313.6^{\\circ}$",
               "correct": false
+            },
+            {
+              "text": "$\\approx 316.4^{\\circ}$",
+              "correct": true
             },
             {
               "text": "$\\approx 136.4^{\\circ}$",
@@ -321,12 +321,12 @@
               "correct": false
             },
             {
-              "text": "$\\begin{pmatrix}8\\\\-6\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\begin{pmatrix}14\\\\-8\\end{pmatrix}$",
               "correct": false
+            },
+            {
+              "text": "$\\begin{pmatrix}8\\\\-6\\end{pmatrix}$",
+              "correct": true
             }
           ],
           "explain": "At $t = 1$, $\\boldsymbol{r}_{\\mathrm{A}} = \\begin{pmatrix}4\\\\4\\end{pmatrix}$ and $\\boldsymbol{r}_{\\mathrm{B}} = \\begin{pmatrix}12\\\\-2\\end{pmatrix}$, so $\\overrightarrow{\\mathrm{AB}} = \\begin{pmatrix}12 - 4\\\\-2 - 4\\end{pmatrix} = \\begin{pmatrix}8\\\\-6\\end{pmatrix}$: B is 8 km east and 6 km south of A, 10 km away. $\\begin{pmatrix}-8\\\\6\\end{pmatrix}$ is A relative to B, and $\\begin{pmatrix}14\\\\-8\\end{pmatrix}$ is the relative position at 10:00.",
@@ -506,19 +506,19 @@
               "correct": false
             },
             {
-              "text": "$\\begin{pmatrix}2t + 1\\\\4 - 3t^{2}\\end{pmatrix}$",
-              "correct": false
-            },
-            {
               "text": "$\\begin{pmatrix}2t\\\\4 - 3t^{2}\\end{pmatrix}$",
               "correct": true
+            },
+            {
+              "text": "$\\begin{pmatrix}2t + 1\\\\4 - 3t^{2}\\end{pmatrix}$",
+              "correct": false
             },
             {
               "text": "$\\begin{pmatrix}2t\\\\4t - 3t^{2}\\end{pmatrix}$",
               "correct": false
             }
           ],
-          "explain": "$\\frac{\\mathrm{d}}{\\mathrm{d}t}(t^{2} + 1) = 2t$ and $\\frac{\\mathrm{d}}{\\mathrm{d}t}(4t - t^{3}) = 4 - 3t^{2}$. The first option integrates instead, and the others keep the $+1$ or leave $4t$ undifferentiated.",
+          "explain": "$\\frac{\\mathrm{d}}{\\mathrm{d}t}(t^{2} + 1) = 2t$ and $\\frac{\\mathrm{d}}{\\mathrm{d}t}(4t - t^{3}) = 4 - 3t^{2}$. The answer with $\\frac{t^{3}}{3}$ integrates instead, and the others keep the $+1$ or leave $4t$ undifferentiated.",
           "verify": {
             "kind": "vector",
             "truth": "[diff(t**2 + 1, t), diff(4*t - t**3, t)]"
@@ -685,12 +685,12 @@
           "hint": "Compare with $R\\cos(\\omega t)$ and $R\\sin(\\omega t)$. The speed is $R\\omega$.",
           "options": [
             {
-              "text": "$6\\text{ m s}^{-1}$",
-              "correct": false
-            },
-            {
               "text": "$3\\text{ m s}^{-1}$",
               "correct": true
+            },
+            {
+              "text": "$6\\text{ m s}^{-1}$",
+              "correct": false
             },
             {
               "text": "$12\\text{ m s}^{-1}$",
@@ -714,10 +714,6 @@
           "hint": "The second capsule is where the first one was 4 minutes earlier.",
           "options": [
             {
-              "text": "$\\boldsymbol{r} = \\begin{pmatrix}30\\sin\\left(\\frac{\\pi(t - 4)}{10}\\right)\\\\32 - 30\\cos\\left(\\frac{\\pi(t - 4)}{10}\\right)\\end{pmatrix}$",
-              "correct": true
-            },
-            {
               "text": "$\\boldsymbol{r} = \\begin{pmatrix}30\\sin\\left(\\frac{\\pi(t + 4)}{10}\\right)\\\\32 - 30\\cos\\left(\\frac{\\pi(t + 4)}{10}\\right)\\end{pmatrix}$",
               "correct": false
             },
@@ -726,11 +722,15 @@
               "correct": false
             },
             {
+              "text": "$\\boldsymbol{r} = \\begin{pmatrix}30\\sin\\left(\\frac{\\pi(t - 4)}{10}\\right)\\\\32 - 30\\cos\\left(\\frac{\\pi(t - 4)}{10}\\right)\\end{pmatrix}$",
+              "correct": true
+            },
+            {
               "text": "$\\boldsymbol{r} = \\begin{pmatrix}30\\sin\\left(\\frac{\\pi t}{10}\\right) - 4\\\\28 - 30\\cos\\left(\\frac{\\pi t}{10}\\right)\\end{pmatrix}$",
               "correct": false
             }
           ],
-          "explain": "Replace $t$ by $t - 4$, so the second capsule is at the bottom when $t = 4$. $t + 4$ puts it ahead, $\\frac{\\pi t}{10} - 4$ shifts the angle by 4 radians, and the last option moves it 4 m.",
+          "explain": "Replace $t$ by $t - 4$, so the second capsule is at the bottom when $t = 4$. $t + 4$ puts it ahead, $\\frac{\\pi t}{10} - 4$ shifts the angle by 4 radians, and subtracting 4 from the horizontal part moves it 4 m.",
           "verify": {
             "kind": "vector",
             "truth": "[30*sin(pi*(t - 4)/10), 32 - 30*cos(pi*(t - 4)/10)]"

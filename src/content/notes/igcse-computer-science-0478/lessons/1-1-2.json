@@ -195,12 +195,12 @@
           "hint": "Write each hex digit as a four-bit nibble using the place values 8, 4, 2, 1.",
           "options": [
             {
-              "text": "$0100\\,1110\\,1001_2$",
-              "correct": true
-            },
-            {
               "text": "$0100\\,1111\\,1001_2$",
               "correct": false
+            },
+            {
+              "text": "$0100\\,1110\\,1001_2$",
+              "correct": true
             },
             {
               "text": "$0100\\,0001\\,0100\\,1001_2$",
@@ -226,10 +226,6 @@
           "hint": "Decide which end to start grouping from, and where any padding zeros go.",
           "options": [
             {
-              "text": "$35E_{16}$",
-              "correct": true
-            },
-            {
               "text": "$D72_{16}$",
               "correct": false
             },
@@ -240,6 +236,10 @@
             {
               "text": "$3514_{16}$",
               "correct": false
+            },
+            {
+              "text": "$35E_{16}$",
+              "correct": true
             }
           ],
           "explain": "From the right the groups are 1110, 0101 and 11, padded to 0011: E, 5 and 3, so 35E. Grouping from the left gives 1101, 0111 and 10, so D72. Padding the short group on its right makes it 1100, so C5E. Writing 14 for E gives 3514.",
@@ -338,12 +338,12 @@
           "hint": "Divide by 16 repeatedly and keep every remainder.",
           "options": [
             {
-              "text": "$2BC_{16}$",
-              "correct": true
-            },
-            {
               "text": "$CB2_{16}$",
               "correct": false
+            },
+            {
+              "text": "$2BC_{16}$",
+              "correct": true
             },
             {
               "text": "$2CD_{16}$",

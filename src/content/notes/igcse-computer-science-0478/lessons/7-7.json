@@ -210,16 +210,16 @@
           "hint": "Test Q against each rule in turn: how many characters, what kind of character, and where it comes in order.",
           "options": [
             {
-              "text": "a range check, because Q is after M in the alphabet",
-              "correct": true
-            },
-            {
               "text": "a format check, because Q does not fit the row pattern",
               "correct": false
             },
             {
               "text": "a presence check, because the cinema has no row Q",
               "correct": false
+            },
+            {
+              "text": "a range check, because Q is after M in the alphabet",
+              "correct": true
             },
             {
               "text": "a type check, because a row must be stored as a number",
@@ -297,10 +297,6 @@
           "hint": "Test 2.5 against each line that checks `Eggs`, and find the one that lets it through.",
           "options": [
             {
-              "text": "line 9 should be UNTIL Eggs >= 1 AND Eggs <= 12 AND ROUND(Eggs, 0) = Eggs",
-              "correct": true
-            },
-            {
               "text": "line 5 should be IF Eggs < 1 AND Eggs > 12 AND ROUND(Eggs, 0) <> Eggs",
               "correct": false
             },
@@ -309,11 +305,15 @@
               "correct": false
             },
             {
+              "text": "line 9 should be UNTIL Eggs >= 1 AND Eggs <= 12 AND ROUND(Eggs, 0) = Eggs",
+              "correct": true
+            },
+            {
               "text": "line 9 should be UNTIL Eggs < 1 OR Eggs > 12 OR ROUND(Eggs, 0) <> Eggs",
               "correct": false
             }
           ],
-          "explain": "Line 5 spots 2.5, so Invalid appears, but line 9 ends the loop because 2.5 is from 1 to 12. Adding the whole-number test to UNTIL fixes it. With AND, line 5 could never be TRUE. An INTEGER can't hold 2.5 to test it, and the last option ends the loop only on invalid data.",
+          "explain": "Line 5 spots 2.5, so Invalid appears, but line 9 ends the loop because 2.5 is from 1 to 12. Adding the whole-number test to UNTIL fixes it. With AND, line 5 could never be TRUE. An INTEGER can't hold 2.5 to test it, and the `UNTIL Eggs < 1 OR ...` option ends the loop only on invalid data.",
           "verify": {
             "kind": "choice",
             "truth": "line 9 should be UNTIL Eggs >= 1 AND Eggs <= 12 AND ROUND(Eggs, 0) = Eggs"
@@ -418,16 +418,16 @@
           "hint": "Count every character of each message, spaces and punctuation included.",
           "options": [
             {
-              "text": "Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters) Accepted: Happy birthday Tomas",
-              "correct": true
-            },
-            {
               "text": "Cake message (1 to 20 characters) Accepted: Happy birthday, Tomas",
               "correct": false
             },
             {
               "text": "Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters)",
               "correct": false
+            },
+            {
+              "text": "Cake message (1 to 20 characters) Error: too long Cake message (1 to 20 characters) Accepted: Happy birthday Tomas",
+              "correct": true
             },
             {
               "text": "Cake message (1 to 20 characters) Error: no message entered Cake message (1 to 20 characters) Accepted: Happy birthday Tomas",
@@ -478,10 +478,6 @@
           "hint": "Run each list through the algorithm, testing the length first and then each character in order.",
           "options": [
             {
-              "text": "P3Q then D41 then M08X",
-              "correct": true
-            },
-            {
               "text": "a12 then F3G then 55K",
               "correct": false
             },
@@ -490,11 +486,15 @@
               "correct": false
             },
             {
+              "text": "P3Q then D41 then M08X",
+              "correct": true
+            },
+            {
               "text": "K05 then Z90 then 3G7",
               "correct": false
             }
           ],
-          "explain": "Only D41 passes in the first list: P3Q ends in a letter and M08X has 4 characters. Accepting lower-case a12 gives 1 for the second list, but it outputs 0. Skipping the length test counts J204. K05 and Z90 both pass, so that list outputs 2; rejecting Z means reading `<= 'Z'` as less than.",
+          "explain": "In the P3Q list only D41 passes: P3Q ends in a letter and M08X has 4 characters. Accepting lower-case a12 gives 1 for the a12 list, but it outputs 0. Skipping the length test counts J204. K05 and Z90 both pass, so that list outputs 2; rejecting Z means reading `<= 'Z'` as less than.",
           "verify": {
             "kind": "choice",
             "truth": "P3Q then D41 then M08X"
@@ -666,12 +666,12 @@
           "hint": "Pair the inputs up two at a time, and compare each pair character by character.",
           "options": [
             {
-              "text": "Email: Email again: Entries do not match Email: Email again: Email saved",
-              "correct": true
-            },
-            {
               "text": "Email: Email again: Email saved",
               "correct": false
+            },
+            {
+              "text": "Email: Email again: Entries do not match Email: Email again: Email saved",
+              "correct": true
             },
             {
               "text": "Email: Email again: Entries do not match Email again: Email saved",
@@ -706,10 +706,6 @@
           "hint": "Work through the loop one pass at a time, testing the UNTIL condition after each reply.",
           "options": [
             {
-              "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team name: You typed Quiz Rascals. Correct? (Y/N) Team registered",
-              "correct": true
-            },
-            {
               "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team registered",
               "correct": false
             },
@@ -720,6 +716,10 @@
             {
               "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team name: You typed Quiz Rascals. Correct? (Y/N) Team name:",
               "correct": false
+            },
+            {
+              "text": "Team name: You typed Quiz Rascal. Correct? (Y/N) Team name: You typed Quiz Rascals. Correct? (Y/N) Team registered",
+              "correct": true
             }
           ],
           "explain": "After N the condition `Reply = 'Y'` is FALSE, so the loop runs again with a new prompt. After Y it is TRUE, so the loop ends and Team registered is output. Reading UNTIL as \"while\" stops after N, or keeps asking after Y.",

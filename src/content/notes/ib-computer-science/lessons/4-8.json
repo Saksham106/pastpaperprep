@@ -63,16 +63,16 @@
       "hint": "Is there a known correct output for each record?",
       "options": [
         {
-          "text": "unsupervised learning",
-          "correct": true
-        },
-        {
           "text": "supervised learning",
           "correct": false
         },
         {
           "text": "reinforcement learning",
           "correct": false
+        },
+        {
+          "text": "unsupervised learning",
+          "correct": true
         },
         {
           "text": "transfer learning",
@@ -92,16 +92,16 @@
       "hint": "They are the measurable properties the model works from.",
       "options": [
         {
-          "text": "features, the input variables",
-          "correct": true
-        },
-        {
           "text": "labels, the outputs to predict",
           "correct": false
         },
         {
           "text": "hyperparameters, set before training",
           "correct": false
+        },
+        {
+          "text": "features, the input variables",
+          "correct": true
         },
         {
           "text": "outliers, to be removed",
@@ -121,12 +121,12 @@
       "hint": "Is it looking for groups of customers, or for items that occur together?",
       "options": [
         {
-          "text": "association rule discovery",
-          "correct": true
-        },
-        {
           "text": "classification",
           "correct": false
+        },
+        {
+          "text": "association rule discovery",
+          "correct": true
         },
         {
           "text": "regression",
@@ -234,10 +234,6 @@
           "hint": "Are the groups already known and labelled?",
           "options": [
             {
-              "text": "classification, because each record already has a label",
-              "correct": true
-            },
-            {
               "text": "clustering, because the applicants form natural groups",
               "correct": false
             },
@@ -248,6 +244,10 @@
             {
               "text": "association rules, because loans and defaults occur together",
               "correct": false
+            },
+            {
+              "text": "classification, because each record already has a label",
+              "correct": true
             }
           ],
           "explain": "The outcome is a known label, so a model learns from the labelled records: classification. Clustering suits data with no labels, whatever its size, and association rules find items that occur together in one transaction.",
@@ -391,16 +391,16 @@
           "hint": "Work out both distances from (5, 6), or compare the squared distances.",
           "options": [
             {
-              "text": "cluster 1, because H is about 4.47 from its centroid",
-              "correct": true
-            },
-            {
               "text": "cluster 2, because H is about 5.10 from its centroid",
               "correct": false
             },
             {
               "text": "cluster 2, because H buys more items than cluster 1's mean",
               "correct": false
+            },
+            {
+              "text": "cluster 1, because H is about 4.47 from its centroid",
+              "correct": true
             },
             {
               "text": "neither, because H was not in the original data",

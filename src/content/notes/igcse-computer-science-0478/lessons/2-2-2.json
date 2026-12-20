@@ -85,16 +85,16 @@
       "hint": "Count the 1s, then compare with the agreed parity.",
       "options": [
         {
-          "text": "error detected, because it has five 1s",
-          "correct": true
-        },
-        {
           "text": "no error detected, because it has four 1s",
           "correct": false
         },
         {
           "text": "no error detected, because it has five 1s",
           "correct": false
+        },
+        {
+          "text": "error detected, because it has five 1s",
+          "correct": true
         },
         {
           "text": "error detected, because it has four 1s",
@@ -197,12 +197,12 @@
           "hint": "Ask when each error happens: while the number is entered, or while it is sent.",
           "options": [
             {
-              "text": "a teacher types two neighbouring digits of an ID the wrong way round",
-              "correct": true
-            },
-            {
               "text": "interference flips one bit as an ID is sent to the school's server",
               "correct": false
+            },
+            {
+              "text": "a teacher types two neighbouring digits of an ID the wrong way round",
+              "correct": true
             },
             {
               "text": "a packet holding an ID never reaches the school's server",
@@ -300,10 +300,6 @@
           "hint": "Recalculate the check digit from the first 12 digits typed, then compare it with the last digit.",
           "options": [
             {
-              "text": "it calculates 6, which does not match the typed 8, so the ISBN is rejected",
-              "correct": true
-            },
-            {
               "text": "it calculates 8, which matches the typed 8, so the ISBN is accepted",
               "correct": false
             },
@@ -314,6 +310,10 @@
             {
               "text": "it calculates 6, which does not match, so it corrects the last digit to 6",
               "correct": false
+            },
+            {
+              "text": "it calculates 6, which does not match the typed 8, so the ISBN is rejected",
+              "correct": true
             }
           ],
           "explain": "The products add up to 114, remainder 4, and $10 - 4 = 6$. That isn't the typed 8, so the number is rejected. Taking the remainder 4 as the check digit is one slip; adding the digits without weights gives 62 and a false match of 8. A check digit can't show which digit is wrong, so it never corrects the number.",
@@ -472,16 +472,16 @@
           "hint": "Think about what the sender can see, and what it is waiting for.",
           "options": [
             {
-              "text": "it resends the packet when the timeout runs out",
-              "correct": true
-            },
-            {
               "text": "it sends the next packet, because the packet arrived safely",
               "correct": false
             },
             {
               "text": "it keeps waiting until a negative acknowledgement arrives",
               "correct": false
+            },
+            {
+              "text": "it resends the packet when the timeout runs out",
+              "correct": true
             },
             {
               "text": "it compares the packet with a copy the receiver sends back",
@@ -501,16 +501,16 @@
           "hint": "Think about what the drone receives, and what that means in this method.",
           "options": [
             {
-              "text": "it sends the next packet without resending the damaged one",
-              "correct": true
-            },
-            {
               "text": "it resends the packet, because no acknowledgement arrived",
               "correct": false
             },
             {
               "text": "it keeps waiting until a positive acknowledgement arrives",
               "correct": false
+            },
+            {
+              "text": "it sends the next packet without resending the damaged one",
+              "correct": true
             },
             {
               "text": "it sends a negative acknowledgement to the phone",

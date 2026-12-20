@@ -87,12 +87,12 @@
       "hint": "Which value can never repeat or be empty?",
       "options": [
         {
-          "text": "FrameNumber",
-          "correct": true
-        },
-        {
           "text": "OwnerName",
           "correct": false
+        },
+        {
+          "text": "FrameNumber",
+          "correct": true
         },
         {
           "text": "Model",
@@ -380,16 +380,16 @@
           "hint": "Keep one copy of each different value, then sort them A to Z.",
           "options": [
             {
-              "text": "Easy, Hard, Moderate",
-              "correct": true
-            },
-            {
               "text": "Easy, Hard, Easy, Easy, Moderate, Hard, Moderate, Hard",
               "correct": false
             },
             {
               "text": "Easy",
               "correct": false
+            },
+            {
+              "text": "Easy, Hard, Moderate",
+              "correct": true
             }
           ],
           "explain": "The three different values are Easy, Hard and Moderate, here in A to Z order. The long option ignores DISTINCT. DISTINCT keeps one row per different value, not one row in total.",
@@ -542,19 +542,19 @@
           "hint": "AND goes first. What does Region = 'North' let through on its own?",
           "options": [
             {
-              "text": "Fern Gully Loop, Eagle Ridge, Cedar Ridge, Summit Steps",
-              "correct": true
-            },
-            {
               "text": "Eagle Ridge, Cedar Ridge, Summit Steps",
               "correct": false
             },
             {
               "text": "Cedar Ridge",
               "correct": false
+            },
+            {
+              "text": "Fern Gully Loop, Eagle Ridge, Cedar Ridge, Summit Steps",
+              "correct": true
             }
           ],
-          "explain": "It means North OR (East AND Climb > 500), so every North trail passes, even Fern Gully Loop at 120 m. The second option needs brackets round the OR. The third forgets that North passes on its own.",
+          "explain": "It means North OR (East AND Climb > 500), so every North trail passes, even Fern Gully Loop at 120 m. The answer without Fern Gully Loop needs brackets round the OR. The Cedar Ridge only answer forgets that North passes on its own.",
           "verify": {
             "kind": "output",
             "truth": "code-precedence",
@@ -717,12 +717,12 @@
           "hint": "First drop the names ending in Loop. Is a climb of exactly 80 or 505 inside the range?",
           "options": [
             {
-              "text": "Eagle Ridge, Lakeside Path, Cedar Ridge",
-              "correct": true
-            },
-            {
               "text": "Eagle Ridge, Lakeside Path, Old Mill Walk, Cedar Ridge, Summit Steps",
               "correct": false
+            },
+            {
+              "text": "Eagle Ridge, Lakeside Path, Cedar Ridge",
+              "correct": true
             },
             {
               "text": "Old Mill Walk, Ridgeback Trail, Summit Steps",
@@ -733,7 +733,7 @@
               "correct": false
             }
           ],
-          "explain": "The names not ending in Loop climb 640, 45, 80, 410, 720 and 505 m; only 640, 45 and 720 lie outside 80 to 505. The second option reads BETWEEN as leaving out its ends, so 80 and 505 count as outside. The third drops the NOT before BETWEEN, and the fourth drops the NOT before LIKE.",
+          "explain": "The names not ending in Loop climb 640, 45, 80, 410, 720 and 505 m; only 640, 45 and 720 lie outside 80 to 505. The five-name answer reads BETWEEN as leaving out its ends, so 80 and 505 count as outside. The Old Mill Walk, Ridgeback Trail answer drops the NOT before BETWEEN, and the Heron Marsh Loop answer drops the NOT before LIKE.",
           "verify": {
             "kind": "output",
             "truth": "code-not-like-between",
@@ -829,19 +829,19 @@
           "hint": "Apply WHERE, then sort what is left.",
           "options": [
             {
-              "text": "T07 Heron Marsh Loop 7.6, T03 Lakeside Path 6.5, T01 Fern Gully Loop 4.2",
-              "correct": true
-            },
-            {
               "text": "T01 Fern Gully Loop 4.2, T03 Lakeside Path 6.5, T07 Heron Marsh Loop 7.6",
               "correct": false
             },
             {
               "text": "T07 Heron Marsh Loop 7.6, T03 Lakeside Path 6.5, T01 Fern Gully Loop 4.2, T04 Old Mill Walk 3.1",
               "correct": false
+            },
+            {
+              "text": "T07 Heron Marsh Loop 7.6, T03 Lakeside Path 6.5, T01 Fern Gully Loop 4.2",
+              "correct": true
             }
           ],
-          "explain": "T01, T03 and T07 pass, and DESC puts 7.6 first. The second option is ascending. The third has no brackets: AND joins only Moderate to the length, so Old Mill Walk (Easy, 3.1 km) passes.",
+          "explain": "T01, T03 and T07 pass, and DESC puts 7.6 first. The list starting with T01 is ascending. The list that adds T04 Old Mill Walk has no brackets: AND joins only Moderate to the length, so Old Mill Walk (Easy, 3.1 km) passes.",
           "verify": {
             "kind": "output",
             "truth": "code-family",
@@ -861,19 +861,19 @@
           "hint": "Which way does ORDER BY sort when no direction is written?",
           "options": [
             {
-              "text": "T03, T07, T05",
-              "correct": true
-            },
-            {
               "text": "T05, T07, T03",
               "correct": false
             },
             {
               "text": "T03, T05, T07",
               "correct": false
+            },
+            {
+              "text": "T03, T07, T05",
+              "correct": true
             }
           ],
-          "explain": "The South trails are 6.5 km (T03), 9.4 km (T05) and 7.6 km (T07); ascending is the default. The second option is descending, and the third is table order.",
+          "explain": "The South trails are 6.5 km (T03), 9.4 km (T05) and 7.6 km (T07); ascending is the default. T05, T07, T03 is descending, and T03, T05, T07 is table order.",
           "verify": {
             "kind": "output",
             "truth": "code-order-default",

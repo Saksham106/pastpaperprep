@@ -191,12 +191,12 @@
           "hint": "Test each option with cars that stayed 1, 2, 3, 4 and 5 hours.",
           "options": [
             {
-              "text": "Hours >= 2 AND Hours <= 4",
-              "correct": true
-            },
-            {
               "text": "Hours > 2 AND Hours < 4",
               "correct": false
+            },
+            {
+              "text": "Hours >= 2 AND Hours <= 4",
+              "correct": true
             },
             {
               "text": "Hours >= 2 OR Hours <= 4",
@@ -207,7 +207,7 @@
               "correct": false
             }
           ],
-          "explain": "Inclusive means 2, 3 and 4 all count, so both ends need the equals sign. With > and <, only 3 counts and cars of exactly 2 or 4 hours are missed. With OR, every car counts, because any number is at least 2 or at most 4. The last condition is never TRUE.",
+          "explain": "Inclusive means 2, 3 and 4 all count, so both ends need the equals sign. With > and <, only 3 counts and cars of exactly 2 or 4 hours are missed. With OR, every car counts, because any number is at least 2 or at most 4. The `Hours <= 2 AND Hours >= 4` condition is never TRUE.",
           "verify": {
             "kind": "choice",
             "truth": "Hours >= 2 AND Hours <= 4"
@@ -272,19 +272,19 @@
           "hint": "For each option, find the smallest and the largest of all the times the algorithm reads.",
           "options": [
             {
-              "text": "310, 240, 275, 390 and 262",
-              "correct": true
-            },
-            {
               "text": "235, 240, 300, 390 and 280",
               "correct": false
+            },
+            {
+              "text": "310, 240, 275, 390 and 262",
+              "correct": true
             },
             {
               "text": "250, 390, 240, 300 and 405",
               "correct": false
             }
           ],
-          "explain": "In 310, 240, 275, 390 and 262 the smallest is 240 and the largest is 390. The first input counts too: in the second option 235 sets `Fastest` before the loop, so 235 is output. The last input is read on the pass where `Attempt` is 5: in the third option 405 becomes `Slowest`.",
+          "explain": "In 310, 240, 275, 390 and 262 the smallest is 240 and the largest is 390. The first input counts too: in the option starting 235, 235 sets `Fastest` before the loop, so 235 is output. The last input is read on the pass where `Attempt` is 5: in the option ending 405, 405 becomes `Slowest`.",
           "verify": {
             "kind": "choice",
             "truth": "310, 240, 275, 390 and 262"
@@ -308,16 +308,16 @@
           "hint": "Work out what each variable holds after the first pass, then test each option with the same times.",
           "options": [
             {
-              "text": "line 5 should be Fastest ← 2000",
-              "correct": true
-            },
-            {
               "text": "line 5 should be Fastest ← 100",
               "correct": false
             },
             {
               "text": "line 6 should be Slowest ← 2000",
               "correct": false
+            },
+            {
+              "text": "line 5 should be Fastest ← 2000",
+              "correct": true
             },
             {
               "text": "line 9 should be IF Time > Fastest",
@@ -472,16 +472,16 @@
           "hint": "Work through the loop one input at a time, and check each value against the IF before it is processed.",
           "options": [
             {
-              "text": "Enter each serve speed in km/h, then -1 to finish Serves: 3 Average speed: 165.0 km/h Fastest serve: 171 km/h",
-              "correct": true
-            },
-            {
               "text": "Enter each serve speed in km/h, then -1 to finish Serves: 4 Average speed: 123.5 km/h Fastest serve: 171 km/h",
               "correct": false
             },
             {
               "text": "Enter each serve speed in km/h, then -1 to finish Serves: 4 Average speed: 171.3 km/h Fastest serve: 190 km/h",
               "correct": false
+            },
+            {
+              "text": "Enter each serve speed in km/h, then -1 to finish Serves: 3 Average speed: 165.0 km/h Fastest serve: 171 km/h",
+              "correct": true
             }
           ],
           "explain": "158, 171 and 166 are processed: 3 serves, a total of 495, and $495 \\div 3 = 165.0$. The −1 is skipped by the IF and ends the loop, so 190 is never read. Counting and adding the −1 gives 4 serves and $494 \\div 4 = 123.5$. Carrying on past it gives $685 \\div 4 = 171.25$, shown as 171.3, with a fastest of 190.",
@@ -509,12 +509,12 @@
           "hint": "Trace the first two passes and write down what `Total` holds at the end of each.",
           "options": [
             {
-              "text": "line 5 should be moved to before line 4",
-              "correct": true
-            },
-            {
               "text": "line 7 should be Total ← Total + 1",
               "correct": false
+            },
+            {
+              "text": "line 5 should be moved to before line 4",
+              "correct": true
             },
             {
               "text": "line 9 should be moved to before line 8",

@@ -66,10 +66,6 @@
       "hint": "Does the harmful code run on the server's database or in visitors' browsers?",
       "options": [
         {
-          "text": "cross-site scripting",
-          "correct": true
-        },
-        {
           "text": "SQL injection",
           "correct": false
         },
@@ -80,6 +76,10 @@
         {
           "text": "a denial of service attack",
           "correct": false
+        },
+        {
+          "text": "cross-site scripting",
+          "correct": true
         }
       ],
       "explain": "A script injected into a page and run in other users' browsers is cross-site scripting; SQL injection targets the database. Revise it in {{lesson:2.13}}.",
@@ -208,10 +208,6 @@
           "hint": "Sort each piece of proof into know, have or are.",
           "options": [
             {
-              "text": "a password, then a code from an app on the user's phone",
-              "correct": true
-            },
-            {
               "text": "a password, then the answer to a security question",
               "correct": false
             },
@@ -222,6 +218,10 @@
             {
               "text": "a password typed twice to confirm it",
               "correct": false
+            },
+            {
+              "text": "a password, then a code from an app on the user's phone",
+              "correct": true
             }
           ],
           "explain": "Password plus phone is know plus have. A security question is also something you know, and a complex or repeated password is still one factor.",
@@ -237,16 +237,16 @@
           "hint": "Should the list name the devices allowed, or the ones refused?",
           "options": [
             {
-              "text": "a whitelist of the tablets' MAC addresses",
-              "correct": true
-            },
-            {
               "text": "a blacklist of the tablets' MAC addresses",
               "correct": false
             },
             {
               "text": "a blacklist of the MAC addresses of visitors' phones",
               "correct": false
+            },
+            {
+              "text": "a whitelist of the tablets' MAC addresses",
+              "correct": true
             },
             {
               "text": "a whitelist of the tablets' IP addresses",
@@ -338,16 +338,16 @@
           "hint": "Who enforces a CSP, and is the attacker's server on the list?",
           "options": [
             {
-              "text": "the browser refuses to load the attacker's script",
-              "correct": true
-            },
-            {
               "text": "the server deletes the comment before saving it",
               "correct": false
             },
             {
               "text": "the script runs, because it is on the site's own page",
               "correct": false
+            },
+            {
+              "text": "the browser refuses to load the attacker's script",
+              "correct": true
             },
             {
               "text": "the browser refuses to show the whole page",
@@ -367,12 +367,12 @@
           "hint": "Must an attacker use the shop's page to send data?",
           "options": [
             {
-              "text": "an attacker can send data straight to the server, skipping the browser's checks",
-              "correct": true
-            },
-            {
               "text": "JavaScript cannot check text fields",
               "correct": false
+            },
+            {
+              "text": "an attacker can send data straight to the server, skipping the browser's checks",
+              "correct": true
             },
             {
               "text": "checks in the browser encrypt the data, so the server can't read it",
@@ -835,12 +835,12 @@
           "hint": "Prevent, not recover. How did the malware get in?",
           "options": [
             {
-              "text": "training staff to recognise suspicious attachments",
-              "correct": true
-            },
-            {
               "text": "the nightly backup of the files",
               "correct": false
+            },
+            {
+              "text": "training staff to recognise suspicious attachments",
+              "correct": true
             },
             {
               "text": "MAC address filtering on the office Wi-Fi",

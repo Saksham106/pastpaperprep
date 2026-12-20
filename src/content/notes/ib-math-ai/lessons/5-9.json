@@ -94,16 +94,16 @@
       "hint": "$(f \\circ g)(x) = f\\bigl(g(x)\\bigr)$: put $3x - 2$ in place of $x$ in $f$.",
       "options": [
         {
-          "text": "$(3x - 2)^{2} + 1$",
-          "correct": true
-        },
-        {
           "text": "$3x^{2} + 1$",
           "correct": false
         },
         {
           "text": "$(x^{2} + 1)(3x - 2)$",
           "correct": false
+        },
+        {
+          "text": "$(3x - 2)^{2} + 1$",
+          "correct": true
         }
       ],
       "explain": "Apply $g$ first, then $f$: $f(3x - 2) = (3x - 2)^{2} + 1$. Doing $f$ first gives $g(x^{2} + 1) = 3x^{2} + 1$, which is $(g \\circ f)(x)$. Revise it in {{lesson:2.7}}.",
@@ -119,12 +119,12 @@
       "hint": "$180^{\\circ} = \\pi$ radians, so multiply by $\\frac{\\pi}{180}$.",
       "options": [
         {
-          "text": "$\\frac{3\\pi}{4}$",
-          "correct": true
-        },
-        {
           "text": "$\\frac{4\\pi}{3}$",
           "correct": false
+        },
+        {
+          "text": "$\\frac{3\\pi}{4}$",
+          "correct": true
         },
         {
           "text": "$\\frac{3\\pi}{2}$",
@@ -356,12 +356,12 @@
           "hint": "The outside is $\\ln$, which gives $\\frac{1}{\\text{inside}}$. What does the inside differentiate to?",
           "options": [
             {
-              "text": "$\\frac{4}{4x + 1}$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{1}{4x + 1}$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{4}{4x + 1}$",
+              "correct": true
             },
             {
               "text": "$\\frac{1}{4x}$",
@@ -474,16 +474,16 @@
           "hint": "Let $u = x^{2}$ and $v = \\ln x$. Write down $\\frac{\\mathrm{d}u}{\\mathrm{d}x}$ and $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$ first.",
           "options": [
             {
-              "text": "$2x\\ln x + x$",
-              "correct": true
-            },
-            {
               "text": "$2$",
               "correct": false
             },
             {
               "text": "$2x\\ln x$",
               "correct": false
+            },
+            {
+              "text": "$2x\\ln x + x$",
+              "correct": true
             }
           ],
           "explain": "$u\\frac{\\mathrm{d}v}{\\mathrm{d}x} + v\\frac{\\mathrm{d}u}{\\mathrm{d}x} = x^{2} \\times \\frac{1}{x} + \\ln x \\times 2x = x + 2x\\ln x$. Multiplying the two derivatives gives $2x \\times \\frac{1}{x} = 2$, which is wrong.",
@@ -540,16 +540,16 @@
           "hint": "Use $u = 2x + 3$ and $v = x - 1$. Put brackets round $u$ when you multiply it by $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
           "options": [
             {
-              "text": "$-\\frac{5}{(x - 1)^{2}}$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{5}{(x - 1)^{2}}$",
               "correct": false
             },
             {
               "text": "$\\frac{1}{(x - 1)^{2}}$",
               "correct": false
+            },
+            {
+              "text": "$-\\frac{5}{(x - 1)^{2}}$",
+              "correct": true
             },
             {
               "text": "$2$",
@@ -676,16 +676,16 @@
           "hint": "Is $\\frac{\\mathrm{d}V}{\\mathrm{d}t}$ positive or negative? Then use $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = 4\\pi r^{2}\\frac{\\mathrm{d}r}{\\mathrm{d}t}$.",
           "options": [
             {
-              "text": "$-\\frac{1}{10\\pi}$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{1}{10\\pi}$",
               "correct": false
             },
             {
               "text": "$-1000\\pi$",
               "correct": false
+            },
+            {
+              "text": "$-\\frac{1}{10\\pi}$",
+              "correct": true
             }
           ],
           "explain": "The volume is falling, so $\\frac{\\mathrm{d}V}{\\mathrm{d}t} = -10$. Then $-10 = 4\\pi(5^{2})\\frac{\\mathrm{d}r}{\\mathrm{d}t} = 100\\pi\\frac{\\mathrm{d}r}{\\mathrm{d}t}$, so $\\frac{\\mathrm{d}r}{\\mathrm{d}t} = -\\frac{1}{10\\pi}$. Multiplying $-10$ by $100\\pi$ instead of dividing gives $-1000\\pi$.",

@@ -64,12 +64,12 @@
       "hint": "Think about where the variable was declared.",
       "options": [
         {
-          "text": "only inside that function",
-          "correct": true
-        },
-        {
           "text": "anywhere in the program",
           "correct": false
+        },
+        {
+          "text": "only inside that function",
+          "correct": true
         },
         {
           "text": "only in the main program",
@@ -93,16 +93,16 @@
       "hint": "They are breaking one big problem into smaller ones.",
       "options": [
         {
-          "text": "decomposition",
-          "correct": true
-        },
-        {
           "text": "abstraction",
           "correct": false
         },
         {
           "text": "pattern recognition",
           "correct": false
+        },
+        {
+          "text": "decomposition",
+          "correct": true
         }
       ],
       "explain": "Splitting a problem into smaller parts is [[decomposition|decomposition]]; abstraction removes detail, and pattern recognition spots similarities. Revise it in {{lesson:5.1}}.",
@@ -118,16 +118,16 @@
       "hint": "`i` starts at 0 and the loop stops before `i` reaches the length.",
       "options": [
         {
-          "text": "0, 1, 2 and 3",
-          "correct": true
-        },
-        {
           "text": "1, 2, 3 and 4",
           "correct": false
         },
         {
           "text": "0, 1, 2, 3 and 4",
           "correct": false
+        },
+        {
+          "text": "0, 1, 2 and 3",
+          "correct": true
         }
       ],
       "explain": "`i` starts at 0 and stops before the length, 4: once per item. Revise it in {{lesson:6.11}}.",
@@ -262,10 +262,6 @@
           "hint": "Arguments are matched to parameters by their position in the brackets.",
           "options": [
             {
-              "text": "an argument passed into daily_rate",
-              "correct": true
-            },
-            {
               "text": "an argument passed into days_late",
               "correct": false
             },
@@ -276,6 +272,10 @@
             {
               "text": "the return value",
               "correct": false
+            },
+            {
+              "text": "an argument passed into daily_rate",
+              "correct": true
             }
           ],
           "explain": "The second argument goes into the second parameter, not the first. A parameter is the name in the header, not the value in the call, and the return value is what comes back.",
@@ -363,10 +363,6 @@
           "hint": "Find each return value on its own, then join the two strings.",
           "options": [
             {
-              "text": "CA",
-              "correct": true
-            },
-            {
               "text": "BA",
               "correct": false
             },
@@ -377,6 +373,10 @@
             {
               "text": "BB",
               "correct": false
+            },
+            {
+              "text": "CA",
+              "correct": true
             }
           ],
           "explain": "49 fails both tests, so `grade(49)` returns `\"C\"`. 70 passes `mark >= 70`, so `grade(70)` returns `\"A\"`. `+` joins the two strings. \"BA\" treats 49 as a pass, \"CB\" misses that `>=` includes 70, and \"BB\" makes both slips.",
@@ -745,16 +745,16 @@
           "hint": "Add the marks, then divide by 3 keeping only the whole-number part.",
           "options": [
             {
-              "text": "Mei 69 B",
-              "correct": true
-            },
-            {
               "text": "Mei 70 A",
               "correct": false
             },
             {
               "text": "Mei 69 A",
               "correct": false
+            },
+            {
+              "text": "Mei 69 B",
+              "correct": true
             }
           ],
           "explain": "The total is 209, and 209 divided by 3 is 69 with the fraction dropped, not rounded up to 70. `grade(69)` returns `\"B\"`. \"Mei 70 A\" rounds 69.67 up instead of dropping the fraction, and \"Mei 69 A\" treats 69 as reaching the A boundary of 70.",
@@ -775,10 +775,6 @@
           "hint": "What does each version depend on outside its own lines?",
           "options": [
             {
-              "text": "list as a parameter, returns the average",
-              "correct": true
-            },
-            {
               "text": "reads a global list, prints the average",
               "correct": false
             },
@@ -789,6 +785,10 @@
             {
               "text": "list as a parameter, prints the average",
               "correct": false
+            },
+            {
+              "text": "list as a parameter, returns the average",
+              "correct": true
             }
           ],
           "explain": "Using only its parameters, it works in any program, and returning lets each caller use the value. A global ties it to one program's names; printing gives the caller nothing to store.",

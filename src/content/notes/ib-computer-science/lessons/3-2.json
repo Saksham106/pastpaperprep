@@ -55,10 +55,6 @@
       "hint": "Rows and columns have different names.",
       "options": [
         {
-          "text": "a record",
-          "correct": true
-        },
-        {
           "text": "a field",
           "correct": false
         },
@@ -69,6 +65,10 @@
         {
           "text": "a schema",
           "correct": false
+        },
+        {
+          "text": "a record",
+          "correct": true
         }
       ],
       "explain": "A row is a record and a column is a field. Revise it in {{lesson:3.1}}.",
@@ -84,10 +84,6 @@
       "hint": "The value must be different for every member.",
       "options": [
         {
-          "text": "MemberID, a number given to each member once",
-          "correct": true
-        },
-        {
           "text": "Surname",
           "correct": false
         },
@@ -98,6 +94,10 @@
         {
           "text": "JoinDate",
           "correct": false
+        },
+        {
+          "text": "MemberID, a number given to each member once",
+          "correct": true
         }
       ],
       "explain": "Two members can share a name or a join date. Revise it in {{lesson:3.1}}.",
@@ -181,12 +181,12 @@
           "hint": "Is the structure different, or only what is stored in it?",
           "options": [
             {
-              "text": "the data, but not the schema",
-              "correct": true
-            },
-            {
               "text": "the schema, because new records were added",
               "correct": false
+            },
+            {
+              "text": "the data, but not the schema",
+              "correct": true
             },
             {
               "text": "the logical schema, because a price changed",
@@ -351,10 +351,6 @@
           "hint": "Which level first has tables and keys, and which level has storage details?",
           "options": [
             {
-              "text": "BOOKING has a foreign key, MemberID",
-              "correct": true
-            },
-            {
               "text": "a member makes bookings",
               "correct": false
             },
@@ -365,6 +361,10 @@
             {
               "text": "the data files are kept on the new fast disks",
               "correct": false
+            },
+            {
+              "text": "BOOKING has a foreign key, MemberID",
+              "correct": true
             }
           ],
           "explain": "Keys first appear in the logical schema. \"A member makes bookings\" is already conceptual; types, indexes and disks are physical.",
@@ -380,12 +380,12 @@
           "hint": "Does an index change what is stored, or how it is stored and found?",
           "options": [
             {
-              "text": "only the physical schema",
-              "correct": true
-            },
-            {
               "text": "the logical schema, because FirstName is a field",
               "correct": false
+            },
+            {
+              "text": "only the physical schema",
+              "correct": true
             },
             {
               "text": "the conceptual schema, because members are searched",
@@ -502,16 +502,16 @@
           "hint": "Is it a whole number, and do you calculate with it?",
           "options": [
             {
-              "text": "INTEGER",
-              "correct": true
-            },
-            {
               "text": "VARCHAR(3), because the value is short",
               "correct": false
             },
             {
               "text": "REAL, because it is a number",
               "correct": false
+            },
+            {
+              "text": "INTEGER",
+              "correct": true
             },
             {
               "text": "BOOLEAN",
@@ -531,16 +531,16 @@
           "hint": "Which types store decimal digits exactly?",
           "options": [
             {
-              "text": "DECIMAL with two places after the point",
-              "correct": true
-            },
-            {
               "text": "REAL, a floating-point number",
               "correct": false
             },
             {
               "text": "INTEGER, storing whole dollars",
               "correct": false
+            },
+            {
+              "text": "DECIMAL with two places after the point",
+              "correct": true
             },
             {
               "text": "VARCHAR, storing the price as text",
@@ -678,16 +678,16 @@
           "hint": "BookedOn is text. Compare the first characters of each value.",
           "options": [
             {
-              "text": "09/12/2026 21/01/2027 30/11/2026",
-              "correct": true
-            },
-            {
               "text": "30/11/2026 09/12/2026 21/01/2027",
               "correct": false
             },
             {
               "text": "30/11/2026 21/01/2027 09/12/2026",
               "correct": false
+            },
+            {
+              "text": "09/12/2026 21/01/2027 30/11/2026",
+              "correct": true
             },
             {
               "text": "21/01/2027 09/12/2026 30/11/2026",

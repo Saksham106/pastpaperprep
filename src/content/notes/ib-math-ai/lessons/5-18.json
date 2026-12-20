@@ -214,12 +214,12 @@
           "hint": "Replace $\\frac{\\mathrm{d}^{2}x}{\\mathrm{d}t^{2}}$ by $\\frac{\\mathrm{d}y}{\\mathrm{d}t}$ and $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ by $y$, then make $\\frac{\\mathrm{d}y}{\\mathrm{d}t}$ the subject.",
           "options": [
             {
-              "text": "$10x - 3y$",
-              "correct": true
-            },
-            {
               "text": "$-10x + 3y$",
               "correct": false
+            },
+            {
+              "text": "$10x - 3y$",
+              "correct": true
             },
             {
               "text": "$-3x + 10y$",
@@ -302,10 +302,6 @@
           "hint": "$y_{1} = y_{0} + 0.1(-6x_{0} - 0.2y_{0})$, with $x_{0} = 2$, not $x_{1}$.",
           "options": [
             {
-              "text": "$y_{1} = -0.22$",
-              "correct": true
-            },
-            {
               "text": "$y_{1} = -0.28$",
               "correct": false
             },
@@ -316,6 +312,10 @@
             {
               "text": "$y_{1} = -11.2$",
               "correct": false
+            },
+            {
+              "text": "$y_{1} = -0.22$",
+              "correct": true
             }
           ],
           "explain": "$y_{1} = 1 + 0.1(-12 - 0.2) = -0.22$. Using $x_{1} = 2.1$ instead of $x_{0}$ gives $-0.28$; leaving out $y_{0}$ gives $-1.22$; forgetting $h$ gives $-11.2$.",
@@ -511,16 +511,16 @@
           "hint": "Solve $\\lambda^{2} + 7\\lambda + 12 = 0$.",
           "options": [
             {
-              "text": "$-3, -4$",
-              "correct": true
-            },
-            {
               "text": "$3, 4$",
               "correct": false
             },
             {
               "text": "$0, -7$",
               "correct": false
+            },
+            {
+              "text": "$-3, -4$",
+              "correct": true
             }
           ],
           "explain": "$(\\lambda + 3)(\\lambda + 4) = 0$, so $\\lambda = -3$ or $-4$. The diagonal entries $0$ and $-7$ of $M$ are not its eigenvalues.",
@@ -675,10 +675,6 @@
           "hint": "Solve $\\lambda^{2} + 5\\lambda + 4 = 0$. Are the eigenvalues real or complex, and what are their signs?",
           "options": [
             {
-              "text": "It returns to rest without oscillating",
-              "correct": true
-            },
-            {
               "text": "It oscillates with smaller and smaller swings",
               "correct": false
             },
@@ -689,6 +685,10 @@
             {
               "text": "Its displacement grows without limit",
               "correct": false
+            },
+            {
+              "text": "It returns to rest without oscillating",
+              "correct": true
             }
           ],
           "explain": "$(\\lambda + 1)(\\lambda + 4) = 0$, so $\\lambda = -1$ or $-4$: real, distinct and negative. Trajectories go into the origin without turning round it, so there is no oscillation.",
@@ -704,12 +704,12 @@
           "hint": "Read each coordinate in context: what does $x = 0$ mean, and what does the sign of $y$ say?",
           "options": [
             {
-              "text": "Passing through its rest position, moving in the negative direction at 3 units per second",
-              "correct": true
-            },
-            {
               "text": "Passing through its rest position, moving in the positive direction at 3 units per second",
               "correct": false
+            },
+            {
+              "text": "Passing through its rest position, moving in the negative direction at 3 units per second",
+              "correct": true
             },
             {
               "text": "Momentarily at rest, 3 units on the negative side of its rest position",

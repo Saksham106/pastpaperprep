@@ -192,16 +192,16 @@
           "hint": "What keeps bookings running if the server dies?",
           "options": [
             {
-              "text": "a second server that takes over when the first one fails",
-              "correct": true
-            },
-            {
               "text": "a faster processor in the existing server",
               "correct": false
             },
             {
               "text": "twice as much RAM in the existing server",
               "correct": false
+            },
+            {
+              "text": "a second server that takes over when the first one fails",
+              "correct": true
             },
             {
               "text": "a longer administrator password",
@@ -330,12 +330,12 @@
           "hint": "What does a browser need before contacting a site by name?",
           "options": [
             {
-              "text": "sites typed by name won't load, but a server can still be reached by its IP address",
-              "correct": true
-            },
-            {
               "text": "nothing, because root servers answer their computers instead",
               "correct": false
+            },
+            {
+              "text": "sites typed by name won't load, but a server can still be reached by its IP address",
+              "correct": true
             },
             {
               "text": "the websites they visit go offline",
@@ -444,16 +444,16 @@
           "hint": "What does each device now ask the attacker?",
           "options": [
             {
-              "text": "send them to fake sites when pupils type real site names",
-              "correct": true
-            },
-            {
               "text": "read every file on the file server",
               "correct": false
             },
             {
               "text": "switch off the real DHCP server",
               "correct": false
+            },
+            {
+              "text": "send them to fake sites when pupils type real site names",
+              "correct": true
             },
             {
               "text": "change passwords on the mail server",
@@ -644,16 +644,16 @@
           "hint": "Which option can grow for one month and shrink again?",
           "options": [
             {
-              "text": "add web servers behind its load balancer for December, then remove them",
-              "correct": true
-            },
-            {
               "text": "replace its web server with one big enough for December",
               "correct": false
             },
             {
               "text": "give its DHCP server a larger address pool",
               "correct": false
+            },
+            {
+              "text": "add web servers behind its load balancer for December, then remove them",
+              "correct": true
             },
             {
               "text": "put a proxy server in front of its staff computers",
@@ -811,10 +811,6 @@
           "hint": "Which server hands out addresses, and why are earlier guests unaffected?",
           "options": [
             {
-              "text": "the DHCP server",
-              "correct": true
-            },
-            {
               "text": "the DNS resolver",
               "correct": false
             },
@@ -825,6 +821,10 @@
             {
               "text": "the web server",
               "correct": false
+            },
+            {
+              "text": "the DHCP server",
+              "correct": true
             }
           ],
           "explain": "Earlier guests still hold leases. A failed resolver or proxy would stop everyone's browsing, and a web server gives out no addresses.",

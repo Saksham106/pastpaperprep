@@ -79,16 +79,16 @@
       "hint": "Which function undoes $\\mathrm{e}^{x}$?",
       "options": [
         {
-          "text": "$x = \\ln 6$",
-          "correct": true
-        },
-        {
           "text": "$x = \\mathrm{e}^{6}$",
           "correct": false
         },
         {
           "text": "$x = \\frac{6}{\\mathrm{e}}$",
           "correct": false
+        },
+        {
+          "text": "$x = \\ln 6$",
+          "correct": true
         },
         {
           "text": "$x = \\log_{10} 6$",
@@ -104,16 +104,16 @@
       "hint": "What happens to $\\mathrm{e}^{-x}$ as $x$ gets very large?",
       "options": [
         {
-          "text": "$y = 5$",
-          "correct": true
-        },
-        {
           "text": "$y = 3$",
           "correct": false
         },
         {
           "text": "$y = -2$",
           "correct": false
+        },
+        {
+          "text": "$y = 5$",
+          "correct": true
         }
       ],
       "explain": "As $x$ grows, $\\mathrm{e}^{-x}$ gets closer and closer to $0$, so $y$ gets close to $5$. The value $3$ is the $y$-intercept. Revise it in {{lesson:2.3}}."
@@ -171,12 +171,12 @@
               "correct": false
             },
             {
-              "text": "$y = \\ln x + x - 2$",
-              "correct": true
-            },
-            {
               "text": "$y = \\ln x + x + 2$",
               "correct": false
+            },
+            {
+              "text": "$y = \\ln x + x - 2$",
+              "correct": true
             }
           ],
           "explain": "Subtract $2 - x$ from both sides: $\\ln x - (2 - x) = \\ln x + x - 2$. Its zeros are exactly the solutions. The minus sign in front of the bracket changes both signs inside it."
@@ -321,10 +321,6 @@
           "hint": "Let $u = \\ln x$. Once you have $u$, undo the log.",
           "options": [
             {
-              "text": "$x = \\mathrm{e}^{3} \\text{ or } x = \\mathrm{e}^{-2}$",
-              "correct": true
-            },
-            {
               "text": "$x = 3 \\text{ or } x = -2$",
               "correct": false
             },
@@ -335,6 +331,10 @@
             {
               "text": "$x = \\mathrm{e}^{-3} \\text{ or } x = \\mathrm{e}^{2}$",
               "correct": false
+            },
+            {
+              "text": "$x = \\mathrm{e}^{3} \\text{ or } x = \\mathrm{e}^{-2}$",
+              "correct": true
             }
           ],
           "explain": "$u^{2} - u - 6 = (u - 3)(u + 2) = 0$, so $\\ln x = 3$ or $\\ln x = -2$. A log can be negative, so keep both: $x = \\mathrm{e}^{3}$ or $x = \\mathrm{e}^{-2}$."
@@ -375,10 +375,6 @@
           "hint": "Combine the two logs into one with a law from {{lesson:1.7}}, then undo the log. Check each answer in the original equation.",
           "options": [
             {
-              "text": "$x = 1$",
-              "correct": true
-            },
-            {
               "text": "$x = 1 \\text{ or } x = -9$",
               "correct": false
             },
@@ -389,6 +385,10 @@
             {
               "text": "$x = -4 + 3\\sqrt{2}$",
               "correct": false
+            },
+            {
+              "text": "$x = 1$",
+              "correct": true
             }
           ],
           "explain": "$\\log_{3}\\big(x(x + 8)\\big) = 2$ gives $x(x + 8) = 3^{2} = 9$, so $(x + 9)(x - 1) = 0$. $\\log_{3}(-9)$ is undefined, so reject $x = -9$. Keeping $x = -9$ is the usual slip. Adding the insides, $x + (x + 8) = 9$, is not a log law."
@@ -565,12 +565,12 @@
           "hint": "Doubling means $A(t) = 1000$. Divide by $500$ before you take logs.",
           "options": [
             {
-              "text": "$t = 20\\ln 2$",
-              "correct": true
-            },
-            {
               "text": "$t = 20\\ln 1000$",
               "correct": false
+            },
+            {
+              "text": "$t = 20\\ln 2$",
+              "correct": true
             },
             {
               "text": "$t = \\frac{\\ln 2}{20}$",
