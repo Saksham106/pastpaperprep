@@ -41,11 +41,6 @@ function signedInHomeRedirects() {
 }
 
 const nextConfig: NextConfig = {
-  // Types are checked by `npm run typecheck` in CI's verify job (8 GB heap) on every PR, before anything reaches
-  // main. Inside `next build` the same check ran in the main process and needed ~4 GB (1.4M lines of imported
-  // lesson JSON), on top of the page workers on Vercel's 8 GB machine: it pushed builds over budget and, capped at
-  // 3 GB, ran out of heap (2026-12-20, release #691). So the build skips it rather than doing it twice.
-  typescript: { ignoreBuildErrors: true },
   // PostHog's endpoints end in a slash (/pp-relay/e/). Next's built-in slash redirect runs before
   // vercel.json routes, so every analytics request would take an extra 308 round trip. Turn the
   // built-in redirect off and redirect trailing slashes ourselves for everything except the
