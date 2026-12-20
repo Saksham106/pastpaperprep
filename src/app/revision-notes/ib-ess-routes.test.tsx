@@ -2,6 +2,9 @@
 // topics (each subtopic's "HL only" understandings form their own AHL lesson), then the three HL lenses and an
 // exam-skills topic; practice is by bank subtopic, except the exam-skills lessons. Published with all 66 lessons.
 import { renderToStaticMarkup } from "react-dom/server";
+import { PractiseBand } from "@/components/course-notes/LessonActions";
+import { CourseNotesProvider } from "@/components/course-notes/notes-context";
+import { clientCourse } from "@/lib/course-notes/client-course";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: vi.fn() }));
@@ -74,6 +77,39 @@ describe("IB ESS course", () => {
     });
     expect(pyramids.counts.base).toBeGreaterThan(0);
     expect(lessonPractice(course, "10.1")).toBeUndefined();
+  });
+
+  it("spreads multiple-choice keys across positions, so always picking one position scores no better than chance", () => {
+    const checks: { options: { correct: boolean }[] }[] = [];
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) node.forEach(walk);
+      else if (node && typeof node === "object") {
+        const record = node as Record<string, unknown>;
+        if (record.type === "check" && Array.isArray(record.options)) checks.push(record as unknown as (typeof checks)[number]);
+        Object.values(record).forEach(walk);
+      }
+    };
+    walk(course.lessons);
+    expect(checks.length).toBeGreaterThan(500);
+    for (const n of [3, 4]) {
+      const group = checks.filter((check) => check.options.length === n);
+      const counts = Array.from({ length: n }, (_, position) => group.filter((check) => check.options[position]!.correct).length);
+      const fair = group.length / n;
+      for (const count of counts) {
+        expect(count).toBeGreaterThanOrEqual(fair * 0.8);
+        expect(count).toBeLessThanOrEqual(fair * 1.2);
+      }
+    }
+    // A student who always taps the first option gets about a quarter right, not nearly all of them.
+    expect(checks.filter((check) => check.options[0]!.correct).length / checks.length).toBeLessThan(0.35);
+  });
+
+  it("promises a mark scheme but no worked explanation while the ESS banks have none published", () => {
+    const practice = lessonPractice(course, "2.2.2")!;
+    expect(practice.explained).toEqual({ base: false, extension: false });
+    const html = renderToStaticMarkup(<CourseNotesProvider course={clientCourse(course)}><PractiseBand practice={practice} bankPrefix={course.copy.bankPrefix} /></CourseNotesProvider>);
+    expect(html).toContain("each with a mark scheme.");
+    expect(html).not.toContain("worked explanation");
     const skills = topicStages(course, course.topics.find((topic) => topic.n === 10)!);
     expect(skills.every((stage) => stage.counts === undefined && stage.hrefs === undefined)).toBe(true);
   });

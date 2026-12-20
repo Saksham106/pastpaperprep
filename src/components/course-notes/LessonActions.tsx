@@ -40,12 +40,12 @@ export function PractiseBand({ practice, bankPrefix }: { practice: PracticeInfo;
           <p>No past-paper questions on {topic} yet.</p>
         ) : bankLevel !== level ? (
           practice.extensionOnly ? (
-            <p>{practice.items}{` is ${course.levels.labels.extensionOnly}. `}<b>{plural(shown)}</b>{practice.name ? <> on {practice.name}</> : null}{` in the ${bankPrefix} `}{course.levels.labels[bankLevel]} bank, each with a mark scheme and a worked explanation.</p>
+            <p>{practice.items}{` is ${course.levels.labels.extensionOnly}. `}<b>{plural(shown)}</b>{practice.name ? <> on {practice.name}</> : null}{` in the ${bankPrefix} `}{course.levels.labels[bankLevel]} bank, each with a mark scheme{practice.explained?.[bankLevel] ? " and a worked explanation" : ""}.</p>
           ) : (
             <p>{`No ${course.levels.labels[level]} questions on ${topic} yet; `}<b>{shown}</b>{` ${course.bankPhrase.replace("{level}", course.levels.labels[bankLevel])}.`}</p>
           )
         ) : (
-          <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]} bank, each with a mark scheme and a worked explanation.</p>
+          <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]} bank, each with a mark scheme{practice.explained?.[bankLevel] ? " and a worked explanation" : ""}.</p>
         )}
         {planOnly ? (
           <p className={styles.practiseMore}>
