@@ -1,6 +1,6 @@
 # IB History notes: writer and verifier brief
 
-One lesson per item of the IB History course (guide first assessment 2017, exams to November 2027), SL and HL. Phase 1: 126 lessons; phase 2a: 180 more, 306 in all (`src/content/notes/ib-history/items.json`). Phase 1 list:
+One lesson per item of the IB History course (guide first assessment 2017, exams to November 2027), SL and HL. Phase 1: 126 lessons; phase 2a: 180 more; phase 2b: 111 more at demand-tiered depth, 417 in all (`src/content/notes/ib-history/items.json`). Phase 1 list:
 - **Skills:** P1.1–P1.4 (Paper 1 sources), P2.1–P2.3 (essays, Papers 2 and 3), P3.1–P3.2 (Paper 3, HL).
 - **Paper 1 prescribed subjects:** PS3 (Move to global war), PS4 (Rights and protest): one lesson per bullet group.
 - **Paper 2 world history topics:** T10 (Authoritarian states), T11 (20th-century wars), T12 (Cold War): framework lessons plus lessons on the states, wars, leaders and crises schools most often teach.
@@ -15,6 +15,7 @@ One lesson per item of the IB History course (guide first assessment 2017, exams
 - `docs/course-notes/review-errata.md`: rules 1, 31, 33, 38, 44, 46–48, 54, 57, 59–64, 68–72, 77, 78, 85, 91, 92, 94 matter here, plus the History rules H1 onward in their own section at the end (numbered H so they never clash with other courses' new rules).
 - **The standard to copy (shape, depth, tone; not content):** the verified pilot lessons `lessons/PS3-3.json` (prescribed subject), `T10-3.json` (world history topic), `EU12-5.json` (HL section) and `P1-2.json` (skills). Read the one of your kind; skim, don't study, the others.
 - **Phase 2a models** (verified pilot, same standard): `PS5-2.json` (a prescribed subject on genocide: sensitive history, international response), `T8-3.json` (a single-country Topic 8 case), `AS14-4.json` (Asia and Oceania section) and `AF15-5.json` (Africa and the Middle East section). Phase-1 lessons on overlapping ground (PS4.5–6 against AF15, T10.6–7 against AS14) are linked, not re-taught: a P3 lesson owns depth, a P2 or PS lesson the comparative or source framing.
+- **Phase 2b models** (verified pilot): `T2-1.json` (P2 survey), `EU3-1.json` (P3 survey), `AF12-1.json` (P3 lean), `PS2-1.json` (P1 lean). Use these for lean and survey lessons, not phase-1 lessons, some of which predate the current rules (fact blocks in teaching sections). Counting past questions: the bank's unit label is the question's `primaryTopic` in `src/data/production/ib-history-hl.json` (P2: "P2 · <topic>"; P3: the section title).
 
 ## Inputs
 
@@ -56,6 +57,11 @@ Never run git, vitest, a build, `build-content-index.mjs` or `write-receipts.mjs
 6. **Takeaways:** the last section holds 3–6 `fact` blocks with `cheatSheet: true`, the two most useful first: dated events with their significance, defined policies, the factors that answer the unit's commonest question. Each row stands alone and keeps its condition and date (errata 1).
 
 **Length:** run `validate-lesson.mjs --fix` (it sets `readingMinutes`, at about 150 words a minute; the figure alt counts). Aim for 24–28 minutes, 32 maximum, skills lessons included. **Budget before you write**: list your sections with a word count each so the total is about 3,600–4,200 words, and write to it. The pilot writers lost most of their tokens trimming over-long drafts. If a lesson can't fit, cut narrative detail an essay wouldn't use, never the plan or a check.
+
+**Depth (slice 2b).** Each 2b item has a depth, set by how many students take the option (`R/DEMAND.md`, from IB subject reports). Same shape, length and accuracy rules at every depth; what changes is how many guide bullets one lesson carries.
+- **full:** as above, one bullet (or a pair of thin ones) per teaching section.
+- **lean** (2–3 bullets per lesson): one teaching section per bullet, each kept to what an essay on that bullet needs: the 4–6 facts and dates it would cite, the main causes or consequences weighed, and one perspective. One "How historians see it" passage in the lesson, on its most-asked bullet.
+- **survey** (a whole section or P2 topic in one lesson, for options few schools teach): the student's first map of the option and the essay angles it is examined on. Group the bullets into 2–3 teaching sections; teach every guide-named person and event in a sentence or two, dated, and spend the words on the questions the unit's past papers ask most (from the pack). One timeline, one check per section, and at most one historian view: include it where the unit's questions invite a debate (causes of the Crusades, the Wars of the Roses), leave it out otherwise. The plan takes the commonest demand family; if every factor in that family has already been asked, take the next family, or put a new command term on an old factor, so the plan never repeats a past question (H7). Pre-1800 options: give dates in the calendar the sources use (Julian before 1582, and in England to 1752) and say so once; where sources disagree on a day, give the month (H23). Medieval historians are often behind paywalls: a review identified by journal and year, quoted on a reliable site, is an acceptable source for a historian's view. A survey lesson that is accurate and selective beats one that is complete and thin: when it can't fit, keep the named items and the plan, and cut narrative.
 
 ## History writing
 
