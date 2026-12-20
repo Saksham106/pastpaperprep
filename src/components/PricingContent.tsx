@@ -100,6 +100,10 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
   const annualSaleLive = useAnnualSaleLive();
   const annualSaleShown = annualSaleLive && interval === "annual" && !passSelected;
   const friendOfferShown = Boolean(friendDiscount) && !hasPaidAccess && !passSelected && !previewOnly;
+  // The interval's friend discount, as checkout applies it: subscriptions only, never stacked with a sale.
+  const friendPercent = friendOfferShown && friendDiscount?.[interval] && !annualSaleShown ? AMBASSADOR_FRIEND_DISCOUNT[interval] : null;
+  // During an annual sale only the monthly friend discount applies, so the line drops the first-year part.
+  const friendLine = friendOfferShown && friendDiscount ? friendOfferText({ monthly: friendDiscount.monthly, annual: friendDiscount.annual && !annualSaleLive }) : "";
   // Client navigation (e.g. the "add another subject" chips) changes these props without
   // remounting. When the URL intent changes, re-adopt its billing choice; manual edits
   // stand across unrelated rerenders.
@@ -222,7 +226,6 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
     const builderSalePercentRange = `${ANNUAL_SALE.tiers.builderSmall.percentOff}–${ANNUAL_SALE.tiers.builderLarge.percentOff}`;
     const salePercent = ANNUAL_SALE.tiers[isBuilder ? annualSaleTierForBankCount(Math.max(2, builderQuantity)) : plan.mode === "all" ? "all" : "single"].percentOff;
     // An ambassador's friend: their first payment is discounted at checkout (never stacked with a sale).
-    const friendPercent = friendOfferShown && friendDiscount?.[interval] && saleAnnualCents === null ? AMBASSADOR_FRIEND_DISCOUNT[interval] : null;
     const friendFrom = isBuilder && builderQuantity < 2;
     const friendCents = friendPercent === null ? null : priceForBankCount(interval, plan.mode === "all" ? PRICING_MODEL.allAccess.minBanks : isBuilder ? Math.max(2, builderQuantity) : 1);
 
@@ -349,7 +352,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
         <div className="pricing-toggle-sticky">
           {billingToggle}
         </div>
-        {friendDiscount && !hasPaidAccess && !previewOnly ? <p className="pricing-friend-offer" role="status"><strong>Friend invite:</strong> {friendOfferText(friendDiscount)}, applied at checkout.</p> : null}
+        {friendLine ? <p className="pricing-friend-offer" role="status"><strong>Friend invite:</strong> {friendLine}, applied at checkout.</p> : null}
         {passSelected ? <div className="pricing-toggle-anchor" data-selected-mode="pass">{passOffer}</div> : null}
 
         {authenticated && !hasPaidAccess ? <section className="pricing-current-plan" aria-labelledby="current-plan-heading"><div><span className="eyebrow">Account</span><h2 id="current-plan-heading">Your current access</h2></div><div className="pricing-current-plan-details"><strong>Free</strong><span>Choose a plan below to unlock every available question.</span></div></section> : null}
@@ -443,6 +446,7 @@ export function PricingContent({ authenticated, hasPaidAccess, currentPlanNames 
               : null}
           interval={interval}
           saleLive={annualSaleShown}
+          friendPercent={friendPercent ?? undefined}
         /> : null}
       </section>
     </div>

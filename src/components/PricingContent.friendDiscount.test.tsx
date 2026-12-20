@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PricingContent } from "@/components/PricingContent";
 
@@ -39,6 +39,25 @@ describe("an ambassador's friend on the pricing page", () => {
     expect(headline("One Bank").tag).toBeNull();
     unmount();
     render(<PricingContent authenticated hasPaidAccess currentPlanProductIds={["bank_ib_physics_sl"]} ownedBankIds={[]} friendDiscount={both} />);
+    expect(strip()).toBeNull();
+  });
+
+  it("gives the phone checkout bar the same friend price as the card", () => {
+    render(<PricingContent authenticated={false} hasPaidAccess={false} friendDiscount={both} />);
+    fireEvent.click(screen.getByRole("button", { name: /^Annual/ }));
+    within(card("Build Your Plan")).getAllByRole("checkbox").slice(0, 2).forEach((box) => fireEvent.click(box));
+    expect(headline("Build Your Plan")).toEqual({ was: "$7", now: "$5.60", tag: "20% off" });
+    const bar = document.querySelector(".mobile-plan-bar") as HTMLElement;
+    expect(text(bar, "strong")).toBe("$5.60/mo");
+    expect(text(bar, ".mobile-plan-bar-terms")).toBe("$67.20 today, then $84/yr");
+    fireEvent.click(screen.getByRole("button", { name: "Monthly" }));
+    expect(text(document.querySelector(".mobile-plan-bar"), ".mobile-plan-bar-terms")).toBe("First month, then $10/mo");
+  });
+
+  it("hides the invite line on the exam pass, which the discount doesn't cover", () => {
+    render(<PricingContent authenticated={false} hasPaidAccess={false} friendDiscount={both} />);
+    expect(strip()).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Exam pass" }));
     expect(strip()).toBeNull();
   });
 });
