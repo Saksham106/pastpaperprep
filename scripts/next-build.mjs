@@ -6,7 +6,9 @@
 // Each step exits before the next starts, so its memory goes back to the machine. Run as one `next build`, the
 // main process sometimes kept Turbopack's ~4.6 GB through page generation, on top of both workers: release #691
 // (7,258 pages) peaked at 7.7–8.8 GB in CI. Split, the same build peaked at 6.0 GB (diagnostic PR #692,
-// 2026-12-20). Compile and generate modes skip Next's own type check, which is why step 2 runs it.
+// 2026-12-20). Compile and generate modes skip Next's own type check, which is why step 2 runs it. On Vercel the
+// compile step uses scripts/compile-adapter.mjs: Vercel's adapter without its build-complete hook, which needs the
+// finished output and runs at the end of step 3.
 //
 // Two heap limits travel in NODE_OPTIONS:
 // - --max-old-space-size (MAIN_HEAP_MB) for the main build process. When both flags are set, V8 uses this one.
@@ -29,6 +31,7 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { lstatSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 export const MAIN_HEAP_MB = 4096;
 export const WORKER_HEAP_MB = 2560;
@@ -108,6 +111,20 @@ function sampleTree(rootPid) {
   }
 }
 
+/** An adapter without its onBuildComplete hook, for the compile step (scripts/compile-adapter.mjs). */
+export function withoutBuildComplete(adapter) {
+  const copy = { ...adapter, name: adapter.name };
+  if (typeof adapter.modifyConfig === "function") copy.modifyConfig = (...args) => adapter.modifyConfig(...args);
+  delete copy.onBuildComplete;
+  return copy;
+}
+
+/** Env for the compile step: on Vercel, its adapter minus onBuildComplete, which only the generate step may run. */
+export function compileEnv(env, compileAdapterPath) {
+  if (!env.NEXT_ADAPTER_PATH) return env;
+  return { ...env, NEXT_ADAPTER_PATH: compileAdapterPath, PPP_REAL_ADAPTER_PATH: env.NEXT_ADAPTER_PATH };
+}
+
 /** The build's three steps, each run as its own process (see the top of this file). */
 export function buildSteps(nextBin, tscBin, extraArgs = []) {
   return [
@@ -144,7 +161,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "", step: "" };
   let code = 0;
   for (const step of buildSteps(nextBin, tscBin, process.argv.slice(2))) {
-    code = await runStep(step, step.heap === "next" ? nextEnv : process.env, peak);
+    const env = step.heap === "next" ? nextEnv : process.env;
+    code = await runStep(step, step.label === "compile" ? compileEnv(env, fileURLToPath(new URL("./compile-adapter.mjs", import.meta.url))) : env, peak);
     if (code !== 0) {
       console.error(`next-build: ${step.label} failed (exit ${code})`);
       break;
