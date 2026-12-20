@@ -44,6 +44,7 @@ const SUBJECTS: readonly { name: string; tone: CourseTone; matches: (bank: Bank)
   { name: "Science", tone: "coordinated", matches: (bank) => /^Science\b/.test(bank.subject) },
   { name: "Computer Science", tone: "computer-science", matches: (bank) => bank.subject.includes("Computer Science") },
   { name: "Psychology", tone: "psychology", matches: (bank) => bank.subject.includes("Psychology") },
+  { name: "History", tone: "history", matches: (bank) => bank.subject.includes("History") },
 ];
 
 /** Banks grouped into the subject cards students recognise, in a fixed subject order. */

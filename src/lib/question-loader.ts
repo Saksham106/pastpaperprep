@@ -38,6 +38,8 @@ const loaders: Record<BankSlug, () => Promise<RawBank>> = {
   "ib-business-management-sl": corpus(join(process.cwd(), "src/data/production/ib-business-management-sl.json")),
   "ib-psychology-hl": corpus(join(process.cwd(), "src/data/production/ib-psychology-hl.json")),
   "ib-psychology-sl": corpus(join(process.cwd(), "src/data/production/ib-psychology-sl.json")),
+  "ib-history-hl": corpus(join(process.cwd(), "src/data/production/ib-history-hl.json")),
+  "ib-history-sl": corpus(join(process.cwd(), "src/data/production/ib-history-sl.json")),
   // Candidate runtime; the bank stays hidden (pendingStorage) until its crops are uploaded and it is finalized.
   "a-level-maths-9709": corpus(join(process.cwd(), "src/data/production/a-level-maths-9709.json")),
   "a-level-physics-9702": corpus(join(process.cwd(), "src/data/production/a-level-physics-9702.json")),

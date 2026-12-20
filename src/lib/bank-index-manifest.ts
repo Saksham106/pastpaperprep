@@ -26,6 +26,8 @@ export const PUBLIC_BANK_INDEX_FILES = {
   "ib-business-management-sl": "ib-business-management-sl.v1-a396fa55aeb6.json",
   "ib-psychology-hl": "ib-psychology-hl.v1-e1d9bb1ffc47.json",
   "ib-psychology-sl": "ib-psychology-sl.v1-3df25dbddb0c.json",
+  "ib-history-hl": "ib-history-hl.v1-deda6c1b24c3.json",
+  "ib-history-sl": "ib-history-sl.v1-c7cbe8025602.json",
   "a-level-maths-9709": "a-level-maths-9709.v1-b50b7da74bad.json",
   "a-level-physics-9702": "a-level-physics-9702.v1-3af5b069cf09.json",
   "a-level-chemistry-9701": "a-level-chemistry-9701.v1-75cc593b5688.json",

@@ -3,9 +3,9 @@ import { BANK_CATALOG, getCatalogBank, getCatalogBanksForDisplay, isCatalogBankB
 
 describe("canonical bank catalog", () => {
   it("contains every known bank once with stable identity and routes", () => {
-    // 41 with IB Psychology HL and SL, after 39 with CBSE Class 12 Economics and Accountancy (wave 2).
-    expect(BANK_CATALOG).toHaveLength(41);
-    expect(new Set(BANK_CATALOG.map((bank) => bank.slug)).size).toBe(41);
+    // 43 with IB Psychology HL and SL and IB History HL and SL, after 39 with CBSE Class 12 Economics and Accountancy (wave 2).
+    expect(BANK_CATALOG).toHaveLength(43);
+    expect(new Set(BANK_CATALOG.map((bank) => bank.slug)).size).toBe(43);
     for (const bank of BANK_CATALOG) {
       expect(bank.subject).toBeTruthy();
       expect(bank.title).not.toMatch(/^Cambridge IGCSE |^International Baccalaureate /);

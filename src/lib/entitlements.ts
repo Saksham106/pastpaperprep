@@ -29,6 +29,8 @@ const PRODUCT_IDS = new Set<ProductId>([
   "bank_ib_business_management_sl",
   "bank_ib_psychology_hl",
   "bank_ib_psychology_sl",
+  "bank_ib_history_hl",
+  "bank_ib_history_sl",
   "bank_a_level_maths_9709",
   "bank_a_level_physics_9702",
   "bank_a_level_chemistry_9701",

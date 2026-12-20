@@ -36,6 +36,9 @@ export const PARTIAL_EXPLANATION_BANKS: Readonly<Record<string, string>> = {
   // IB Psychology HL and SL launch without explanations (2026-12-16), as IB Business Management did; same launch-first rule.
   "ib-psychology-hl": "IB Psychology HL launches without explanations (2026-12-16).",
   "ib-psychology-sl": "IB Psychology SL launches without explanations (2026-12-16).",
+  // IB History (2026-12-16), the same launch-first rule: the banks go live first, explanations follow if they are used.
+  "ib-history-hl": "IB History HL launches without explanations (2026-12-16).",
+  "ib-history-sl": "IB History SL launches without explanations (2026-12-16).",
 };
 
 describe("article claim: every IGCSE and IB question has a worked explanation", () => {

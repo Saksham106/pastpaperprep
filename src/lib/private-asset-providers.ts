@@ -27,6 +27,8 @@ const R2_PRIVATE_BANKS: ReadonlySet<string> = new Set<BankSlug>([
   "ib-business-management-sl",
   "ib-psychology-hl",
   "ib-psychology-sl",
+  "ib-history-hl",
+  "ib-history-sl",
   "a-level-maths-9709",
   "a-level-physics-9702",
   "a-level-chemistry-9701",

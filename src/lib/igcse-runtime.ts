@@ -13,6 +13,7 @@ import computerScienceTaxonomy from "@/data/igcse-computer-science-0478-taxonomy
 import ibComputerScienceTaxonomy from "@/data/ib-computer-science-taxonomy.json";
 import ibBusinessManagementTaxonomy from "@/data/ib-business-management-taxonomy.json";
 import ibPsychologyTaxonomy from "@/data/ib-psychology-taxonomy.json";
+import ibHistoryTaxonomy from "@/data/ib-history-taxonomy.json";
 import aLevelMaths9709Taxonomy from "@/data/a-level-maths-9709-taxonomy.json";
 import aLevelPhysics9702Taxonomy from "@/data/a-level-physics-9702-taxonomy.json";
 import aLevelChemistry9701Taxonomy from "@/data/a-level-chemistry-9701-taxonomy.json";
@@ -191,6 +192,8 @@ export const IGCSE_RUNTIME_COUNTS = {
   "ib-business-management-sl": [218, 41],
   "ib-psychology-hl": [402, 55],
   "ib-psychology-sl": [372, 45],
+  "ib-history-hl": [3703, 138],
+  "ib-history-sl": [931, 49],
   "a-level-maths-9709": [2118, 256],
   "a-level-physics-9702": [2627, 132],
   "a-level-chemistry-9701": [2220, 123],
@@ -221,6 +224,8 @@ const ARTIFACT_FILES: Record<IGCSEReleaseBankSlug, string> = {
   "ib-business-management-sl": join(process.cwd(), "src/data/production/ib-business-management-sl.json"),
   "ib-psychology-hl": join(process.cwd(), "src/data/production/ib-psychology-hl.json"),
   "ib-psychology-sl": join(process.cwd(), "src/data/production/ib-psychology-sl.json"),
+  "ib-history-hl": join(process.cwd(), "src/data/production/ib-history-hl.json"),
+  "ib-history-sl": join(process.cwd(), "src/data/production/ib-history-sl.json"),
   "a-level-maths-9709": join(process.cwd(), "src/data/production/a-level-maths-9709.json"),
   "a-level-physics-9702": join(process.cwd(), "src/data/production/a-level-physics-9702.json"),
   "a-level-chemistry-9701": join(process.cwd(), "src/data/production/a-level-chemistry-9701.json"),
@@ -251,6 +256,8 @@ const RUNTIME_TAXONOMIES: Record<IGCSEReleaseBankSlug, unknown> = {
   "ib-business-management-sl": ibBusinessManagementTaxonomy,
   "ib-psychology-hl": ibPsychologyTaxonomy,
   "ib-psychology-sl": ibPsychologyTaxonomy,
+  "ib-history-hl": ibHistoryTaxonomy,
+  "ib-history-sl": ibHistoryTaxonomy,
   "a-level-maths-9709": aLevelMaths9709Taxonomy,
   "a-level-physics-9702": aLevelPhysics9702Taxonomy,
   "a-level-chemistry-9701": aLevelChemistry9701Taxonomy,
@@ -281,6 +288,8 @@ const EXPECTED_CANDIDATE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "ib-business-management-sl": "8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578",
   "ib-psychology-hl": "60957793d0d1b09547d2a776ce158769490d3227790928606ef855b4c8fc490b",
   "ib-psychology-sl": "7ffe49ad08c4f2523fdb6f8be2bbf1238546e27e51976105384b802b10ca7cd1",
+  "ib-history-hl": "e227903ee67fb61c7ea3fb68dc3401dfaaa09d8c469cb5d114c22731b4ec5301",
+  "ib-history-sl": "5ff7b343db77fa6ad62fa9b50ada8408775b56787c56258492efa2f08d944d62",
   "a-level-maths-9709": "5cdeebc4a0d84f9878f6204b8b6d318a5b91fe7c216c46187a34383b1757c3fa",
   "a-level-physics-9702": "625c919f2ca5373a21be622a07c2c420656d5df2eda3e3f5b13bd82120874099",
   "a-level-chemistry-9701": "1c9b6408fce87d5ccdbdf15e3f141ca70b58b70b1093b54bf22e130a64a7c9e4",
@@ -311,6 +320,8 @@ const EXPECTED_SOURCE_SHA256: Record<IGCSEReleaseBankSlug, string> = {
   "ib-business-management-sl": "8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578",
   "ib-psychology-hl": "60957793d0d1b09547d2a776ce158769490d3227790928606ef855b4c8fc490b",
   "ib-psychology-sl": "7ffe49ad08c4f2523fdb6f8be2bbf1238546e27e51976105384b802b10ca7cd1",
+  "ib-history-hl": "e227903ee67fb61c7ea3fb68dc3401dfaaa09d8c469cb5d114c22731b4ec5301",
+  "ib-history-sl": "5ff7b343db77fa6ad62fa9b50ada8408775b56787c56258492efa2f08d944d62",
   "a-level-maths-9709": "5cdeebc4a0d84f9878f6204b8b6d318a5b91fe7c216c46187a34383b1757c3fa",
   "a-level-physics-9702": "625c919f2ca5373a21be622a07c2c420656d5df2eda3e3f5b13bd82120874099",
   "a-level-chemistry-9701": "1c9b6408fce87d5ccdbdf15e3f141ca70b58b70b1093b54bf22e130a64a7c9e4",

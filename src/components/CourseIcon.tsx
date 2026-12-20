@@ -1,10 +1,11 @@
-import { Atom, Brain, ChartLineUp, Cpu, Dna, Flask, MathOperations, Microscope } from "@phosphor-icons/react/dist/ssr";
-export type CourseTone = "math" | "chemistry" | "physics" | "biology" | "economics" | "coordinated" | "computer-science" | "psychology";
+import { Atom, Brain, ChartLineUp, Cpu, Dna, Flask, MathOperations, Microscope, Scroll } from "@phosphor-icons/react/dist/ssr";
+export type CourseTone = "math" | "chemistry" | "physics" | "biology" | "economics" | "coordinated" | "computer-science" | "psychology" | "history";
 
 export function courseToneForBank(bank: { subject: string }): CourseTone {
   // CBSE Class 10 Science is one combined science paper, like Co-ordinated Sciences.
   if (bank.subject.includes("Co-ordinated") || /^Science\b/.test(bank.subject)) return "coordinated";
   if (bank.subject.includes("Computer Science")) return "computer-science";
+  if (bank.subject.includes("History")) return "history";
   if (bank.subject.includes("Chemistry")) return "chemistry";
   if (bank.subject.includes("Physics")) return "physics";
   if (bank.subject.includes("Biology")) return "biology";
@@ -34,7 +35,9 @@ export function CourseIcon({ tone, marker = true }: { tone: CourseTone; marker?:
               ? Cpu
               : tone === "psychology"
                 ? Brain
-                : MathOperations;
+                : tone === "history"
+                  ? Scroll
+                  : MathOperations;
 
   return (
     <span className="course-icon" data-course-icon={marker ? tone : undefined} aria-hidden="true">
