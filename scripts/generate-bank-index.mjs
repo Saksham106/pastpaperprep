@@ -402,16 +402,6 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
   return metadata;
 }
 
-/** Same rule as rawAlsoIn in src/lib/questions.ts: keep only complete printings (year, session, zone, paper). */
-function rawAlsoIn(value) {
-  if (!Array.isArray(value)) return [];
-  return value.flatMap((entry) => {
-    const item = entry && typeof entry === "object" ? entry : {};
-    const set = { year: integer(item.year), session: typeof item.session === "string" ? item.session : "", zone: typeof item.zone === "string" ? item.zone : "", paper: integer(item.paper) };
-    return set.year && set.session && set.zone && set.paper ? [set] : [];
-  });
-}
-
 function sortQuestions(a, b) {
   return b.year - a.year
     || a.paper - b.paper
