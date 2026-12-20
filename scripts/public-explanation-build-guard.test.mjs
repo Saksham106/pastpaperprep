@@ -18,6 +18,9 @@ function buildSandbox() {
   mkdirSync(join(root, "node_modules/next/dist/bin"), { recursive: true });
   // A controlled build sentinel, not a real build or any premium content.
   writeFileSync(join(root, "node_modules/next/dist/bin/next.js"), 'require("node:fs").writeFileSync("build-started", "yes");');
+  // The wrapper also runs the type check as its own step; a no-op stands in for tsc.
+  mkdirSync(join(root, "node_modules/typescript/bin"), { recursive: true });
+  writeFileSync(join(root, "node_modules/typescript/bin/tsc"), "");
   return root;
 }
 

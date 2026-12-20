@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-// Runs `next build` inside the memory of Vercel's build machine (8 GB, two page workers).
+// Runs `next build` inside the memory of Vercel's build machine (8 GB, two page workers), in three processes:
+//   1. `next build --experimental-build-mode=compile`  Turbopack compiles everything (~5 GB, mostly native memory)
+//   2. `tsc --noEmit`                                   the type check `next build` would run (~3.5 GB)
+//   3. `next build --experimental-build-mode=generate` page data and static pages (two workers, ~5.4 GB)
+// Each step exits before the next starts, so its memory goes back to the machine. Run as one `next build`, the
+// main process sometimes kept Turbopack's ~4.6 GB through page generation, on top of both workers: release #691
+// (7,258 pages) peaked at 7.7–8.8 GB in CI. Split, the same build peaked at 6.0 GB (diagnostic PR #692,
+// 2026-12-20). Compile and generate modes skip Next's own type check, which is why step 2 runs it.
 //
 // Two heap limits travel in NODE_OPTIONS:
 // - --max-old-space-size (MAIN_HEAP_MB) for the main build process. When both flags are set, V8 uses this one.
@@ -25,6 +32,8 @@ import { join } from "node:path";
 
 export const MAIN_HEAP_MB = 4096;
 export const WORKER_HEAP_MB = 2560;
+// The type check runs alone (step 2), so it can have more room than the main build process.
+export const TSC_HEAP_MB = 6144;
 const SAMPLE_MS = 2000;
 
 // `next build` is always a production build, regardless of client flags or NODE_ENV.
@@ -99,32 +108,56 @@ function sampleTree(rootPid) {
   }
 }
 
+/** The build's three steps, each run as its own process (see the top of this file). */
+export function buildSteps(nextBin, tscBin, extraArgs = []) {
+  return [
+    { label: "compile", args: [nextBin, "build", "--experimental-build-mode=compile", ...extraArgs], heap: "next" },
+    { label: "typecheck", args: [`--max-old-space-size=${TSC_HEAP_MB}`, tscBin, "--noEmit"], heap: "none" },
+    { label: "generate", args: [nextBin, "build", "--experimental-build-mode=generate", ...extraArgs], heap: "next" },
+  ];
+}
+
+// Runs one step, sampling its process tree into `peak`; resolves with the exit code.
+function runStep(step, env, peak) {
+  return new Promise((resolve) => {
+    console.log(`next-build: ${step.label}`);
+    const child = spawn(process.execPath, step.args, { env, stdio: "inherit" });
+    const timer = setInterval(() => {
+      const now = sampleTree(child.pid);
+      if (now && now.totalMb > peak.totalMb) Object.assign(peak, now, { step: step.label });
+    }, SAMPLE_MS);
+    child.on("exit", (code) => {
+      clearInterval(timer);
+      resolve(code ?? 1);
+    });
+  });
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   assertNoPublicExplanationFixtures();
   const heap = heapOptions();
   console.log(`next-build: heap options ${heap.join(" ")}`);
-  const nodeOptions = [process.env.NODE_OPTIONS, ...heap].filter(Boolean).join(" ");
-  const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
-  const child = spawn(process.execPath, [nextBin, "build", ...process.argv.slice(2)], {
-    env: { ...process.env, NODE_OPTIONS: nodeOptions },
-    stdio: "inherit",
-  });
-  let peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "" };
-  const timer = setInterval(() => {
-    const now = sampleTree(child.pid);
-    if (now && now.totalMb > peak.totalMb) peak = now;
-  }, SAMPLE_MS);
-  child.on("exit", (code) => {
-    clearInterval(timer);
-    if (peak.totalMb) {
-      console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB): ${peak.detail}`);
+  const nextEnv = { ...process.env, NODE_OPTIONS: [process.env.NODE_OPTIONS, ...heap].filter(Boolean).join(" ") };
+  const require = createRequire(import.meta.url);
+  const nextBin = require.resolve("next/dist/bin/next");
+  const tscBin = require.resolve("typescript/bin/tsc");
+  const peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "", step: "" };
+  let code = 0;
+  for (const step of buildSteps(nextBin, tscBin, process.argv.slice(2))) {
+    code = await runStep(step, step.heap === "next" ? nextEnv : process.env, peak);
+    if (code !== 0) {
+      console.error(`next-build: ${step.label} failed (exit ${code})`);
+      break;
     }
-    if (code !== 0) process.exit(code ?? 1);
-    const failure = budgetFailure(peak.totalMb, Number(process.env.NEXT_BUILD_MEMORY_BUDGET_MB) || 0);
-    if (failure) {
-      console.error(process.env.GITHUB_ACTIONS ? `::error::${failure}` : failure);
-      process.exit(1);
-    }
-    process.exit(0);
-  });
+  }
+  if (peak.totalMb) {
+    console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB): ${peak.detail} [during ${peak.step}]`);
+  }
+  if (code !== 0) process.exit(code);
+  const failure = budgetFailure(peak.totalMb, Number(process.env.NEXT_BUILD_MEMORY_BUDGET_MB) || 0);
+  if (failure) {
+    console.error(process.env.GITHUB_ACTIONS ? `::error::${failure}` : failure);
+    process.exit(1);
+  }
+  process.exit(0);
 }
