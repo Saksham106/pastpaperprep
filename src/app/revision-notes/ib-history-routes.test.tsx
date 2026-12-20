@@ -106,6 +106,17 @@ describe("IB History course", () => {
     }
   });
 
+  it("prerenders every lesson except the lean and survey ones, which render on first visit", () => {
+    expect(lessonRoute.dynamicParams).toBe(true);
+    const prebuilt = new Set(lessonRoute.generateStaticParams().map((params) => `${params.topic}/${params.lesson}`));
+    const onDemand = new Set(course.items.items.filter((entry) => ["lean", "survey"].includes((entry as { depth?: string }).depth ?? "")).map((entry) => entry.item));
+    expect(onDemand.size).toBeGreaterThan(0);
+    for (const lesson of course.lessons) {
+      const key = lessonPath(course, lesson).split("/").slice(3).join("/");
+      expect(prebuilt.has(key), lesson.item).toBe(!onDemand.has(lesson.item));
+    }
+  });
+
   it("renders a lesson under the preview flag", async () => {
     process.env.NOTES_PREVIEW = "1";
     const restore = setCourseLessonsForTests(course.slug, { ...lessonFixture, sections: [{ id: "s", heading: "The League's response", blocks: [{ type: "text", text: "The Lytton Commission reported in October 1932." }] }], before: [] }, ["PS3.3"]);
