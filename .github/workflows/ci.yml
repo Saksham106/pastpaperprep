@@ -111,7 +111,7 @@ jobs:
       - run: npm ci
       # Runs prebuild generation, next build and the postbuild private-sourcemap check.
       - name: Build
-        run: npm run build
+        run: npm run build -- --experimental-debug-memory-usage
         env:
           # Vercel builds with NODE_ENV=production; the IB Economics gate requires it.
           # Set here, not job-wide, so `npm ci` still installs devDependencies.

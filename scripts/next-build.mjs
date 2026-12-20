@@ -20,7 +20,7 @@
 // shows how close it came. With NEXT_BUILD_MEMORY_BUDGET_MB set (CI), a peak above that budget fails the build.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { lstatSync } from "node:fs";
+import { lstatSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const MAIN_HEAP_MB = 4096;
@@ -99,6 +99,28 @@ function sampleTree(rootPid) {
   }
 }
 
+
+// DIAGNOSTIC (throwaway branch): who holds the memory, and what kind.
+function diagSample(rootPid) {
+  let out;
+  try { out = execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss=,args="], { encoding: "utf8" }); } catch { return null; }
+  const rows = new Map(); const kids = new Map();
+  for (const line of out.split("\n")) {
+    const m = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$/.exec(line); if (!m) continue;
+    const [pid, ppid, kb] = [m[1], m[2], m[3]].map(Number);
+    rows.set(pid, { pid, ppid, mb: Math.round(kb / 1024), args: m[4].slice(0, 140) });
+    if (!kids.has(ppid)) kids.set(ppid, []); kids.get(ppid).push(pid);
+  }
+  const list = []; const q = rows.has(rootPid) ? [[rootPid, 0]] : [];
+  while (q.length) { const [pid, depth] = q.pop(); list.push({ ...rows.get(pid), depth }); for (const k of kids.get(pid) ?? []) q.push([k, depth + 1]); }
+  return { total: list.reduce((a, r) => a + r.mb, 0), list: list.sort((a, b) => b.mb - a.mb) };
+}
+function procStatus(pid) {
+  try {
+    const t = readFileSync(`/proc/${pid}/status`, "utf8");
+    return ["VmRSS", "RssAnon", "RssFile", "RssShmem", "VmSwap", "Threads"].map((k) => { const m = new RegExp(`^${k}:\\s+(.*)$`, "m").exec(t); return m ? `${k}=${m[1].replace(/\s+/g, "")}` : ""; }).join(" ");
+  } catch { return "n/a"; }
+}
 if (import.meta.url === `file://${process.argv[1]}`) {
   assertNoPublicExplanationFixtures();
   const heap = heapOptions();
@@ -110,14 +132,23 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     stdio: "inherit",
   });
   let peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "" };
+  let diagPeak = null; let tick = 0;
   const timer = setInterval(() => {
     const now = sampleTree(child.pid);
     if (now && now.totalMb > peak.totalMb) peak = now;
+    const d = diagSample(child.pid);
+    if (d && (!diagPeak || d.total > diagPeak.total)) diagPeak = { ...d, status: d.list.slice(0, 3).map((r) => `${r.pid}: ${procStatus(r.pid)}`) };
+    if (d && ++tick % 10 === 0) console.log(`diag t=${tick * 2}s total=${d.total} ` + d.list.slice(0, 4).map((r) => `[${r.mb}MB pid=${r.pid} ppid=${r.ppid} d=${r.depth} ${r.args.slice(0, 70)}]`).join(" "));
   }, SAMPLE_MS);
   child.on("exit", (code) => {
     clearInterval(timer);
     if (peak.totalMb) {
       console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB): ${peak.detail}`);
+    }
+    if (diagPeak) {
+      console.log(`diag PEAK total=${diagPeak.total}`);
+      for (const r of diagPeak.list.slice(0, 8)) console.log(`diag PEAK ${r.mb}MB pid=${r.pid} ppid=${r.ppid} depth=${r.depth} ${r.args}`);
+      for (const line of diagPeak.status) console.log(`diag PEAK status ${line}`);
     }
     if (code !== 0) process.exit(code ?? 1);
     const failure = budgetFailure(peak.totalMb, Number(process.env.NEXT_BUILD_MEMORY_BUDGET_MB) || 0);
