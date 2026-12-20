@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BANK_CATALOG } from "@/lib/catalog";
@@ -7,7 +7,11 @@ const sql = readFileSync(join(process.cwd(), "supabase/migrations/20261204150000
 
 describe("practice_results migration", () => {
   it("accepts every bank in the catalogue (a new bank's release migration must add it here too)", () => {
-    const list = /constraint practice_results_bank check \(bank_slug in \(([\s\S]*?)\)\)/.exec(sql)?.[1] ?? "";
+    // The latest definition wins: a bank release migration re-adds the constraint with its slugs.
+    const directory = join(process.cwd(), "supabase/migrations");
+    const latest = readdirSync(directory).filter((file) => file.endsWith(".sql")).sort()
+      .map((file) => readFileSync(join(directory, file), "utf8")).filter((text) => /constraint practice_results_bank check/.test(text)).at(-1) ?? "";
+    const list = /constraint practice_results_bank check \(bank_slug in \(([\s\S]*?)\)\)/.exec(latest)?.[1] ?? "";
     const banks = [...list.matchAll(/'([^']+)'/g)].map((match) => match[1]).sort();
     expect(banks).toEqual(BANK_CATALOG.map((bank) => bank.slug).sort());
   });

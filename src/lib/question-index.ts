@@ -41,7 +41,7 @@ export type PublicQuestionMetadata = {
   hasExplanation?: true;
   /** Only "both", and only where the paper alone would give one route (see resolveCourseRoute). */
   syllabusRoute?: "both";
-  /** CBSE: the other sets (year, session, set) this question is printed in, so set filters find every printing. */
+  /** CBSE (and IB Psychology's repeated time-zone prompts): the other sets (year, session, set) this question is printed in, so set filters find every printing. */
   alsoIn?: QuestionSet[];
 };
 

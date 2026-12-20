@@ -14,6 +14,8 @@ export const PRIVATE_RUNTIME_OBJECT_PREFIXES: Partial<Record<BankSlug, string>> 
   "ib-computer-science-sl": "ib-computer-science-sl/releases/full391-v1-302f6c9461e6/",
   "ib-business-management-hl": "ib-business-management-hl/releases/full260-v1-4ff98d61200c/",
   "ib-business-management-sl": "ib-business-management-sl/releases/full218-v1-ada0f6fad25c/",
+  "ib-psychology-hl": "ib-psychology-hl/releases/full402-v1-60957793d0d1/",
+  "ib-psychology-sl": "ib-psychology-sl/releases/full372-v1-7ffe49ad08c4/",
   "a-level-maths-9709": "a-level-maths-9709/releases/full2118-v1-191db74b1cb4/",
   "a-level-physics-9702": "a-level-physics-9702/releases/full2627-v1-625c919f2ca5/",
   "a-level-chemistry-9701": "a-level-chemistry-9701/releases/full2220-v1-1c9b6408fce8/",
