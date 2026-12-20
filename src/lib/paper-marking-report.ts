@@ -24,17 +24,18 @@ export function isMainTopicInList(topics: readonly string[], topic: string): boo
 }
 const STATUS_LABEL = /earlier syllabus|needing section review/i;
 
-export type PracticeLinkOptions = { route?: string; partial?: boolean; free?: boolean };
+export type PracticeLinkOptions = { route?: string; partial?: boolean; free?: boolean | null };
 
 /** `route`: the paper's own tier ("core" / "extended"), so a Core paper never opens on the Extended default.
  * `partial`: list secondary-topic matches too, for a topic the paper cites only as a secondary.
- * `free`: false when the topic has no free question, so the link never opens an empty list (default true). */
+ * `free`: true opens the free preview (default); false writes free=0, the full list, for a topic with no free question
+ * at that tier and depth (guests otherwise default to free-only and would see nothing); null names neither. */
 export function topicPracticeHref(topic: string, bankSlug = 'igcse-chemistry-0620', options: PracticeLinkOptions = {}): string {
   const { route, partial = false, free = true } = options;
   // Without a paper tier the link names none, so the student's saved tier applies.
   const bank = route ? bankSlug : undefined;
   const state = parseExplorerState({ topic, ...(route ? { route } : {}), ...(partial ? { partial: '1' } : {}), ...(free ? { free: '1' } : {}) }, { bank });
-  return `/banks/${encodeURIComponent(bankSlug)}?${serializeExplorerState(state, { bank })}`;
+  return `/banks/${encodeURIComponent(bankSlug)}?${serializeExplorerState(state, { bank, persistFreeChoice: free === false })}`;
 }
 
 function compareReview(a: TopicReview, b: TopicReview): number {

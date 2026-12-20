@@ -95,7 +95,8 @@ export function matchTopics(topics: readonly SearchTopic[], query: string, limit
   const text = query.trim().toLowerCase();
   if (text.length < 3) return [];
   const bySize = (a: SearchTopic, b: SearchTopic) => b.count - a.count;
-  const starts = topics.filter(t => t.label.toLowerCase().startsWith(text)).sort(bySize);
+  // The exact label first ("Programming" before "Programming concepts"), then longer labels, biggest first.
+  const starts = topics.filter(t => t.label.toLowerCase().startsWith(text)).sort((a, b) => Number(b.label.toLowerCase() === text) - Number(a.label.toLowerCase() === text) || bySize(a, b));
   const contains = topics.filter(t => !t.label.toLowerCase().startsWith(text) && t.label.toLowerCase().includes(text)).sort(bySize);
   const phrase = new Set([...starts, ...contains]);
   const parsed = parseSearchQuery(text);
@@ -108,26 +109,37 @@ export function matchTopics(topics: readonly SearchTopic[], query: string, limit
     .sort((a, b) => b.n - a.n || bySize(a.t, b.t)).map(({ t }) => t).slice(0, limit);
 }
 
+/** Board and level words. They narrow which banks a subject word may match, but never pick a bank on their own:
+ * "igcse history" names no subject we have, and "standard" in "Standard form" is a topic word, not Standard Level. */
+const QUALIFIERS = new Set(["igcse", "cambridge", "ib", "alevel", "a-level", "cbse", "class", "10th", "12th", "hl", "sl", "higher", "standard", "level", "diploma", "international"]);
+/** "Class 12" / "CBSE 10" is a CBSE class, not Cambridge paper component 12. */
+const CBSE_CLASS = /\b(class|cbse)\s+(10|12)(?:th)?\b/gi;
+
 /**
- * Splits a query into the subject it names and the topic words left over. The banks that cover the most query words
- * win ("ib physics hl waves" -> IB Physics HL, rest "waves"); words no winning bank answers to are the topic words.
+ * Splits a query into the subject it names and the topic words left over ("ib physics hl waves" -> IB Physics HL, rest
+ * "waves"). Board and level words are hard constraints: a bank must answer to every one the query uses. At least one
+ * subject or syllabus-code word must match, and the banks matching the most of them win. Null when nothing qualifies.
  */
 export function resolveSubjectScope(subjects: readonly SearchSubject[], query: string, option?: string): { banks: SearchSubject[]; rest: string } | null {
   const skip = optionWords(option);
-  const wanted = words(query).filter(word => !PAPERISH.test(word) && !STOPWORDS.has(word) && !skip.has(word));
+  // "A Level" / "AS level" is one board word.
+  const wanted = words(query.toLowerCase().replace(/\b(?:a|as)[\s-]?levels?\b/g, "alevel").replace(CBSE_CLASS, "$1 $2th"))
+    .filter(word => !PAPERISH.test(word) && !STOPWORDS.has(word) && !skip.has(word) && word !== "a");
   const covers = (s: SearchSubject, word: string) => s.terms.some(term => term.startsWith(word));
-  let best = 0;
-  const scored = subjects.map(s => ({ s, n: wanted.filter(word => covers(s, word)).length }));
-  for (const { n } of scored) best = Math.max(best, n);
+  const qualifiers = wanted.filter(word => QUALIFIERS.has(word));
+  const subjectWords = wanted.filter(word => !QUALIFIERS.has(word));
+  const scored = subjects.filter(s => qualifiers.every(word => covers(s, word)))
+    .map(s => ({ s, n: subjectWords.filter(word => covers(s, word)).length }));
+  const best = Math.max(0, ...scored.map(({ n }) => n));
   if (!best) return null;
   const banks = scored.filter(({ n }) => n === best).map(({ s }) => s);
-  const rest = wanted.filter(word => !banks.some(s => covers(s, word)));
+  const rest = subjectWords.filter(word => !banks.some(s => covers(s, word)));
   return { banks, rest: rest.join(" ") };
 }
 
 /** A query names a paper when it has a paper code, or a year/session/paper detail on top of a subject. */
 function paperQuery(query: string): PaperQuery | null {
-  const parsed = parsePaperQuery(query.replace(/\btz\s+(\d)\b/gi, "tz$1"));
+  const parsed = parsePaperQuery(query.replace(/\btz\s+(\d)\b/gi, "tz$1").replace(CBSE_CLASS, "$1"));
   const detail = parsed.component || parsed.paper || parsed.year || parsed.session || parsed.tz;
   return detail ? parsed : null;
 }
@@ -154,14 +166,19 @@ export function searchSite(index: SearchIndex, papers: SearchPapers | null, quer
     }
   }
   // A named subject scopes the topic words: in-bank topics first, other banks' topics only as a weaker tail.
-  const scope = parsed || subjects.length ? null : resolveSubjectScope(index.subjects, text);
+  // An exact topic name is the student's answer as typed; never reinterpret its words as a subject.
+  const exactTopic = index.topics.some(t => t.label.toLowerCase() === text.toLowerCase());
+  const scope = parsed || subjects.length || exactTopic ? null : resolveSubjectScope(index.subjects, text);
   const scoped = scope && scope.rest ? scope : null;
   let topics: SearchTopic[] = [];
   let inBank = false;
   if (!parsed) {
     if (scoped) {
       const banks = new Set(scoped.banks.map(s => s.bank));
-      const local = matchTopics(index.topics.filter(t => banks.has(t.bank)), scoped.rest);
+      // A label the query ends with is the topic as typed, "(A Level)" and all; the longest such label wins.
+      const lower = text.toLowerCase();
+      const exact = index.topics.filter(t => banks.has(t.bank) && lower.endsWith(` ${t.label.toLowerCase()}`)).sort((a, b) => b.label.length - a.label.length).slice(0, 1);
+      const local = [...new Set([...exact, ...matchTopics(index.topics.filter(t => banks.has(t.bank)), scoped.rest)])].slice(0, 6);
       inBank = local.length > 0;
       const rest = matchTopics(index.topics.filter(t => !banks.has(t.bank)), scoped.rest, 3);
       topics = [...local, ...rest].slice(0, 6);

@@ -165,6 +165,32 @@ describe("site search: subject first, topic words inside it", () => {
     expect(r.subjects[0].bank).toBe("ib-physics-hl");
   });
 
+  it("never picks a bank from board or level words alone, and keeps an exact topic as typed", () => {
+    const withMaths: SearchIndex = {
+      ...idx,
+      subjects: [...subjects, sub("igcse", "IGCSE Mathematics 0580", ["Cambridge IGCSE"]), sub("ib-chemistry-sl", "IB Chemistry SL", ["Standard Level", "IB Diploma"])],
+      topics: [...idx.topics, topic("igcse", "Standard form", 60), topic("ib-chemistry-sl", "Formulae and equations", 300)],
+    };
+    for (const query of ["igcse history", "igcse english"]) {
+      const r = searchSite(withMaths, null, query);
+      expect(r.intent, query).toBe("none");
+      expect(r.subjects, query).toHaveLength(0);
+    }
+    const r = searchSite(withMaths, null, "Standard form");
+    expect(r.intent).toBe("topic");
+    expect(r.topics[0].href).toBe("/banks/igcse/standard-form");
+  });
+
+  it("reads Class 12 as a CBSE class, not paper component 12", () => {
+    const cbse: SearchIndex = {
+      version: SEARCH_INDEX_VERSION,
+      subjects: [sub("cbse-12-physics", "CBSE Class 12 Physics", ["CBSE", "Class 12", "042"]), sub("cbse-10-science", "CBSE Class 10 Science", ["CBSE", "Class 10", "086"])],
+      topics: [topic("cbse-12-physics", "Wave Optics", 80), topic("cbse-10-science", "Light Reflection and Refraction", 90)],
+    };
+    expect(looksLikePaper("CBSE Class 12 Physics Wave Optics")).toBe(false);
+    expect(searchSite(cbse, null, "CBSE Class 12 Physics Wave Optics").topics[0]?.href).toBe("/banks/cbse-12-physics/wave-optics");
+  });
+
   it("finds a topic from the real search index by subject name plus topic label", () => {
     const file = "public/search/index.json";
     if (!existsSync(file)) return;

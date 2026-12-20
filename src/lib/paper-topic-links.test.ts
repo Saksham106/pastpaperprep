@@ -1,6 +1,10 @@
 // @vitest-environment node
-import { freeTopics } from '@/lib/past-paper-pages';
-import { readFileSync } from 'node:fs';
+import { freeListing } from '@/lib/past-paper-pages';
+import { PUBLIC_BANK_INDEX_FILES } from '@/lib/bank-index-manifest';
+import { publicMetadataToQuestion, type PublicQuestionMetadata } from '@/lib/question-index';
+import { matchesCourseRoute } from '@/lib/course-route';
+import { isPreviewQuestion } from '@/lib/access';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseExplorerState } from './explorer-state';
 import { paperTierRoute, paperTopicHref, type PaperQuestion } from './paper-question-links';
@@ -69,21 +73,47 @@ describe('paper topic links list the questions they cite', () => {
   });
 });
 
-describe('free preview link', () => {
-  it('adds free=1 only for a topic with a free question, and never changes the route', () => {
-    const q: PaperQuestion = { id: '0625-2023-m-12-q38', number: 38, marks: 1, topics: ['Space physics'] };
-    const withFree = new URL(paperTopicHref('igcse-physics-0625', 'Space physics', [q], { route: 'Core', freeTopics: { main: new Set(['Space physics']), any: new Set(['Space physics']) } }), 'https://x.test');
-    const noFree = new URL(paperTopicHref('igcse-physics-0625', 'Space physics', [q], { route: 'Core', freeTopics: { main: new Set(['Forces']), any: new Set(['Forces', 'Space physics']) } }), 'https://x.test');
-    expect(withFree.searchParams.get('free')).toBe('1');
-    expect(noFree.searchParams.has('free')).toBe(false);
-    expect(noFree.searchParams.get('route')).toBe('core');
-  });
-});
+describe('report links never strand a guest', () => {
+  const indexFile = (bank: BankSlug) => (PUBLIC_BANK_INDEX_FILES as Partial<Record<BankSlug, string>>)[bank];
+  const present = (bank: BankSlug) => { const file = indexFile(bank); return Boolean(file && existsSync(`public/bank-index/${file}`)); };
+  /** What a signed-out student sees from a link: the explorer's parsing (guests default to free-only), route and filter. */
+  function guestListed(bank: BankSlug, href: string) {
+    const all = (JSON.parse(readFileSync(`public/bank-index/${indexFile(bank)}`, 'utf8')).questions as PublicQuestionMetadata[]).map(q => publicMetadataToQuestion(q, bank));
+    const url = new URL(href, 'https://pastpaperprep.com');
+    const state = parseExplorerState(Object.fromEntries(url.searchParams), { bank, defaultFreeOnly: true });
+    const routed = all.filter(q => matchesCourseRoute(q.syllabusRoute, state.courseRoute));
+    const matched = filterQuestions(routed, { ...state.filters, mainTopicOnly: !state.partialTopics });
+    return state.freeOnly ? matched.filter(q => isPreviewQuestion(bank, q.id)) : matched;
+  }
+  const reportHrefs = (bank: BankSlug, id: string) => {
+    const paper = manifest(bank).papers.find(p => p.summary.id === id)!;
+    const questions = paper.questions.map(q => ({ id: q.id, number: q.number, marks: q.maxMarks, topics: q.topics }));
+    const listing = freeListing(bank);
+    return Object.fromEntries([...new Set(questions.flatMap(q => q.topics))].map(t => [t, paperTopicHref(bank, t, questions, { route: paper.summary.route, freeListing: listing })]));
+  };
 
-describe('free topics from the real bank index', () => {
-  const ft = freeTopics('igcse-physics-0625');
-  it.skipIf(!ft)('0625 Space physics has no free main-topic question, so the report link opens the full list', () => {
-    expect(ft!.main.length).toBeGreaterThan(5);
-    expect(ft!.main).not.toContain('Space physics');
+  it.skipIf(!present('igcse'))('0580 June 2021 P11 Statistics keeps Core and lists questions', () => {
+    const href = reportHrefs('igcse', '0580-2021-june-11').Statistics;
+    expect(new URL(href, 'https://x.test').searchParams.get('route')).toBe('core');
+    expect(guestListed('igcse', href).length).toBeGreaterThan(0);
+  });
+
+  it.skipIf(!present('igcse-physics-0625'))('0625 March 2023 P12 Space physics opens the full list when nothing free matches', () => {
+    const href = reportHrefs('igcse-physics-0625', '0625-2023-m-12')['Space physics'];
+    expect(new URL(href, 'https://x.test').searchParams.get('free')).toBe('0');
+    expect(guestListed('igcse-physics-0625', href).length).toBeGreaterThan(0);
+  });
+
+  it.each(['igcse', 'igcse-physics-0625', 'igcse-chemistry-0620'] as const)('every %s Core paper report link lists something for a guest', bank => {
+    if (!present(bank)) return;
+    let checked = 0;
+    for (const paper of manifest(bank).papers.filter(p => p.summary.route === 'Core' && p.summary.reportAvailable)) {
+      for (const [topic, href] of Object.entries(reportHrefs(bank, paper.summary.id))) {
+        if (/earlier syllabus|needing section review/i.test(topic)) continue;
+        checked++;
+        expect(guestListed(bank, href).length, `${paper.summary.id} ${topic}`).toBeGreaterThan(0);
+      }
+    }
+    expect(checked).toBeGreaterThan(50);
   });
 });

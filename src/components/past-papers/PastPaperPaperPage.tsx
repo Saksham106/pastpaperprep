@@ -73,7 +73,7 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
   const RAIL_TOPICS = 4;
   const p = detail.summary;
   // The paper's own tier, and secondary-topic depth where a cited question is filed under the topic only as a secondary.
-  const topicHref = (topic: string, freeTopics?: { main: ReadonlySet<string>; any: ReadonlySet<string> }) => paperTopicHref(bank.slug, topic, questions, { route: p.route, freeTopics });
+  const topicHref = (topic: string) => paperTopicHref(bank.slug, topic, questions, { route: p.route });
   const subject = subjectSlugForBank(bank.slug);
   const name = subjectSearchName(bank);
   const insertLabel = detail.documents.insert?.label;
@@ -92,9 +92,7 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
   const facts = [p.route === 'Core' || p.route === 'Extended' ? p.route : null, p.durationMinutes !== null ? formatDuration(p.durationMinutes) : null, p.maxMarks !== null ? `${p.maxMarks} marks` : null, isCambridge(p) && /^\d$/.test(p.variant) ? `Variant ${p.variant}` : tz].filter((fact): fact is string => !!fact);
   const codes = paperCodes(bank, p);
   const reader: PaperReaderConfig = { id: p.id, title: copy.h1, subject: p.subject, syllabusCode: p.syllabusCode, qualification: p.qualification, sessionLabel: `${p.session} ${p.year}`, component: p.paper, paperName: label, variant: p.variant, durationMinutes: p.durationMinutes, maxMarks: p.maxMarks, sources: detail.sources, ...(insertLabel && detail.sources.insert ? { insertLabel } : {}), bankSlug: bank.slug, reportAvailable: p.reportAvailable, questionPages: questionPages(questions) };
-  const reportTopics = [...new Set(detail.questions.flatMap(q => q.topics))];
-  const freeSet = view.freeTopics ? { main: new Set(view.freeTopics.main), any: new Set(view.freeTopics.any) } : { main: new Set(reportTopics), any: new Set(reportTopics) };
-  const topicHrefs = Object.fromEntries(reportTopics.map(topic => [topic, topicHref(topic, freeSet)]));
+  const topicHrefs = view.reportTopicHrefs;
   const marking = p.reportAvailable && p.maxMarks !== null ? { id: p.id, version: detail.version, bankSlug: bank.slug, title: copy.h1, maxMarks: p.maxMarks, topicHrefs, questions: detail.documents?.markscheme ? withKeyErrata(bank.slug, p.id, detail.documents.markscheme.sha256, detail.questions) : detail.questions } : null;
   const paperNumber = p.paper.toUpperCase();
   const threshold = p.qualification === 'Cambridge IGCSE' ? paperThreshold(subject, p) : null;

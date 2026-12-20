@@ -59,10 +59,14 @@ export function paperTierRoute(route: WholePaperSummary['route']): 'core' | 'ext
 
 /** Practice link for a topic of this paper. Keeps the paper's tier, and lists secondary-topic matches when any question
  * the paper cites for the topic is filed under it only as a secondary (the default depth would drop that question).
- * `freeTopics`: only the self-marking report passes it, to open the free preview for a topic that has a free question;
- * any other topic links to the full list, which unlocks nothing. */
-export function paperTopicHref(bankSlug: string, topic: string, questions: readonly PaperQuestion[], options: { route?: WholePaperSummary['route']; freeTopics?: { main: ReadonlySet<string>; any: ReadonlySet<string> } } = {}): string {
+ * `freeListing`: only the self-marking report passes it. It says whether the free-preview link lists anything (by the
+ * explorer's own parsing and filter); when it doesn't, the link opens the full list (free=0), which unlocks nothing.
+ * Without it the link names no free choice. */
+export function paperTopicHref(bankSlug: string, topic: string, questions: readonly PaperQuestion[], options: { route?: WholePaperSummary['route']; freeListing?: (href: string) => boolean | undefined } = {}): string {
   const cited = questions.filter(q => q.topics.includes(topic));
   const partial = !GENERIC_STATUS_TOPIC.test(topic) && cited.some(q => !isMainTopicInList(q.topics, topic));
-  return topicPracticeHref(topic, bankSlug, { route: paperTierRoute(options.route ?? null), partial, free: (partial ? options.freeTopics?.any : options.freeTopics?.main)?.has(topic) ?? false });
+  const route = paperTierRoute(options.route ?? null);
+  if (!options.freeListing) return topicPracticeHref(topic, bankSlug, { route, partial, free: null });
+  const freeHref = topicPracticeHref(topic, bankSlug, { route, partial, free: true });
+  return options.freeListing(freeHref) === false ? topicPracticeHref(topic, bankSlug, { route, partial, free: false }) : freeHref;
 }

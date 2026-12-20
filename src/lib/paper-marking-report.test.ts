@@ -95,7 +95,9 @@ describe('lesson recommendation', () => {
     const url = new URL(topicPracticeHref('States of matter', 'igcse-chemistry-0620', { route: 'core', partial: true, free: false }), 'https://pastpaperprep.com');
     expect(url.searchParams.get('route')).toBe('core');
     expect(url.searchParams.get('partial')).toBe('1');
-    expect(url.searchParams.has('free')).toBe(false);
-    expect(parseExplorerState(Object.fromEntries(url.searchParams), { bank: 'igcse-chemistry-0620' })).toMatchObject({ courseRoute: 'core', partialTopics: true, freeOnly: false });
+    // free=0, not a missing param: guests default to free-only and would land on the empty free list.
+    expect(url.searchParams.get('free')).toBe('0');
+    expect(parseExplorerState(Object.fromEntries(url.searchParams), { bank: 'igcse-chemistry-0620', defaultFreeOnly: true })).toMatchObject({ courseRoute: 'core', partialTopics: true, freeOnly: false });
+    expect(new URL(topicPracticeHref('States of matter', 'igcse-chemistry-0620', { free: null }), 'https://x.test').searchParams.has('free')).toBe(false);
   });
 });
