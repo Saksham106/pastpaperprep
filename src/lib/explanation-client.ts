@@ -1,3 +1,4 @@
+import { fetchWithAssetRelay } from "@/lib/asset-relay";
 import type { BankSlug } from "@/lib/banks";
 import { parseExplanation, type Explanation } from "@/lib/explanation-format";
 import { isFreePublicAssetUrl } from "@/lib/free-asset-index";
@@ -32,7 +33,7 @@ export async function fetchExplanation(
   if (!url) throw new Error("Explanation unavailable");
   const read = async (from: string) => {
     assertCurrent();
-    const response = await fetcher(from, { mode: "cors", cache: "no-store" }).catch(() => null);
+    const response = await fetchWithAssetRelay(from, { mode: "cors", cache: "no-store" }, fetcher).catch(() => null);
     return response?.ok ? parseExplanation(await response.json().catch(() => null), bank, questionId) : null;
   };
   let explanation = await read(url);

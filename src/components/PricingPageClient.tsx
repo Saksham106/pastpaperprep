@@ -10,6 +10,7 @@ import { selectionFromIntent } from "@/lib/checkout-resume";
 import { parsePricingIntent } from "@/lib/pricing-intent";
 import { sessionLifecycleOwner } from "@/lib/member-session-cache";
 import { subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
+import { FRIEND_OFFER_COOKIE, parseFriendOffer } from "@/lib/friend-offer";
 
 type Props = { availableBanks: readonly Bank[]; updated?: { date: string; label: string } };
 type AccountState = { status: "loading" } | { status: "ready"; account: PricingAccount } | { status: "delayed" } | { status: "failed" };
@@ -19,6 +20,9 @@ type AccountState = { status: "loading" } | { status: "ready"; account: PricingA
 // only invalidates what this page shows; /api/pricing/account authorizes from the session itself.
 const readSessionOwner = () => sessionLifecycleOwner(document.cookie);
 const SERVER_OWNER = "signed-out:server";
+// The invite's display hint for signed-out visitors (signed-in ones get the server's answer). A string, so the snapshot is stable.
+const readFriendOfferValue = () => document.cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${FRIEND_OFFER_COOKIE}=`))?.slice(FRIEND_OFFER_COOKIE.length + 1) ?? "";
+const noSubscription = () => () => undefined;
 
 /**
  * Reads the signed-in plan state after the CDN-served page loads. Visitors without a session
@@ -89,12 +93,14 @@ function PricingForVisitor({ availableBanks, updated }: Props) {
   // Subscription checkouts only: an exam pass link never starts a subscription Checkout by itself.
   const selection = useMemo(() => continueToCheckout && !parsed.initialPassSelected ? selectionFromIntent(parsed) : null, [continueToCheckout, parsed]);
   const { state, retry } = usePricingAccount();
+  const friendOfferValue = useSyncExternalStore(noSubscription, readFriendOfferValue, () => "");
   if (state.status === "loading") {
     return <PricingShell busy><div className="pricing-account-pending" role="status"><span className="sr-only">Loading your plan</span></div></PricingShell>;
   }
   // Never offer checkout when the access lookup could not be completed.
   if (state.status !== "ready") return <AccessProblem delayed={state.status === "delayed"} onRetry={retry} />;
-  const page = <PricingContent {...state.account} {...intent} availableBanks={availableBanks} updated={updated} />;
+  const friendDiscount = state.account.authenticated ? state.account.friendDiscount : parseFriendOffer(friendOfferValue) ?? undefined;
+  const page = <PricingContent {...state.account} {...intent} friendDiscount={friendDiscount} availableBanks={availableBanks} updated={updated} />;
   if (!continueToCheckout) return page;
   // Signed out (the session didn't stick) or already on a plan: just drop the flag and show the page.
   const proceed = state.account.authenticated && !state.account.hasPaidAccess;

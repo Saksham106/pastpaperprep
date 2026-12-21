@@ -56,16 +56,16 @@
       "hint": "Look at what comes straight after the word NOT.",
       "options": [
         {
-          "text": "Input A on its own",
-          "correct": true
-        },
-        {
           "text": "The bracket (B OR C)",
           "correct": false
         },
         {
           "text": "All of A AND (B OR C)",
           "correct": false
+        },
+        {
+          "text": "Input A on its own",
+          "correct": true
         }
       ],
       "explain": "NOT acts only on the input or bracket straight after it, which here is A. To invert the bracket, it would have to be written A AND NOT (B OR C). Revise it in {{lesson:10.2}}.",
@@ -168,12 +168,12 @@
           "hint": "Take the conditions one at a time, then decide which words group together.",
           "options": [
             {
-              "text": "K = P AND (E NOR L)",
-              "correct": true
-            },
-            {
               "text": "K = P AND (E OR L)",
               "correct": false
+            },
+            {
+              "text": "K = P AND (E NOR L)",
+              "correct": true
             },
             {
               "text": "K = P AND (E NAND L)",
@@ -299,10 +299,6 @@
           "hint": "Test each rule on every row, including the rows where F = 0.",
           "options": [
             {
-              "text": "Released when the bowl is empty and either it is feeding time or the button is pressed",
-              "correct": true
-            },
-            {
               "text": "Released when the bowl is empty and it is feeding time, or when the button is pressed",
               "correct": false
             },
@@ -313,9 +309,13 @@
             {
               "text": "Released when it is feeding time or the button is pressed",
               "correct": false
+            },
+            {
+              "text": "Released when the bowl is empty and either it is feeding time or the button is pressed",
+              "correct": true
             }
           ],
-          "explain": "F = 1 in rows 011, 110 and 111: bowl empty, with the button, the time or both. \"Exactly one\" gives 0 in row 111. The second rule feeds a full bowl in row 001. Leaving out the bowl adds rows 001, 100 and 101.",
+          "explain": "F = 1 in rows 011, 110 and 111: bowl empty, with the button, the time or both. \"Exactly one\" gives 0 in row 111. The rule ending 'or when the button is pressed' feeds a full bowl in row 001. Leaving out the bowl adds rows 001, 100 and 101.",
           "verify": {
             "kind": "choice",
             "truth": "Released when the bowl is empty and either it is feeding time or the button is pressed"
@@ -328,12 +328,12 @@
           "hint": "Work out the correct column, then the column each mistake would give.",
           "options": [
             {
-              "text": "Read the tray input the wrong way round",
-              "correct": true
-            },
-            {
               "text": "Used OR to join the two ink conditions",
               "correct": false
+            },
+            {
+              "text": "Read the tray input the wrong way round",
+              "correct": true
             },
             {
               "text": "Used AND to join the tray to the inks",

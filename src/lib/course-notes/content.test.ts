@@ -90,8 +90,8 @@ describe.each(COURSES.map((course) => [course.slug, course] as const))("%s cours
     for (const sheet of Object.keys(course.cheatSheets)) expect(course.topics.map((topic) => topic.slug)).toContain(sheet);
     if (course.published) {
       expect(Object.keys(course.cheatSheets).sort()).toEqual(course.topics.map((topic) => topic.slug).sort());
-      // Every published course defines its board's command terms; the IB Chemistry guide lists 18, the 0606 syllabus 13, the 0455 syllabus 9.
-      const fewerTerms: Record<string, number> = { "igcse-additional-maths-0606": 13, "igcse-economics-0455": 9 };
+      // Every published course defines its board's command terms; the IB Chemistry guide lists 18, the 0606 syllabus 13, the 0455 syllabus 9, the IB History guide 6.
+      const fewerTerms: Record<string, number> = { "igcse-additional-maths-0606": 13, "igcse-economics-0455": 9, "ib-history": 6 };
       expect(course.commandTerms.length).toBeGreaterThanOrEqual(fewerTerms[course.slug] ?? 15);
     }
     for (const [where, text] of texts) {

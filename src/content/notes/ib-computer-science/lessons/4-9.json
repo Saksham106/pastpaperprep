@@ -62,12 +62,12 @@
       "hint": "Which learner has no correct answers to copy, only feedback after it acts?",
       "options": [
         {
-          "text": "a robot arm learning to grip objects by trial and error",
-          "correct": true
-        },
-        {
           "text": "predicting exam grades from past students' marks and grades",
           "correct": false
+        },
+        {
+          "text": "a robot arm learning to grip objects by trial and error",
+          "correct": true
         },
         {
           "text": "sorting shoppers into groups when no labels are given",
@@ -87,12 +87,12 @@
       "hint": "Is it chosen by a person before training, or learned during it?",
       "options": [
         {
-          "text": "the number of neighbours K, chosen before training starts",
-          "correct": true
-        },
-        {
           "text": "a weight the model learns from the training data",
           "correct": false
+        },
+        {
+          "text": "the number of neighbours K, chosen before training starts",
+          "correct": true
         },
         {
           "text": "the label the model predicts for a new input",
@@ -459,10 +459,6 @@
           "hint": "For each design, does a longer path give a bigger or a smaller total?",
           "options": [
             {
-              "text": "a small penalty for every move and a large reward at the charger",
-              "correct": true
-            },
-            {
               "text": "a small reward for every move and a large reward at the charger",
               "correct": false
             },
@@ -473,6 +469,10 @@
             {
               "text": "a large penalty for reaching the charger",
               "correct": false
+            },
+            {
+              "text": "a small penalty for every move and a large reward at the charger",
+              "correct": true
             }
           ],
           "explain": "With a penalty per move, every extra move lowers the total, so the shortest path scores most. A reward per move makes long, wandering paths score more. With nothing for moves, every route that reaches the charger totals the same, so nothing favours the short one. A penalty at the charger teaches the robot to avoid it.",

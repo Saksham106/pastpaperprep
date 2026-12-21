@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "9.6",
+  "slug": "thematic-analysis",
+  "title": "Thematic analysis",
+  "level": "AHL",
+  "topic": 9,
+  "summary": "Interviews and [[focus-group|focus groups]] produce pages of talk. [[thematic-analysis|Thematic analysis]] turns that talk into a few [[theme|themes]] that answer a research question, through six phases from reading and [[coding|coding]] to reporting. You'll also meet [[inductive-and-deductive-analysis|inductive and deductive analysis]] and [[content-analysis|content analysis]], and learn to judge the [[credibility|credibility]] of themes in a Paper 3 source.",
+  "goals": [
+    {
+      "text": "Describe the six phases of thematic analysis and apply them to a few transcript extracts.",
+      "bullets": [
+        "9.6.1"
+      ]
+    },
+    {
+      "text": "Tell a theme apart from a code, a topic heading or a frequent word.",
+      "bullets": [
+        "9.6.1"
+      ]
+    },
+    {
+      "text": "Distinguish inductive from deductive analysis, and content analysis from thematic analysis.",
+      "bullets": [
+        "9.6.2"
+      ]
+    },
+    {
+      "text": "Explain where bias enters each phase and how researchers make themes more credible.",
+      "bullets": [
+        "9.6.3"
+      ]
+    },
+    {
+      "text": "Analyse a qualitative source and discuss the credibility of its analysis in Paper 3 style.",
+      "bullets": [
+        "9.6.1",
+        "9.6.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.9"
+  ],
+  "papers": [
+    "P3"
+  ],
+  "synonyms": [
+    "thematic analysis psychology",
+    "Braun and Clarke six phases",
+    "inductive vs deductive coding",
+    "content analysis IB psychology",
+    "coding qualitative data",
+    "paper 3 qualitative source"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-garden-labels",
+      "prompt": "A researcher reads her field notes from a community garden. Beside each passage she writes a short label, such as \"asks for advice\", \"shares tools\" or \"works alone\", using a written list of what each label means. What is she doing?",
+      "hint": "Ask what the labels do to each passage.",
+      "options": [
+        {
+          "text": "checking with members",
+          "correct": false
+        },
+        {
+          "text": "triangulating the data",
+          "correct": false
+        },
+        {
+          "text": "keeping a reflexive journal",
+          "correct": false
+        },
+        {
+          "text": "coding the data",
+          "correct": true
+        }
+      ],
+      "explain": "Giving each passage a defined label is coding; the written list lets others apply the same labels. No members or other sources are involved, and a journal records her own views. Revise it in {{lesson:4.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "coding the data"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-phone-ban-group",
+      "prompt": "Six students discuss a planned ban on phones at break time in a group interview. The most confident student speaks first and supports it. Two others, who had complained about it beforehand, now say very little. What problem does this show?",
+      "hint": "Ask who changed what the quieter students said.",
+      "options": [
+        {
+          "text": "the facilitator asking a leading question",
+          "correct": false
+        },
+        {
+          "text": "one member's view shaping what the others say",
+          "correct": true
+        },
+        {
+          "text": "a sample too small to analyse at all",
+          "correct": false
+        },
+        {
+          "text": "two coders applying the codes differently",
+          "correct": false
+        }
+      ],
+      "explain": "In a group interview a confident member can sway or silence the rest. Nothing suggests a leading question, six is a usual group size, and no coding has happened yet. Revise it in {{lesson:4.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "one member's view shaping what the others say"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-report-detail",
+      "prompt": "A report of an interview study gives the town and dates, who took part and how they were recruited, how each finding was reached, and many quotes in participants' own words. What does this detail mainly help a reader decide?",
+      "hint": "Ask what a reader can do with a full account of the study's context.",
+      "options": [
+        {
+          "text": "whether the participants were chosen at random",
+          "correct": false
+        },
+        {
+          "text": "whether one variable caused a change in another",
+          "correct": false
+        },
+        {
+          "text": "whether the findings fit a setting they know",
+          "correct": true
+        },
+        {
+          "text": "whether the results were statistically significant",
+          "correct": false
+        }
+      ],
+      "explain": "Full detail lets readers compare the study's context with their own and judge whether the findings transfer. It cannot make a sample random, show a cause or test significance. Revise it in {{lesson:4.9}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "whether the findings fit a setting they know"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "phases",
+      "heading": "From transcripts to themes",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Imagine you interview ten adults about their first months with a rescue dog. You end up with 120 pages of transcript. Reading them once won't tell you what people shared; you need a method."
+        },
+        {
+          "type": "text",
+          "text": "[[qualitative-research|Qualitative research]] like this produces words, not scores. A common way to analyse them in psychology is thematic analysis."
+        },
+        {
+          "type": "definition",
+          "term": "thematic analysis",
+          "statement": "A method for identifying, analysing and reporting patterns of meaning (themes) across a qualitative data set, such as interview or focus group transcripts. The researcher codes the data, builds themes from the codes, checks them against the data and reports them with evidence.",
+          "plain": "Finding the shared ideas in what people said, and showing the evidence for each."
+        },
+        {
+          "type": "definition",
+          "term": "theme",
+          "statement": "A pattern of shared meaning across a data set, organized around one central idea that helps answer the research question. It is more than a single code, a topic heading or a frequent word, and how often it appears does not by itself decide how important it is.",
+          "plain": "One big idea that runs through many people's accounts."
+        },
+        {
+          "type": "text",
+          "text": "Braun and Clarke (2006) set out six phases. They stressed that analysis moves back and forth between them, not in a straight line."
+        },
+        {
+          "type": "text",
+          "text": "1. Familiarize yourself with the data. Transcribe or read the transcripts several times and note first ideas, without labelling anything yet."
+        },
+        {
+          "type": "text",
+          "text": "2. Generate initial codes. Work through every transcript and give each relevant extract a short label, a code, saying what it is about. One extract can carry several codes."
+        },
+        {
+          "type": "text",
+          "text": "3. Search for themes. Group codes that share an idea into candidate themes, and collect the extracts for each."
+        },
+        {
+          "type": "text",
+          "text": "4. Review themes. Check each theme against its extracts, then against the whole data set. Split, merge or drop themes that don't hold."
+        },
+        {
+          "type": "text",
+          "text": "5. Define and name themes. Write a few sentences on what each theme is about, and what it is not, and give it a clear name."
+        },
+        {
+          "type": "text",
+          "text": "6. Write the report. Present each theme with extracts from several participants, and argue how the themes answer the research question."
+        },
+        {
+          "type": "figure",
+          "id": "9-6-phases",
+          "alt": "Diagram of the six phases of thematic analysis as boxes joined by arrows in a U shape. Top row, left to right: 1, familiarize: read and reread, note first ideas; 2, generate codes: label features across all the data; 3, search for themes: group codes into candidate themes. An arrow runs down to the bottom row, which reads right to left: 4, review themes: check against codes and whole data set; 5, define and name: say what each theme is about; 6, write the report: themes, evidence, chosen quotes. A dashed arrow labelled loop back runs from box 4 up to box 2.",
+          "caption": "The dashed arrow: reviewing a theme often sends you back to recode the data."
+        },
+        {
+          "type": "text",
+          "text": "A warning from Braun and Clarke (2006): themes don't \"emerge\". The researcher builds them, so she reports her choices."
+        },
+        {
+          "type": "example",
+          "id": "ex-dog-codes",
+          "question": "Three extracts from the rescue-dog interviews. P3: \"Before Biscuit, weekends just disappeared. Now I'm out at seven whatever the weather, and I nod to the same faces in the park.\" P5: \"She needs her walk, so I can't stay in bed on bad days. Some mornings she's the only reason I get up.\" P7: \"The first month I cried a lot. He chewed the door frame, and I kept thinking I'd made a terrible mistake.\" Code the extracts and suggest one candidate theme with its evidence.",
+          "steps": [
+            "Phase 2, codes. P3: fixed morning routine; new faces in the park. P5: the dog's needs override low mood; a reason to get up. P7: early distress; doubting the decision.",
+            "Phase 3: the routine, low-mood and reason-to-get-up codes share one idea, the dog's needs giving the day a shape.",
+            "Name the idea, not the topic: \"walking the dog\" only names a topic.",
+            "P7 doesn't fit. Keep her codes as a second candidate theme; phase 4 checks both against all ten transcripts."
+          ],
+          "answer": "Codes: P3, fixed morning routine and new faces in the park; P5, the dog's needs override low mood and a reason to get up; P7, early distress and doubting the decision. Candidate theme: \"The dog sets the day's structure\", supported by P3 (out at seven whatever the weather) and P5 (can't stay in bed on bad days). P7 does not fit it, so her codes start a second candidate theme about a hard beginning, to be reviewed against the whole data set.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Codes for each extract; candidate theme on the dog's needs structuring the day from P3 and P5; P7 starts a second theme.",
+            "requires": [
+              "fixed morning routine",
+              "candidate theme",
+              "structure",
+              "P3",
+              "P5",
+              "P7",
+              "does not fit",
+              "whole data set"
+            ],
+            "forbids": [
+              "themes emerged"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-theme-or-not",
+          "prompt": "A researcher interviews 12 adults who retrained as teachers in their forties. Which of her four candidate findings is a theme, rather than a code, a topic heading or a frequent word?",
+          "hint": "Test each option against the definition of a theme in this section.",
+          "options": [
+            {
+              "text": "Being a beginner again after years as the expert",
+              "correct": true
+            },
+            {
+              "text": "What participants said about their training course",
+              "correct": false
+            },
+            {
+              "text": "The word \"exhausted\", used 41 times in all",
+              "correct": false
+            },
+            {
+              "text": "Mentions of marking homework late at night",
+              "correct": false
+            }
+          ],
+          "explain": "\"Being a beginner again\" is a central idea that can link many extracts. The course option is a topic heading that makes no claim, a frequent word is not a pattern of meaning, and late-night marking is one code that might sit inside a workload theme.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Being a beginner again after years as the expert"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-phase-split",
+          "prompt": "A researcher interviewing volunteer firefighters has a candidate theme, \"Always on call\". She rereads every extract under it and finds that half are really about strain on their families, so she splits it into two themes. Which phase is she in?",
+          "hint": "Ask what she is doing to a theme she already has.",
+          "options": [
+            {
+              "text": "searching for themes",
+              "correct": false
+            },
+            {
+              "text": "generating initial codes",
+              "correct": false
+            },
+            {
+              "text": "reviewing themes",
+              "correct": true
+            },
+            {
+              "text": "defining and naming themes",
+              "correct": false
+            }
+          ],
+          "explain": "Checking a candidate theme against its extracts and splitting it is phase 4. Searching built the candidate theme from codes; defining and naming come once themes hold.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reviewing themes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "approaches",
+      "heading": "Inductive, deductive and content analysis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Before coding, a researcher decides where her codes will come from: from the data, or from a theory she already has."
+        },
+        {
+          "type": "definition",
+          "term": "inductive and deductive analysis",
+          "statement": "Inductive analysis builds codes and themes from the data, without a coding frame fixed in advance; deductive analysis codes the data with categories taken from an existing theory, hypothesis or earlier research. Many studies combine the two.",
+          "plain": "Bottom-up from the data, or top-down from a theory."
+        },
+        {
+          "type": "text",
+          "text": "Inductive analysis suits a little-studied topic. Grounded theory (Glaser and Strauss, 1967) takes it furthest, building a new theory from the data."
+        },
+        {
+          "type": "text",
+          "text": "Deductive analysis suits asking whether an existing theory fits a new group. A researcher could code interviews about a hobby with the three needs of self-determination theory ({{lesson:9.2}})."
+        },
+        {
+          "type": "text",
+          "text": "Neither is neutral. Braun and Clarke (2006) point out that no one codes in a vacuum: an inductive researcher still notices what her own assumptions make salient. A deductive frame can make her miss, or force in, data that fit no category."
+        },
+        {
+          "type": "definition",
+          "term": "content analysis",
+          "statement": "A method for systematically coding written, spoken or visual material, such as transcripts, posts or adverts, into categories. In quantitative content analysis the categories are counted; in qualitative content analysis the researcher interprets what the categories mean.",
+          "plain": "Sorting material into categories, then counting them, interpreting them, or both."
+        },
+        {
+          "type": "text",
+          "text": "Hsieh and Shannon (2005) describe three kinds of qualitative content analysis: conventional (categories come from the data, so inductive), directed (categories come from a theory, so deductive) and summative (count key words, then interpret how they are used)."
+        },
+        {
+          "type": "text",
+          "text": "Versus thematic analysis. Content analysis usually applies a coding frame to a lot of material and often reports counts; thematic analysis looks for meaning. The labels overlap, so read what a source's researcher actually did."
+        },
+        {
+          "type": "text",
+          "text": "A quantitative content analysis should report [[inter-rater-reliability|inter-rater reliability]]: two coders code the same sample and their agreement is given ({{lesson:4.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-forum-content",
+          "question": "Imagine a researcher wants to know what kinds of support beginners on a running forum give each other. Plan a deductive content analysis, and use the table of results to say which kind of support is most common. $\\begin{array}{l|c} \\text{Category} & \\text{Posts} \\\\ \\hline \\text{Emotional support} & 46 \\\\ \\text{Advice and information} & 88 \\\\ \\text{Praise for progress} & 38 \\\\ \\text{Other} & 28 \\\\ \\hline \\text{Total} & 200 \\end{array}$",
+          "steps": [
+            "Deductive frame: categories set before coding, from earlier research on support: emotional support, advice and information, praise for progress, and \"other\".",
+            "Sample: 200 posts drawn at random from one year of the beginners' board; each post gets its main category.",
+            "Reliability: define each category with an example. A second coder codes 40 posts independently; they agree on 34, so 34 ÷ 40 = 85%.",
+            "Ethics: writers did not expect to be studied, so report no usernames and paraphrase any searchable quote.",
+            "Count: 88 ÷ 200 = 44% advice and information, 46 ÷ 200 = 23% emotional support, 38 ÷ 200 = 19% praise and 28 ÷ 200 = 14% other, which adds to 100%."
+          ],
+          "answer": "A deductive content analysis: categories set in advance from earlier research on support, a random sample of 200 posts each coded into one main category, written category definitions, and a second coder on 40 posts (34 agreements, 85%). Advice and information is the most common kind of support: 88 of 200 posts, or 44%, against 23% emotional support and 19% praise.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Deductive frame, random sample of 200 posts, second coder 85%; advice and information most common at 44%.",
+            "requires": [
+              "deductive",
+              "200 posts",
+              "second coder",
+              "85%",
+              "88 of 200",
+              "44%"
+            ],
+            "forbids": [
+              "inductive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-diary-labels",
+          "prompt": "A researcher reads 25 diaries kept by students in their first term at university. She starts with no code list: she labels whatever seems to matter to each writer, then groups the labels into themes. What kind of analysis is this?",
+          "hint": "Ask where her codes came from.",
+          "options": [
+            {
+              "text": "a deductive thematic analysis",
+              "correct": false
+            },
+            {
+              "text": "a quantitative content analysis",
+              "correct": false
+            },
+            {
+              "text": "an inductive thematic analysis",
+              "correct": true
+            },
+            {
+              "text": "a directed content analysis",
+              "correct": false
+            }
+          ],
+          "explain": "Codes built from the data, with no frame fixed in advance, make it inductive. A deductive or directed analysis starts from a theory's categories; a quantitative content analysis counts preset categories.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an inductive thematic analysis"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-swim-frame",
+          "prompt": "Imagine a researcher interviews 18 adults who swim in the sea all winter. She codes the transcripts deductively with the three needs of self-determination theory: autonomy, competence and relatedness. About a fifth of the extracts describe the cold as a shock that clears the mind, and fit none of the three codes. What should she do with these extracts?",
+          "hint": "Ask what each option would do to the swimmers' own accounts in the final report.",
+          "options": [
+            {
+              "text": "give them a new code and look at what they share",
+              "correct": true
+            },
+            {
+              "text": "file each one under the need it is closest to",
+              "correct": false
+            },
+            {
+              "text": "leave them out of the analysis as outside the frame",
+              "correct": false
+            },
+            {
+              "text": "report them as evidence that the theory is wrong",
+              "correct": false
+            }
+          ],
+          "explain": "A frame fixed in advance shouldn't decide what the data may say: Hsieh and Shannon (2005) advise giving text that fits no category a new code in directed content analysis. Filing the extracts under the nearest need forces them into the frame, and leaving them out hides a fifth of what people said. One extra idea suggests the frame misses something for this group; it doesn't show the theory is wrong.",
+          "verify": {
+            "kind": "choice",
+            "truth": "give them a new code and look at what they share"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-comment-cards",
+          "prompt": "Imagine a museum sorts visitors' comment cards by main category, before and after it redesigned its main hall. By how many percentage points did the share of cards mentioning crowding fall? Give a whole number. $\\begin{array}{l|c|c} \\text{Main category} & \\text{Before} & \\text{After} \\\\ \\hline \\text{Enjoyment} & 48 & 36 \\\\ \\text{Learning something} & 24 & 22 \\\\ \\text{Crowding} & 30 & 8 \\\\ \\text{Other} & 18 & 14 \\\\ \\hline \\text{Total} & 120 & 80 \\end{array}$",
+          "hint": "Turn each count into a percentage of its own total first.",
+          "answer": {
+            "value": 15,
+            "tolerance": 0
+          },
+          "explain": "Before: 30 ÷ 120 = 25%. After: 8 ÷ 80 = 10%. The fall is 25 − 10 = 15 percentage points. Subtracting the counts gives 22, which ignores that fewer cards were collected afterwards.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "30/120*100 - 8/80*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ca-aim",
+          "prompt": "Which research aim is best suited to a quantitative content analysis?",
+          "hint": "Ask what material each aim needs and what will be done with it.",
+          "options": [
+            {
+              "text": "how new teachers make sense of their first year of teaching",
+              "correct": false
+            },
+            {
+              "text": "how often 300 online gym reviews mention price, staff and crowding",
+              "correct": true
+            },
+            {
+              "text": "whether caffeine changes reaction times in a laboratory task",
+              "correct": false
+            },
+            {
+              "text": "whether students who sleep longer tend to get higher grades",
+              "correct": false
+            }
+          ],
+          "explain": "Counting set categories across existing material is quantitative content analysis. Making sense of an experience calls for interviews and thematic analysis; the caffeine aim needs an experiment, and the sleep aim a correlational study.",
+          "verify": {
+            "kind": "choice",
+            "truth": "how often 300 online gym reviews mention price, staff and crowding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "credibility-bias",
+      "heading": "Credibility and bias in thematic analysis",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In thematic analysis the researcher decides what counts as a code, which codes make a theme and which quotes readers see. That makes her the main source of bias, and the main guard against it."
+        },
+        {
+          "type": "text",
+          "text": "Where bias can enter, phase by phase:"
+        },
+        {
+          "type": "text",
+          "text": "1. Familiarizing. A transcript tidies speech: pauses, laughter and sarcasm can be lost, which changes what an extract seems to mean."
+        },
+        {
+          "type": "text",
+          "text": "2. Coding. Confirmation bias ({{lesson:2.4}}): coding closely what fits her expectation and skimming what doesn't. A deductive frame makes this easier."
+        },
+        {
+          "type": "text",
+          "text": "3. Themes. A \"theme\" that only repeats an interview question, such as \"views on the course\", summarizes a topic without saying anything about it."
+        },
+        {
+          "type": "text",
+          "text": "4. Reporting. Quotes picked from two talkative participants, and cases that don't fit left out, make a theme look more shared than it is."
+        },
+        {
+          "type": "text",
+          "text": "General strategies for credibility are in {{lesson:4.9}}. In thematic analysis they look like this:"
+        },
+        {
+          "type": "text",
+          "text": "[[reflexivity|Reflexivity]] and an audit trail. A journal of her expectations from phase 1, and a record of how codes changed and each theme was built."
+        },
+        {
+          "type": "text",
+          "text": "Negative cases. Search for extracts that go against a theme and report how they were handled."
+        },
+        {
+          "type": "text",
+          "text": "[[member-checking|Member checking]] and [[triangulation|triangulation]]. Participants say whether the themes fit what they meant; records or observation are compared with them."
+        },
+        {
+          "type": "text",
+          "text": "Many voices. Quote several participants per theme, say how widespread it was, and give [[rich-description|rich description]]."
+        },
+        {
+          "type": "text",
+          "text": "A second coder: two views. In coding-reliability approaches, two coders apply a fixed codebook and report their agreement, as a percentage or as Cohen's kappa, which corrects agreement for chance (Cohen, 1960)."
+        },
+        {
+          "type": "text",
+          "text": "Braun and Clarke (2019) call their own approach reflexive thematic analysis. Themes are interpretations, they argue, so the researcher's subjectivity is a resource to examine, not an error to score. A second person here questions how themes were built rather than measuring agreement."
+        },
+        {
+          "type": "text",
+          "text": "Either way, say which approach was used: an agreement figure only makes sense with a fixed codebook."
+        },
+        {
+          "type": "check",
+          "id": "check-gap-year-belief",
+          "prompt": "A researcher who believes gap years build confidence interviews 14 students back from a gap year. All three of her themes describe growing confidence. Which step most directly tests whether her belief shaped the themes?",
+          "hint": "Ask which step could show her conclusions to be wrong.",
+          "options": [
+            {
+              "text": "interviewing more students who took a gap year abroad",
+              "correct": false
+            },
+            {
+              "text": "rereading the transcripts for passages that go against the themes",
+              "correct": true
+            },
+            {
+              "text": "counting how often the word \"confident\" appears",
+              "correct": false
+            },
+            {
+              "text": "adding a longer quote as evidence for each theme",
+              "correct": false
+            }
+          ],
+          "explain": "Searching for negative cases tests the themes against data that could contradict them. More interviews coded by her can repeat the bias, a word count shows frequency not meaning, and quotes she chose still pass through her expectations.",
+          "verify": {
+            "kind": "choice",
+            "truth": "rereading the transcripts for passages that go against the themes"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reflexive-practice",
+          "prompt": "A research team says it uses reflexive thematic analysis in the way Braun and Clarke (2019) describe. Which practice fits that claim?",
+          "hint": "Ask how this approach treats the researcher's own interpretation.",
+          "options": [
+            {
+              "text": "two coders must agree on 90% of codes before any theme is built",
+              "correct": false
+            },
+            {
+              "text": "a theme is kept only if more than half of participants raise it",
+              "correct": false
+            },
+            {
+              "text": "the researcher sets her views aside so that themes appear alone",
+              "correct": false
+            },
+            {
+              "text": "a colleague challenges the team's interpretations in discussion",
+              "correct": true
+            }
+          ],
+          "explain": "Reflexive thematic analysis treats themes as interpretations, so a second person challenges them rather than scoring agreement. An agreement threshold belongs to coding-reliability approaches, prevalence alone doesn't make a theme, and themes never appear by themselves.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a colleague challenges the team's interpretations in discussion"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paper-3",
+      "heading": "Qualitative sources in Paper 3",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 3 sources can be qualitative: a list of themes, quotes, or a chart of how many participants raised each theme. Question 1 can ask what limits a chart's interpretation, Question 2 asks you to analyse a source and conclude, and Question 3 asks about credibility, bias or [[transferability|transferability]] ({{lesson:4.9}})."
+        },
+        {
+          "type": "text",
+          "text": "Source A (invented). To explore why students stay in or leave an after-school robotics club, a researcher held semi-structured interviews with 16 students aged 13 to 15 at one school: 8 who stayed all year and 8 who left before the half-year. She used inductive thematic analysis and reports four themes. The chart shows how many students in each group raised each theme."
+        },
+        {
+          "type": "text",
+          "text": "The researcher is also the club's teacher-adviser. She interviewed each student in the club room, transcribed the recordings and coded them alone. The report gives each theme with one quote."
+        },
+        {
+          "type": "figure",
+          "id": "9-6-robotics-themes",
+          "alt": "Grouped bar chart of how many students in each group raised each of four themes in interviews about a school robotics club. Vertical axis: number of students who raised the theme, from 0 to 8. Students who stayed all year, 8 in total: pride in what they built 7, friends in the club 6, deadline pressure 3, feeling behind others 1. Students who left before the half-year, 8 in total: pride in what they built 2, friends in the club 3, deadline pressure 6, feeling behind others 5."
+        },
+        {
+          "type": "example",
+          "id": "ex-q1-robotics",
+          "question": "Paper 3 Question 1 style. Explain one problem with the chart in Source A that makes it hard to interpret. [3]",
+          "steps": [
+            "Pick one issue: only the first is credited (2027 specimen mark scheme).",
+            "Identify it, describe it in this chart, then explain what it stops you concluding. The explanation lifts it to 3 marks."
+          ],
+          "answer": "The chart counts how many students mentioned each theme, not how much it mattered to them. Deadline pressure was raised by 6 of the 8 leavers, but some may have mentioned it in passing while leaving for another reason, such as feeling behind. A theme raised by only a few students could still be the main reason they left. So the bar heights cannot tell us which theme mattered most to students' decisions.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "One issue: counts of mentions, not importance; explained with the deadline-pressure bar.",
+            "requires": [
+              "counts",
+              "not how much it mattered",
+              "6 of the 8",
+              "cannot tell"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-behind-percent",
+          "prompt": "Using Source A, what percentage of all 16 students raised feeling behind others? Give your answer to 1 decimal place.",
+          "hint": "Add both groups' counts for that theme, then divide by everyone interviewed.",
+          "answer": {
+            "value": 37.5,
+            "tolerance": 0
+          },
+          "explain": "1 stayer and 5 leavers make 6 of 16, which is 37.5%. Using only the leavers gives 5 of 8, 62.5%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1+5)/16*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-robotics-conclusion",
+          "prompt": "Which conclusion do Source A's data support?",
+          "hint": "Check each option against both bars for its theme, and against what interviews can show.",
+          "options": [
+            {
+              "text": "Among these students, pride in what they built went with staying",
+              "correct": true
+            },
+            {
+              "text": "Among these students, friends in the club went with leaving",
+              "correct": false
+            },
+            {
+              "text": "Among these students, deadline pressure made the leavers quit",
+              "correct": false
+            },
+            {
+              "text": "Among these students, feeling behind was raised by most stayers",
+              "correct": false
+            }
+          ],
+          "explain": "Pride was raised by 7 of 8 stayers against 2 of 8 leavers. Friends leaned the other way (6 stayers, 3 leavers), feeling behind was raised by only 1 stayer, and interviews after the event show a link, not that pressure made anyone quit.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Among these students, pride in what they built went with staying"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-q2-robotics",
+          "question": "Paper 3 Question 2 style. Analyse the data in Source A and state a conclusion about why students stay in the club. [6]",
+          "steps": [
+            "Compare the groups theme by theme with numbers and rank the gaps from biggest to smallest, noting which themes were also raised by the other group.",
+            "Tie the conclusion to those numbers and to what the design allows. This reaches 5 to 6 marks: detailed analysis and a conclusion explicitly linked to the findings. Why feeling capable and connected might matter is in {{lesson:9.2}}."
+          ],
+          "answer": "The groups differ most on pride in what they built: 7 of the 8 stayers raised it against 2 of the 8 leavers, a gap of 5. Feeling behind others runs the other way: 5 leavers but 1 stayer, a gap of 4. Friends in the club (6 v 3) and deadline pressure (3 v 6) each differ by 3, and each was also raised by 3 students in the other group, so they separate the groups less clearly. Conclusion: in this sample, staying was linked most clearly to pride in their work, and leaving to feeling behind; friends and deadline pressure lean the same ways, but less clearly. Leavers spoke after leaving and all 16 came from one school, so this is a pattern in these accounts, not evidence of what made them stay or leave.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Pride 7 v 2 (gap 5) and feeling behind 1 v 5 (gap 4) are the largest gaps; friends 6 v 3 and pressure 3 v 6 each differ by 3, so separate less clearly; conclusion: a link in these accounts, not a cause.",
+            "requires": [
+              "7 of the 8",
+              "2 of the 8",
+              "gap of 5",
+              "5 leavers",
+              "1 stayer",
+              "Conclusion",
+              "linked",
+              "not evidence of what made them",
+              "differ by 3"
+            ],
+            "forbids": [
+              "proves",
+              "caused them to leave"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-q3-robotics",
+          "question": "Paper 3 Question 3 style. Discuss how the credibility of the themes in Source A could be improved. [6]",
+          "steps": [
+            "Take each weakness the source shows (her role, the setting, one coder, one quote per theme) and pair it with a strategy and the reason it helps.",
+            "Every point cites a detail of Source A, so this meets the 5 to 6 band: detailed understanding with explicit reference to the source."
+          ],
+          "answer": "As the club's teacher-adviser and the only coder, the researcher may have coded what fitted her hopes for the club. A reflexive journal would make her expectations visible, and a colleague with no link to the club could review how each theme was built. Students, especially the 8 who left, may have been less frank with their adviser in the club room; an outside interviewer in a neutral room, plus member checking, would test whether the themes fit what they meant. One quote per theme is thin: several quotes per theme, and the stayer who felt behind reported as a negative case, would show how widely each theme was shared. Records of which students finished their builds could be triangulated with the interviews. Each change tests her reading against something beyond her own view.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Role as adviser and lone coder: reflexive journal and independent reviewer; setting: outside interviewer, member checking; one quote: several quotes and a negative case; triangulation with build records.",
+            "requires": [
+              "teacher-adviser",
+              "reflexive journal",
+              "colleague",
+              "member checking",
+              "one quote",
+              "negative case",
+              "triangulated"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-q3-generic",
+          "prompt": "A student answers the Question 3 on Source A: \"The researcher could use member checking, triangulation and a reflexive journal, because these all improve the credibility of qualitative research.\" Why can't this reach the top band?",
+          "hint": "Compare it with what the top band asks for in Question 3.",
+          "options": [
+            {
+              "text": "it names too few strategies for a 6-mark answer",
+              "correct": false
+            },
+            {
+              "text": "it links none of its strategies to Source A",
+              "correct": true
+            },
+            {
+              "text": "it discusses credibility rather than sample size",
+              "correct": false
+            },
+            {
+              "text": "it does not define credibility before starting",
+              "correct": false
+            }
+          ],
+          "explain": "The top band needs explicit reference to the source. Sound strategies with no link to the adviser, the club room or the single coder show only general understanding; more strategies would not fix that.",
+          "verify": {
+            "kind": "choice",
+            "truth": "it links none of its strategies to Source A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Thematic analysis, six phases (Braun and Clarke, 2006): familiarize, generate initial codes, search for themes, review themes, define and name them, write the report. Moving back and forth between phases is normal."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A theme is a pattern of shared meaning built around one central idea that helps answer the research question: more than a code, a topic heading or a frequent word. How often it appears does not by itself make it important."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Inductive analysis builds codes from the data; deductive analysis codes with categories from an existing theory or earlier research. Neither is neutral: the researcher's assumptions shape both."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Content analysis codes material into categories, then counts them (quantitative) or interprets them (qualitative). Thematic analysis looks for patterns of meaning; a count of who raised a theme only shows how widespread it is."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Credibility in thematic analysis: reflexivity, an audit trail, negative cases, member checking, triangulation, quotes from many participants, and a second analyst (scoring agreement in coding-reliability approaches, questioning interpretations in reflexive ones)."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Writing that themes \"emerged from the data\". The researcher builds them, so say how: from which codes, checked against what.",
+    "Treating the most frequent theme as the most important. A count shows how many raised it, not how much it mattered to them or why.",
+    "Calling a topic a theme. \"Views on the dog\" is a heading; \"the dog sets the day's structure\" makes a claim the data can support or not.",
+    "Assuming inductive analysis is free of bias. Expectations still steer what a researcher notices, so it needs reflexivity and negative cases too."
+  ],
+  "examTips": [
+    "Paper 3 Question 3 (Discuss, 6 marks): the top band needs explicit reference to the source. Tie every strategy to a detail of it, such as who coded the data or where the interviews took place.",
+    "Paper 3 Question 2 on a qualitative source (Analyse, 6 marks): compare the groups theme by theme with counts (\"5 of 8\"), then conclude only what interviews allow, a link in these participants' accounts rather than a cause."
+  ],
+  "readingMinutes": 32
+}

@@ -19,7 +19,7 @@ export type SubscriptionEventReference = {
 const STRIPE_PRODUCT_IDS = new Set<ProductId>([
   "bank_igcse", "bank_igcse_additional", "bank_ib_hl", "bank_ib_sl", "bank_ib_ai_hl", "bank_ib_ai_sl",
   "bank_ib_chemistry_hl", "bank_ib_chemistry_sl", "bank_ib_physics_hl", "bank_ib_physics_sl", "bank_ib_biology_hl", "bank_ib_biology_sl", "bank_ib_economics_hl", "bank_ib_economics_sl",
-  "bank_igcse_biology_0610", "bank_igcse_economics_0455", "bank_igcse_chemistry_0620", "bank_igcse_physics_0625", "bank_igcse_coordinated_sciences_0654", "bank_igcse_computer_science_0478", "bank_ib_computer_science_hl", "bank_ib_computer_science_sl", "bank_ib_business_management_hl", "bank_ib_business_management_sl", "bank_a_level_maths_9709", "bank_a_level_physics_9702", "bank_a_level_chemistry_9701", "bank_a_level_biology_9700", "bank_a_level_economics_9708", "bank_a_level_computer_science_9618", "bank_a_level_further_maths_9231", "bank_cbse_10_maths", "bank_cbse_10_science", "bank_cbse_12_physics", "bank_cbse_12_chemistry", "bank_cbse_12_maths", "bank_cbse_12_biology", "bank_cbse_12_economics", "bank_cbse_12_accountancy",
+  "bank_igcse_biology_0610", "bank_igcse_economics_0455", "bank_igcse_chemistry_0620", "bank_igcse_physics_0625", "bank_igcse_coordinated_sciences_0654", "bank_igcse_computer_science_0478", "bank_ib_computer_science_hl", "bank_ib_computer_science_sl", "bank_ib_business_management_hl", "bank_ib_business_management_sl", "bank_ib_psychology_hl", "bank_ib_psychology_sl", "bank_ib_history_hl", "bank_ib_history_sl", "bank_ib_ess_hl", "bank_ib_ess_sl", "bank_a_level_maths_9709", "bank_a_level_physics_9702", "bank_a_level_chemistry_9701", "bank_a_level_biology_9700", "bank_a_level_economics_9708", "bank_a_level_computer_science_9618", "bank_a_level_further_maths_9231", "bank_cbse_10_maths", "bank_cbse_10_science", "bank_cbse_12_physics", "bank_cbse_12_chemistry", "bank_cbse_12_maths", "bank_cbse_12_biology", "bank_cbse_12_economics", "bank_cbse_12_accountancy",
   "bundle_igcse", "bundle_ib_aa", "bundle_ib_ai", "bundle_ib_chemistry", "bundle_ib_physics", "bundle_ib_biology", "bundle_ib_economics", "bundle_all", "bundle_custom",
 ]);
 
@@ -41,6 +41,18 @@ export type SubscriptionSync = {
 
 /** Access a failed renewal keeps while unpaid. Stripe keeps retrying for 3 weeks; a later payment restores access. */
 export const PAST_DUE_GRACE_SECONDS = 7 * 24 * 60 * 60;
+/** The grace before release #678 went live. Renewals that started before then were written with it. */
+export const LEGACY_PAST_DUE_GRACE_SECONDS = 14 * 24 * 60 * 60;
+/** When the 7-day grace went live in production (2026-12-12 12:22:24 UTC). */
+export const SEVEN_DAY_GRACE_FROM_UNIX = Date.UTC(2026, 11, 12, 12, 22, 24) / 1000;
+
+/**
+ * Grace for a renewal that started at `periodStartUnix`. Renewals from before the 7-day release keep the
+ * 14 days their access was already written with, so a later webhook or the banner never moves their cut-off earlier.
+ */
+export function pastDueGraceSeconds(periodStartUnix: number): number {
+  return periodStartUnix < SEVEN_DAY_GRACE_FROM_UNIX ? LEGACY_PAST_DUE_GRACE_SECONDS : PAST_DUE_GRACE_SECONDS;
+}
 
 function record(value: unknown, message: string): ObjectRecord {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(message);
@@ -157,7 +169,7 @@ export function buildSubscriptionSync(
   if (inGrace) {
     const periodStart = item.current_period_start as number;
     const periodEnd = unixDate(item.current_period_end);
-    const graceEnd = unixDate(periodStart + PAST_DUE_GRACE_SECONDS);
+    const graceEnd = unixDate(periodStart + pastDueGraceSeconds(periodStart));
     expiresAt = graceEnd < periodEnd ? graceEnd : periodEnd;
   }
 

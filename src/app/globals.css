@@ -202,6 +202,9 @@ main { min-height: 72vh; }
 .course-tone-economics, [data-subject-tone="economics"] { --course-pastel: #fde9ad; --course-accent: #845c00; --subject-panel-tint: color-mix(in srgb, #fde9ad 38%, #fff); }
 .course-tone-coordinated, [data-subject-tone="coordinated"] { --course-pastel: #c4ecef; --course-accent: #167279; --subject-panel-tint: color-mix(in srgb, #c4ecef 38%, #fff); }
 .course-tone-computer-science, [data-subject-tone="computer-science"] { --course-pastel: #fbd3e4; --course-accent: #a3305f; --subject-panel-tint: color-mix(in srgb, #fbd3e4 38%, #fff); }
+.course-tone-psychology, [data-subject-tone="psychology"] { --course-pastel: #f3d6f2; --course-accent: #8a2e84; --subject-panel-tint: color-mix(in srgb, #f3d6f2 38%, #fff); }
+.course-tone-history, [data-subject-tone="history"] { --course-pastel: #ecdcc8; --course-accent: #7a4a22; --subject-panel-tint: color-mix(in srgb, #ecdcc8 38%, #fff); }
+.course-tone-environment, [data-subject-tone="environment"] { --course-pastel: #e4ecc6; --course-accent: #56661a; --subject-panel-tint: color-mix(in srgb, #e4ecc6 38%, #fff); }
 :root[data-theme="dark"] .course-tone-math, :root[data-theme="dark"] [data-subject-tone="math"] { --course-accent: var(--cobalt); }
 :root[data-theme="dark"] .course-tone-chemistry, :root[data-theme="dark"] [data-subject-tone="chemistry"] { --course-accent: #f0a98c; }
 :root[data-theme="dark"] .course-tone-physics, :root[data-theme="dark"] [data-subject-tone="physics"] { --course-accent: #b4a1ec; }
@@ -209,6 +212,9 @@ main { min-height: 72vh; }
 :root[data-theme="dark"] .course-tone-economics, :root[data-theme="dark"] [data-subject-tone="economics"] { --course-accent: #e3c56f; }
 :root[data-theme="dark"] .course-tone-coordinated, :root[data-theme="dark"] [data-subject-tone="coordinated"] { --course-accent: #86c6ca; }
 :root[data-theme="dark"] .course-tone-computer-science, :root[data-theme="dark"] [data-subject-tone="computer-science"] { --course-accent: #eba3c1; }
+:root[data-theme="dark"] .course-tone-psychology, :root[data-theme="dark"] [data-subject-tone="psychology"] { --course-accent: #e1a6dc; }
+:root[data-theme="dark"] .course-tone-history, :root[data-theme="dark"] [data-subject-tone="history"] { --course-accent: #d9b48f; }
+:root[data-theme="dark"] .course-tone-environment, :root[data-theme="dark"] [data-subject-tone="environment"] { --course-accent: #c2d585; }
 :root[data-theme="dark"] [data-subject-tone], :root[data-theme="dark"] [class*="course-tone-"] { --course-pastel: color-mix(in srgb, var(--course-accent, var(--cobalt)) 30%, var(--surface-raised)); }
 :root[data-theme="dark"] [data-subject-tone] { --subject-panel-tint: color-mix(in srgb, var(--course-accent, var(--cobalt)) 14%, var(--surface-raised)); }
 .course-icon { width: 38px; height: 38px; flex: 0 0 auto; display: grid; align-items: center; justify-items: center; line-height: 0; color: var(--course-accent, var(--cobalt)); background: color-mix(in srgb, var(--course-accent, var(--cobalt)) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--course-accent, var(--cobalt)) 25%, var(--line)); border-radius: 9px; }
@@ -1013,6 +1019,9 @@ main { min-height: 72vh; }
 .plan-price-sale { flex-wrap: wrap; row-gap: 4px; margin-top: 8px; }
 .plan-price-was { align-self: center; color: var(--muted); font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1 var(--font-display); letter-spacing: -.03em; text-decoration-thickness: 2px; text-decoration-color: #d0453b; }
 .plan-sale-tag { position: relative; z-index: 1; width: fit-content; margin: 16px 0 0; padding: 5px 10px; color: #fff; background: #d0453b; border-radius: 999px; font: 800 .78rem/1 var(--font-display); letter-spacing: .01em; box-shadow: 0 6px 14px -8px rgb(208 69 59 / .8); }
+.pricing-friend-offer { width: fit-content; max-width: 100%; margin: -8px auto 22px; padding: 8px 14px; color: var(--ink); background: color-mix(in srgb, #d0453b 9%, var(--surface, #fff)); border: 1px solid color-mix(in srgb, #d0453b 28%, transparent); border-radius: 999px; font-size: .95rem; text-align: center; }
+.pricing-friend-offer strong { color: #b8362d; }
+:root[data-theme="dark"] .pricing-friend-offer strong { color: #f3998f; }
 .plan-sale-note strong { color: inherit; font-weight: 800; }
 /* Annual sale: monthly → annual switch panel in the plan editor. */
 .annual-switch-offer { margin: 0 0 20px; padding: 18px 20px; display: grid; gap: 8px; color: var(--ink); background: color-mix(in srgb, #1d7a4b 7%, var(--surface)); border: 1px solid color-mix(in srgb, #1d7a4b 28%, transparent); border-radius: 14px; }

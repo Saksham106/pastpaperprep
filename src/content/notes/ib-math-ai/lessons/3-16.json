@@ -177,16 +177,16 @@
           "hint": "List its edges in order and look for one that appears twice.",
           "options": [
             {
-              "text": "A walk, but not a trail",
-              "correct": true
-            },
-            {
               "text": "A trail, but not a path",
               "correct": false
             },
             {
               "text": "A path",
               "correct": false
+            },
+            {
+              "text": "A walk, but not a trail",
+              "correct": true
             },
             {
               "text": "A circuit",
@@ -269,10 +269,6 @@
           "hint": "Count the odd degrees.",
           "options": [
             {
-              "text": "An Eulerian trail, but no Eulerian circuit",
-              "correct": true
-            },
-            {
               "text": "An Eulerian circuit",
               "correct": false
             },
@@ -283,6 +279,10 @@
             {
               "text": "An Eulerian trail that may start at any vertex",
               "correct": false
+            },
+            {
+              "text": "An Eulerian trail, but no Eulerian circuit",
+              "correct": true
             }
           ],
           "explain": "Exactly two degrees, $3$ and $5$, are odd, so there is an Eulerian trail between those two vertices, and no circuit.",
@@ -336,10 +336,6 @@
           "hint": "Check that every step is an edge, and that each vertex appears once before you return to the start.",
           "options": [
             {
-              "text": "ABCEDA",
-              "correct": true
-            },
-            {
               "text": "ABCDA",
               "correct": false
             },
@@ -350,6 +346,10 @@
             {
               "text": "ABDECA",
               "correct": false
+            },
+            {
+              "text": "ABCEDA",
+              "correct": true
             }
           ],
           "explain": "ABCEDA uses AB, BC, CE, ED, DA and visits each vertex once. ABCDA misses E, ADBCEDA repeats D, and ABDECA needs CA, which is not an edge."
@@ -440,12 +440,12 @@
           "hint": "From F the cheapest edge is EF. Then compare every edge leaving F or E that reaches a new vertex.",
           "options": [
             {
-              "text": "BC",
-              "correct": true
-            },
-            {
               "text": "CE",
               "correct": false
+            },
+            {
+              "text": "BC",
+              "correct": true
             },
             {
               "text": "AB",
@@ -514,12 +514,12 @@
           "hint": "Both give the same total weight. Think about the work each needs.",
           "options": [
             {
-              "text": "Prim's, because it can be run directly on the table",
-              "correct": true
-            },
-            {
               "text": "Kruskal's, because only Kruskal's gives a minimum spanning tree",
               "correct": false
+            },
+            {
+              "text": "Prim's, because it can be run directly on the table",
+              "correct": true
             },
             {
               "text": "Prim's, because it gives a smaller total than Kruskal's",
@@ -608,12 +608,12 @@
           "hint": "Find the shortest route between the two odd vertices.",
           "options": [
             {
-              "text": "BC and CD",
-              "correct": true
-            },
-            {
               "text": "BD only",
               "correct": false
+            },
+            {
+              "text": "BC and CD",
+              "correct": true
             },
             {
               "text": "AB and DE",
@@ -686,12 +686,12 @@
           "hint": "How many edges does a route use each time it passes through a vertex?",
           "options": [
             {
-              "text": "Edges are used in pairs at each vertex, so an odd number can't each be used once",
-              "correct": true
-            },
-            {
               "text": "Every graph has an even number of odd vertices",
               "correct": false
+            },
+            {
+              "text": "Edges are used in pairs at each vertex, so an odd number can't each be used once",
+              "correct": true
             },
             {
               "text": "Odd vertices are furthest from the start",
@@ -889,16 +889,16 @@
           "hint": "Keep the largest lower bound and the smallest upper bound.",
           "options": [
             {
-              "text": "$437 \\le T \\le 451$",
-              "correct": true
-            },
-            {
               "text": "$412 \\le T \\le 468$",
               "correct": false
             },
             {
               "text": "$437 \\le T \\le 468$",
               "correct": false
+            },
+            {
+              "text": "$437 \\le T \\le 451$",
+              "correct": true
             },
             {
               "text": "$412 \\le T \\le 451$",

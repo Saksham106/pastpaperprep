@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { decodeReferral, encodeReferral, REFERRAL_COOKIE } from "@/lib/referral";
+import { FRIEND_OFFER_COOKIE } from "@/lib/friend-offer";
 
 const { lookup, rpc } = vi.hoisted(() => ({ lookup: vi.fn(), rpc: vi.fn() }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ from: lookup, rpc }) }));
@@ -65,5 +66,53 @@ describe("customer invite link", () => {
     }
     rpc.mockResolvedValue({ data: null, error: { message: "down" } });
     expect((await GET(request(), { params: Promise.resolve({ code: "maya" }) })).headers.get("set-cookie")).toBeNull();
+  });
+
+  describe("an ambassador's friend", () => {
+    const owner = "user-ambassador";
+    const links = (accepted: boolean) => (table: string) => table === "customer_referral_links"
+      ? { select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { code, user_id: owner }, error: null }) }) }) }
+      : { select: () => ({ eq: (_c: string, value: string) => ({ eq: () => ({ limit: async () => ({ data: accepted && value === owner ? [{ user_id: owner }] : [], error: null }) }) }) }) };
+
+    beforeEach(() => {
+      process.env.STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID = "coupon_m";
+      process.env.STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID = "coupon_a";
+    });
+
+    it("lands on pricing with a readable discount hint", async () => {
+      lookup.mockImplementation(links(true));
+      const response = await GET(request(), { params: Promise.resolve({ code }) });
+      expect(response.headers.get("location")).toBe("https://pastpaperprep.com/pricing");
+      expect(decodeReferral(response.cookies.get(REFERRAL_COOKIE)?.value)?.code).toBe(code);
+      const offer = response.cookies.get(FRIEND_OFFER_COOKIE);
+      expect(offer?.value).toBe("ma");
+      expect(offer?.httpOnly).toBe(false);
+    });
+
+    it("only hints at the intervals with a coupon configured", async () => {
+      delete process.env.STRIPE_AMBASSADOR_FRIEND_ANNUAL_COUPON_ID;
+      rpc.mockResolvedValue({ data: code, error: null });
+      const response = await GET(request(), { params: Promise.resolve({ code: "maya" }) });
+      expect(response.cookies.get(FRIEND_OFFER_COOKIE)?.value).toBe("m");
+      delete process.env.STRIPE_AMBASSADOR_FRIEND_MONTHLY_COUPON_ID;
+      const none = await GET(request(), { params: Promise.resolve({ code: "maya" }) });
+      expect(none.headers.get("location")).toBe("https://pastpaperprep.com/");
+      expect(none.cookies.get(FRIEND_OFFER_COOKIE)).toBeUndefined();
+    });
+
+    it("keeps an ordinary customer's invite on the home page", async () => {
+      lookup.mockImplementation(links(false));
+      const response = await GET(request(), { params: Promise.resolve({ code }) });
+      expect(response.headers.get("location")).toBe("https://pastpaperprep.com/");
+      expect(response.cookies.get(REFERRAL_COOKIE)).toBeDefined();
+      expect(response.cookies.get(FRIEND_OFFER_COOKIE)).toBeUndefined();
+    });
+
+    it("shows no discount to someone already signed in", async () => {
+      lookup.mockImplementation(links(true));
+      const response = await GET(request("sb-project-auth-token=base64-eyJ9"), { params: Promise.resolve({ code }) });
+      expect(response.headers.get("location")).toBe("https://pastpaperprep.com/");
+      expect(response.cookies.get(FRIEND_OFFER_COOKIE)).toBeUndefined();
+    });
   });
 });

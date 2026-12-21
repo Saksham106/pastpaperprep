@@ -171,10 +171,6 @@
           "hint": "Work out the temperature rise for each current before you compare anything.",
           "options": [
             {
-              "text": "each extra 0.5 A gives a bigger temperature step than the one before",
-              "correct": true
-            },
-            {
               "text": "doubling the current doubles the temperature rise",
               "correct": false
             },
@@ -185,6 +181,10 @@
             {
               "text": "each extra 0.5 A gives the same temperature step as the one before",
               "correct": false
+            },
+            {
+              "text": "each extra 0.5 A gives a bigger temperature step than the one before",
+              "correct": true
             }
           ],
           "explain": "The rises are $3$, $12$ and $27\\ °\\text{C}$, so the steps grow: $+9$ then $+15\\ °\\text{C}$. Doubling the current makes the rise four times bigger, not twice. \"Doubles the final temperature\" compares $23$ with $32\\ °\\text{C}$ and forgets the room-temperature start.",
@@ -336,16 +336,16 @@
           "hint": "Find the current in the supply cable when all three are on, then compare it with each rating.",
           "options": [
             {
-              "text": "$5\\ \\text{A}$",
-              "correct": true
-            },
-            {
               "text": "$3\\ \\text{A}$",
               "correct": false
             },
             {
               "text": "$13\\ \\text{A}$",
               "correct": false
+            },
+            {
+              "text": "$5\\ \\text{A}$",
+              "correct": true
             }
           ],
           "explain": "In parallel the currents add: $2.0 + 1.5 + 0.4 = 3.9\\ \\text{A}$ in the supply cable. The smallest rating above that is $5\\ \\text{A}$. $3\\ \\text{A}$ is below the total, so it would melt with everything on. $13\\ \\text{A}$ would let a fault current overheat the cable.",
@@ -363,10 +363,6 @@
           "hint": "Find the shower's normal current, then compare it with the setting.",
           "options": [
             {
-              "text": "the shower keeps cutting out, as the switch trips whenever it runs",
-              "correct": true
-            },
-            {
               "text": "the shower runs, and the switch trips only if a fault happens",
               "correct": false
             },
@@ -377,6 +373,10 @@
             {
               "text": "the shower runs, but its cable overheats as the setting is too high",
               "correct": false
+            },
+            {
+              "text": "the shower keeps cutting out, as the switch trips whenever it runs",
+              "correct": true
             }
           ],
           "explain": "$I = \\frac{9500}{230} = 41.3\\ \\text{A}$, just above the $40\\ \\text{A}$ setting, so the switch trips in normal use. Closest is not enough: the setting must be above the normal current. A trip switch never holds a current at its setting; it only cuts it off. $40\\ \\text{A}$ is too low, not too high.",
@@ -488,16 +488,16 @@
           "hint": "Trace where the current can go from the casing when the earth path is broken.",
           "options": [
             {
-              "text": "the casing becomes live and the fuse stays whole, so touching it gives a shock",
-              "correct": true
-            },
-            {
               "text": "a large current flows to earth and melts the fuse, so the casing is safe",
               "correct": false
             },
             {
               "text": "the casing becomes live, but the fuse melts as soon as someone touches it",
               "correct": false
+            },
+            {
+              "text": "the casing becomes live and the fuse stays whole, so touching it gives a shock",
+              "correct": true
             },
             {
               "text": "the current returns through the neutral wire, so the casing is safe",

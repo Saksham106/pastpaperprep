@@ -64,12 +64,12 @@
       "hint": "Find two numbers that multiply to $-15$ and add to $2$.",
       "options": [
         {
-          "text": "$x = -5 \\text{ or } x = 3$",
-          "correct": true
-        },
-        {
           "text": "$x = 5 \\text{ or } x = -3$",
           "correct": false
+        },
+        {
+          "text": "$x = -5 \\text{ or } x = 3$",
+          "correct": true
         },
         {
           "text": "$x = -5 \\text{ or } x = -3$",
@@ -202,16 +202,16 @@
               "correct": false
             },
             {
-              "text": "$-2 \\leqslant x \\leqslant 7$",
-              "correct": true
-            },
-            {
               "text": "$-7 \\leqslant x \\leqslant 2$",
               "correct": false
             },
             {
               "text": "$x \\leqslant -7 \\text{ or } x \\geqslant 2$",
               "correct": false
+            },
+            {
+              "text": "$-2 \\leqslant x \\leqslant 7$",
+              "correct": true
             }
           ],
           "explain": "Multiplying by $-1$ reverses the sign: $x^2 - 5x - 14 \\leqslant 0$, so $(x + 2)(x - 7) \\leqslant 0$. The U shape is on or below the axis between its roots: $-2 \\leqslant x \\leqslant 7$. Keeping $\\geqslant$ after multiplying by $-1$ gives the outside pieces.",
@@ -243,12 +243,12 @@
               "correct": false
             },
             {
-              "text": "$x < \\frac{1}{3} \\text{ or } x > \\frac{1}{3}$",
-              "correct": false
-            },
-            {
               "text": "$x = \\frac{1}{3}$",
               "correct": true
+            },
+            {
+              "text": "$x < \\frac{1}{3} \\text{ or } x > \\frac{1}{3}$",
+              "correct": false
             }
           ],
           "explain": "$9x^2 - 6x + 1 \\leqslant 0$ is $(3x - 1)^2 \\leqslant 0$. A square can't be negative, but it can be $0$, at $x = \\frac{1}{3}$. Answering “no value” forgets the “or equal to” part of $\\leqslant$."
@@ -414,12 +414,12 @@
               "correct": false
             },
             {
-              "text": "$x < -1 \\text{ or } x > 4$",
-              "correct": false
-            },
-            {
               "text": "$x \\leqslant -1 \\text{ or } x \\geqslant 4$",
               "correct": true
+            },
+            {
+              "text": "$x < -1 \\text{ or } x > 4$",
+              "correct": false
             }
           ],
           "explain": "$2x^2 - 5x \\geqslant x + 8$ gives $2x^2 - 6x - 8 \\geqslant 0$, so $x^2 - 3x - 4 \\geqslant 0$, which is $(x + 1)(x - 4) \\geqslant 0$. This U shape is on or above the axis outside its roots $-1$ and $4$, the $x$-coordinates of the meeting points, so the curve is on or above the line there; “on” includes the ends. Factorising as $(x + 4)(x - 1)$ swaps the signs of both ends.",
@@ -461,12 +461,12 @@
               "correct": false
             },
             {
-              "text": "$a = -5, \\; b = -6$",
-              "correct": true
-            },
-            {
               "text": "$a = -5, \\; b = 6$",
               "correct": false
+            },
+            {
+              "text": "$a = -5, \\; b = -6$",
+              "correct": true
             },
             {
               "text": "$a = 5, \\; b = 6$",
@@ -514,10 +514,6 @@
           "hint": "Write $b^2 - 4ac$ in terms of $k$, choose the right inequality sign, then solve it.",
           "options": [
             {
-              "text": "$1 < k < 9$",
-              "correct": true
-            },
-            {
               "text": "$1 \\leqslant k \\leqslant 9$",
               "correct": false
             },
@@ -528,6 +524,10 @@
             {
               "text": "$k \\leqslant 1 \\text{ or } k \\geqslant 9$",
               "correct": false
+            },
+            {
+              "text": "$1 < k < 9$",
+              "correct": true
             }
           ],
           "explain": "$(k - 3)^2 - 4k < 0$ gives $k^2 - 10k + 9 < 0$, so $(k - 1)(k - 9) < 0$, and the U shape is below the axis between its roots. At $k = 1$ or $k = 9$ the discriminant is $0$, which gives equal (real) roots, so the ends are not included.",
@@ -552,16 +552,16 @@
               "correct": false
             },
             {
-              "text": "$k < -7 \\text{ or } k > 3$",
-              "correct": true
-            },
-            {
               "text": "$k < -3 \\text{ or } k > 7$",
               "correct": false
             },
             {
               "text": "$k \\leqslant -7 \\text{ or } k \\geqslant 3$",
               "correct": false
+            },
+            {
+              "text": "$k < -7 \\text{ or } k > 3$",
+              "correct": true
             }
           ],
           "explain": "$64 - 4(k - 1)(k + 5) < 0$ gives $-4k^2 - 16k + 84 < 0$. Dividing by $-4$ reverses the sign: $k^2 + 4k - 21 > 0$, so $(k + 7)(k - 3) > 0$, outside the roots. Keeping $<$ gives $-7 < k < 3$, where the equation does have real roots (at $k = 1$ it is linear, $8x + 6 = 0$). At $k = -7$ or $3$ the roots are equal, so the ends are out.",

@@ -65,16 +65,16 @@
       "hint": "Compare how each threat gets the user to the fake site.",
       "options": [
         {
-          "text": "pharming",
-          "correct": true
-        },
-        {
           "text": "phishing",
           "correct": false
         },
         {
           "text": "a brute-force attack",
           "correct": false
+        },
+        {
+          "text": "pharming",
+          "correct": true
         },
         {
           "text": "a DDoS attack",
@@ -94,12 +94,12 @@
       "hint": "Think about which key in a pair everyone may have, and which key only its owner holds.",
       "options": [
         {
-          "text": "Tom's public key",
-          "correct": true
-        },
-        {
           "text": "Tom's private key",
           "correct": false
+        },
+        {
+          "text": "Tom's public key",
+          "correct": true
         },
         {
           "text": "Lara's private key",
@@ -247,16 +247,16 @@
           "hint": "Work out how the stranger got the details: by logging in, by malware, or just by looking.",
           "options": [
             {
-              "text": "privacy settings that limit her profile to friends",
-              "correct": true
-            },
-            {
               "text": "two-step verification on her social media account",
               "correct": false
             },
             {
               "text": "a firewall installed on Leah's phone",
               "correct": false
+            },
+            {
+              "text": "privacy settings that limit her profile to friends",
+              "correct": true
             },
             {
               "text": "anti-spyware installed on Leah's phone",
@@ -304,12 +304,12 @@
           "hint": "Ask what each solution changes on the computer, and whether that closes the weakness.",
           "options": [
             {
-              "text": "automatic updates, which install the maker's fix",
-              "correct": true
-            },
-            {
               "text": "an anti-malware scan, which deletes the worm's files",
               "correct": false
+            },
+            {
+              "text": "automatic updates, which install the maker's fix",
+              "correct": true
             },
             {
               "text": "access levels, which limit what each user can change",
@@ -390,12 +390,12 @@
           "hint": "Decide whether each item is incoming or outgoing, then test it against each rule in turn.",
           "options": [
             {
-              "text": "a tutorial web page sent back from a coding website at 203.0.113.8",
-              "correct": true
-            },
-            {
               "text": "a request from a club laptop to the games website",
               "correct": false
+            },
+            {
+              "text": "a tutorial web page sent back from a coding website at 203.0.113.8",
+              "correct": true
             },
             {
               "text": "an email attachment arriving from 198.51.100.23",
@@ -562,16 +562,16 @@
           "hint": "Find where the domain name ends (at the first single slash), then read the domain name from its right-hand end.",
           "options": [
             {
-              "text": "it leads to a site owned by account-renew.co",
-              "correct": true
-            },
-            {
               "text": "it leads to a site owned by brookfieldswim.org.uk",
               "correct": false
             },
             {
               "text": "it leads to the club's site, as the URL uses https",
               "correct": false
+            },
+            {
+              "text": "it leads to a site owned by account-renew.co",
+              "correct": true
             }
           ],
           "explain": "The domain name is brookfieldswim.org.uk.account-renew.co, which belongs to account-renew.co: anyone can put the club's name at its start. Https only shows the connection is encrypted, and a fake site can use it too.",
@@ -659,10 +659,6 @@
           "hint": "Follow the SSL steps in order, and ask which one the fake server would fail.",
           "options": [
             {
-              "text": "the fake server can't send a valid certificate for the shop's domain name",
-              "correct": true
-            },
-            {
               "text": "the fake site's URL doesn't start with https, so the browser spots it",
               "correct": false
             },
@@ -673,6 +669,10 @@
             {
               "text": "the DNS server checked the fake site's certificate and rejected it",
               "correct": false
+            },
+            {
+              "text": "the fake server can't send a valid certificate for the shop's domain name",
+              "correct": true
             }
           ],
           "explain": "This is [[pharming|pharming]]: the address bar still shows the real https address, so the URL gives nothing away. The browser asks the server for a certificate for pageturnbooks.co.uk, and only the real shop has a valid one, so the check fails and the browser warns her. A firewall filters traffic by its rules and can't spot a copied site, and a DNS server only finds IP addresses; it never checks certificates.",

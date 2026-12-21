@@ -5,12 +5,31 @@ import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { isFutureIssuedJwtError } from "@/lib/access-recovery";
 import { captureServerException } from "@/lib/server-error-tracking";
 import { parentPayLinkEnabled } from "@/lib/parent-pay";
+import { ambassadorFriendDiscountIntervals } from "@/lib/ambassador-friend-discount";
+import { REFERRAL_COOKIE } from "@/lib/referral";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { resolvePricingAccount, SIGNED_OUT_PRICING_ACCOUNT, type PricingEntitlementRow } from "@/lib/pricing-account";
 import { hasSupabaseAuthCookie } from "@/lib/supabase/proxy";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 const NO_STORE = { "Cache-Control": "private, no-store, max-age=0" };
+
+/**
+ * The friend discount this signed-in buyer would get at checkout, for display. Only asked when the browser still
+ * carries an invite cookie, so ordinary visits cost nothing extra; any failure just hides the hint.
+ */
+async function friendDiscountFor(request: NextRequest, userId: string) {
+  if (!request.cookies.get(REFERRAL_COOKIE)?.value) return null;
+  const intervals = ambassadorFriendDiscountIntervals(process.env);
+  if (!intervals.monthly && !intervals.annual) return null;
+  try {
+    const { data, error } = await createAdminClient().rpc("ambassador_friend_discount_eligible", { p_user_id: userId });
+    return !error && data === true ? intervals : null;
+  } catch {
+    return null;
+  }
+}
 
 /** The signed-in plan state for the CDN-served pricing page. Display only; checkout re-verifies. */
 async function handleGET(request: NextRequest) {
@@ -36,7 +55,9 @@ async function handleGET(request: NextRequest) {
     }
     throw result.error;
   }
-  return NextResponse.json({ ...resolvePricingAccount(result.rows as PricingEntitlementRow[], getBillingBanks(), getEntitlementBanks()), ...(parentPayLinkEnabled() ? { parentPay: true } : {}) }, { headers: NO_STORE });
+  const account = resolvePricingAccount(result.rows as PricingEntitlementRow[], getBillingBanks(), getEntitlementBanks());
+  const friendDiscount = account.hasPaidAccess ? null : await friendDiscountFor(request, userId);
+  return NextResponse.json({ ...account, ...(parentPayLinkEnabled() ? { parentPay: true } : {}), ...(friendDiscount ? { friendDiscount } : {}) }, { headers: NO_STORE });
 }
 
 export const GET = withFailureReporting("/api/pricing/account", handleGET);

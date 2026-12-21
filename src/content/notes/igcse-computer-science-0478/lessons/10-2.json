@@ -56,12 +56,12 @@
       "hint": "NOR is OR with its output inverted.",
       "options": [
         {
-          "text": "$1\\ 0\\ 0\\ 0$",
-          "correct": true
-        },
-        {
           "text": "$0\\ 1\\ 1\\ 1$",
           "correct": false
+        },
+        {
+          "text": "$1\\ 0\\ 0\\ 0$",
+          "correct": true
         },
         {
           "text": "$1\\ 1\\ 1\\ 0$",
@@ -87,10 +87,6 @@
       "hint": "Check what the gate does when both inputs are 1.",
       "options": [
         {
-          "text": "XOR gate",
-          "correct": true
-        },
-        {
           "text": "OR gate",
           "correct": false
         },
@@ -101,6 +97,10 @@
         {
           "text": "NOR gate",
           "correct": false
+        },
+        {
+          "text": "XOR gate",
+          "correct": true
         }
       ],
       "explain": "XOR outputs 1 only when its inputs are different. OR also outputs 1 when both inputs are 1, so it doesn't match. NAND outputs 1 for 00 as well. Revise it in {{lesson:10.1}}.",
@@ -186,16 +186,16 @@
           "hint": "Build the circuit from the inputs outwards, one operator at a time.",
           "options": [
             {
-              "text": "A and C into an OR gate, its output into a NOT gate, then that and B into an AND gate",
-              "correct": true
-            },
-            {
               "text": "A into a NOT gate, then NOT A and C into an OR gate, then that and B into an AND gate",
               "correct": false
             },
             {
               "text": "A and C into an OR gate, then that and B into an AND gate, then a NOT gate on its output",
               "correct": false
+            },
+            {
+              "text": "A and C into an OR gate, its output into a NOT gate, then that and B into an AND gate",
+              "correct": true
             }
           ],
           "explain": "The NOT is followed by a bracket, so it inverts the whole OR output, and only then does the AND take B. Inverting just A reads the NOT as acting on the input after it, which needs NOT A OR C. Putting the NOT last inverts the AND as well, which is NOT ((A OR C) AND B).",
@@ -217,16 +217,16 @@
           "hint": "Write the expression the drawing gives, gate by gate, and compare it with the one asked for, bracket by bracket.",
           "options": [
             {
-              "text": "The last gate needs a small circle on its output, making it a NOR gate",
-              "correct": true
-            },
-            {
               "text": "The gate on A and C needs a small circle on its output, making it a NAND gate",
               "correct": false
             },
             {
               "text": "The gate on NOT B and C needs a NOT gate on its output before the last gate",
               "correct": false
+            },
+            {
+              "text": "The last gate needs a small circle on its output, making it a NOR gate",
+              "correct": true
             },
             {
               "text": "None: every gate matches its part of the expression",
@@ -246,16 +246,16 @@
           "hint": "Rewrite each \"= 1\" or \"= NOT 1\" part as an input or its NOT first, then keep each gate's name.",
           "options": [
             {
-              "text": "X = (A OR NOT B) NAND (B XOR C)",
-              "correct": true
-            },
-            {
               "text": "X = (A OR B) NAND (B XOR C)",
               "correct": false
             },
             {
               "text": "X = (A OR NOT B) AND (B XOR C)",
               "correct": false
+            },
+            {
+              "text": "X = (A OR NOT B) NAND (B XOR C)",
+              "correct": true
             },
             {
               "text": "X = NOT (A OR B) NAND (B XOR C)",
@@ -425,10 +425,6 @@
           "hint": "Name each gate from its shape, starting from the inputs, and look for every small circle.",
           "options": [
             {
-              "text": "X = (NOT A OR C) NOR (A AND B)",
-              "correct": true
-            },
-            {
               "text": "X = (NOT A OR C) OR (A AND B)",
               "correct": false
             },
@@ -439,6 +435,10 @@
             {
               "text": "X = NOT (A OR C) NOR (A AND B)",
               "correct": false
+            },
+            {
+              "text": "X = (NOT A OR C) NOR (A AND B)",
+              "correct": true
             }
           ],
           "explain": "A goes through a NOT gate, then meets C at an OR gate: NOT A OR C. A also branches to an AND gate with B. The last gate is the OR shape with a circle, so it is NOR. Missing that circle gives OR. Reading the shape as AND gives NAND. Moving the NOT to cover A OR C ignores that the triangle is on A alone.",
@@ -454,16 +454,16 @@
           "hint": "Add a working column for each gate before the last one, then apply the last gate.",
           "options": [
             {
-              "text": "$0\\ 0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 0$",
-              "correct": true
-            },
-            {
               "text": "$1\\ 1\\ 1\\ 1\\ 0\\ 1\\ 1\\ 1$",
               "correct": false
             },
             {
               "text": "$1\\ 0\\ 1\\ 0\\ 0\\ 0\\ 0\\ 0$",
               "correct": false
+            },
+            {
+              "text": "$0\\ 0\\ 0\\ 0\\ 1\\ 0\\ 0\\ 0$",
+              "correct": true
             },
             {
               "text": "$0\\ 1\\ 0\\ 1\\ 1\\ 1\\ 0\\ 0$",
@@ -543,16 +543,16 @@
           "hint": "Take each row with X = 1 and decide which inputs need a NOT.",
           "options": [
             {
-              "text": "X = (NOT A AND NOT B AND NOT C) OR (A AND B AND NOT C)",
-              "correct": true
-            },
-            {
               "text": "X = (NOT A AND NOT B AND NOT C) AND (A AND B AND NOT C)",
               "correct": false
             },
             {
               "text": "X = (A AND B AND C) OR (NOT A AND NOT B AND C)",
               "correct": false
+            },
+            {
+              "text": "X = (NOT A AND NOT B AND NOT C) OR (A AND B AND NOT C)",
+              "correct": true
             },
             {
               "text": "X = (NOT A AND NOT B AND NOT C) OR (NOT A AND B AND C)",

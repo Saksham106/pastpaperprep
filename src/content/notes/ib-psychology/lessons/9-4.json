@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "9.4",
+  "slug": "graphs-and-descriptive-statistics",
+  "title": "Graphs and descriptive statistics",
+  "level": "AHL",
+  "topic": 9,
+  "summary": "Paper 3 hands HL students graphs and tables from studies they have never seen. This lesson shows which graph suits which data, how to sum up scores with [[descriptive-statistics|descriptive statistics]], how to spot [[outlier|outliers]] and skew, and how to say what a graph cannot tell you.",
+  "goals": [
+    {
+      "text": "Choose a table or graph to suit a data set.",
+      "bullets": [
+        "9.4.1"
+      ]
+    },
+    {
+      "text": "Calculate and interpret averages and measures of spread, including quartiles from raw scores.",
+      "bullets": [
+        "9.4.2"
+      ]
+    },
+    {
+      "text": "Spot extreme scores with the 1.5 × IQR rule and explain how each statistic reacts to them.",
+      "bullets": [
+        "9.4.2"
+      ]
+    },
+    {
+      "text": "Recognize symmetrical and skewed shapes from a graph or by comparing averages.",
+      "bullets": [
+        "9.4.2",
+        "9.4.3"
+      ]
+    },
+    {
+      "text": "Analyse a source's data, explain what limits its interpretation, and state a conclusion its design allows.",
+      "bullets": [
+        "9.4.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.5"
+  ],
+  "papers": [
+    "P3"
+  ],
+  "synonyms": [
+    "descriptive statistics psychology",
+    "mean median mode IB psychology",
+    "box and whisker plot",
+    "skewed distribution",
+    "histogram vs bar graph",
+    "paper 3 graph interpretation"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-noise-words",
+      "prompt": "A researcher tests whether background noise changes how many words people remember. Half the participants learn a list in silence and half with traffic noise; then each writes down every word they recall. What is the number of words recalled?",
+      "hint": "Ask which variable the researcher changes and which one she records.",
+      "options": [
+        {
+          "text": "the dependent variable",
+          "correct": true
+        },
+        {
+          "text": "the independent variable",
+          "correct": false
+        },
+        {
+          "text": "a controlled variable",
+          "correct": false
+        },
+        {
+          "text": "an extraneous variable",
+          "correct": false
+        }
+      ],
+      "explain": "The noise is changed (the independent variable); the words recalled are recorded, so they are the dependent variable. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the dependent variable"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-exercise-stress",
+      "prompt": "In a survey, people who exercise more tend to report lower stress. How is this relationship best described?",
+      "hint": "Ask whether the two variables move in the same direction or opposite directions.",
+      "options": [
+        {
+          "text": "a positive correlation",
+          "correct": false
+        },
+        {
+          "text": "a negative correlation",
+          "correct": true
+        },
+        {
+          "text": "a difference between two conditions",
+          "correct": false
+        },
+        {
+          "text": "proof that exercise lowers stress",
+          "correct": false
+        }
+      ],
+      "explain": "As exercise goes up, stress goes down: a negative correlation. A survey measures two co-variables, so it compares no conditions and shows a link, not proof of a cause. Revise it in {{lesson:4.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a negative correlation"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "graphs",
+      "heading": "Choosing a table or graph",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A list of 60 quiz scores tells a teacher little. Sorted into a table or drawn as a graph, the same scores show where most students sit and who is far from the rest."
+        },
+        {
+          "type": "text",
+          "text": "First ask what kind of data you have. Categories, such as which group someone is in, are counted. Scores on a scale, such as minutes or words recalled, can be averaged. [[quantitative-research|Quantitative research]] produces both."
+        },
+        {
+          "type": "definition",
+          "term": "frequency table",
+          "statement": "A table that lists each value or category, or each class of values, with the number of times it occurs in the data (its frequency).",
+          "plain": "A tally of how often each answer turns up."
+        },
+        {
+          "type": "definition",
+          "term": "bar graph",
+          "statement": "A graph of separate bars, one for each category or condition, whose heights show a count, a percentage or a summary such as each condition's average. The gaps show that the categories are separate.",
+          "plain": "One bar per group, with gaps between them."
+        },
+        {
+          "type": "definition",
+          "term": "histogram",
+          "statement": "A graph of touching bars over equal class intervals of one variable measured on a continuous scale. Each bar's height shows how many scores fall in that interval, so the shape of the distribution shows.",
+          "plain": "Touching bars that show how scores are spread out."
+        },
+        {
+          "type": "definition",
+          "term": "line graph",
+          "statement": "A graph of values at ordered points, usually times or trials, joined by lines to show change. Several lines can compare groups at the same points.",
+          "plain": "A line that shows change over time."
+        },
+        {
+          "type": "definition",
+          "term": "scatterplot",
+          "statement": "A graph with one point for each participant, placed by that person's scores on two co-variables, to see the direction and strength of a correlation.",
+          "plain": "One dot per person, to see whether two things go together."
+        },
+        {
+          "type": "text",
+          "text": "Which display suits which data:"
+        },
+        {
+          "type": "text",
+          "text": "1. How often each category or value occurs: a frequency table, often drawn as a bar graph."
+        },
+        {
+          "type": "text",
+          "text": "2. One summary per condition, such as each condition's [[mean|mean]] score: a bar graph."
+        },
+        {
+          "type": "text",
+          "text": "3. The shape of one variable's scores: a histogram."
+        },
+        {
+          "type": "text",
+          "text": "4. Change across time or trials: a line graph."
+        },
+        {
+          "type": "text",
+          "text": "5. Whether two variables measured on the same people go together: a scatterplot."
+        },
+        {
+          "type": "text",
+          "text": "6. The middle, the spread and any extreme scores of groups: a [[box-and-whisker-plot|box and whisker plot]], which shows each group's [[median|median]] and quartiles (next section)."
+        },
+        {
+          "type": "text",
+          "text": "A scatterplot shows a [[positive-and-negative-correlation|positive or negative correlation]] ({{lesson:4.5}}) by the direction of the points, and its strength by how tightly they hug a line. It shows a pattern, not a cause; {{lesson:9.5}} puts a number on it."
+        },
+        {
+          "type": "mistake",
+          "text": "Gaps or no gaps. A histogram's bars touch because its classes run on along one scale. A bar graph's bars stand apart because its categories are separate."
+        },
+        {
+          "type": "check",
+          "id": "check-items-forgotten",
+          "prompt": "Twenty participants each tried to recall a 10-item shopping list. The table shows how many items each forgot. What percentage forgot two or more items? Give a whole number. $\\begin{array}{l|ccccc} \\text{Items forgotten} & 0 & 1 & 2 & 3 & 4 \\\\ \\hline \\text{Frequency} & 3 & 7 & 6 & 3 & 1 \\end{array}$",
+          "hint": "Add the frequencies of every value that meets the condition, then divide by the total.",
+          "answer": {
+            "value": 50,
+            "tolerance": 0
+          },
+          "explain": "Two or more is the 2, 3 and 4 columns: 6 + 3 + 1 = 10 of 20, which is 50%. Using only the 2 column gives 6 of 20, 30%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(6+3+1)/20*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-anxiety-display",
+          "prompt": "A researcher has anxiety scores, from 0 to 40, for 150 students. She wants to see whether most scores sit in the middle or pile up at one end. Which display suits this best?",
+          "hint": "Ask how many variables there are and what she wants to see about them.",
+          "options": [
+            {
+              "text": "a bar graph",
+              "correct": false
+            },
+            {
+              "text": "a histogram",
+              "correct": true
+            },
+            {
+              "text": "a line graph",
+              "correct": false
+            },
+            {
+              "text": "a scatterplot",
+              "correct": false
+            }
+          ],
+          "explain": "One variable on a continuous scale, and a question about its shape: a histogram. A bar graph is for separate categories, a line graph for change over time, a scatterplot for two variables.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a histogram"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-age-memory",
+          "prompt": "A researcher records the age of each of 30 adults and their score on a memory test, to see whether older adults tend to score lower. Which graph suits this best?",
+          "hint": "Count how many measurements there are for each person.",
+          "options": [
+            {
+              "text": "a line graph",
+              "correct": false
+            },
+            {
+              "text": "a bar graph",
+              "correct": false
+            },
+            {
+              "text": "a scatterplot",
+              "correct": true
+            },
+            {
+              "text": "a histogram",
+              "correct": false
+            }
+          ],
+          "explain": "Each adult has two scores, so each person is one point on a scatterplot. A line graph is tempting because age is ordered, but these are 30 different people, not one group followed over time.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a scatterplot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "centre-spread",
+      "heading": "Averages, spread and outliers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two classes both average 15 out of 20. In one, everyone scored 14 to 16; in the other, scores ran from 5 to 20. You need a number for the middle and one for the spread."
+        },
+        {
+          "type": "definition",
+          "term": "descriptive statistics",
+          "statement": "Numbers that summarize the data collected from a sample: measures of central tendency (where the middle is) and of dispersion (how spread out the scores are). They describe the sample; on their own they do not show whether a difference would hold beyond it.",
+          "plain": "Numbers that sum up your results."
+        },
+        {
+          "type": "definition",
+          "term": "mean",
+          "statement": "The total of all the scores divided by the number of scores. It uses every score, so an extreme score pulls it towards itself.",
+          "plain": "Add them up and share them out equally."
+        },
+        {
+          "type": "definition",
+          "term": "median",
+          "statement": "The middle score when the scores are put in order; with an even number of scores, halfway between the two middle ones. How extreme the end scores are makes no difference to it.",
+          "plain": "The score in the middle of the queue."
+        },
+        {
+          "type": "definition",
+          "term": "mode",
+          "statement": "The score or category that occurs most often. It is the only average for categories with no order, and a data set can have more than one mode.",
+          "plain": "The most common answer."
+        },
+        {
+          "type": "definition",
+          "term": "range",
+          "statement": "The highest score minus the lowest score. It uses only the two most extreme scores, so one unusual score can change it a lot.",
+          "plain": "Lowest to highest."
+        },
+        {
+          "type": "text",
+          "text": "Some textbooks add 1 to the range for whole-number scores; the 2027 specimen mark scheme accepted either. Say which you use."
+        },
+        {
+          "type": "text",
+          "text": "Quartiles. Order the scores and find the median. The lower quartile (Q1) is the median of the lower half, the upper quartile (Q3) the median of the upper half. With an odd number of scores, leave the median out of both halves. Calculators may use a slightly different method."
+        },
+        {
+          "type": "definition",
+          "term": "interquartile range",
+          "statement": "The upper quartile minus the lower quartile: the spread of the middle half of the scores. The quarter at each end is left out, so extreme scores barely affect it.",
+          "plain": "How spread out the middle half is."
+        },
+        {
+          "type": "definition",
+          "term": "standard deviation",
+          "statement": "A measure of how far scores typically lie from the mean, worked out from every score's distance from it. A small one shows scores bunched near the mean; a large one shows them spread out.",
+          "plain": "The typical distance of a score from the mean."
+        },
+        {
+          "type": "text",
+          "text": "Software works out the standard deviation; you need to read it. It is in the same units as the scores, it goes with the mean, and like the mean it is pulled up by extreme scores."
+        },
+        {
+          "type": "definition",
+          "term": "outlier",
+          "statement": "A score far from the rest of the data. A common rule counts a score as an outlier if it lies more than 1.5 × IQR below the lower quartile or above the upper quartile. Check it, and remove it only for a stated reason, such as a recording error.",
+          "plain": "A score that doesn't fit with the others."
+        },
+        {
+          "type": "text",
+          "text": "Reading a box and whisker plot. The box runs from Q1 to Q3 with a line at the median; the whiskers reach the lowest and highest scores that are not outliers; each outlier is a separate dot."
+        },
+        {
+          "type": "example",
+          "id": "ex-puzzle-averages",
+          "question": "Nine participants each solved a puzzle. Their times in seconds were 52, 41, 60, 48, 124, 55, 45, 57 and 48. Find the mean (to 1 decimal place), median, mode and range, and say which average best describes a typical time.",
+          "steps": [
+            "Order the times: 41, 45, 48, 48, 52, 55, 57, 60, 124.",
+            "Mean: 530 ÷ 9 = 58.88…, about 58.9 s. Median: the 5th of 9 scores, 52 s.",
+            "Mode: 48 s, the only time that appears twice. Range: 124 − 41 = 83 s.",
+            "Judge: the mean is higher than seven of the nine times, because 124 s drags it up."
+          ],
+          "answer": "Mean ≈ 58.9 s, median 52 s, mode 48 s, range 83 s. The median best describes a typical time, because the single 124 s time pulls the mean above seven of the nine times.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Mean 58.9, median 52, mode 48, range 83; the median is the better average because of the extreme time.",
+            "requires": [
+              "58.9",
+              "52",
+              "48",
+              "83",
+              "median best"
+            ],
+            "forbids": [
+              "mean best"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-puzzle-outlier",
+          "question": "Using the same nine times, find the quartiles and the interquartile range, and use the 1.5 × IQR rule to decide whether 124 s is an outlier.",
+          "steps": [
+            "Leave out the median (52): lower half 41, 45, 48, 48; upper half 55, 57, 60, 124.",
+            "Q1 = (45 + 48) ÷ 2 = 46.5 s and Q3 = (57 + 60) ÷ 2 = 58.5 s, so IQR = 12 s and 1.5 × IQR = 18 s.",
+            "Limits: 46.5 − 18 = 28.5 s and 58.5 + 18 = 76.5 s. Nothing is below 28.5 s; 124 s is above 76.5 s.",
+            "Without 124 s, the mean falls to 406 ÷ 8 = 50.75 s, about 8 s lower, but the median only to 50 s. Drop the time only with a reason, such as a participant who stopped to take a call."
+          ],
+          "answer": "Q1 = 46.5 s and Q3 = 58.5 s, so the IQR is 12 s. The upper limit is 58.5 + 1.5 × 12 = 76.5 s, and 124 s is above it, so 124 s is an outlier.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Q1 46.5, Q3 58.5, IQR 12, upper limit 76.5, so 124 is an outlier.",
+            "requires": [
+              "46.5",
+              "58.5",
+              "12",
+              "76.5",
+              "is an outlier"
+            ],
+            "forbids": [
+              "not an outlier"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-homework-median",
+          "prompt": "Ten students recorded the minutes of homework they did one evening: 35, 20, 50, 40, 25, 45, 30, 90, 45, 55. Find the median, to 1 decimal place.",
+          "hint": "Order the scores first, then find the middle of an even-sized list.",
+          "answer": {
+            "value": 42.5,
+            "tolerance": 0
+          },
+          "explain": "In order: 20, 25, 30, 35, 40, 45, 45, 50, 55, 90. The 5th and 6th are 40 and 45, so the median is 42.5. The middle of the unordered list (25 and 45) gives 35.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(40+45)/2",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sd-groups",
+          "prompt": "Two groups took the same memory test. Group A: mean 15.2, standard deviation 1.9. Group B: mean 15.0, standard deviation 5.6. Which statement do these figures support?",
+          "hint": "Ask what each statistic describes about the scores.",
+          "options": [
+            {
+              "text": "Group B's scores were higher than Group A's",
+              "correct": false
+            },
+            {
+              "text": "Group B had more participants than Group A",
+              "correct": false
+            },
+            {
+              "text": "Group B's scores varied more than Group A's did",
+              "correct": true
+            },
+            {
+              "text": "Group B's scores were closer together than A's",
+              "correct": false
+            }
+          ],
+          "explain": "A larger standard deviation shows scores lying further from the mean, so Group B varied more. The means are almost equal, and the standard deviation says nothing about how many took part.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Group B's scores varied more than Group A's did"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-reading-fence",
+          "prompt": "In a study of reading speed, the lower quartile is 180 and the upper quartile is 220 words per minute. Using the 1.5 × IQR rule, above what speed does a score count as an outlier? Give a whole number.",
+          "hint": "Find the IQR, multiply by 1.5, and add the result to the right quartile.",
+          "answer": {
+            "value": 280,
+            "tolerance": 0
+          },
+          "explain": "IQR = 220 − 180 = 40 and 1.5 × 40 = 60, so the limit is 220 + 60 = 280. Adding the IQR alone gives 260.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "220 + 3*(220-180)/2",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "distributions",
+      "heading": "Normal and skewed distributions",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A histogram's outline shows the distribution: how the scores spread across the possible values. Two kinds of shape matter most."
+        },
+        {
+          "type": "definition",
+          "term": "normal distribution",
+          "statement": "A symmetrical, bell-shaped distribution in which the mean, median and mode lie at the same central value and scores become rarer further from it. Real data are at best roughly normal.",
+          "plain": "A bell-shaped curve with most scores in the middle."
+        },
+        {
+          "type": "text",
+          "text": "In a normal distribution about 68% of scores lie within one standard deviation of the mean and about 95% within two."
+        },
+        {
+          "type": "definition",
+          "term": "skewness",
+          "statement": "How far a distribution is lopsided. Positive skew has a longer tail to the right (a few high scores), which usually pulls the mean above the median. Negative skew has a longer tail to the left, which usually pulls the mean below the median.",
+          "plain": "Which way the long tail points."
+        },
+        {
+          "type": "figure",
+          "id": "9-4-positive-skew",
+          "alt": "A positively skewed distribution curve: a peak towards the left and a long tail stretching to the right. Horizontal axis: score; vertical axis: frequency; no numbers. Three dashed lines mark, from left to right, the mode at the peak, then the median, then the mean, furthest into the tail."
+        },
+        {
+          "type": "text",
+          "text": "A box plot shows the shape too. With positive skew the median tends to sit nearer the low end of the box, and the whisker on the high side tends to be longer. With negative skew it is the other way round."
+        },
+        {
+          "type": "text",
+          "text": "Why skew happens. A task that is too hard piles scores near the bottom (a floor effect): positive skew. A task that is too easy piles them near the top (a ceiling effect): negative skew. Times and counts often skew positively, because they can't go below zero but can run long."
+        },
+        {
+          "type": "text",
+          "text": "What to report. Roughly normal data: the mean and standard deviation. Skewed data or data with outliers: the median and interquartile range."
+        },
+        {
+          "type": "figure",
+          "id": "9-4-reaction-histogram",
+          "alt": "Histogram of the reaction times of 40 participants, in milliseconds, with classes 50 ms wide from 200 to 550. Frequencies: 200 to 250, 3; 250 to 300, 12; 300 to 350, 10; 350 to 400, 7; 400 to 450, 4; 450 to 500, 2; 500 to 550, 2. The bars touch, and the horizontal axis has a break mark between 0 and 200. The tallest bar is 250 to 300 and the bars tail off slowly to the right.",
+          "caption": "Each class includes its lower edge: 250 to 300 means at least 250 ms and under 300 ms."
+        },
+        {
+          "type": "example",
+          "id": "ex-reaction-shape",
+          "question": "The histogram shows 40 participants' reaction times to a light. Describe the shape of the distribution and say which average and measure of spread a researcher should report.",
+          "steps": [
+            "Find the peak: the tallest bar is 250 to 300 ms (12 participants), the modal class.",
+            "Compare the sides: on the left the bars stop at 200 ms; on the right they fall away slowly to 550 ms. A longer right tail is positive skew.",
+            "Skewed data are summarized by the median and interquartile range, which the slow tail barely moves."
+          ],
+          "answer": "The distribution is positively skewed: the modal class is 250 to 300 ms and a long tail of slower times stretches to 550 ms. The researcher should report the median and the interquartile range, because the slow tail would pull the mean and standard deviation upwards.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Positive skew, modal class 250 to 300 ms; report median and interquartile range.",
+            "requires": [
+              "positively skewed",
+              "250",
+              "tail",
+              "median",
+              [
+                "interquartile range",
+                "IQR"
+              ]
+            ],
+            "forbids": [
+              "negatively skewed",
+              "negative skew"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-slow-share",
+          "prompt": "Using the reaction-time histogram, what percentage of the 40 participants took 400 ms or more? Give a whole number.",
+          "hint": "Add the frequencies of every class from the stated edge upwards, then divide by the total.",
+          "answer": {
+            "value": 20,
+            "tolerance": 0
+          },
+          "explain": "The classes from 400 ms up hold 4 + 2 + 2 = 8 participants, and 8 ÷ 40 is 20%. Using only the 400 to 450 class gives 10%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(4+2+2)/40*100",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-skew-from-stats",
+          "prompt": "A source reports the hours 80 adults spent volunteering last year: mean 34 hours, median 27 hours. No graph is given. What shape is the distribution most likely to have?",
+          "hint": "Think about which way a long tail would pull the mean away from the median.",
+          "options": [
+            {
+              "text": "negatively skewed",
+              "correct": false
+            },
+            {
+              "text": "positively skewed",
+              "correct": true
+            },
+            {
+              "text": "roughly normal",
+              "correct": false
+            }
+          ],
+          "explain": "The mean is well above the median, so a few people with very high hours pull it up: a long right tail. In negative skew the mean usually sits below the median; in a normal distribution they are about equal.",
+          "verify": {
+            "kind": "choice",
+            "truth": "positively skewed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-boxplot-shape",
+          "prompt": "Thirty-two students sat a 60-word spelling test. A box plot of their marks is drawn from these five numbers. What do they suggest about the distribution? $\\begin{array}{ccccc} \\text{Lowest} & \\text{Q1} & \\text{Median} & \\text{Q3} & \\text{Highest} \\\\ \\hline 40 & 49 & 55 & 57 & 60 \\end{array}$",
+          "hint": "Compare the distances on each side of the median, inside the box and along the whiskers.",
+          "options": [
+            {
+              "text": "positively skewed, so the mean is likely above 55",
+              "correct": false
+            },
+            {
+              "text": "negatively skewed, so the mean is likely above 55",
+              "correct": false
+            },
+            {
+              "text": "roughly normal, so the mean is likely close to 55",
+              "correct": false
+            },
+            {
+              "text": "negatively skewed, so the mean is likely below 55",
+              "correct": true
+            }
+          ],
+          "explain": "Below the median the box spans 6 marks (49 to 55) and the whisker 9 (40 to 49); above it, only 2 and 3. The long tail is on the low side, so the skew is negative (a likely ceiling effect), and the few low marks pull the mean below 55. Calling it positive names where most marks sit, not where the tail points.",
+          "verify": {
+            "kind": "choice",
+            "truth": "negatively skewed, so the mean is likely below 55"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-normal-band",
+          "prompt": "Scores on a spatial reasoning test are roughly normal, with a mean of 50 and a standard deviation of 8. About what percentage of people score between 42 and 58? Give a whole number.",
+          "hint": "Work out how many standard deviations each end is from the mean.",
+          "answer": {
+            "value": 68,
+            "tolerance": 0
+          },
+          "explain": "42 and 58 are each one standard deviation from 50, and about 68% of a normal distribution lies within one standard deviation of the mean. 95% would be from 34 to 66.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "100*erf(((58-50)/8)/sqrt(2))",
+            "dp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "interpreting",
+      "heading": "Reading sources and their limits",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Paper 3 gives you sources: graphs, tables and short accounts of studies. Question 1 asks for one issue that limits what a graph can tell you (3 marks); Question 2 asks you to analyse one source's data and state a conclusion (6 marks)."
+        },
+        {
+          "type": "text",
+          "text": "1. What was measured, and how? Read the title, both axes, the units and what each score stands for."
+        },
+        {
+          "type": "text",
+          "text": "2. Who, and how many? Find the sample size and how groups were formed."
+        },
+        {
+          "type": "text",
+          "text": "3. Compare the middle (means or medians) and the spread (standard deviations, interquartile ranges), with units."
+        },
+        {
+          "type": "text",
+          "text": "4. Check the shape and extremes: skew, outliers, a mean far from its median."
+        },
+        {
+          "type": "text",
+          "text": "5. Conclude only what the design allows: a difference in this sample, a link in correlational data, a cause only from a true experiment."
+        },
+        {
+          "type": "text",
+          "text": "Issues that limit an interpretation, each tied to a concept:"
+        },
+        {
+          "type": "text",
+          "text": "Bias. An axis that doesn't start at 0 makes small gaps look large; a chosen time span or a missing comparison group can steer the reader."
+        },
+        {
+          "type": "text",
+          "text": "Measurement. No sample size, no measure of spread, a missing unit, or a category that isn't defined (what counted as a \"high\" score?)."
+        },
+        {
+          "type": "text",
+          "text": "Causality. A gap between existing groups, or a line rising over time, can have other causes. Whether a gap is more than chance needs an inferential test ({{lesson:9.5}})."
+        },
+        {
+          "type": "text",
+          "text": "Look at the graph, not just the numbers. Anscombe (1973) built four small data sets with almost the same means, variances and correlation. Plotted, they look nothing alike: a loose straight-line trend, a curve, and two sets shaped by one extreme point."
+        },
+        {
+          "type": "text",
+          "text": "Source A (invented). For six weeks a music school recorded how many minutes per week its students practised. One group chose their own pieces; the other group's pieces were chosen by the teacher. The graph shows each group's mean."
+        },
+        {
+          "type": "figure",
+          "id": "9-4-practice-line",
+          "alt": "Line graph of mean minutes of instrument practice per week over weeks 1 to 6 for two groups of music students. Vertical axis from 50 to 90 minutes, with a break mark showing it does not start at 0. Students who chose their own pieces: 62, 66, 71, 74, 78, 81. Students given pieces by the teacher: 60, 61, 63, 62, 64, 65."
+        },
+        {
+          "type": "example",
+          "id": "ex-q1-practice",
+          "question": "Paper 3 Question 1 style. Explain one problem that makes the graph in Source A hard to interpret. [3]",
+          "steps": [
+            "Give one issue: the 2027 specimen mark scheme credits only the first.",
+            "Name it, describe it in this graph, then explain why it stops a firm conclusion. That meets the top level (3 marks): the issue is explained, not just identified."
+          ],
+          "answer": "The graph shows only each group's mean, with no measure of spread such as a standard deviation. By week 6 the gap is 16 minutes (81 against 65), but we cannot tell whether most students who chose their pieces practised more, or whether a few practised far more and lifted the mean. If a few keen students made the whole rise, choosing pieces changed little for most of the group. So it would be unsafe to conclude that choosing pieces raises practice for students in general.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "One issue: means only, with no measure of spread, so the 16-minute gap cannot be judged.",
+            "requires": [
+              [
+                "measure of spread",
+                "standard deviation"
+              ],
+              "only each group's mean",
+              "16",
+              [
+                "cannot tell",
+                "cannot judge"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-gap-percent",
+          "prompt": "In Source A, by what percentage is the own-choice group's week-6 mean higher than the teacher-chosen group's? Give your answer to 1 decimal place.",
+          "hint": "Find the gap, then divide by the value it is being compared with.",
+          "answer": {
+            "value": 24.6,
+            "tolerance": 0
+          },
+          "explain": "The gap is 81 − 65 = 16 minutes, and 16 ÷ 65 × 100 ≈ 24.6%. Dividing by 81 gives about 19.8%, which compares with the wrong group. On the graph the gap looks bigger, because the axis starts at 50.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(81-65)/65*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-q1-judge",
+          "prompt": "A student answers a Question 1 about a different bar graph comparing two groups' test scores. Which answer would reach 3 marks?",
+          "hint": "Check each answer for one issue that is named, tied to the graph and explained.",
+          "options": [
+            {
+              "text": "There is no sample size, the axis is cut and there are no error bars, so it is limited.",
+              "correct": false
+            },
+            {
+              "text": "Group 1 scored higher than Group 2, which suggests that the intervention worked well.",
+              "correct": false
+            },
+            {
+              "text": "The axis starts at 60, not 0, so a small gap between the two bars looks far bigger than it is.",
+              "correct": true
+            },
+            {
+              "text": "One issue is the sample size, which is a problem that limits the interpretation a lot.",
+              "correct": false
+            }
+          ],
+          "explain": "The first names one issue, ties it to this graph and explains how it misleads the reader. The list gives no explanation, and only its first issue would count. The third describes the data; the fourth names an issue but never says why it matters.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The axis starts at 60, not 0, so a small gap between the two bars looks far bigger than it is."
+          }
+        },
+        {
+          "type": "text",
+          "text": "Source B (invented). Twenty-four adults starting a walking programme were randomly allocated to two groups of 12. One group set its own daily walking goal; the other was given a goal of 30 minutes a day. An activity monitor recorded the minutes each person walked per day, averaged over week 4."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|cccccc} \\text{Group} & n & \\text{Mean} & \\text{Median} & \\text{SD} & \\text{Lowest} & \\text{Highest} \\\\ \\hline \\text{Self-set goal} & 12 & 33.7 & 33.5 & 8.7 & 18 & 49 \\\\ \\text{Assigned goal} & 12 & 27.3 & 25.5 & 10.9 & 14 & 58 \\end{array}$"
+        },
+        {
+          "type": "figure",
+          "id": "9-4-walking-boxplot",
+          "alt": "Two horizontal box and whisker plots on one scale of minutes walked per day in week 4, from 0 to 60. Self-set goal group: lowest 18, lower quartile 28, median 33.5, upper quartile 39.5, highest 49. Assigned goal group: lowest 14, lower quartile 22, median 25.5, upper quartile 29, whisker to 33, and one outlier at 58 drawn as a separate dot.",
+          "caption": "Self-set: Q1 28, Q3 39.5. Assigned: Q1 22, Q3 29; its outlier limit is 39.5."
+        },
+        {
+          "type": "example",
+          "id": "ex-q2-walking",
+          "question": "Paper 3 Question 2 style. Analyse the data in Source B and state a conclusion about whether setting your own goal is linked to walking more. [6]",
+          "steps": [
+            "Break the data into the middle, the spread and the extremes, quoting numbers with units, and explain any number that looks odd before relying on it.",
+            "Band: this reaches 5 to 6 marks, because each statistic is interpreted and the conclusion is tied to them. Why choice might matter (self-determination theory) is in {{lesson:9.2}}."
+          ],
+          "answer": "The self-set group walked more: a median of 33.5 against 25.5 minutes a day, a gap of 8 minutes. The means show a smaller gap of about 6 minutes, because one assigned-goal walker's 58 minutes is an outlier (above the 39.5-minute limit) that lifts that group's mean. The assigned group's larger standard deviation (10.9 against 8.7) also comes from the outlier: its IQR is only 7 minutes against 11.5, and its upper quartile, 29 minutes, is below its 30-minute goal, so about three-quarters of the group fell short of it. In this sample, adults who set their own goal walked more per day. Allocation was random, so the gap is unlikely to come from who joined each group, but with 12 per group and no inferential test the conclusion is tentative.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Self-set median 33.5 vs 25.5; mean gap smaller because of the 58 outlier; IQR 11.5 vs 7; random allocation, small sample, tentative conclusion.",
+            "requires": [
+              "33.5",
+              "25.5",
+              "outlier",
+              [
+                "interquartile range",
+                "IQR"
+              ],
+              "random",
+              "in this sample"
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-remove-58",
+          "prompt": "In Source B, if the assigned group's 58-minute score were removed, which of that group's statistics would change the most?",
+          "hint": "Recalculate each statistic for the remaining 11 scores, or ask which ones use the extreme score directly.",
+          "options": [
+            {
+              "text": "the range",
+              "correct": true
+            },
+            {
+              "text": "the mean",
+              "correct": false
+            },
+            {
+              "text": "the median",
+              "correct": false
+            },
+            {
+              "text": "the interquartile range",
+              "correct": false
+            }
+          ],
+          "explain": "The range falls from 58 − 14 = 44 to 33 − 14 = 19 minutes. The mean falls from 27.3 to 24.5 (270 ÷ 11), the median from 25.5 to 25, and the IQR stays at 7 (Q1 21, Q3 28).",
+          "verify": {
+            "kind": "choice",
+            "truth": "the range"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Which display: category counts, a frequency table or bar graph; one summary per condition, a bar graph; the shape of one variable, a histogram; change over time, a line graph; two variables on the same people, a scatterplot; middle, spread and outliers of groups, a box and whisker plot.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Mean: uses every score, pulled by outliers and skew. Median: the middle score, unmoved by how extreme the end scores are. Mode: the most frequent score, the only average for categories with no order.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Range = highest − lowest. IQR = Q3 − Q1, the spread of the middle half. Standard deviation: the typical distance of scores from the mean.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Outlier rule: more than 1.5 × IQR below Q1 or above Q3. Check it; remove it only for a stated reason.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Normal: symmetrical, mean = median = mode, about 68% within 1 SD of the mean. Positive skew: long right tail, mean usually above the median. Negative skew: long left tail, mean usually below the median.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading a larger standard deviation as higher scores. It shows more spread around the mean, not a higher mean.",
+    "Deleting an outlier because it spoils the pattern. Check it, and remove it only for a stated reason such as a recording error.",
+    "Claiming a cause from a scatterplot or from a gap between existing groups. Write \"linked to\" unless participants were randomly allocated."
+  ],
+  "examTips": [
+    "Paper 3 Question 1 (Explain, 3 marks): identify one issue, describe it in this graph, then explain why it limits the conclusion. Only the first issue is credited (2027 specimen mark scheme).",
+    "Paper 3 Question 2 (Analyse, 6 marks): the top band needs detailed analysis and a conclusion explicitly tied to the numbers."
+  ],
+  "readingMinutes": 32
+}

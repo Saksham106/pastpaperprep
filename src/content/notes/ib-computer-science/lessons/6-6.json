@@ -469,16 +469,16 @@
           "hint": "What is the last value of `i`, and is that a real index?",
           "options": [
             {
-              "text": "it stops with an index error on the last pass",
-              "correct": true
-            },
-            {
               "text": "it skips the last element",
               "correct": false
             },
             {
               "text": "it counts the first element twice",
               "correct": false
+            },
+            {
+              "text": "it stops with an index error on the last pass",
+              "correct": true
             }
           ],
           "explain": "On the last pass `i` equals the length, one past the last index, so it crashes before anything is skipped or repeated. Use `i < marks.length`, or `range(len(marks))`.",
@@ -596,16 +596,16 @@
           "hint": "How many elements must move to make the gap?",
           "options": [
             {
-              "text": "linear, O(n)",
-              "correct": true
-            },
-            {
               "text": "constant, O(1)",
               "correct": false
             },
             {
               "text": "logarithmic, O(log n)",
               "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": true
             },
             {
               "text": "quadratic, O(n²)",
@@ -711,10 +711,6 @@
           "hint": "Is 2 here an `int` or an `Integer` object?",
           "options": [
             {
-              "text": "the element at index 2, which is 17",
-              "correct": true
-            },
-            {
               "text": "the element whose value is 2",
               "correct": false
             },
@@ -725,6 +721,10 @@
             {
               "text": "the element at index 1, the second one",
               "correct": false
+            },
+            {
+              "text": "the element at index 2, which is 17",
+              "correct": true
             }
           ],
           "explain": "An `int` argument is an index, so one element, 17, at index 2, goes; index 2 is the third element. To remove the value 2, write `ids.remove(Integer.valueOf(2));`.",
@@ -751,10 +751,6 @@
           "hint": "Redraw the list after each removal. Which element is at index `i` on the next pass?",
           "options": [
             {
-              "text": "5, -4, 7",
-              "correct": true
-            },
-            {
               "text": "5, 7",
               "correct": false
             },
@@ -765,6 +761,10 @@
             {
               "text": "5, -4, 7, -1",
               "correct": false
+            },
+            {
+              "text": "5, -4, 7",
+              "correct": true
             }
           ],
           "explain": "Removing −2 at index 1 slides −4 into index 1, but `i` moves on to 2, so −4 is never checked. −1 is checked at index 3 and removed. \"5, -2, 7\" removes the wrong element; \"5, 7\" is what the code was meant to print.",

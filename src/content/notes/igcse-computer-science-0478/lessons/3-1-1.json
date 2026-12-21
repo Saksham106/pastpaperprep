@@ -59,16 +59,16 @@
       "hint": "Sort each part into input, processing, output or storage.",
       "options": [
         {
-          "text": "working out the answer",
-          "correct": true
-        },
-        {
           "text": "typing the sum on the keypad",
           "correct": false
         },
         {
           "text": "showing the answer on the screen",
           "correct": false
+        },
+        {
+          "text": "working out the answer",
+          "correct": true
         },
         {
           "text": "keeping the app saved for next time",
@@ -88,16 +88,16 @@
       "hint": "Think of how a letter finds the right house.",
       "options": [
         {
-          "text": "its address",
-          "correct": true
-        },
-        {
           "text": "its data",
           "correct": false
         },
         {
           "text": "its instruction",
           "correct": false
+        },
+        {
+          "text": "its address",
+          "correct": true
         }
       ],
       "explain": "Like a house number, an address says where something is stored. The data or instruction is what is stored there.",
@@ -199,16 +199,16 @@
           "hint": "Use the definition of a Von Neumann architecture, then think about where a program in use is kept.",
           "options": [
             {
-              "text": "the instruction in RAM, and the score in RAM",
-              "correct": true
-            },
-            {
               "text": "the instruction in secondary storage, and the score in secondary storage",
               "correct": false
             },
             {
               "text": "the instruction in the CU, and the score in RAM",
               "correct": false
+            },
+            {
+              "text": "the instruction in RAM, and the score in RAM",
+              "correct": true
             },
             {
               "text": "the instruction in RAM, and the score in the ALU",
@@ -352,10 +352,6 @@
           "hint": "Trace the route an instruction takes from RAM into the CPU.",
           "options": [
             {
-              "text": "the memory data register (MDR)",
-              "correct": true
-            },
-            {
               "text": "the current instruction register (CIR)",
               "correct": false
             },
@@ -366,6 +362,10 @@
             {
               "text": "the program counter (PC)",
               "correct": false
+            },
+            {
+              "text": "the memory data register (MDR)",
+              "correct": true
             }
           ],
           "explain": "Everything read from RAM arrives in the MDR first. It is copied to the CIR only in the next step, so the CIR is one step too soon. The MAR and the PC hold addresses, not instructions.",
@@ -381,16 +381,16 @@
           "hint": "Each bus carries one kind of thing: addresses, data or signals.",
           "options": [
             {
-              "text": "a write signal sent on the control bus",
-              "correct": true
-            },
-            {
               "text": "a read signal sent on the control bus",
               "correct": false
             },
             {
               "text": "the address sent on the address bus",
               "correct": false
+            },
+            {
+              "text": "a write signal sent on the control bus",
+              "correct": true
             }
           ],
           "explain": "Read and write are control signals, so the CU sends a write signal on the control bus. The address only says where; it doesn't say whether to read or to write.",
@@ -541,10 +541,6 @@
           "hint": "Decide what STORE 150 writes and where it writes it, then which register holds each.",
           "options": [
             {
-              "text": "the MAR holds 150 and the MDR holds 27",
-              "correct": true
-            },
-            {
               "text": "the MAR holds 150 and the MDR holds 35",
               "correct": false
             },
@@ -555,6 +551,10 @@
             {
               "text": "the MAR holds 123 and the MDR holds 27",
               "correct": false
+            },
+            {
+              "text": "the MAR holds 150 and the MDR holds 27",
+              "correct": true
             }
           ],
           "explain": "STORE 150 copies the ACC, now 27, to address 150. The address goes in the MAR and the value to be written in the MDR; the CU sends a write signal, and the data bus carries 27 to RAM. 35 treats the MDR as holding what was read from address 150, but here it holds data about to be written. 123 is the PC, the next instruction's address.",

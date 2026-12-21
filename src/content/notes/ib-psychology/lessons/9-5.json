@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "9.5",
+  "slug": "inferential-statistics-and-correlation",
+  "title": "Inferential statistics and correlation",
+  "level": "AHL",
+  "topic": 9,
+  "summary": "A gap between two groups, or a link between two scores, can appear by chance. This lesson shows how [[inferential-statistics|inferential statistics]] test a [[null-hypothesis|null hypothesis]], what a [[p-value|p-value]] does and doesn't mean, how [[type-i-and-type-ii-errors|type I and type II errors]] happen, how to read a [[correlation-coefficient|correlation coefficient]], and how to write a conclusion that a Paper 3 source can support.",
+  "goals": [
+    {
+      "text": "State null and alternative hypotheses and use a p-value to decide whether a result is statistically significant.",
+      "bullets": [
+        "9.5.1"
+      ]
+    },
+    {
+      "text": "Explain type I and type II errors and how the significance level, sample size and number of tests change their risk.",
+      "bullets": [
+        "9.5.1"
+      ]
+    },
+    {
+      "text": "Interpret a correlation coefficient's direction, strength and significance, and explain what it cannot show.",
+      "bullets": [
+        "9.5.2"
+      ]
+    },
+    {
+      "text": "Draw conclusions that match a study's design, and analyse a source's results in Paper 3 style.",
+      "bullets": [
+        "9.5.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "4.1",
+    "4.5",
+    "9.4"
+  ],
+  "papers": [
+    "P3"
+  ],
+  "synonyms": [
+    "p value psychology",
+    "null hypothesis IB psychology",
+    "type 1 and type 2 errors",
+    "statistical significance p < 0.05",
+    "correlation coefficient r",
+    "inferential statistics paper 3"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-sleep-method",
+      "prompt": "Researchers record how many hours 120 teenagers slept last night and time how fast each one reacts to a light. They change nothing for anyone. Which method is this?",
+      "hint": "Ask whether the researchers changed anything, and how many things they measured for each person.",
+      "options": [
+        {
+          "text": "a true experiment",
+          "correct": false
+        },
+        {
+          "text": "a quasi-experiment",
+          "correct": false
+        },
+        {
+          "text": "a case study",
+          "correct": false
+        },
+        {
+          "text": "a correlational study",
+          "correct": true
+        }
+      ],
+      "explain": "Two variables are measured on the same people and nothing is manipulated: a [[correlational-study|correlational study]]. An experiment needs an independent variable; a case study looks in depth at one person or group. Revise it in {{lesson:4.5}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a correlational study"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-slope-read",
+      "prompt": "On a [[scatterplot|scatterplot]] of 40 students, the points run from the top left down to the bottom right and lie close to a straight line. What does the graph show?",
+      "hint": "Read the slope for the direction, then how tightly the points sit around a line for the strength.",
+      "options": [
+        {
+          "text": "a weak negative correlation",
+          "correct": false
+        },
+        {
+          "text": "a strong positive correlation",
+          "correct": false
+        },
+        {
+          "text": "a strong negative correlation",
+          "correct": true
+        },
+        {
+          "text": "that one variable lowers the other",
+          "correct": false
+        }
+      ],
+      "explain": "Down from left to right is negative; points hugging a line make it strong. A pattern is not a cause. Revise it in {{lesson:9.4}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a strong negative correlation"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "testing",
+      "heading": "Is the result more than chance?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Toss a fair coin ten times and you may well get seven heads. Two groups rarely get the same mean either, even when what they did made no difference. Could chance alone make the gap?"
+        },
+        {
+          "type": "text",
+          "text": "[[descriptive-statistics|Descriptive statistics]] ({{lesson:9.4}}) describe the sample. Inferential statistics judge whether a pattern in the sample is good evidence of one in the population."
+        },
+        {
+          "type": "definition",
+          "term": "inferential statistics",
+          "statement": "Statistical tests that use a sample's data to judge whether a difference or relationship is likely to exist in the wider population, by working out how likely a result this large would be if chance alone were at work.",
+          "plain": "Tests that ask: could this result just be a fluke?"
+        },
+        {
+          "type": "definition",
+          "term": "null hypothesis",
+          "statement": "The [[hypothesis|hypothesis]] that there is no difference or relationship in the population, so any pattern in the sample is down to chance. A test asks whether the data would be unlikely enough under it to reject it. The alternative hypothesis states that there is a difference or relationship.",
+          "plain": "The no-effect prediction a test tries to knock down."
+        },
+        {
+          "type": "text",
+          "text": "The hypothesis you write for an experiment ({{lesson:4.1}}) is the alternative; the test is run on its no-difference null, never on your prediction."
+        },
+        {
+          "type": "text",
+          "text": "How a test works:"
+        },
+        {
+          "type": "text",
+          "text": "1. State the null and alternative hypotheses, and choose the significance level before collecting data: in psychology usually 0.05."
+        },
+        {
+          "type": "text",
+          "text": "2. Collect the data and run the test that suits the design; software gives a p-value."
+        },
+        {
+          "type": "text",
+          "text": "3. If p is at or below the level, reject the null: the result is statistically significant. If p is above it, retain the null: no difference beyond chance was shown, which is not proof that there is none."
+        },
+        {
+          "type": "definition",
+          "term": "p-value",
+          "statement": "The probability of getting a result at least as extreme as the one found if the null hypothesis were true. It is not the probability that the null hypothesis is true, and it says nothing about how large the effect is.",
+          "plain": "How surprising the result would be if nothing were going on."
+        },
+        {
+          "type": "text",
+          "text": "The 2027 guide's glossary describes p < 0.05 as a below-5% chance that results arose by chance; that is the guide's shorthand, and the exact meaning is the one above. [[statistical-significance|Statistical significance]] ({{lesson:4.1}}) means unlikely to be chance alone, not large."
+        },
+        {
+          "type": "example",
+          "id": "ex-warm-room",
+          "question": "Imagine 40 adults randomly allocated to proofread a document in a room at 20°C or one at 27°C. The cooler group found a mean of 14.2 of 20 planted errors, the warmer group 12.0, and a test gave p = 0.03. Write the null and alternative hypotheses, and state what the researcher can conclude at the 0.05 level.",
+          "steps": [
+            "Null: no difference between the temperatures. Alternative: a difference (non-directional).",
+            "Compare p with the level: 0.03 is below 0.05, so reject the null.",
+            "Read the design: random allocation means temperature is the likely cause, within this sample and task."
+          ],
+          "answer": "Null hypothesis: there is no difference in the number of planted errors found by adults proofreading at 20°C and at 27°C. Alternative hypothesis: the number of errors found differs between the two temperatures. Since p = 0.03 is below 0.05, the researcher rejects the null: the 2.2-error gap is statistically significant. If temperature made no difference, a gap this large would turn up only about 3% of the time. Participants were randomly allocated, so the warmer room is the likely cause of the lower score for these adults on this task.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "H0 no difference; H1 a difference; p = 0.03 < 0.05 so reject the null; random allocation supports cause within this sample.",
+            "requires": [
+              "no difference",
+              "differs",
+              "0.03",
+              "below 0.05",
+              "rejects the null",
+              "randomly allocated"
+            ],
+            "forbids": [
+              "accept the null",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-sign-wording",
+          "prompt": "A council puts a reworded recycling sign on half its streets, chosen at random, and the old sign on the rest. More recycling is collected on the new-sign streets, and a test gives p = 0.04. What does p = 0.04 mean here?",
+          "hint": "Remember which hypothesis a p-value is worked out from.",
+          "options": [
+            {
+              "text": "There is a 4% chance that the new wording makes no difference to recycling",
+              "correct": false
+            },
+            {
+              "text": "There is a 96% chance that the new wording really increases recycling",
+              "correct": false
+            },
+            {
+              "text": "If the wording changed nothing, a recycling gap this big would occur about 4% of the time",
+              "correct": true
+            },
+            {
+              "text": "The new wording increased the recycling collected on those streets by 4%",
+              "correct": false
+            }
+          ],
+          "explain": "A p-value assumes the null is true and asks how often chance would give a gap this big. Reading it as the chance that the null is true (or 96% that the effect is real) turns it round; it says nothing about the increase's size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "If the wording changed nothing, a recycling gap this big would occur about 4% of the time"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Reading a box plot. Paper 3 sources often give no test. The 2027 specimen mark scheme credited a quick reading: if neither median lies inside the other group's box, the difference is likely to be significant. It is a rough clue, not a test."
+        },
+        {
+          "type": "check",
+          "id": "check-shelf-boxes",
+          "prompt": "Sixty adults were randomly allocated to build a shelf from picture instructions or written instructions. Times in minutes: $\\begin{array}{l|ccccc} \\text{Instructions} & \\text{Lowest} & \\text{Q1} & \\text{Median} & \\text{Q3} & \\text{Highest} \\\\ \\hline \\text{Picture} & 14 & 18 & 21 & 24 & 31 \\\\ \\text{Written} & 16 & 23 & 27 & 31 & 40 \\end{array}$ What does the box-plot reading suggest?",
+          "hint": "Compare where each box's centre line sits with the ends of the other box.",
+          "options": [
+            {
+              "text": "likely not significant: the two groups' whiskers overlap a lot",
+              "correct": false
+            },
+            {
+              "text": "likely not significant: the boxes overlap between 23 and 24",
+              "correct": false
+            },
+            {
+              "text": "certainly significant: the medians are 6 minutes apart",
+              "correct": false
+            },
+            {
+              "text": "likely significant: each median lies outside the other group's box",
+              "correct": true
+            }
+          ],
+          "explain": "The picture median, 21, is below the written box (23 to 31), and the written median, 27, is above the picture box (18 to 24), so a significant difference is likely. Overlapping boxes or whiskers don't rule that out; no graph makes it certain.",
+          "verify": {
+            "kind": "choice",
+            "truth": "likely significant: each median lies outside the other group's box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "heading": "Type I and type II errors",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A smoke alarm can ring when there is no fire, or stay silent when there is one. A significance test can fail in the same two ways."
+        },
+        {
+          "type": "definition",
+          "term": "type I and type II errors",
+          "statement": "A type I error is rejecting a null hypothesis that is in fact true: a false positive. A type II error is retaining a null hypothesis that is in fact false: a false negative, a real effect missed. With the sample size fixed, a stricter significance level lowers the type I risk but raises the type II risk.",
+          "plain": "Type I: a false alarm. Type II: a miss."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|cc} & \\text{Null is true} & \\text{Null is false} \\\\ \\hline \\text{Reject the null} & \\text{Type I error} & \\text{Correct} \\\\ \\text{Retain the null} & \\text{Correct} & \\text{Type II error} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "What changes the risks:"
+        },
+        {
+          "type": "text",
+          "text": "1. The significance level. At 0.05, about 1 test in 20 on a true null comes out significant. At 0.01 it is 1 in 100, but real effects need stronger evidence, so more are missed."
+        },
+        {
+          "type": "text",
+          "text": "2. Sample size. Small samples make type II errors more likely: a real but modest effect often fails to reach significance. A larger sample lowers that risk without raising the type I risk."
+        },
+        {
+          "type": "text",
+          "text": "3. Running many tests. Each test on a true null has a 5% chance of a false alarm, so with two independent tests the chance of at least one is 1 − 0.95 × 0.95 = 0.0975, almost 10%. Reporting only the significant outcome of many invites type I errors."
+        },
+        {
+          "type": "text",
+          "text": "One study can't tell which error it made, so replication is the check. When the Open Science Collaboration (2015) repeated 100 published psychology studies, 97% of the originals but only about 36% of the repeats had significant results. Some originals were probably type I errors, helped by [[publication-bias|publication bias]] ({{lesson:5.8}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-tutoring-miss",
+          "question": "Imagine a school tests a peer-tutoring scheme for maths with 8 students in the tutored group and 8 in a comparison group, randomly allocated. The tutored group's mean test score rises more, but p = 0.24. The head teacher concludes that peer tutoring does not work. Explain which error this conclusion risks.",
+          "steps": [
+            "Decision: p = 0.24 is above 0.05, so the null was retained; if tutoring helps, that is a miss.",
+            "Design: 8 per group is small, so a real but modest gain could easily fail to reach significance."
+          ],
+          "answer": "The test gave p = 0.24, above 0.05, so the null hypothesis was retained. If peer tutoring really does raise scores, this is a type II error: a real effect missed. The risk is high because each group had only 8 students, so a modest gain is easily swamped by chance differences between them. The safe conclusion is that this study found no clear evidence either way, not that tutoring does not work. A larger sample would lower that risk.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Retaining the null after p = 0.24 risks a type II error, made likely by 8 per group; conclude no clear evidence, not no effect.",
+            "requires": [
+              "type II",
+              "0.24",
+              "retained",
+              [
+                "8 students",
+                "8 per group"
+              ],
+              [
+                "larger",
+                "bigger"
+              ]
+            ],
+            "forbids": [
+              "type I error",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-supplement-alarm",
+          "prompt": "A small study finds that a herbal supplement improves recall (p = 0.03) and is widely reported. Five much larger trials later find no effect at all. If the supplement truly has no effect, what was the first study's conclusion?",
+          "hint": "Decide whether the null was true or false, then what the study did with it.",
+          "options": [
+            {
+              "text": "a type I error",
+              "correct": true
+            },
+            {
+              "text": "a type II error",
+              "correct": false
+            },
+            {
+              "text": "a correct decision",
+              "correct": false
+            }
+          ],
+          "explain": "If the supplement does nothing, the null was true and the first study rejected it: a type I error. A type II error misses an effect that exists. A small p never rules out a false alarm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a type I error"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-screening-level",
+          "prompt": "A clinic screens possible new therapies before running expensive full trials, and any therapy that passes is tested again. It cannot recruit more patients, and missing a useful therapy is its biggest worry. Which significance level fits this aim best?",
+          "hint": "Decide which error the clinic most wants to avoid, then how the level moves each risk.",
+          "options": [
+            {
+              "text": "0.10, because a looser level means fewer real effects are missed",
+              "correct": true
+            },
+            {
+              "text": "0.01, because a stricter level means fewer real effects are missed",
+              "correct": false
+            },
+            {
+              "text": "0.01, because a stricter level cuts the risk of both kinds of error",
+              "correct": false
+            },
+            {
+              "text": "0.10, because a looser level cuts the risk of both kinds of error",
+              "correct": false
+            }
+          ],
+          "explain": "Missing a real effect is a type II error. With the sample fixed, a looser level lowers that risk but raises the type I risk, which the follow-up trial catches. A stricter level does the opposite; no level lowers both.",
+          "verify": {
+            "kind": "choice",
+            "truth": "0.10, because a looser level means fewer real effects are missed"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ten-tests",
+          "prompt": "A researcher runs 10 independent tests at the 0.05 level. Unknown to her, the null hypothesis is true in every one. What is the probability that at least one result comes out significant? Give a percentage to 1 decimal place.",
+          "hint": "Find the chance that every test stays non-significant, then subtract it from 1.",
+          "answer": {
+            "value": 40.1,
+            "tolerance": 0
+          },
+          "explain": "All 10 stay non-significant with probability 0.95 to the power 10, about 0.599, so at least one false alarm has probability 1 − 0.599 = 0.401, or 40.1%. Adding 5% ten times gives 50%, counting some outcomes twice.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1 - 0.95**10)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "correlation",
+      "heading": "Correlation coefficients",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Students who sleep more tend to have higher grades. How close is the link, and could it be chance?"
+        },
+        {
+          "type": "definition",
+          "term": "correlation coefficient",
+          "statement": "A number from −1 to +1 that shows the direction (its sign) and the strength (its size, ignoring the sign) of a relationship between two co-variables. It does not show which variable, if either, causes the other, and a strong relationship that rises then falls can give a value near 0.",
+          "plain": "One number for how closely two things go together, and which way."
+        },
+        {
+          "type": "text",
+          "text": "Reading a coefficient (written r). In a [[correlational-study|correlational study]] the sign gives a [[positive-and-negative-correlation|positive or negative correlation]] ({{lesson:4.5}}). Size gives strength: +1 or −1 means every point lies on a straight line on the [[scatterplot|scatterplot]], and 0 means no straight-line link. Cohen (1988) suggested rough benchmarks: about 0.1 small, 0.3 medium and 0.5 or more large, and warned that they are only a guide."
+        },
+        {
+          "type": "text",
+          "text": "Squaring r shows how much the two variables overlap: with r = 0.5, r² = 0.25, so a quarter of the variation in one goes with variation in the other."
+        },
+        {
+          "type": "text",
+          "text": "Is it significant? A coefficient is tested against a null hypothesis of no correlation in the population, and p depends on the sample size as well as on r: r = 0.30 gives p ≈ 0.20 with 20 people but p < 0.001 with 200. A strong r from a handful of people can be chance; a weak one from thousands can be significant and still tiny."
+        },
+        {
+          "type": "text",
+          "text": "What a coefficient cannot show:"
+        },
+        {
+          "type": "text",
+          "text": "1. Cause. A link can run either way or come from a third variable; {{lesson:4.5}} explains both problems."
+        },
+        {
+          "type": "text",
+          "text": "2. Curved relationships. The usual coefficient, Pearson's r, measures how well the points fit a straight line. A relationship that rises then falls can give r near 0 though the pattern is strong."
+        },
+        {
+          "type": "figure",
+          "id": "9-5-worry-curve",
+          "alt": "Scatterplot of 12 students' pre-test worry rating, from 1 to 10, against their test score in per cent, with the vertical axis running from 40 to 80. The points rise from 48% at a rating of 1 to a peak of 74% and 75% at ratings of 5 and 6, then fall to 49% at a rating of 10, forming an arch. The best straight line through them is almost flat.",
+          "caption": "Invented data. r ≈ +0.01, yet scores clearly depend on worry: plot the data before trusting r."
+        },
+        {
+          "type": "text",
+          "text": "3. One extreme point. One extreme participant can create a strong coefficient or hide one, so look at the scatterplot as well as the number."
+        },
+        {
+          "type": "example",
+          "id": "ex-reading-vocab",
+          "question": "Imagine a study of 90 eleven-year-olds that finds r = +0.41 (p < 0.001) between minutes a day spent reading for pleasure and score on a vocabulary test. Interpret this result: its direction, strength and significance, and one thing it cannot show.",
+          "steps": [
+            "Sign for direction, size against Cohen's benchmarks for strength, r² for the overlap, p against 0.05.",
+            "Limit: pick one from the list and apply it to these two variables."
+          ],
+          "answer": "The coefficient is positive, so children who read more for pleasure tended to score higher on vocabulary. At 0.41 it is a medium-to-strong link by Cohen's benchmarks; r² = 0.17, so about 17% of the variation in vocabulary goes with reading time. With p < 0.001 it is significant at the 0.05 level: unlikely to arise in 90 children if there were no link in the population. It cannot show that reading builds vocabulary: children with a bigger vocabulary may enjoy reading more, or a third variable, such as how many books are at home, may raise both.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Positive, medium-to-strong (0.41), r² about 17%, significant (p < 0.001); cannot show cause: reverse direction or third variable.",
+            "requires": [
+              "positive",
+              "0.41",
+              [
+                "17%",
+                "0.17"
+              ],
+              "significant",
+              [
+                "third variable",
+                "the other way",
+                "may enjoy reading more"
+              ]
+            ],
+            "forbids": [
+              "reading causes",
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-studies",
+          "prompt": "Two studies measure the same co-variables: minutes of daily exercise and a mood rating. $\\begin{array}{l|ccc} \\text{Study} & n & r & p \\\\ \\hline \\text{A} & 8 & +0.62 & 0.10 \\\\ \\text{B} & 400 & +0.21 & < 0.001 \\end{array}$ Which statement is correct at the 0.05 level?",
+          "hint": "Judge strength from r and significance from p, separately.",
+          "options": [
+            {
+              "text": "A's link is stronger and unlikely to be chance, because its r is larger",
+              "correct": false
+            },
+            {
+              "text": "B's link is stronger than A's, because its p-value is much smaller",
+              "correct": false
+            },
+            {
+              "text": "A shows no link at all, because its p-value is above 0.05",
+              "correct": false
+            },
+            {
+              "text": "B's link is weaker but unlikely to be chance, because its sample is large",
+              "correct": true
+            }
+          ],
+          "explain": "0.62 is stronger than 0.21, but A's p of 0.10, from only 8 people, is above 0.05, so it could be chance; B's 400 people make a small r significant. A small p doesn't mean strong; non-significant means no clear evidence, not no link.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B's link is weaker but unlikely to be chance, because its sample is large"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusions",
+      "heading": "Drawing conclusions from results",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A headline reads \"Study proves being led makes us forget the way\". Check what the data and design can carry."
+        },
+        {
+          "type": "text",
+          "text": "Four questions before you conclude:"
+        },
+        {
+          "type": "text",
+          "text": "1. Could it be chance? Look for a p-value or a test. Without one, say the gap is in this sample only."
+        },
+        {
+          "type": "text",
+          "text": "2. Is it big enough to matter? A gap that is small next to the standard deviation leaves the groups' scores overlapping heavily; a significant result can be tiny."
+        },
+        {
+          "type": "text",
+          "text": "3. What does the design allow? Only a [[true-experiment|true experiment]] with random allocation supports a cause, and only for its sample and conditions. Quasi-experiments, natural experiments and correlational studies support \"linked to\" or \"associated with\"."
+        },
+        {
+          "type": "text",
+          "text": "4. Who does it reach? A result holds for people like the sample; a narrow sample limits how far it generalizes."
+        },
+        {
+          "type": "text",
+          "text": "Source A (invented). Ten adults learning Spanish reported their weekly hours on a language-learning app and took a 40-word vocabulary test. The researcher reports r = +0.91."
+        },
+        {
+          "type": "figure",
+          "id": "9-5-app-scatter",
+          "alt": "Scatterplot of 10 adult learners' hours per week on a language-learning app against their score on a 40-word vocabulary test. Nine learners sit in a loose cloud between 1 and 6 hours and scores of 13 to 20, with no clear trend. One learner sits far to the upper right, at 25 hours and a score of 38. A steep best-fit line runs up towards that point."
+        },
+        {
+          "type": "example",
+          "id": "ex-q1-app",
+          "question": "Paper 3 Question 1 style. Explain one issue that limits what Source A's scatterplot can tell us. [3]",
+          "steps": [
+            "Give one issue only: the 2027 specimen mark scheme credits just the first.",
+            "Identify it, describe it in this graph, then explain how it changes what can be concluded: that is the 3-mark level."
+          ],
+          "answer": "The coefficient of +0.91 rests on a single learner, who used the app for 25 hours a week and scored 38 out of 40, far from the other nine (1 to 6 hours, scores of 13 to 20). Those nine show no trend: without the extreme learner, r falls to about −0.04. So the strong correlation describes one unusual person rather than a pattern across learners, and it would be unsafe to conclude that more time on the app goes with a bigger vocabulary.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "One extreme learner (25 hours, 38) creates r = +0.91; without them r is about −0.04, so no general trend.",
+            "requires": [
+              "0.91",
+              "25 hours",
+              "38",
+              [
+                "−0.04",
+                "-0.04",
+                "no trend"
+              ],
+              "unsafe to conclude"
+            ],
+            "forbids": [
+              "proves",
+              "causes"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Source B (invented). Sixty-four adults new to a town were randomly allocated to walk the same 2 km route either following a guide who walked beside them and called out each turn, or finding the way themselves with a paper map. Afterwards each marked 20 landmarks on a blank outline of the route; the score is the number placed correctly. An independent-samples test gave p = 0.001."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|ccc} \\text{Group} & n & \\text{Mean} & \\text{SD} \\\\ \\hline \\text{Paper map} & 32 & 11.2 & 3.4 \\\\ \\text{Guided} & 32 & 8.4 & 3.1 \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-q2-route",
+          "question": "Paper 3 Question 2 style. Analyse the data in Source B and state a conclusion about whether turn-by-turn directions affect memory for a route. [6]",
+          "steps": [
+            "Middle and spread: compare the means, then the gap against the standard deviations.",
+            "Chance: p against 0.05.",
+            "Design and reach: random allocation allows a cause, but only for this sample, route and measure.",
+            "Band: detailed analysis plus a conclusion tied to these numbers meets the 5–6 band."
+          ],
+          "answer": "The map group placed more landmarks correctly: a mean of 11.2 out of 20 against 8.4, a gap of 2.8 landmarks. The standard deviations are similar (3.4 and 3.1), and the gap is almost one standard deviation, so it is sizeable, not trivial. With p = 0.001, a gap this large would arise about once in 1,000 studies if the navigation method made no difference, so it is significant at the 0.05 level. Participants were randomly allocated, so the navigation method is the likely cause. Conclusion: for these adults, on one unfamiliar route, following a guide's turn-by-turn directions led to poorer memory for landmarks than using a map. Memory was tested once, straight after one walk, so this says nothing about long-term effects on everyday navigation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "Map 11.2 vs guided 8.4, gap 2.8, near one SD; p = 0.001 significant; random allocation supports a cause for this sample and route only.",
+            "requires": [
+              "11.2",
+              "8.4",
+              "2.8",
+              [
+                "standard deviation",
+                "SD"
+              ],
+              "0.001",
+              "randomly allocated",
+              "these adults"
+            ],
+            "forbids": [
+              "proves",
+              "all people"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-office-sleep",
+          "prompt": "A survey of 300 office workers finds r = −0.34 (p < 0.001) between hours worked per week and a sleep-quality score (higher means better sleep). Which conclusion does this design allow?",
+          "hint": "Ask what kind of study this is, then what r and r² each tell you.",
+          "options": [
+            {
+              "text": "Working longer hours causes office workers' sleep quality to fall",
+              "correct": false
+            },
+            {
+              "text": "Workers who worked longer hours tended to report poorer sleep",
+              "correct": true
+            },
+            {
+              "text": "Hours worked account for 34% of the differences in sleep quality",
+              "correct": false
+            },
+            {
+              "text": "The link is too weak to matter, since r is smaller than 0.5",
+              "correct": false
+            }
+          ],
+          "explain": "A survey measures co-variables, so it shows a significant negative link, not a cause. r² = 0.34 × 0.34 ≈ 0.12: about 12% of the variation overlaps, not 34%. A medium correlation from 300 people is unlikely to be chance.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Workers who worked longer hours tended to report poorer sleep"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crossword-groups",
+          "prompt": "A Paper 3 source (invented) compares 45 adults over 60 who do a crossword most days with 45 who rarely do, on a 40-word recall test. Each adult chose their own habit. Mean recall: 24 words for daily solvers, 21 for the others; p = 0.01. Which conclusion does the source support?",
+          "hint": "Check the p-value against 0.05 first, then ask what this design lets you claim.",
+          "options": [
+            {
+              "text": "Daily solvers recalled significantly more words, so doing crosswords improved these adults' recall",
+              "correct": false
+            },
+            {
+              "text": "Daily solvers recalled significantly more words, but other differences between the groups are not ruled out",
+              "correct": true
+            },
+            {
+              "text": "Daily solvers recalled more words, but a 3-word gap on a 40-word test is not big enough to be significant",
+              "correct": false
+            },
+            {
+              "text": "Daily solvers recalled significantly more words, and the small p-value shows the gap is a large one",
+              "correct": false
+            }
+          ],
+          "explain": "p = 0.01 is below 0.05, so the 3-word gap is significant: the test decides that, not how big the gap looks. The adults chose their habit, so healthier or more educated adults may be the daily solvers, and no cause can be claimed. A small p means unlikely to be chance, not large.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Daily solvers recalled significantly more words, but other differences between the groups are not ruled out"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glasses-judge",
+          "prompt": "A Paper 3 source: 28 adults were randomly allocated to wear blue-light-blocking glasses or plain glasses for two evenings before bed. Mean time to fall asleep was 18 minutes with blocking glasses and 21 with plain ones; p = 0.41. Which conclusion would reach the top band in Question 2?",
+          "hint": "Check each conclusion against the p-value, the design and the sample size together.",
+          "options": [
+            {
+              "text": "The blocking glasses saved 3 minutes, but at p = 0.41 the gap is well within chance; this small study shows no clear effect",
+              "correct": true
+            },
+            {
+              "text": "The blocking glasses saved 3 minutes, and with random allocation they probably caused the shorter time for these adults",
+              "correct": false
+            },
+            {
+              "text": "At p = 0.41 the result is not significant, which proves that blocking glasses make no difference to falling asleep",
+              "correct": false
+            },
+            {
+              "text": "The blocking glasses saved 3 minutes, and p = 0.41 means there is a 59% chance that the glasses really work",
+              "correct": false
+            }
+          ],
+          "explain": "p = 0.41 is far above 0.05, so the gap is well within chance and no cause can be claimed, even with random allocation. Non-significant is not proof of no effect (14 per group could miss a small one), and 1 − p is not the chance the effect is real.",
+          "verify": {
+            "kind": "choice",
+            "truth": "The blocking glasses saved 3 minutes, but at p = 0.41 the gap is well within chance; this small study shows no clear effect"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "p-value: the probability of a result at least this extreme if the null hypothesis (no effect) were true. At or below the significance level (usually 0.05), reject the null: the result is statistically significant. It is not the chance that the null is true, nor the effect's size."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Type I error: rejecting a true null (false positive). Type II error: retaining a false null (false negative). With the sample fixed, a stricter level cuts type I risk but raises type II risk; a larger sample cuts type II risk."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Correlation coefficient r (−1 to +1): the sign gives the direction; the size, ignoring the sign, the strength (Cohen's rough guide: 0.1 small, 0.3 medium, 0.5 large). r² is the share of variation the two variables have in common. Whether r is significant depends on the sample size too."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "A correlation coefficient cannot show cause, can miss a curved relationship (one that rises then falls can give r near 0), and can be made or hidden by one extreme point. Plot the data."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Before concluding, ask: could it be chance (p)? Is it big enough to matter (gap against spread)? Does the design allow a cause (only a true experiment with random allocation does)? Who does it reach?"
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Reading p = 0.03 as a 3% chance that the null hypothesis is true. It is the chance of a result at least this extreme if the null were true.",
+    "Writing that a non-significant result proves there is no effect. Write that the study found no clear evidence of one.",
+    "Treating r as a percentage of variation. Square it first: r = 0.4 means about 16%, not 40%."
+  ],
+  "examTips": [
+    "Paper 3 Question 2 (Analyse, 6 marks): when a source gives a p-value, state the decision at its level (\"significant at the 0.05 level\" when p is 0.05 or below, \"not significant\" above it) and add what the design allows; the 5–6 band needs a conclusion explicitly linked to the numbers.",
+    "Paper 3 Question 4 (To what extent, 15 marks): treat a correlational source as evidence of a link only; the 2027 specimen mark scheme notes that correlational research does not establish causality."
+  ],
+  "readingMinutes": 32
+}

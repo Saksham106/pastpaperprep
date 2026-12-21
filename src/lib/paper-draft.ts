@@ -25,12 +25,23 @@ function fill(kept: PaperCandidate[], pool: readonly PaperCandidate[], mode: "qu
     for (const question of restAfter(result)) { if (result.length >= wanted) break; result.push(question); }
     return { result, shortBy: amount - result.length };
   }
-  const result = kept.slice(0, room);
-  while (result.length && marksOf(result) > amount) result.pop();
-  const need = amount - marksOf(result);
-  // The exact total when one exists, otherwise the closest total under it.
-  if (need > 0 && result.length < room) result.push(...closestMarks(restAfter(result), need, room - result.length));
-  return { result, shortBy: amount - marksOf(result) };
+  const attempt = (start: PaperCandidate[]) => {
+    const result = start.slice(0, room);
+    while (result.length && marksOf(result) > amount) result.pop();
+    const need = amount - marksOf(result);
+    // The exact total when one exists, otherwise the closest total under it.
+    if (need > 0 && result.length < room) result.push(...closestMarks(restAfter(result), need, room - result.length));
+    return { result, shortBy: amount - marksOf(result) };
+  };
+  const first = attempt(kept);
+  if (first.shortBy === 0 || !kept.length) return first;
+  // Keeping every earlier pick can make the target unreachable when a different set hits it: release picks from the
+  // end, one at a time, and take the first selection that lands exactly (fewest changes).
+  for (let count = Math.min(kept.length, room) - 1; count >= 0; count -= 1) {
+    const retry = attempt(kept.slice(0, count));
+    if (retry.shortBy === 0) return retry;
+  }
+  return first;
 }
 
 /** Keep the questions that still fit the choices, then trim or top up to the target. */

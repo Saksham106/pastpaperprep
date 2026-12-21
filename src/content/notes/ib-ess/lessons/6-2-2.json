@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "6.2.2",
+  "slug": "climate-data-climate-models-and-tipping-points",
+  "title": "Climate data, climate models and tipping points",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "Scientists combine direct records from weather stations, observatories, radar and satellites with [[proxy-data|proxy data]] from [[ice-core|ice cores]], tree rings and peat to reconstruct past climate. [[global-climate-model|Global climate models]] turn these data into projections under different emission scenarios, and [[hindcasting|hindcasting]] tests them against the past. [[positive-feedback|Positive feedback]] can push parts of the climate system past a [[tipping-point|tipping point]], and the countries least responsible for emissions are often the most vulnerable.",
+  "goals": [
+    {
+      "text": "Distinguish direct from indirect climate measurements, and read pollen, tree-ring and ice-core evidence.",
+      "bullets": [
+        "6.2.10"
+      ]
+    },
+    {
+      "text": "Explain how global climate models work, how hindcasting tests them and why they give a range of outcomes.",
+      "bullets": [
+        "6.2.11"
+      ]
+    },
+    {
+      "text": "Use scenario data to describe projected changes in sea level, temperature and rainfall.",
+      "bullets": [
+        "6.2.12"
+      ]
+    },
+    {
+      "text": "Explain how positive feedback leads to tipping points and [[tipping-cascade|tipping cascades]], using the Amazon, Antarctic ice and Atlantic overturning.",
+      "bullets": [
+        "6.2.13",
+        "6.2.14"
+      ]
+    },
+    {
+      "text": "Compare countries' responsibility and vulnerability using total, per person and cumulative emissions.",
+      "bullets": [
+        "6.2.15"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "1.2.2",
+    "1.3.1",
+    "4.1.2",
+    "6.2.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "climate proxies ice cores tree rings pollen",
+    "hindcasting climate models",
+    "climate scenarios SSP projections",
+    "climate tipping points",
+    "tipping cascade",
+    "climate justice per capita emissions"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-carbon-transformation",
+      "prompt": "A computer program follows carbon as it moves between land, air and ocean. Which of these carbon flows is a transformation?",
+      "hint": "Ask whether the carbon only changes place, or changes its chemical form too.",
+      "options": [
+        {
+          "text": "trees turning carbon dioxide into wood",
+          "correct": true
+        },
+        {
+          "text": "winds carrying carbon dioxide across an ocean",
+          "correct": false
+        },
+        {
+          "text": "rivers washing dead leaves into the sea",
+          "correct": false
+        },
+        {
+          "text": "dust storms blowing soil carbon out to sea",
+          "correct": false
+        }
+      ],
+      "explain": "Photosynthesis turns inorganic carbon dioxide into organic compounds, a change of chemical nature. The other three move carbon to a new place without changing it, so they are transfers. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "trees turning carbon dioxide into wood"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-aircon-loop",
+      "prompt": "In an invented hot city, people buy air conditioners. Powering them burns more coal, which adds to warming, so even more air conditioners are bought. What kind of loop is this?",
+      "hint": "Follow the loop once round: does the first change grow or shrink?",
+      "options": [
+        {
+          "text": "positive feedback",
+          "correct": true
+        },
+        {
+          "text": "negative feedback",
+          "correct": false
+        },
+        {
+          "text": "a time lag",
+          "correct": false
+        }
+      ],
+      "explain": "Each round amplifies the first change, so the loop is positive. Negative feedback would damp the warming instead. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "positive feedback"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "Measuring climate: direct records and proxies",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A hilltop weather station may have recorded temperature and rainfall every day since the 1880s. That is long for an instrument, but short for studying [[climate-change|climate change]]. Older climates must be read from natural records."
+        },
+        {
+          "type": "text",
+          "text": "Direct measurements are taken by instruments at the time. Weather stations record temperature, rainfall and wind. Observatories record gases: the Mauna Loa observatory in Hawaii has measured atmospheric $\\ce{CO2}$ since 1958. Radar tracks rainfall and storms. Satellites measure sea ice, sea level, surface temperature and land-use change, such as forest clearance, across the whole planet."
+        },
+        {
+          "type": "definition",
+          "term": "proxy data",
+          "statement": "Indirect evidence of past climate read from natural records, such as isotopes in ice cores, tree-ring widths and pollen in peat, used where no instrument measurements exist. It is calibrated against direct measurements for the years when the two records overlap.",
+          "plain": "Clues left by nature that let you work out past climate without a thermometer."
+        },
+        {
+          "type": "text",
+          "text": "Ice cores ({{lesson:6.2.1}}). The ratio of heavy to light isotopes of oxygen and hydrogen in each yearly layer records the air temperature when the snow fell, and trapped bubbles record greenhouse gases, back about 800,000 years in Antarctica."
+        },
+        {
+          "type": "text",
+          "text": "Tree rings (dendrochronology). One ring grows each year in a seasonal climate, wider in a good growing season. Matching ring patterns between living trees and old timbers dates every ring to its exact year and extends the record back thousands of years."
+        },
+        {
+          "type": "text",
+          "text": "Pollen in peat. Waterlogged, acidic bogs slow decay, so pollen is preserved layer by layer, deeper layers older. Each plant grows only within a certain climate range, so the pollen mix shows which plants grew nearby, and so how warm or wet it was. Lake and ocean sediments hold similar records."
+        },
+        {
+          "type": "text",
+          "text": "Both kinds feed climate [[model|models]]. Direct records are precise but short; proxies are long but indirect. A proxy is calibrated against instruments in the overlap years, then used to extend the record back, and errors in that step pass into anything built on it."
+        },
+        {
+          "type": "example",
+          "id": "ex-lake-pollen",
+          "question": "Pollen from a core of mud taken from the bed of an invented upland lake in Scotland, as a percentage of all pollen in each layer: $\\begin{array}{lcccc} \\text{Age (years ago)} & 13\\,000 & 12\\,500 & 12\\,000 & 11\\,000 \\\\ \\hline \\text{Birch} & 65 & 20 & 20 & 70 \\\\ \\text{Juniper} & 25 & 20 & 25 & 25 \\\\ \\text{Mountain avens and dwarf willow} & 10 & 60 & 55 & 5 \\end{array}$ Mountain avens and dwarf willow grow where summers are too cold for trees. Describe the changes shown and explain what they suggest about the climate. [4]",
+          "steps": [
+            "Describe first: find where each row turns, and quote the values before, at and after the turn.",
+            "Then explain: link each change to the climate those plants need, and say why the layers give a reliable order."
+          ],
+          "answer": "Birch pollen fell from 65% to 20% between 13,000 and 12,500 years ago, then rose to 70% by 11,000 years ago. Mountain avens and dwarf willow did the opposite, rising from 10% to 60%, then falling to 5%. Juniper changed little. So a warm spell was interrupted by a cold reversal lasting about a thousand years: summers cooled until trees died back and cold-tolerant plants spread, then warmed again. Each plant grows only within its climate range, and the lake mud settles in dated layers, deeper ones older, so the sequence records the cooling and rewarming in order.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "birch 65% to 20% then 70%; mountain avens and dwarf willow 10% to 60% then 5%; a cold reversal then rewarming; climate range, layers",
+            "requires": [
+              "65%",
+              "20%",
+              "70%",
+              "10%",
+              "60%",
+              [
+                "cooled",
+                "cooling",
+                "colder"
+              ],
+              "climate range",
+              "layers"
+            ],
+            "forbids": [
+              "pollen measures temperature directly"
+            ]
+          }
+        },
+        {
+          "type": "mistake",
+          "text": "Reading every pollen change as climate. Grass pollen also rises when people clear forest for farming, so look for other evidence, such as charcoal or cereal pollen, before calling it a cooling."
+        },
+        {
+          "type": "check",
+          "id": "check-barn-rings",
+          "prompt": "A team measures ring widths in oak beams from an invented 600-year-old barn to reconstruct summer temperatures from before local records began. Which is a limitation of this proxy?",
+          "hint": "A limitation is something true about the proxy that makes the temperature estimate less certain.",
+          "options": [
+            {
+              "text": "the rings cannot be dated to exact years",
+              "correct": false
+            },
+            {
+              "text": "the rings record past carbon dioxide instead",
+              "correct": false
+            },
+            {
+              "text": "ring width also responds to rainfall and soil",
+              "correct": true
+            },
+            {
+              "text": "the record is longer than any ice core",
+              "correct": false
+            }
+          ],
+          "explain": "A narrow ring could mean a cold summer or a dry one, so temperature cannot be read from it alone. Rings can be dated to the exact year by counting and matching patterns, which is a strength. Tree rings hold no air, and ice cores reach much further back.",
+          "verify": {
+            "kind": "choice",
+            "truth": "ring width also responds to rainfall and soil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "heading": "Climate models, hindcasting and scenarios",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A coastal city planning a sea wall to last until 2100 cannot measure the future. It needs a model that turns what we know about the climate system into projections."
+        },
+        {
+          "type": "definition",
+          "term": "global climate model",
+          "statement": "A computer model that uses equations for the physical, chemical and biological processes of the atmosphere, oceans, ice and land to turn inputs, such as greenhouse gas emissions, into projected outputs, such as temperature, rainfall and sea level.",
+          "plain": "A virtual Earth on a computer that you can run forward in time."
+        },
+        {
+          "type": "text",
+          "text": "As a system, a model's inputs are solar radiation, greenhouse gas and aerosol emissions, and land-use change. It splits the Earth into a three-dimensional grid of cells, and equations move energy, air, water and carbon between them: the storages and flows. The outputs are temperature, rainfall, ice cover and sea level for each cell over time."
+        },
+        {
+          "type": "definition",
+          "term": "hindcasting",
+          "statement": "Testing a climate model against the past: the model is run for a period that has already happened, and its output is compared with observed records. A close match raises confidence in the model, but does not guarantee its future projections.",
+          "plain": "Checking a model by seeing whether it can reproduce what we already know happened."
+        },
+        {
+          "type": "figure",
+          "id": "6-2-2-hindcast",
+          "alt": "Line graph of an illustrative hindcast, invented values, not real data. The horizontal axis is the year, from 1900 to 2020. The vertical axis is the global temperature anomaly compared with 1900, in degrees Celsius, from minus 0.2 to 1.4. Observed temperatures, plotted every ten years, wobble between minus 0.1 and 0.3 degrees until 1970, then rise to 0.4 in 1980, 0.7 in 2000 and 1.15 in 2020. A dashed model run with natural and human inputs stays close to the observed points throughout, reaching 1.1 degrees in 2020. A dashed model run with natural inputs only follows the observations until about 1960, then stays between 0 and 0.1 degrees, ending at 0.05 degrees in 2020.",
+          "caption": "Illustrative shapes, invented values: a hindcast compares two model runs with the observed record."
+        },
+        {
+          "type": "text",
+          "text": "Uncertainty enters at both ends. Inputs are uncertain: proxy data carry errors, and future emissions depend on human choices. Some processes, such as cloud formation and ice-sheet melting, are hard to write as equations. So models give a range of possible outcomes, not one number."
+        },
+        {
+          "type": "check",
+          "id": "check-hindcast-figure",
+          "prompt": "Using the hindcast figure, which conclusion is best supported?",
+          "hint": "Compare each dashed line with the observed points, decade by decade.",
+          "options": [
+            {
+              "text": "the full model will give the exact temperature in 2100",
+              "correct": false
+            },
+            {
+              "text": "the run with human inputs matches the warming since 1960",
+              "correct": true
+            },
+            {
+              "text": "natural inputs alone explain the warming since 1980",
+              "correct": false
+            },
+            {
+              "text": "the two model runs differ most before 1940",
+              "correct": false
+            }
+          ],
+          "explain": "Both runs follow the observations until about 1960. After that the natural-only run stays near 0 °C while observed temperatures climb to 1.15 °C by 2020. A good hindcast raises confidence, but projections are still a range, not an exact value.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the run with human inputs matches the warming since 1960"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Scenarios handle the part of the uncertainty that is a human choice. Each scenario assumes a path for future emissions, from rapid cuts to continued growth. The IPCC's 2021 assessment used five, from SSP1-1.9 (very low emissions) to SSP5-8.5 (very high). Models then project sea-level rise, local temperature and rainfall under each one."
+        },
+        {
+          "type": "text",
+          "text": "Read scenario data in two directions. The range within one scenario shows uncertainty in the science. The gap between scenarios shows how much our choices matter."
+        },
+        {
+          "type": "example",
+          "id": "ex-tarn-forest",
+          "question": "The slopes of Tarn Vale, an invented upland valley, are covered by a spruce forest grown for timber. Projections for 2080, compared with 2000: $\\begin{array}{lcc} & \\text{Low-emissions scenario} & \\text{Very-high-emissions scenario} \\\\ \\hline \\text{Winter rainfall} & +5\\% & +18\\% \\\\ \\text{Summer rainfall} & -8\\% & -30\\% \\\\ \\text{Mean summer temperature} & +1.2\\text{ °C} & +4.0\\text{ °C} \\end{array}$ Outline two ways [[climate-change|climate change]] may affect the forest in Tarn Vale under the very-high-emissions scenario. [4]",
+          "steps": [
+            "Each row is a cause. Quote its value from the very-high column.",
+            "Give each way a cause with its value, then its effect on the trees or the soil.",
+            "The low-emissions column shows the same changes, far smaller: the difference our emissions make."
+          ],
+          "answer": "Summer rainfall falls by 30% while summers warm by 4.0 °C, so more water evaporates and the soil water runs low just when the trees are growing. Drought-stressed spruce grow more slowly and are more easily attacked by bark beetles, and dry needle litter makes forest fires more likely. Winter rainfall rises by 18%, so the soil stays waterlogged for longer. Spruce roots stay shallow in waterlogged soil, so winter storms blow more trees over, cutting the timber harvest.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "30% less summer rain and 4.0 °C warmer dry the soil: slower growth, bark beetles, fire; 18% more winter rain waterlogs the soil: shallow roots, trees blown over",
+            "requires": [
+              "30%",
+              "4.0",
+              "evaporates",
+              "soil water",
+              [
+                "bark beetles",
+                "fires"
+              ],
+              "18%",
+              "waterlogged",
+              [
+                "blow more trees over",
+                "blown over"
+              ]
+            ],
+            "forbids": [
+              "ozone"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-hot-days",
+          "prompt": "Invented projections for an inland city: the rise in the number of days a year above 35 °C by 2080, central estimate with the models' range. $\\begin{array}{lc} \\text{Scenario} & \\text{Extra hot days a year} \\\\ \\hline \\text{Low emissions} & 6 \\; (2\\text{–}10) \\\\ \\text{Intermediate} & 15 \\; (9\\text{–}22) \\\\ \\text{Very high emissions} & 38 \\; (27\\text{–}51) \\end{array}$ Which statement do the data best support?",
+          "hint": "Work out the spread inside each scenario and the gap between the scenarios' central estimates, then compare them.",
+          "options": [
+            {
+              "text": "the models disagree too much for the data to be useful",
+              "correct": false
+            },
+            {
+              "text": "the low scenario will add exactly 6 hot days a year",
+              "correct": false
+            },
+            {
+              "text": "hot days rise in every scenario, so emission cuts make no difference",
+              "correct": false
+            },
+            {
+              "text": "emission choices outweigh the models' uncertainty here",
+              "correct": true
+            }
+          ],
+          "explain": "The very-high central estimate is $38 - 6 = 32$ days above the low one, more than the widest range inside one scenario ($51 - 27 = 24$ days), so our emissions decide more than the models' uncertainty. A range is still useful: it shows how sure the models are. The 6 is a central estimate within 2–10, not an exact value. Hot days rise in every scenario, but by 6 instead of 38, so cuts make a large difference.",
+          "verify": {
+            "kind": "choice",
+            "truth": "emission choices outweigh the models' uncertainty here"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tipping",
+      "heading": "Tipping points and tipping cascades",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Models also show that parts of the climate system may not change smoothly. Past a critical threshold, a [[tipping-point|tipping point]], positive feedback takes over and the system shifts to a new equilibrium. The change can be rapid, hard to foresee and hard to reverse. Local systems, such as one lake or one forest, have thresholds too."
+        },
+        {
+          "type": "text",
+          "text": "Amazon rainforest–Cerrado transition. Much of the rain over the western Amazon is water recycled by evapotranspiration from forest upwind. Clearing and [[global-warming|global warming]] cut that moisture, so dry seasons lengthen and fires spread (its feedback loop is drawn in {{lesson:2.1.4}}). Researchers have suggested that losing about a fifth to a quarter of the forest could tip parts of it into degraded savanna like the Cerrado to its south."
+        },
+        {
+          "type": "text",
+          "text": "West Antarctic ice sheet. Much of it rests on bedrock below sea level, and warmer ocean water is melting its floating ice shelves from below. The worked example below follows its feedback loop."
+        },
+        {
+          "type": "text",
+          "text": "Atlantic overturning. Meltwater and heavier rain make North Atlantic surface water fresher and less dense, so less of it sinks. The [[thermohaline-circulation|thermohaline circulation]] slows and carries less salty water north, which weakens sinking further. A collapse would cool north-west Europe and shift tropical rain belts (see {{lesson:4.1.2}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-west-antarctic",
+          "question": "Explain how positive feedback could push the West Antarctic ice sheet past a tipping point, and how this could affect other parts of the climate system. [7]",
+          "steps": [
+            "Plan seven linked points: the set-up, the trigger, the loop, the threshold and new state, then effects beyond the ice sheet.",
+            "Write one point per sentence, each a cause and its effect."
+          ],
+          "answer": "Much of the West Antarctic ice sheet rests on bedrock below sea level, and the bed gets deeper inland. Warmer ocean water melts the floating ice shelves from below, so they hold back the ice behind them less. That ice flows faster into the sea, and the line where it rests on the bed retreats inland. Retreat brings thicker ice into contact with warm water, so ice flows out faster still: a positive feedback that amplifies the first loss. Past a threshold, the tipping point, retreat keeps going even if warming stops, until the system reaches a new equilibrium with far less ice, over centuries. The lost ice raises global sea level, flooding low-lying coasts, deltas and island states. Fresh meltwater also makes the surface ocean less dense, which can change the sinking of water around Antarctica and so the ocean circulation that carries heat.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "bed below sea level; warm water melts ice shelves; faster flow and retreat; thicker ice meets warm water: positive feedback; threshold, new equilibrium; sea level rises; meltwater less dense alters ocean circulation",
+            "requires": [
+              "below sea level",
+              "ice shelves",
+              [
+                "flows faster",
+                "flows out faster"
+              ],
+              "positive feedback",
+              [
+                "threshold",
+                "tipping point"
+              ],
+              "new equilibrium",
+              "sea level",
+              "less dense"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "tipping cascade",
+          "statement": "A chain in which crossing one tipping point in the climate system pushes one or more other parts towards or past their own thresholds. The interactions make the scale and pace of climate change harder to predict.",
+          "plain": "One tipping point knocking over the next, like dominoes."
+        },
+        {
+          "type": "text",
+          "text": "Tipping elements are linked. Meltwater from ice sheets can slow the Atlantic overturning, which shifts tropical rain belts and changes rainfall over distant forests. Each link is uncertain, so two or more interacting tipping points make predictions very uncertain."
+        },
+        {
+          "type": "text",
+          "text": "Tipping elements can be abiotic (ice sheets, ocean circulation), biotic (coral reefs, which die off after heat stress) or a combination, like the Amazon, where trees and rainfall control each other."
+        },
+        {
+          "type": "check",
+          "id": "check-cascade",
+          "prompt": "Which of these is a tipping cascade rather than a single feedback loop?",
+          "hint": "Count how many separate tipping elements each chain involves, and ask whether one pushes another.",
+          "options": [
+            {
+              "text": "trees lost from a rainforest cut its rainfall until the same forest passes its threshold",
+              "correct": false
+            },
+            {
+              "text": "a marine heatwave bleaches a reef, but the corals recover once the water cools",
+              "correct": false
+            },
+            {
+              "text": "carbon released by a dying rainforest warms the planet until an ice sheet passes its threshold",
+              "correct": true
+            },
+            {
+              "text": "warm water thins an ice shelf from below, so the glacier behind it flows faster",
+              "correct": false
+            }
+          ],
+          "explain": "In a cascade one tipping element pushes a different one past its threshold: here forest dieback adds warming that tips an ice sheet. The other forest chain crosses a threshold inside one element only. The ice-shelf chain is one loop, and the reef recovers.",
+          "verify": {
+            "kind": "choice",
+            "truth": "carbon released by a dying rainforest warms the planet until an ice sheet passes its threshold"
+          }
+        }
+      ]
+    },
+    {
+      "id": "justice",
+      "heading": "Responsibility, vulnerability and climate justice",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Who caused climate change? It depends how you count. Annual totals show who emits most now; per person divides the total by the population. Cumulative emissions add up everything since the Industrial Revolution, which matters because much $\\ce{CO2}$ stays in the air for centuries."
+        },
+        {
+          "type": "text",
+          "text": "The rankings differ. China has been the largest annual emitter since the mid-2000s, but the USA has emitted the most in total: about 25% of all $\\ce{CO2}$ since 1751. Per person, an average American emits several times as much as an average Indian."
+        },
+        {
+          "type": "example",
+          "id": "ex-per-person",
+          "question": "Data for three invented countries: $\\begin{array}{lccc} & \\text{P} & \\text{Q} & \\text{R} \\\\ \\hline \\text{Population (millions)} & 1150 & 64 & 4.8 \\\\ \\text{Annual CO}_2\\text{ emissions (million t)} & 2530 & 590 & 74 \\\\ \\text{Cumulative CO}_2\\text{ since 1850 (billion t)} & 58 & 71 & 3.9 \\end{array}$ Calculate each country's annual $\\ce{CO2}$ emissions per person, in tonnes, to 1 decimal place. [3]",
+          "steps": [
+            "Per person = total ÷ population. Million tonnes ÷ million people gives tonnes per person.",
+            "P: $2530 \\div 1150 = 2.2$.",
+            "Q: $590 \\div 64 = 9.21875 \\approx 9.2$.",
+            "R: $74 \\div 4.8 = 15.41\\ldots \\approx 15.4$.",
+            "Now rank them: P emits most in total, R most per person and Q most since 1850. Each country can point to the measure that suits it."
+          ],
+          "answer": "$\\text{P} \\approx 2.2, \\; \\text{Q} \\approx 9.2, \\; \\text{R} \\approx 15.4$",
+          "video": null,
+          "verify": {
+            "kind": "list",
+            "truth": "[2530/1150, 590/64, 74/4.8]",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-cumulative-share",
+          "prompt": "Using the same table, what percentage of the three countries' combined cumulative $\\ce{CO2}$ emissions comes from country Q? Give your answer to 1 decimal place.",
+          "hint": "Share = Q's value ÷ the sum of all three values × 100, using the cumulative row.",
+          "answer": {
+            "value": 53.4,
+            "tolerance": 0
+          },
+          "explain": "$71 \\div (58 + 71 + 3.9) \\times 100 = 71 \\div 132.9 \\times 100 \\approx 53.4\\%$. Using the annual row instead gives $590 \\div 3194 \\times 100 \\approx 18.5\\%$: counting history makes Q's share nearly three times larger.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "71/(58+71+3.9)*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "Vulnerability depends on exposure and on the money and institutions to adapt. Low-lying small island states such as Tuvalu and the Maldives, crowded deltas such as Bangladesh's, and dry farming regions such as the Sahel face severe impacts, yet have emitted very little. The least responsible are often the most vulnerable."
+        },
+        {
+          "type": "text",
+          "text": "That pattern raises [[environmental-justice|environmental justice]] questions, often called climate justice. The UN climate convention of 1992 says countries share common but differentiated responsibilities. At COP27 in 2022, countries agreed to set up a fund for loss and damage in vulnerable countries."
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: does uncertainty justify waiting?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Models give ranges, not single numbers. Is that a reason to wait for better science, or to act sooner?"
+        },
+        {
+          "type": "text",
+          "text": "For waiting. Ranges narrow as data and models improve, and infrastructure sized for the wrong future wastes money. Flexible plans can hold back costly steps until monitoring shows the need."
+        },
+        {
+          "type": "text",
+          "text": "Against waiting. Hindcasts show models already reproduce past warming. Under every scenario but the lowest, even the low end of the range means more warming than today. $\\ce{CO2}$ accumulates, so each year of delay locks in more change. Uncertainty cuts both ways: the outcome could be worse than the central estimate, and tipping points cannot be undone."
+        },
+        {
+          "type": "text",
+          "text": "It depends on whether an action can be adjusted later, what delay costs and who bears the risk. A [[technocentric|technocentric]] view may trust future technology to fix problems later. An [[ecocentric|ecocentric]] view favours the precautionary principle. An [[anthropocentric|anthropocentric]] view weighs costs and benefits to people now and later; most people mix these views."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-uncertainty",
+          "question": "To what extent does uncertainty in climate model projections justify delaying action on climate change? [9]",
+          "steps": [
+            "Plan. Definitions: climate model, projection range. Claim: some uncertainty narrows, so staged adaptation can wait (Thames Estuary 2100). Counterclaim: even the low end of the range means serious warming, and delay costs more (Stern Review). Judgement: adaptation can wait, emission cuts cannot; it depends on whether an action can be adjusted later.",
+            "Claim (with example). Uncertainty is real, and some of it shrinks with time: the IPCC's likely range for the warming from a doubling of $\\ce{CO2}$ narrowed from 1.5–4.5 °C (2013) to 2.5–4 °C (2021). Where an action can be staged, waiting for better data saves money. London's Thames Estuary 2100 plan (2012) is adaptive: it monitors sea-level rise and upgrades defences when the evidence shows the need.",
+            "Counterclaim (with example). Even 2.5 °C per doubling means serious warming, and hindcasts reproduce the warming already seen. Through the environmental economics lens, the Stern Review (2006) estimated that unchecked climate change would cost at least 5% of global GDP a year, possibly 20% or more, against about 1% a year for action. Because $\\ce{CO2}$ accumulates and tipping points cannot be undone, delay turns a risk into a commitment."
+          ],
+          "answer": "Conclusion (judgement). Uncertainty justifies delay only to a small extent. It supports staged adaptation, such as the Thames plan. It does not justify delaying emission cuts: even the low end of the range needs them, and they cost more the later they come. So it depends on whether an action can be adjusted later: reversible steps can wait, irreversible damage cannot.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "only to a small extent: staged adaptation can wait, emission cuts cannot; depends on whether the action can be adjusted later",
+            "requires": [
+              [
+                "small extent",
+                "limited extent"
+              ],
+              "depends on",
+              "adjusted later",
+              "emission cuts"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Meets: knowledge and understanding, terminology, dated examples with figures, balanced claim and counterclaim, an HL economics lens and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-harbour-wait",
+          "prompt": "The council of an invented harbour town is advised: \"Wait ten years for better sea-level projections before raising the harbour wall.\" Which statement is a counterclaim to this advice?",
+          "hint": "Ask which statement gives the council a reason to act now rather than later.",
+          "options": [
+            {
+              "text": "the present wall has never been overtopped by a storm",
+              "correct": false
+            },
+            {
+              "text": "even the lowest projection floods the harbour road by 2060",
+              "correct": true
+            },
+            {
+              "text": "a new set of projections is due in ten years",
+              "correct": false
+            },
+            {
+              "text": "a wall built too high now would waste public money",
+              "correct": false
+            }
+          ],
+          "explain": "If even the lowest projection floods the road, better projections cannot remove the need for a higher wall, so waiting gains little. The other three support waiting: no past overtopping, narrower projections coming, and the cost of building too high.",
+          "verify": {
+            "kind": "choice",
+            "truth": "even the lowest projection floods the harbour road by 2060"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Global climate model: equations for the processes of the atmosphere, oceans, ice and land turn inputs (emissions, solar radiation, land use) into outputs (temperature, rainfall, sea level). Hindcasting tests validity by running it over a past period and comparing with observations. Uncertain inputs give a range of outcomes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Direct climate data come from instruments at the time: weather stations, observatories, radar and satellites. Indirect (proxy) data are read from natural records: isotopes in ice cores, tree rings, pollen in peat and sediments, calibrated against direct data where the records overlap."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Scenarios each assume a path of future emissions. The range within one scenario shows scientific uncertainty; the gap between scenarios shows the effect of human choices."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Tipping point: past a critical threshold, positive feedback drives a system to a new equilibrium, often rapidly and hard to reverse (Antarctic ice sheets, slowing Atlantic overturning, Amazon to Cerrado-like savanna). Tipping cascade: one tipping point pushes others past theirs."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Responsibility: annual total, per person (total ÷ population) and cumulative emissions since the Industrial Revolution can rank countries differently. The least responsible are often the most vulnerable: the core of climate justice."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying hindcasting predicts the future. It runs a model over a past period and compares the output with records; a match raises confidence but does not prove the projections.",
+    "Mixing up direct and indirect data. Carbon dioxide measured at an observatory is direct; a temperature worked out from ice-core isotopes or tree rings is indirect (proxy).",
+    "Describing a tipping point as just \"a big change\". Name the threshold, the positive feedback that takes over beyond it and the new state the system settles in.",
+    "Writing a feedback loop that belongs to a different system. Every link must be part of the element named: the May 2026 HL mark scheme refused an ice-reflection loop in an answer on thawing permafrost."
+  ],
+  "examTips": [
+    "\"Distinguish\": give the difference for both sides in one sentence (measured by instruments at the time versus inferred later from a natural record), with an example of each.",
+    "\"Outline a positive feedback loop\" [2]: give linked cause-and-effect steps that end back at the start, so the change is amplified. The May 2026 HL mark scheme also accepted a labelled diagram."
+  ],
+  "readingMinutes": 29
+}

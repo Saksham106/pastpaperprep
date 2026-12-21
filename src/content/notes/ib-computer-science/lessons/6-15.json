@@ -65,12 +65,12 @@
       "hint": "The first item has index 0.",
       "options": [
         {
-          "text": "one less than the number of items",
-          "correct": true
-        },
-        {
           "text": "the number of items",
           "correct": false
+        },
+        {
+          "text": "one less than the number of items",
+          "correct": true
         },
         {
           "text": "one more than the number of items",
@@ -106,16 +106,16 @@
       "hint": "Count how many times the inner body runs.",
       "options": [
         {
-          "text": "quadratic, O(n²)",
-          "correct": true
-        },
-        {
           "text": "linear, O(n)",
           "correct": false
         },
         {
           "text": "logarithmic, O(log n)",
           "correct": false
+        },
+        {
+          "text": "quadratic, O(n²)",
+          "correct": true
         },
         {
           "text": "constant, O(1)",
@@ -233,12 +233,12 @@
           "hint": "Run the two lines in order and write down both cells after each one.",
           "options": [
             {
-              "text": "both cells hold 3",
-              "correct": true
-            },
-            {
               "text": "both cells hold 7",
               "correct": false
+            },
+            {
+              "text": "both cells hold 3",
+              "correct": true
             },
             {
               "text": "3 then 7, as wanted",
@@ -302,10 +302,6 @@
           "hint": "Trace it pass by pass. Equal scores are not out of order, because 22 < 22 is false.",
           "options": [
             {
-              "text": "Tariq Olu Ines Mei",
-              "correct": true
-            },
-            {
               "text": "Olu Tariq Ines Mei",
               "correct": false
             },
@@ -316,6 +312,10 @@
             {
               "text": "Ines Tariq Mei Olu",
               "correct": false
+            },
+            {
+              "text": "Tariq Olu Ines Mei",
+              "correct": true
             }
           ],
           "explain": "Pass 1 gives Tariq, Ines, Olu, Mei; pass 2 gives Tariq, Olu, Ines, Mei; pass 3 makes no swap. Equal 22s are never swapped, so Tariq stays ahead of Olu. The other options are ascending order and names that were never swapped.",
@@ -451,16 +451,16 @@
           "hint": "Which indexes does `j` take when n is 3 and `i` is 0?",
           "options": [
             {
-              "text": "the last item is never compared",
-              "correct": true
-            },
-            {
               "text": "the first item is never compared",
               "correct": false
             },
             {
               "text": "the swap happens in the wrong place",
               "correct": false
+            },
+            {
+              "text": "the last item is never compared",
+              "correct": true
             },
             {
               "text": "the outer loop stops one pass too early",
@@ -484,16 +484,16 @@
           "hint": "Should `last` move to a name that comes before it or after it?",
           "options": [
             {
-              "text": "`names[j].compareTo(names[last]) > 0`",
-              "correct": true
-            },
-            {
               "text": "`names[j].compareTo(names[last]) < 0`",
               "correct": false
             },
             {
               "text": "`names[j] > names[last]`",
               "correct": false
+            },
+            {
+              "text": "`names[j].compareTo(names[last]) > 0`",
+              "correct": true
             },
             {
               "text": "`!names[j].equals(names[last])`",

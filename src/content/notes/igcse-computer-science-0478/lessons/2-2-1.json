@@ -74,16 +74,16 @@
       "hint": "Think about the three parts of a packet and what each one is for.",
       "options": [
         {
-          "text": "the trailer",
-          "correct": true
-        },
-        {
           "text": "the header",
           "correct": false
         },
         {
           "text": "the payload",
           "correct": false
+        },
+        {
+          "text": "the trailer",
+          "correct": true
         }
       ],
       "explain": "The trailer marks the end of the packet and holds error-checking data. The header holds addresses and the packet number; the payload is the data. Revise it in {{lesson:2.1.1}}.",
@@ -231,10 +231,6 @@
           "hint": "Count the 1s in all eight bits of each byte, then decide whether each total is odd or even.",
           "options": [
             {
-              "text": "$0111\\,0011_2$",
-              "correct": true
-            },
-            {
               "text": "$1010\\,0101_2$",
               "correct": false
             },
@@ -245,6 +241,10 @@
             {
               "text": "$0000\\,0000_2$",
               "correct": false
+            },
+            {
+              "text": "$0111\\,0011_2$",
+              "correct": true
             }
           ],
           "explain": "$0111\\,0011$ has five 1s, an odd number, so it breaks even parity. $1010\\,0101$ has four 1s: leaving out the parity bit gives three, which wrongly looks odd. $1100\\,0000$ has two 1s, and $0000\\,0000$ has none; zero is an even number.",
@@ -266,12 +266,12 @@
           "hint": "Count the 1s in the byte the speaker receives. The speaker has only that byte to check.",
           "options": [
             {
-              "text": "no, as the received byte still has five 1s",
-              "correct": true
-            },
-            {
               "text": "yes, as the received byte has four 1s",
               "correct": false
+            },
+            {
+              "text": "no, as the received byte still has five 1s",
+              "correct": true
             },
             {
               "text": "yes, as two bits differ from the byte sent",
@@ -295,16 +295,16 @@
           "hint": "Work out the parity bit that was sent, then think about what must have happened to it.",
           "options": [
             {
-              "text": "0, which makes four 1s in all",
-              "correct": true
-            },
-            {
               "text": "1, which makes five 1s in all",
               "correct": false
             },
             {
               "text": "4, the number of 1s in the data",
               "correct": false
+            },
+            {
+              "text": "0, which makes four 1s in all",
+              "correct": true
             }
           ],
           "explain": "The data bits hold four 1s, so the sender's parity bit was 1. The byte failed, so the parity bit itself must have flipped to 0, giving four 1s. Answering 1 gives the bit that was sent; a parity bit is never a count.",
@@ -320,16 +320,16 @@
           "hint": "Count the 1s in all eight bits of each byte. A correctly received byte still has the parity it was sent with.",
           "options": [
             {
-              "text": "odd, even, even, odd",
-              "correct": true
-            },
-            {
               "text": "odd, odd, even, even",
               "correct": false
             },
             {
               "text": "even, odd, even, odd",
               "correct": false
+            },
+            {
+              "text": "odd, even, even, odd",
+              "correct": true
             },
             {
               "text": "even, odd, odd, even",
@@ -513,16 +513,16 @@
           "hint": "Work out the checksum the receiver would calculate for each block, and compare it with the one sent.",
           "options": [
             {
-              "text": "values 62, 23 and 110",
-              "correct": true
-            },
-            {
               "text": "values 62, 25 and 110",
               "correct": false
             },
             {
               "text": "values 60, 27 and 112",
               "correct": false
+            },
+            {
+              "text": "values 62, 23 and 110",
+              "correct": true
             },
             {
               "text": "values 61, 25 and 108",
@@ -596,10 +596,6 @@
           "hint": "Decide which device does the comparing, and what that device can see.",
           "options": [
             {
-              "text": "the laptop finds a mismatch and sends the data again",
-              "correct": true
-            },
-            {
               "text": "the printer finds a mismatch and asks for the data again",
               "correct": false
             },
@@ -610,6 +606,10 @@
             {
               "text": "the laptop flips the changed bit back and carries on",
               "correct": false
+            },
+            {
+              "text": "the laptop finds a mismatch and sends the data again",
+              "correct": true
             }
           ],
           "explain": "The laptop compares the copy with what it sent, sees a difference and sends the data again, though the printer's data was correct. The printer compares nothing in an echo check. The laptop can't know the printer's data was right, and it can't tell which copy is wrong, so nothing is flipped back.",

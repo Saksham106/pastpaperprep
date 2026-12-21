@@ -55,12 +55,12 @@
       "hint": "Think about what the control unit decodes during each cycle.",
       "options": [
         {
-          "text": "machine code, stored in binary",
-          "correct": true
-        },
-        {
           "text": "any high-level language, such as Python",
           "correct": false
+        },
+        {
+          "text": "machine code, stored in binary",
+          "correct": true
         },
         {
           "text": "English commands typed by the user",
@@ -84,16 +84,16 @@
       "hint": "One part says what to do; the other says what to do it to.",
       "options": [
         {
-          "text": "the operation to carry out",
-          "correct": true
-        },
-        {
           "text": "the data, or the address of the data, to use",
           "correct": false
         },
         {
           "text": "the address of the next instruction",
           "correct": false
+        },
+        {
+          "text": "the operation to carry out",
+          "correct": true
         },
         {
           "text": "the number of times to repeat the instruction",
@@ -227,10 +227,6 @@
           "hint": "The compiler sees the code, not the values a user will type in later.",
           "options": [
             {
-              "text": "a keyword spelt wrongly on the last line",
-              "correct": true
-            },
-            {
               "text": "dividing by a number the user enters as zero",
               "correct": false
             },
@@ -241,6 +237,10 @@
             {
               "text": "opening a file that has since been deleted",
               "correct": false
+            },
+            {
+              "text": "a keyword spelt wrongly on the last line",
+              "correct": true
             }
           ],
           "explain": "A misspelt keyword breaks the grammar, so syntax analysis catches it. A zero typed by the user and a deleted file only matter at run time, and adding the wrong variables is a valid but wrong program: a logic error.",
@@ -256,12 +256,12 @@
           "hint": "What did the compiler produce, and for which platform?",
           "options": [
             {
-              "text": "players run it without needing the compiler or the source code",
-              "correct": true
-            },
-            {
               "text": "it is translated again each time a player starts it",
               "correct": false
+            },
+            {
+              "text": "players run it without needing the compiler or the source code",
+              "correct": true
             },
             {
               "text": "it runs unchanged on any processor and operating system",
@@ -401,10 +401,6 @@
           "hint": "Does a simple interpreter ever look at a line it doesn't run?",
           "options": [
             {
-              "text": "the script runs to the end and the error is not reported",
-              "correct": true
-            },
-            {
               "text": "the error is reported before line 1 runs",
               "correct": false
             },
@@ -415,6 +411,10 @@
             {
               "text": "the error is reported when the script finishes",
               "correct": false
+            },
+            {
+              "text": "the script runs to the end and the error is not reported",
+              "correct": true
             }
           ],
           "explain": "Line 240 is never reached, so it is never translated or checked. Reporting it before line 1 is what a compiler does; stopping at line 240 would happen only if Export were chosen. Nothing checks skipped lines at the end.",
@@ -545,10 +545,6 @@
           "hint": "Which error breaks the grammar, and when is the grammar checked?",
           "options": [
             {
-              "text": "the missing colon is reported before any line runs",
-              "correct": true
-            },
-            {
               "text": "lines 1 and 2 run, then it stops at the misspelt name",
               "correct": false
             },
@@ -559,6 +555,10 @@
             {
               "text": "both errors are reported together before any line runs",
               "correct": false
+            },
+            {
+              "text": "the missing colon is reported before any line runs",
+              "correct": true
             }
           ],
           "explain": "The missing colon is a syntax error, found while compiling to bytecode, so nothing runs. The misspelt name is a runtime error, so compiling doesn't report it; it would stop the program at line 3 only once the colon is fixed. Running lines 1 and 2 first is how a simple line-by-line interpreter would behave.",
@@ -708,16 +708,16 @@
           "hint": "Which approach has no wait between editing and running?",
           "options": [
             {
-              "text": "an interpreter",
-              "correct": true
-            },
-            {
               "text": "a compiler producing an optimised executable",
               "correct": false
             },
             {
               "text": "compiling separately for every platform",
               "correct": false
+            },
+            {
+              "text": "an interpreter",
+              "correct": true
             },
             {
               "text": "writing the program directly in machine code",

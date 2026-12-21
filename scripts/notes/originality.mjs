@@ -53,6 +53,9 @@ export const STOCK_PHRASES = [
   "write down the value of",
   "show that the equation has no real solutions",
   "find the probability that",
+  // IB History Paper 1 question stems (Q4 and Q2)
+  "using the sources and your own knowledge",
+  "with reference to its origin purpose and content analyse the value and limitations of",
 ].map((phrase) => words(phrase));
 
 /** Token runs of a text with stock phrases cut out (each run is matched separately). */

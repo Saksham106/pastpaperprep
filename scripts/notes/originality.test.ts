@@ -66,6 +66,8 @@ describe("originality joined steps and stock phrases", () => {
     expect(STOCK_PHRASES.length).toBeGreaterThan(5);
     expect(findOverlaps({ text: "Find the equation of the tangent to the curve at the point where $x = 1$." }, stock)).toEqual([]);
     expect(findOverlaps({ text: "Give your answer correct to three significant figures, please." }, stock)).toEqual([]);
+    const history = { questions: { SL: { questions: [{ id: "h", text: "Using the sources and your own knowledge, to what extent was the League responsible?" }] } } };
+    expect(findOverlaps({ text: "Using the sources and your own knowledge, to what extent did Japan act alone?" }, history)).toEqual([]);
   });
 });
 

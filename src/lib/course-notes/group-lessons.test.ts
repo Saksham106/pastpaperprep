@@ -25,10 +25,13 @@ let restoreComputerScience: (() => void) | undefined;
 let restoreChemistry0620: (() => void) | undefined;
 let restoreBiology0610: (() => void) | undefined;
 let restoreBusinessManagement: (() => void) | undefined;
+let restoreHistory: (() => void) | undefined;
 let restoreAdditionalMaths: (() => void) | undefined;
 let restoreCoordinated0654: (() => void) | undefined;
 let restoreComputerScience0478: (() => void) | undefined;
 let restoreEconomics0455: (() => void) | undefined;
+let restorePsychology: (() => void) | undefined;
+let restoreEss: (() => void) | undefined;
 afterEach(() => {
   restoreMathsAi?.();
   restoreMathsAi = undefined;
@@ -46,6 +49,8 @@ afterEach(() => {
   restoreBiology0610 = undefined;
   restoreBusinessManagement?.();
   restoreBusinessManagement = undefined;
+  restoreHistory?.();
+  restoreHistory = undefined;
   restoreAdditionalMaths?.();
   restoreAdditionalMaths = undefined;
   restoreCoordinated0654?.();
@@ -54,6 +59,10 @@ afterEach(() => {
   restoreComputerScience0478 = undefined;
   restoreEconomics0455?.();
   restoreEconomics0455 = undefined;
+  restorePsychology?.();
+  restorePsychology = undefined;
+  restoreEss?.();
+  restoreEss = undefined;
   restorePhysics?.();
   restorePhysics = undefined;
   restoreChem?.();
@@ -125,10 +134,13 @@ describe("surface lookups follow visibility", () => {
     restoreChemistry0620 = setCoursePublishedForTests(false, "igcse-chemistry-0620");
     restoreBiology0610 = setCoursePublishedForTests(false, "igcse-biology-0610");
     restoreBusinessManagement = setCoursePublishedForTests(false, "ib-business-management");
+    restoreHistory = setCoursePublishedForTests(false, "ib-history");
     restoreAdditionalMaths = setCoursePublishedForTests(false, "igcse-additional-maths-0606");
     restoreCoordinated0654 = setCoursePublishedForTests(false, "igcse-coordinated-sciences-0654");
     restoreComputerScience0478 = setCoursePublishedForTests(false, "igcse-computer-science-0478");
     restoreEconomics0455 = setCoursePublishedForTests(false, "igcse-economics-0455");
+    restorePsychology = setCoursePublishedForTests(false, "ib-psychology");
+    restoreEss = setCoursePublishedForTests(false, "ib-ess");
     vi.stubEnv("NOTES_PREVIEW", "");
     expect(course.published).toBe(false);
     expect(notesLinksForBank("ib-hl")).toBeUndefined();

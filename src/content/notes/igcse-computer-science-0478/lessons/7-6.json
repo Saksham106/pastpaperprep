@@ -66,12 +66,12 @@
       "hint": "Work out the index inside the brackets first, then look up that element.",
       "options": [
         {
-          "text": "22, the element at index 3",
-          "correct": true
-        },
-        {
           "text": "9, the element at index 2",
           "correct": false
+        },
+        {
+          "text": "22, the element at index 3",
+          "correct": true
         },
         {
           "text": "10, one more than the element at index 2",
@@ -188,16 +188,16 @@
           "hint": "For each option, find an input that would give it, then trace the search with that input.",
           "options": [
             {
-              "text": "Drawn in position 4",
-              "correct": true
-            },
-            {
               "text": "Drawn in position 6",
               "correct": false
             },
             {
               "text": "Drawn in position 1",
               "correct": false
+            },
+            {
+              "text": "Drawn in position 4",
+              "correct": true
             }
           ],
           "explain": "Position 4 holds 17, but so does position 2. The search stops at the first match, so the input 17 always gives position 2. Position 6 is reached for 35, because `Index <= 6` is still TRUE when Index is 6. Position 1 comes from 41, matched on the first pass.",
@@ -329,12 +329,12 @@
           "hint": "Go through the lockers one at a time and decide which branch of the IF runs for each.",
           "options": [
             {
-              "text": "7 times",
-              "correct": true
-            },
-            {
               "text": "8 times",
               "correct": false
+            },
+            {
+              "text": "7 times",
+              "correct": true
             },
             {
               "text": "once",
@@ -476,10 +476,6 @@
           "hint": "Trace the faulty code on this data, then compare where it stops with where a correct bubble sort would stop.",
           "options": [
             {
-              "text": "line 14: Swapped = TRUE should be Swapped = FALSE",
-              "correct": true
-            },
-            {
               "text": "line 3: Swapped ← FALSE should be Swapped ← TRUE",
               "correct": false
             },
@@ -490,6 +486,10 @@
             {
               "text": "line 5: the > in the IF should be <",
               "correct": false
+            },
+            {
+              "text": "line 14: Swapped = TRUE should be Swapped = FALSE",
+              "correct": true
             }
           ],
           "explain": "Pass 1 makes three swaps and carries 40 to position 4, so Swapped is TRUE and line 14 ends the sort after one pass. It must stop after a pass with no swaps, which is `Swapped = FALSE`, giving the sort above. Starting the flag TRUE on line 3 still stops after one pass; `<` sorts into descending order; going to `Top` reads `Height[6]`, past the end.",
@@ -505,16 +505,16 @@
           "hint": "Compare each adjacent pair in turn, from the left, using the new condition.",
           "options": [
             {
-              "text": "Height: 72, 50, 81, 44, 35",
-              "correct": true
-            },
-            {
               "text": "Height: 35, 50, 72, 44, 81",
               "correct": false
             },
             {
               "text": "Height: 81, 72, 50, 44, 35",
               "correct": false
+            },
+            {
+              "text": "Height: 72, 50, 81, 44, 35",
+              "correct": true
             },
             {
               "text": "Height: 72, 35, 50, 81, 44",
@@ -590,16 +590,16 @@
           "hint": "Trace the passes, swapping both arrays together, and test each pair with the condition exactly as written.",
           "options": [
             {
-              "text": "Date 20 Lime 20 Plum 12 Fig 12",
-              "correct": true
-            },
-            {
               "text": "Lime 20 Date 20 Fig 12 Plum 12",
               "correct": false
             },
             {
               "text": "Plum 20 Date 20 Fig 12 Lime 12",
               "correct": false
+            },
+            {
+              "text": "Date 20 Lime 20 Plum 12 Fig 12",
+              "correct": true
             },
             {
               "text": "Plum 12 Fig 12 Date 20 Lime 20",
@@ -621,12 +621,12 @@
           "hint": "Run the two assignments in order, writing down both elements after each one.",
           "options": [
             {
-              "text": "both hold 31",
-              "correct": true
-            },
-            {
               "text": "both hold 14",
               "correct": false
+            },
+            {
+              "text": "both hold 31",
+              "correct": true
             },
             {
               "text": "Sold[2] holds 31 and Sold[3] holds 14",

@@ -62,10 +62,6 @@
       "hint": "Can someone buy two and a half tickets?",
       "options": [
         {
-          "text": "a whole-number type",
-          "correct": true
-        },
-        {
           "text": "a text type",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "a date type",
           "correct": false
+        },
+        {
+          "text": "a whole-number type",
+          "correct": true
         }
       ],
       "explain": "Tickets are counted, so the value is always a whole number. Text can't be added up, true or false can't hold a count, nor can a date. Revise it in {{lesson:3.2}}.",
@@ -217,16 +217,16 @@
           "hint": "After line 3, what does `home` hold? Line 4 copies that.",
           "options": [
             {
-              "text": "9 9",
-              "correct": true
-            },
-            {
               "text": "9 14",
               "correct": false
             },
             {
               "text": "14 9",
               "correct": false
+            },
+            {
+              "text": "9 9",
+              "correct": true
             },
             {
               "text": "14 14",
@@ -246,10 +246,6 @@
           "hint": "Check what each one starts with, any spaces, and reserved words.",
           "options": [
             {
-              "text": "lap_time2",
-              "correct": true
-            },
-            {
               "text": "2lap_time",
               "correct": false
             },
@@ -260,6 +256,10 @@
             {
               "text": "class",
               "correct": false
+            },
+            {
+              "text": "lap_time2",
+              "correct": true
             }
           ],
           "explain": "`2lap_time` starts with a digit, `lap time` contains a space, and `class` is a reserved word in both languages.",
@@ -366,10 +366,6 @@
           "hint": "Both numbers are whole numbers. Which language keeps the fractional part?",
           "options": [
             {
-              "text": "5.75 in Python, 5 in Java",
-              "correct": true
-            },
-            {
               "text": "5.75 in both languages",
               "correct": false
             },
@@ -380,6 +376,10 @@
             {
               "text": "5.75 in Python, 6 in Java",
               "correct": false
+            },
+            {
+              "text": "5.75 in Python, 5 in Java",
+              "correct": true
             }
           ],
           "explain": "Python's `/` always gives a decimal. Java's `/` on two `int` values drops the fraction, giving 5; it never rounds up to 6. Python's `//` gives 5.",
@@ -395,16 +395,16 @@
           "hint": "How many symbols does the answer have?",
           "options": [
             {
-              "text": "char",
-              "correct": true
-            },
-            {
               "text": "String",
               "correct": false
             },
             {
               "text": "int",
               "correct": false
+            },
+            {
+              "text": "char",
+              "correct": true
             },
             {
               "text": "boolean",
@@ -499,10 +499,6 @@
           "hint": "A `String` is an object, not a primitive value.",
           "options": [
             {
-              "text": "command.equals(\"QUIT\")",
-              "correct": true
-            },
-            {
               "text": "command == \"QUIT\"",
               "correct": false
             },
@@ -513,6 +509,10 @@
             {
               "text": "command.equals(QUIT)",
               "correct": false
+            },
+            {
+              "text": "command.equals(\"QUIT\")",
+              "correct": true
             }
           ],
           "explain": "`.equals()` compares the characters. `==` compares object references, so it may be false for matching text. A single `=` assigns, and `QUIT` without quotes is a variable name.",
@@ -773,16 +773,16 @@
           "hint": "Test `points >= 10` before every pass; `level` grows by 1 each pass.",
           "options": [
             {
-              "text": "3 E 8",
-              "correct": true
-            },
-            {
               "text": "2 E 14",
               "correct": false
             },
             {
               "text": "4 O -1",
               "correct": false
+            },
+            {
+              "text": "3 E 8",
+              "correct": true
             },
             {
               "text": "3 O 8",

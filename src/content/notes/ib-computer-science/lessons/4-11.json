@@ -62,12 +62,12 @@
       "hint": "What comes with every training example?",
       "options": [
         {
-          "text": "supervised learning",
-          "correct": true
-        },
-        {
           "text": "unsupervised learning",
           "correct": false
+        },
+        {
+          "text": "supervised learning",
+          "correct": true
         },
         {
           "text": "reinforcement learning",
@@ -87,16 +87,16 @@
       "hint": "Compare the two scores.",
       "options": [
         {
-          "text": "overfitting",
-          "correct": true
-        },
-        {
           "text": "underfitting",
           "correct": false
         },
         {
           "text": "too little computing power",
           "correct": false
+        },
+        {
+          "text": "overfitting",
+          "correct": true
         }
       ],
       "explain": "Fitting the training data far better than new data is overfitting. An underfitting model does badly on both. Revise it in {{lesson:4.7}}.",
@@ -187,10 +187,6 @@
           "hint": "Is the output a category or a number?",
           "options": [
             {
-              "text": "regression",
-              "correct": true
-            },
-            {
               "text": "classification",
               "correct": false
             },
@@ -201,6 +197,10 @@
             {
               "text": "clustering",
               "correct": false
+            },
+            {
+              "text": "regression",
+              "correct": true
             }
           ],
           "explain": "A number of days is a numeric prediction: regression. Classification would choose a category, such as short or long stay; pattern recognition finds a known shape; clustering groups unlabelled data.",
@@ -356,12 +356,12 @@
           "hint": "The bias is added to every weighted sum, whatever the inputs.",
           "options": [
             {
-              "text": "it needs a higher weighted input before it opens",
-              "correct": true
-            },
-            {
               "text": "it opens more often than before",
               "correct": false
+            },
+            {
+              "text": "it needs a higher weighted input before it opens",
+              "correct": true
             },
             {
               "text": "the rain input now matters less",
@@ -557,16 +557,16 @@
           "hint": "What do you get when you put a weighted sum into another weighted sum?",
           "options": [
             {
-              "text": "it can only model what a single layer could",
-              "correct": true
-            },
-            {
               "text": "it models more complex patterns than one hidden layer",
               "correct": false
             },
             {
               "text": "it can learn XOR because it has hidden layers",
               "correct": false
+            },
+            {
+              "text": "it can only model what a single layer could",
+              "correct": true
             },
             {
               "text": "it cannot be trained at all",
@@ -694,10 +694,6 @@
           "hint": "Compare what happened on data the network has seen with data it hasn't.",
           "options": [
             {
-              "text": "overfitting, so go back to the smaller network or add more training data",
-              "correct": true
-            },
-            {
               "text": "underfitting, so add even more hidden layers",
               "correct": false
             },
@@ -708,6 +704,10 @@
             {
               "text": "the network has improved, because training accuracy rose",
               "correct": false
+            },
+            {
+              "text": "overfitting, so go back to the smaller network or add more training data",
+              "correct": true
             }
           ],
           "explain": "Better on training data but worse on new data is overfitting. Underfitting would be poor on both, training for longer would make it worse, and training accuracy alone says nothing about new data.",
@@ -723,10 +723,6 @@
           "hint": "Which way must the weighted sum move to get a 1?",
           "options": [
             {
-              "text": "increase it a little, so the weighted sum rises",
-              "correct": true
-            },
-            {
               "text": "decrease it a little, so the weighted sum falls",
               "correct": false
             },
@@ -737,6 +733,10 @@
             {
               "text": "leave it unchanged, because only the bias is trained",
               "correct": false
+            },
+            {
+              "text": "increase it a little, so the weighted sum rises",
+              "correct": true
             }
           ],
           "explain": "The output was too low, so $z$ must rise. A positive input times a larger weight adds more to $z$. Decreasing it moves the wrong way, zeroing throws the input away, and weights are trained as well as the bias.",

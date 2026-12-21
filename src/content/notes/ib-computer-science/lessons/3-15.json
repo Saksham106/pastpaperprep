@@ -62,16 +62,16 @@
       "hint": "One kind of view recalculates its rows on every use; the other keeps them.",
       "options": [
         {
-          "text": "a materialized view",
-          "correct": true
-        },
-        {
           "text": "a virtual view",
           "correct": false
         },
         {
           "text": "a foreign key",
           "correct": false
+        },
+        {
+          "text": "a materialized view",
+          "correct": true
         },
         {
           "text": "a composite key",
@@ -91,10 +91,6 @@
       "hint": "What slows down reading a normalized design?",
       "options": [
         {
-          "text": "so queries need fewer joins and run faster",
-          "correct": true
-        },
-        {
           "text": "so the data takes less storage space",
           "correct": false
         },
@@ -105,6 +101,10 @@
         {
           "text": "so every table reaches third normal form",
           "correct": false
+        },
+        {
+          "text": "so queries need fewer joins and run faster",
+          "correct": true
         }
       ],
       "explain": "Denormalizing trades extra storage and harder updates for faster reads. Revise it in {{lesson:3.7}}.",
@@ -210,12 +210,12 @@
           "hint": "Which stage changes the data, rather than moving it?",
           "options": [
             {
-              "text": "the transform stage",
-              "correct": true
-            },
-            {
               "text": "the extract stage",
               "correct": false
+            },
+            {
+              "text": "the transform stage",
+              "correct": true
             },
             {
               "text": "the load stage",
@@ -239,10 +239,6 @@
           "hint": "Which task needs years of data from many systems?",
           "options": [
             {
-              "text": "finding each drink's average weekly sales over three years",
-              "correct": true
-            },
-            {
               "text": "recording a payment at the till",
               "correct": false
             },
@@ -253,6 +249,10 @@
             {
               "text": "updating a customer's delivery address",
               "correct": false
+            },
+            {
+              "text": "finding each drink's average weekly sales over three years",
+              "correct": true
             }
           ],
           "explain": "Long-term averages need every café's history, which the warehouse holds. The other three are day-to-day transactions on current data.",
@@ -345,16 +345,16 @@
           "hint": "Which property is about data from many points in time?",
           "options": [
             {
-              "text": "time-variant data",
-              "correct": true
-            },
-            {
               "text": "subject-oriented data",
               "correct": false
             },
             {
               "text": "integrated data",
               "correct": false
+            },
+            {
+              "text": "time-variant data",
+              "correct": true
             },
             {
               "text": "data optimized for query performance",
@@ -517,10 +517,6 @@
           "hint": "How many dimensions are restricted, and to how many values each?",
           "options": [
             {
-              "text": "dice",
-              "correct": true
-            },
-            {
               "text": "slice",
               "correct": false
             },
@@ -531,6 +527,10 @@
             {
               "text": "pivot",
               "correct": false
+            },
+            {
+              "text": "dice",
+              "correct": true
             }
           ],
           "explain": "Several values on more than one dimension is a dice. A slice fixes one dimension at one value, a roll-up summarises, and a pivot only rotates the view.",
@@ -611,12 +611,12 @@
           "hint": "Is the answer a category, a group or a number?",
           "options": [
             {
-              "text": "regression",
-              "correct": true
-            },
-            {
               "text": "classification",
               "correct": false
+            },
+            {
+              "text": "regression",
+              "correct": true
             },
             {
               "text": "clustering",
@@ -640,16 +640,16 @@
           "hint": "Are the groups known before the analysis starts?",
           "options": [
             {
-              "text": "clustering",
-              "correct": true
-            },
-            {
               "text": "classification",
               "correct": false
             },
             {
               "text": "regression",
               "correct": false
+            },
+            {
+              "text": "clustering",
+              "correct": true
             },
             {
               "text": "anomaly detection",
@@ -766,12 +766,12 @@
           "hint": "One transaction, or one event after another?",
           "options": [
             {
-              "text": "sequential pattern discovery",
-              "correct": true
-            },
-            {
               "text": "association rule discovery",
               "correct": false
+            },
+            {
+              "text": "sequential pattern discovery",
+              "correct": true
             },
             {
               "text": "clustering",
@@ -848,12 +848,12 @@
           "hint": "Which task looks for a pattern nobody has defined yet?",
           "options": [
             {
-              "text": "finding groups of customers that nobody had defined",
-              "correct": true
-            },
-            {
               "text": "showing last quarter's sales for each region",
               "correct": false
+            },
+            {
+              "text": "finding groups of customers that nobody had defined",
+              "correct": true
             },
             {
               "text": "comparing this March with last March",

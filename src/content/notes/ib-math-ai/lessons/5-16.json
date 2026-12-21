@@ -96,16 +96,16 @@
       "hint": "The general solution is $P = A\\mathrm{e}^{2t}$. Use the [[initial-condition|initial condition]] to find $A$.",
       "options": [
         {
-          "text": "$P = 30\\mathrm{e}^{2t}$",
-          "correct": true
-        },
-        {
           "text": "$P = \\mathrm{e}^{2t} + 30$",
           "correct": false
         },
         {
           "text": "$P = 30\\mathrm{e}^{-2t}$",
           "correct": false
+        },
+        {
+          "text": "$P = 30\\mathrm{e}^{2t}$",
+          "correct": true
         }
       ],
       "explain": "At $t = 0$, $P = A\\mathrm{e}^{0} = A$, so $A = 30$. The answer $\\mathrm{e}^{2t} + 30$ gives $31$ at $t = 0$. Revise it in {{lesson:5.14}}.",
@@ -197,12 +197,12 @@
           "hint": "Think about how many steps you take, and how far each one can drift from the curve.",
           "options": [
             {
-              "text": "Twice as many steps, and the estimate is usually closer to the true value",
-              "correct": true
-            },
-            {
               "text": "The same number of steps, and the estimate becomes exact",
               "correct": false
+            },
+            {
+              "text": "Twice as many steps, and the estimate is usually closer to the true value",
+              "correct": true
             },
             {
               "text": "Half as many steps, and the estimate is usually further from the true value",
@@ -302,16 +302,16 @@
           "hint": "The new $y$ is the old $y$ plus $h$ times the gradient at the old point.",
           "options": [
             {
-              "text": "A2 and B2, the row above",
-              "correct": true
-            },
-            {
               "text": "A3 and B3, its own row",
               "correct": false
             },
             {
               "text": "Only B2, the old value",
               "correct": false
+            },
+            {
+              "text": "A2 and B2, the row above",
+              "correct": true
             }
           ],
           "explain": "B3 is =B2+0.2*(A2-B2), so it uses only row 2: $y_{n+1} = y_{n} + 0.2(x_{n} - y_{n})$. A formula in B3 can't refer to B3 itself, and B2 alone leaves out the gradient.",
@@ -435,12 +435,12 @@
           "hint": "Two steps. Find $x_{1}$ and $y_{1}$ from $(3, 1)$, then use both of them for step 2.",
           "options": [
             {
-              "text": "$4.24$",
-              "correct": true
-            },
-            {
               "text": "$4.4992$",
               "correct": false
+            },
+            {
+              "text": "$4.24$",
+              "correct": true
             },
             {
               "text": "$2.4$",
@@ -471,16 +471,16 @@
           "hint": "Put $R = 0$ and look at what is left.",
           "options": [
             {
-              "text": "With no rabbits, the fox population would decrease",
-              "correct": true
-            },
-            {
               "text": "Each fox eats 0.6 rabbits per year",
               "correct": false
             },
             {
               "text": "Foxes increase fastest when there are few rabbits",
               "correct": false
+            },
+            {
+              "text": "With no rabbits, the fox population would decrease",
+              "correct": true
             }
           ],
           "explain": "With $R = 0$, $\\frac{\\mathrm{d}F}{\\mathrm{d}t} = -0.6F < 0$ for $F > 0$, so the foxes decline. Eating rabbits is the $0.02RF$ term, which helps the foxes grow.",

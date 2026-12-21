@@ -240,12 +240,12 @@
           "hint": "\"Dynamic\" tells you whether the reactions are still happening.",
           "options": [
             {
-              "text": "The forward and backward rates are equal.",
-              "correct": true
-            },
-            {
               "text": "The concentrations of reactants and products are equal.",
               "correct": false
+            },
+            {
+              "text": "The forward and backward rates are equal.",
+              "correct": true
             },
             {
               "text": "The forward and backward reactions have stopped.",
@@ -369,10 +369,6 @@
           "hint": "Products go on top. Each coefficient becomes a power.",
           "options": [
             {
-              "text": "$K = \\frac{[\\ce{CS2}][\\ce{H2}]^{4}}{[\\ce{CH4}][\\ce{H2S}]^{2}}$",
-              "correct": true
-            },
-            {
               "text": "$K = \\frac{[\\ce{CH4}][\\ce{H2S}]^{2}}{[\\ce{CS2}][\\ce{H2}]^{4}}$",
               "correct": false
             },
@@ -383,9 +379,13 @@
             {
               "text": "$K = \\frac{[\\ce{CS2}][\\ce{H2}]}{[\\ce{CH4}][\\ce{H2S}]}$",
               "correct": false
+            },
+            {
+              "text": "$K = \\frac{[\\ce{CS2}][\\ce{H2}]^{4}}{[\\ce{CH4}][\\ce{H2S}]^{2}}$",
+              "correct": true
             }
           ],
-          "explain": "Products $\\ce{CS2}$ and $\\ce{H2}$ go on top, with $\\ce{H2}$ to the power 4. Reactants go underneath, with $\\ce{H2S}$ to the power 2. The second option is upside down, the third uses coefficients as multipliers, and the last leaves out the powers."
+          "explain": "Products $\\ce{CS2}$ and $\\ce{H2}$ go on top, with $\\ce{H2}$ to the power 4. Reactants go underneath, with $\\ce{H2S}$ to the power 2. The fraction with $\\ce{CH4}$ on top is upside down, the one with $4$ and $2$ written in front uses coefficients as multipliers, and the one with no powers leaves them out."
         },
         {
           "type": "check",
@@ -536,6 +536,10 @@
           "hint": "$K$ has the products on top.",
           "options": [
             {
+              "text": "$4.7 \\times 10^{5}$",
+              "correct": true
+            },
+            {
               "text": "$3.5 \\times 10^{-6}$",
               "correct": false
             },
@@ -546,10 +550,6 @@
             {
               "text": "$1.0$",
               "correct": false
-            },
-            {
-              "text": "$4.7 \\times 10^{5}$",
-              "correct": true
             }
           ],
           "verify": {
@@ -565,10 +565,6 @@
           "hint": "Only temperature changed $K$. Did heating favour the products or the reactants?",
           "options": [
             {
-              "text": "The forward reaction is exothermic.",
-              "correct": true
-            },
-            {
               "text": "The forward reaction is endothermic.",
               "correct": false
             },
@@ -579,6 +575,10 @@
             {
               "text": "The pressure was lower in the mixture at 1500 K.",
               "correct": false
+            },
+            {
+              "text": "The forward reaction is exothermic.",
+              "correct": true
             }
           ],
           "explain": "$K$ fell as the temperature rose, so heating favours the reactants. That is the opposite of the worked example, so the forward reaction is exothermic. $K$ shows extent, not speed: both reactions are faster at $\\pu{1500 K}$. Pressure does not change $K$.",

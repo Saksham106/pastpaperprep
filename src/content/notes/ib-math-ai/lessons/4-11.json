@@ -181,10 +181,6 @@
           "hint": "$\\mathrm{H}_1$ is about population means, and it follows the direction of the claim.",
           "options": [
             {
-              "text": "Population mean for A is less than for B",
-              "correct": true
-            },
-            {
               "text": "Population mean for A is greater than for B",
               "correct": false
             },
@@ -195,6 +191,10 @@
             {
               "text": "Sample mean for A is less than for B",
               "correct": false
+            },
+            {
+              "text": "Population mean for A is less than for B",
+              "correct": true
             }
           ],
           "explain": "\"Less on average\" for the whole population is $\\mu_A < \\mu_B$. Hypotheses use population means, never sample means.",
@@ -264,12 +264,12 @@
               "correct": false
             },
             {
-              "text": "5% and 10% only",
-              "correct": false
-            },
-            {
               "text": "10% only",
               "correct": true
+            },
+            {
+              "text": "5% and 10% only",
+              "correct": false
             },
             {
               "text": "None of them",
@@ -507,10 +507,6 @@
           "hint": "Compare the p-value with $0.05$, then state the conclusion in context. Can a test ever prove a hypothesis?",
           "options": [
             {
-              "text": "Reject H₀: there is evidence at the 5% level that preferred class time depends on age group",
-              "correct": true
-            },
-            {
               "text": "Do not reject H₀: there is insufficient evidence at the 5% level that preferred class time depends on age group",
               "correct": false
             },
@@ -521,6 +517,10 @@
             {
               "text": "Reject H₀: there is evidence at the 5% level that preferred class time is independent of age group",
               "correct": false
+            },
+            {
+              "text": "Reject H₀: there is evidence at the 5% level that preferred class time depends on age group",
+              "correct": true
             }
           ],
           "explain": "$0.0439 < 0.05$, so reject $\\mathrm{H}_0$, which says the variables are independent: there is evidence that preferred class time depends on age group. A test gives evidence, never proof. Rejecting $\\mathrm{H}_0$ is evidence against independence, not for it. At the $1\\%$ level, $0.0439 > 0.01$ and you would not reject.",
@@ -632,10 +632,6 @@
           "hint": "Compare the p-value with the level, then say what $\\mathrm{H}_0$ claimed.",
           "options": [
             {
-              "text": "Reject H₀: there is evidence at the 5% level that the four bread types do not sell equally well",
-              "correct": true
-            },
-            {
               "text": "Do not reject H₀: the four bread types sell equally well",
               "correct": false
             },
@@ -646,6 +642,10 @@
             {
               "text": "Do not reject H₀: the p-value is less than 0.05",
               "correct": false
+            },
+            {
+              "text": "Reject H₀: there is evidence at the 5% level that the four bread types do not sell equally well",
+              "correct": true
             }
           ],
           "explain": "$0.0304 < 0.05$, so reject $\\mathrm{H}_0$: there is evidence that the types do not sell equally well. The test only says the counts don't fit equal sales; it doesn't pick out which type sells best. A p-value below the level means reject, not \"do not reject\".",
@@ -755,6 +755,10 @@
           "hint": "Recall the three conditions: distribution, pairing and variances.",
           "options": [
             {
+              "text": "Equal sample sizes",
+              "correct": true
+            },
+            {
               "text": "Normal distributions",
               "correct": false
             },
@@ -765,10 +769,6 @@
             {
               "text": "Equal population variances",
               "correct": false
-            },
-            {
-              "text": "Equal sample sizes",
-              "correct": true
             }
           ],
           "explain": "The samples can differ in size, as in the reaction-time example. Normality, unpaired samples and equal variances are all needed.",

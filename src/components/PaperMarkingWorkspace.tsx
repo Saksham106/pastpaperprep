@@ -146,7 +146,7 @@ function PaperMarkingSession({ paper, onClose, practice, notesLinks }: { paper: 
         <h4 className={styles.label}>Topics to review</h4>
         <ol className={styles.topics} aria-label="Topics to review">{(showAll ? report.priorities : report.priorities.slice(0, 3)).map(topic => <TopicEvidence key={topic.topic} topic={topic} />)}</ol>
         {report.priorities.length > 3 && <button type="button" className={styles.quiet} onClick={() => setShowAll(!showAll)}>{showAll ? 'Show top 3 only' : `Show all ${report.priorities.length} topics`}</button>}
-        {top && practice && <a className={styles.primary} href={topicPracticeHref(top.topic, paper.bankSlug)} onClick={() => trackProductEvent('past_paper_practice_click', { bank: paper.bankSlug })}>Practise {top.topic}<ArrowRight aria-hidden="true" weight="bold" /></a>}
+        {top && practice && <a className={styles.primary} href={paper.topicHrefs?.[top.topic] ?? topicPracticeHref(top.topic, paper.bankSlug)} onClick={() => trackProductEvent('past_paper_practice_click', { bank: paper.bankSlug })}>Practise {top.topic}<ArrowRight aria-hidden="true" weight="bold" /></a>}
         {lesson && <a className={styles.quiet} href={lesson.href}>Revise {lesson.topic} first</a>}
       </> : <p>No revision priorities from the marked questions.</p>}
       {report.successfulTopics.length > 0 && <details className={styles.details}><summary>Topics with full marks</summary><ul>{report.successfulTopics.map(topic => <li key={topic.topic}>{topic.topic}: {topic.fullMarkEvidence.map(q => `Q${q.number}`).join(', ')}</li>)}</ul></details>}

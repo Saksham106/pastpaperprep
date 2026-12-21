@@ -8,6 +8,7 @@ import type { ViewLevel } from "@/lib/course-notes/types";
 import { useNotesLevel } from "./LevelSwitch";
 import { useCourse, useNotesContext } from "./notes-context";
 import { trackPracticeClick, trackReport, trackUnderstood } from "./track";
+import { useNotesOptions } from "./useNotesOptions";
 import { useNotesProgress } from "./useNotesProgress";
 import styles from "./course-notes.module.css";
 
@@ -40,12 +41,12 @@ export function PractiseBand({ practice, bankPrefix }: { practice: PracticeInfo;
           <p>No past-paper questions on {topic} yet.</p>
         ) : bankLevel !== level ? (
           practice.extensionOnly ? (
-            <p>{practice.items}{` is ${course.levels.labels.extensionOnly}. `}<b>{plural(shown)}</b>{practice.name ? <> on {practice.name}</> : null}{` in the ${bankPrefix} `}{course.levels.labels[bankLevel]} bank, each with a mark scheme and a worked explanation.</p>
+            <p>{practice.items}{` is ${course.levels.labels.extensionOnly}. `}<b>{plural(shown)}</b>{practice.name ? <> on {practice.name}</> : null}{` in the ${bankPrefix} `}{course.levels.labels[bankLevel]} bank, each with a mark scheme{practice.explained?.[bankLevel] ? " and a worked explanation" : ""}.</p>
           ) : (
             <p>{`No ${course.levels.labels[level]} questions on ${topic} yet; `}<b>{shown}</b>{` ${course.bankPhrase.replace("{level}", course.levels.labels[bankLevel])}.`}</p>
           )
         ) : (
-          <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]} bank, each with a mark scheme and a worked explanation.</p>
+          <p><b>{plural(shown)}</b> on {topic}{` in the ${bankPrefix} `}{course.levels.labels[level]} bank, each with a mark scheme{practice.explained?.[bankLevel] ? " and a worked explanation" : ""}.</p>
         )}
         {planOnly ? (
           <p className={styles.practiseMore}>
@@ -106,10 +107,14 @@ function ReportProblem() {
 export function LessonFooter({ item, lessons }: { item: string; lessons: Neighbour[] }) {
   const [level] = useNotesLevel();
   const ctx = useNotesContext();
-  const { levels } = useCourse();
+  const { levels, slug } = useCourse();
   const { understood, mark, unmark } = useNotesProgress();
+  const [chosen] = useNotesOptions(slug);
   const done = understood.has(item);
-  const { prev, next } = prevNext(lessons, item, levels.base, level === "extension");
+  // With options chosen (course home), skip option units the student doesn't study; the current unit stays.
+  const own = lessons.find((lesson) => lesson.item === item)?.topic;
+  const shown = (lesson: Neighbour) => !lesson.option || !chosen.size || lesson.topic === own || chosen.has(lesson.topic!);
+  const { prev, next } = prevNext(lessons, item, levels.base, level === "extension", shown);
   return (
     <footer className={styles.lFoot}>
       <button type="button" className={`${styles.btn} ${styles.got}`} aria-pressed={done} onClick={() => {

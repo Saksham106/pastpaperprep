@@ -57,16 +57,16 @@
       "hint": "Think about whether the answer runs across the table or down it.",
       "options": [
         {
-          "text": "everything stored for one member",
-          "correct": true
-        },
-        {
           "text": "every member's Town",
           "correct": false
         },
         {
           "text": "the heading MemberID over one column",
           "correct": false
+        },
+        {
+          "text": "everything stored for one member",
+          "correct": true
         },
         {
           "text": "all the rows in the table",
@@ -86,10 +86,6 @@
       "hint": "Work out each comparison as TRUE or FALSE first, then join the two results.",
       "options": [
         {
-          "text": "Score < 40 OR Level >= 3",
-          "correct": true
-        },
-        {
           "text": "Score > 40 AND Level > 3",
           "correct": false
         },
@@ -100,9 +96,13 @@
         {
           "text": "Score <> 42 OR Level <> 3",
           "correct": false
+        },
+        {
+          "text": "Score < 40 OR Level >= 3",
+          "correct": true
         }
       ],
-      "explain": "Score < 40 is FALSE but Level >= 3 is TRUE, and OR needs only one TRUE side. Level > 3 is FALSE because 3 is not more than 3, so that AND fails. Both sides of the last option are FALSE, since <> means not equal to. Revise it in {{lesson:8.1.4}}.",
+      "explain": "Score < 40 is FALSE but Level >= 3 is TRUE, and OR needs only one TRUE side. Level > 3 is FALSE because 3 is not more than 3, so that AND fails. Both sides of `Score <> 42 OR Level <> 3` are FALSE, since <> means not equal to. Revise it in {{lesson:8.1.4}}.",
       "verify": {
         "kind": "choice",
         "truth": "Score < 40 OR Level >= 3"
@@ -182,10 +182,6 @@
           "hint": "Find the records that meet the condition first, then sort them on the ORDER BY field.",
           "options": [
             {
-              "text": "T01 6, T06 7, T03 8",
-              "correct": true
-            },
-            {
               "text": "T01 6, T06 7, T03 8, T05 9",
               "correct": false
             },
@@ -196,6 +192,10 @@
             {
               "text": "T03 8, T06 7, T01 6",
               "correct": false
+            },
+            {
+              "text": "T01 6, T06 7, T03 8",
+              "correct": true
             }
           ],
           "explain": "Climbs below 480 are T01 (45), T03 (310) and T06 (190). ORDER BY with no ASC or DESC is ascending, so 6, 7, 8. T05 climbs exactly 480, which is not less than 480, so adding it reads `<` as `<=`. T01, T03, T06 is the table's order, unsorted, and 8, 7, 6 sorts descending.",
@@ -212,16 +212,16 @@
           "hint": "Run each statement on the table in your head, checking both the records it keeps and their order.",
           "options": [
             {
-              "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY ClimbM DESC;",
-              "correct": true
-            },
-            {
               "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY ClimbM ASC;",
               "correct": false
             },
             {
               "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY LengthKm DESC;",
               "correct": false
+            },
+            {
+              "text": "SELECT TrailName FROM TRAILS WHERE ClimbM > 600 ORDER BY ClimbM DESC;",
+              "correct": true
             },
             {
               "text": "SELECT TrailName FROM TRAILS WHERE LengthKm > 10 ORDER BY ClimbM DESC;",
@@ -273,10 +273,6 @@
           "hint": "Test each trail against both conditions, then sort the ones left on the ORDER BY field.",
           "options": [
             {
-              "text": "Beacon Top 12, Heron Marsh 6, Mossy Falls 7, Old Quarry 8",
-              "correct": true
-            },
-            {
               "text": "Heron Marsh 6, Mossy Falls 7, Old Quarry 8, Beacon Top 12",
               "correct": false
             },
@@ -287,6 +283,10 @@
             {
               "text": "Old Quarry 8, Mossy Falls 7, Heron Marsh 6, Beacon Top 12",
               "correct": false
+            },
+            {
+              "text": "Beacon Top 12, Heron Marsh 6, Mossy Falls 7, Old Quarry 8",
+              "correct": true
             }
           ],
           "explain": "The circular trails of 12 km or less are T01 (6), T03 (8), T06 (7) and T08 (12). ORDER BY TrailName sorts on the names, A to Z, so Beacon Top comes first. Beacon Top last sorts on LengthKm, the number shown, instead of the name. Leaving Beacon Top out reads <= as <, and Old Quarry first sorts Z to A.",
@@ -352,16 +352,16 @@
           "hint": "Test every record against both conditions, then sort the ones that pass.",
           "options": [
             {
-              "text": "Pine Ridge 14, Crag Steps 11",
-              "correct": true
-            },
-            {
               "text": "Crag Steps 11, Pine Ridge 14",
               "correct": false
             },
             {
               "text": "Pine Ridge 14, Crag Steps 11, Mossy Falls 7",
               "correct": false
+            },
+            {
+              "text": "Pine Ridge 14, Crag Steps 11",
+              "correct": true
             },
             {
               "text": "Saltwind Cliffs 16, Pine Ridge 14, Beacon Top 12, Crag Steps 11, Mossy Falls 7",
@@ -392,16 +392,16 @@
           "hint": "Mark each record that passes either test, then sort them on the ORDER BY field.",
           "options": [
             {
-              "text": "Castle Siege, Comet Cards, Iron Harbour",
-              "correct": true
-            },
-            {
               "text": "Castle Siege",
               "correct": false
             },
             {
               "text": "Castle Siege, Comet Cards, Dice Bandits, Iron Harbour",
               "correct": false
+            },
+            {
+              "text": "Castle Siege, Comet Cards, Iron Harbour",
+              "correct": true
             },
             {
               "text": "Iron Harbour, Comet Cards, Castle Siege",
@@ -422,10 +422,6 @@
           "hint": "Read the question one condition at a time and test one game that should not be listed.",
           "options": [
             {
-              "text": "Join the two conditions with AND instead",
-              "correct": true
-            },
-            {
               "text": "Change >= to > in the WHERE clause",
               "correct": false
             },
@@ -436,6 +432,10 @@
             {
               "text": "Add Players to the fields after SELECT",
               "correct": false
+            },
+            {
+              "text": "Join the two conditions with AND instead",
+              "correct": true
             }
           ],
           "explain": "Each game must be cooperative and take 4 or more players, so the conditions need AND; with OR, Iron Harbour is listed though it isn't cooperative. A game for 4 counts as 4 or more, so >= is right, and DESC gives most players first. ORDER BY can sort on a field that isn't shown, so Players needn't be added.",
@@ -457,10 +457,6 @@
           "hint": "Find the records that pass both tests, then sort on Players but show only the SELECT fields.",
           "options": [
             {
-              "text": "Castle Siege 15, Word Rush 35",
-              "correct": true
-            },
-            {
               "text": "Word Rush 35, Castle Siege 15",
               "correct": false
             },
@@ -471,6 +467,10 @@
             {
               "text": "Castle Siege 6, Word Rush 4",
               "correct": false
+            },
+            {
+              "text": "Castle Siege 15, Word Rush 35",
+              "correct": true
             }
           ],
           "explain": "The cooperative games for 4 or more players are Word Rush (4) and Castle Siege (6). DESC on Players puts Castle Siege first, and the rows show Title and Minutes. Word Rush first is ascending order. Castle Siege alone reads >= as >. Showing 6 and 4 prints the sort field instead of Minutes.",
@@ -598,16 +598,16 @@
           "hint": "For each option, ask which records it keeps and whether it outputs a total or a count.",
           "options": [
             {
-              "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" AND Organic = TRUE;",
-              "correct": true
-            },
-            {
               "text": "SELECT COUNT(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" AND Organic = TRUE;",
               "correct": false
             },
             {
               "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" OR Organic = TRUE;",
               "correct": false
+            },
+            {
+              "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = \"Beans\" AND Organic = TRUE;",
+              "correct": true
             },
             {
               "text": "SELECT SUM(AreaM2) FROM PLOTS WHERE Crop = Beans AND Organic = TRUE;",

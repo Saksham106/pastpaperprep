@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "5.5",
+  "slug": "obesity-and-prevalence",
+  "title": "Health problems: obesity and prevalence",
+  "level": "SL",
+  "topic": 5,
+  "summary": "Adult [[obesity|obesity]] worldwide has more than doubled since 1990. How obesity is measured with [[bmi|BMI (body mass index)]], why its [[prevalence|prevalence]] rises and differs between populations, and how to read prevalence figures with care.",
+  "goals": [
+    {
+      "text": "Define obesity and BMI, work out a BMI and explain what BMI leaves out.",
+      "bullets": [
+        "5.5.1"
+      ]
+    },
+    {
+      "text": "Explain how an [[obesogenic-environment|obesogenic environment]] and genes account for the rise in obesity, with Prentice and Jebb (1995).",
+      "bullets": [
+        "5.5.2"
+      ]
+    },
+    {
+      "text": "Explain differences between populations (SES, way of life, culture, genes), with Ravussin et al. (1994), and the limits of prevalence data.",
+      "bullets": [
+        "5.5.3"
+      ]
+    },
+    {
+      "text": "Use this in Paper 1 Sections B and C and Paper 2 Section B, linking each point to a concept.",
+      "bullets": [
+        "5.5.1",
+        "5.5.2",
+        "5.5.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.6",
+    "4.1",
+    "5.3",
+    "5.4"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "obesity prevalence",
+    "body mass index",
+    "causes of rising obesity",
+    "obesogenic environment",
+    "prevalence rates of health problems",
+    "obesity and socio-economic status"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-fruit-portions",
+      "prompt": "A researcher studying healthy eating in teenagers decides to count the portions of fruit and vegetables each one records in a food diary. Which term describes turning healthy eating into this countable measure?",
+      "hint": "Ask what the researcher did to a vague idea.",
+      "options": [
+        {
+          "text": "standardization",
+          "correct": false
+        },
+        {
+          "text": "operationalization",
+          "correct": true
+        },
+        {
+          "text": "randomization",
+          "correct": false
+        },
+        {
+          "text": "triangulation",
+          "correct": false
+        }
+      ],
+      "explain": "The key turns a vague variable into something countable; standardization keeps procedures the same, randomization allocates by chance and triangulation combines methods. Revise it in {{lesson:4.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "operationalization"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-blood-pressure",
+      "prompt": "A health survey on one day finds that 1,800 of 12,000 adults have high blood pressure. What is the point prevalence? Give a whole-number percentage.",
+      "hint": "Divide the cases by everyone surveyed.",
+      "answer": {
+        "value": 15,
+        "tolerance": 0
+      },
+      "explain": "1,800 ÷ 12,000 × 100 = 15%. Revise it in {{lesson:5.3}}.",
+      "verify": {
+        "kind": "numeric",
+        "truth": "1800/12000*100",
+        "dp": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "measuring",
+      "heading": "Obesity: how it is measured and defined",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weightlifter and someone who rarely exercises can weigh the same at the same height. Measuring obesity means choosing what to count."
+        },
+        {
+          "type": "text",
+          "text": "This course uses obesity; your school may study another health problem."
+        },
+        {
+          "type": "definition",
+          "term": "obesity",
+          "statement": "A health problem in which excess body fat harms health or raises the risk of disease. For screening and surveys, adults are usually counted as having obesity at a BMI of 30 or more; children are judged against BMI-for-age charts, and some Asian guidelines use lower cut-offs.",
+          "plain": "Carrying enough extra body fat to put health at risk."
+        },
+        {
+          "type": "text",
+          "text": "Obesity is linked to type 2 diabetes, heart disease, some cancers and joint problems, and to weight stigma. It describes a health risk, not a character, so use person-first wording: \"people living with obesity\"."
+        },
+        {
+          "type": "definition",
+          "term": "BMI (body mass index)",
+          "statement": "Weight in kilograms divided by the square of height in metres. It measures weight relative to height, not body fat itself, so it cannot tell fat from muscle or show where fat is stored.",
+          "plain": "A number that compares your weight with your height."
+        },
+        {
+          "type": "text",
+          "text": "WHO adult bands: $\\begin{array}{l|l} \\text{BMI (adults)} & \\text{WHO category} \\\\ \\hline \\text{below 18.5} & \\text{underweight} \\\\ \\text{18.5 to under 25} & \\text{normal range} \\\\ \\text{25 to under 30} & \\text{overweight} \\\\ \\text{30 or more} & \\text{obesity} \\end{array}$"
+        },
+        {
+          "type": "example",
+          "id": "ex-bmi-calc",
+          "question": "Imagine a woman is 1.62 m tall and weighs 81 kg. Work out her BMI to 1 decimal place and give its WHO category.",
+          "steps": [
+            "Square the height: 1.62 × 1.62 = 2.6244.",
+            "Divide the weight by it: 81 ÷ 2.6244 = 30.86…, so 30.9."
+          ],
+          "answer": "Her BMI is 30.9, in the WHO obesity band. On its own this is a screening result, not proof of excess fat.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "81/1.62^2 = 30.9; obesity band",
+            "requires": [
+              "30.9",
+              "obesity"
+            ],
+            "forbids": [
+              "overweight band",
+              "50.0"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bmi-man",
+          "prompt": "A man is 1.80 m tall and weighs 96 kg. Work out his BMI. Give your answer to 1 decimal place.",
+          "hint": "Use the definition: check what happens to the height before you divide.",
+          "answer": {
+            "value": 29.6,
+            "tolerance": 0
+          },
+          "explain": "96 ÷ (1.80 × 1.80) = 96 ÷ 3.24 = 29.6, overweight. Not squaring gives 96 ÷ 1.80 = 53.3; doubling the height gives 96 ÷ 3.60 = 26.7.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "96/1.80**2",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "BMI needs only scales and a tape measure, so surveys use it. Its limits: 1. Muscle adds weight, so a muscular person can have a high BMI with little fat. 2. Waist fat carries more risk than hip fat, so waist size or a waist-to-height ratio (over 0.5 signals raised risk) adds information; a Lancet commission (Rubino et al., 2025) proposed confirming excess fat this way before diagnosing obesity in one person, except at very high BMIs. 3. A WHO expert consultation (2004) found that many Asian populations already face substantial risk of type 2 diabetes and heart disease below a BMI of 25, and proposed extra action points at 23 and 27.5. 4. Children's BMI changes with growth, so it is read against BMI-for-age charts for their sex."
+        },
+        {
+          "type": "text",
+          "text": "So \"obesity\" in any study is an [[operationalization|operationalization]]: a chosen measure plus a chosen cut-off."
+        },
+        {
+          "type": "check",
+          "id": "check-rugby-scan",
+          "prompt": "Imagine a rugby player is 1.85 m tall and weighs 105 kg, a BMI of about 30.7. A body-fat scan shows low body fat for his age. Which conclusion is best?",
+          "hint": "Think about what the scale weighed, not just how heavy he is.",
+          "options": [
+            {
+              "text": "he has obesity, as any BMI over 30 means excess body fat",
+              "correct": false
+            },
+            {
+              "text": "the scan must be wrong, as BMI is the standard definition",
+              "correct": false
+            },
+            {
+              "text": "his BMI overstates his body fat, as muscle adds weight too",
+              "correct": true
+            },
+            {
+              "text": "he is only overweight, as athletes use a higher BMI cut-off",
+              "correct": false
+            }
+          ],
+          "explain": "BMI counts all weight, so muscle pushes it past 30 while the scan, which measures fat, shows little. No BMI band exists for athletes.",
+          "verify": {
+            "kind": "choice",
+            "truth": "his BMI overstates his body fat, as muscle adds weight too"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-asian-cutoff",
+          "prompt": "Imagine a health ministry in an Asian country tells adults their health is at high risk from a BMI of 27.5 rather than 30. Which reason fits the research behind this choice?",
+          "hint": "Think about what BMI is standing in for, and whether that link is the same everywhere.",
+          "options": [
+            {
+              "text": "Asian adults are shorter on average, so BMI overstates their weight",
+              "correct": false
+            },
+            {
+              "text": "a lower cut-off makes the country's obesity rate look lower",
+              "correct": false
+            },
+            {
+              "text": "BMI is worked out with a different formula for Asian adults",
+              "correct": false
+            },
+            {
+              "text": "many Asian adults reach risky levels of body fat at lower BMI values",
+              "correct": true
+            }
+          ],
+          "explain": "Many Asian populations carry more fat and diabetes risk at a given BMI. A lower cut-off raises the rate, and the formula is the same everywhere.",
+          "verify": {
+            "kind": "choice",
+            "truth": "many Asian adults reach risky levels of body fat at lower BMI values"
+          }
+        }
+      ]
+    },
+    {
+      "id": "over-time",
+      "heading": "Why prevalence changes over time",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ask your grandparents how they got to school and what they snacked on: the difference is much of the rise."
+        },
+        {
+          "type": "text",
+          "text": "The WHO (2024) reports that adult obesity worldwide more than doubled between 1990 and 2022, when about 1 in 8 people were living with obesity. A population's gene pool barely changes in a few decades, so the change lies mainly in how people live."
+        },
+        {
+          "type": "definition",
+          "term": "obesogenic environment",
+          "statement": "Surroundings that make eating more energy than the body uses, and moving little, the easy default: cheap energy-dense food, large portions, car travel and seated work and leisure. It is used to explain why prevalence can change faster than genes can, and why it differs between places.",
+          "plain": "A world built in a way that makes gaining weight easy."
+        },
+        {
+          "type": "text",
+          "text": "1. Energy in. Energy-dense and ultra-processed foods have become cheaper, easier to get and more heavily marketed, and portions have grown. 2. Energy out. Cars, desk jobs and screen-based leisure have cut everyday movement. 3. Psychological factors. Stress can change eating ({{lesson:5.7}}), and eating habits are learned from family, peers and media ({{lesson:5.6}}). A small daily surplus, repeated for years by millions, moves a whole population's weight."
+        },
+        {
+          "type": "text",
+          "text": "Study: Prentice and Jebb (1995). Aim. To find out whether Britain's rise in obesity in the 1980s was better explained by eating more or by moving less."
+        },
+        {
+          "type": "text",
+          "text": "Method. A correlational analysis of national data over decades: obesity prevalence was compared with average energy intake from a household food survey and with two markers of inactivity, television viewing and cars per household."
+        },
+        {
+          "type": "text",
+          "text": "Findings. Recorded energy intake had fallen while obesity rose, and the rise followed television viewing and car ownership closely. Conclusion. Less activity (\"sloth\") may explain the rise at least as well as eating more (\"gluttony\")."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength (change): national data across decades track the population-level change that needs explaining. Limitation (measurement): the food survey did not fully record food and drink consumed outside the home, so the fall in intake may be partly an artefact. Swinburn, Sacks and Ravussin (2009) argued that the growing US food supply alone could explain the US rise: the evidence is mixed."
+        },
+        {
+          "type": "text",
+          "text": "Hall et al. (2019) gave 20 adults on a research ward two weeks of ultra-processed and two of unprocessed meals, in random order, matched for calories, sugar, fat and fibre on offer. Eating as much as they liked, they ate about 500 kilocalories a day more on the ultra-processed diet and gained weight; on the unprocessed diet they lost weight."
+        },
+        {
+          "type": "text",
+          "text": "Genes answer a different question. Stunkard et al. (1990) found in Swedish twins that identical twins raised apart had BMIs almost as similar as those raised together: this [[twin-study|twin study]] suggests BMI has high [[heritability|heritability]]. This fits the rise: heritability describes the spread of BMI within a population at one time, not where the whole distribution sits. A shared change lifts everyone while genes help explain who gains most, a gene-environment interaction."
+        },
+        {
+          "type": "check",
+          "id": "check-heritability-rise",
+          "prompt": "Imagine twin studies in one country estimate the heritability of BMI at about 0.7, yet the share of adults with obesity there doubled in 30 years. Which statement fits both findings?",
+          "hint": "Recall what the 0.7 figure is a proportion of.",
+          "options": [
+            {
+              "text": "the two fit, as 0.7 describes differences between people, not the mean level",
+              "correct": true
+            },
+            {
+              "text": "the twin estimate must be wrong, as a mostly genetic trait cannot double",
+              "correct": false
+            },
+            {
+              "text": "the rise is mostly genetic, as about 70% of each person's BMI is inherited",
+              "correct": false
+            },
+            {
+              "text": "the population's genes must have changed enough in 30 years to explain it",
+              "correct": false
+            }
+          ],
+          "explain": "0.7 describes variation between people at one time; a shared change in food and activity can raise everyone's weight without altering it. It is not a share of each person's BMI, and a gene pool cannot change that fast.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the two fit, as 0.7 describes differences between people, not the mean level"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-section-b-valley",
+          "question": "Paper 1 Section B style (health and well-being). Imagine that in a valley town, adults with a measured BMI of 30 or more rose from 10% to 22% between 2000 and 2024. The textile mill closed and jobs moved to call centres with long seated shifts, a motorway put the city 20 minutes away by car, and a discount supermarket opened selling cheap ready meals and family-size snacks. Most families have lived there for generations. Explain factors that may account for this change in prevalence. [6]",
+          "steps": [
+            "Attach one factor to each detail (timescale, families, jobs, motorway, supermarket) and link it to the rise: the top band's well-developed application. Leave evaluation out."
+          ],
+          "answer": "The rise happened in 24 years among families who have lived there for generations, so the gene pool has hardly changed and genes cannot explain the rise. The town has become an obesogenic environment. Energy out: mill work kept people moving, while call-centre work means sitting through long shifts, and the motorway makes driving the easy choice. Prentice and Jebb (1995) found that Britain's rise in obesity followed car ownership and television viewing. Energy in: the supermarket makes cheap ready meals and family-size snacks the default, and Hall et al. (2019) found that adults offered ultra-processed food ate about 500 kilocalories a day more and gained weight. Genes may still decide who is affected: residents with higher genetic susceptibility are likely to gain most.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "gene pool unchanged in 24 years for long-settled families; obesogenic environment; energy out (call-centre shifts, motorway, Prentice and Jebb); energy in (supermarket ready meals, Hall 2019); genes decide who is most affected",
+            "requires": [
+              "generations",
+              "gene pool",
+              "obesogenic environment",
+              "call-centre",
+              "motorway",
+              "Prentice and Jebb",
+              "ready meals",
+              "Hall",
+              "susceptibility"
+            ],
+            "forbids": [
+              "proves",
+              "lazy",
+              "willpower"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-delivery",
+          "prompt": "Section B: imagine a scenario says families in one suburb who ordered takeaway monthly ten years ago now order it four nights a week through apps, often after late shifts, and child obesity has risen. Which sentence earns most credit for application?",
+          "hint": "Section B rewards linking knowledge to the details of the situation given.",
+          "options": [
+            {
+              "text": "Takeaway four nights a week after late shifts means energy-dense meals most evenings, raising weight.",
+              "correct": true
+            },
+            {
+              "text": "An obesogenic environment makes energy-dense food easy to get, and this explains why obesity rises.",
+              "correct": false
+            },
+            {
+              "text": "Prentice and Jebb's data were correlational, so food may not be what caused the rise here.",
+              "correct": false
+            },
+            {
+              "text": "Child obesity rose in the suburb because its families carry genes that lead to weight gain.",
+              "correct": false
+            }
+          ],
+          "explain": "Only the first ties the suburb's details to weight. The second ignores the scenario, the third is evaluation, which Section B does not reward, and the fourth ignores the ten-year timescale.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Takeaway four nights a week after late shifts means energy-dense meals most evenings, raising weight."
+          }
+        }
+      ]
+    },
+    {
+      "id": "between-populations",
+      "heading": "Differences between populations, and the limits of the data",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Recorded adult obesity can be several times higher in one country than another. Part of each gap is real; part comes from how the figures were made."
+        },
+        {
+          "type": "text",
+          "text": "1. Income and class. Sobal and Stunkard (1989) reviewed studies of [[socio-economic-status|socio-economic status (SES)]]: in high-income societies obesity was more common among lower-SES women (links for men and children were mixed); in poorer societies, among the better-off. Monteiro et al. (2004) found that as poorer countries grow richer, obesity spreads to their poorer groups. Where food is scarce, only the better-off can eat a surplus; where energy-dense food is cheap, it is the low-cost option."
+        },
+        {
+          "type": "text",
+          "text": "2. Way of life. The move from farm work and traditional diets to city jobs and processed food (the nutrition transition) is linked to rising obesity. 3. Culture. Norms about body size, food and activity differ; in some communities a larger body signals health or wealth. 4. Genes and environment, as the study below shows."
+        },
+        {
+          "type": "text",
+          "text": "Study: Ravussin et al. (1994). Aim. To find out whether a traditional way of life protects against obesity in a population with high genetic risk."
+        },
+        {
+          "type": "text",
+          "text": "Method. A cross-sectional comparison of Pima Indians in a remote mountain area of Mexico with Pima Indians in Arizona, USA, who share their ancestry. Researchers measured BMI, tested for type 2 diabetes and assessed diet and activity."
+        },
+        {
+          "type": "text",
+          "text": "Findings. The Mexican Pima had much lower BMIs, had far less type 2 diabetes, did more physical work and ate a traditional diet lower in fat. Conclusion. With ancestry shared, the large gap points to way of life: genes create a susceptibility that a modern environment can turn into obesity."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength (perspective): it shows biological and sociocultural factors interacting. Limitation (causality): the groups were not randomly allocated and differed in diet, activity, income, health care and more, so it cannot show which part of the way of life mattered."
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL, the culture extension looks further at how body ideals, food norms and globalization shape health problems such as obesity.",
+          "lesson": "9.1"
+        },
+        {
+          "type": "check",
+          "id": "check-ses-1985",
+          "prompt": "Imagine a low-income country in 1985 where most people farm and food is often scarce. Which group would research on socio-economic status predict had the highest obesity prevalence?",
+          "hint": "Use the pattern found for countries at that stage of development.",
+          "options": [
+            {
+              "text": "the poorest farming families",
+              "correct": false
+            },
+            {
+              "text": "wealthy adults in the cities",
+              "correct": true
+            },
+            {
+              "text": "low-income workers in the cities",
+              "correct": false
+            }
+          ],
+          "explain": "In poorer societies, obesity was more common among the better-off, who could afford more food than they used. A low-income group is the high-income-country pattern in the wrong setting.",
+          "verify": {
+            "kind": "choice",
+            "truth": "wealthy adults in the cities"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Limits of prevalence data. 1. Cut-offs. When US federal guidelines lowered the overweight cut-off to a BMI of 25 in 1998 (it had been about 27 to 28), millions of Americans were reclassified as overweight without gaining weight. Rates using Asian cut-offs or different child charts cannot be compared directly."
+        },
+        {
+          "type": "text",
+          "text": "2. Self-report. Connor Gorber et al. (2007) reviewed studies comparing self-reported with measured height and weight: people tended to report less weight and more height, so self-report surveys usually underestimate obesity. 3. Sampling. Phone and online surveys miss people without phones, internet or time. 4. Averages. A national rate can hide large differences by age, sex, region and income."
+        },
+        {
+          "type": "text",
+          "text": "Imagine two national surveys from the same year. $\\begin{array}{l|l|c|c} \\text{Country} & \\text{How weight was obtained} & \\text{Adults} & \\text{Obesity (\\%)} \\\\ \\hline \\text{P} & \\text{weighed by nurses at home} & 2000 & 24 \\\\ \\text{Q} & \\text{self-reported by phone} & 2000 & 17 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-two-surveys",
+          "prompt": "Use the table. Which conclusion does it support best?",
+          "hint": "Look at how each figure was collected before you compare the numbers.",
+          "options": [
+            {
+              "text": "obesity is probably more common in P, as both samples had 2,000 adults",
+              "correct": false
+            },
+            {
+              "text": "part of the gap probably comes from the methods, as self-reports run low",
+              "correct": true
+            },
+            {
+              "text": "Q's rate is probably too high, as people tend to over-report weight",
+              "correct": false
+            },
+            {
+              "text": "P has 7% more people with obesity than Q, as 24 minus 17 is 7",
+              "correct": false
+            }
+          ],
+          "explain": "Q's figure is self-reported, and self-reports usually understate weight, so Q's true rate is probably above 17%. Equal samples do not make methods equal; 24 − 17 is 7 percentage points, about 41% more in relative terms (7 ÷ 17).",
+          "verify": {
+            "kind": "choice",
+            "truth": "part of the gap probably comes from the methods, as self-reports run low"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-section-b-highlands",
+          "question": "Paper 1 Section B style (health and well-being). Imagine a survey in a low-income country weighs and measures adults. In highland villages, where families grow their own food and walk to their fields, 8% have obesity; in the capital, where most adults work in offices, ride minibuses and snack from street kiosks, 26% do. Most capital families moved from the highlands a generation ago, and in the capital a larger body is often read as a sign of success. Explain factors that may account for this difference in prevalence. [6]",
+          "steps": [
+            "Link a factor to each detail: measurement, shared origins, work and travel, food, income, body norms; top-band application, no evaluation."
+          ],
+          "answer": "Both groups were measured, so the gap is unlikely to be a self-report artefact. Capital families came from the highlands a generation ago, so shared ancestry makes genes an unlikely main cause. Way of life explains more: office work and minibus rides use far less energy than farming and walking to fields, and kiosk snacks replace home-grown food. Ravussin et al. (1994) found Pima Indians living traditionally in Mexico had much lower BMIs than Pima in Arizona who share their ancestry. Income: in poorer countries obesity is often commoner among people who can buy more food, and capital adults earn cash wages. Culture adds a norm: where a larger body signals success, gaining weight carries little social cost.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "both measured so not self-report artefact; shared ancestry (moved a generation ago) so genes cannot explain the gap; way of life: offices and minibuses vs farming and walking, kiosk snacks vs home-grown food, Ravussin Pima; income: cash wages buy surplus food in poorer countries; culture: larger body as sign of success",
+            "requires": [
+              "measured",
+              "ancestry",
+              "office",
+              "minibus",
+              "kiosk",
+              "Ravussin",
+              "cash wages",
+              "signals success"
+            ],
+            "forbids": [
+              "proves",
+              "different genes",
+              "lazy",
+              "willpower"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "concepts",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Measurement. A rate depends on the measure (BMI stands in for fat), the cut-off and whether weight was measured or self-reported; compare rates only when all three match."
+        },
+        {
+          "type": "text",
+          "text": "Causality. Most prevalence evidence is correlational, often on population averages (Prentice and Jebb, 1995), so it shows what goes with a rise, not what caused it. Experiments such as Hall et al. (2019) show a cause, but in a small sample over a short time."
+        },
+        {
+          "type": "text",
+          "text": "Perspective. Twin research helps explain why some people within a population are heavier; sociocultural research explains why whole populations change. Ravussin et al. (1994) shows the two need combining."
+        },
+        {
+          "type": "text",
+          "text": "Responsibility. Describing obesity as personal failure ignores the obesogenic environment and feeds weight stigma, which can make people avoid health care. Researchers and health services are responsible for how they present figures and label people."
+        },
+        {
+          "type": "example",
+          "id": "ex-section-c-paragraph",
+          "question": "Paper 1 Section C style. In the context of health and well-being, one claim is that the rise in obesity over recent decades is better explained by changes in people's surroundings than by their biology. Discuss this claim. [15] Plan the answer, then write the analysis paragraph for Argument 1.",
+          "steps": [
+            "Claim: largely true for the rise; biology explains who is most affected.",
+            "Argument 1 (change): obesity more than doubled since 1990 (WHO, 2024), too fast for genes; Prentice and Jebb (1995).",
+            "Argument 2 (causality): Hall et al. (2019) show ultra-processed food can cause overeating, in 20 adults over four weeks.",
+            "Argument 3 (perspective): Stunkard et al. (1990) find BMI highly heritable; Ravussin et al. (1994) show genes and way of life interacting.",
+            "Counter-argument: trend data cannot separate food, activity and stress.",
+            "Conclusion: surroundings explain how many, biology who. The paragraph shows top-band critical analysis, with the concept link explained."
+          ],
+          "answer": "The strongest support for the claim is the speed of change. The WHO (2024) reports that adult obesity worldwide more than doubled between 1990 and 2022, and a gene pool cannot change meaningfully in about 30 years. The concept of change separates two questions: why prevalence rose over time, and why some individuals weigh more than others at one time. An explanation of the first must itself be something that changed, which favours the environment. Prentice and Jebb (1995) fit this: Britain's rise followed car ownership and television viewing more closely than recorded food intake. But their data were correlational trends, and their food survey missed much eating outside the home, so this supports the environment in general more firmly than any one factor such as inactivity.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "change: doubling since 1990 (WHO 2024) too fast for gene pool; change separates population trend from individual differences; Prentice and Jebb trend links to cars and TV; correlational and food survey missed eating out, so supports environment generally, not one factor",
+            "requires": [
+              "change",
+              "WHO",
+              "doubled",
+              "gene pool",
+              "Prentice and Jebb",
+              "car",
+              "correlational",
+              "outside the home"
+            ],
+            "forbids": [
+              "proves",
+              "obesity is genetic"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-section-c-conclusion",
+          "question": "Write the conclusion for this obesity plan.",
+          "steps": [
+            "Answer the claim using only the arguments made: the reasoned conclusion the top band needs."
+          ],
+          "answer": "Overall, the claim is largely supported for the rise in prevalence, but not as a full account of obesity. Changes in food and activity explain why rates rose faster than any gene pool could change, and Hall et al.'s experiment shows one such change can cause overeating. But twin research links much of the variation within a population to genes, and the Pima comparison suggests the environment acts most on people who are genetically susceptible. Surroundings explain how many people develop obesity; biology helps explain which people.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "largely supported for the rise; changes faster than genes; Hall shows one cause; twin research links variation to genes; Pima: environment acts on susceptibility; surroundings how many, biology which people",
+            "requires": [
+              "largely",
+              "faster",
+              "Hall",
+              "twin",
+              "Pima",
+              "susceptible"
+            ],
+            "forbids": [
+              "proves",
+              "not at all"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-paper2-b-takeaways",
+          "question": "Paper 2 Section B style. Imagine this unseen study: researchers counted takeaway outlets in 40 neighbourhoods of one city and took each one's adult obesity rate from health-centre records. Neighbourhoods with more takeaways per 1,000 residents had higher rates (r = 0.6), and the researchers concluded that takeaways cause obesity and new outlets should be banned. Discuss this study, referring to at least two of these concepts: responsibility, measurement, bias, causality. [15] Write the causality paragraph.",
+          "steps": [
+            "Use the study's details and judge its conclusion; a full answer adds a second concept and a conclusion. The top band needs specific references to the study, linked to each concept."
+          ],
+          "answer": "The causal conclusion goes beyond the design. The study is correlational: the researchers compared 40 neighbourhoods as they are, so r = 0.6 shows that takeaways and obesity go together, not that one causes the other. A third variable is likely: poorer neighbourhoods often have more takeaways, and in high-income countries lower socio-economic status is often linked to obesity through other routes, such as less money and time for activity. The direction could be reversed, with outlets opening where demand is high. And neighbourhood averages do not show that the residents who eat takeaways are the ones living with obesity. Comparing change in obesity where new outlets are limited with matched neighbourhoods where they are not would test the cause more directly; until then, the ban is an idea to test.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "correlational, 40 neighbourhoods as they are, r = 0.6 association; third variable socio-economic status; reverse direction; neighbourhood averages not individuals; test by comparing neighbourhoods that limit outlets; ban is a hypothesis",
+            "requires": [
+              "correlational",
+              "0.6",
+              "third variable",
+              "socio-economic status",
+              "direction",
+              "neighbourhood averages",
+              "test"
+            ],
+            "forbids": [
+              "proves",
+              "true experiment"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-letters-concept",
+          "prompt": "Imagine a school weighs every pupil and posts letters home calling some children \"obese\". Afterwards, several parents put young children on strict diets, and some children say they dread weigh-ins. Which concept does this raise most directly?",
+          "hint": "Ask what happened to people after the results were shared.",
+          "options": [
+            {
+              "text": "responsibility",
+              "correct": true
+            },
+            {
+              "text": "measurement",
+              "correct": false
+            },
+            {
+              "text": "bias",
+              "correct": false
+            },
+            {
+              "text": "change",
+              "correct": false
+            }
+          ],
+          "explain": "The harm comes from how results were communicated: the school's responsibility. Measurement asks whether BMI-for-age classified the children accurately, and bias whether data were distorted; neither covers the letters' effects.",
+          "verify": {
+            "kind": "choice",
+            "truth": "responsibility"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "BMI = weight in kilograms ÷ (height in metres) squared; WHO adult bands: 25 to under 30 overweight, 30 or more obesity. BMI cannot separate fat from muscle or show where fat sits; many Asian populations face high risk at lower BMIs; children use BMI-for-age charts."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Over time, obesity rose faster than any gene pool can change, so the main explanation is an obesogenic environment. Prentice and Jebb (1995): Britain's rise tracked car ownership and TV viewing; Hall et al. (2019): 20 adults ate about 500 kilocalories a day more on an ultra-processed diet than on a matched unprocessed one."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "BMI can be highly heritable (Stunkard et al., 1990: identical twins raised apart had similar BMIs) while prevalence rises, because heritability describes variation within one population at one time, not its average."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Between populations: socio-economic status (obesity commoner among the better-off in poorer societies, among lower-SES women in high-income ones: Sobal and Stunkard, 1989), way of life, culture, and gene-environment interaction (Ravussin et al., 1994: Mexican Pima had much lower BMIs than Arizona Pima of shared ancestry)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Limits of prevalence data: self-report usually underestimates obesity (Connor Gorber et al., 2007); cut-offs and child charts differ; phone and online samples miss groups; national rates hide group differences."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Explaining the rise over time with genes. Genes help explain who gains weight, not why a whole population changed in a few decades.",
+    "Answering a health-problem question with depression alone. The May 2026 prevalence scheme capped mental health answers with no link to a health problem at [2] for knowledge; use obesity or your school's health problem."
+  ],
+  "examTips": [
+    "Paper 1 Section B: attach one factor to each scenario detail. For a rise over time, use its years to rule genes out as its cause; for a gap between groups, check shared origins and how each group was measured.",
+    "Paper 1 Section C names no concept: choose two or three (change, causality, measurement and perspective suit obesity), explain how each shapes your judgement, and conclude from your paragraphs.",
+    "Paper 2 Section B: for a study reporting obesity rates, check how weight was obtained, the cut-off, the sample, and whether data are individual or area averages."
+  ],
+  "readingMinutes": 32
+}

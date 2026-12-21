@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "8.2.1",
+  "slug": "urban-systems-urbanization-and-urban-planning",
+  "title": "Urban systems, urbanization and urban planning",
+  "level": "SL",
+  "topic": 8,
+  "summary": "A city is an [[urban-ecosystem|urban ecosystem]] and an [[open-system|open system]]: food, water, energy and people flow in, and waste, sewage, heat and pollutants flow out. [[urbanization|Urbanization]] and [[suburbanization|suburbanization]] keep cities growing, at a cost to farmland, habitats, rivers and air. [[urban-planning|Urban planning]], and especially [[ecological-urban-planning|ecological urban planning]], tries to meet every group's needs without wrecking the [[system|system]] the city depends on.",
+  "goals": [
+    {
+      "text": "Describe a city as an [[ecosystem|ecosystem]] with biotic and abiotic parts, and tell [[urban-area|urban areas]] from rural ones.",
+      "bullets": [
+        "8.2.1",
+        "8.2.2"
+      ]
+    },
+    {
+      "text": "Draw and outline a city as an [[urban-system|urban system]], and judge its efficiency and resilience.",
+      "bullets": [
+        "8.2.3"
+      ]
+    },
+    {
+      "text": "Explain urbanization, rural–urban migration ([[push-pull-factors|push–pull factors]], forced or voluntary), deurbanization and suburbanization.",
+      "bullets": [
+        "8.2.4",
+        "8.2.5",
+        "8.2.6"
+      ]
+    },
+    {
+      "text": "Describe and explain how urban growth changes land, rivers and air.",
+      "bullets": [
+        "8.2.7"
+      ]
+    },
+    {
+      "text": "Evaluate urban plans for sustainability, with named examples of sustainable and ecological planning.",
+      "bullets": [
+        "8.2.8",
+        "8.2.9",
+        "8.2.10"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "1.3.1",
+    "2.1.1",
+    "4.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "city as a system diagram",
+    "push and pull factors rural urban migration",
+    "suburbanization and urban sprawl",
+    "impacts of urban growth on the environment"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-bakery-transformation",
+      "prompt": "In a bakery, which of these flows is a transformation?",
+      "hint": "Ask whether the matter only changes place, or changes its state or chemical nature.",
+      "options": [
+        {
+          "text": "sacks of flour carried in from the mill",
+          "correct": false
+        },
+        {
+          "text": "loaves driven to the shops by van",
+          "correct": false
+        },
+        {
+          "text": "water piped into the mixing bowls",
+          "correct": false
+        },
+        {
+          "text": "dough baking into bread in the oven",
+          "correct": true
+        }
+      ],
+      "explain": "Baking changes the dough's chemical nature, so it is a transformation. The other three move matter from one place to another without changing it, so they are transfers. Revise it in {{lesson:1.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "dough baking into bread in the oven"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-cliff-abiotic",
+      "prompt": "Wall lizards bask on a sun-baked limestone cliff. Which pair of factors affecting them are both [[abiotic-factor|abiotic factors]]?",
+      "hint": "For each factor, ask whether it is alive or comes from something living.",
+      "options": [
+        {
+          "text": "rock temperature and insect prey",
+          "correct": false
+        },
+        {
+          "text": "kestrel attacks and wind speed",
+          "correct": false
+        },
+        {
+          "text": "rock temperature and wind speed",
+          "correct": true
+        },
+        {
+          "text": "insect prey and kestrel attacks",
+          "correct": false
+        }
+      ],
+      "explain": "Rock temperature and wind speed are physical conditions, so both are abiotic. Insect prey and kestrels are living organisms, so they are biotic; each wrong pair holds at least one of them. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "rock temperature and wind speed"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "urban-ecosystems",
+      "heading": "Urban areas and urban ecosystems",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture a city park: oak trees, a pond, foxes and pigeons, trampled soil, and air warmed by traffic. It is an ecosystem, one shaped by people."
+        },
+        {
+          "type": "definition",
+          "term": "urban area",
+          "statement": "A densely populated, built-up place where buildings, people and infrastructure (roads, pipes, power lines) are packed closely together for living, work, trade and social life. Cities, towns and suburbs are all urban areas.",
+          "plain": "Many people and buildings close together."
+        },
+        {
+          "type": "text",
+          "text": "Rural areas have a low population density, and their settlements (farms, hamlets, villages) are dispersed across farmland, forest or grassland."
+        },
+        {
+          "type": "definition",
+          "term": "urban ecosystem",
+          "statement": "An ecosystem within an urban area: its biotic components (people, plants, animals, fungi, microorganisms) interacting with its abiotic components (climate, air, water, soil and the shape of the land, its topography).",
+          "plain": "A city's living things and the conditions they share."
+        },
+        {
+          "type": "text",
+          "text": "Biotic components include street trees, lawns, pigeons, foxes, rats, insects, soil microbes and people."
+        },
+        {
+          "type": "text",
+          "text": "Building alters the abiotic components. Soil is sealed under concrete or compacted, water runs through pipes and drains, and air carries pollutants."
+        },
+        {
+          "type": "text",
+          "text": "Dark roofs and roads absorb sunlight, and vehicles and buildings release heat, so a city is warmer than the countryside around it: the urban heat island. Topography still shapes where a city grows and where its water flows."
+        },
+        {
+          "type": "check",
+          "id": "check-settlement-table",
+          "prompt": "Data for four invented settlements: $\\begin{array}{lccl} \\text{Settlement} & \\text{People per km}^2 & \\text{Land built over (\\%)} & \\text{Layout} \\\\ \\hline \\text{P} & 35 & 2 & \\text{scattered farms} \\\\ \\text{Q} & 6800 & 81 & \\text{continuous streets, flats} \\\\ \\text{R} & 140 & 7 & \\text{village among fields} \\\\ \\text{S} & 2300 & 52 & \\text{houses on a city's edge} \\end{array}$ Which settlements are urban areas?",
+          "hint": "Use population density and how much land is built up, not how green a place looks.",
+          "options": [
+            {
+              "text": "Q only",
+              "correct": false
+            },
+            {
+              "text": "Q and S",
+              "correct": true
+            },
+            {
+              "text": "Q, R and S",
+              "correct": false
+            }
+          ],
+          "explain": "Q and S are dense and mostly built over; S is a suburb, and suburbs are urban. Choosing Q only treats the suburb as rural. R, with 140 people per km² and 7% built over among fields, is rural.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Q and S"
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-system",
+      "heading": "A city as a system",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "No city can feed, water or power itself from inside its own boundary. It is an open system: it takes in matter and energy and gives out wastes."
+        },
+        {
+          "type": "definition",
+          "term": "urban system",
+          "statement": "A city seen as a system: buildings, people, transport, microclimate, energy, water and sewage, goods and services, plants and animals, linked by flows of matter, energy and people.",
+          "plain": "A city's parts and the flows that join them."
+        },
+        {
+          "type": "text",
+          "text": "Storages: people, buildings, stocks of food and goods, water in reservoirs and mains, and the plants, animals and soil of green spaces."
+        },
+        {
+          "type": "text",
+          "text": "Inputs: food, water, fuel and electricity, materials, sunlight and rain, and people moving in. Outputs: rubbish, sewage, waste heat, air pollutants, $\\ce{CO2}$, exported goods, and people moving out."
+        },
+        {
+          "type": "text",
+          "text": "Transfers move matter or people without changing them: lorries bring food in, commuters travel to work. Transformations change them: engines burn fuel, releasing heat and exhaust gases; microorganisms break down sewage; plants turn water into vapour."
+        },
+        {
+          "type": "figure",
+          "id": "8-2-1-urban-system",
+          "alt": "Systems diagram of a city inside a dashed boundary labelled city boundary. Three storages: homes and people (top left), workplaces such as shops, offices and factories (top right), and green spaces with plants, animals and soil (bottom left). Inside the city, commuting is a transfer from homes to workplaces, and goods and services is a transfer from workplaces to homes. Inputs crossing the boundary: food, water and new residents into homes from the left; fuel and electricity into workplaces from the top; sunlight and rain into green spaces from the left. Outputs crossing the boundary: sewage and rubbish leaving homes upwards; exported goods leaving workplaces to the right; waste heat and exhaust gases leaving workplaces to the right, drawn dashed as a transformation; evapotranspiration leaving green spaces to the right, drawn dashed as a transformation. A key shows solid arrows as transfers and dashed arrows as transformations.",
+          "caption": "A simple urban system. Storages of buildings and people are brown, green space is green; dashed arrows are transformations."
+        },
+        {
+          "type": "text",
+          "text": "Urban efficiency is how much a city achieves per unit of input: fewer kilowatt-hours, litres and car journeys per person. Recycling and composting turn some outputs into resources used inside the city, closing loops, so fewer inputs are needed and less waste and pollution reach the surroundings."
+        },
+        {
+          "type": "text",
+          "text": "A city is sustainable if its inputs can be kept up and its outputs absorbed without running down natural capital. It is resilient if it keeps working after a shock, such as a flood or power cut."
+        },
+        {
+          "type": "text",
+          "text": "Feedback loops run through a city too. Negative: as roads clog, more commuters switch to trains or bikes, so congestion eases. Positive: a hotter heat island drives more air conditioning, whose waste heat warms the streets further."
+        },
+        {
+          "type": "example",
+          "id": "ex-water-sewage-system",
+          "question": "The invented town of Brackwell pipes treated water from a hill reservoir to homes. Its sewage drains to a treatment works, which releases cleaned water into a river. Outline how this network can be considered a system. [4]",
+          "steps": [
+            "Name the storages, then the flows, saying whether each moves matter (transfer) or changes it (transformation). Finish with what crosses the boundary."
+          ],
+          "answer": "Its storages are the reservoir, the water in the mains, and the sewage held at the treatment works. Pumping water through the mains to homes, and sewage through drains to the works, are transfers. At the works, microorganisms break down organic matter in the sewage, a transformation. Rain falling on the hills is an input and cleaned water released to the river is an output, so it is an open system.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "storages (reservoir, mains, sewage at works); transfers (pumping water, draining sewage); transformation (microorganisms break down organic matter); input rain and output to river, so open system",
+            "requires": [
+              "storages",
+              "transfers",
+              "transformation",
+              "input",
+              "output",
+              "open system"
+            ],
+            "forbids": [
+              "closed system"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-digester-loop",
+          "prompt": "Look at the urban system figure. The city starts turning food waste from homes into biogas to fuel delivery vans. How does this change the system?",
+          "hint": "Follow the food waste: where did it go before, and where does it go now?",
+          "options": [
+            {
+              "text": "the city becomes a closed system",
+              "correct": false
+            },
+            {
+              "text": "part of an output is reused as fuel in the city",
+              "correct": true
+            },
+            {
+              "text": "a new input of fuel now enters from outside",
+              "correct": false
+            },
+            {
+              "text": "the green space storage gains the waste",
+              "correct": false
+            }
+          ],
+          "explain": "Food waste used to leave as rubbish, an output. Now it becomes fuel used inside the city, so a loop closes. The city is still open: food and water still come in, and sewage and heat still go out.",
+          "verify": {
+            "kind": "choice",
+            "truth": "part of an output is reused as fuel in the city"
+          }
+        }
+      ]
+    },
+    {
+      "id": "urbanization",
+      "heading": "Urbanization, migration and suburbanization",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In 1950 about 30% of the world's people lived in urban areas. By 2018 it was 55%, and the UN projects 68% by 2050."
+        },
+        {
+          "type": "definition",
+          "term": "urbanization",
+          "statement": "The rise in the proportion of a population living in urban rather than rural areas, mainly through rural–urban migration. Land becomes more built-up, industrialized and covered by dense, continuous settlement.",
+          "plain": "A growing share of a country's people living in towns and cities."
+        },
+        {
+          "type": "text",
+          "text": "Urbanization is about the share: a city can grow by births alone, but urbanization needs the urban share of the population to rise, mostly through migration."
+        },
+        {
+          "type": "definition",
+          "term": "push–pull factors",
+          "statement": "Push factors drive people away from where they live, such as poverty, landlessness, drought or conflict. Pull factors attract them to a new place, such as jobs, higher wages, schools and hospitals.",
+          "plain": "What drives people out, and what draws them in."
+        },
+        {
+          "type": "text",
+          "text": "Most rural–urban migration is internal, within one country. A move is voluntary when people choose it, often for work or school, and forced when drought, flooding, conflict or a new reservoir leaves them little choice."
+        },
+        {
+          "type": "text",
+          "text": "Some urban advantages are real, such as hospitals and schools. Others are only perceived: many migrants end up in insecure work and informal settlements without safe water."
+        },
+        {
+          "type": "example",
+          "id": "ex-highland-migration",
+          "question": "In an invented highland district, coffee prices have halved. A new dam will flood six valley villages, whose families must leave. A lowland city's garment factories are hiring, and it has the region's only secondary schools. Outline two push and two pull factors for migration to the city, and state which migrants are forced. [5]",
+          "steps": [
+            "Push factors come from the district, pull factors from the city; link each to its effect on people. A forced migrant has no real choice about leaving."
+          ],
+          "answer": "Push: falling coffee prices cut farm incomes, so farming no longer supports young people. Push: the dam's reservoir will flood the valley villages, so those families lose their homes and land. Pull: the city's factories offer paid jobs. Pull: its secondary schools let families educate their children. The families displaced by the dam are forced migrants; young people leaving for factory work are voluntary migrants.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "push: coffee price fall cuts income; reservoir floods villages. pull: factory jobs; secondary schools. dam families forced, job seekers voluntary",
+            "requires": [
+              "Push",
+              "coffee prices",
+              "flood",
+              "Pull",
+              "jobs",
+              "schools",
+              "forced",
+              "voluntary"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "The flow can reverse. In deurbanization the urban share falls, as people leave cities and suburbs for villages and the countryside, often for cheaper housing or a quieter life."
+        },
+        {
+          "type": "definition",
+          "term": "suburbanization",
+          "statement": "People moving out of a city's crowded centre to its less densely built edges, the suburbs.",
+          "plain": "Moving from the centre out to the edges."
+        },
+        {
+          "type": "text",
+          "text": "Suburbanization is often called [[urban-sprawl|urban sprawl]], because houses with gardens, wide roads and car parks need far more land per person than central flats. Cars and commuter railways make it possible."
+        },
+        {
+          "type": "text",
+          "text": "Detroit in the United States shows how far it can go. As people and jobs moved to the suburbs, the city's own population fell from about 1.85 million in 1950 to about 640,000 in 2020."
+        },
+        {
+          "type": "text",
+          "text": "Census data for an invented city region, in millions of people: $\\begin{array}{lccc} \\text{Year} & \\text{City core} & \\text{Suburbs} & \\text{Rural areas} \\\\ \\hline 2000 & 1.20 & 0.60 & 2.40 \\\\ 2010 & 1.05 & 0.95 & 2.30 \\\\ 2020 & 0.94 & 1.30 & 2.20 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-core-decline",
+          "prompt": "Using the census table, which process best explains the fall in the city core's population from 2000 to 2020?",
+          "hint": "Compare the core with the suburbs, and check whether the urban total rose or fell.",
+          "options": [
+            {
+              "text": "suburbanization",
+              "correct": true
+            },
+            {
+              "text": "deurbanization",
+              "correct": false
+            },
+            {
+              "text": "rural–urban migration",
+              "correct": false
+            }
+          ],
+          "explain": "The core lost 0.26 million while the suburbs gained 0.70 million: people moved to the city's edge. Deurbanization needs the urban share to fall, but core plus suburbs rose from 1.80 to 2.24 million while rural areas fell, so the urban share rose. Rural–urban migration would add people, not remove them.",
+          "verify": {
+            "kind": "choice",
+            "truth": "suburbanization"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-urban-share",
+          "prompt": "Using the census table, what percentage of the region's population lived in urban areas (core and suburbs) in 2020? Give your answer to 1 decimal place.",
+          "hint": "Urban people divided by everyone in the region, times 100.",
+          "answer": {
+            "value": 50.5,
+            "tolerance": 0
+          },
+          "explain": "Urban $= 0.94 + 1.30 = 2.24$ million; total $= 4.44$ million; $2.24 \\div 4.44 \\times 100 \\approx 50.5\\%$. Using the core alone gives 21.2%; dividing urban by rural gives 101.8%.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(0.94+1.30)/(0.94+1.30+2.20)*100",
+            "dp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "urban-impacts",
+      "heading": "How urban growth changes the environment",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Land. As a city spreads, farmland, forest and wetland are built over, so habitats are lost. Roads cut what remains into small, isolated patches (habitat fragmentation), where populations shrink. Fertile farmland near cities is often the first to go."
+        },
+        {
+          "type": "text",
+          "text": "River flows. Roofs and roads are impermeable, so less rain infiltrates and more becomes [[surface-run-off|surface run-off]]. Drains rush it to rivers, so storm peaks come higher and sooner, and dry-season flows fall as less groundwater feeds the river ({{lesson:4.1.1}})."
+        },
+        {
+          "type": "text",
+          "text": "Water quality. Run-off washes oil, metals, road salt and garden fertilizer into rivers, and leaking sewers add sewage, raising nutrients and lowering dissolved oxygen."
+        },
+        {
+          "type": "text",
+          "text": "Air. More traffic, heating and building dust add nitrogen oxides, particulates and $\\ce{CO2}$, and fewer trees are left to trap particulates or shade streets ({{lesson:8.3.1}})."
+        },
+        {
+          "type": "example",
+          "id": "ex-river-senn-data",
+          "question": "Data for the invented River Senn, below a growing town, after storms of similar size (about 30 mm of rain): $\\begin{array}{lccc} \\text{Year} & \\text{Catchment built over (\\%)} & \\text{Peak flow (m}^3\\text{ s}^{-1}) & \\text{Lag time (hours)} \\\\ \\hline 1990 & 8 & 42 & 9 \\\\ 2005 & 19 & 61 & 6 \\\\ 2020 & 31 & 88 & 3.5 \\end{array}$ Describe and explain the changes in how the river responds to storms. [4]",
+          "steps": [
+            "Describe with first and last values and units, then link the built-over share to infiltration, run-off and drains."
+          ],
+          "answer": "Between 1990 and 2020 the built-over share of the catchment rose from 8% to 31%. Over the same period peak flow more than doubled, from 42 to 88 m³ s⁻¹, and lag time fell from 9 to 3.5 hours. Roofs and roads are impermeable, so less rain infiltrates and more becomes surface run-off. Storm drains carry this run-off straight to the river, so it arrives sooner and all at once.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "built over 8 to 31%; peak 42 to 88 m3/s; lag 9 to 3.5 h; impermeable surfaces reduce infiltration, more surface run-off, drains deliver it fast",
+            "requires": [
+              "31%",
+              "42",
+              "88",
+              "3.5 hours",
+              "impermeable",
+              "infiltrates",
+              "surface run-off",
+              "drains"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bypass-beetles",
+          "prompt": "A motorway bypass and new estates are built across a belt of woodland. Ten years later, ground beetles on either side of the motorway differ more and more in their genes, and the smallest patches have lost two species. Which impact does this show most clearly?",
+          "hint": "Find the one impact that explains both observations: the genetic change and the lost species.",
+          "options": [
+            {
+              "text": "air pollution from traffic",
+              "correct": false
+            },
+            {
+              "text": "habitat fragmentation",
+              "correct": true
+            },
+            {
+              "text": "increased surface run-off",
+              "correct": false
+            },
+            {
+              "text": "loss of agricultural land",
+              "correct": false
+            }
+          ],
+          "explain": "Growing genetic differences mean the two sides no longer interbreed: the woodland is split into isolated patches. Traffic pollution could harm beetles, but it would not keep the two sides apart.",
+          "verify": {
+            "kind": "choice",
+            "truth": "habitat fragmentation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "heading": "Urban planning for sustainability",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every city decides where homes, factories, roads and parks go. Left to chance, homes end up on floodplains and factories beside schools."
+        },
+        {
+          "type": "definition",
+          "term": "urban planning",
+          "statement": "Deciding how the land and buildings of an urban area are used, to meet the needs of everyone with a stake in it: homes, health, jobs, trade, industry, money and the environment.",
+          "plain": "Deciding what goes where, and for whom."
+        },
+        {
+          "type": "text",
+          "text": "[[stakeholder|Stakeholders]] want different things: residents want affordable homes, businesses want transport links, conservation groups want green space. The balance a plan strikes reflects the planners' values."
+        },
+        {
+          "type": "text",
+          "text": "Sustainable planning asks whether a plan can work for decades without degrading the environment or leaving people behind. It weighs affordable housing, linked-up public transport, green space, safety, schools and jobs near homes, renewable energy, green buildings, recycling, and the community's say."
+        },
+        {
+          "type": "text",
+          "text": "Barcelona shows two eras of planning. Ildefons Cerdà's plan for the Eixample district (1860) laid out a grid of square blocks with cut-off corners and wide streets, to bring light and air to a crowded, unhealthy walled city."
+        },
+        {
+          "type": "text",
+          "text": "Since 2016, starting in Poblenou, the city has grouped these blocks into superblocks of about three by three. Through traffic keeps to the edge roads, and the inner streets become space for walking, play and planting."
+        },
+        {
+          "type": "text",
+          "text": "To see how a city has grown, compare maps from different dates: shade the built-up area at each date, note the direction of growth (often along roads, railways and valleys), and what land it replaced."
+        },
+        {
+          "type": "example",
+          "id": "ex-halden-plan",
+          "question": "The invented city of Halden plans a new district on a disused rail yard beside its river. A planning report gives: $\\begin{array}{lcc} \\text{Measure} & \\text{Plan} & \\text{City target} \\\\ \\hline \\text{Homes below market price (\\%)} & 35 & 30 \\\\ \\text{Homes within 500 m of a tram stop (\\%)} & 90 & 80 \\\\ \\text{Green space per resident (m}^2) & 4 & 10 \\\\ \\text{Homes in the river's flood zone (\\%)} & 20 & 0 \\end{array}$ Using the data, evaluate the plan's sustainability. [4]",
+          "steps": [
+            "Strengths with values, limitations with values, then a conclusion that weighs them."
+          ],
+          "answer": "Strength: 35% of homes are affordable, above the 30% target, and 90% are within 500 m of a tram stop (target 80%), so many residents can manage without a car. It also reuses a disused rail yard, not farmland. Limitation: there are only 4 m² of green space per resident, under half the 10 m² target, and 20% of homes are in the flood zone, against a target of none. Conclusion: the plan is socially sustainable and low-carbon for transport, but not yet resilient or green enough; a riverside park on the flood-zone land would fix both.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "strength: 35% affordable vs 30, 90% near tram vs 80, brownfield; limitation: 4 vs 10 m2 green space, 20% in flood zone vs 0; conclusion weighs both",
+            "requires": [
+              "Strength",
+              "35%",
+              "90%",
+              "Limitation",
+              "4 m²",
+              "20%",
+              "flood zone",
+              "Conclusion"
+            ]
+          }
+        },
+        {
+          "type": "definition",
+          "term": "ecological urban planning",
+          "statement": "A holistic approach to urban planning that treats the city as an ecosystem, planning for the links between its biotic and abiotic components.",
+          "plain": "Planning a city as if it were a living ecosystem."
+        },
+        {
+          "type": "text",
+          "text": "It takes several forms: urban ecology (parks, ponds, allotments), urban farming (city farms, rooftop beehives), [[biophilic-design|biophilic design]], resilience planning (homes on stilts, vertical farms) and regenerative architecture (buildings that clean air or export energy)."
+        },
+        {
+          "type": "definition",
+          "term": "biophilic design",
+          "statement": "Designing buildings and urban spaces so that people stay in contact with nature, through living green walls and roofs, planting, water features and natural light.",
+          "plain": "Bringing nature into and onto buildings."
+        },
+        {
+          "type": "text",
+          "text": "Milan's Bosco Verticale (\"vertical forest\"), two residential towers completed in 2014, holds hundreds of trees in its balcony planters, designed to shade the flats, trap dust and give birds and insects a habitat."
+        },
+        {
+          "type": "check",
+          "id": "check-flood-district",
+          "prompt": "An invented city must reduce flash flooding in a low-lying district where a stream was piped underground. Which plan best fits ecological urban planning?",
+          "hint": "Apply the definition: which plan treats the district as an ecosystem?",
+          "options": [
+            {
+              "text": "reopen the buried stream as a wetland park",
+              "correct": true
+            },
+            {
+              "text": "widen the concrete channel under the road",
+              "correct": false
+            },
+            {
+              "text": "raise the flood walls along the stream",
+              "correct": false
+            },
+            {
+              "text": "fit larger pumps to the storm drains",
+              "correct": false
+            }
+          ],
+          "explain": "A wetland park uses plants and soil to store and slow floodwater, and also cleans run-off, cools the district and shelters wildlife. Flood walls add resilience, but like the channel and pumps they handle the water alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "reopen the buried stream as a wetland park"
+          }
+        },
+        {
+          "type": "hlNote",
+          "text": "At HL you also study compact, mixed-use cities, circular and doughnut economics in urban design, and green architecture.",
+          "lesson": "8.2.2"
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: who gains from greener cities?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For. Fewer cars and more trees mean cleaner air, less noise and cooler streets, so health improves for everyone nearby."
+        },
+        {
+          "type": "text",
+          "text": "Against. Better places become more desirable, so rents rise. Low-income tenants can be priced out by wealthier newcomers (green gentrification), and miss the cleaner air."
+        },
+        {
+          "type": "text",
+          "text": "It depends on whether affordable housing is protected, whether the community, including [[marginalized-group|marginalized groups]], helps design the scheme, whether green space reaches poor districts too, and the time frame. This is a question of [[environmental-justice|environmental justice]]."
+        },
+        {
+          "type": "text",
+          "text": "An anthropocentric planner would judge the scheme by how fairly it serves people; a technocentric one might trust electric vehicles over removing cars; an ecocentric one would value the green space for its own sake."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-greener-cities",
+          "question": "To what extent do schemes that make cities greener benefit all of their residents equally? [9]",
+          "steps": [
+            "Plan. Definitions: green gentrification, environmental justice. Claim: cleaner, quieter streets improve health across whole districts (Barcelona's superblocks). Counterclaim: rising rents push poorer residents out (New York's High Line, 2009). Judgement: most residents gain, but not equally; it depends on protecting affordable housing and involving the community.",
+            "Claim (with example). Removing through traffic and adding trees cuts air pollution, noise and heat for a whole district. Barcelona's superblock programme began in Poblenou in 2016. A 2020 study estimated that all 503 planned superblocks could prevent 667 premature deaths a year, through cleaner air, less noise and heat, and more green space. These gains reach every resident who stays, rich or poor.",
+            "Counterclaim (with example). Greener places become more desirable, so housing costs rise. New York's High Line, a park on a disused elevated railway opened in 2009, raised the value of properties beside it by about 10% compared with those a few blocks away. Many local businesses closed as rents rose, and in 2017 a co-founder said it had failed the neighbourhood it meant to serve."
+          ],
+          "answer": "Conclusion (judgement). Greening schemes benefit residents to a large extent, but not equally: cleaner air reaches everyone who stays, while rising rents can push out the poorest. So the outcome depends on protecting affordable housing and involving the community from the start; without these, greening can deepen environmental injustice.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: large benefit but not equal; depends on protecting affordable housing and community involvement",
+            "requires": [
+              "not equally",
+              "depends on",
+              "affordable housing",
+              "community"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and understanding, terminology, specific examples with dates and figures, balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-corvel-evidence",
+          "prompt": "The invented city of Corvel must house 40,000 more people: Plan A builds houses on 16 km² of farmland; Plan B builds flats on 2 km² of disused docks. A planner judges that B will do less environmental harm. Which evidence best supports this?",
+          "hint": "Look for evidence about environmental harm, and check which plan it favours.",
+          "options": [
+            {
+              "text": "A's gardens would give wildlife new habitat",
+              "correct": false
+            },
+            {
+              "text": "B's flats are cheaper and faster to build",
+              "correct": false
+            },
+            {
+              "text": "A's residents would breathe cleaner air",
+              "correct": false
+            },
+            {
+              "text": "B needs one eighth of A's land, on sites already built on",
+              "correct": true
+            }
+          ],
+          "explain": "B uses 2 km² against 16 km², one eighth, and spares farmland: that supports the judgement. A's gardens are a counterclaim. Cost and speed are economic, and A's cleaner air concerns residents' health, not each plan's harm.",
+          "verify": {
+            "kind": "choice",
+            "truth": "B needs one eighth of A's land, on sites already built on"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: urban system. Label storages (people, buildings, green space), inputs (food, water, energy, migrants) and outputs (waste, sewage, heat, pollutants, exports) crossing the city boundary; mark transfers and transformations."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Urbanization: the urban share of a population rises, mainly by rural–urban migration. Deurbanization: the urban share falls. Suburbanization: people move from the dense centre to lower-density edges, spreading the city (urban sprawl)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Push factors drive people out (poverty, drought, lost land); pull factors draw them in (jobs, schools, healthcare). Forced migrants have little or no choice. Most rural–urban migration is internal."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Urban expansion: farmland and habitats lost, habitats fragmented, more and faster surface run-off (higher, earlier flood peaks), poorer water quality, more air pollution and a warmer microclimate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Ecological urban planning treats the city as an ecosystem: urban ecology, urban farming, biophilic design, resilience planning, regenerative architecture. Judge a plan on housing, transport, green space, energy, waste, community say, and who gains."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving higher birth rates or falling death rates as the reason a city grew through migration. The May 2026 Paper 2 HL mark scheme did not credit these; give push and pull factors.",
+    "Writing \"improves health\" or \"improves air quality\" alone as a benefit of urban green space. Recent Paper 1 mark schemes (May 2023, May 2026) wanted the mechanism, such as leaves trapping particulates or trees shading streets.",
+    "Saying urbanization means a city is getting bigger. It means the share of people living in urban areas rises; a city can grow by births alone while the country's urban share stays the same."
+  ],
+  "examTips": [
+    "\"Outline how a city is a system\": name storages, flows (transfer or transformation), inputs and outputs across the boundary, and a feedback loop, each with an example. The May 2026 Paper 2 mark scheme gave separate marks for a point and its example.",
+    "\"Evaluate\" a plan or a city's sustainability: a strength and a limitation, each with values, then a conclusion weighing them. The November 2021 and May 2023 Paper 1 schemes did not credit a one-sided conclusion."
+  ],
+  "readingMinutes": 29
+}

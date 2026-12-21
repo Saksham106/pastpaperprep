@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-psychology-2027",
+  "item": "2.6",
+  "slug": "cognitive-load-theory",
+  "title": "Cognitive load theory",
+  "level": "SL",
+  "topic": 2,
+  "summary": "[[cognitive-load-theory|Cognitive load theory]] explains learning through one bottleneck: working memory handles only a few new elements at once, while schemas in long-term memory are not limited this way. Load comes from the material (intrinsic) and its presentation (extraneous); capacity left over builds schemas (germane), so good teaching cuts wasted load.",
+  "goals": [
+    {
+      "text": "Explain why limited working memory makes [[cognitive-load|cognitive load]] matter, and tell intrinsic, extraneous and [[germane-load|germane load]] apart in a new case.",
+      "bullets": [
+        "2.6.1"
+      ]
+    },
+    {
+      "text": "Explain the role of cognitive load in learning and thinking, using the worked-example study of Sweller and Cooper (1985).",
+      "bullets": [
+        "2.6.2"
+      ]
+    },
+    {
+      "text": "Evaluate cognitive load theory with concepts, including how load is measured and how it changes with expertise.",
+      "bullets": [
+        "2.6.3"
+      ]
+    },
+    {
+      "text": "Answer Paper 1 Section A, B and C questions on cognitive load with explained examples.",
+      "bullets": [
+        "2.6.1",
+        "2.6.2",
+        "2.6.3"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1",
+    "2.2"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "Sweller cognitive load",
+    "intrinsic extraneous germane load",
+    "worked example effect",
+    "split-attention effect",
+    "expertise reversal effect",
+    "working memory overload"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-waiter-order",
+      "prompt": "A waiter takes an order for a table of six without writing it down. While he silently repeats it on his way to the kitchen, a customer stops him with a question, and he forgets two of the dishes. Where was the order being held?",
+      "hint": "Ask which store holds a little information for seconds, kept alive by repetition.",
+      "options": [
+        {
+          "text": "long-term memory",
+          "correct": false
+        },
+        {
+          "text": "sensory memory",
+          "correct": false
+        },
+        {
+          "text": "a schema for orders",
+          "correct": false
+        },
+        {
+          "text": "short-term memory",
+          "correct": true
+        }
+      ],
+      "explain": "Silent repetition keeps a few items available for seconds; the interruption broke it, so items were lost from the short-term store. Long-term memory would not lose them so fast, and sensory memory holds raw input for only a second or two. Revise it in {{lesson:2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "short-term memory"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-rugby-match",
+      "prompt": "Tomás has watched football all his life. At his first rugby match he expects two teams, a referee and a scoreboard, and is puzzled when players pass the ball backwards. What set up his expectations?",
+      "hint": "Ask what kind of stored knowledge he brought from earlier games.",
+      "options": [
+        {
+          "text": "a stereotype about rugby players",
+          "correct": false
+        },
+        {
+          "text": "a schema built from past matches",
+          "correct": true
+        },
+        {
+          "text": "his sensory memory of the pitch",
+          "correct": false
+        },
+        {
+          "text": "the capacity of his working memory",
+          "correct": false
+        }
+      ],
+      "explain": "Organized knowledge from many football matches told him what a match contains, and it did not fit rugby's passing rule. A stereotype is a belief about a group of people, and capacity limits do not create expectations. Revise it in {{lesson:2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "a schema built from past matches"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "limited-memory",
+      "heading": "Why working memory limits learning",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Try to learn a new phone number while someone reads you directions: part of it drops out. Recalling your own number while listening is easy. That gap between new and well-known information is the heart of cognitive load theory."
+        },
+        {
+          "type": "definition",
+          "term": "cognitive load theory",
+          "statement": "Sweller's theory that learning new information is limited by the small capacity of working memory, while knowledge already stored as schemas in long-term memory is not limited in this way. Instruction should therefore cut load that does not help learning and support the building of schemas.",
+          "plain": "Teach in a way that fits a narrow doorway into memory."
+        },
+        {
+          "type": "definition",
+          "term": "cognitive load",
+          "statement": "The total demand a task makes on working memory at one time. When it is more than working memory can handle, information is lost and learning suffers.",
+          "plain": "How full your working memory is right now."
+        },
+        {
+          "type": "text",
+          "text": "The theory builds on {{lesson:2.1}}. Like the [[multi-store-model|multi-store model]], it separates a small, brief store from a vast, lasting one; like the [[working-memory-model|working memory model]], it treats the small store as a workspace. Its claims about learning:"
+        },
+        {
+          "type": "text",
+          "text": "1. Working memory can hold and process only a few new elements at once, and loses them within seconds unless they are rehearsed, as [[short-term-memory|short-term memory]] does."
+        },
+        {
+          "type": "text",
+          "text": "2. [[long-term-memory|Long-term memory]] has no known capacity limit. It stores knowledge as [[schema|schemas]]."
+        },
+        {
+          "type": "text",
+          "text": "3. A schema enters working memory as one element. An idea a beginner must juggle as ten separate pieces, an expert handles as one."
+        },
+        {
+          "type": "text",
+          "text": "4. Learning means building schemas and practising them until they run automatically, with little working memory needed."
+        },
+        {
+          "type": "text",
+          "text": "5. So the limit bites on new information, and teaching that ignores it overloads beginners."
+        },
+        {
+          "type": "text",
+          "text": "Chase and Simon (1973) showed this with chess. After a brief look, a master rebuilt real game positions far more accurately than a beginner, but with pieces placed at random most of his advantage disappeared. Schemas turn a real position into a few familiar groups; a random board offers nothing to group."
+        },
+        {
+          "type": "check",
+          "id": "check-sound-desk",
+          "prompt": "An experienced sound engineer and a first-time volunteer each hear the same nine spoken steps for setting up a mixing desk before a concert. The engineer recalls almost all of them; the volunteer recalls four. Which explanation fits cognitive load theory best?",
+          "hint": "Ask what the engineer brings to the task that the volunteer lacks.",
+          "options": [
+            {
+              "text": "his working memory holds more items than a beginner's",
+              "correct": false
+            },
+            {
+              "text": "both hold the same number of items, so effort explains it",
+              "correct": false
+            },
+            {
+              "text": "he paid more attention, so less faded from sensory memory",
+              "correct": false
+            },
+            {
+              "text": "he groups the familiar steps into a few known units",
+              "correct": true
+            }
+          ],
+          "explain": "His schemas group the routine steps, so nine steps fill only a few slots. Their capacity is about equal, so capacity cannot explain the gap: what fills it differs. Expertise changes stored knowledge, not working memory's size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "he groups the familiar steps into a few known units"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-loads",
+      "heading": "Intrinsic, extraneous and germane load",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A new alphabet and its language's grammar are both hard to learn, but in different ways. The theory separates load into three types."
+        },
+        {
+          "type": "definition",
+          "term": "intrinsic load",
+          "statement": "The load that comes from the material itself: how many of its elements must be processed together, given what the learner already knows. It changes only when the task or the learner's knowledge changes, for example by teaching parts first, not when the layout improves.",
+          "plain": "How hard the topic is, for you, right now."
+        },
+        {
+          "type": "definition",
+          "term": "extraneous load",
+          "statement": "Load caused by the way material is presented or a task is set that does not help learning, such as searching between separated sources or reading the same words twice. Good design removes it. It is not the same as an extraneous variable in an experiment.",
+          "plain": "Wasted effort caused by the design."
+        },
+        {
+          "type": "definition",
+          "term": "germane load",
+          "statement": "The working memory effort a learner devotes to understanding the material and building schemas. Unlike extraneous load it helps learning; Sweller (2010) later described it as capacity given to intrinsic load, not a separate source.",
+          "plain": "The useful effort of making sense of something."
+        },
+        {
+          "type": "text",
+          "text": "Element interactivity sets intrinsic load. Each word in a vocabulary list can be learned alone. Solving 3x + 5 = 20 means handling the terms, the equals sign and each operation together, until schemas for these steps make it lighter."
+        },
+        {
+          "type": "text",
+          "text": "How the three fit together:"
+        },
+        {
+          "type": "text",
+          "text": "1. Intrinsic and extraneous load together take up working memory."
+        },
+        {
+          "type": "text",
+          "text": "2. If together they exceed its capacity, information is lost and learning fails."
+        },
+        {
+          "type": "text",
+          "text": "3. Capacity that is left can go into germane processing, if the learner engages with the material."
+        },
+        {
+          "type": "text",
+          "text": "4. So teaching should remove extraneous load, pitch intrinsic load to the learner's level, and encourage germane effort."
+        },
+        {
+          "type": "figure",
+          "id": "2-6-load-model",
+          "alt": "Diagram of cognitive load theory. A box reading The material (intrinsic load) and a box reading How it is presented (extraneous load) both have arrows into a box reading Working memory: only a few new elements at once. An arrow labelled germane processing builds schemas runs from working memory to a box reading Long-term memory: schemas, no known capacity limit. An arrow labelled schemas return as single units runs back from long-term memory to working memory.",
+          "caption": "Intrinsic and extraneous load compete for the same small working memory; the capacity left can build schemas."
+        },
+        {
+          "type": "text",
+          "text": "Research effects that show design changing load:"
+        },
+        {
+          "type": "text",
+          "text": "Worked-example effect. For beginners, studying solved examples leads to better learning than solving the same problems unaided, because searching for a solution uses up capacity."
+        },
+        {
+          "type": "text",
+          "text": "Split-attention effect. When a diagram and its explanation sit apart, learners hold one in mind while searching the other. Chandler and Sweller (1991) found that placing the explanation within the diagram led to better learning."
+        },
+        {
+          "type": "text",
+          "text": "Redundancy effect. Material learners do not need, such as a narrator reading aloud the exact words on screen, adds load instead of helping."
+        },
+        {
+          "type": "text",
+          "text": "Expertise reversal effect. Support that helps beginners can hinder experts, who must process steps they already know (Kalyuga et al., 2003)."
+        },
+        {
+          "type": "example",
+          "id": "ex-a-clt",
+          "question": "Paper 1 Section A style. Explain cognitive load theory, using one example. [4]",
+          "steps": [
+            "Plan: the working memory limit and the role of schemas, the three loads, then one hypothetical example that shows a load rising and its effect, linked back to the theory. This meets the 3–4 band."
+          ],
+          "answer": "Cognitive load theory proposes that working memory can process only a few new elements at once, while long-term memory stores knowledge as schemas, which working memory handles as single units. Intrinsic load comes from how many elements of the material interact; extraneous load comes from poor presentation and wastes capacity; germane load is the effort spent building schemas. Imagine a beginner learning guitar chords from a book that prints the song on one page and the finger diagrams six pages later. Each chord means placing several fingers on the right strings at once, so intrinsic load is already high. Turning back and forth while holding a shape in mind adds extraneous load, leaving little capacity for germane processing, so the chords are slow to stick. A diagram above each line would free that capacity for learning the shapes.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "working memory few new elements; schemas in LTM handled as single units; intrinsic = interacting elements, extraneous = presentation, germane = schema building; hypothetical guitar beginner: several fingers at once (intrinsic), turning six pages back and forth (extraneous), little capacity left for germane, diagram above the song frees capacity",
+            "requires": [
+              [
+                "working memory"
+              ],
+              [
+                "few"
+              ],
+              [
+                "schemas"
+              ],
+              [
+                "intrinsic"
+              ],
+              [
+                "extraneous"
+              ],
+              [
+                "germane"
+              ],
+              [
+                "guitar"
+              ],
+              [
+                "six pages",
+                "back and forth"
+              ],
+              [
+                "little capacity"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "extraneous variable"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-two-topics",
+          "prompt": "Maya revises two topics from the same textbook, set out in the same way. Topic A is ten separate definitions. Topic B is a circuit of five components, where changing any one changes the current through the others. She finds Topic B far harder, although it has fewer parts. Which kind of load best explains the difference?",
+          "hint": "Compare what is the same and what differs between the two topics.",
+          "options": [
+            {
+              "text": "extraneous load",
+              "correct": false
+            },
+            {
+              "text": "intrinsic load",
+              "correct": true
+            },
+            {
+              "text": "germane load",
+              "correct": false
+            },
+            {
+              "text": "neither, as fewer parts means less load",
+              "correct": false
+            }
+          ],
+          "explain": "The layout is the same, so presentation is not the difference. Topic B's parts interact and must be held together: intrinsic load. Load depends on interaction, not just the number of parts.",
+          "verify": {
+            "kind": "choice",
+            "truth": "intrinsic load"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-bookshelf",
+          "prompt": "The instructions for a flat-pack bookshelf print all twelve assembly steps as text on the first page and the labelled drawings of the parts on the last page. Which change would most reduce extraneous load without changing what has to be learned?",
+          "hint": "Ask which change alters only the presentation.",
+          "options": [
+            {
+              "text": "leave out the three hardest steps of the assembly",
+              "correct": false
+            },
+            {
+              "text": "add a paragraph describing every drawing in words",
+              "correct": false
+            },
+            {
+              "text": "print each step beside the drawing it refers to",
+              "correct": true
+            },
+            {
+              "text": "tell buyers to read every step before any drawing",
+              "correct": false
+            }
+          ],
+          "explain": "Putting each step beside its drawing ends the search between pages, the split-attention load. Leaving out steps changes the task itself, which is intrinsic load, and describing the drawings again in words adds redundant material. Reading all the text first means holding twelve steps in mind.",
+          "verify": {
+            "kind": "choice",
+            "truth": "print each step beside the drawing it refers to"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-puncture-reasoning",
+          "prompt": "Jonas is learning to fix a bicycle puncture from a short, clearly laid-out video. After each step he pauses it and asks himself why that step comes next, such as why he runs his fingers round the inside of the tyre before fitting the new tube. In cognitive load theory, which kind of load is this reasoning effort?",
+          "hint": "Ask where the effort comes from and what it does for his learning.",
+          "options": [
+            {
+              "text": "extraneous load",
+              "correct": false
+            },
+            {
+              "text": "intrinsic load",
+              "correct": false
+            },
+            {
+              "text": "germane load",
+              "correct": true
+            },
+            {
+              "text": "no load, as the video already shows every step",
+              "correct": false
+            }
+          ],
+          "explain": "His reasoning ties each step to why it works, building a schema for repairs: germane load. It is extra effort but not wasted, and the video is clear, so it is not extraneous load. Intrinsic load comes from the repair's own interacting steps, which his pausing does not change. Even a step that is shown takes capacity to understand.",
+          "verify": {
+            "kind": "choice",
+            "truth": "germane load"
+          }
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "heading": "Cognitive load in learning and thinking",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Why show solved examples before setting problems? The theory grew out of that question."
+        },
+        {
+          "type": "text",
+          "text": "Sweller (1988) argued that beginners solving problems alone use means-ends analysis: searching for a move that narrows the gap to the goal. The search fills working memory, so a learner can solve a problem and learn little about how."
+        },
+        {
+          "type": "text",
+          "text": "Study: Sweller and Cooper (1985). Aim. To find out whether studying worked examples helps students learn algebra more efficiently than solving the same kinds of problems themselves."
+        },
+        {
+          "type": "text",
+          "text": "Method. An experiment with an independent samples design. School students learning algebra either studied worked examples, each followed by a similar problem to solve, or solved all the problems themselves. Both groups then took the same test."
+        },
+        {
+          "type": "text",
+          "text": "Findings. The worked-example group finished the learning phase faster. On test problems similar to those studied, they were faster and made fewer errors. The advantage did not extend to problems that differed from those studied. Conclusion. Searching for solutions uses capacity that worked examples free for building schemas, at least for problems close to the ones learned."
+        },
+        {
+          "type": "text",
+          "text": "Evaluation. Strength: both groups met the same kinds of problems and the same test, so the difference fits the change in format rather than the content (causality). Limitation: load itself was not measured; it was inferred from time and errors, so the reason the examples helped is an interpretation (measurement)."
+        },
+        {
+          "type": "text",
+          "text": "The worked-example effect has been replicated many times with beginners in maths, science and technical subjects (reviewed by Sweller, van Merriënboer and Paas, 2019), though it shrinks and can reverse as learners gain expertise (expertise reversal, above)."
+        },
+        {
+          "type": "text",
+          "text": "Load also helps explain thinking outside lessons. Experts think faster because schemas turn a whole pattern into one element, as with the chess master. When working memory is busy, people lean on fast, automatic thinking: in {{lesson:2.3}}, Shiv and Fedorikhin (1999) found that, with the real desserts in front of them, people holding a seven-digit number chose cake over fruit salad more often than people holding a two-digit number."
+        },
+        {
+          "type": "hlNote",
+          "text": "HL: whether screens, notifications or AI tutors add or remove load is part of the technology extension.",
+          "lesson": "9.3"
+        },
+        {
+          "type": "text",
+          "text": "Imagine a teacher compares two existing Year 10 classes learning probability tree diagrams. Class 1 studies worked examples, each followed by a similar problem; Class 2 solves the same problems unaided. A week later both sit the same 20-mark test and rate the lessons' mental effort from 1 to 9. The results are invented."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{l|c|c|c} \\text{Class} & \\text{Students} & \\text{Mean test score (out of 20)} & \\text{Mean effort rating (1 to 9)} \\\\ \\hline \\text{1: worked examples} & 24 & 15.5 & 4.0 \\\\ \\text{2: problems unaided} & 24 & 11.0 & 6.5 \\end{array}$"
+        },
+        {
+          "type": "check",
+          "id": "check-class-percent",
+          "prompt": "Using the table, by what percentage is Class 1's mean test score higher than Class 2's? Give your answer to 1 decimal place.",
+          "hint": "Find the gap first, then compare it with the score you are measuring the increase from.",
+          "answer": {
+            "value": 40.9,
+            "tolerance": 0
+          },
+          "explain": "The gap is 15.5 − 11.0 = 4.5 marks, and 4.5 ÷ 11.0 × 100 ≈ 40.9%. Dividing by Class 1's mean instead, 4.5 ÷ 15.5 × 100 ≈ 29.0%, uses the wrong base.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(15.5-11.0)/11.0*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-class-design",
+          "prompt": "The teacher concludes that worked examples caused Class 1's higher scores. Which description of the design, and what it means for her conclusion, is right?",
+          "hint": "Ask how students ended up in each condition.",
+          "options": [
+            {
+              "text": "a true experiment, so only the instruction can explain the gap",
+              "correct": false
+            },
+            {
+              "text": "a quasi-experiment, so the classes can differ in other ways",
+              "correct": true
+            },
+            {
+              "text": "a natural experiment, so the teacher cannot have set the instruction",
+              "correct": false
+            },
+            {
+              "text": "a correlational study, so the two class means cannot be compared",
+              "correct": false
+            }
+          ],
+          "explain": "The teacher set the instruction but used existing classes, with no random allocation: a quasi-experiment. Class 1 might already have had stronger students. A natural experiment's IV varies without the researcher, and group means can be compared in any experiment.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a quasi-experiment, so the classes can differ in other ways"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-accountants",
+          "prompt": "An online spreadsheet course shows every formula as a full worked example, with each click explained. Beginners learn well from it. Accountants who use spreadsheets every day take the same course. What does cognitive load theory predict for the accountants?",
+          "hint": "Ask how the load of a worked example depends on the learner.",
+          "options": [
+            {
+              "text": "they will learn most, as worked examples help every learner",
+              "correct": false
+            },
+            {
+              "text": "they will learn as much as beginners, as the course is identical",
+              "correct": false
+            },
+            {
+              "text": "they may learn less, as experts have less working memory to spare",
+              "correct": false
+            },
+            {
+              "text": "they may learn less, as processing steps they know adds load",
+              "correct": true
+            }
+          ],
+          "explain": "Expertise reversal: for people who already have the schemas, full worked steps are redundant, and processing them uses capacity. The same course does not load everyone equally, and expertise does not shrink working memory.",
+          "verify": {
+            "kind": "choice",
+            "truth": "they may learn less, as processing steps they know adds load"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-b-coding-club",
+          "question": "Paper 1 Section B style, learning and cognition. A volunteer runs an after-school coding club for 11-year-olds who have never programmed. In the first session she gives each child an empty screen and one task: make a cartoon cat jump when the space bar is pressed. The commands they need are explained on a printed sheet, and a help window listing the same commands covers half of the screen. Most children give up within twenty minutes, while two older members with two years of coding finish quickly and say they ignored the sheet. Explain the children's difficulties with reference to cognitive load theory. [6]",
+          "steps": [
+            "Plan: the limit and the loads in two or three sentences, then each detail tied to a load: beginners and the task (intrinsic), the empty screen (unaided search), the sheet and the help window (split attention), the older members (schemas). Apply; don't evaluate. This meets the 5–6 band."
+          ],
+          "answer": "Cognitive load theory proposes that working memory can handle only a few new elements at once, so learning fails when intrinsic and extraneous load together exceed its capacity. The children have never programmed, so they have no schemas for commands: making the cat jump means holding the key press, the jump command and the order of steps together, a high intrinsic load for them. The empty screen gives no worked example, so they must search for moves towards the goal, which uses up capacity. The printed sheet and the help window add extraneous load: the children switch between paper and screen while holding half-formed code in mind, and the window hides half of their work. Little capacity is left for germane processing, so giving up fits the theory. The two older members have schemas that bundle these commands into single units, so the task barely loads them and the sheet is redundant.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "WM few new elements, fails when intrinsic + extraneous exceed capacity; never programmed so no schemas, many interacting elements = high intrinsic; empty screen = unaided search, no worked example; printed sheet and help window = split attention, extraneous; little left for germane; older members have schemas, sheet redundant",
+            "requires": [
+              [
+                "working memory"
+              ],
+              [
+                "no schemas",
+                "never programmed"
+              ],
+              [
+                "intrinsic"
+              ],
+              [
+                "empty screen"
+              ],
+              [
+                "worked example"
+              ],
+              [
+                "printed sheet"
+              ],
+              [
+                "help window"
+              ],
+              [
+                "extraneous"
+              ],
+              [
+                "germane"
+              ],
+              [
+                "older members"
+              ]
+            ],
+            "forbids": [
+              "proves",
+              "extraneous variable"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "heading": "Concepts and evaluation",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Causality, a strength. Many experiments keep the content fixed and change only the format, as with worked examples and integrated diagrams. Where learners are randomly allocated, a difference in learning can be put down to the format, at least for the short lessons on well-structured topics, such as algebra, that most studies use."
+        },
+        {
+          "type": "text",
+          "text": "Measurement, a limitation. Load cannot be observed. Most studies use a single 1–9 rating of mental effort, introduced by Paas (1992), or infer load from scores and time. One rating cannot show which type of load a learner felt, and de Jong (2010) argued that the theory can explain almost any result after the event: a format that helps cut extraneous load, one that fails added it."
+        },
+        {
+          "type": "text",
+          "text": "Change, a strength. The theory predicts that the same lesson loads a learner differently as their knowledge grows, and research supports this: support that helps beginners can hinder experts (Kalyuga et al., 2003). So good teaching fades help as schemas form."
+        },
+        {
+          "type": "text",
+          "text": "Perspective, a limitation. The theory treats learning as processing in one learner's working memory. It says little about motivation, emotion or the social setting, yet a bored or anxious learner may not use spare capacity at all."
+        },
+        {
+          "type": "check",
+          "id": "check-concept-pupil",
+          "prompt": "A study measures cognitive load by the size of learners' pupils, which widen with mental effort. A critic notes that pupils also widen in dim light and when a learner feels nervous. Which concept does the critic's point concern?",
+          "hint": "Ask what the critic's point would make you doubt.",
+          "options": [
+            {
+              "text": "causality",
+              "correct": false
+            },
+            {
+              "text": "perspective",
+              "correct": false
+            },
+            {
+              "text": "change",
+              "correct": false
+            },
+            {
+              "text": "measurement",
+              "correct": true
+            }
+          ],
+          "explain": "The critic doubts that pupil size records load alone, since light and nerves change it too: measurement. Nerves tempt perspective, but the critic is not saying the theory leaves out emotion, only that emotion distorts the reading. Nothing is said about a design causing learning or about knowledge growing.",
+          "verify": {
+            "kind": "choice",
+            "truth": "measurement"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-judge-a",
+          "prompt": "Section A: \"Explain extraneous load, using one example.\" [4] A student writes that extraneous load is the difficulty of the topic itself. Then she gives a clear, well-linked example of a maths slide crowded with cartoons that pull students' eyes away from the method. What mainly keeps the answer out of the top band?",
+          "hint": "Check each part of the answer against the term in the question.",
+          "options": [
+            {
+              "text": "it uses a hypothetical example instead of a published study",
+              "correct": false
+            },
+            {
+              "text": "it does not evaluate the theory with one of the concepts",
+              "correct": false
+            },
+            {
+              "text": "it does not name Sweller as the source of the theory",
+              "correct": false
+            },
+            {
+              "text": "its definition describes intrinsic load, not extraneous load",
+              "correct": true
+            }
+          ],
+          "explain": "The example fits extraneous load, but the definition is that of intrinsic load, so the knowledge is inaccurate. Section A accepts a hypothetical example, asks for no evaluation and does not require the theorist's name.",
+          "verify": {
+            "kind": "choice",
+            "truth": "its definition describes intrinsic load, not extraneous load"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Section C plan. \"In the context of learning and cognition, to what extent does cognitive load theory explain why some ways of teaching work better than others?\" [15]"
+        },
+        {
+          "type": "example",
+          "id": "ex-c-paragraph",
+          "question": "Plan the Section C question above, then write argument 2 in full.",
+          "steps": [
+            "Claim. The theory explains well why format matters for beginners on well-structured topics, but its loads are hard to measure and it leaves out motivation.",
+            "Argument 1, causality (strength). Format experiments with content fixed: Sweller and Cooper (1985), Chandler and Sweller (1991).",
+            "Argument 2, measurement (limitation). Load is rated or inferred, not observed: the paragraph below.",
+            "Argument 3, change (strength). Expertise reversal explains why the best method changes as learners progress (Kalyuga et al., 2003).",
+            "Counter-argument, perspective. Motivation and emotion decide whether spare capacity is used, and the theory does not explain them.",
+            "Conclusion: the next example. With these, the answer meets the 13–15 band: concepts explained, linked to evidence and judged."
+          ],
+          "answer": "Measurement limits how far the theory can explain why teaching methods differ, because cognitive load cannot be observed. Most studies use one 1–9 effort rating, as Paas (1992) proposed, or infer load from scores and time. A single rating cannot separate intrinsic, extraneous and germane load, yet the explanations depend on that split. In Sweller and Cooper (1985), load itself was never measured: reduced load is the theory's interpretation of faster learning and fewer errors. De Jong (2010) warned that this lets the theory account for almost any finding after the event. So the evidence shows that format changes learning, but it cannot confirm that load is the reason, which weakens the theory as an explanation rather than a description.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "measurement; load cannot be observed; single 1-9 effort rating (Paas 1992) or inferred from scores/time; cannot separate the three loads; Sweller and Cooper load never measured, interpretation; de Jong (2010) post hoc; format changes learning but load as reason unconfirmed",
+            "requires": [
+              [
+                "measurement"
+              ],
+              [
+                "cannot be observed"
+              ],
+              [
+                "1–9",
+                "rate"
+              ],
+              [
+                "intrinsic, extraneous and germane"
+              ],
+              [
+                "Sweller and Cooper"
+              ],
+              [
+                "interpretation"
+              ],
+              [
+                "De Jong",
+                "de Jong"
+              ],
+              [
+                "after the event"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-c-conclusion",
+          "question": "Write the conclusion for the same Section C question.",
+          "steps": [
+            "Answer \"to what extent\" directly, consistent with the arguments, with no new evidence."
+          ],
+          "answer": "Overall, cognitive load theory explains to a large extent why some teaching works better for beginners: changing only the format, as with worked examples, gives reliable gains, and expertise reversal explains why the best method changes as learners progress. It explains less about why, because load is rated or inferred rather than measured by type, and it leaves out the motivation that decides whether spare capacity is used. It is a strong guide to teaching beginners on well-structured topics, not a complete account of learning.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "large extent for beginners: format experiments show gains, expertise reversal explains changing best method; less about why since load is rated/inferred, motivation left out; strong guide for beginners on well-structured topics, not complete account",
+            "requires": [
+              [
+                "large extent"
+              ],
+              [
+                "format"
+              ],
+              [
+                "expertise reversal"
+              ],
+              [
+                "inferred"
+              ],
+              [
+                "motivation"
+              ]
+            ],
+            "forbids": [
+              "proves"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Cognitive load theory: working memory can process only a few new elements at once, while long-term memory holds schemas without a known limit, and working memory treats each schema as one element. Learning is building and automating schemas.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Intrinsic load comes from how many elements of the material interact, relative to what the learner knows; extraneous load comes from presentation that does not help learning; germane load is effort spent building schemas. Teaching should remove extraneous load and pitch intrinsic load to the learner.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Sweller and Cooper (1985): school students who studied worked algebra examples learned faster and made fewer errors on similar problems than students who solved the problems unaided; the gain did not extend to dissimilar problems.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Expertise reversal (Kalyuga et al., 2003): support that helps beginners, such as full worked examples, can hinder learners who already have the schemas.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Evaluation: causality is a strength where only the format varies and learners are randomly allocated; measurement is a limitation because load is rated or inferred, not observed, and one effort rating cannot separate the three types.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Confusing extraneous load with an extraneous variable. One is wasted effort caused by presentation; the other is an uncontrolled factor in an experiment.",
+    "Saying the aim is to cut all load. Intrinsic load comes with the material and germane effort builds schemas: remove the extraneous load and keep the useful effort.",
+    "Claiming experts have a bigger working memory. Their advantage comes from schemas in long-term memory, which let them treat many elements as one.",
+    "Saying worked examples always help. They help beginners; for learners who already have the schemas they can add load (expertise reversal)."
+  ],
+  "examTips": [
+    "Paper 1 Section A (4 marks), \"Explain\" with one example: give the working memory limit and the load types, then show which load rises or falls in your example and what that does to learning. A study or a hypothetical example is equally acceptable; an example that is named but not explained cannot reach the 3–4 band.",
+    "Paper 1 Section B (6 marks): tie each scenario detail to one load, such as a learner's lack of experience to intrinsic load and a separated diagram or sheet to extraneous load. Theory with no link to the scenario's details misses the 5–6 band.",
+    "Paper 1 Section C (15 marks): name the concept for each point and explain how it applies (measurement: one effort rating cannot separate the three loads). A concept named but not linked does not reach the top band."
+  ],
+  "readingMinutes": 31
+}

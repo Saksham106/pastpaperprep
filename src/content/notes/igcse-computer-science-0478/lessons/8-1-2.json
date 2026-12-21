@@ -189,10 +189,6 @@
           "hint": "Follow the lines in order and note when each variable is first given a value.",
           "options": [
             {
-              "text": "line 6 should come after line 8",
-              "correct": true
-            },
-            {
               "text": "line 9 should come before line 6",
               "correct": false
             },
@@ -203,6 +199,10 @@
             {
               "text": "line 3 should come after line 8",
               "correct": false
+            },
+            {
+              "text": "line 6 should come after line 8",
+              "correct": true
             }
           ],
           "explain": "Line 6 multiplies by `LapLength` before line 8 inputs it, so there is no lap length to use yet. Moving line 6 after line 8 fixes it. Moving line 9 earlier would output the distance before it is worked out, and line 8 must stay after its prompt.",
@@ -225,16 +225,16 @@
           "hint": "Write down every OUTPUT in the order it runs, prompts included.",
           "options": [
             {
-              "text": "Laps? Lap length in metres? Distance: 2400 m",
-              "correct": true
-            },
-            {
               "text": "Distance: 2400 m",
               "correct": false
             },
             {
               "text": "Laps? Lap length in metres? Distance: 2400",
               "correct": false
+            },
+            {
+              "text": "Laps? Lap length in metres? Distance: 2400 m",
+              "correct": true
             },
             {
               "text": "Laps? Lap length in metres? Distance: 406 m",
@@ -321,12 +321,12 @@
           "hint": "Test the condition with the value typed, then follow only the path it chooses.",
           "options": [
             {
-              "text": "Days late? Fine: 0 pence",
-              "correct": true
-            },
-            {
               "text": "Days late? Fine: 20 pence",
               "correct": false
+            },
+            {
+              "text": "Days late? Fine: 0 pence",
+              "correct": true
             },
             {
               "text": "Fine: 0 pence",
@@ -498,10 +498,6 @@
           "hint": "Test the condition with the value typed, then work out the expression on the path it chooses.",
           "options": [
             {
-              "text": "Words right out of 20? Words needed: 4",
-              "correct": true
-            },
-            {
               "text": "Words right out of 20? Words needed: -4",
               "correct": false
             },
@@ -512,6 +508,10 @@
             {
               "text": "Words needed: 4",
               "correct": false
+            },
+            {
+              "text": "Words right out of 20? Words needed: 4",
+              "correct": true
             }
           ],
           "explain": "`11 >= 15` is FALSE, so the ELSE statement runs and outputs $15 - 11 = 4$ after its message. Working out `WordsRight - 15` instead gives −4. Star earned would need the condition TRUE. The prompt is output first, so it is part of the answer.",
@@ -557,16 +557,16 @@
           "hint": "Compare 4 with each case value in order, then carry on after ENDCASE.",
           "options": [
             {
-              "text": "Dial setting? Setting not recognised Target: 18",
-              "correct": true
-            },
-            {
               "text": "Dial setting? Setting not recognised",
               "correct": false
             },
             {
               "text": "Dial setting? Target: 23",
               "correct": false
+            },
+            {
+              "text": "Dial setting? Setting not recognised Target: 18",
+              "correct": true
             },
             {
               "text": "Dial setting? Target: 18",
@@ -591,12 +591,12 @@
           "hint": "Look at what decides each result, then at what each kind of statement can test.",
           "options": [
             {
-              "text": "IF, because each award covers a range of times",
-              "correct": true
-            },
-            {
               "text": "CASE, because there are three different awards",
               "correct": false
+            },
+            {
+              "text": "IF, because each award covers a range of times",
+              "correct": true
             },
             {
               "text": "CASE, because only one variable is tested",
@@ -673,12 +673,12 @@
           "hint": "Compare the character typed with each case value exactly as it is written.",
           "options": [
             {
-              "text": "Cup size (S, M or L)? Unknown size",
-              "correct": true
-            },
-            {
               "text": "Cup size (S, M or L)? Price: 3 pounds",
               "correct": false
+            },
+            {
+              "text": "Cup size (S, M or L)? Unknown size",
+              "correct": true
             },
             {
               "text": "Cup size (S, M or L)? Price: 3 pounds Unknown size",

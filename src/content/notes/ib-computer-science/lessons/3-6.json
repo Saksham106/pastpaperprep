@@ -62,10 +62,6 @@
       "hint": "Which field needs only one key field?",
       "options": [
         {
-          "text": "StudentName",
-          "correct": true
-        },
-        {
           "text": "Mark",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "none of the fields",
           "correct": false
+        },
+        {
+          "text": "StudentName",
+          "correct": true
         }
       ],
       "explain": "StudentName depends on StudentID alone, part of the key. Mark needs both fields of the key, and ModuleCode is part of the key itself. Revise it in {{lesson:3.5}}.",
@@ -91,12 +91,12 @@
       "hint": "Look for a non-key field that decides another non-key field.",
       "options": [
         {
-          "text": "DockStreet depends on DockID",
-          "correct": true
-        },
-        {
           "text": "Colour depends on BikeID",
           "correct": false
+        },
+        {
+          "text": "DockStreet depends on DockID",
+          "correct": true
         },
         {
           "text": "DockID depends on BikeID",
@@ -120,12 +120,12 @@
       "hint": "A foreign key field holds one value per record.",
       "options": [
         {
-          "text": "a linking table holding both foreign keys",
-          "correct": true
-        },
-        {
           "text": "a TeacherID field in COURSE",
           "correct": false
+        },
+        {
+          "text": "a linking table holding both foreign keys",
+          "correct": true
         },
         {
           "text": "a CourseID field in TEACHER",
@@ -444,10 +444,6 @@
           "hint": "Test each option against the rules: could two lessons share its values?",
           "options": [
             {
-              "text": "LearnerID, LessonDate and StartTime",
-              "correct": true
-            },
-            {
               "text": "LearnerID and InstructorID",
               "correct": false
             },
@@ -458,6 +454,10 @@
             {
               "text": "InstructorID alone",
               "correct": false
+            },
+            {
+              "text": "LearnerID, LessonDate and StartTime",
+              "correct": true
             }
           ],
           "explain": "A learner never has two lessons at once, so learner, date and start time pick out one lesson. LearnerID and InstructorID repeat for every lesson with that instructor, LearnerID and LessonDate repeat on a two-lesson day, and one instructor teaches many lessons.",
@@ -635,10 +635,6 @@
           "hint": "Would a stored Age stay correct for a whole year?",
           "options": [
             {
-              "text": "leave it out and calculate it in a query",
-              "correct": true
-            },
-            {
               "text": "store it in the member table",
               "correct": false
             },
@@ -649,6 +645,10 @@
             {
               "text": "make it part of the primary key",
               "correct": false
+            },
+            {
+              "text": "leave it out and calculate it in a query",
+              "correct": true
             }
           ],
           "explain": "Age is a derived field, calculated from DateOfBirth, so a stored copy in MEMBER goes out of date on each birthday. A table keyed by Age, or a key containing it, doesn't identify members.",

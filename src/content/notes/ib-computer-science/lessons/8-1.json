@@ -84,16 +84,16 @@
       "hint": "Who left, and who was behind them?",
       "options": [
         {
-          "text": "Omar",
-          "correct": true
-        },
-        {
           "text": "Priya",
           "correct": false
         },
         {
           "text": "Lena",
           "correct": false
+        },
+        {
+          "text": "Omar",
+          "correct": true
         }
       ],
       "explain": "Dequeue removes Lena, the first to join, so Omar is now at the front. Priya is at the rear. Revise it in {{lesson:6.9}}.",
@@ -243,12 +243,12 @@
               "correct": false
             },
             {
-              "text": "dequeue() removes and returns the job at the front",
-              "correct": false
-            },
-            {
               "text": "jobs are kept in a circular array of 40 slots",
               "correct": true
+            },
+            {
+              "text": "dequeue() removes and returns the job at the front",
+              "correct": false
             },
             {
               "text": "dequeue() on an empty queue is an error",
@@ -268,12 +268,12 @@
           "hint": "Which song must come out of the history first?",
           "options": [
             {
-              "text": "stack, last in first out",
-              "correct": true
-            },
-            {
               "text": "queue, first in first out",
               "correct": false
+            },
+            {
+              "text": "stack, last in first out",
+              "correct": true
             },
             {
               "text": "set, unordered with no repeats",
@@ -347,10 +347,6 @@
           "hint": "Draw the stack after each line. The lone pop prints nothing.",
           "options": [
             {
-              "text": "Undo yew Undo ash Undo oak",
-              "correct": true
-            },
-            {
               "text": "Undo yew Undo ash Undo elm Undo oak",
               "correct": false
             },
@@ -361,9 +357,13 @@
             {
               "text": "Undo yew Undo ash Undo elm",
               "correct": false
+            },
+            {
+              "text": "Undo yew Undo ash Undo oak",
+              "correct": true
             }
           ],
-          "explain": "The lone pop removes elm, the top item, without printing it. Then ash and yew go on top of oak, and undo pops yew, ash, oak. Keeping elm forgets that pop removes it; oak first reads the stack as first in, first out; the last option pops oak instead of elm.",
+          "explain": "The lone pop removes elm, the top item, without printing it. Then ash and yew go on top of oak, and undo pops yew, ash, oak. Keeping elm forgets that pop removes it; oak first reads the stack as first in, first out; the answer ending Undo elm stops at elm instead of reaching oak.",
           "verify": {
             "kind": "output",
             "truth": "code-undo",
@@ -480,12 +480,12 @@
           "hint": "What happens when `history` is a `LinkedStack`?",
           "options": [
             {
-              "text": "it relies on how ArrayStack stores items, so it fails for a LinkedStack",
-              "correct": true
-            },
-            {
               "text": "it removes the latest edit from the stack",
               "correct": false
+            },
+            {
+              "text": "it relies on how ArrayStack stores items, so it fails for a LinkedStack",
+              "correct": true
             },
             {
               "text": "it is slower than calling pop",
@@ -614,12 +614,12 @@
               "correct": false
             },
             {
-              "text": "renaming the private attribute that marks the front",
-              "correct": false
-            },
-            {
               "text": "renaming dequeue to next_in_line",
               "correct": true
+            },
+            {
+              "text": "renaming the private attribute that marks the front",
+              "correct": false
             }
           ],
           "explain": "The screens call dequeue by name, so renaming an operation breaks every call. The other three change only the hidden implementation, so the screens never notice.",
@@ -635,10 +635,6 @@
           "hint": "How many times does the loop run, and how long does each pass take?",
           "options": [
             {
-              "text": "linear, O(n)",
-              "correct": true
-            },
-            {
               "text": "constant, O(1)",
               "correct": false
             },
@@ -649,6 +645,10 @@
             {
               "text": "logarithmic, O(log n)",
               "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": true
             }
           ],
           "explain": "The loop pops once per item, n passes of constant work: O(n). O(1) ignores the loop, O(n²) assumes each pop walks the whole stack, and O(log n) would need half the items gone each pass.",

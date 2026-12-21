@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "8.3.2",
+  "slug": "photochemical-smog-and-tropospheric-ozone",
+  "title": "Photochemical smog and tropospheric ozone",
+  "level": "AHL",
+  "topic": 8,
+  "summary": "[[photochemical-smog|Photochemical smog]] forms when sunlight drives reactions between nitrogen oxides and volatile organic compounds, making ozone and PANs that were never emitted directly. Strong sunshine, light winds and [[temperature-inversion|temperature inversions]], common in mountain basins and high-rise streets, let it build up. Ozone harms plants, eyes, lungs, rubber and fabrics, and its costs fall hardest on poorer communities.",
+  "goals": [
+    {
+      "text": "Explain how sunlight turns NOx and VOCs into ozone and PANs, the main parts of photochemical smog.",
+      "bullets": [
+        "8.3.8"
+      ]
+    },
+    {
+      "text": "Explain how strong sunshine, light winds and temperature inversions in basins or high-rise streets make smog worse.",
+      "bullets": [
+        "8.3.9"
+      ]
+    },
+    {
+      "text": "Describe and explain daily pollutant graphs, and test a change in local air quality for significance.",
+      "bullets": [
+        "8.3.9"
+      ]
+    },
+    {
+      "text": "Sort the direct effects of ozone into biological and physical ones.",
+      "bullets": [
+        "8.3.10"
+      ]
+    },
+    {
+      "text": "Explain the indirect costs of ozone, and why they weigh more on poorer communities.",
+      "bullets": [
+        "8.3.11"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.3.1",
+    "2.4.1",
+    "6.1.2",
+    "8.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "photochemical smog formation",
+    "temperature inversion and smog",
+    "ground-level ozone effects",
+    "PANs and VOCs",
+    "daily ozone graph explained",
+    "tropospheric ozone health costs"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-soot-generator",
+      "prompt": "A diesel generator at a music festival puffs out soot particles that people nearby breathe in straight away. What kind of pollutant is the soot?",
+      "hint": "Ask whether the soot has to change chemically before it does harm.",
+      "options": [
+        {
+          "text": "secondary pollutant",
+          "correct": false
+        },
+        {
+          "text": "primary pollutant",
+          "correct": true
+        },
+        {
+          "text": "non-point source pollutant",
+          "correct": false
+        }
+      ],
+      "explain": "The soot is harmful as soon as it leaves the exhaust, with no chemical change first, so it is primary; it did not form later from reactions in the air. One generator is a point source, not a non-point source. Revise it in {{lesson:8.3.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "primary pollutant"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-drone-lapse",
+      "prompt": "A drone over a flat, sunny town reads 24 °C just above the ground and 16 °C at 800 m. By how much does the air cool per km of height, in °C?",
+      "hint": "Find the temperature fall first, then scale it to a 1 km climb.",
+      "options": [
+        {
+          "text": "$10\\text{ °C}$",
+          "correct": true
+        },
+        {
+          "text": "$8\\text{ °C}$",
+          "correct": false
+        },
+        {
+          "text": "$20\\text{ °C}$",
+          "correct": false
+        },
+        {
+          "text": "$30\\text{ °C}$",
+          "correct": false
+        }
+      ],
+      "explain": "The air cools by $24 - 16 = 8$ °C over 0.8 km, so $8 \\div 0.8 = 10$ °C per km, the guide's figure of about 1 °C per 100 m. 8 °C forgets that the climb was only 0.8 km; 20 and 30 divide one reading instead of the fall. Revise it in {{lesson:6.1.2}}.",
+      "verify": {
+        "kind": "exact",
+        "truth": "(24-16)/0.8"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "formation",
+      "heading": "How sunlight makes smog",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture Porto Lume, an invented coastal city, on a cloudless July day. By early afternoon a brown haze hangs over it, eyes sting and the air smells sharp. The gases that sting most never came out of an exhaust pipe."
+        },
+        {
+          "type": "definition",
+          "term": "photochemical smog",
+          "statement": "A mixture of air pollutants formed when sunlight drives chemical reactions between [[primary-pollutant|primary pollutants]], mainly [[nitrogen-oxides|nitrogen oxides (NOx)]] and [[volatile-organic-compounds|volatile organic compounds (VOCs)]]. Its main components are the [[secondary-pollutant|secondary pollutants]] [[tropospheric-ozone|tropospheric ozone]] and [[peroxyacyl-nitrates|peroxyacyl nitrates (PANs)]].",
+          "plain": "Haze that sunlight cooks up from exhaust gases and fuel vapour."
+        },
+        {
+          "type": "text",
+          "text": "NOx forms when fuel burns at high temperature, as in car engines and power stations. Nitrogen and oxygen from the air combine inside the hot engine, so traffic is the main city source."
+        },
+        {
+          "type": "definition",
+          "term": "volatile organic compounds (VOCs)",
+          "statement": "Carbon-based compounds that evaporate easily at normal temperatures. Anthropogenic sources include unburnt fuel in exhaust, petrol vapour, paints and solvents; trees release natural VOCs.",
+          "plain": "Carbon chemicals that turn to vapour easily, like the smell of petrol or fresh paint."
+        },
+        {
+          "type": "text",
+          "text": "NOx and VOCs are primary pollutants: they are emitted directly. Sunlight then splits nitrogen dioxide, and the freed oxygen atom joins an oxygen molecule to make ozone."
+        },
+        {
+          "type": "formula",
+          "tex": "\\ce{NO2 ->[sunlight] NO + O} \\qquad \\ce{O + O2 -> O3}",
+          "tag": "learn"
+        },
+        {
+          "type": "text",
+          "text": "On its own, NO would react with the new ozone and remove it again. VOCs break this balance: their breakdown products turn NO back into $\\ce{NO2}$ without using up ozone, so ozone builds up hour by hour. The same reactions join VOC fragments to NOx to make PANs."
+        },
+        {
+          "type": "definition",
+          "term": "peroxyacyl nitrates (PANs)",
+          "statement": "Secondary pollutants formed in sunlight from VOCs and NOx. With tropospheric ozone they are the main components of photochemical smog; they irritate eyes and airways and damage plants.",
+          "plain": "The eye-stinging chemicals in smog, made in the air, not emitted."
+        },
+        {
+          "type": "text",
+          "text": "As a system: the inputs are NOx and VOCs from exhausts, fuel and solvents, VOCs from trees, and energy from sunlight. The central process is a transformation, as primary pollutants change chemically into secondary ones. Outputs leave the city air with the wind, in rain, and as ozone reacts with NO, plants and surfaces."
+        },
+        {
+          "type": "example",
+          "id": "ex-depot-ozone",
+          "question": "Porto Lume has heavy traffic and hot, sunny summers. A fuel storage depot opens on its eastern edge. The depot leaks petrol vapour but emits no NOx and no ozone. That summer, ozone and PAN readings in the districts downwind of the depot rise. Outline possible reasons for the rise. [3]",
+          "steps": [
+            "Petrol vapour adds VOCs, a primary pollutant, to air that already holds NOx from the city's traffic.",
+            "In strong summer sunlight, the NOx and VOCs react photochemically to form ozone and PANs, which are secondary pollutants.",
+            "Products of the extra VOCs turn NO back into $\\ce{NO2}$ without using up ozone, so less ozone is removed and it accumulates."
+          ],
+          "answer": "The depot adds VOCs to the traffic's NOx; in sunlight they react to form the secondary pollutants ozone and PANs, and the VOCs stop NO from removing the ozone.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "VOCs from petrol vapour plus NOx from traffic react in sunlight to form secondary ozone and PANs; VOCs stop NO removing ozone",
+            "requires": [
+              "VOCs",
+              "NOx",
+              "sunlight",
+              "secondary",
+              [
+                "PANs",
+                "peroxyacyl"
+              ]
+            ],
+            "forbids": [
+              "depot emits ozone"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-smog-transfer",
+          "prompt": "In Porto Lume's smog system, which process is a transfer rather than a transformation?",
+          "hint": "A transfer changes where something is; a transformation changes what it is or its state.",
+          "options": [
+            {
+              "text": "a sea breeze carrying PANs inland",
+              "correct": true
+            },
+            {
+              "text": "sunlight splitting NO₂ into NO and oxygen atoms",
+              "correct": false
+            },
+            {
+              "text": "VOCs and NOx reacting to form PANs",
+              "correct": false
+            },
+            {
+              "text": "petrol in the depot's tanks evaporating",
+              "correct": false
+            }
+          ],
+          "explain": "The breeze moves PANs to a new place without changing them, so it is a transfer. Splitting NO₂ and forming PANs are chemical changes. Evaporation is tempting, but a change of state is a transformation too.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a sea breeze carrying PANs inland"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-secondary-table",
+          "prompt": "A city monitor recorded four unnamed pollutants ($\\mu\\text{g m}^{-3}$) on a clear summer day and, at 15:00, on an overcast day with the same traffic. Which pollutant is most likely a secondary pollutant formed photochemically? $\\begin{array}{lccc} \\text{Pollutant} & \\text{08:00 clear} & \\text{15:00 clear} & \\text{15:00 overcast} \\\\ \\hline \\text{W} & 88 & 41 & 43 \\\\ \\text{X} & 14 & 97 & 31 \\\\ \\text{Y} & 27 & 26 & 25 \\\\ \\text{Z} & 17 & 72 & 69 \\end{array}$",
+          "hint": "Ask what a pollutant made by sunlight-driven reactions needs, then test each row against both afternoons.",
+          "options": [
+            {
+              "text": "pollutant Z",
+              "correct": false
+            },
+            {
+              "text": "pollutant X",
+              "correct": true
+            },
+            {
+              "text": "pollutant W",
+              "correct": false
+            },
+            {
+              "text": "pollutant Y",
+              "correct": false
+            }
+          ],
+          "explain": "X rises from 14 to 97 by the clear afternoon but reaches only 31 under cloud, so it needs sunlight to form. Z is the trap: it also peaks in the afternoon, but at 72 and 69 it barely notices the cloud, so it is more likely emitted by an afternoon source. W peaks at rush hour, like an exhaust gas such as NOx; Y is steady all day.",
+          "verify": {
+            "kind": "choice",
+            "truth": "pollutant X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "heading": "Weather, relief and the daily cycle",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Two cities can emit the same NOx and VOCs, yet only one chokes in smog. Three weather conditions decide it: abundant [[insolation|insolation]], light winds and a temperature inversion."
+        },
+        {
+          "type": "text",
+          "text": "Strong sunlight speeds up the photochemical reactions, so cloudless summer days, with the sun high in the sky, make most ozone. Light winds fail to disperse the precursors, so they stay concentrated where they were emitted."
+        },
+        {
+          "type": "text",
+          "text": "Normally air cools with height at the [[lapse-rate|lapse rate]]. Warm air near the ground is less dense than the air above, so it rises and carries pollutants up and away."
+        },
+        {
+          "type": "definition",
+          "term": "temperature inversion",
+          "statement": "A layer of the lower atmosphere in which air temperature rises with height instead of falling. The cooler, denser air beneath cannot rise through it, so pollutants are trapped near the ground.",
+          "plain": "A warm lid over cool air that stops dirty air from rising."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-2-inversion-profile",
+          "alt": "Line graph of air temperature against height above the ground on two invented mornings over a valley town. The x-axis is temperature from 0 to 25 degrees Celsius; the y-axis is height from 0 to 1000 metres. A dashed line for a normal morning falls steadily from 19 °C at the ground to 12.5 °C at 1000 m, so air cools with height. A solid line for a morning with an inversion starts at 9 °C at the ground, rises to 14 °C at 300 m, then falls to about 9.5 °C at 1000 m. A dashed horizontal line at 300 m marks the top of the inversion layer. Below it, a label reads: pollutants trapped in cool, dense air.",
+          "caption": "Invented data. On the inversion morning, air warms with height up to 300 m, so the cool surface air and its pollutants cannot rise."
+        },
+        {
+          "type": "text",
+          "text": "How inversions form. On clear, calm nights the ground loses heat by radiation and chills the air touching it. In valleys, cold air also drains downslope and pools on the floor. Under high pressure, sinking air warms as it is compressed, making a warm layer aloft that can last for days."
+        },
+        {
+          "type": "text",
+          "text": "Relief makes it worse. Mountains around a basin shelter it from wind and hold the cold air in place. In city centres, lines of high buildings slow the wind at street level, so fumes linger in the streets between them."
+        },
+        {
+          "type": "example",
+          "id": "ex-valley-inversion",
+          "question": "Brenhal is an invented town on the floor of a steep-sided valley. Explain how a temperature inversion can form there on a clear, calm night, and why the next morning's traffic fumes stay near the ground. [4]",
+          "steps": [
+            "With no cloud cover, the ground loses heat quickly by radiation and cools the air touching it.",
+            "Cold, dense air also drains down the valley sides during the night and pools on the valley floor.",
+            "So cool air lies under warmer air above: temperature rises with height, which is an inversion.",
+            "In the morning, the cool, dense air cannot rise through the warmer layer, so the rush-hour NOx and VOCs are trapped and concentrated near the ground; the valley sides also shelter the town from winds that would disperse them."
+          ],
+          "answer": "The ground radiates heat and cold air drains into the valley under warmer air, forming an inversion; the dense cool air cannot rise, so the fumes are trapped and concentrated.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "clear night: ground radiates heat, cold air drains and pools in valley under warmer air; cool dense air cannot rise through warm layer, so fumes trapped and concentrated, valley shelters from wind",
+            "requires": [
+              [
+                "radiation",
+                "radiates"
+              ],
+              [
+                "drains",
+                "pools"
+              ],
+              [
+                "warmer air",
+                "warmer layer"
+              ],
+              [
+                "cannot rise",
+                "can't rise"
+              ],
+              "trapped"
+            ],
+            "forbids": [
+              "cold air on top"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-inversion-table",
+          "prompt": "Sensors on a 600 m broadcast mast recorded the air temperature (°C) above an invented city on four mornings. On which morning was there a temperature inversion? $\\begin{array}{lcccc} \\text{Height (m)} & 0 & 200 & 400 & 600 \\\\ \\hline \\text{Morning A} & 17.0 & 15.7 & 14.4 & 13.1 \\\\ \\text{Morning B} & 9.0 & 12.5 & 11.2 & 9.9 \\\\ \\text{Morning C} & 29.0 & 27.7 & 26.4 & 25.1 \\\\ \\text{Morning D} & 21.0 & 18.0 & 15.0 & 12.0 \\end{array}$",
+          "hint": "Read each row upwards from the ground and compare it with the normal pattern.",
+          "options": [
+            {
+              "text": "Morning A",
+              "correct": false
+            },
+            {
+              "text": "Morning C",
+              "correct": false
+            },
+            {
+              "text": "Morning D",
+              "correct": false
+            },
+            {
+              "text": "Morning B",
+              "correct": true
+            }
+          ],
+          "explain": "Only on morning B does temperature rise with height (9.0 to 12.5 °C in the lowest 200 m), so a warm layer sits over cool air. Morning D cools fastest with height, which helps air rise. Morning C is the hottest, but heat alone is not an inversion.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Morning B"
+          }
+        },
+        {
+          "type": "text",
+          "text": "The daily cycle. Morning rush hour sends NOx and VOCs up first. Ozone follows hours later: the sun must climb, and the reactions take time. It peaks in the early to mid afternoon, then falls as the light fades and evening traffic's NO reacts with it."
+        },
+        {
+          "type": "figure",
+          "id": "8-3-2-diurnal-ozone",
+          "alt": "Line graph of invented hourly data for Mirava, an invented sunny city, on a calm July weekday. The x-axis is the time of day from 00:00 to 24:00; the y-axis is concentration in micrograms per cubic metre, from 0 to 160. Nitrogen dioxide at the city centre: 00:00 30, 02:00 26, 04:00 25, 06:00 45, 08:00 95, 10:00 68, 12:00 52, 14:00 48, 16:00 55, 18:00 75, 20:00 72, 22:00 48, 24:00 34. It peaks at 95 at 08:00 and has a second, lower rise to 75 at 18:00. Ozone at the city centre: 00:00 12, 02:00 10, 04:00 8, 06:00 6, 08:00 14, 10:00 48, 12:00 92, 14:00 110, 16:00 88, 18:00 52, 20:00 24, 22:00 16, 24:00 12. It peaks at 110 at 14:00. Ozone at a suburb 25 km downwind: 00:00 48, 02:00 44, 04:00 40, 06:00 36, 08:00 40, 10:00 62, 12:00 104, 14:00 138, 16:00 150, 18:00 122, 20:00 86, 22:00 64, 24:00 50. It peaks at 150 at 16:00 and stays above 35 all night.",
+          "caption": "Invented data for Mirava on a calm, sunny July weekday. Concentrations in $\\mu\\text{g m}^{-3}$."
+        },
+        {
+          "type": "example",
+          "id": "ex-mirava-centre",
+          "question": "Using the figure, describe how ozone at Mirava's city centre changes through the day, and explain why its peak comes long after the nitrogen dioxide peak. [4]",
+          "steps": [
+            "Ozone is lowest, about $6\\ \\mu\\text{g m}^{-3}$, at 06:00. It rises steeply from 08:00 to a peak of about $110\\ \\mu\\text{g m}^{-3}$ at 14:00.",
+            "$\\ce{NO2}$ peaks earlier, at about $95\\ \\mu\\text{g m}^{-3}$ at 08:00, because morning traffic emits NOx.",
+            "Ozone peaks about six hours later because it is a secondary pollutant: the sunlight strengthens towards midday, and the photochemical reactions take time.",
+            "After 14:00 the sunlight weakens, and evening traffic adds fresh NO (the $\\ce{NO2}$ rises again to about 75 at 18:00), which reacts with ozone. So ozone falls to about $16\\ \\mu\\text{g m}^{-3}$ by 22:00."
+          ],
+          "answer": "Ozone rises from about 6 at 06:00 to a peak of about 110 µg m⁻³ at 14:00, six hours after the 08:00 NO₂ peak, because as a secondary pollutant it needs sunlight to drive slow photochemical reactions; it falls to about 16 by 22:00 as sunlight fades and evening traffic's NO removes it.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "low 6 at 06:00, peak 110 at 14:00, six hours after NO2 peak at 08:00; secondary pollutant needs sunlight and time; falls to 16 by 22:00 as light fades and evening traffic NO removes ozone",
+            "requires": [
+              "110",
+              "14:00",
+              [
+                "six hours",
+                "6 hours"
+              ],
+              "sunlight",
+              "secondary",
+              "evening traffic"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-suburb-peak",
+          "prompt": "In the figure, ozone at the downwind suburb peaks two hours later than at the centre, and about 40 µg m⁻³ higher. Which explanation fits best?",
+          "hint": "Think about where the morning's emissions have got to a few hours later.",
+          "options": [
+            {
+              "text": "suburban traffic emits more NOx than city-centre traffic",
+              "correct": false
+            },
+            {
+              "text": "precursors keep reacting as the breeze carries them out of the centre",
+              "correct": true
+            },
+            {
+              "text": "gardens and trees in the suburb emit ozone directly",
+              "correct": false
+            },
+            {
+              "text": "the suburb receives much stronger sunlight than the centre",
+              "correct": false
+            }
+          ],
+          "explain": "The centre's morning NOx and VOCs drift 25 km while still reacting, so ozone peaks later and higher downwind, where there is also little fresh NO to remove it (which is why it stays above 35 at night). Ozone is never emitted directly, and two places 25 km apart get almost the same sunlight.",
+          "verify": {
+            "kind": "choice",
+            "truth": "precursors keep reacting as the breeze carries them out of the centre"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Change over years. National and city air-quality archives publish hourly readings from fixed monitors: a secondary database you can study for your own area."
+        },
+        {
+          "type": "text",
+          "text": "1. Choose one monitor and one measure, such as the daily maximum ozone. 2. Compare the same months in two periods, so the season doesn't distort the result. 3. State a null hypothesis: there is no difference. 4. Run a t-test (or a Mann–Whitney U test if the data are skewed); if $p < 0.05$, reject the null hypothesis and call the change significant. For a trend over many years, Spearman's rank correlation of year against annual mean works."
+        },
+        {
+          "type": "text",
+          "text": "Weather varies from year to year, so a significant change can come from sunnier or calmer summers rather than from emissions."
+        },
+        {
+          "type": "check",
+          "id": "check-ozone-ttest",
+          "prompt": "A student downloads the daily maximum ozone for the 31 days of July at one city monitor: mean 98 µg m⁻³ in 2015 and 91 µg m⁻³ in 2024. A t-test comparing the two months gives p = 0.18. Which conclusion is valid?",
+          "hint": "Compare p with the usual 0.05 cut-off, then ask what that does and doesn't tell you.",
+          "options": [
+            {
+              "text": "ozone fell significantly, by 7 µg m⁻³",
+              "correct": false
+            },
+            {
+              "text": "ozone did not change between the two years",
+              "correct": false
+            },
+            {
+              "text": "the fall was caused by cooler weather in 2024",
+              "correct": false
+            },
+            {
+              "text": "the fall is not significant at the 5% level",
+              "correct": true
+            }
+          ],
+          "explain": "Since 0.18 is above 0.05, the 7 µg m⁻³ fall could easily be chance, so it is not significant. That does not prove there was no change; it only means the data can't show one. The test says nothing about the cause.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the fall is not significant at the 5% level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "impacts",
+      "heading": "What ozone does, and who pays",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Ozone is a strong oxidising agent: it attacks the molecules it touches. That one property explains both its biological and its physical effects."
+        },
+        {
+          "type": "text",
+          "text": "Biological effects. In plants, ozone damages the waxy cuticle and cell membranes of leaves, so photosynthesis and crop yields fall. In humans and other mammals it irritates the eyes. Breathed in, it inflames the airways, triggers asthma attacks and worsens other respiratory illnesses."
+        },
+        {
+          "type": "text",
+          "text": "Physical effects. Ozone makes rubber brittle, so tyres, seals and hoses crack. It weakens fabric fibres and fades their dyes."
+        },
+        {
+          "type": "text",
+          "text": "Indirect impacts follow from the direct ones. Treating ozone-related illness costs healthcare systems money. People who are ill, or caring for ill children, miss work, so the workforce shrinks and economic output is lost."
+        },
+        {
+          "type": "text",
+          "text": "These costs are not shared evenly. Poorer communities often carry a larger share, which is a question of [[environmental-justice|environmental justice]]."
+        },
+        {
+          "type": "check",
+          "id": "check-physical-impact",
+          "prompt": "During a week of high ozone in an invented market town, residents report four changes. Which is a physical impact of tropospheric ozone?",
+          "hint": "Sort each change: direct or indirect, then living or non-living.",
+          "options": [
+            {
+              "text": "a bus firm hiring extra drivers to cover sick staff",
+              "correct": false
+            },
+            {
+              "text": "cracked rubber wiper blades on parked cars",
+              "correct": true
+            },
+            {
+              "text": "stinging, watering eyes in street dogs",
+              "correct": false
+            },
+            {
+              "text": "more sunburn among beach visitors",
+              "correct": false
+            }
+          ],
+          "explain": "Ozone attacks rubber directly, so cracked blades are a direct physical impact. Hiring cover for sick drivers involves no living tissue either, but it is an indirect cost that follows from illness. Sore eyes in dogs are biological; sunburn comes from UV through a thinner stratospheric ozone layer.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cracked rubber wiper blades on parked cars"
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-ozone-inequality",
+          "question": "Explain why the indirect costs of tropospheric ozone in a city fall more heavily on its poorer communities. [7]",
+          "steps": [
+            "Ozone inflames the airways, triggers asthma attacks and irritates the eyes, so some residents need treatment on high-ozone days.",
+            "That treatment costs the healthcare system money through extra doctor visits and hospital admissions.",
+            "People who are ill, or caring for ill children, miss work, so the city loses output and its workforce is reduced.",
+            "Poorer residents more often work outdoors, in building, deliveries or street trading, through the afternoon when ozone peaks, so they breathe in larger doses.",
+            "They are more likely to have existing illnesses such as asthma, linked to damp housing and to other pollutants near busy roads, so the same ozone harms them more.",
+            "They often have less access to healthcare and less paid sick leave, so treatment costs and lost wages take a larger share of a small income.",
+            "They can rarely afford sealed, air-conditioned homes or a move to cleaner districts, yet they often own fewer cars and emit less: an environmental justice issue."
+          ],
+          "answer": "Ozone illness creates healthcare costs and lost output, but poorer residents bear more: they work outdoors at the afternoon peak, more often have existing illnesses, have less healthcare access and sick leave, and can't afford protection though they emit less, an environmental justice issue.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "health effects lead to healthcare costs and lost output; poor work outdoors at peak, have existing illnesses, less healthcare and sick leave, cannot afford protection, emit less: environmental justice",
+            "requires": [
+              "healthcare",
+              [
+                "lost output",
+                "loses output"
+              ],
+              "outdoors",
+              "existing illnesses",
+              "sick leave",
+              "environmental justice"
+            ],
+            "forbids": [
+              "skin cancer"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-district-admissions",
+          "prompt": "Invented data for four districts of one city in an ozone season. Which statement is best supported by the data? $\\begin{array}{lcccc} \\text{District} & \\text{Households in poverty (\\%)} & \\text{Adults working outdoors (\\%)} & \\text{Mean ozone } (\\mu\\text{g m}^{-3}) & \\text{Asthma admissions per } 10\\,000 \\\\ \\hline \\text{Northcliff} & 7 & 11 & 97 & 15 \\\\ \\text{Riverside} & 36 & 41 & 89 & 43 \\\\ \\text{Old Town} & 19 & 23 & 71 & 27 \\\\ \\text{Eastgate} & 13 & 17 & 105 & 19 \\end{array}$",
+          "hint": "Find the poorest district and the highest-ozone district, then compare their admissions.",
+          "options": [
+            {
+              "text": "the district with the most ozone also has the most admissions",
+              "correct": false
+            },
+            {
+              "text": "the poorest district has the most admissions and below-average ozone",
+              "correct": true
+            },
+            {
+              "text": "the poorest district also has the highest mean ozone",
+              "correct": false
+            },
+            {
+              "text": "the fewest admissions are where most adults work outdoors",
+              "correct": false
+            }
+          ],
+          "explain": "Riverside (36% in poverty) has the most admissions, 43 per 10,000, though its ozone, 89, is below the four-district mean of 90.5. Eastgate has the most ozone (105) but only 19 admissions. So who is exposed, and how vulnerable they are, matters more than the mean ozone level alone.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the poorest district has the most admissions and below-average ozone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: geography or emissions?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For geography. Basins ringed by mountains block wind and hold inversions, and sunny climates speed the reactions. Relief and climate can't be changed, and they explain why cities with similar traffic suffer very different numbers of smog days."
+        },
+        {
+          "type": "text",
+          "text": "For emissions. Sunlight and still air make no smog without NOx and VOCs, so emissions are the necessary cause. They are also the part people can control, through cleaner engines, fuels and transport."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the time scale (weather drives day-to-day changes, emissions drive trends over decades), on the city's setting, and on whether its precursors are local or blown in from elsewhere."
+        },
+        {
+          "type": "text",
+          "text": "A [[technocentric|technocentric]] view accepts the geography and engineers emissions down with [[catalytic-converter|catalytic converters]] and electric vehicles. An [[anthropocentric|anthropocentric]] view uses laws, planning, public transport and car limits on smog-alert days. An [[ecocentric|ecocentric]] view asks people to drive and consume less, and questions building ever-larger cities in basins that trap air."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-geography-emissions",
+          "question": "To what extent does a city's geography, rather than its emissions, decide how often it suffers photochemical smog? [9]",
+          "steps": [
+            "Plan. Definitions: photochemical smog; geography as relief and climate. Claim: relief and climate decide how often emissions become smog (Athens). Counterclaim: emissions are the necessary cause, and cutting them cuts ozone (USA, 1980–2025). Judgement: emissions matter more over decades, because it depends on the time scale.",
+            "Claim (with example). Geography decides how easily emissions build up into smog. Athens lies in a basin bounded by four mountains, the tallest being Mount Parnitha at 1,413 m. The mountains block wind and favour temperature inversions, and summers bring strong insolation. In the 1980s, rising car and factory emissions there produced the brown smog Athenians called nefos. A flat, windy coastal city with the same traffic would disperse its precursors faster.",
+            "Counterclaim (with example). Emissions are the necessary cause: sunlight and still air make no smog without NOx and VOCs. Through the environmental law lens, the US Clean Air Act limited emissions from vehicles and industry. Between 1980 and 2025, US NOx emissions fell by about 71% and VOC emissions by about 59%, and average ozone concentrations fell by 29%, though no city's mountains or basins changed."
+          ],
+          "answer": "Conclusion (judgement). Emissions matter more, but geography sets how sensitive a city is. Emissions decide whether smog can form and its long-term trend; relief and weather decide how often a given level of emissions becomes an episode. So it depends on the time scale: day to day, weather dominates; over decades, emission controls do, as smog in Athens became rarer after its 1990s measures.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "emissions matter more over decades, geography sets sensitivity and day-to-day episodes; depends on time scale",
+            "requires": [
+              "emissions matter more",
+              "depends on",
+              "time scale",
+              "geography"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Meets: knowledge and understanding, terminology, dated examples with figures, balanced claim and counterclaim, an HL law lens and a supported, conditional conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-velmora-evidence",
+          "prompt": "Velmora, an invented city, cut its traffic over ten years, and its smog-alert days fell from 31 to 12 a year. A councillor claims the city's own traffic policy caused the fall. Which evidence would most weaken this claim?",
+          "hint": "Which piece offers another cause for fewer smog days?",
+          "options": [
+            {
+              "text": "summers in the later years were cooler and windier",
+              "correct": true
+            },
+            {
+              "text": "the city switched its buses to electric power",
+              "correct": false
+            },
+            {
+              "text": "emissions in the neighbouring region rose",
+              "correct": false
+            },
+            {
+              "text": "the city's population grew by a tenth",
+              "correct": false
+            }
+          ],
+          "explain": "Less sunshine and more wind cut smog whatever the traffic does, so the weather could explain the fall. Electric buses are part of the policy. Rising emissions next door, or more residents, would push smog up, so a fall despite them strengthens the claim.",
+          "verify": {
+            "kind": "choice",
+            "truth": "summers in the later years were cooler and windier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "text": "Photochemical smog: primary NOx (high-temperature combustion) and VOCs (fuel, solvents, trees) + sunlight → secondary tropospheric ozone and PANs. $\\ce{NO2 ->[sunlight] NO + O}$, then $\\ce{O + O2 -> O3}$.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Smog intensifiers: abundant insolation, light winds and temperature inversions, most often in basins ringed by mountains or streets lined with high buildings.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Temperature inversion: a layer where air warms with height, so the cooler, denser air below can't rise and pollutants are trapped. Forms on clear, calm nights, when cold air pools in valleys, or as sinking air warms under high pressure.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Daily graph: NOx peaks at the morning rush hour; ozone peaks hours later, in the early to mid afternoon, and later still downwind; it falls as sunlight fades and NO removes it.",
+          "tag": "learn",
+          "cheatSheet": true
+        },
+        {
+          "type": "fact",
+          "text": "Ozone impacts: biological (damaged leaf cuticles and cell membranes; sore eyes in people and other mammals; respiratory illness), physical (rubber cracks, fabrics weaken), indirect (healthcare costs, lost workforce output), often heaviest for poorer communities.",
+          "tag": "learn",
+          "cheatSheet": true
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Giving skin cancer, sunburn or cataracts as an effect of ozone in city air. Those come from more UV passing a thinner stratospheric ozone layer; the November 2023 Paper 2 mark scheme refused UV effects as impacts of tropospheric ozone.",
+    "Saying cars emit ozone. Exhausts emit NOx and VOCs; ozone forms from them in the air, which is why it is a secondary pollutant.",
+    "Writing that cold air on top traps the smog. In an inversion the warm layer is on top, and the cool, dense air below can't rise through it.",
+    "Answering \"global warming\" as an impact of tropospheric ozone and stopping there. The May 2019 mark scheme credited it only when linked to a direct impact on people."
+  ],
+  "examTips": [
+    "\"Explain\" a daily pollution graph: quote times and values with units at each turning point, then link each change to traffic, sunlight or the evening fall. The May 2022 and May 2024 mark schemes credited sunlight strengthening towards midday for the ozone rise.",
+    "\"Outline factors that affect smog\": name the factor, then its effect, such as an inversion trapping the smog. The November 2020 mark scheme gave the effect its own mark.",
+    "Asked why NOx is a primary pollutant, say it is active as soon as it is emitted, with no chemical change first, as the May 2022 mark scheme put it."
+  ],
+  "readingMinutes": 30
+}

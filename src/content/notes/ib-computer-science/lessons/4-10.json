@@ -61,16 +61,16 @@
       "hint": "The agent has no correct answers to copy; it only gets feedback after acting.",
       "options": [
         {
-          "text": "the reward it receives",
-          "correct": true
-        },
-        {
           "text": "the label in its training data",
           "correct": false
         },
         {
           "text": "the policy it follows",
           "correct": false
+        },
+        {
+          "text": "the reward it receives",
+          "correct": true
         },
         {
           "text": "the state it starts in",
@@ -247,10 +247,6 @@
           "hint": "Does the task have one correct answer that a fast, exact method already finds?",
           "options": [
             {
-              "text": "building an exam timetable for 300 students with no clashes",
-              "correct": true
-            },
-            {
               "text": "sorting 5000 names into alphabetical order",
               "correct": false
             },
@@ -261,6 +257,10 @@
             {
               "text": "looking up a customer record by its ID",
               "correct": false
+            },
+            {
+              "text": "building an exam timetable for 300 students with no clashes",
+              "correct": true
             }
           ],
           "explain": "The timetable has a vast number of arrangements, each scored by counting clashes. The other three tasks have fast exact methods that always give the one correct answer.",
@@ -364,10 +364,6 @@
           "hint": "Go round the loop in the flowchart and tick off each step the student gave.",
           "options": [
             {
-              "text": "selecting the parents",
-              "correct": true
-            },
-            {
               "text": "a termination condition",
               "correct": false
             },
@@ -378,6 +374,10 @@
             {
               "text": "evaluating the fitness",
               "correct": false
+            },
+            {
+              "text": "selecting the parents",
+              "correct": true
             }
           ],
           "explain": "Nothing chooses which candidates breed, so fitness would have no effect on the next generation. The 200-generation limit is the termination condition, and the population and evaluation are both there.",
@@ -393,10 +393,6 @@
           "hint": "Think about variety, and about how many candidates must be scored each generation.",
           "options": [
             {
-              "text": "more variety, but each generation takes longer to evaluate",
-              "correct": true
-            },
-            {
               "text": "the best possible solution is now guaranteed",
               "correct": false
             },
@@ -407,6 +403,10 @@
             {
               "text": "mutation is no longer needed",
               "correct": false
+            },
+            {
+              "text": "more variety, but each generation takes longer to evaluate",
+              "correct": true
             }
           ],
           "explain": "More candidates mean more variety and more fitness scores per generation. Nothing guarantees the best solution, and mutation is still needed for gene values no candidate has.",
@@ -719,16 +719,16 @@
           "hint": "Which two shops are missing after Q S, and which of them comes first in parent 2?",
           "options": [
             {
-              "text": "the route Q S R P",
-              "correct": true
-            },
-            {
               "text": "the route Q S P R",
               "correct": false
             },
             {
               "text": "the route Q S Q S",
               "correct": false
+            },
+            {
+              "text": "the route Q S R P",
+              "correct": true
             },
             {
               "text": "the route R P Q S",

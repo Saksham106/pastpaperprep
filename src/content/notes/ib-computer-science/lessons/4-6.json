@@ -63,12 +63,12 @@
       "hint": "What does each training example come with?",
       "options": [
         {
-          "text": "supervised learning",
-          "correct": true
-        },
-        {
           "text": "unsupervised learning",
           "correct": false
+        },
+        {
+          "text": "supervised learning",
+          "correct": true
         },
         {
           "text": "reinforcement learning",
@@ -92,10 +92,6 @@
       "hint": "They are the measured inputs.",
       "options": [
         {
-          "text": "features",
-          "correct": true
-        },
-        {
           "text": "labels",
           "correct": false
         },
@@ -106,6 +102,10 @@
         {
           "text": "outliers",
           "correct": false
+        },
+        {
+          "text": "features",
+          "correct": true
         }
       ],
       "explain": "Measured input properties are [[feature|features]]. The body type is the class, which training examples carry as their label. Revise it in {{lesson:4.4}}.",
@@ -199,10 +199,6 @@
           "hint": "Is the output a label from a fixed list, and are the past examples labelled?",
           "options": [
             {
-              "text": "predicting whether a loan applicant will repay or default",
-              "correct": true
-            },
-            {
               "text": "predicting the price a house will sell for",
               "correct": false
             },
@@ -213,6 +209,10 @@
             {
               "text": "predicting tomorrow's maximum temperature in degrees",
               "correct": false
+            },
+            {
+              "text": "predicting whether a loan applicant will repay or default",
+              "correct": true
             }
           ],
           "explain": "Repay or default is a fixed set of classes. A price and a temperature are continuous (regression). Grouping unlabelled customers is clustering.",
@@ -396,16 +396,16 @@
           "hint": "Compare the size of a typical difference in each feature.",
           "options": [
             {
-              "text": "income differences swamp the distance, so age barely counts",
-              "correct": true
-            },
-            {
               "text": "age dominates the distance, because its values are smaller",
               "correct": false
             },
             {
               "text": "the vote always ties",
               "correct": false
+            },
+            {
+              "text": "income differences swamp the distance, so age barely counts",
+              "correct": true
             },
             {
               "text": "K-NN can't use more than one feature",
@@ -605,16 +605,16 @@
           "hint": "Follow the root's Yes branch, and use only the tests on that path.",
           "options": [
             {
-              "text": "on time",
-              "correct": true
-            },
-            {
               "text": "late",
               "correct": false
             },
             {
               "text": "it can't be classified, because Sunday is never tested",
               "correct": false
+            },
+            {
+              "text": "on time",
+              "correct": true
             }
           ],
           "explain": "Storm: Yes, so test distance. 150 km is not over 200, so No: On time. Late comes from applying the weekend test, which is on the other branch. A path needn't test every feature.",
@@ -738,10 +738,6 @@
           "hint": "Which method's output can be read as a list of reasons?",
           "options": [
             {
-              "text": "a decision tree, because its path of tests can be read out as reasons",
-              "correct": true
-            },
-            {
               "text": "K-NN, because it stores every past applicant",
               "correct": false
             },
@@ -752,6 +748,10 @@
             {
               "text": "clustering, because the classes are known in advance",
               "correct": false
+            },
+            {
+              "text": "a decision tree, because its path of tests can be read out as reasons",
+              "correct": true
             }
           ],
           "explain": "The tree's path gives reasons, such as an income below a threshold. Storing applicants explains nothing, K-NN needs labelled data, and clustering has no known classes.",
@@ -767,16 +767,16 @@
           "hint": "What can a tree learn, and from where?",
           "options": [
             {
-              "text": "children's symptoms aren't represented in its training records",
-              "correct": true
-            },
-            {
               "text": "decision trees can't use numeric symptoms",
               "correct": false
             },
             {
               "text": "the features must be normalized for children",
               "correct": false
+            },
+            {
+              "text": "children's symptoms aren't represented in its training records",
+              "correct": true
             },
             {
               "text": "children need a larger value of K",

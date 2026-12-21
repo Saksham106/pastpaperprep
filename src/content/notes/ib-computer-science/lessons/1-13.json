@@ -62,10 +62,6 @@
       "hint": "Think about the difference between a program stored on disk and one that is running.",
       "options": [
         {
-          "text": "a program that is being executed",
-          "correct": true
-        },
-        {
           "text": "a program file stored on the disk",
           "correct": false
         },
@@ -76,6 +72,10 @@
         {
           "text": "a hardware unit inside the CPU",
           "correct": false
+        },
+        {
+          "text": "a program that is being executed",
+          "correct": true
         }
       ],
       "explain": "A process is a program in execution, with its own memory and resources. A file on disk is only a program until it runs, and an instruction or a CPU unit isn't a process. Revise it in {{lesson:1.12}}.",
@@ -182,16 +182,16 @@
           "hint": "Which event takes the CPU away from a process that still wants it?",
           "options": [
             {
-              "text": "a running process is stopped because its time limit ran out",
-              "correct": true
-            },
-            {
               "text": "a process finishes and the next one in the queue starts",
               "correct": false
             },
             {
               "text": "a process gives up the CPU to wait for a file to load",
               "correct": false
+            },
+            {
+              "text": "a running process is stopped because its time limit ran out",
+              "correct": true
             },
             {
               "text": "a newly created process joins the ready queue",
@@ -382,10 +382,6 @@
           "hint": "How many turns does each process now need?",
           "options": [
             {
-              "text": "just like FCFS, each process running to the end in arrival order",
-              "correct": true
-            },
-            {
               "text": "it runs the shortest process first",
               "correct": false
             },
@@ -396,6 +392,10 @@
             {
               "text": "it starves the longest process",
               "correct": false
+            },
+            {
+              "text": "just like FCFS, each process running to the end in arrival order",
+              "correct": true
             }
           ],
           "explain": "Every process finishes in its first turn, so nothing is preempted and the order is arrival order: FCFS. Fewer switches happen, not more, and nothing starves.",
@@ -498,10 +498,6 @@
           "hint": "What does non-preemptive rule out?",
           "options": [
             {
-              "text": "U keeps the CPU until it stops, then V runs",
-              "correct": true
-            },
-            {
               "text": "V takes the CPU at once and U goes back to the ready queue",
               "correct": false
             },
@@ -512,6 +508,10 @@
             {
               "text": "U and V take turns in fixed time slices",
               "correct": false
+            },
+            {
+              "text": "U keeps the CPU until it stops, then V runs",
+              "correct": true
             }
           ],
           "explain": "U is never stopped, but V has the highest priority, so it runs next. Taking the CPU at once is preemptive; joining the back is FCFS; time slices are round robin.",
@@ -725,16 +725,16 @@
           "hint": "Which approach guarantees every program a turn soon?",
           "options": [
             {
-              "text": "round robin with a short time slice",
-              "correct": true
-            },
-            {
               "text": "first-come first-served",
               "correct": false
             },
             {
               "text": "non-preemptive priority scheduling",
               "correct": false
+            },
+            {
+              "text": "round robin with a short time slice",
+              "correct": true
             },
             {
               "text": "FCFS with the longest process first",

@@ -74,6 +74,50 @@ export const RELEASE_BANKS = {
     candidateSeal: 'blanked-v1',
     originalCandidateRuntimeSha256: '8de7e465ac8aa0190cc5f1c08bc701c19b570bfab7fd542f4787a37b058b4578',
   },
+  // IB Psychology: 402 HL + 372 SL rows (May 2019 to May 2026, old guide). A record printed in several papers is one row; a P3
+  // stimulus is stored once under stimuli/<stimulus_id>/ and a markband set once under markbands/<markband_id>/. Prefixes carry
+  // the row count and the first 12 hex of the candidate seal.
+  'ib-psychology-hl': {
+    prefix: 'ib-psychology-hl/releases/full402-v1-60957793d0d1',
+    sourceRootEnv: 'PASTPAPERPREP_IB_PSYCHOLOGY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: '60957793d0d1b09547d2a776ce158769490d3227790928606ef855b4c8fc490b',
+  },
+  'ib-psychology-sl': {
+    prefix: 'ib-psychology-sl/releases/full372-v1-7ffe49ad08c4',
+    sourceRootEnv: 'PASTPAPERPREP_IB_PSYCHOLOGY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: '7ffe49ad08c4f2523fdb6f8be2bbf1238546e27e51976105384b802b10ca7cd1',
+  },
+  // IB History: 3,703 HL + 931 SL rows (May 2017 to May 2026). P1 source booklets are stored once per bank under stimuli/<stimulus_id>/ and
+  // each paper's markbands once under markbands/<markband_id>/. Prefixes carry the row count and the first 12 hex of the candidate seal.
+  'ib-history-hl': {
+    prefix: 'ib-history-hl/releases/full3703-v1-bfcc6d1a5733',
+    sourceRootEnv: 'PASTPAPERPREP_IB_HISTORY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: 'e227903ee67fb61c7ea3fb68dc3401dfaaa09d8c469cb5d114c22731b4ec5301',
+  },
+  'ib-history-sl': {
+    prefix: 'ib-history-sl/releases/full931-v1-5a9c8a9d1540',
+    sourceRootEnv: 'PASTPAPERPREP_IB_HISTORY_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: '5ff7b343db77fa6ad62fa9b50ada8408775b56787c56258492efa2f08d944d62',
+  },
+  // IB ESS: 380 HL + 326 SL rows (May 2019 to May 2026). A record printed in two time zones is one row; a resource-booklet
+  // page is stored once under stimuli/<booklet_id>/ and a markband set once under markbands/<markband_id>/. Prefixes carry
+  // the row count and the first 12 hex of the candidate seal.
+  'ib-ess-hl': {
+    prefix: 'ib-ess-hl/releases/full380-v1-bd4a8e382231',
+    sourceRootEnv: 'PASTPAPERPREP_IB_ESS_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: 'bd4a8e382231295b7046b39c472b9010f3504ada89d7671315296544677ba7fb',
+  },
+  'ib-ess-sl': {
+    prefix: 'ib-ess-sl/releases/full326-v1-2324bc911b7e',
+    sourceRootEnv: 'PASTPAPERPREP_IB_ESS_SOURCE_ROOT',
+    candidateSeal: 'blanked-v1',
+    originalCandidateRuntimeSha256: '2324bc911b7eb81296b1adf42363afa2cca87f655ed0fc3c3b1ebefa6450395e',
+  },
   // Cambridge International A Level Mathematics 9709 rides the same lane: 2,118 rows, crops from one segmentation lane.
   // The prefix is named for the first candidate (191db74b...); crop revision v2 adds .v2.webp keys beside the byte-identical
   // verified crops under it: 23 on 2026-11-15 (masked maths glyphs), 1 on 2026-11-21 (2026-s-12 Q2's clipped axis labels).
@@ -350,7 +394,22 @@ function sourceRelativePath(bank, reference, coordinatedLane) {
   }
   // IB Business Management: own crops are assets/<paper>/questions|markschemes/<file>; a shared case study is
   // assets/stimuli/<stimulus_id>/<file> and a shared markband set assets/<paper>/markbands/<file> (key markbands/<markband_id>/<file>).
-  if (bank === 'ib-business-management-hl' || bank === 'ib-business-management-sl') {
+  // IB ESS: own crops are assets/<question_id>/<file> (key questions|markschemes/<question_id>/<file>); a resource-booklet
+  // page is assets/stimuli/<booklet_id>/<file> and a markband set assets/markbands/<markband_id>/<file>.
+  if (bank === 'ib-ess-hl' || bank === 'ib-ess-sl') {
+    if (kind === 'stimuli' || kind === 'markbands') return `data/segmentation/full/assets/${kind}/${paper}/${file}`;
+    if (kind === 'questions' || kind === 'markschemes') return `data/segmentation/full/assets/${paper}/${file}`;
+    throw new Error(`Unsupported IB ESS asset kind: ${reference}`);
+  }
+  // IB Psychology: own crops are assets/<question_id>/<file> (key questions|markschemes/<question_id>/<file>); a P3 stimulus is
+  // assets/stimuli/<stimulus_id>/<file> and a markband set assets/markbands/<markband_id>/<file>.
+  if (bank === 'ib-psychology-hl' || bank === 'ib-psychology-sl') {
+    if (kind === 'stimuli' || kind === 'markbands') return `data/segmentation/full/assets/${kind}/${paper}/${file}`;
+    if (kind === 'questions' || kind === 'markschemes') return `data/segmentation/full/assets/${paper}/${file}`;
+    throw new Error(`Unsupported IB Psychology asset kind: ${reference}`);
+  }
+  // IB History uses the Business Management layout: P1 source booklets under stimuli/, each paper's markbands under markbands/.
+  if (bank === 'ib-business-management-hl' || bank === 'ib-business-management-sl' || bank === 'ib-history-hl' || bank === 'ib-history-sl') {
     if (kind === 'stimuli') return `data/segmentation/full/assets/stimuli/${paper}/${file}`;
     if (kind === 'markbands') return `data/segmentation/full/assets/${paper.replace(/-markbands$/, '')}/markbands/${file}`;
     return `data/segmentation/full/assets/${paper}/${kind}/${file}`;

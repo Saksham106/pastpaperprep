@@ -57,12 +57,12 @@
       "hint": "Think about which storage loses its contents when the power goes off.",
       "options": [
         {
-          "text": "RAM",
-          "correct": true
-        },
-        {
           "text": "ROM",
           "correct": false
+        },
+        {
+          "text": "RAM",
+          "correct": true
         },
         {
           "text": "the SSD",
@@ -82,16 +82,16 @@
       "hint": "It must be primary storage and non-volatile.",
       "options": [
         {
-          "text": "ROM",
-          "correct": true
-        },
-        {
           "text": "RAM",
           "correct": false
         },
         {
           "text": "the SSD",
           "correct": false
+        },
+        {
+          "text": "ROM",
+          "correct": true
         }
       ],
       "explain": "ROM is non-volatile primary storage, so its contents are there at switch-on. RAM is empty then, and the SSD is [[secondary-storage|secondary storage]], which the CPU doesn't access directly. Revise it in {{lesson:3.3.1}}.",
@@ -189,12 +189,12 @@
           "hint": "For each program, ask whose needs it serves and what kind of job it does.",
           "options": [
             {
-              "text": "a program that compresses old photo folders to free disk space",
-              "correct": true
-            },
-            {
               "text": "the bootloader that starts the laptop when it is switched on",
               "correct": false
+            },
+            {
+              "text": "a program that compresses old photo folders to free disk space",
+              "correct": true
             },
             {
               "text": "a photo editor that removes red-eye from pictures",
@@ -247,12 +247,12 @@
           "hint": "Mark each half of each answer on its own, as an examiner would.",
           "options": [
             {
-              "text": "System software is an operating system or anti-virus, whereas application software is a spreadsheet or a game.",
-              "correct": false
-            },
-            {
               "text": "System software keeps the computer and its hardware working, whereas application software lets a person complete their own tasks.",
               "correct": true
+            },
+            {
+              "text": "System software is an operating system or anti-virus, whereas application software is a spreadsheet or a game.",
+              "correct": false
             },
             {
               "text": "System software comes already installed on the computer, whereas the user installs application software.",
@@ -402,16 +402,16 @@
           "hint": "Separate what Leila did from what the OS has to record afterwards.",
           "options": [
             {
-              "text": "managing files",
-              "correct": true
-            },
-            {
               "text": "managing memory",
               "correct": false
             },
             {
               "text": "providing an interface",
               "correct": false
+            },
+            {
+              "text": "managing files",
+              "correct": true
             },
             {
               "text": "managing peripherals and drivers",
@@ -431,16 +431,16 @@
           "hint": "Match what the OS is doing here to the function whose job that is.",
           "options": [
             {
-              "text": "managing user accounts",
-              "correct": true
-            },
-            {
               "text": "managing files",
               "correct": false
             },
             {
               "text": "providing an interface",
               "correct": false
+            },
+            {
+              "text": "managing user accounts",
+              "correct": true
             },
             {
               "text": "providing a platform for running applications",
@@ -460,12 +460,12 @@
           "hint": "Check each half of each answer: is it an OS function, and is it one the question hasn't given?",
           "options": [
             {
-              "text": "managing memory; managing user accounts",
-              "correct": true
-            },
-            {
               "text": "managing multitasking; providing an interface",
               "correct": false
+            },
+            {
+              "text": "managing memory; managing user accounts",
+              "correct": true
             },
             {
               "text": "managing memory; running the bootloader",
@@ -575,12 +575,12 @@
           "hint": "Work out which software is able to run on this laptop at that moment.",
           "options": [
             {
-              "text": "the bootloader in the laptop's ROM",
-              "correct": true
-            },
-            {
               "text": "the operating system on the SSD",
               "correct": false
+            },
+            {
+              "text": "the bootloader in the laptop's ROM",
+              "correct": true
             },
             {
               "text": "a utility program on the SSD",
@@ -604,10 +604,6 @@
           "hint": "Follow the start-up steps from switch-on and find the first one that can't happen.",
           "options": [
             {
-              "text": "the operating system and the apps fail to start",
-              "correct": true
-            },
-            {
               "text": "the operating system starts, but the apps fail to start",
               "correct": false
             },
@@ -618,6 +614,10 @@
             {
               "text": "the operating system and the apps start, but their settings are lost",
               "correct": false
+            },
+            {
+              "text": "the operating system and the apps fail to start",
+              "correct": true
             }
           ],
           "explain": "The bootloader is firmware, so it can't run, and nothing loads the OS from the SSD into RAM. The apps run on the OS, so they can't start either. Thinking the OS still starts treats only the apps as needing the firmware. The OS can't reload the firmware: the bootloader loads the OS, not the reverse. Lost settings confuse ROM with RAM, the memory that loses its contents.",

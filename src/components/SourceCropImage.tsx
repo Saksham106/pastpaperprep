@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { useEffect, useState, type ReactEventHandler, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactEventHandler, type ReactNode } from "react";
 import { assetHost } from "@/lib/asset-host";
+import { abandonAssetRelay, assetRelayPreferred, confirmAssetRelay, isRelayableAssetUrl, relayedAssetUrl, shouldTryAssetRelay, signedLinkLapsed, subscribeAssetRelay } from "@/lib/asset-relay";
 import type { BankSlug } from "@/lib/banks";
 import { isImageSize, type ImageSize } from "@/lib/image-sizes";
 import { trackProductEvent } from "@/lib/product-analytics";
@@ -32,13 +33,56 @@ export function AssetPlaceholder({ size, label, children }: { size?: ImageSize |
  * A mark-scheme crop at its natural size (never enlarged). With a known size the box is set
  * before the image loads: the same width it would take once loaded, and the height from its shape.
  */
-export function MarkSchemeImage({ src, alt, size, onError }: { src: string; alt: string; size?: ImageSize | null; onError?: ReactEventHandler<HTMLImageElement> }) {
-  if (!size) return <Image unoptimized width={0} height={0} src={src} alt={alt} onError={onError} />;
-  return <Image unoptimized width={size[0]} height={size[1]} style={{ width: size[0], height: "auto" }} src={src} alt={alt} onError={onError} />;
+export function MarkSchemeImage({ src: signedSrc, alt, size, signedUntil, onError: onFinalError }: { src: string; alt: string; size?: ImageSize | null; signedUntil?: number; onError?: ReactEventHandler<HTMLImageElement> }) {
+  const { src, onError, onLoad } = useRelayFallback(signedSrc, onFinalError, signedUntil);
+  if (!size) return <Image unoptimized width={0} height={0} src={src} alt={alt} onError={onError} onLoad={onLoad} />;
+  return <Image unoptimized width={size[0]} height={size[1]} style={{ width: size[0], height: "auto" }} src={src} alt={alt} onError={onError} onLoad={onLoad} />;
+}
+
+const serverRelaySnapshot = () => false;
+
+/** How this image is loading relative to the relay: retrying through it, pinned to it, or kept on the direct link. */
+type RelayMode = "retry" | "pinned" | "loaded" | "direct";
+
+/**
+ * The link an image loads from, and its load/error handlers (src/lib/asset-relay.ts has the order).
+ * A valid signed link that fails is retried through pastpaperprep.com for this image only; once that
+ * works, this browser prefers the relay and images that haven't loaded yet switch too. Images that
+ * already loaded stay as they are. Expired links, and failures after the relay, go to `onFinalError`,
+ * which re-signs or reports the image as before.
+ */
+function useRelayFallback(signedSrc: string, onFinalError?: ReactEventHandler<HTMLImageElement>, signedUntil?: number) {
+  const preferred = useSyncExternalStore(subscribeAssetRelay, assetRelayPreferred, serverRelaySnapshot);
+  const [state, setState] = useState<{ src: string; mode: RelayMode } | null>(null);
+  const relayable = isRelayableAssetUrl(signedSrc);
+  const mode = state?.src === signedSrc ? state.mode : null;
+  const relayed = relayable && (mode === "retry" || mode === "pinned" || (mode === null && preferred));
+  const setMode = (next: RelayMode) => { if (mode !== next) setState({ src: signedSrc, mode: next }); };
+
+  const onLoad = relayable ? () => {
+    if (!relayed) return setMode("loaded");
+    if (mode === "retry") confirmAssetRelay("image", signedSrc);
+    setMode("pinned");
+  } : undefined;
+
+  // Images that can't be relayed keep the caller's handler as is (next/image re-sets `src` whenever a handler is present).
+  const onError: ReactEventHandler<HTMLImageElement> | undefined = relayable ? (event) => {
+    if (!relayed) {
+      if (shouldTryAssetRelay(signedSrc, signedUntil)) return setMode("retry");
+      return onFinalError?.(event);
+    }
+    const lapsed = signedLinkLapsed(signedSrc, signedUntil);
+    if (!lapsed) abandonAssetRelay();
+    // Relay-first and it failed: try the direct link once before giving up on this image.
+    if (mode === null && !lapsed) return setMode("direct");
+    onFinalError?.(event);
+  } : onFinalError;
+
+  return { src: relayed ? relayedAssetUrl(signedSrc) : signedSrc, onError, onLoad };
 }
 
 /** Clips only a signed, reviewed furniture tail; never changes the image width. */
-export function SourceCropImage({ src, alt, crop, size, visibleHeight, bankSlug, questionId, onError, priority = false }: {
+export function SourceCropImage({ src: signedSrc, alt, crop, size, visibleHeight, bankSlug, questionId, signedUntil, onError: onFinalError, priority = false }: {
   src: string;
   alt: string;
   bankSlug: BankSlug;
@@ -51,9 +95,14 @@ export function SourceCropImage({ src, alt, crop, size, visibleHeight, bankSlug,
   onError?: ReactEventHandler<HTMLImageElement>;
   /** The first question image on the page: fetch it before anything else below the fold. */
   priority?: boolean;
+  /** When the signed link lapses (ms); an expired link is re-signed by the caller, never relayed. */
+  signedUntil?: number;
 }) {
+  const { src, onError, onLoad: onRelayLoad } = useRelayFallback(signedSrc, onFinalError, signedUntil);
   const verified = Boolean(crop && matchesReviewedDisplayCrop(bankSlug, questionId, crop));
-  const loading = { loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : "auto", ...(priority ? { onLoad: reportFirstQuestionImage(bankSlug, src, verified) } : {}) } as const;
+  const reportFirst = priority ? reportFirstQuestionImage(bankSlug, src, verified) : undefined;
+  const onLoad = onRelayLoad || reportFirst ? () => { onRelayLoad?.(); reportFirst?.(); } : undefined;
+  const loading = { loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : "auto", ...(onLoad ? { onLoad } : {}) } as const;
   if (!crop || !verified) {
     const [width, height] = questionImageBox(size);
     if (visibleHeight && isImageSize(size) && visibleHeight > 0 && visibleHeight < height) {
@@ -61,7 +110,8 @@ export function SourceCropImage({ src, alt, crop, size, visibleHeight, bankSlug,
     }
     return <Image unoptimized width={width} height={height} src={src} alt={alt} onError={onError} {...loading} />;
   }
-  return <VerifiedCrop key={`${src}:${crop.imageSha256}`} src={src} alt={alt} crop={crop} onError={onError} loading={loading} />;
+  // The hash check fetches the signed link itself (relaying it when needed); `src` is its plain-image fallback.
+  return <VerifiedCrop key={`${signedSrc}:${crop.imageSha256}`} signedSrc={signedSrc} src={src} alt={alt} crop={crop} onError={onError} loading={loading} />;
 }
 
 // The bank page's core moment: on a page that was loaded directly (not reached by in-app
@@ -100,7 +150,7 @@ function TrimmedImage({ src, alt, width, height, visibleHeight, onError, loading
   </div>;
 }
 
-function VerifiedCrop({ src, alt, crop, onError, loading }: { src: string; alt: string; crop: VisibleImageCrop; onError?: ReactEventHandler<HTMLImageElement>; loading: ImageLoading }) {
+function VerifiedCrop({ signedSrc, src, alt, crop, onError, loading }: { signedSrc: string; src: string; alt: string; crop: VisibleImageCrop; onError?: ReactEventHandler<HTMLImageElement>; loading: ImageLoading }) {
   const [verifiedUrl, setVerifiedUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -108,14 +158,14 @@ function VerifiedCrop({ src, alt, crop, onError, loading }: { src: string; alt: 
     let objectUrl: string | null = null;
     void (async () => {
       try {
-        const blob = await fetchVerifiedImageBlob(src, crop.imageSha256);
+        const blob = await fetchVerifiedImageBlob(signedSrc, crop.imageSha256);
         if (!active) return;
         objectUrl = URL.createObjectURL(blob);
         setVerifiedUrl(objectUrl);
       } catch { if (active) setFailed(true); }
     })();
     return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
-  }, [src, crop.imageSha256]);
+  }, [signedSrc, crop.imageSha256]);
   if (failed) return <Image unoptimized width={crop.fullWidthPx} height={crop.fullHeightPx} src={src} alt={alt} onError={onError} {...loading} />;
   const box = { aspectRatio: `${crop.fullWidthPx} / ${crop.visibleHeightPx}` };
   // Verifying holds the clipped image's box, so the image lands without moving anything.

@@ -1,7 +1,7 @@
 import type { BankSlug, ProductionBankSlug } from "@/lib/banks";
 import { BANK_CATALOG } from "@/lib/catalog";
 
-export type ProductId = "bank_igcse" | "bank_igcse_additional" | "bank_ib_hl" | "bank_ib_sl" | "bank_ib_ai_hl" | "bank_ib_ai_sl" | "bank_ib_chemistry_hl" | "bank_ib_chemistry_sl" | "bank_ib_physics_hl" | "bank_ib_physics_sl" | "bank_ib_biology_hl" | "bank_ib_biology_sl" | "bank_ib_economics_hl" | "bank_ib_economics_sl" | "bank_igcse_biology_0610" | "bank_igcse_economics_0455" | "bank_igcse_chemistry_0620" | "bank_igcse_physics_0625" | "bank_igcse_coordinated_sciences_0654" | "bank_igcse_computer_science_0478" | "bank_ib_computer_science_hl" | "bank_ib_computer_science_sl" | "bank_ib_business_management_hl" | "bank_ib_business_management_sl" | "bank_a_level_maths_9709" | "bank_a_level_physics_9702" | "bank_a_level_chemistry_9701" | "bank_a_level_biology_9700" | "bank_a_level_economics_9708" | "bank_a_level_computer_science_9618" | "bank_a_level_further_maths_9231" | "bank_cbse_10_maths" | "bank_cbse_10_science" | "bank_cbse_12_physics" | "bank_cbse_12_chemistry" | "bank_cbse_12_maths" | "bank_cbse_12_biology" | "bank_cbse_12_economics" | "bank_cbse_12_accountancy" | "bundle_igcse" | "bundle_ib_aa" | "bundle_ib_ai" | "bundle_ib_chemistry" | "bundle_ib_physics" | "bundle_ib_biology" | "bundle_ib_economics" | "bundle_all" | "bundle_custom" | "lifetime_all_access" | "exam_pass_banks" | "exam_pass_all";
+export type ProductId = "bank_igcse" | "bank_igcse_additional" | "bank_ib_hl" | "bank_ib_sl" | "bank_ib_ai_hl" | "bank_ib_ai_sl" | "bank_ib_chemistry_hl" | "bank_ib_chemistry_sl" | "bank_ib_physics_hl" | "bank_ib_physics_sl" | "bank_ib_biology_hl" | "bank_ib_biology_sl" | "bank_ib_economics_hl" | "bank_ib_economics_sl" | "bank_igcse_biology_0610" | "bank_igcse_economics_0455" | "bank_igcse_chemistry_0620" | "bank_igcse_physics_0625" | "bank_igcse_coordinated_sciences_0654" | "bank_igcse_computer_science_0478" | "bank_ib_computer_science_hl" | "bank_ib_computer_science_sl" | "bank_ib_business_management_hl" | "bank_ib_business_management_sl" | "bank_ib_psychology_hl" | "bank_ib_psychology_sl" | "bank_ib_history_hl" | "bank_ib_history_sl" | "bank_ib_ess_hl" | "bank_ib_ess_sl" | "bank_a_level_maths_9709" | "bank_a_level_physics_9702" | "bank_a_level_chemistry_9701" | "bank_a_level_biology_9700" | "bank_a_level_economics_9708" | "bank_a_level_computer_science_9618" | "bank_a_level_further_maths_9231" | "bank_cbse_10_maths" | "bank_cbse_10_science" | "bank_cbse_12_physics" | "bank_cbse_12_chemistry" | "bank_cbse_12_maths" | "bank_cbse_12_biology" | "bank_cbse_12_economics" | "bank_cbse_12_accountancy" | "bundle_igcse" | "bundle_ib_aa" | "bundle_ib_ai" | "bundle_ib_chemistry" | "bundle_ib_physics" | "bundle_ib_biology" | "bundle_ib_economics" | "bundle_all" | "bundle_custom" | "lifetime_all_access" | "exam_pass_banks" | "exam_pass_all";
 export type EntitlementStatus = "active" | "trialing" | "expired" | "revoked";
 
 export type AccessEntitlement = {
@@ -124,6 +124,15 @@ export const PRIVATE_FREE_QUESTION_YEARS: Partial<Record<BankSlug, readonly numb
   // IB Business Management: Nov 2020, May 2021 and Nov 2021 (the first three sessions in the bank).
   "ib-business-management-hl": [2020, 2021],
   "ib-business-management-sl": [2020, 2021],
+  // IB Psychology: May 2019, Nov 2019 and Nov 2020 (the first three sessions in the bank; there was no May 2020 exam).
+  "ib-psychology-hl": [2019, 2020],
+  "ib-psychology-sl": [2019, 2020],
+  // IB History: May and Nov 2017 and 2018 (the first four sessions in the bank).
+  "ib-history-hl": [2017, 2018],
+  "ib-history-sl": [2017, 2018],
+  // IB ESS: May 2019, Nov 2019 and Nov 2020 (the first three sessions in the bank; there was no May 2020 exam).
+  "ib-ess-hl": [2019, 2020],
+  "ib-ess-sl": [2019, 2020],
   "ib-economics-hl": [2021],
   "ib-economics-sl": [2021],
   // A Level Maths 9709: the 2020 syllabus's first two years, including the unsat May/June 2020 papers.
@@ -154,10 +163,10 @@ export const PRIVATE_FREE_QUESTION_YEARS: Partial<Record<BankSlug, readonly numb
 export const PRIVATE_PREVIEW_QUESTION_IDS: Partial<Record<BankSlug, readonly string[]>> = {};
 
 /**
- * Syllabus-prefixed id (`0580-2016-…`, `0654-2021-…`, `ib-cs-2019-…`, `ibbm-2020-…`; CBSE in the toolkit's form
+ * Syllabus-prefixed id (`0580-2016-…`, `0654-2021-…`, `ib-cs-2019-…`, `ibbm-2020-…`, `ibpsy-2019-…`, `ess-2019-…`; CBSE in the toolkit's form
  * `cbse12p-2025-m-111-q5` or the bank-slug form `cbse-12-physics-2024-…`), then the IB year-first form.
  */
-const SYLLABUS_PREFIXED_ID = /^(?:\d{4}|ib-cs|ibbm|cbse\d{2}[a-z]+|cbse-\d{2}-[a-z]+)-(\d{4})-/;
+const SYLLABUS_PREFIXED_ID = /^(?:\d{4}|ib-cs|ibbm|ibpsy|ibhist|ess|cbse\d{2}[a-z]+|cbse-\d{2}-[a-z]+)-(\d{4})-/;
 const YEAR_FIRST_ID = /^(\d{4})-/;
 
 export function questionYear(questionId: string): number | null {

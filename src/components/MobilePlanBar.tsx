@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatSaleCents } from "@/lib/annual-sale";
+import { annualSaleCents, formatSaleCents } from "@/lib/annual-sale";
 import { firstYearAnnualCents, perMonthCents } from "@/lib/annual-vs-monthly";
 import { examPassPerMonthCents, examPassTotalCents, formatPassCents } from "@/lib/exam-pass";
 import { formatPrice, priceForBankCount, type BillingInterval } from "@/lib/pricing-model";
@@ -24,12 +24,21 @@ export function mobilePlanBarTerms(interval: BillingInterval, bankCount: number,
     : `${formatSaleCents(yearly)} billed yearly`;
 }
 
+/** An ambassador's friend: the card's discounted first payment, per month, and what it renews at. */
+function friendBarQuote(interval: BillingInterval, bankCount: number, percentOff: number) {
+  const full = priceForBankCount(interval, bankCount);
+  const first = annualSaleCents(full, percentOff);
+  return interval === "monthly"
+    ? { price: formatSaleCents(first), terms: `First month, then ${formatSaleCents(full)}/mo` }
+    : { price: formatSaleCents(Math.round(first / 12)), terms: `${formatSaleCents(first)} today, then ${formatSaleCents(full)}/yr` };
+}
+
 /**
  * Phones only (CSS): once a card has a buyable selection, a bar at the bottom shows what was picked, the per-month
  * price and the real charge, and its button presses that card's own checkout action. Hidden while that action is on screen.
  * On the exam pass tab (`interval="pass"`) the price is the pass's monthly rate and the charge is the one payment.
  */
-export function MobilePlanBar({ plan, interval, saleLive, passMonths }: { plan: MobilePlanBarPlan | null; interval: BillingInterval | "pass"; saleLive: boolean; passMonths?: number }) {
+export function MobilePlanBar({ plan, interval, saleLive, passMonths, friendPercent }: { plan: MobilePlanBarPlan | null; interval: BillingInterval | "pass"; saleLive: boolean; passMonths?: number; /** Friend discount on this interval's first payment, as the card shows it. */ friendPercent?: number }) {
   const [cardActionVisible, setCardActionVisible] = useState(false);
   const mode = plan?.mode;
   const bankCount = plan?.bankCount;
@@ -53,10 +62,11 @@ export function MobilePlanBar({ plan, interval, saleLive, passMonths }: { plan: 
   const annualSale = interval === "annual" && saleLive;
   const months = passMonths ?? 1;
   const passBanks = allAccess ? "all" : plan.bankCount;
-  const price = interval === "pass" ? formatPassCents(examPassPerMonthCents(passBanks, months)) : formatSaleCents(perMonthCents(interval, plan.bankCount, annualSale));
+  const friend = interval !== "pass" && !annualSale && friendPercent ? friendBarQuote(interval, plan.bankCount, friendPercent) : null;
+  const price = interval === "pass" ? formatPassCents(examPassPerMonthCents(passBanks, months)) : friend?.price ?? formatSaleCents(perMonthCents(interval, plan.bankCount, annualSale));
   const terms = interval === "pass"
     ? `${formatPrice(examPassTotalCents(passBanks, months))} once for ${months} ${months === 1 ? "month" : "months"}`
-    : mobilePlanBarTerms(interval, plan.bankCount, annualSale);
+    : friend?.terms ?? mobilePlanBarTerms(interval, plan.bankCount, annualSale);
 
   function continueToCheckout() {
     const action = cardAction(plan!.mode);

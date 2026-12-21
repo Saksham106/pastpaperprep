@@ -77,7 +77,12 @@ export function LessonPage({ course, lesson }: { course: Course; lesson: Lesson 
   ];
 
   // The footer picks prev/next for the student's level in the browser; send it only the lessons it can pick.
-  const neighbours = footerLessons(course.lessons, lesson.item, levels.base).map((entry) => ({ item: entry.item, title: entry.title, href: lessonPath(course, entry), level: entry.level }));
+  // A grouped course (IB History) also filters by the student's options, so it sends the nearest lessons of every topic.
+  const optionTopics = course.groups?.length ? new Set(course.topics.filter((topic) => !topic.core).map((topic) => topic.n)) : null;
+  const neighbours = footerLessons(course.lessons, lesson.item, levels.base, optionTopics ? (entry) => entry.topic : undefined).map((entry) => ({
+    item: entry.item, title: entry.title, href: lessonPath(course, entry), level: entry.level,
+    ...(optionTopics ? { topic: entry.topic, option: optionTopics.has(entry.topic) } : {}),
+  }));
 
   return (
     <LessonShell topic={lesson.topic} lesson={lesson.item}>

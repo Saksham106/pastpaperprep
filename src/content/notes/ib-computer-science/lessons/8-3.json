@@ -209,10 +209,6 @@
           "hint": "When `current` reaches 12, what is `current.next`?",
           "options": [
             {
-              "text": "it prints every value except the last",
-              "correct": true
-            },
-            {
               "text": "it prints every value except the first",
               "correct": false
             },
@@ -223,6 +219,10 @@
             {
               "text": "it never stops",
               "correct": false
+            },
+            {
+              "text": "it prints every value except the last",
+              "correct": true
             }
           ],
           "explain": "The loop stops while `current` is on the last node, before printing it, so 12 is missed; 14 is printed as usual. Nothing crashes and the loop ends.",
@@ -297,12 +297,12 @@
           "hint": "Count positions from 0 at the head. What does the function return when it reaches the end?",
           "options": [
             {
-              "text": "3 -1",
-              "correct": true
-            },
-            {
               "text": "4 -1",
               "correct": false
+            },
+            {
+              "text": "3 -1",
+              "correct": true
             },
             {
               "text": "3 0",
@@ -332,12 +332,12 @@
           "hint": "Can the search jump to the middle node?",
           "options": [
             {
-              "text": "linear, O(n)",
-              "correct": true
-            },
-            {
               "text": "logarithmic, O(log n)",
               "correct": false
+            },
+            {
+              "text": "linear, O(n)",
+              "correct": true
             },
             {
               "text": "constant, O(1)",
@@ -463,10 +463,6 @@
           "hint": "`append` adds at the end and `add_first` at the front.",
           "options": [
             {
-              "text": "9 4 6",
-              "correct": true
-            },
-            {
               "text": "4 9 6",
               "correct": false
             },
@@ -477,6 +473,10 @@
             {
               "text": "4 6 9",
               "correct": false
+            },
+            {
+              "text": "9 4 6",
+              "correct": true
             }
           ],
           "explain": "After `append(4)` the list is 4. `add_first(9)` puts 9 in front: 9 4. `append(6)` adds 6 at the end: 9 4 6.",
@@ -498,12 +498,12 @@
           "hint": "Which insertion makes `previous` reach the last node?",
           "options": [
             {
-              "text": "a value larger than every value in the list",
-              "correct": true
-            },
-            {
               "text": "a value smaller than the head's value",
               "correct": false
+            },
+            {
+              "text": "a value larger than every value in the list",
+              "correct": true
             },
             {
               "text": "a value between two existing values",
@@ -597,12 +597,12 @@
           "hint": "Write the list out first. Which end does each call take from?",
           "options": [
             {
-              "text": "8 3 6 -1",
-              "correct": true
-            },
-            {
               "text": "6 3 8 -1",
               "correct": false
+            },
+            {
+              "text": "8 3 6 -1",
+              "correct": true
             },
             {
               "text": "8 3 6 6",
@@ -628,10 +628,6 @@
           "hint": "Where do `previous` and `current` start?",
           "options": [
             {
-              "text": "removing the value held in the first node",
-              "correct": true
-            },
-            {
               "text": "removing the value held in the last node",
               "correct": false
             },
@@ -642,6 +638,10 @@
             {
               "text": "removing from an empty list",
               "correct": false
+            },
+            {
+              "text": "removing the value held in the first node",
+              "correct": true
             }
           ],
           "explain": "The loop starts with `current` on the second node, so the head's data is never compared and the node stays. The other cases are still handled by the loop or the first `if`.",

@@ -78,12 +78,12 @@
       "hint": "What has the map kept, and what has it thrown away?",
       "options": [
         {
-          "text": "abstraction",
-          "correct": true
-        },
-        {
           "text": "decomposition",
           "correct": false
+        },
+        {
+          "text": "abstraction",
+          "correct": true
         },
         {
           "text": "pattern recognition",
@@ -275,10 +275,6 @@
           "hint": "Which object did `deliver` change?",
           "options": [
             {
-              "text": "T-4 6kg waiting",
-              "correct": true
-            },
-            {
               "text": "T-4 6kg delivered",
               "correct": false
             },
@@ -289,6 +285,10 @@
             {
               "text": "T-4 8kg waiting",
               "correct": false
+            },
+            {
+              "text": "T-4 6kg waiting",
+              "correct": true
             }
           ],
           "explain": "x and y are separate objects, so `y.deliver()` changes y only and x is still waiting. The other options mix up the two objects or think one call changes every Parcel.",
@@ -520,10 +520,6 @@
           "hint": "Say each pair as a sentence: does \"X is a Y\" make sense?",
           "options": [
             {
-              "text": "Drone inherits from Vehicle",
-              "correct": true
-            },
-            {
               "text": "Drone inherits from Battery",
               "correct": false
             },
@@ -534,6 +530,10 @@
             {
               "text": "Battery inherits from Drone",
               "correct": false
+            },
+            {
+              "text": "Drone inherits from Vehicle",
+              "correct": true
             }
           ],
           "explain": "A drone is a vehicle, so Drone can inherit from Vehicle. A drone has a battery and a customer sends parcels: those are links between separate objects, not inheritance. A battery is not a kind of drone.",
@@ -619,10 +619,6 @@
           "hint": "Vehicle is not a CargoBike, Van or Drone. Which version of `minutes` does it have?",
           "options": [
             {
-              "text": "W1 18",
-              "correct": true
-            },
-            {
               "text": "W1 24",
               "correct": false
             },
@@ -633,6 +629,10 @@
             {
               "text": "W1 22",
               "correct": false
+            },
+            {
+              "text": "W1 18",
+              "correct": true
             }
           ],
           "explain": "A Vehicle object runs Vehicle's own `minutes`: 6 × 3 = 18. The child versions apply only to their own objects, so 24, 11 and 22 wrongly use CargoBike's, Drone's or Van's.",
@@ -760,12 +760,12 @@
           "hint": "Which one is short, used once, and models no kinds of thing?",
           "options": [
             {
-              "text": "a 15-line script that renames the photos in one folder once",
-              "correct": true
-            },
-            {
               "text": "a multiplayer game with many kinds of character",
               "correct": false
+            },
+            {
+              "text": "a 15-line script that renames the photos in one folder once",
+              "correct": true
             },
             {
               "text": "a hospital system that a team will extend for years",
@@ -789,12 +789,12 @@
           "hint": "Mark schemes give one mark for the advantage and one for the reason that explains it.",
           "options": [
             {
-              "text": "code is reused, because each child class receives the parent's methods without rewriting them",
-              "correct": true
-            },
-            {
               "text": "it makes programming easier and faster",
               "correct": false
+            },
+            {
+              "text": "code is reused, because each child class receives the parent's methods without rewriting them",
+              "correct": true
             },
             {
               "text": "code is reused",
@@ -805,7 +805,7 @@
               "correct": false
             }
           ],
-          "explain": "Only the first gives the advantage and its reason. \"Easier and faster\" earns nothing, \"code is reused\" alone earns one mark, and the last mixes in a reason from a different feature, encapsulation.",
+          "explain": "Only the answer with \"each child class receives the parent's methods\" gives the advantage and its reason. \"Easier and faster\" earns nothing, \"code is reused\" alone earns one mark, and the private attributes answer mixes in a reason from a different feature, encapsulation.",
           "verify": {
             "kind": "choice",
             "truth": "code is reused, because each child class receives the parent's methods without rewriting them"

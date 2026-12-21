@@ -59,12 +59,12 @@
       "hint": "Think about the two states an electronic switch can be in.",
       "options": [
         {
-          "text": "both as patterns of 0s and 1s",
-          "correct": true
-        },
-        {
           "text": "instructions in binary, but data as ordinary text",
           "correct": false
+        },
+        {
+          "text": "both as patterns of 0s and 1s",
+          "correct": true
         },
         {
           "text": "both as decimal digits from 0 to 9",
@@ -88,10 +88,6 @@
       "hint": "The processor needs fast access to the program as it runs.",
       "options": [
         {
-          "text": "in main memory (RAM)",
-          "correct": true
-        },
-        {
           "text": "only on the storage drive, read one line at a time",
           "correct": false
         },
@@ -102,6 +98,10 @@
         {
           "text": "in the keyboard's buffer",
           "correct": false
+        },
+        {
+          "text": "in main memory (RAM)",
+          "correct": true
         }
       ],
       "explain": "An app is copied from storage into RAM, where the processor reaches it quickly.",
@@ -182,12 +182,12 @@
           "hint": "One part holds the instruction; a different part works out what it means.",
           "options": [
             {
-              "text": "the control unit (CU)",
-              "correct": true
-            },
-            {
               "text": "the arithmetic logic unit (ALU)",
               "correct": false
+            },
+            {
+              "text": "the control unit (CU)",
+              "correct": true
             },
             {
               "text": "the instruction register (IR)",
@@ -313,16 +313,16 @@
           "hint": "Is the PC pointing at something, or holding it?",
           "options": [
             {
-              "text": "it holds the address of the next instruction",
-              "correct": true
-            },
-            {
               "text": "it holds the instruction being executed now",
               "correct": false
             },
             {
               "text": "it counts how many instructions have run so far",
               "correct": false
+            },
+            {
+              "text": "it holds the address of the next instruction",
+              "correct": true
             },
             {
               "text": "it holds the address of the last instruction executed",
@@ -342,12 +342,12 @@
           "hint": "Which registers point at a location rather than hold what is stored there?",
           "options": [
             {
-              "text": "the PC and the MAR",
-              "correct": true
-            },
-            {
               "text": "the MAR and the MDR",
               "correct": false
+            },
+            {
+              "text": "the PC and the MAR",
+              "correct": true
             },
             {
               "text": "the IR and the PC",
@@ -438,10 +438,6 @@
           "hint": "Each bus carries one kind of information.",
           "options": [
             {
-              "text": "the address bus",
-              "correct": true
-            },
-            {
               "text": "the data bus",
               "correct": false
             },
@@ -452,6 +448,10 @@
             {
               "text": "all three buses together",
               "correct": false
+            },
+            {
+              "text": "the address bus",
+              "correct": true
             }
           ],
           "explain": "The address goes from the MAR on the address bus. The control bus carries the read signal; the data bus brings the contents back.",
@@ -467,10 +467,6 @@
           "hint": "The result is data, and it is leaving the CPU.",
           "options": [
             {
-              "text": "the data bus, from the CPU to memory",
-              "correct": true
-            },
-            {
               "text": "the data bus, from memory to the CPU",
               "correct": false
             },
@@ -481,6 +477,10 @@
             {
               "text": "the control bus, from the CPU to memory",
               "correct": false
+            },
+            {
+              "text": "the data bus, from the CPU to memory",
+              "correct": true
             }
           ],
           "explain": "The value goes from the MDR to memory on the data bus. The address bus says where, and the control bus carries the write signal.",
@@ -567,12 +567,12 @@
           "hint": "Before memory can send anything, it must be told where to look.",
           "options": [
             {
-              "text": "the address in the PC is copied into the MAR",
-              "correct": true
-            },
-            {
               "text": "the instruction is copied from the MDR into the IR",
               "correct": false
+            },
+            {
+              "text": "the address in the PC is copied into the MAR",
+              "correct": true
             },
             {
               "text": "the CU decodes the opcode and operand",
@@ -791,12 +791,12 @@
           "hint": "Can any two steps of this chain run at the same time?",
           "options": [
             {
-              "text": "a processor of the same design with a higher clock speed",
-              "correct": true
-            },
-            {
               "text": "a processor with more cores at the same clock speed",
               "correct": false
+            },
+            {
+              "text": "a processor of the same design with a higher clock speed",
+              "correct": true
             },
             {
               "text": "adding a co-processor designed for graphics",

@@ -225,16 +225,16 @@
           "hint": "Start at the first value, keep adding the step, and stop before reaching 11.",
           "options": [
             {
-              "text": "2, 5 and 8",
-              "correct": true
-            },
-            {
               "text": "2, 5, 8 and 11",
               "correct": false
             },
             {
               "text": "5, 8 and 11",
               "correct": false
+            },
+            {
+              "text": "2, 5 and 8",
+              "correct": true
             },
             {
               "text": "3, 6 and 9",
@@ -384,16 +384,16 @@
           "hint": "Trace it: what is `count` after the first pass, and does anything change it on the second pass?",
           "options": [
             {
-              "text": "move the line that adds 1 to count out of the if statement",
-              "correct": true
-            },
-            {
               "text": "change the loop condition to count less than 5",
               "correct": false
             },
             {
               "text": "start count at 0 instead of 1",
               "correct": false
+            },
+            {
+              "text": "move the line that adds 1 to count out of the if statement",
+              "correct": true
             },
             {
               "text": "add an else branch that prints the even numbers",
@@ -453,16 +453,16 @@
           "hint": "In which task can't you say, before the loop starts, how many passes there will be?",
           "options": [
             {
-              "text": "reading sensor values until one is above a safe limit",
-              "correct": true
-            },
-            {
               "text": "printing each of the 30 names on a class list",
               "correct": false
             },
             {
               "text": "adding up the marks of 12 tests",
               "correct": false
+            },
+            {
+              "text": "reading sensor values until one is above a safe limit",
+              "correct": true
             },
             {
               "text": "showing the 7 days of a weekly timetable",
@@ -589,10 +589,6 @@
           "hint": "Can one number be below 1 and above 10 at the same time?",
           "options": [
             {
-              "text": "12 is accepted, because the condition can never be true",
-              "correct": true
-            },
-            {
               "text": "it asks again, the same as with or",
               "correct": false
             },
@@ -603,6 +599,10 @@
             {
               "text": "only entries from 1 to 10 are ever accepted",
               "correct": false
+            },
+            {
+              "text": "12 is accepted, because the condition can never be true",
+              "correct": true
             }
           ],
           "explain": "No number is both below 1 and above 10, so the `and` condition is always false, the body never runs and any entry, 12 included, is accepted. Asking again needs one test to be true, which is what `or` gives. It can't loop for ever, because the body never runs. Accepting only 1 to 10 is what the `or` version does.",

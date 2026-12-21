@@ -97,12 +97,12 @@
       "hint": "Which level is furthest from how the data is actually stored?",
       "options": [
         {
-          "text": "the conceptual schema",
-          "correct": true
-        },
-        {
           "text": "the logical schema",
           "correct": false
+        },
+        {
+          "text": "the conceptual schema",
+          "correct": true
         },
         {
           "text": "the physical schema",
@@ -215,10 +215,6 @@
           "hint": "Which one is a single fact about something else, rather than a thing with facts of its own?",
           "options": [
             {
-              "text": "the start time of a performance",
-              "correct": true
-            },
-            {
               "text": "the band",
               "correct": false
             },
@@ -229,6 +225,10 @@
             {
               "text": "the performance",
               "correct": false
+            },
+            {
+              "text": "the start time of a performance",
+              "correct": true
             }
           ],
           "explain": "The start time describes one performance, so it is an attribute: a field of PERFORMANCE. A band, a stage and a performance each have several facts of their own, so each gets a box.",
@@ -345,12 +345,12 @@
           "hint": "The M counts something. For one author, how many of what?",
           "options": [
             {
-              "text": "at the NOVEL end of the line",
-              "correct": true
-            },
-            {
               "text": "at the AUTHOR end of the line",
               "correct": false
+            },
+            {
+              "text": "at the NOVEL end of the line",
+              "correct": true
             },
             {
               "text": "at both ends of the line",
@@ -488,12 +488,12 @@
           "hint": "This label counts articles for one journalist. What is the fewest, and what is the most?",
           "options": [
             {
-              "text": "zero or more, 0..M",
-              "correct": true
-            },
-            {
               "text": "one or more, 1..M",
               "correct": false
+            },
+            {
+              "text": "zero or more, 0..M",
+              "correct": true
             },
             {
               "text": "exactly one, 1..1",
@@ -517,16 +517,16 @@
           "hint": "Compare the two labels part by part: which number moved?",
           "options": [
             {
-              "text": "the modality: every customer must now have at least one order",
-              "correct": true
-            },
-            {
               "text": "the cardinality: a customer can now have many orders",
               "correct": false
             },
             {
               "text": "both the cardinality and the modality",
               "correct": false
+            },
+            {
+              "text": "the modality: every customer must now have at least one order",
+              "correct": true
             },
             {
               "text": "nothing, because both labels mean many",
@@ -656,10 +656,6 @@
           "hint": "Does the character depend on the actor alone, the film alone, or the pair?",
           "options": [
             {
-              "text": "in CASTING",
-              "correct": true
-            },
-            {
               "text": "in ACTOR",
               "correct": false
             },
@@ -670,6 +666,10 @@
             {
               "text": "in both ACTOR and FILM",
               "correct": false
+            },
+            {
+              "text": "in CASTING",
+              "correct": true
             }
           ],
           "explain": "The character depends on both the actor and the film, so it belongs to their pairing, CASTING. In ACTOR it allows one character per actor for every film; in FILM, one character per film. Storing it in both repeats data and still doesn't link each character to its actor.",
@@ -761,16 +761,16 @@
           "hint": "Count copies for one game (fewest and most), then games for one copy.",
           "options": [
             {
-              "text": "1..1 next to GAME, 1..M next to COPY",
-              "correct": true
-            },
-            {
               "text": "1..1 next to GAME, 0..M next to COPY",
               "correct": false
             },
             {
               "text": "1..M next to GAME, 1..1 next to COPY",
               "correct": false
+            },
+            {
+              "text": "1..1 next to GAME, 1..M next to COPY",
+              "correct": true
             },
             {
               "text": "0..1 next to GAME, 1..M next to COPY",

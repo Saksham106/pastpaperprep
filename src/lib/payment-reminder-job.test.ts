@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { SubscriptionLike } from "@/lib/payment-failed-notice";
 import { buildPaymentReminderEmail, graceEndOf, paymentReminderDue } from "@/lib/payment-reminder";
-import { findPaymentFailedNotice } from "@/lib/payment-failed-notice";
+import { evaluateFailedRenewal, findPaymentFailedNotice } from "@/lib/payment-failed-notice";
 import { MAX_PAYMENT_REMINDERS_PER_RUN, runPaymentReminders, type PaymentReminderJobDeps } from "@/lib/payment-reminder-job";
 import { PAST_DUE_GRACE_SECONDS } from "@/lib/stripe-subscriptions";
 import type { EmailPayload } from "@/lib/transactional-email";
@@ -76,6 +76,15 @@ describe("payment reminder rules", () => {
     expect(paymentReminderDue(NOW + 2 * DAY, NOW)).toBe(true);
     expect(paymentReminderDue(NOW + 12 * 3600, NOW)).toBe(true);
     expect(paymentReminderDue(NOW + 12 * 3600 - 1, NOW)).toBe(false);
+  });
+
+  it("quotes the same 14-day cut-off the webhook wrote for renewals from before the 7-day grace", () => {
+    const start = Date.UTC(2026, 11, 8, 5, 50) / 1000;
+    const legacy = sub({ items: { data: [{ current_period_start: start, current_period_end: start + 31 * DAY }] } });
+    expect(graceEndOf(legacy)).toBe(start + 14 * DAY);
+    expect(evaluateFailedRenewal(legacy, { customerId: "cus_1", userId: USER, nowSeconds: start + 8 * DAY })?.notice).toMatchObject({
+      accessEnded: false, accessEndsAt: new Date((start + 14 * DAY) * 1000).toISOString(),
+    });
   });
 
   it("has no grace end for paused, scheduled or non-past-due plans", () => {

@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "6.1.2",
+  "slug": "atmospheric-layers-milankovitch-cycles-and-the-evolving-atmosphere",
+  "title": "Atmospheric layers, Milankovitch cycles and the evolving atmosphere",
+  "level": "AHL",
+  "topic": 6,
+  "summary": "The [[atmosphere|atmosphere]]'s layers come from processes that never stop: gravity packs air near the ground, the troposphere cools with height at the [[lapse-rate|lapse rate]], and ozone made from oxygen warms the stratosphere. Through the [[quaternary-period|Quaternary period]], [[milankovitch-cycles|Milankovitch cycles]] amplified by positive feedback paced glacials and interglacials; today's warming is far faster and human-made. Life rebuilt the atmosphere too: [[photosynthesis|photosynthesis]] removed carbon dioxide and added oxygen.",
+  "goals": [
+    {
+      "text": "Explain how gravity, heating from below and ozone formation give the atmosphere its layers, and use the lapse rate.",
+      "bullets": [
+        "6.1.5",
+        "6.1.6"
+      ]
+    },
+    {
+      "text": "Explain how the three Milankovitch cycles, amplified by positive feedback, bring on glacial and interglacial periods.",
+      "bullets": [
+        "6.1.7"
+      ]
+    },
+    {
+      "text": "Compare today's warming with the natural climate swings of the Quaternary, and interpret a sealed-container experiment.",
+      "bullets": [
+        "6.1.8"
+      ]
+    },
+    {
+      "text": "Outline how photosynthesis changed the atmosphere and how the new atmosphere then shaped the evolution of life.",
+      "bullets": [
+        "6.1.9"
+      ]
+    },
+    {
+      "text": "Evaluate how far Earth's natural climate history makes today's warming less of a concern.",
+      "bullets": [
+        "6.1.7",
+        "6.1.8"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.2.1",
+    "1.2.2",
+    "1.3.3",
+    "2.2.1",
+    "3.1.2",
+    "6.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "layers of the atmosphere",
+    "lapse rate 1 degree per 100 m",
+    "why the stratosphere gets warmer with height",
+    "Milankovitch cycles eccentricity obliquity precession",
+    "glacial and interglacial cycles in the Quaternary",
+    "how photosynthesis changed the atmosphere"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-peat-fire-loop",
+      "prompt": "In a hot summer, dry peat on a moor catches fire more easily. Each fire leaves the peat surface blackened, so it absorbs more sunlight and dries out faster. What kind of loop is this?",
+      "hint": "Ask whether the result makes the starting change bigger or smaller.",
+      "options": [
+        {
+          "text": "negative feedback",
+          "correct": false
+        },
+        {
+          "text": "steady-state equilibrium",
+          "correct": false
+        },
+        {
+          "text": "positive feedback",
+          "correct": true
+        }
+      ],
+      "explain": "Each fire makes the next one more likely, so the change is amplified. Negative feedback would damp the drying and pull the moor back towards its starting state. Revise it in {{lesson:1.2.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "positive feedback"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-algae-bottle-gases",
+      "prompt": "A sealed bottle holds pond water and green algae, and stands in bright light for a day. How do the gases dissolved in the water change?",
+      "hint": "Which process outpaces the other in bright light, and what does it take in and give out?",
+      "options": [
+        {
+          "text": "carbon dioxide falls and oxygen rises",
+          "correct": true
+        },
+        {
+          "text": "carbon dioxide rises and oxygen falls",
+          "correct": false
+        },
+        {
+          "text": "both gases rise together",
+          "correct": false
+        }
+      ],
+      "explain": "In bright light the algae photosynthesise faster than they respire, taking in carbon dioxide and giving out oxygen. The reverse change is what respiration alone does, for example in the dark. Revise it in {{lesson:2.2.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "carbon dioxide falls and oxygen rises"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "layers",
+      "heading": "Why the atmosphere has layers",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A weather balloon rises from a coastal town. The air thins and gets colder, until, about 10 km up, the temperature stops falling. The balloon has crossed from one layer of the [[atmosphere|atmosphere]] into the next."
+        },
+        {
+          "type": "text",
+          "text": "The atmosphere is a dynamic system: physical and chemical processes make and remake its layers all the time."
+        },
+        {
+          "type": "text",
+          "text": "Gravity pulls gas molecules towards Earth's surface. Air near the ground carries the weight of all the air above it, so it is squeezed tight. Higher up, less air presses down, so density and pressure fall with altitude. Gravity also weakens slightly with distance from Earth's centre. The air has no sharp top: it gets thinner and thinner until it fades into space."
+        },
+        {
+          "type": "text",
+          "text": "The lowest layer, the troposphere, is heated from below. The ground absorbs sunlight and warms the air touching it. Warm air rises; as it rises, the pressure on it falls, so it expands and cools."
+        },
+        {
+          "type": "definition",
+          "term": "lapse rate",
+          "statement": "The rate at which air temperature falls as altitude increases in the troposphere. The IB guide's standard figure is about 1 °C for every 100 m of height gained.",
+          "plain": "Climb 1 km and expect air roughly 10 °C colder."
+        },
+        {
+          "type": "text",
+          "text": "Measured rates vary with humidity and weather (averages are nearer 0.65 °C per 100 m), so use the rate a question gives."
+        },
+        {
+          "type": "check",
+          "id": "check-summit-lapse",
+          "prompt": "A ranger station at 650 m records 22 °C. Using a lapse rate of 1 °C per 100 m, estimate the air temperature at a summit at 2,450 m, in °C, to the nearest whole degree.",
+          "hint": "Find the height gained first, then the temperature drop over that climb.",
+          "answer": {
+            "value": 4,
+            "tolerance": 0
+          },
+          "explain": "The climb is $2450 - 650 = 1800 \\text{ m}$, so the air is about 18 °C cooler: $22 - 18 = 4$ °C. Using the summit height alone gives $22 - 24.5 = -2.5$ °C, forgetting that the station is already 650 m up.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "22-(2450-650)/100",
+            "dp": 0,
+            "signed": true
+          }
+        },
+        {
+          "type": "text",
+          "text": "Uneven heating also moves air sideways. Warm air rises, leaving low pressure at the surface; cool, dense air sinks, making high pressure. Wind blows from high to low pressure, carrying heat and gases round the planet, as the global circulation in {{lesson:6.1.1}} shows."
+        },
+        {
+          "type": "text",
+          "text": "Above the troposphere, a chemical process sets the temperature. Ultraviolet (UV) radiation splits oxygen molecules ($\\ce{O2}$) into single atoms, which join other oxygen molecules to form ozone ($\\ce{O3}$). Ozone absorbs UV, and the absorbed energy heats the air, so the stratosphere warms with height. Ozone forms and breaks down all the time; {{lesson:6.4.2}} gives the equations."
+        },
+        {
+          "type": "text",
+          "text": "Global warming is a physical process that changes the layers too: extra greenhouse gases warm the troposphere while the stratosphere above cools, as satellite and balloon records show."
+        },
+        {
+          "type": "figure",
+          "id": "6-1-2-atmosphere-layers",
+          "alt": "The four layers of the atmosphere from the ground up to 100 km, drawn to scale with a typical temperature line. Troposphere, 0 to 12 km: temperature falls from 15 °C at the ground to −56 °C at its top. Stratosphere, 12 to 50 km: temperature stays at −56 °C to about 20 km, then rises to −2 °C at 50 km; the ozone layer is marked at about 25 km. Mesosphere, 50 to 85 km: temperature falls to −86 °C. Thermosphere, above 85 km: temperature rises again, to −78 °C at 100 km, the top of the drawing.",
+          "caption": "Typical temperatures through the layers. The troposphere's top varies from about 6 km over the poles to 18–20 km over the equator."
+        },
+        {
+          "type": "text",
+          "text": "Each boundary is where the temperature trend changes: the troposphere ends where temperature stops falling."
+        },
+        {
+          "type": "example",
+          "id": "ex-two-layer-profiles",
+          "question": "Explain why air temperature falls with altitude in the troposphere but rises with altitude in the stratosphere. [4]",
+          "steps": [
+            "Give each layer its own heat source, then say how distance from that source changes the temperature."
+          ],
+          "answer": "The troposphere is heated mainly from below, by the ground, which absorbs sunlight and warms the air touching it. Rising air expands as the pressure on it falls, and expanding air cools, so temperature falls with height, by roughly 1 °C per 100 m. In the stratosphere, ozone absorbs incoming ultraviolet radiation, and the absorbed energy heats the air. Higher up, less of that UV has already been absorbed, so more heating happens and temperature rises with height.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "troposphere heated from the ground; rising air expands and cools; stratosphere heated by ozone absorbing UV; more UV absorbed higher up, so warmer with height",
+            "requires": [
+              "heated mainly from below",
+              "expands",
+              "cools",
+              "ozone absorbs",
+              "ultraviolet",
+              "rises with height"
+            ],
+            "forbids": [
+              "closer to the Sun",
+              "nearer the Sun",
+              "ozone traps heat"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-balloon-tropopause",
+          "prompt": "A balloon is released over an invented mid-latitude town: $\\begin{array}{lccccccc} \\text{Altitude (km)} & 0 & 4 & 8 & 10 & 16 & 24 & 32 \\\\ \\hline \\text{Temperature (°C)} & 18 & -8 & -36 & -50 & -50 & -44 & -36 \\end{array}$ Where does the balloon leave the troposphere, and why does the air warm higher up?",
+          "hint": "Trace the temperature row and look for the first change in its trend.",
+          "options": [
+            {
+              "text": "near 16 km; ozone higher up absorbs ultraviolet and heats the air",
+              "correct": false
+            },
+            {
+              "text": "near 12 km; ozone higher up absorbs ultraviolet and heats the air",
+              "correct": false
+            },
+            {
+              "text": "near 10 km; ozone higher up absorbs ultraviolet and heats the air",
+              "correct": true
+            },
+            {
+              "text": "near 10 km; the air higher up is closer to the Sun and heats up",
+              "correct": false
+            }
+          ],
+          "explain": "Temperature falls up to 10 km, then stops falling: that is the top of the troposphere. Warming only starts at 16 km, inside the lower stratosphere, and 12 km is just a typical value, not this day's reading. A few kilometres make no real difference to the distance from the Sun.",
+          "verify": {
+            "kind": "choice",
+            "truth": "near 10 km; ozone higher up absorbs ultraviolet and heats the air"
+          }
+        }
+      ]
+    },
+    {
+      "id": "milankovitch",
+      "heading": "Milankovitch cycles and glacial periods",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "About 20,000 years ago, at the peak of the last glacial period, an ice sheet several kilometres thick covered most of Canada. Small changes in Earth's orbit and tilt set off both its growth and its melting."
+        },
+        {
+          "type": "definition",
+          "term": "Milankovitch cycles",
+          "statement": "Regular changes in the shape of Earth's orbit, the angle of its axial tilt and the direction its axis points, each repeating over periods of about 26,000 to 100,000 years or more. They change how much solar radiation reaches each latitude in each season.",
+          "plain": "Slow wobbles in Earth's path and tilt that move sunshine between seasons and places."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lll} \\text{Cycle} & \\text{What changes} & \\text{Period (about)} \\\\ \\hline \\text{eccentricity} & \\text{orbit: near-circular to more elliptical} & 100\\,000 \\text{ years} \\\\ \\text{obliquity} & \\text{angle of tilt: } 22.1^{\\circ} \\text{ to } 24.5^{\\circ} & 41\\,000 \\text{ years} \\\\ \\text{precession} & \\text{direction the axis of rotation points} & 26\\,000 \\text{ years} \\end{array}$"
+        },
+        {
+          "type": "text",
+          "text": "More tilt gives stronger seasons: warmer summers and colder winters at high latitudes. Precession decides whether a hemisphere's summer comes when Earth is nearest the Sun or furthest from it. Eccentricity sets how much that distance matters. Together they shift sunshine between seasons and latitudes; the yearly total for the whole Earth barely changes."
+        },
+        {
+          "type": "text",
+          "text": "The trigger is summer at high northern latitudes, where most of the land that can hold ice sheets lies. If summers there are cool, some winter snow survives each year and builds, over thousands of years, into ice sheets. If summers are warm, the snow and ice melt back."
+        },
+        {
+          "type": "text",
+          "text": "The orbital change itself is small. [[positive-feedback|Positive feedback]] loops amplify it (figure). Less ice lowers the [[albedo|albedo]], so more sunlight is absorbed. Warmer oceans hold less dissolved carbon dioxide, so they release it and the greenhouse effect strengthens. The same loops work in reverse, turning slight cooling into a glacial period with low carbon dioxide."
+        },
+        {
+          "type": "figure",
+          "id": "6-1-2-milankovitch-feedback",
+          "alt": "Feedback diagram for the end of a glacial period. A trigger box, a Milankovitch change giving stronger summer sunshine in the far north (high northern latitudes), increases global temperature. Two positive feedback loops run from global temperature. Left loop, with two decreasing links: global temperature decreases ice and snow cover; ice and snow cover increases albedo; albedo decreases global temperature. So warming means less ice, a lower albedo and further warming. Right loop: global temperature increases the carbon dioxide released by the oceans; this increases the carbon dioxide in the atmosphere; atmospheric carbon dioxide increases global temperature through the greenhouse effect.",
+          "caption": "One orbital trigger, two positive feedback loops. \"Increases\" means more of the first gives more of the next; \"decreases\" means more gives less."
+        },
+        {
+          "type": "example",
+          "id": "ex-end-of-glacial",
+          "question": "Explain how Milankovitch cycles and positive feedback loops can end a glacial period. [7]",
+          "steps": [
+            "Plan seven points: the three cycles, what they change, the trigger in the far north, melting, each feedback loop, then the new state.",
+            "Keep one marking point per sentence."
+          ],
+          "answer": "Milankovitch cycles are regular changes in the shape of Earth's orbit (eccentricity), the angle of its tilt (obliquity) and the direction of its axis (precession). Over tens of thousands of years, they change how solar radiation is shared between seasons and latitudes. When tilt is large and northern summer comes near Earth's closest point to the Sun, summers at high northern latitudes get stronger sunshine. Summer melting then removes more snow than winter adds, so the ice sheets begin to shrink. Bare land and open sea have a lower albedo than ice, so they absorb more radiation and warm further, melting more ice: a positive feedback loop. Warmer oceans hold less dissolved carbon dioxide, so they release it, enhancing the greenhouse effect and spreading the warming over the whole planet. Over several thousand years the loops amplify the small orbital trigger until Earth settles into an interglacial, with small ice sheets and more carbon dioxide in the air.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "three cycles named; they redistribute radiation by season and latitude; stronger northern summers; ice shrinks; lower albedo, more absorption (positive feedback); warmer oceans release CO2, enhanced greenhouse effect; loops amplify the trigger into an interglacial",
+            "requires": [
+              "eccentricity",
+              "obliquity",
+              "precession",
+              "between seasons and latitudes",
+              "high northern latitudes",
+              "lower albedo",
+              "positive feedback",
+              "release it",
+              "greenhouse effect",
+              "interglacial"
+            ],
+            "forbids": [
+              "ozone",
+              "oceans absorb more carbon dioxide"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-glacial-onset-chain",
+          "prompt": "Suppose Earth's tilt shrinks and northern summer falls when Earth is furthest from the Sun. Which chain of events most likely follows over thousands of years?",
+          "hint": "Decide what the orbital change does to sunshine at high northern latitudes in each season, then follow each loop in the figure from there.",
+          "options": [
+            {
+              "text": "cooler northern summers, snow survives, albedo falls, oceans absorb more CO₂, cooling grows",
+              "correct": false
+            },
+            {
+              "text": "cooler northern summers, snow survives, albedo rises, oceans release CO₂, cooling fades",
+              "correct": false
+            },
+            {
+              "text": "cooler northern summers, snow survives, albedo rises, oceans absorb more CO₂, cooling grows",
+              "correct": true
+            },
+            {
+              "text": "colder northern winters, more snow falls, albedo rises, oceans absorb more CO₂, cooling grows",
+              "correct": false
+            }
+          ],
+          "explain": "Less tilt and a distant summer Sun give cooler northern summers, so winter snow survives. More ice raises the albedo, and colder oceans dissolve more CO₂, so both loops amplify the cooling. Ice sheets grow because summers are too cool to melt the snow, not because winters get colder: less tilt in fact makes winters milder.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cooler northern summers, snow survives, albedo rises, oceans absorb more CO₂, cooling grows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quaternary",
+      "heading": "The Quaternary and today's warming",
+      "blocks": [
+        {
+          "type": "definition",
+          "term": "Quaternary period",
+          "statement": "The geological period from about 2.58 million years ago to the present (the IB guide rounds this to 2.5 million), marked by repeated glacial and interglacial periods.",
+          "plain": "The ice-age era we still live in."
+        },
+        {
+          "type": "text",
+          "text": "Antarctic ice cores record the last 800,000 years: each glacial–interglacial cycle lasted roughly 100,000 years, with carbon dioxide swinging between about 180 ppm in glacials and 240 to 300 ppm in interglacials. We live in the [[holocene|Holocene]], the current interglacial."
+        },
+        {
+          "type": "text",
+          "text": "So climate has changed many times without humans. What is different now is the cause and the speed. As Earth came out of past ice ages, global temperature rose by about 4 to 7 °C over about 5,000 years (NASA). NASA also estimates that the warming of the past century was roughly ten times faster than that average ice-age recovery."
+        },
+        {
+          "type": "text",
+          "text": "The IPCC (2021) found carbon dioxide in 2019 higher than at any time in at least 2 million years: outside the range of almost the whole Quaternary. Milankovitch cycles cannot explain this. They act over tens of thousands of years, and Earth's tilt and eccentricity are both slowly decreasing, which favours slow cooling."
+        },
+        {
+          "type": "text",
+          "text": "Global warming is pushing Earth out of the glacial–interglacial rhythm towards new, hotter conditions. It is one reason many scientists call the present the [[anthropocene|Anthropocene]], a proposed epoch shaped by human activity."
+        },
+        {
+          "type": "text",
+          "text": "A sealed container is a [[closed-system|closed system]] (energy crosses its walls, matter does not), so it can test the greenhouse idea on a small scale."
+        },
+        {
+          "type": "example",
+          "id": "ex-sealed-bottles",
+          "question": "A class puts two identical sealed clear bottles, each with a thermometer, under the same lamp. Bottle A holds ordinary air; bottle B holds air enriched with carbon dioxide. Invented results: $\\begin{array}{lcccccc} \\text{Time (min)} & 0 & 5 & 10 & 15 & 20 & 25 \\\\ \\hline \\text{Bottle A (°C)} & 21.0 & 24.2 & 26.5 & 28.0 & 28.6 & 28.8 \\\\ \\text{Bottle B (°C)} & 21.0 & 25.0 & 28.1 & 30.4 & 31.5 & 31.8 \\end{array}$ Describe and explain the results. [4]",
+          "steps": [
+            "Describe with start and end values and the difference, then explain each trend with its cause."
+          ],
+          "answer": "Both bottles warmed from 21.0 °C: bottle A to 28.8 °C, a rise of 7.8 °C, and bottle B to 31.8 °C, a rise of 10.8 °C. So bottle B warmed 3.0 °C more than bottle A. Both curves levelled off after about 20 minutes, when the energy lost through the walls matched the energy gained from the lamp. Light passed through the bottles and warmed the inside surfaces, which gave off infrared radiation; carbon dioxide absorbs and re-emits infrared, so bottle B kept more of that energy.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "A 21.0 to 28.8 (rise 7.8), B 21.0 to 31.8 (rise 10.8), B 3.0 more; both level off when losses equal gains; CO2 absorbs and re-emits infrared from the warmed surfaces",
+            "requires": [
+              "21.0",
+              "28.8",
+              "31.8",
+              "3.0 °C more",
+              "levelled off",
+              "infrared",
+              "absorbs and re-emits"
+            ],
+            "forbids": [
+              "carbon dioxide reflects",
+              "creates heat"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "A bottle is a model, not the Earth: with no oceans, clouds or ice, it shows the mechanism, not the size of real warming."
+        },
+        {
+          "type": "check",
+          "id": "check-warming-rate-ratio",
+          "prompt": "Invented records for one region: $\\begin{array}{lcc} \\text{Record} & \\text{Warming (°C)} & \\text{Time taken (years)} \\\\ \\hline \\text{lake mud, end of a glacial} & 5.0 & 6000 \\\\ \\text{weather station, 1950 to 2020} & 1.2 & 70 \\end{array}$ How many times faster is the modern rate of warming than the rate at the end of the glacial? Give your answer to the nearest whole number.",
+          "hint": "Turn each record into a rate per year first.",
+          "answer": {
+            "value": 21,
+            "tolerance": 0
+          },
+          "explain": "Modern rate: $1.2 \\div 70 \\approx 0.0171$ °C per year. Glacial rate: $5.0 \\div 6000 \\approx 0.000833$ °C per year. $0.0171 \\div 0.000833 \\approx 21$. Comparing the totals, $5.0 \\div 1.2 \\approx 4$, ignores time and makes the old change look bigger.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(1.2/70)/(5.0/6000)",
+            "dp": 0
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-albedo-boxes",
+          "prompt": "A student tests albedo in a closed system: three identical sealed clear boxes, each with a different floor, stand under one lamp for 30 minutes (invented data): $\\begin{array}{lcc} \\text{Floor} & \\text{Start (°C)} & \\text{After 30 min (°C)} \\\\ \\hline \\text{white sand} & 21.5 & 28.3 \\\\ \\text{grass turf} & 19.0 & 27.0 \\\\ \\text{dark compost} & 18.0 & 27.9 \\end{array}$ Which conclusion do the data support?",
+          "hint": "Work out each box's change in temperature before you compare them.",
+          "options": [
+            {
+              "text": "white sand warmed most, as it reached the highest final temperature",
+              "correct": false
+            },
+            {
+              "text": "dark compost warmed most, as its low albedo meant it absorbed more light",
+              "correct": true
+            },
+            {
+              "text": "white sand warmed most, as its high albedo meant it absorbed more light",
+              "correct": false
+            },
+            {
+              "text": "dark compost warmed most, as its high albedo meant it absorbed more light",
+              "correct": false
+            }
+          ],
+          "explain": "The rises are 9.9 °C for dark compost, 8.0 °C for turf and 6.8 °C for white sand. The white sand only ended highest because it started 3.5 °C warmer than the compost. Albedo is the fraction of light reflected, so a dark, low-albedo floor absorbs more.",
+          "verify": {
+            "kind": "choice",
+            "truth": "dark compost warmed most, as its low albedo meant it absorbed more light"
+          }
+        }
+      ]
+    },
+    {
+      "id": "life-and-air",
+      "heading": "Life and the atmosphere evolve together",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "In Hamelin Pool, Shark Bay, Western Australia, cyanobacteria still build stromatolites, layered mounds of trapped sediment. Microbes like these changed the air of the whole planet."
+        },
+        {
+          "type": "text",
+          "text": "The pre-biotic atmosphere was probably rich in carbon dioxide, with nitrogen and water vapour, and almost no free oxygen. Today's dry air is about 78% nitrogen, 21% oxygen, 0.9% argon and 0.04% carbon dioxide."
+        },
+        {
+          "type": "text",
+          "text": "[[photosynthesis|Photosynthesis]] takes in carbon dioxide and releases oxygen, so over a very long time it lowered one and raised the other. Carbon dioxide also left the air in non-living ways, by dissolving in the oceans and forming carbonate rocks. Nothing but photosynthesis releases oxygen on this scale."
+        },
+        {
+          "type": "text",
+          "text": "Oxygen is reactive, so at first it was used up. It oxidised iron dissolved in seawater, and the iron oxides settled as banded iron formations, the source of most iron ore mined today. Only once such sinks were filled could oxygen build up in the air."
+        },
+        {
+          "type": "text",
+          "text": "The changed air then steered evolution. Oxygen allowed aerobic respiration, which releases far more energy per glucose molecule than anaerobic respiration, so larger, more active organisms could evolve. Oxygen also poisoned many anaerobic microbes, which now survive only in oxygen-free places such as waterlogged mud."
+        },
+        {
+          "type": "example",
+          "id": "ex-oxygen-and-land",
+          "question": "Outline how photosynthesis changed the atmosphere, and how that change allowed life to spread onto land. [4]",
+          "steps": [
+            "Two points on the gases, then two on ozone and its effect on life."
+          ],
+          "answer": "Photosynthesis took in carbon dioxide, lowering its concentration in the air over time. It released oxygen, which built up as free oxygen once the iron and other sinks that used it up were filled. In the stratosphere, oxygen formed ozone, which absorbs much of the Sun's ultraviolet radiation. With less UV reaching the surface, organisms could survive out of water, so plants and then animals evolved to colonise the land.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "CO2 lowered; O2 released and built up after sinks filled; O2 formed stratospheric ozone absorbing UV; less UV, so life could colonise land",
+            "requires": [
+              "carbon dioxide",
+              "released oxygen",
+              "ozone",
+              "ultraviolet",
+              "colonise the land"
+            ],
+            "forbids": [
+              "ozone releases oxygen",
+              "photosynthesis produces energy"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-iron-flask",
+          "prompt": "Cyanobacteria are kept in a sealed, lit flask of water containing dissolved iron (invented data, in $\\text{mg dm}^{-3}$): $\\begin{array}{lccccc} \\text{Day} & 0 & 4 & 8 & 12 & 16 \\\\ \\hline \\text{dissolved iron} & 20 & 13 & 5 & 0.5 & 0.4 \\\\ \\text{dissolved oxygen} & 0.0 & 0.1 & 0.1 & 2.5 & 6.8 \\end{array}$ A rust-red solid settles from day 2. Which explanation best fits the data?",
+          "hint": "Compare when the iron falls with when the oxygen rises.",
+          "options": [
+            {
+              "text": "oxygen from photosynthesis reacted with the iron until the iron ran out",
+              "correct": true
+            },
+            {
+              "text": "the cyanobacteria only began to photosynthesise around day 10",
+              "correct": false
+            },
+            {
+              "text": "the iron gave off oxygen as it turned into the red solid",
+              "correct": false
+            },
+            {
+              "text": "the cyanobacteria respired all the oxygen until day 10",
+              "correct": false
+            }
+          ],
+          "explain": "The iron falls steadily from day 0 while a red iron oxide forms, so oxygen was being made all along but used at once. Once the iron was nearly gone, oxygen built up. A late start to photosynthesis would not explain the iron falling from the first day.",
+          "verify": {
+            "kind": "choice",
+            "truth": "oxygen from photosynthesis reacted with the iron until the iron ran out"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For reassurance. Climate has swung between glacials and interglacials many times in the Quaternary, and life, including our own species, came through. Orbital cycles, the Sun and volcanoes still nudge the climate today."
+        },
+        {
+          "type": "text",
+          "text": "Against reassurance. Past swings took thousands of years, so species could migrate and ecosystems reassemble; today's warming is far faster, as shown above. Cities, farms and borders cannot drift north like a forest edge."
+        },
+        {
+          "type": "text",
+          "text": "What it depends on. The time scale (millennia or decades), what is being protected (life in general, or today's ecosystems and societies), and who bears the costs."
+        },
+        {
+          "type": "text",
+          "text": "A technocentric view may accept the evidence but expect technology and adaptation to cope. An anthropocentric manager weighs the cost of cutting emissions against the damage to people. An ecocentric view sees the speed itself as the threat to ecosystems."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-natural-history",
+          "question": "To what extent does Earth's natural climate history suggest that today's global warming is not a serious concern? [9]",
+          "steps": [
+            "Plan. Definitions: Quaternary glacial–interglacial cycles; global warming. Claim: Earth and life came through large natural swings (end of the last glacial). Counterclaim: today's change is faster and beyond the Quaternary range (NASA; IPCC 2021). Judgement: to a small extent, because it depends on the time scale and on what we value.",
+            "Claim (with example). Climate has changed naturally many times. As Earth came out of past ice ages, global temperature rose by about 4 to 7 °C over about 5,000 years (NASA), paced by Milankovitch cycles and amplified by feedback loops. As the last glacial ended, ice sheets retreated, forests spread north, and life, including humans, came through. So warming fits a familiar natural pattern, and life will continue.",
+            "Counterclaim (with example). Today's change has a different cause and speed. NASA estimates that the past century's warming was roughly ten times faster than the average ice-age recovery, and the IPCC (2021) found carbon dioxide in 2019 higher than at any time in at least 2 million years. Through the ethics lens, past change had no one responsible; today's emissions do, and their costs fall on future generations and on people who emitted least."
+          ],
+          "answer": "Conclusion (judgement). Natural history reassures only to a small extent. It shows that life on Earth survives climate change spread over thousands of years, not that today's ecosystems and societies can adapt within decades. So the answer depends on the time scale and on what we value: life in general, or the people and species alive now.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: only to a small extent; depends on the time scale and on what we value",
+            "requires": [
+              "Conclusion (judgement)",
+              "small extent",
+              "depends on the time scale",
+              "what we value"
+            ],
+            "forbids": [
+              "Milankovitch cycles cause current warming",
+              "ozone hole"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "This answer meets the markband descriptors: defined terms, dated examples, claim and counterclaim, an ethics lens, and a conclusion saying what it depends on."
+        },
+        {
+          "type": "check",
+          "id": "check-volcano-counterclaim",
+          "prompt": "A student argues: \"Big volcanic eruptions changed past climates, so natural factors, not humans, still drive today's warming.\" Which evidence best supports a counterclaim?",
+          "hint": "A counterclaim must weaken the student's conclusion, not explain how eruptions work.",
+          "options": [
+            {
+              "text": "volcanoes release carbon dioxide, which is a greenhouse gas",
+              "correct": false
+            },
+            {
+              "text": "eruptions put sulfate aerosols into the stratosphere, which reflect sunlight",
+              "correct": false
+            },
+            {
+              "text": "cooling after large eruptions fades within a few years, yet warming has lasted decades",
+              "correct": true
+            },
+            {
+              "text": "large eruptions are rare and very hard to predict",
+              "correct": false
+            }
+          ],
+          "explain": "Eruptions cause short-lived cooling, so they cannot explain a warming trend lasting decades. Volcanic carbon dioxide would support the student, though human emissions are far larger. The aerosol point explains past cooling, and rarity says nothing about the cause of warming.",
+          "verify": {
+            "kind": "choice",
+            "truth": "cooling after large eruptions fades within a few years, yet warming has lasted decades"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lapse rate: in the troposphere, air temperature falls by about 1 °C per 100 m of height gained (the guide's figure; use any rate a question gives). It stops applying at the top of the troposphere."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Milankovitch cycles: eccentricity (orbit shape, about 100,000 years), obliquity (tilt, about 41,000 years) and precession (axis direction, about 26,000 years) shift sunshine between seasons and latitudes. Ice–albedo and ocean $\\ce{CO2}$ positive feedback turns this into glacials or interglacials; the cycles are far too slow to explain current warming."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Layers from the ground: troposphere (colder with height; weather), stratosphere (warmer with height, as ozone absorbs UV), mesosphere (colder), thermosphere (warmer). Each boundary is where the temperature trend changes."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: the atmosphere's layers with a temperature line. Label each layer, the ozone layer, altitude (km) and temperature (°C)."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "The Quaternary (from about 2.58 million years ago) is a rhythm of glacials and interglacials; today's $\\ce{CO2}$ is above its range for at least 2 million years, and warming is roughly ten times faster than the average warming out of past glacials."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Photosynthesis lowered $\\ce{CO2}$ and raised $\\ce{O2}$; oxygen formed iron ore and the ozone layer, which let life colonise land, and it made aerobic respiration possible."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Saying the stratosphere is warm because it is nearer the Sun. A few tens of kilometres make no difference to that distance; ozone absorbing UV heats it.",
+    "Blaming global warming on the ozone hole. Ozone depletion is not a cause of global warming, and the May 2021 Paper 2 mark scheme refused the link unless it was called minor.",
+    "Writing that the air thins because gravity stops higher up. Gravity still acts there; the air is thinner because less air above presses down on it."
+  ],
+  "examTips": [
+    "\"Explain\" [7] on glacial cycles: Section B (b) is marked point by point, so write seven separate points: the three cycles, what they change, the northern-summer trigger, then each feedback step with its direction.",
+    "\"Compare\" today's warming with natural change: give each a rate with its time scale (degrees per century against degrees per thousand years), not just \"faster\".",
+    "\"Describe\" experimental data: quote start and end values with units, and the difference, before you explain the cause."
+  ],
+  "readingMinutes": 29
+}

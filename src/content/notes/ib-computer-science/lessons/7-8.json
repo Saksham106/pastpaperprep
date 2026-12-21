@@ -65,16 +65,16 @@
       "hint": "Which idea is about hiding detail?",
       "options": [
         {
-          "text": "abstraction",
-          "correct": true
-        },
-        {
           "text": "decomposition",
           "correct": false
         },
         {
           "text": "pattern recognition",
           "correct": false
+        },
+        {
+          "text": "abstraction",
+          "correct": true
         },
         {
           "text": "iteration",
@@ -123,10 +123,6 @@
       "hint": "Which class does the object belong to?",
       "options": [
         {
-          "text": "Kitten's version",
-          "correct": true
-        },
-        {
           "text": "Pet's version",
           "correct": false
         },
@@ -137,6 +133,10 @@
         {
           "text": "neither: the call fails",
           "correct": false
+        },
+        {
+          "text": "Kitten's version",
+          "correct": true
         }
       ],
       "explain": "The object is a Kitten, so Kitten's overriding version runs. Pet's version runs only for objects whose class doesn't override it. Revise it in {{lesson:7.7}}.",
@@ -251,10 +251,6 @@
           "hint": "Which program depends on more than the interface?",
           "options": [
             {
-              "text": "the report program only",
-              "correct": true
-            },
-            {
               "text": "the kiosk only",
               "correct": false
             },
@@ -265,6 +261,10 @@
             {
               "text": "neither program",
               "correct": false
+            },
+            {
+              "text": "the report program only",
+              "correct": true
             }
           ],
           "explain": "The kiosk uses only the interface, which hasn't changed, so it still works. The report reached past the interface into the implementation, so it breaks when the list becomes a set. \"Both\" and \"neither\" miss that only code tied to the hidden details is affected.",
@@ -407,12 +407,12 @@
           "hint": "Which class can't make objects?",
           "options": [
             {
-              "text": "line 2, because Loan is abstract",
-              "correct": true
-            },
-            {
               "text": "line 3, because 0 days late has no fine",
               "correct": false
+            },
+            {
+              "text": "line 2, because Loan is abstract",
+              "correct": true
             },
             {
               "text": "line 4, because fine has no body in Loan",
@@ -436,10 +436,6 @@
           "hint": "What does an abstract method demand of every child class?",
           "options": [
             {
-              "text": "no DvdLoan object can be created",
-              "correct": true
-            },
-            {
               "text": "DvdLoan objects get a fine of 0",
               "correct": false
             },
@@ -450,6 +446,10 @@
             {
               "text": "DvdLoan objects use BookLoan's fine",
               "correct": false
+            },
+            {
+              "text": "no DvdLoan object can be created",
+              "correct": true
             }
           ],
           "explain": "A child that doesn't override every abstract method can't make objects: Java refuses to compile it (unless it is declared abstract) and Python raises a TypeError when one is created. There is no default of 0, Loan's `fine` has no body to use, and a class never borrows a sibling's method.",

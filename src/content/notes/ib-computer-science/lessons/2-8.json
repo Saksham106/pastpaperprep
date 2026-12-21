@@ -58,10 +58,6 @@
       "hint": "Hexadecimal has 16 digits, 0 to F. How many bits make 16 patterns?",
       "options": [
         {
-          "text": "four bits",
-          "correct": true
-        },
-        {
           "text": "eight bits",
           "correct": false
         },
@@ -72,6 +68,10 @@
         {
           "text": "sixteen bits",
           "correct": false
+        },
+        {
+          "text": "four bits",
+          "correct": true
         }
       ],
       "explain": "Four bits give $2^4 = 16$ patterns, one for each hexadecimal digit. Revise it in {{lesson:1.8}}.",
@@ -87,10 +87,6 @@
       "hint": "Which device joins one network to another?",
       "options": [
         {
-          "text": "a router",
-          "correct": true
-        },
-        {
           "text": "a switch",
           "correct": false
         },
@@ -101,6 +97,10 @@
         {
           "text": "a modem",
           "correct": false
+        },
+        {
+          "text": "a router",
+          "correct": true
         }
       ],
       "explain": "A [[router|router]] forwards packets between networks by their destination IP address. A switch works only inside one LAN, a NIC connects one device, and a modem converts signals. Revise it in {{lesson:2.2}}.",
@@ -189,12 +189,12 @@
           "hint": "Which address belongs to the network, and which to the hardware?",
           "options": [
             {
-              "text": "its IP address changes, but its built-in MAC address stays the same",
-              "correct": true
-            },
-            {
               "text": "its MAC address changes, but its IP address stays the same",
               "correct": false
+            },
+            {
+              "text": "its IP address changes, but its built-in MAC address stays the same",
+              "correct": true
             },
             {
               "text": "both addresses stay the same, because both belong to the tablet",
@@ -342,10 +342,6 @@
           "hint": "Count the numbers, check each is one byte, and check the separators.",
           "options": [
             {
-              "text": "the address 172.16.254.1",
-              "correct": true
-            },
-            {
               "text": "the address 192.168.256.10",
               "correct": false
             },
@@ -356,6 +352,10 @@
             {
               "text": "the address 2001:db8::7",
               "correct": false
+            },
+            {
+              "text": "the address 172.16.254.1",
+              "correct": true
             }
           ],
           "explain": "172.16.254.1 has four numbers from 0 to 255. 256 doesn't fit in a byte, 10.4.18 has three numbers, and 2001:db8::7 is IPv6.",
@@ -546,12 +546,12 @@
           "hint": "Which kind of address stays the same?",
           "options": [
             {
-              "text": "give the printer a static IP address",
-              "correct": true
-            },
-            {
               "text": "give the printer a public IP address",
               "correct": false
+            },
+            {
+              "text": "give the printer a static IP address",
+              "correct": true
             },
             {
               "text": "give the printer a new MAC address",
@@ -768,10 +768,6 @@
           "hint": "Which side of the router does the web server sit on?",
           "options": [
             {
-              "text": "address 198.51.100.77, port 41500",
-              "correct": true
-            },
-            {
               "text": "address 10.8.0.14, port 52300",
               "correct": false
             },
@@ -782,6 +778,10 @@
             {
               "text": "address 198.51.100.77, port 52300",
               "correct": false
+            },
+            {
+              "text": "address 198.51.100.77, port 41500",
+              "correct": true
             }
           ],
           "explain": "NAT swaps both the address and the port. Options with 10.8.0.14 forget the address swap; port 52300 forgets the port swap.",
@@ -797,10 +797,6 @@
           "hint": "Which inside device asked for it?",
           "options": [
             {
-              "text": "it drops the packet, because no inside device is linked to that port",
-              "correct": true
-            },
-            {
               "text": "it sends the packet to every device on the LAN",
               "correct": false
             },
@@ -811,6 +807,10 @@
             {
               "text": "it asks the sender for the device's MAC address",
               "correct": false
+            },
+            {
+              "text": "it drops the packet, because no inside device is linked to that port",
+              "correct": true
             }
           ],
           "explain": "With no row and no rule, the router can't tell which device it is for, so it drops it. It doesn't flood or guess, and outside senders never see inside MAC addresses.",

@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "4.3.2",
+  "slug": "fish-stock-assessment-recovery-unclos-and-harvesting-ethics",
+  "title": "Fish stock assessment, recovery, UNCLOS and harvesting ethics",
+  "level": "AHL",
+  "topic": 4,
+  "summary": "Seas are most productive where nutrients reach sunlit water: near coasts, in shallow seas and at [[upwelling|upwellings]]. Fish stocks must be measured and their harvest monitored, because the MSY is only an estimate and overshooting it starts positive feedback towards collapse. Recovery needs every [[stakeholder|stakeholder]], while UNCLOS, the [[high-seas|high seas]] and hunting marine mammals raise questions of law, justice and ethics.",
+  "goals": [
+    {
+      "text": "Explain how [[stratification|stratification]], mixing and [[nutrient-loading|nutrient loading]] set productivity, and why coasts and shallow seas lead.",
+      "bullets": [
+        "4.3.11"
+      ]
+    },
+    {
+      "text": "Describe how to measure a fish stock and monitor its harvest, and calculate a harvest rate.",
+      "bullets": [
+        "4.3.12"
+      ]
+    },
+    {
+      "text": "Explain why fishing at an estimated MSY is risky, including positive feedback.",
+      "bullets": [
+        "4.3.13"
+      ]
+    },
+    {
+      "text": "Explain how stakeholders can cooperate to restore an overexploited species.",
+      "bullets": [
+        "4.3.14"
+      ]
+    },
+    {
+      "text": "Outline what UNCLOS, EEZs and the High Seas Treaty do, and the justice of selling fishing access.",
+      "bullets": [
+        "4.3.15"
+      ]
+    },
+    {
+      "text": "Weigh a marine mammal hunt from rights-based, indigenous and sustainability perspectives.",
+      "bullets": [
+        "4.3.16"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "1.1",
+    "2.2.3",
+    "4.1.2",
+    "4.3.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "why are coastal waters more productive",
+    "fish stock assessment methods",
+    "risks of maximum sustainable yield",
+    "UNCLOS exclusive economic zone 370 km",
+    "high seas treaty BBNJ",
+    "narwhal and dolphin hunting ethics"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-lake-layers",
+      "prompt": "On a still summer day, an invented reservoir has water at 27 °C near the surface and 11 °C below 10 m. Why do the two layers not mix?",
+      "hint": "Think about how temperature changes the density of water.",
+      "options": [
+        {
+          "text": "cold water is less dense than warm water",
+          "correct": false
+        },
+        {
+          "text": "the deep water holds more dissolved salt",
+          "correct": false
+        },
+        {
+          "text": "the wind mixes only the deepest water",
+          "correct": false
+        },
+        {
+          "text": "warm water is less dense than cold water",
+          "correct": true
+        }
+      ],
+      "explain": "Warm water is less dense, so it floats on the cold layer, and calm weather gives no wind to stir them. Revise it in {{lesson:4.1.2}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "warm water is less dense than cold water"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-carp-harvest",
+      "prompt": "An invented pond's carp stock adds 300 kg of biomass a year above what keeps it the same size. The owner harvests 450 kg every year. What happens to the stock?",
+      "hint": "Compare the harvest with the biomass the stock adds each year.",
+      "options": [
+        {
+          "text": "it shrinks year after year",
+          "correct": true
+        },
+        {
+          "text": "it stays the same size",
+          "correct": false
+        },
+        {
+          "text": "it grows, as harvesting frees space",
+          "correct": false
+        }
+      ],
+      "explain": "Taking 450 kg removes 150 kg more than the stock adds, so it shrinks every year. Revise it in {{lesson:2.2.3}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "it shrinks year after year"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "productivity",
+      "heading": "Where the sea is most productive",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Picture two seas: a cool coast 40 m deep, green with plankton, and a warm tropical ocean 4000 m deep, so clear it looks deep blue. The clear blue water is close to a desert."
+        },
+        {
+          "type": "text",
+          "text": "[[phytoplankton|Phytoplankton]] need light, which reaches only the top 200 m at most, and often far less, and nutrients such as nitrate ($\\ce{NO3-}$) and phosphate ($\\ce{PO4^3-}$). Dead organisms and faeces sink, so nutrients collect in deep, dark water where nothing can photosynthesise."
+        },
+        {
+          "type": "text",
+          "text": "Stratification cuts the supply. Sunlight warms the surface, warm water floats on cold, and a [[thermocline|thermocline]] stops the layers mixing ({{lesson:4.1.2}}). The sunlit layer runs out of nutrients, so [[primary-productivity|primary productivity]] falls."
+        },
+        {
+          "type": "text",
+          "text": "Mixing restores it. Storms, tides and winter cooling stir the water column. [[upwelling|Upwelling]] lifts cold, nutrient-rich water to the surface where winds push surface water away from a coast ({{lesson:2.4.2}}). Either way, nutrients reach the light and productivity rises."
+        },
+        {
+          "type": "definition",
+          "term": "nutrient loading",
+          "statement": "The amount of nutrients, mainly nitrates and phosphates, entering a body of water over a given time, from rivers, run-off, sewage or the air. Moderate loading raises primary productivity; heavy loading can cause eutrophication.",
+          "plain": "How much fertiliser the water receives."
+        },
+        {
+          "type": "text",
+          "text": "Coasts and shallow seas lead. Rivers add nutrients, tides and storms stir them up from a shallow seabed, and upwellings lie along coasts. Warm, permanently stratified open ocean is the least productive."
+        },
+        {
+          "type": "text",
+          "text": "The four are linked: loading sets how much nutrient enters, and stratification and mixing decide whether it reaches the light. Too much loading causes an [[algal-bloom|algal bloom]] and oxygen loss ({{lesson:4.4.1}})."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-2-shelf-sea-seasons",
+          "alt": "Line graph of invented data for a temperate shelf sea over one year. The x-axis is the month, from 1 (January) to 12 (December). The left axis is chlorophyll, from 0 to 6 milligrams per cubic metre; the right axis is surface nitrate, from 0 to 12 micromoles per litre. A shaded band from month 5 to month 9 is labelled stratified. Chlorophyll (solid line) is 0.4 in January and 0.6 in February, rises to a peak of 5.2 in April, falls to 1.0 in July, rises to 2.2 in September and falls back to 0.4 in December. Surface nitrate (dashed line) is 9.0 in January and 9.5 in February, falls to 0.3 by July and stays low through August, then rises to 8.5 in December.",
+          "caption": "Invented data for a temperate shelf sea. Chlorophyll measures how much phytoplankton is in the water."
+        },
+        {
+          "type": "example",
+          "id": "ex-shelf-sea-bloom",
+          "question": "Using the figure, describe and explain the changes in chlorophyll between February and July. [4]",
+          "steps": [
+            "Describe with values first: the start, the peak and the end, with units.",
+            "Then explain each change with what limits phytoplankton at that time: light or nutrients."
+          ],
+          "answer": "Chlorophyll rose from $0.6 \\text{ mg m}^{-3}$ in February to a peak of $5.2 \\text{ mg m}^{-3}$ in April, then fell to $1.0 \\text{ mg m}^{-3}$ by July. Winter storms had mixed nitrate up to the surface, so when spring brought longer days, phytoplankton had both light and nutrients and multiplied. The bloom used up the nitrate, which fell from 9.5 to 0.3 µmol per litre. From May the surface warmed and the water stratified, so no nutrients mixed up from below and chlorophyll stayed low despite strong summer light.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "0.6 to peak 5.2 in April, down to 1.0 by July; spring light plus winter-mixed nitrate gives bloom; bloom uses nitrate (9.5 to 0.3); stratification from May stops resupply",
+            "requires": [
+              "0.6",
+              "5.2",
+              "1.0",
+              "light",
+              "nitrate",
+              [
+                "stratified",
+                "thermocline"
+              ],
+              [
+                "no nutrients mixed up",
+                "nutrients cannot mix up"
+              ]
+            ],
+            "forbids": [
+              "light is weaker in summer",
+              "summer light is too weak"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lowest-productivity",
+          "prompt": "Four invented sites with clear water: $\\begin{array}{llll} \\text{Site} & \\text{Depth (m)} & \\text{Water column} & \\text{River input} \\\\ \\hline \\text{W} & 35 & \\text{mixed to the seabed by tides all year} & \\text{large} \\\\ \\text{X} & 4200 & \\text{stratified all year} & \\text{none} \\\\ \\text{Y} & 3500 & \\text{stratified in summer, mixed in winter} & \\text{none} \\\\ \\text{Z} & 600 & \\text{winds drive upwelling most of the year} & \\text{small} \\end{array}$ Which site is likely to have the lowest primary productivity over a year?",
+          "hint": "For each site, ask how often nutrients from below or from land reach the sunlit layer.",
+          "options": [
+            {
+              "text": "Site Y",
+              "correct": false
+            },
+            {
+              "text": "Site X",
+              "correct": true
+            },
+            {
+              "text": "Site Z",
+              "correct": false
+            },
+            {
+              "text": "Site W",
+              "correct": false
+            }
+          ],
+          "explain": "At X the thermocline never breaks and no river adds nutrients. Y is deep too, but winter mixing brings nutrients up; Z has upwelling and W has rivers and tides.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Site X"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stocks-msy",
+      "heading": "Measuring stocks and the risks of MSY",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A fishery needs two numbers: how many fish there are, and how many are taken. Both must be measured in ways that can be repeated and trusted."
+        },
+        {
+          "type": "text",
+          "text": "Measuring the stock. In a research survey, a ship fishes at fixed stations with the same net in the same season every year. Catch per haul gives an index of abundance that does not depend on how hard fishers work, and ear bones (otoliths) give each fish's age."
+        },
+        {
+          "type": "text",
+          "text": "Acoustic surveys suit schooling fish such as herring: an echo sounder pings along set tracks, and the echo strength is converted to biomass, checked by sample hauls. Tagged fish give a population size by [[capture-mark-release-recapture|capture–mark–release–recapture]] ({{lesson:2.1.3}})."
+        },
+        {
+          "type": "text",
+          "text": "Monitoring the harvest. Logbooks and landings records at ports show what was landed. Observers on board and cameras also count fish thrown back, and satellite vessel monitoring shows where and how long each boat fishes. The harvest rate is the catch as a percentage of the stock."
+        },
+        {
+          "type": "check",
+          "id": "check-sole-survey-method",
+          "prompt": "Managers need a yearly index of an invented stock of sole, a flatfish that lies scattered on the seabed and never forms schools. Fishers report steady catches, but they have recently bought stronger nets. Which method gives the most reliable index of how the stock is changing?",
+          "hint": "Match each method to what it measures and to the kind of fish it suits.",
+          "options": [
+            {
+              "text": "a yearly trawl survey at fixed stations",
+              "correct": true
+            },
+            {
+              "text": "an echo-sounder survey along set tracks",
+              "correct": false
+            },
+            {
+              "text": "landings per boat in fishers' logbooks",
+              "correct": false
+            },
+            {
+              "text": "observer counts of fish thrown back",
+              "correct": false
+            }
+          ],
+          "explain": "The same net at the same stations each year gives an index that does not change with fishers' gear. Logbook catches are the tempting slip: stronger nets keep catch per boat steady even while the stock falls. Echo sounders suit schools in open water, not fish on the seabed, and observers monitor the harvest, not the stock.",
+          "verify": {
+            "kind": "choice",
+            "truth": "a yearly trawl survey at fixed stations"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-harvest-rate",
+          "prompt": "Data for an invented sardine fishery in one year: $\\begin{array}{lc} \\text{Measure} & \\text{Value} \\\\ \\hline \\text{stock size (acoustic survey)} & 84\\,000 \\text{ t} \\\\ \\text{landings recorded at ports} & 21\\,000 \\text{ t} \\\\ \\text{discards counted by observers} & 2100 \\text{ t} \\\\ \\text{advised maximum harvest rate} & 20\\% \\end{array}$ Calculate the actual harvest rate, as a percentage of the stock, to 1 decimal place.",
+          "hint": "Decide which rows together make up everything taken out of the sea.",
+          "answer": {
+            "value": 27.5,
+            "tolerance": 0
+          },
+          "explain": "Everything removed counts: $(21\\,000 + 2100) \\div 84\\,000 \\times 100 = 27.5\\%$, well above the advised 20%. Using landings alone gives 25.0% and hides the discards.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(21000+2100)/84000*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "text",
+          "text": "The [[maximum-sustainable-yield|MSY]] from {{lesson:4.3.1}} is only an estimate. It comes from a model fed with uncertain survey and catch data, and a stock's growth changes from year to year with sea temperature and food. So a quota set at exactly the estimate will often be too high."
+        },
+        {
+          "type": "text",
+          "text": "Overshooting starts a [[positive-feedback|positive feedback]] loop. Taking more than the stock adds shrinks it, leaving fewer spawning adults and so fewer young fish. A fixed quota then takes a bigger share of a smaller stock, and the decline speeds up."
+        },
+        {
+          "type": "figure",
+          "id": "4-3-2-overfishing-loop",
+          "alt": "Feedback loop of four boxes joined clockwise by arrows: fish stock, then share of stock caught under a fixed quota, then spawning adults left, then young fish recruited, then back to fish stock. The arrow from fish stock to share caught is marked minus, from share caught to spawning adults left minus, from spawning adults left to young fish recruited plus, and from young fish recruited to fish stock plus. The centre of the loop is marked positive feedback.",
+          "caption": "A minus sign means the next box changes the opposite way. Two minus signs make the loop positive: a fall in the stock leads to a further fall."
+        },
+        {
+          "type": "text",
+          "text": "Through the [[environmental-economics|environmental economics]] lens, a fleet repaying boat loans gains now from every extra tonne, while a smaller stock costs future years. So careful managers set quotas below the estimate, count discards and re-survey every year."
+        },
+        {
+          "type": "example",
+          "id": "ex-whiting-msy-risk",
+          "question": "Data for an invented whiting stock: $\\begin{array}{lc} \\text{Measure} & \\text{Value} \\\\ \\hline \\text{MSY estimate} & 50\\,000 \\text{ t per year} \\\\ \\text{likely range of the true MSY} & 38\\,000 \\text{ to } 62\\,000 \\text{ t per year} \\\\ \\text{young fish index, last three years} & 100, \\; 70, \\; 45 \\end{array}$ (A young fish index of 100 is the long-term average.) The ministry sets the quota at 50,000 t. Using the data, explain two risks of this decision. [4]",
+          "steps": [
+            "Find two separate risks in the data: the size of the range, and the trend in young fish.",
+            "For each, state the risk with its numbers, then its consequence for the stock."
+          ],
+          "answer": "First, 50,000 t is only an estimate: the true MSY could be as low as 38,000 t, so the quota could exceed it by up to 12,000 t a year. Catching more than the stock adds each year would shrink it. Second, the young fish index has fallen to 45, less than half the average, so fewer fish will join the stock and the catch it can sustain is falling. Fewer spawning adults then produce even fewer young, positive feedback that can cause a rapid decline.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "true MSY may be 38,000 t so the quota may exceed it by 12,000 t and shrink the stock; young fish index fell to 45 so recruitment and sustainable catch are falling; fewer spawners, positive feedback, rapid decline",
+            "requires": [
+              "estimate",
+              "38,000",
+              "12,000",
+              "45",
+              [
+                "fewer fish will join",
+                "recruitment"
+              ],
+              "spawning adults",
+              "positive feedback"
+            ],
+            "forbids": [
+              "the MSY is safe",
+              "MSY is a safe catch"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-quota-rule-feedback",
+          "prompt": "A ministry adopts a new rule: each year's quota is a fixed share of the latest stock estimate. A smaller stock gives a smaller quota and a smaller catch, so the stock can grow back. What kind of feedback does this rule create?",
+          "hint": "Follow a fall around the loop, link by link, and see whether the change ends up opposed or amplified.",
+          "options": [
+            {
+              "text": "negative feedback that stabilises the stock",
+              "correct": true
+            },
+            {
+              "text": "positive feedback that amplifies the fall",
+              "correct": false
+            },
+            {
+              "text": "positive feedback, since every quantity falls",
+              "correct": false
+            },
+            {
+              "text": "no feedback, since people set the quota",
+              "correct": false
+            }
+          ],
+          "explain": "A smaller stock gives a smaller catch, which lets the stock grow: the change is opposed, so the feedback is negative. Several things falling together does not make a loop positive, and a human decision can be a link.",
+          "verify": {
+            "kind": "choice",
+            "truth": "negative feedback that stabilises the stock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "heading": "Helping overexploited species recover",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An overexploited species can rebuild if fishing pressure drops for long enough. No single group can make that happen, because each [[stakeholder|stakeholder]] controls a different link from the sea to the plate."
+        },
+        {
+          "type": "text",
+          "text": "$\\begin{array}{lll} \\text{Stakeholder} & \\text{Main interest} & \\text{What it can do} \\\\ \\hline \\text{governments} & \\text{jobs, food, votes} & \\text{bans, licences, quotas, patrols} \\\\ \\text{fishing industry} & \\text{income, boat loans} & \\text{selective gear, catch data} \\\\ \\text{NGOs} & \\text{species, habitats} & \\text{campaigns, eco-labels, guides} \\\\ \\text{markets and supermarkets} & \\text{steady supply, reputation} & \\text{buy only legal, certified fish} \\\\ \\text{consumers} & \\text{price, taste, health} & \\text{choose sustainable species} \\end{array}$"
+        },
+        {
+          "type": "definition",
+          "term": "bycatch",
+          "statement": "Non-target animals caught unintentionally during fishing, such as turtles, seabirds, dolphins, sharks and unwanted fish. Much of it is thrown back dead or dying.",
+          "plain": "Everything the net catches that the fishers did not want."
+        },
+        {
+          "type": "text",
+          "text": "Measures that restore stocks include temporary bans, fewer licences, gear that cuts bycatch, and eco-labels and seafood guides ({{lesson:4.3.1}}). The answer below shows how each works."
+        },
+        {
+          "type": "text",
+          "text": "Interests clash: a ban saves the stock but cuts fishers' income now. Differences are settled by sharing the cost and the say: compensation or paid boat retirement during a ban, phased cuts, fishers joining surveys, and co-management councils."
+        },
+        {
+          "type": "example",
+          "id": "ex-stakeholder-recovery",
+          "question": "Explain how cooperation between stakeholders can help an overexploited fish species recover. [7]",
+          "steps": [
+            "Plan seven points, one or two for each stakeholder group. Each gives an action and how it helps the stock."
+          ],
+          "answer": "Governments can impose a temporary fishing ban, so adults survive to spawn and the stock rebuilds. Fishers accept a ban more readily if the government compensates them or pays to retire boats, and fewer licences afterwards stop too many boats chasing the recovering stock. The fishing industry can fit escape panels and other selective gear, cutting bycatch of the species while other fish are caught. Fishers can share catch data and help scientists survey the stock, so fishing reopens only once it has recovered. NGOs can campaign and run eco-labels such as the MSC's, rewarding fisheries that follow scientific advice. Wholesale markets and supermarkets can refuse fish from illegal or overfished sources, so that catch loses its buyers. Consumers using seafood guides then choose other species, cutting demand for the overexploited one.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "temporary ban lets adults spawn; compensation or boat retirement and fewer licences; selective gear cuts bycatch; shared data and surveys before reopening; NGO eco-labels; supermarkets refuse unsustainable fish; consumers choose other species",
+            "requires": [
+              "ban",
+              [
+                "compensates",
+                "retire boats"
+              ],
+              "licences",
+              "bycatch",
+              [
+                "survey",
+                "catch data"
+              ],
+              [
+                "eco-label",
+                "MSC"
+              ],
+              "supermarkets",
+              "Consumers"
+            ],
+            "forbids": [
+              "allow species to thrive"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-ban-recovery",
+          "prompt": "In 2012 all fishing stopped in an invented gulf. A stock index of 100 is the level before overfishing: $\\begin{array}{lcccc} \\text{Species} & \\text{First breeds at} & \\text{Young per female per year} & \\text{Index 2012} & \\text{Index 2024} \\\\ \\hline \\text{R, a sprat} & 2 \\text{ years} & 25\\,000 \\text{ eggs} & 20 & 85 \\\\ \\text{S, a skate} & 9 \\text{ years} & 40 \\text{ eggs} & 18 & 30 \\end{array}$ Which is the most likely reason species S recovered more slowly?",
+          "hint": "Compare the two species row by row and look for the difference big enough to explain the gap.",
+          "options": [
+            {
+              "text": "S started from a much smaller stock",
+              "correct": false
+            },
+            {
+              "text": "S breeds later and has far fewer young",
+              "correct": true
+            },
+            {
+              "text": "S was still caught as bycatch",
+              "correct": false
+            },
+            {
+              "text": "S's stock was surveyed less often",
+              "correct": false
+            }
+          ],
+          "explain": "A skate breeds at 9 years with 40 young a year, so its stock grows slowly. The starting indices, 18 and 20, are almost equal; bycatch is ruled out because all fishing stopped, and surveys do not change a stock's size.",
+          "verify": {
+            "kind": "choice",
+            "truth": "S breeds later and has far fewer young"
+          }
+        }
+      ]
+    },
+    {
+      "id": "law-ethics",
+      "heading": "Ocean law and the ethics of hunting",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Who may fish where? [[united-nations-convention-on-the-law-of-the-sea|UNCLOS]], the UN's 1982 treaty on ocean law, in force since 1994, divides the sea between coastal states and the open ocean."
+        },
+        {
+          "type": "definition",
+          "term": "exclusive economic zone (EEZ)",
+          "statement": "The sea up to 200 nautical miles (370 km) from a coastal state's shore, in which that state has rights over fishing and other resources and can regulate them. Other states' ships may still sail through it.",
+          "plain": "The coastal country's own fishing and mining zone."
+        },
+        {
+          "type": "text",
+          "text": "Beyond the EEZs lie the [[high-seas|high seas]], about 60% of the ocean. Any state's boats may fish there, and each answers mainly to its flag state. Regional bodies set quotas for some stocks, such as tuna, but bind only their members, so high-seas fish suffer the [[tragedy-of-the-commons|tragedy of the commons]]."
+        },
+        {
+          "type": "text",
+          "text": "Through the [[environmental-law|environmental law]] lens: the High Seas Treaty, adopted at the UN in June 2023, came into force on 17 January 2026. It lets its parties create marine protected areas on the high seas and requires impact assessments there. It binds only states that ratify it, and it must not undermine the regional bodies that already manage fishing."
+        },
+        {
+          "type": "text",
+          "text": "Many poorer coastal states sell foreign fleets licences to fish their EEZ. The fees bring government income, but the foreign catch can leave less for local small-scale fishers: an equity and justice issue."
+        },
+        {
+          "type": "example",
+          "id": "ex-kerelia-access",
+          "question": "Data for Kerelia, an invented low-income coastal country that sells foreign fleets access to its EEZ: $\\begin{array}{lcc} & 2014 & 2024 \\\\ \\hline \\text{access fees (million dollars per year)} & 12 & 30 \\\\ \\text{catch per local canoe (kg per day)} & 45 & 18 \\end{array}$ Using the data, identify one advantage and one disadvantage of these access deals for the people of Kerelia. [2]",
+          "steps": [
+            "Take one row for each side, and quote both of its values."
+          ],
+          "answer": "Advantage: access fees rose from 12 to 30 million dollars a year, government income that could pay for schools, clinics or fisheries patrols. Disadvantage: catch per local canoe fell from 45 to 18 kg per day, so small-scale fishers lose food and income.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "advantage: fees 12 to 30 million dollars of government income; disadvantage: local catch per canoe 45 to 18 kg per day, lost food and income",
+            "requires": [
+              "Advantage",
+              "12",
+              "30",
+              "income",
+              "Disadvantage",
+              "45",
+              "18",
+              "food"
+            ],
+            "forbids": [
+              "local catch rose"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-squid-high-seas",
+          "prompt": "A fleet catches squid 420 km off the coast of an invented island country; no other country's coast lies within 1000 km. Under UNCLOS, who has the main power to regulate how these boats fish?",
+          "hint": "Compare the distance with the width of a zone, then ask who controls a ship outside every zone.",
+          "options": [
+            {
+              "text": "the states the boats are registered in",
+              "correct": true
+            },
+            {
+              "text": "the country 420 km away",
+              "correct": false
+            },
+            {
+              "text": "no state at all",
+              "correct": false
+            },
+            {
+              "text": "the United Nations directly",
+              "correct": false
+            }
+          ],
+          "explain": "420 km is beyond the 370 km limit, so the boats are on the high seas and answer to their flag states and any regional body those states joined. The UN makes treaties but does not police boats.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the states the boats are registered in"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Hunting seals, whales and dolphins adds a sharper question: may these animals be killed at all? Three perspectives meet."
+        },
+        {
+          "type": "text",
+          "text": "Animal rights. In [[rights-based-ethics|rights-based ethics]], intelligent mammals that feel pain have a right to life, so killing them is wrong however many remain: an [[ecocentric|ecocentric]] view."
+        },
+        {
+          "type": "text",
+          "text": "Indigenous rights. For many Arctic peoples, the hunt provides shared food and is part of their identity; the UN Declaration on the Rights of Indigenous Peoples (2007) supports such traditions."
+        },
+        {
+          "type": "text",
+          "text": "Sustainability. [[consequentialist-ethics|Consequentialist ethics]] judges outcomes: a hunt that takes fewer animals than the population adds causes no decline, and it feeds people."
+        },
+        {
+          "type": "text",
+          "text": "The Inuit narwhal hunt in Nunavut, Canada, shows them meeting. A wildlife board set up under the Nunavut Land Claims Agreement sets harvest limits from government aerial surveys. In 2016 scientists advised cutting the Eclipse Sound limit from 236 to 134 narwhals; Pond Inlet hunters said the survey missed whales they see every year."
+        },
+        {
+          "type": "check",
+          "id": "check-seal-arguments",
+          "prompt": "Four statements about an invented coastal community's yearly seal hunt. Which one is an animal-rights (rights-based) argument?",
+          "hint": "For each statement, ask whether it would still hold if the hunt had no bad results at all.",
+          "options": [
+            {
+              "text": "Hunters owe each seal its life, as they would a person.",
+              "correct": true
+            },
+            {
+              "text": "Seals killed slowly suffer more than the hunters gain.",
+              "correct": false
+            },
+            {
+              "text": "The hunt takes more seals than are born each year.",
+              "correct": false
+            },
+            {
+              "text": "Seal meat feeds families through the long winter.",
+              "correct": false
+            }
+          ],
+          "explain": "A rights-based argument says what is owed to each animal, whatever the results. Weighing the seals' suffering against the hunters' gain judges outcomes, so it is consequentialist, however much it cares about seals; births against kills is a sustainability argument, and winter food judges the hunt by its outcome for people.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Hunters owe each seal its life, as they would a person."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: who should decide what is taken from the sea?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Local control. People who live by a stock see it every year and lose most if it collapses, so local rules are often well followed. But one community cannot manage a stock that moves between countries."
+        },
+        {
+          "type": "text",
+          "text": "National and international control. Governments and treaties can cover a whole stock and fund surveys and patrols, but may ignore local knowledge, and work only where enforced."
+        },
+        {
+          "type": "text",
+          "text": "The outcome depends on how far the species moves, how fast it breeds, who bears the costs and who gains, whether rules are enforced, and the values of whoever decides."
+        },
+        {
+          "type": "text",
+          "text": "An [[ecocentric|ecocentric]] view favours ending marine mammal hunts and large no-take areas. An [[anthropocentric|anthropocentric]] view favours sustainable use shared fairly, including with indigenous peoples. A [[technocentric|technocentric]] view trusts better science: acoustic surveys, satellite tracking, selective gear. Most people mix these views."
+        },
+        {
+          "type": "check",
+          "id": "check-beluga-counterclaim",
+          "prompt": "A student judges: \"The invented Arctic community that hunts beluga whales should set its own hunting limit.\" Which statement is a counterclaim to this judgement?",
+          "hint": "A counterclaim gives a reason the judgement could be wrong.",
+          "options": [
+            {
+              "text": "The hunters see the whales every year and know their numbers.",
+              "correct": false
+            },
+            {
+              "text": "Beluga meat is shared through the whole community.",
+              "correct": false
+            },
+            {
+              "text": "Outside scientists survey the area only every ten years.",
+              "correct": false
+            },
+            {
+              "text": "Many of the hunters have loans on new boats to repay.",
+              "correct": true
+            }
+          ],
+          "explain": "Hunters repaying loans gain now from every extra whale, so a limit they set could run above what the belugas add each year: a reason the judgement could fail. Local knowledge, shared meat and rare outside surveys all support letting the community decide.",
+          "verify": {
+            "kind": "choice",
+            "truth": "Many of the hunters have loans on new boats to repay."
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-model-hunt-ethics",
+          "question": "To what extent does keeping a hunt of marine mammals within sustainable limits make it ethically acceptable? [9]",
+          "steps": [
+            "Plan. Definitions: sustainable harvest; consequentialist and rights-based ethics. Claim: a sustainable hunt that meets food and cultural needs is acceptable (Nunavut narwhal limits). Counterclaim: sustainability ignores suffering and purpose (Faroe Islands dolphin kill, 2021). Judgement: only in part, because it depends on the hunt's purpose, its methods and the ethical lens.",
+            "Claim (with example). A sustainable harvest takes no more than the population adds, so the stock does not decline. Through a consequentialist lens, such a hunt harms no population while feeding people and keeping a culture alive. Nunavut sets narwhal limits from surveys: a 2013 survey estimated about 35,000 narwhals in Admiralty Inlet, against 18,100 in 2010, so scientists advised raising the limit there from 233 to 389.",
+            "Counterclaim (with example). Through a rights-based lens, sustainability misses the point: each animal killed can suffer, whatever the population size. In September 2021, 1,423 Atlantic white-sided dolphins were killed in one day at Skálabotnur in the Faroe Islands. The government estimated about 80,000 of these dolphins in nearby seas, so the kill was under 2% of them. Yet it called the catch unsatisfactory and set a provisional limit of 500 a year."
+          ],
+          "answer": "Conclusion (judgement). Sustainable limits make a hunt acceptable only in part: necessary, because a hunt that shrinks a population fails on every lens, but not sufficient. A hunt is most defensible when it meets real food and cultural needs and kills quickly. Its acceptability depends on its purpose, its methods, and whether it is judged by outcomes or by animals' rights.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "judgement: only in part; sustainability necessary but not sufficient; most defensible when it meets food and cultural needs and kills quickly; depends on purpose, methods and ethical lens",
+            "requires": [
+              "Conclusion",
+              "only in part",
+              "necessary",
+              "not sufficient",
+              "depends on",
+              "purpose"
+            ],
+            "forbids": [
+              "always ethically acceptable",
+              "sustainable hunts are always acceptable"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and understanding, ethics terminology, dated examples with figures, a balanced claim and counterclaim, and a supported, conditional conclusion."
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Productivity is highest where nutrients reach sunlit water: coasts, shallow seas, upwellings. Permanently stratified open ocean is least productive."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "MSY is only an estimate, so a quota set at it will often be too high. Overshooting cuts spawners and young fish (positive feedback): set quotas below it."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Stock: research trawl or acoustic surveys, tagging. Harvest: landings records, observers and cameras (discards), satellite tracking. Harvest rate (%) = total catch including discards ÷ stock × 100."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "UNCLOS (1982): a coastal state regulates fishing in its EEZ, up to 370 km out. The high seas beyond (about 60% of the ocean) are weakly regulated; the High Seas Treaty came into force in January 2026."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: overfishing feedback loop. Label stock, share caught (fixed quota), spawning adults and young fish, with each link's sign; two minus links make it positive."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Thinking the warm, open tropical ocean is the most productive. Its warm surface water stays stratified and cut off from nutrients; productivity is highest where water is mixed, upwelled or fed by rivers.",
+    "Treating the MSY as a safe catch. It is an estimate with a wide error, so quotas should sit below it.",
+    "Counting only the fish landed. Fish of that stock thrown back as discards, caught as bycatch in other fisheries or taken illegally are part of its harvest too.",
+    "Saying the high seas have no rules. Flag states and regional bodies regulate them, but rules bind only members and are hard to enforce.",
+    "Writing that fishing rules help a species thrive. Name the measure and how it works: a ban lets adults survive to spawn."
+  ],
+  "examTips": [
+    "\"Explain why productivity is high\" in a coastal sea: link the process to nutrients, then to phytoplankton growth. The May 2024 Paper 1 mark scheme credited upwelling or mixing that brings nutrients up.",
+    "\"Evaluate\" MSY or a fishing rule: a strength, a weakness, then a conclusion. The November 2025 Paper 2 mark scheme accepted an overestimated MSY leading to overfishing as a weakness, and gave a mark for a balanced conclusion.",
+    "In a 9-mark answer on hunting or fishing rights, name the ethical lens you use and give a dated example: HL markbands reward the lenses."
+  ],
+  "readingMinutes": 29
+}

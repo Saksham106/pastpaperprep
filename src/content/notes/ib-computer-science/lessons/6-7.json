@@ -95,12 +95,12 @@
       "hint": "Think about when its memory is set aside.",
       "options": [
         {
-          "text": "it stays fixed",
-          "correct": true
-        },
-        {
           "text": "it grows when an item is added",
           "correct": false
+        },
+        {
+          "text": "it stays fixed",
+          "correct": true
         },
         {
           "text": "it shrinks when an item is removed",
@@ -268,10 +268,6 @@
           "hint": "Each row holds one student's marks. How many items are in a row?",
           "options": [
             {
-              "text": "marks[0].length",
-              "correct": true
-            },
-            {
               "text": "marks.length",
               "correct": false
             },
@@ -282,6 +278,10 @@
             {
               "text": "marks.length - 1",
               "correct": false
+            },
+            {
+              "text": "marks[0].length",
+              "correct": true
             }
           ],
           "explain": "Each row has one item per test, so the length of row 0 is 5. `marks.length` counts the rows (30 students). Row 30 doesn't exist, because the rows are 0 to 29. `marks.length - 1` is 29, the last row index.",
@@ -632,16 +632,16 @@
           "hint": "`r` is used as the row index, but which bound does its loop use?",
           "options": [
             {
-              "text": "it prints 9 items, then crashes with an index error",
-              "correct": true
-            },
-            {
               "text": "it prints all 12 items, row by row",
               "correct": false
             },
             {
               "text": "it prints all 12 items, column by column",
               "correct": false
+            },
+            {
+              "text": "it prints 9 items, then crashes with an index error",
+              "correct": true
             },
             {
               "text": "it prints 9 items and stops without an error",

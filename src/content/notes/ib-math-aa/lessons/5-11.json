@@ -57,10 +57,6 @@
       "hint": "$\\frac{1}{x}$ integrates to $\\ln|x|$. The inside is linear, so divide by the number in front of $x$.",
       "options": [
         {
-          "text": "$2\\ln|3x - 1| + C$",
-          "correct": true
-        },
-        {
           "text": "$6\\ln|3x - 1| + C$",
           "correct": false
         },
@@ -71,9 +67,13 @@
         {
           "text": "$-\\frac{18}{(3x - 1)^{2}} + C$",
           "correct": false
+        },
+        {
+          "text": "$2\\ln|3x - 1| + C$",
+          "correct": true
         }
       ],
-      "explain": "$\\int \\frac{6}{3x - 1}\\,\\mathrm{d}x = \\frac{6}{3}\\ln|3x - 1| + C = 2\\ln|3x - 1| + C$. The $18$ multiplies by $3$ instead of dividing, and the last option differentiates. Revise it in {{lesson:5.10}}."
+      "explain": "$\\int \\frac{6}{3x - 1}\\,\\mathrm{d}x = \\frac{6}{3}\\ln|3x - 1| + C = 2\\ln|3x - 1| + C$. The $18$ multiplies by $3$ instead of dividing, and the answer with $(3x - 1)^{2}$ underneath differentiates. Revise it in {{lesson:5.10}}."
     },
     {
       "type": "check",
@@ -201,12 +201,12 @@
           "hint": "$\\sin x$ integrates to $-\\cos x$. Then substitute both limits: the lower one does not give $0$.",
           "options": [
             {
-              "text": "$2 + \\frac{\\pi^{2}}{2}$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{\\pi^{2}}{2} - 2$",
               "correct": false
+            },
+            {
+              "text": "$2 + \\frac{\\pi^{2}}{2}$",
+              "correct": true
             },
             {
               "text": "$1 + \\frac{\\pi^{2}}{2}$",
@@ -362,16 +362,16 @@
           "hint": "Find where $2\\cos x$ crosses the $x$-axis in this interval. Integrate on each side of that point separately.",
           "options": [
             {
+              "text": "$6$",
+              "correct": true
+            },
+            {
               "text": "$2$",
               "correct": false
             },
             {
               "text": "$4$",
               "correct": false
-            },
-            {
-              "text": "$6$",
-              "correct": true
             },
             {
               "text": "$3$",
@@ -485,16 +485,16 @@
           "hint": "For $-2 < x < 0$, $x^{3}$ is on top. For $0 < x < 2$, $4x$ is on top. Find each area separately.",
           "options": [
             {
-              "text": "$8$",
-              "correct": true
-            },
-            {
               "text": "$0$",
               "correct": false
             },
             {
               "text": "$4$",
               "correct": false
+            },
+            {
+              "text": "$8$",
+              "correct": true
             }
           ],
           "explain": "$\\int_{-2}^{0} (x^{3} - 4x)\\,\\mathrm{d}x = 4$ and $\\int_{0}^{2} (4x - x^{3})\\,\\mathrm{d}x = 4$, so the total is $8$. One integral from $-2$ to $2$ gives $0$ because the parts cancel, and $4$ is only one region."

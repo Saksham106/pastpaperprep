@@ -69,12 +69,12 @@
       "hint": "A transaction is all or nothing.",
       "options": [
         {
-          "text": "the half-done change is undone, so neither account has changed",
-          "correct": true
-        },
-        {
           "text": "the second account is credited to finish the job",
           "correct": false
+        },
+        {
+          "text": "the half-done change is undone, so neither account has changed",
+          "correct": true
         },
         {
           "text": "the debit is kept, and the 40 points are lost",
@@ -98,10 +98,6 @@
       "hint": "Look for several computers working together as one.",
       "options": [
         {
-          "text": "a ride-booking service whose servers in several countries act as one",
-          "correct": true
-        },
-        {
           "text": "a laptop running a word processor offline",
           "correct": false
         },
@@ -112,6 +108,10 @@
         {
           "text": "a phone with two apps open",
           "correct": false
+        },
+        {
+          "text": "a ride-booking service whose servers in several countries act as one",
+          "correct": true
         }
       ],
       "explain": "Only the ride-booking service runs on several networked computers that act as one. Revise it in {{lesson:2.1}}.",
@@ -203,16 +203,16 @@
           "hint": "Is the Prices table split up, or copied?",
           "options": [
             {
-              "text": "the update has not yet reached every copy, so the copies are inconsistent",
-              "correct": true
-            },
-            {
               "text": "the Prices table is partitioned, so each site keeps its own prices",
               "correct": false
             },
             {
               "text": "the Madrid server has crashed and lost its data",
               "correct": false
+            },
+            {
+              "text": "the update has not yet reached every copy, so the copies are inconsistent",
+              "correct": true
             },
             {
               "text": "the Oslo server has applied the change twice",
@@ -786,16 +786,16 @@
           "hint": "Which table has copies at the other sites, and which is stored only once?",
           "options": [
             {
-              "text": "the Prices table, because full copies are held at their own sites",
-              "correct": true
-            },
-            {
               "text": "the Madrid bikes' rows, because every site holds them too",
               "correct": false
             },
             {
               "text": "nothing, because the database is one system",
               "correct": false
+            },
+            {
+              "text": "the Prices table, because full copies are held at their own sites",
+              "correct": true
             },
             {
               "text": "all the data, because a distributed database never loses access to any of it",

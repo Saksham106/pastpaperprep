@@ -74,10 +74,6 @@
       "hint": "Think about what is stored when the image is saved, and in what unit.",
       "options": [
         {
-          "text": "how many bits each pixel's colour takes",
-          "correct": true
-        },
-        {
           "text": "how many different colours the image contains",
           "correct": false
         },
@@ -88,6 +84,10 @@
         {
           "text": "how many bits the whole image takes",
           "correct": false
+        },
+        {
+          "text": "how many bits each pixel's colour takes",
+          "correct": true
         }
       ],
       "explain": "Colour depth counts the bits that store one pixel's colour; $n$ bits give $2^n$ possible colours. The number of colours is a result of it, not what it measures. Revise it in {{lesson:1.2.2}}.",
@@ -141,16 +141,16 @@
           "hint": "Think about what the connection has to do every second while the video plays.",
           "options": [
             {
-              "text": "it needs less bandwidth, so the data arrives fast enough",
-              "correct": true
-            },
-            {
               "text": "it takes up less storage space on the laptop",
               "correct": false
             },
             {
               "text": "it improves the picture quality of each frame",
               "correct": false
+            },
+            {
+              "text": "it needs less bandwidth, so the data arrives fast enough",
+              "correct": true
             },
             {
               "text": "it encrypts the video so it cannot be intercepted",
@@ -523,10 +523,6 @@
           "hint": "Decide whether the method is lossy or lossless from what happened, then match it to an option.",
           "options": [
             {
-              "text": "storing each run of identical pixels once, with a count",
-              "correct": true
-            },
-            {
               "text": "storing fewer pixels across and down the image",
               "correct": false
             },
@@ -535,11 +531,15 @@
               "correct": false
             },
             {
+              "text": "storing each run of identical pixels once, with a count",
+              "correct": true
+            },
+            {
               "text": "storing less detail, then rebuilding it exactly when opened",
               "correct": false
             }
           ],
-          "explain": "Every pixel came back unchanged, so no data was lost: only RLE, which is lossless, does that. Fewer pixels or fewer bits per pixel delete data for good. Deleted detail can never be rebuilt exactly, which is the mistake in the last option.",
+          "explain": "Every pixel came back unchanged, so no data was lost: only RLE, which is lossless, does that. Fewer pixels or fewer bits per pixel delete data for good. Deleted detail can never be rebuilt exactly, which is the mistake in the \"rebuilding it exactly\" option.",
           "verify": {
             "kind": "choice",
             "truth": "storing each run of identical pixels once, with a count"

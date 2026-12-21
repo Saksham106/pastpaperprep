@@ -58,10 +58,6 @@
       "hint": "Which register points at the next instruction?",
       "options": [
         {
-          "text": "the program counter (PC), which holds the address of the next instruction",
-          "correct": true
-        },
-        {
           "text": "the instruction register (IR), which holds the address of the next instruction",
           "correct": false
         },
@@ -72,6 +68,10 @@
         {
           "text": "the accumulator (AC), which holds the latest result",
           "correct": false
+        },
+        {
+          "text": "the program counter (PC), which holds the address of the next instruction",
+          "correct": true
         }
       ],
       "explain": "The PC holds the address of the next instruction. The IR holds the current instruction itself, not an address. Revise it in {{lesson:1.1}}.",
@@ -87,12 +87,12 @@
       "hint": "Round robin is about taking turns.",
       "options": [
         {
-          "text": "it goes to the back of the queue and waits for its next turn",
-          "correct": true
-        },
-        {
           "text": "it is stopped and its work so far is lost",
           "correct": false
+        },
+        {
+          "text": "it goes to the back of the queue and waits for its next turn",
+          "correct": true
         },
         {
           "text": "it keeps the CPU until it finishes",
@@ -548,12 +548,12 @@
           "hint": "What does the program see if nothing is open at the moment it checks?",
           "options": [
             {
-              "text": "the switch may open and close between two polls, so it is never seen",
-              "correct": true
-            },
-            {
               "text": "the switch floods the CPU with interrupts",
               "correct": false
+            },
+            {
+              "text": "the switch may open and close between two polls, so it is never seen",
+              "correct": true
             },
             {
               "text": "each poll is delayed by 40 milliseconds",
@@ -678,16 +678,16 @@
           "hint": "Think about what the processor does between taps.",
           "options": [
             {
-              "text": "the processor can sleep in a low-power state until the tap wakes it",
-              "correct": true
-            },
-            {
               "text": "an interrupt makes the tap itself use less electricity",
               "correct": false
             },
             {
               "text": "polling cannot detect a tap at all",
               "correct": false
+            },
+            {
+              "text": "the processor can sleep in a low-power state until the tap wakes it",
+              "correct": true
             },
             {
               "text": "an interrupt needs no handler code",
@@ -707,12 +707,12 @@
           "hint": "Which method wastes little when there is almost always work waiting?",
           "options": [
             {
-              "text": "turn off the card's interrupts and poll it while traffic stays heavy",
-              "correct": true
-            },
-            {
               "text": "raise one interrupt for every packet, at a higher priority",
               "correct": false
+            },
+            {
+              "text": "turn off the card's interrupts and poll it while traffic stays heavy",
+              "correct": true
             },
             {
               "text": "poll the card at a slow fixed rate, such as once a second",

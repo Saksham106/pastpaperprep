@@ -58,16 +58,16 @@
       "hint": "Does `>=` include the case where both sides are equal?",
       "options": [
         {
-          "text": "true",
-          "correct": true
-        },
-        {
           "text": "false",
           "correct": false
         },
         {
           "text": "an error, because the values are equal",
           "correct": false
+        },
+        {
+          "text": "true",
+          "correct": true
         }
       ],
       "explain": "`>=` means greater than or equal to, and 15 equals 15, so the result is true. \"false\" forgets that `>=` includes equality, and comparing equal values is not an error. Revise it in {{lesson:6.1}}.",
@@ -108,10 +108,6 @@
       "hint": "It is the only symbol with more than one way out.",
       "options": [
         {
-          "text": "a diamond (decision)",
-          "correct": true
-        },
-        {
           "text": "a rectangle (process)",
           "correct": false
         },
@@ -122,6 +118,10 @@
         {
           "text": "a rounded box (terminal)",
           "correct": false
+        },
+        {
+          "text": "a diamond (decision)",
+          "correct": true
         }
       ],
       "explain": "A decision is drawn as a diamond, with its exits labelled Yes and No. Revise it in {{lesson:5.2}}.",
@@ -370,16 +370,16 @@
           "hint": "Trace it for 100. Which test is true first?",
           "options": [
             {
-              "text": "the order of the first two conditions",
-              "correct": true
-            },
-            {
               "text": "the final else branch",
               "correct": false
             },
             {
               "text": "using >= instead of >",
               "correct": false
+            },
+            {
+              "text": "the order of the first two conditions",
+              "correct": true
             },
             {
               "text": "returning a string instead of printing",
@@ -565,16 +565,16 @@
           "hint": "Which operator is applied first, AND or OR?",
           "options": [
             {
-              "text": "Open",
-              "correct": true
-            },
-            {
               "text": "Closed",
               "correct": false
             },
             {
               "text": "Open and Closed, on two lines",
               "correct": false
+            },
+            {
+              "text": "Open",
+              "correct": true
             }
           ],
           "explain": "AND is applied first: `weekend and booked` is false. Then `staff or false` is true, because `staff` is true, so it prints Open. Reading it left to right as `(staff or weekend) and booked` gives Closed, and an `if`–`else` never prints both messages.",
@@ -706,16 +706,16 @@
           "hint": "The loop must stop once `n` has gone past the last value you want printed.",
           "options": [
             {
-              "text": "change the condition to n > 0",
-              "correct": true
-            },
-            {
               "text": "change the condition to n != 1",
               "correct": false
             },
             {
               "text": "change n - 2 to n + 2",
               "correct": false
+            },
+            {
+              "text": "change the condition to n > 0",
+              "correct": true
             },
             {
               "text": "move the print line below the subtraction",
@@ -820,10 +820,6 @@
           "hint": "Each holds one thing and waits for the other.",
           "options": [
             {
-              "text": "both programs ask for the file first, then the printer",
-              "correct": true
-            },
-            {
               "text": "run both programs on a faster processor",
               "correct": false
             },
@@ -834,6 +830,10 @@
             {
               "text": "give each program more memory",
               "correct": false
+            },
+            {
+              "text": "both programs ask for the file first, then the printer",
+              "correct": true
             }
           ],
           "explain": "In the same order, no program can hold the printer while waiting for the file, so the circle of waiting can't form. Speed, memory and asking again in a loop don't change who waits for whom.",
@@ -862,12 +862,12 @@
           "hint": "Where does the answer change from Child to Adult?",
           "options": [
             {
-              "text": "17, 18 and 19",
-              "correct": true
-            },
-            {
               "text": "5, 30 and 60",
               "correct": false
+            },
+            {
+              "text": "17, 18 and 19",
+              "correct": true
             },
             {
               "text": "18 only",

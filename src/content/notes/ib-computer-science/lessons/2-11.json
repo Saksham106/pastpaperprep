@@ -58,10 +58,6 @@
       "hint": "One of these reads [[ip-address|IP addresses]] and joins separate networks.",
       "options": [
         {
-          "text": "a router",
-          "correct": true
-        },
-        {
           "text": "a switch",
           "correct": false
         },
@@ -72,6 +68,10 @@
         {
           "text": "a network interface card",
           "correct": false
+        },
+        {
+          "text": "a router",
+          "correct": true
         }
       ],
       "explain": "A router joins networks and forwards packets between them by destination IP address. A switch, a wireless access point and a NIC all work inside one LAN. Revise it in {{lesson:2.2}}.",
@@ -87,10 +87,6 @@
       "hint": "Each packet is handled on its own by every router.",
       "options": [
         {
-          "text": "they may take different routes",
-          "correct": true
-        },
-        {
           "text": "they must follow the same route",
           "correct": false
         },
@@ -101,6 +97,10 @@
         {
           "text": "they are joined into one before sending",
           "correct": false
+        },
+        {
+          "text": "they may take different routes",
+          "correct": true
         }
       ],
       "explain": "Each packet is forwarded independently, so packets of one file may take different routes and arrive out of order. Revise it in {{lesson:2.10}}.",
@@ -207,12 +207,12 @@
           "hint": "Count the hops from D to C each way round the ring, then take the first router on the shorter path.",
           "options": [
             {
-              "text": "router E",
-              "correct": true
-            },
-            {
               "text": "router A",
               "correct": false
+            },
+            {
+              "text": "router E",
+              "correct": true
             },
             {
               "text": "router C",
@@ -579,16 +579,16 @@
           "hint": "Router A can now only leave through B. Count the links from A to E that way.",
           "options": [
             {
-              "text": "next hop router B, 3 hops",
-              "correct": true
-            },
-            {
               "text": "next hop router D, 2 hops",
               "correct": false
             },
             {
               "text": "next hop router B, 2 hops",
               "correct": false
+            },
+            {
+              "text": "next hop router B, 3 hops",
+              "correct": true
             },
             {
               "text": "no route to that network",
@@ -737,12 +737,12 @@
           "hint": "The worry grows with the number of routers and offices.",
           "options": [
             {
-              "text": "scalability",
-              "correct": true
-            },
-            {
               "text": "convergence",
               "correct": false
+            },
+            {
+              "text": "scalability",
+              "correct": true
             },
             {
               "text": "security",

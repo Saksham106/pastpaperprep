@@ -7,6 +7,13 @@ const q = (id: string, paper: number, number: number, marks: number, primaryTopi
 const pool = [q("a", 2, 1, 2), q("b", 2, 2, 3), q("c", 2, 3, 4, "Energy"), q("d", 4, 1, 5), q("e", 4, 2, 6, "Energy"), q("f", 4, 3, 7)];
 
 describe("reconcileDraft", () => {
+  it("swaps earlier picks when keeping them all makes a reachable marks target impossible", () => {
+    const marksPool = [q("m1", 2, 1, 4), q("m2", 2, 2, 4), q("m3", 2, 3, 5)];
+    const result = reconcileDraft(["m1", "m2"], marksPool, { kind: "marks", amount: 9 }, 1, false);
+    expect(result.totalMarks).toBe(9);
+    expect(result.exact).toBe(true);
+    expect(result.ids).toContain("m1");
+  });
   it("tops up to the question target, deterministically by seed, in exam order", () => {
     const first = reconcileDraft([], pool, { kind: "questions", amount: 3 }, 7, false);
     expect(first.ids).toHaveLength(3);

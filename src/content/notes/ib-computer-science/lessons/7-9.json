@@ -91,12 +91,12 @@
       "hint": "Count the constructor calls. What does `b = a` copy?",
       "options": [
         {
-          "text": "one object, and it is switched on",
-          "correct": true
-        },
-        {
           "text": "two objects, and only the second is switched on",
           "correct": false
+        },
+        {
+          "text": "one object, and it is switched on",
+          "correct": true
         },
         {
           "text": "two objects, and both are switched on",
@@ -629,10 +629,6 @@
           "hint": "Which class has the diamond, and is it filled or hollow?",
           "options": [
             {
-              "text": "each Slot is part of one Timetable and cannot exist without it",
-              "correct": true
-            },
-            {
               "text": "Slot objects exist on their own and can be shared by timetables",
               "correct": false
             },
@@ -643,6 +639,10 @@
             {
               "text": "each Timetable is part of one Slot",
               "correct": false
+            },
+            {
+              "text": "each Slot is part of one Timetable and cannot exist without it",
+              "correct": true
             }
           ],
           "explain": "The diamond sits at the whole's end, and filled means composition: up to 40 slots that belong to one timetable. Shared, independent slots would be aggregation, a hollow diamond. Inheritance is a hollow triangle. Reading the diamond end as the part reverses the whole and the part.",
@@ -658,12 +658,12 @@
           "hint": "Ask \"is a kind of\" for one pair and \"can it exist without\" for the other.",
           "options": [
             {
-              "text": "HeadOfDepartment inherits from Teacher; Department aggregates Teacher",
-              "correct": true
-            },
-            {
               "text": "HeadOfDepartment aggregates Teacher; Department inherits from Teacher",
               "correct": false
+            },
+            {
+              "text": "HeadOfDepartment inherits from Teacher; Department aggregates Teacher",
+              "correct": true
             },
             {
               "text": "HeadOfDepartment inherits from Teacher; Department is composed of Teacher",

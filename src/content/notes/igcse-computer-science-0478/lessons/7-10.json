@@ -107,12 +107,12 @@
       "hint": "Work out the largest hire the app accepts first.",
       "options": [
         {
-          "text": "8 hours and 9 hours",
-          "correct": true
-        },
-        {
           "text": "7 hours and 8 hours",
           "correct": false
+        },
+        {
+          "text": "8 hours and 9 hours",
+          "correct": true
         },
         {
           "text": "1 hour and 8 hours",
@@ -166,12 +166,12 @@
           "hint": "Test the marks on each side of the limit against the condition exactly as written.",
           "options": [
             {
-              "text": "a logic error: a mark of exactly 50 is not counted",
-              "correct": true
-            },
-            {
               "text": "a syntax error: the translator reports line 6",
               "correct": false
+            },
+            {
+              "text": "a logic error: a mark of exactly 50 is not counted",
+              "correct": true
             },
             {
               "text": "a logic error: a mark of 51 is not counted",
@@ -298,10 +298,6 @@
           "hint": "Pair the inputs stop by stop, and work out OnBus after each stop.",
           "options": [
             {
-              "text": "Passengers on the bus: 8",
-              "correct": true
-            },
-            {
               "text": "Passengers on the bus: 64",
               "correct": false
             },
@@ -312,6 +308,10 @@
             {
               "text": "Passengers on the bus: 13",
               "correct": false
+            },
+            {
+              "text": "Passengers on the bus: 8",
+              "correct": true
             }
           ],
           "explain": "OnBus goes 12, 16, 11, 19, 13, then 8 after stop 6. 64 is what line 9 gives if it still adds GetOff (36 + 28); 36 counts only the people getting on; 13 stops after five stops.",
@@ -343,12 +343,12 @@
           "hint": "List the masses over the limit, find the one the count missed, then find the line that skips it.",
           "options": [
             {
-              "text": "line 5 should be FOR Parcel ← 1 TO 8",
-              "correct": true
-            },
-            {
               "text": "line 7 should be IF Mass >= 2000",
               "correct": false
+            },
+            {
+              "text": "line 5 should be FOR Parcel ← 1 TO 8",
+              "correct": true
             },
             {
               "text": "line 4 should be Heavy ← 1",
@@ -467,19 +467,19 @@
           "hint": "Make up a runner for each mix of the two rules, and run line 5 for each one.",
           "options": [
             {
-              "text": "line 5 should be IF Seconds < 14 AND Practices >= 3",
-              "correct": true
-            },
-            {
               "text": "line 5 should be IF Seconds <= 14 AND Practices > 3",
               "correct": false
             },
             {
               "text": "line 5 should be IF Seconds >= 14 AND Practices < 3",
               "correct": false
+            },
+            {
+              "text": "line 5 should be IF Seconds < 14 AND Practices >= 3",
+              "correct": true
             }
           ],
-          "explain": "A runner with 13 seconds and 1 practice makes `Seconds < 14` TRUE, so the OR is TRUE and they are picked though they missed practices. The tested runners met both rules or neither, where OR and AND agree. With `<=` and `>`, a 14-second runner with 4 practices is picked and a 13-second runner with exactly 3 is not. The last option picks only runners who fail both rules.",
+          "explain": "A runner with 13 seconds and 1 practice makes `Seconds < 14` TRUE, so the OR is TRUE and they are picked though they missed practices. The tested runners met both rules or neither, where OR and AND agree. With `<=` and `>`, a 14-second runner with 4 practices is picked and a 13-second runner with exactly 3 is not. The `Seconds >= 14 AND Practices < 3` option picks only runners who fail both rules.",
           "verify": {
             "kind": "choice",
             "truth": "line 5 should be IF Seconds < 14 AND Practices >= 3"
@@ -579,16 +579,16 @@
           "hint": "For each change, count how many times INPUT Takings runs.",
           "options": [
             {
-              "text": "change Count ← 1 to Count ← 0",
-              "correct": true
-            },
-            {
               "text": "change Count = 5? to Count > 4?",
               "correct": false
             },
             {
               "text": "change Count = 5? to Count = 4?",
               "correct": false
+            },
+            {
+              "text": "change Count ← 1 to Count ← 0",
+              "correct": true
             },
             {
               "text": "change Count ← 1 to Count ← 2",

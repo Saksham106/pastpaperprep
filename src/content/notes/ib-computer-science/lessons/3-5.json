@@ -93,10 +93,6 @@
       "hint": "Which kind of key points to a record in another table?",
       "options": [
         {
-          "text": "a foreign key",
-          "correct": true
-        },
-        {
           "text": "the primary key of CLASS",
           "correct": false
         },
@@ -107,6 +103,10 @@
         {
           "text": "a secondary key",
           "correct": false
+        },
+        {
+          "text": "a foreign key",
+          "correct": true
         }
       ],
       "explain": "A field whose values match another table's primary key is a foreign key; it links each class to one chef. Revise it in {{lesson:3.1}}.",
@@ -471,12 +471,12 @@
           "hint": "Each cell may hold one value, and the number of services varies.",
           "options": [
             {
-              "text": "one row for each service on each appointment",
-              "correct": true
-            },
-            {
               "text": "Service1, Service2 and Service3 fields",
               "correct": false
+            },
+            {
+              "text": "one row for each service on each appointment",
+              "correct": true
             },
             {
               "text": "all the services in one longer text field",
@@ -500,12 +500,12 @@
           "hint": "Each cell holds one value, and the key is unique. What else does 1NF forbid?",
           "options": [
             {
-              "text": "it has a repeating group",
-              "correct": true
-            },
-            {
               "text": "a field is not atomic",
               "correct": false
+            },
+            {
+              "text": "it has a repeating group",
+              "correct": true
             },
             {
               "text": "no field uniquely identifies each record",
@@ -611,16 +611,16 @@
           "hint": "Which field needs to know both the patient and the drug?",
           "options": [
             {
-              "text": "Dose",
-              "correct": true
-            },
-            {
               "text": "PatientName",
               "correct": false
             },
             {
               "text": "DrugName",
               "correct": false
+            },
+            {
+              "text": "Dose",
+              "correct": true
             }
           ],
           "explain": "A dose belongs to one patient on one drug, so it depends on the whole key. PatientName needs only PatientID and DrugName needs only DrugCode, so both are partial dependencies.",
@@ -823,12 +823,12 @@
           "hint": "Test the forms in order: a table that fails one form can't reach the next.",
           "options": [
             {
-              "text": "first normal form (1NF) only",
-              "correct": true
-            },
-            {
               "text": "second normal form (2NF)",
               "correct": false
+            },
+            {
+              "text": "first normal form (1NF) only",
+              "correct": true
             },
             {
               "text": "third normal form (3NF)",

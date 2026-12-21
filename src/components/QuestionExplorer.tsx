@@ -215,6 +215,13 @@ function unique(questions: UnifiedQuestion[], value: (question: UnifiedQuestion)
   return [...new Set(questions.flatMap((question) => value(question)).filter(Boolean))].sort((a, b) => collator.compare(a, b));
 }
 
+/** One-shot intents from a sign-in return (`save`, `grade`): used once, never kept on the address, or a refresh repeats them. */
+function withoutOneShotParams(params: URLSearchParams) {
+  params.delete("save");
+  params.delete("grade");
+  return params;
+}
+
 export type ExplorerAccess = { authenticated: boolean; bankAccess: boolean; canExportPdf: boolean };
 /** results: the latest "Did you get it right?" / Pepper result per question; null when it couldn't be read. */
 export type ExplorerStudyState = { savedIds: string[]; attemptedIds: string[]; results?: Record<string, QuestionResult> | null };
@@ -682,11 +689,8 @@ access: ExplorerAccess;
   const sharedSetQuestions = useMemo(() => {
     if (!sharedIds || (indexUrl && !indexLoaded) || indexError || bootstrapPending) return [];
     const byId = new Map(catalogQuestions.map((question) => [question.id, question]));
-    const ordered = sharedIds.flatMap((id) => { const question = byId.get(id); return question ? [question] : []; });
-    return [
-      ...ordered.filter((question) => isPreviewQuestion(question.bankSlug, question.id)),
-      ...ordered.filter((question) => !isPreviewQuestion(question.bankSlug, question.id)),
-    ];
+    // The set's own order for everyone; locked questions are marked in place by the card, never moved.
+    return sharedIds.flatMap((id) => { const question = byId.get(id); return question ? [question] : []; });
   }, [sharedIds, indexUrl, indexLoaded, indexError, bootstrapPending, catalogQuestions]);
   const missingSharedCount = sharedIds && (!indexUrl || indexLoaded) && !indexError ? sharedIds.length - sharedSetQuestions.length : 0;
   const savedSetQuestions = useMemo(() => {
@@ -1332,7 +1336,7 @@ access: ExplorerAccess;
 
   useEffect(() => {
     if (!locationHydrated || bootstrapPending) return;
-    const query = sharedSetView ? new URLSearchParams(window.location.search) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, retryOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
+    const query = sharedSetView ? withoutOneShotParams(new URLSearchParams(window.location.search)) : serializeExplorerState({ search, sort, filters, freeOnly: effectiveFreeOnly, savedOnly, unseenOnly, retryOnly, courseRoute: effectiveCourseRoute, visible, partialTopics }, { persistFreeChoice: !resolvedAccess.bankAccess, defaultPartialTopics: topicPage, bank });
     const params = routePreset && !sharedSetView && !worksheetId ? stripRoutePreset(preserveClearedRoutePreset(new URLSearchParams(query), routePreset), routePreset) : new URLSearchParams(query);
     if (worksheetId) { params.set("worksheet", worksheetId); if (worksheetMode === "edit") params.set("mode", "edit"); }
     const nextUrl = `${window.location.pathname}${params.size ? `?${params}` : ""}${window.location.hash}`;
@@ -1662,6 +1666,7 @@ access: ExplorerAccess;
     setFreeOnly(false);
     setSavedOnly(false);
     setUnseenOnly(false);
+    setRetryOnly(false);
     setPartialTopics(topicPage);
     // A paper tab is the student's paper, not a filter: Clear filters keeps it.
     if (!routeConfig?.remember) setCourseRoute("all");
@@ -1861,11 +1866,13 @@ access: ExplorerAccess;
     setAttemptedIds((current) => new Set(current).add(questionId));
   });
 
-  const gradeQuestion = async (questionId: string, grade: Grade) => {
+  const gradeQuestion = async (questionId: string, grade: Grade, { idempotent = false }: { idempotent?: boolean } = {}) => {
     if (!scopeIsCurrent() || !bank) return;
     if (!resolvedAccess.authenticated) { openSigninPrompt({ reason: "grade", questionId, grade }); return; }
     if (gradingIds.has(questionId)) return;
     const previous = results?.[questionId];
+    // A grade carried back from sign-in sets, never toggles: the account may already hold it.
+    if (idempotent && previous?.grade === grade) return;
     if (previous?.grade === grade) {
       // Tapping your own pick again takes it back; a Pepper mark stays (it's shown as Pepper's).
       if (previous.source === "self") void clearGrade(questionId, previous);
@@ -1927,7 +1934,7 @@ access: ExplorerAccess;
     const pending = pendingGradeRef.current;
     if (!pending || !results || !resolvedAccess.authenticated) return;
     pendingGradeRef.current = null;
-    void gradeQuestion(pending.questionId, pending.grade);
+    void gradeQuestion(pending.questionId, pending.grade, { idempotent: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, when the signed-in results first load
   }, [results, resolvedAccess.authenticated]);
 
@@ -2488,14 +2495,14 @@ function QuestionCard({ question, notesLink, notesLesson, notesTone, sentViews, 
         // Each page is one child of the images box (a crop may wrap its img), so the tapped page opens in view.
         const page = [...event.currentTarget.children].findIndex((child) => child.contains(target));
         openZoom("image", Math.max(0, page));
-      }}>{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} visibleHeight={question.imageTrims?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={trimmedSize(visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0]), question.imageTrims?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={trimmedSize(question.imageSizes?.[index + 1], question.imageTrims?.[index + 1])} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
+      }}>{questionAsset ? questionAsset.urls.map((source, index) => <SourceCropImage key={source} bankSlug={question.bankSlug} questionId={question.id} src={source} signedUntil={questionAsset.expiresAt} priority={priority && index === 0} crop={questionAsset.displayCrops?.[index]} size={questionAsset.sizesPx?.[index] ?? question.imageSizes?.[index]} visibleHeight={question.imageTrims?.[index]} alt={`Original question ${question.number}${questionAsset.urls.length > 1 ? ` page ${index + 1}` : ""}`} onError={onQuestionAssetError} />) : <><AssetPlaceholder size={trimmedSize(visiblePlaceholderSize(question.bankSlug, question.id, question.imageSizes?.[0]), question.imageTrims?.[0])} label="Loading original question" />{Array.from({ length: Math.max(0, question.questionImageCount - 1) }, (_, index) => <AssetPlaceholder key={index} size={trimmedSize(question.imageSizes?.[index + 1], question.imageTrims?.[index + 1])} />)}</>}{question.accessibleText ? <p className="sr-only question-transcript">{question.accessibleText}</p> : null}</div> : <div className="question-locked"><strong>{locked?.title ?? "Paid plan required"}</strong><span>{locked?.body ?? "Unlock this bank’s full question set, answers, and PDF export."}</span><IntentPrefetchLink className={locked ? "button primary question-locked-upgrade" : "question-locked-action"} href={locked?.href ?? plansHrefFor(authenticated)} onClick={locked?.onClick}>{locked ? `Unlock from ${UPGRADE_PRICE_LABEL}` : PLANS_LABEL}</IntentPrefetchLink></div>}
       <div className="question-actions">
         <div className="question-action-buttons">{unlocked ? ((question.solution || question.markschemeImageCount > 0) ? <button className="answer-toggle" disabled={answerLoading} aria-expanded={answerOpen} onClick={toggleAnswer} onPointerEnter={prefetchAnswer} onFocus={prefetchAnswer} onTouchStart={prefetchAnswer}>{answerLoading ? "Loading answer..." : answerOpen ? "Hide answer" : "Show answer"}</button> : <span className="muted">Answer coming soon</span>) : null}{showExplanationButton && <button className="answer-toggle" disabled={explanationLoading} aria-expanded={explanationOpen} onClick={toggleExplanation}>{explanationLoading ? "Loading explanation..." : explanationOpen ? "Hide explanation" : "Explanation"}</button>}{unlocked && !localPreview && helperEnabledForBank(question.bankSlug) && <HelperLauncher bank={question.bankSlug} questionId={question.id} questionLabel={`${question.year} ${question.session} · Paper ${question.paper} · Question ${question.number}`} authenticated={authenticated} freePreview={freeAnswer} />}{answerError && !answerOpen && <span className="muted" role="alert">{answerError}</span>}{explanationError && !explanationOpen && <span className="muted" role="alert">{explanationError}</span>}</div>
         <div className="source-links"><ResultBadge result={result} attempted={attempted} />{notesLink && <IntentPrefetchLink className="notes-link" href={notesLink.href} title={notesLink.label} onClick={() => trackProductEvent("question_notes_click", { bank: question.bankSlug })}><BookOpenText aria-hidden="true" weight="bold" /><span className="action-label">Learn this topic</span></IntentPrefetchLink>}{unlocked && fullPaperHref && <IntentPrefetchLink className="full-paper-button" href={fullPaperHref} title="Open the whole paper at this question, with its mark scheme" onClick={() => trackProductEvent("question_full_paper_click", { bank: question.bankSlug })}><FileText aria-hidden="true" weight="bold" /><span className="action-label">Full paper</span></IntentPrefetchLink>}{unlocked && <button className={`study-icon-button ${saved ? "is-saved" : ""}`} title={saved ? "Remove from saved" : "Save question"} aria-label={saved ? `Remove question from saved ${question.id}` : `Save question ${question.id}`} onClick={onToggleSaved}><BookmarkSimple weight={saved ? "fill" : "regular"} aria-hidden="true" /></button>}{unlocked && <QuestionReport bank={question.bankSlug} questionId={question.id} hasExplanation={Boolean(question.hasExplanation)} freePreview={isPreviewQuestion(question.bankSlug, question.id)} />}</div>
       </div>
       {answerOpen && answerLoading && <div className="answer-panel answer-panel-loading"><p className="answer-panel-label">Mark scheme</p>{Array.from({ length: Math.min(3, Math.max(1, question.markschemeImageCount)) }, (_, index) => <AssetPlaceholder key={index} size={question.marks === 1 ? ONE_MARK_ANSWER_BOX : TYPICAL_MARK_SCHEME_BOX} label={index === 0 ? "Loading answer" : undefined} />)}</div>}
       {answerOpen && !answerLoading && answerError && <div className="answer-panel answer-panel-loading"><p className="answer-panel-label">Mark scheme</p><AssetPlaceholder size={question.marks === 1 ? ONE_MARK_ANSWER_BOX : TYPICAL_MARK_SCHEME_BOX}><p className="muted" role="alert">{answerError}</p><button type="button" className="answer-toggle" onClick={() => void revealAnswer()}>Try again</button></AssetPlaceholder></div>}
-      {answerOpen && !answerLoading && !answerError && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
+      {answerOpen && !answerLoading && !answerError && <div className="answer-panel">{answerAsset?.mcqAnswer ? <McqAnswerView answer={answerAsset.mcqAnswer} /> : <>{answerAsset?.urls.length ? <p className="answer-panel-label">Mark scheme</p> : null}{answerAsset?.urls.map((source, index) => <MarkSchemeImage key={source} src={source} signedUntil={answerAsset.expiresAt} size={answerAsset.sizesPx?.[index]} alt={`Official mark scheme page ${index + 1}`} onError={answerAssetFailed} />)}</>}{question.solution && (answerAsset?.urls.length || answerAsset?.mcqAnswer ? <div className="solution-wrap"><button className="text-button" aria-expanded={solutionOpen} onClick={() => setSolutionOpen((open) => !open)}>{solutionOpen ? "Hide worked text" : "Show worked text"}</button>{solutionOpen && <p>{question.solution}</p>}</div> : <p>{question.solution}</p>)}{notesLink && <AnswerReviseLink bank={question.bankSlug} tone={notesTone} href={notesLink.href} label={notesLink.label} lesson={notesLesson} questionId={question.id} sentViews={sentViews} />}{onGrade && <GradeControl result={result} pending={grading} onGrade={onGrade} />}</div>}
       {explanationOpen && !explanation && <div className="answer-panel explanation-panel answer-panel-loading"><p className="answer-panel-label">Explanation</p>{explanationLoading || !explanationError
         ? <AssetPlaceholder size={TYPICAL_EXPLANATION_BOX} label="Loading explanation" />
         : <AssetPlaceholder size={TYPICAL_EXPLANATION_BOX}><p className="muted" role="alert">{explanationError}</p>{explanationError.startsWith("Daily explanation limit") ? null : <button type="button" className="answer-toggle" onClick={() => void openExplanation()}>Try again</button>}</AssetPlaceholder>}</div>}

@@ -9,6 +9,7 @@ import { useCourse, useNotesContext } from "./notes-context";
 import { trackPracticeClick } from "./track";
 import { useNotesProgress } from "./useNotesProgress";
 import styles from "./course-notes.module.css";
+import { toneOf } from "@/lib/course-notes/tone";
 
 export type { StageLesson, TopicStage };
 
@@ -84,7 +85,7 @@ export function CourseTopicView({ topic, courseHref, stages }: { topic: { n: num
   const bandCount = (list: TopicStage[]) => list.reduce((sum, stage) => sum + stage.lessons.filter(visible).length, 0);
 
   return (
-    <div className={`${styles.topicPage} shell`} data-view={labels[level]} style={{ "--tone": `var(--t${topic.n})`, "--tone-ink": `var(--t${topic.n}-ink)` } as CSSProperties}>
+    <div className={`${styles.topicPage} shell`} data-view={labels[level]} style={{ "--tone": `var(--t${toneOf(topic.n)})`, "--tone-ink": `var(--t${toneOf(topic.n)}-ink)` } as CSSProperties}>
       <div className={styles.tTop}>
         <div className={styles.crumbs}>
           <Link href={courseHref}>{`${course.name} notes`}</Link>{topic.label ? ` › ${topic.label}` : <> › Topic {topic.n}</>}

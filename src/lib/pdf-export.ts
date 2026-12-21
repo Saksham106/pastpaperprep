@@ -4,6 +4,7 @@ import { formatMcqAnswer, type McqAnswer } from "@/lib/mcq-answer";
 import type { SignedAsset } from "@/lib/signed-assets";
 import type { SourcePrintSegment } from "@/lib/print-geometry";
 import { fetchVerifiedImageBlob } from "@/lib/verified-asset-bytes";
+import { loadWithAssetRelay } from "@/lib/asset-relay";
 import { calculatorBadgeText } from "@/lib/calculator-policy.mjs";
 import { verify0606PdfMetadata } from "@/lib/verified-0606-client";
 import type { BankSlug } from "@/lib/catalog";
@@ -189,7 +190,7 @@ export function inferredPdfDpiForBank(bank: UnifiedQuestion["bankSlug"]): number
     // IB Computer Science crops are rendered at 1.5 px/pt (527 pt wide = 791 px), like 0478.
     "ib-computer-science-hl", "ib-computer-science-sl",
     // IB Business Management crops are rendered the same way (527 pt wide = 791 px).
-    "ib-business-management-hl", "ib-business-management-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231", "cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"].includes(bank)) return 108;
+    "ib-business-management-hl", "ib-business-management-sl", "ib-psychology-hl", "ib-psychology-sl", "ib-history-hl", "ib-history-sl", "ib-ess-hl", "ib-ess-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231", "cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"].includes(bank)) return 108;
   // IB Maths AA HL, AI HL and AI SL crops are rendered at 1.75 px/pt (A4 595 pt wide = 1042 px).
   if (["ib-biology-hl", "ib-biology-sl", "ib-chemistry-hl", "ib-chemistry-sl",
     "ib-physics-hl", "ib-physics-sl", "ib-hl", "ib-ai-hl", "ib-ai-sl"].includes(bank)) return 126;
@@ -280,6 +281,11 @@ function loadImage(source: string): Promise<HTMLImageElement> {
     image.onerror = () => reject(new Error(`Could not load ${source}`));
     image.src = source;
   });
+}
+
+/** A signed question or mark-scheme image; one the storage host won't serve is tried through the same-site relay. */
+export function loadAssetImage(source: string): Promise<HTMLImageElement> {
+  return loadWithAssetRelay(source, loadImage);
 }
 
 function imageData(image: HTMLImageElement, format: "image/jpeg" | "image/png" = "image/jpeg"): { data: string; width: number; height: number } {
@@ -572,7 +578,7 @@ export async function downloadQuestionPdf(
       try { loaded = await loadImage(objectUrl); }
       finally { URL.revokeObjectURL(objectUrl); }
     } else {
-      loaded = await loadImage(source);
+      loaded = await loadAssetImage(source);
     }
     if (expectedRaster && (loaded.naturalWidth !== expectedRaster[0] || loaded.naturalHeight !== expectedRaster[1])) {
       throw new Error("Signed image raster dimensions differ from verified source geometry");

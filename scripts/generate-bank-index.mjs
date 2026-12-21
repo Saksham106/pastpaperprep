@@ -255,7 +255,7 @@ const biologyPrimaryTopic = (record, raw) => record.primary?.parentTopic ?? raw.
 const bankSources = [
   ...["igcse", "igcse-additional", "ib-hl", "ib-sl", "ib-ai-hl", "ib-ai-sl", "ib-chemistry-hl", "ib-chemistry-sl", "ib-physics-hl", "ib-physics-sl", "ib-biology-hl", "ib-biology-sl"]
     .map((bank) => ({ bank, directory: "raw" })),
-  ...["ib-economics-hl", "ib-economics-sl", "igcse-biology-0610", "igcse-economics-0455", "igcse-chemistry-0620", "igcse-physics-0625", "igcse-coordinated-sciences-0654", "igcse-computer-science-0478", "ib-computer-science-hl", "ib-computer-science-sl", "ib-business-management-hl", "ib-business-management-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231", "cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"]
+  ...["ib-economics-hl", "ib-economics-sl", "igcse-biology-0610", "igcse-economics-0455", "igcse-chemistry-0620", "igcse-physics-0625", "igcse-coordinated-sciences-0654", "igcse-computer-science-0478", "ib-computer-science-hl", "ib-computer-science-sl", "ib-business-management-hl", "ib-business-management-sl", "ib-psychology-hl", "ib-psychology-sl", "ib-history-hl", "ib-history-sl", "ib-ess-hl", "ib-ess-sl", "a-level-maths-9709", "a-level-physics-9702", "a-level-chemistry-9701", "a-level-biology-9700", "a-level-economics-9708", "a-level-computer-science-9618", "a-level-further-maths-9231", "cbse-12-chemistry", "cbse-10-science", "cbse-12-physics", "cbse-12-biology", "cbse-10-maths", "cbse-12-maths", "cbse-12-economics", "cbse-12-accountancy"]
     .map((bank) => ({ bank, directory: "production" })),
 ];
 const banks = bankSources.map(({ bank }) => bank);
@@ -281,6 +281,16 @@ function strings(value) {
 
 function integer(value) {
   return typeof value === "number" ? value : Number.parseInt(String(value), 10) || 0;
+}
+
+/** Same rule as rawAlsoIn in src/lib/questions.ts: keep only complete {year, session, zone, paper} printings. */
+function rawAlsoIn(value) {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    const item = entry && typeof entry === "object" ? entry : {};
+    const set = { year: integer(item.year), session: typeof item.session === "string" ? item.session : "", zone: typeof item.zone === "string" ? item.zone : "", paper: integer(item.paper) };
+    return set.year && set.session && set.zone && set.paper ? [set] : [];
+  });
 }
 
 /** @param {any} raw @param {{bank?: string, normalizedProduction?: boolean, localEconomics?: boolean}} options */
@@ -384,8 +394,10 @@ export function metadataFromRaw(raw, { bank, normalizedProduction = false, local
     // A question printed in every route's papers (CBSE Class 10 Maths Standard and Basic); see resolveCourseRoute.
     ...(raw.syllabusRoute === "both" ? { syllabusRoute: "both" } : {}),
   };
-  // A CBSE question printed in other sets lists them, as src/lib/question-index.ts does for the private index.
-  const alsoIn = cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
+  // A question printed in other papers lists them, as src/lib/question-index.ts does for the private index:
+  // the runtime's own validated `alsoIn` (IB Psychology, IB History and IB ESS time zones), else the CBSE set aliases.
+  const ownAlsoIn = rawAlsoIn(raw.alsoIn);
+  const alsoIn = ownAlsoIn.length ? ownAlsoIn : cbseAlsoIn(bank, metadata, questionIdAliases[bank]);
   if (alsoIn.length) metadata.alsoIn = alsoIn;
   return metadata;
 }

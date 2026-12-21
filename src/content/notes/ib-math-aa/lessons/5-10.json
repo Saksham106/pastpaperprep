@@ -57,10 +57,6 @@
       "hint": "Write $\\frac{4}{x^{3}}$ as $4x^{-3}$. Raise each power by 1, then divide by the new power.",
       "options": [
         {
-          "text": "$x^{3} + \\frac{2}{x^{2}} + C$",
-          "correct": true
-        },
-        {
           "text": "$x^{3} - \\frac{2}{x^{2}} + C$",
           "correct": false
         },
@@ -71,6 +67,10 @@
         {
           "text": "$x^{3} - \\frac{1}{x^{4}} + C$",
           "correct": false
+        },
+        {
+          "text": "$x^{3} + \\frac{2}{x^{2}} + C$",
+          "correct": true
         }
       ],
       "explain": "$\\int (-4x^{-3})\\,\\mathrm{d}x = \\frac{-4x^{-2}}{-2} = 2x^{-2} = \\frac{2}{x^{2}}$, and $\\int 3x^{2}\\,\\mathrm{d}x = x^{3}$. Revise it in {{lesson:5.5}}."
@@ -82,10 +82,6 @@
       "hint": "Use the chain rule: the derivative of the outside, times the derivative of the inside.",
       "options": [
         {
-          "text": "$4\\cos(4x)$",
-          "correct": true
-        },
-        {
           "text": "$\\cos(4x)$",
           "correct": false
         },
@@ -96,6 +92,10 @@
         {
           "text": "$\\frac{1}{4}\\cos(4x)$",
           "correct": false
+        },
+        {
+          "text": "$4\\cos(4x)$",
+          "correct": true
         }
       ],
       "explain": "$\\sin$ differentiates to $\\cos$, times $4$ from the inside: $4\\cos(4x)$. Revise it in {{lesson:5.6}}."
@@ -107,12 +107,12 @@
       "hint": "Use the chain rule with inside $5x$, or write $\\ln(5x) = \\ln 5 + \\ln x$ first.",
       "options": [
         {
-          "text": "$\\frac{1}{x}$",
-          "correct": true
-        },
-        {
           "text": "$\\frac{5}{x}$",
           "correct": false
+        },
+        {
+          "text": "$\\frac{1}{x}$",
+          "correct": true
         },
         {
           "text": "$\\frac{1}{5x}$",
@@ -217,16 +217,16 @@
           "hint": "Add 1 to the power: $\\frac{2}{3} + 1 = \\frac{5}{3}$. Then divide by $\\frac{5}{3}$.",
           "options": [
             {
-              "text": "$3x^{\\frac{5}{3}} + C$",
-              "correct": true
-            },
-            {
               "text": "$\\frac{25}{3}x^{\\frac{5}{3}} + C$",
               "correct": false
             },
             {
               "text": "$\\frac{10}{3}x^{-\\frac{1}{3}} + C$",
               "correct": false
+            },
+            {
+              "text": "$3x^{\\frac{5}{3}} + C$",
+              "correct": true
             },
             {
               "text": "$5x^{\\frac{5}{3}} + C$",
@@ -242,12 +242,12 @@
           "hint": "$\\sin x$ integrates to $-\\cos x$, and $\\frac{1}{x}$ integrates to $\\ln|x|$.",
           "options": [
             {
-              "text": "$-4\\cos x - 2\\ln|x| + C$",
-              "correct": true
-            },
-            {
               "text": "$4\\cos x - 2\\ln|x| + C$",
               "correct": false
+            },
+            {
+              "text": "$-4\\cos x - 2\\ln|x| + C$",
+              "correct": true
             },
             {
               "text": "$4\\cos x + \\frac{2}{x^{2}} + C$",
@@ -346,12 +346,12 @@
           "hint": "Here $a = \\frac{1}{3}$. Dividing by $\\frac{1}{3}$ means multiplying by $3$.",
           "options": [
             {
-              "text": "$-3\\cos\\left(\\frac{x}{3}\\right) + C$",
-              "correct": true
-            },
-            {
               "text": "$-\\frac{1}{3}\\cos\\left(\\frac{x}{3}\\right) + C$",
               "correct": false
+            },
+            {
+              "text": "$-3\\cos\\left(\\frac{x}{3}\\right) + C$",
+              "correct": true
             },
             {
               "text": "$3\\cos\\left(\\frac{x}{3}\\right) + C$",
@@ -389,12 +389,12 @@
           "hint": "$\\frac{1}{x}$ integrates to $\\ln|x|$. Here the inside is $4x + 3$, so $a = 4$.",
           "options": [
             {
-              "text": "$\\frac{1}{4}\\ln|4x + 3| + C$",
-              "correct": true
-            },
-            {
               "text": "$\\ln|4x + 3| + C$",
               "correct": false
+            },
+            {
+              "text": "$\\frac{1}{4}\\ln|4x + 3| + C$",
+              "correct": true
             },
             {
               "text": "$4\\ln|4x + 3| + C$",
@@ -405,7 +405,7 @@
               "correct": false
             }
           ],
-          "explain": "Integrate as if $4x + 3$ were $x$, then divide by $4$. The last option is the derivative of $\\frac{1}{4x + 3}$."
+          "explain": "Integrate as if $4x + 3$ were $x$, then divide by $4$. $-\\frac{4}{(4x + 3)^{2}} + C$ is the derivative of $\\frac{1}{4x + 3}$."
         },
         {
           "type": "text",
@@ -514,12 +514,12 @@
           "hint": "The inner function is $x^{2}$. Guess $\\cos\\left(x^{2}\\right)$, differentiate it, and compare.",
           "options": [
             {
-              "text": "$-3\\cos\\left(x^{2}\\right) + C$",
-              "correct": true
-            },
-            {
               "text": "$3\\cos\\left(x^{2}\\right) + C$",
               "correct": false
+            },
+            {
+              "text": "$-3\\cos\\left(x^{2}\\right) + C$",
+              "correct": true
             },
             {
               "text": "$-12\\cos\\left(x^{2}\\right) + C$",
@@ -539,12 +539,12 @@
           "hint": "Find the inner function in the exponent and its derivative. Then guess an exponential, differentiate it, and compare.",
           "options": [
             {
-              "text": "$3\\mathrm{e}^{-x^{2}} + C$",
-              "correct": false
-            },
-            {
               "text": "$-3\\mathrm{e}^{-x^{2}} + C$",
               "correct": true
+            },
+            {
+              "text": "$3\\mathrm{e}^{-x^{2}} + C$",
+              "correct": false
             },
             {
               "text": "$-12\\mathrm{e}^{-x^{2}} + C$",
@@ -587,10 +587,6 @@
           "hint": "The derivative of the bottom, $x^{3} + 5$, is $3x^{2}$. How many of those are on top?",
           "options": [
             {
-              "text": "$2\\ln|x^{3} + 5| + C$",
-              "correct": true
-            },
-            {
               "text": "$6\\ln|x^{3} + 5| + C$",
               "correct": false
             },
@@ -601,6 +597,10 @@
             {
               "text": "$\\frac{1}{2}\\ln|x^{3} + 5| + C$",
               "correct": false
+            },
+            {
+              "text": "$2\\ln|x^{3} + 5| + C$",
+              "correct": true
             }
           ],
           "explain": "The top, $6x^{2}$, is twice the derivative of the bottom, so the answer is $2\\ln|x^{3} + 5| + C$."
@@ -684,10 +684,6 @@
           "hint": "Let $u = x^{2} + 9$, so $\\mathrm{d}u = 2x\\,\\mathrm{d}x$ and $x\\,\\mathrm{d}x = \\frac{1}{2}\\,\\mathrm{d}u$.",
           "options": [
             {
-              "text": "$\\sqrt{x^{2} + 9} + C$",
-              "correct": true
-            },
-            {
               "text": "$2\\sqrt{x^{2} + 9} + C$",
               "correct": false
             },
@@ -698,6 +694,10 @@
             {
               "text": "$\\frac{1}{2}\\ln(x^{2} + 9) + C$",
               "correct": false
+            },
+            {
+              "text": "$\\sqrt{x^{2} + 9} + C$",
+              "correct": true
             }
           ],
           "explain": "It becomes $\\frac{1}{2}\\int u^{-\\frac{1}{2}}\\,\\mathrm{d}u = \\sqrt{u} + C = \\sqrt{x^{2} + 9} + C$. The $\\ln$ answer ignores the square root."

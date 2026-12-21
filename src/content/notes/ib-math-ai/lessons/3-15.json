@@ -185,16 +185,16 @@
           "hint": "Which sum counts the edges leaving a vertex: a row or a column?",
           "options": [
             {
-              "text": "C is a dead end: no edge leaves C",
-              "correct": true
-            },
-            {
               "text": "D is a dead end: no edge leaves D",
               "correct": false
             },
             {
               "text": "No edge arrives at C",
               "correct": false
+            },
+            {
+              "text": "C is a dead end: no edge leaves C",
+              "correct": true
             },
             {
               "text": "C has the greatest out-degree",
@@ -295,12 +295,12 @@
           "hint": "Row is the start and column is the finish.",
           "options": [
             {
-              "text": "No: row P, column S is 0",
-              "correct": true
-            },
-            {
               "text": "Yes: row S, column P is 1",
               "correct": false
+            },
+            {
+              "text": "No: row P, column S is 0",
+              "correct": true
             },
             {
               "text": "Yes: row P has non-zero entries",
@@ -409,10 +409,6 @@
           "hint": "Is a walk of length 4 allowed?",
           "options": [
             {
-              "text": "$A + A^{2} + A^{3}$",
-              "correct": true
-            },
-            {
               "text": "$A + A^{2} + A^{3} + A^{4}$",
               "correct": false
             },
@@ -423,6 +419,10 @@
             {
               "text": "$A^{3}$",
               "correct": false
+            },
+            {
+              "text": "$A + A^{2} + A^{3}$",
+              "correct": true
             }
           ],
           "explain": "Fewer than $4$ edges means lengths $1$, $2$ and $3$. $A^{3}$ alone counts only walks of exactly $3$ edges.",
@@ -639,10 +639,6 @@
           "hint": "A column lists every possible move from one vertex.",
           "options": [
             {
-              "text": "Its entries add up to 1",
-              "correct": true
-            },
-            {
               "text": "Its entries add up to the degree",
               "correct": false
             },
@@ -653,6 +649,10 @@
             {
               "text": "It has one non-zero entry",
               "correct": false
+            },
+            {
+              "text": "Its entries add up to 1",
+              "correct": true
             }
           ],
           "explain": "From any vertex the walker must move somewhere, so the column adds to $1$. Rows usually differ, as in the museum matrix.",

@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "edition": "ib-ess-2026",
+  "item": "2.1.3",
+  "slug": "estimating-populations-sampling-quadrats-and-the-lincoln-index",
+  "title": "Estimating populations: sampling, quadrats and the Lincoln index",
+  "level": "SL",
+  "topic": 2,
+  "summary": "You can almost never count every organism, so you sample and scale up. Plants and other organisms that stay put are sampled with [[quadrat|quadrats]], placed at random or along a [[transect|transect]]; animals that move are caught, marked, released and caught again, and the [[lincoln-index|Lincoln index]] turns the counts into a [[population|population]] estimate.",
+  "goals": [
+    {
+      "text": "Choose random, systematic or transect sampling for a site, and justify the choice.",
+      "bullets": [
+        "2.1.15"
+      ]
+    },
+    {
+      "text": "Turn quadrat counts into a population density, and work out [[percentage-cover|percentage cover]] and [[percentage-frequency|percentage frequency]] for organisms that don't move.",
+      "bullets": [
+        "2.1.16"
+      ]
+    },
+    {
+      "text": "Plan a transect survey and describe how species change along it from a kite diagram.",
+      "bullets": [
+        "2.1.15",
+        "2.1.16"
+      ]
+    },
+    {
+      "text": "Estimate the size of a mobile population with the Lincoln index, and work back from an estimate to the numbers caught.",
+      "bullets": [
+        "2.1.17"
+      ]
+    },
+    {
+      "text": "Explain whether a broken assumption makes a Lincoln estimate too high or too low, and weigh up the harm marking can do.",
+      "bullets": [
+        "2.1.17"
+      ]
+    }
+  ],
+  "prerequisites": [
+    "2.1.1"
+  ],
+  "papers": [
+    "P1",
+    "P2"
+  ],
+  "synonyms": [
+    "Lincoln index formula",
+    "capture mark recapture",
+    "quadrat sampling percentage cover",
+    "percentage frequency",
+    "random vs systematic sampling",
+    "belt transect kite diagram"
+  ],
+  "before": [
+    {
+      "type": "check",
+      "id": "before-which-population",
+      "prompt": "Which of these is one population?",
+      "hint": "A population is one species, in one area, at one time.",
+      "options": [
+        {
+          "text": "all the frogs and toads in one pond this spring",
+          "correct": false
+        },
+        {
+          "text": "all the common frogs in one pond this spring",
+          "correct": true
+        },
+        {
+          "text": "all the common frogs that have used the pond since 1990",
+          "correct": false
+        }
+      ],
+      "explain": "Frogs and toads are two species, so together they are part of a community. Frogs spread over decades are not all alive at the same time. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "all the common frogs in one pond this spring"
+      }
+    },
+    {
+      "type": "check",
+      "id": "before-stream-abiotic",
+      "prompt": "Freshwater shrimps shelter among the stones of a stream. Which of these is an [[abiotic-factor|abiotic factor]] that could affect where they are found?",
+      "hint": "Abiotic means non-living and physical or chemical.",
+      "options": [
+        {
+          "text": "the speed of the water current",
+          "correct": true
+        },
+        {
+          "text": "the number of trout feeding on them",
+          "correct": false
+        },
+        {
+          "text": "the algae growing on the stones",
+          "correct": false
+        }
+      ],
+      "explain": "Current speed is a physical, non-living factor. Trout and algae are living, so they are biotic factors. Revise it in {{lesson:2.1.1}}.",
+      "verify": {
+        "kind": "choice",
+        "truth": "the speed of the water current"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "designs",
+      "heading": "Random, systematic and transect sampling",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An ecologist wants to know how much of each plant grows on a salt marsh, from the bare mud at the sea's edge to the grassy land behind it. Counting every plant is impossible, so she samples small areas and scales up. Where she puts the samples decides whether the answer is fair."
+        },
+        {
+          "type": "definition",
+          "term": "random sampling",
+          "statement": "Sampling in which every point in the study area has an equal chance of being chosen, for example quadrats placed at coordinates from a random number generator.",
+          "plain": "You don't choose the spots, so you can't bias them."
+        },
+        {
+          "type": "definition",
+          "term": "systematic sampling",
+          "statement": "Sampling at regular, fixed intervals across an area or along a line, for example a quadrat every 10 m.",
+          "plain": "Samples evenly spaced, so you see how things change from place to place."
+        },
+        {
+          "type": "definition",
+          "term": "transect",
+          "statement": "A line laid across a study area, usually along an environmental gradient. Organisms are recorded where they touch the line (a line transect) or in quadrats placed along it (a belt transect).",
+          "plain": "A tape measure across the site, with samples taken along it."
+        },
+        {
+          "type": "text",
+          "text": "Choose random sampling when conditions are much the same across the site, such as a mown field. Random points avoid observer bias, such as picking the patches that look most interesting. But a few random points can miss a species that grows only in one small patch or strip."
+        },
+        {
+          "type": "text",
+          "text": "Choose systematic sampling along a transect when conditions change across the site, such as flooding, light or trampling. Regularly spaced samples show how species change with distance. The risk is a feature that repeats at the same spacing as your samples, such as ridges in old farmland: every sample may land on a ridge."
+        },
+        {
+          "type": "example",
+          "id": "ex-salt-marsh-transect",
+          "question": "Explain how a belt transect could be used to investigate how the plant species of a salt marsh change from the mudflat edge inland. [7]",
+          "steps": [
+            "Each point describes one step of the method and gives the reason for it. Seven developed points earn the seven marks."
+          ],
+          "answer": "Lay a tape measure from the mudflat edge straight inland, at right angles to the shore, so the transect crosses the gradient in tidal flooding and salinity. Place a quadrat at regular intervals along it, such as every 10 m: this systematic sampling covers every zone, whereas random quadrats could miss a narrow zone and would not show change with distance. In each quadrat, estimate the percentage cover of every species, because grasses and spreading plants cannot be counted as separate individuals. Identify each plant with a [[dichotomous-key|dichotomous key]] or field guide. At each point, measure abiotic factors such as soil salinity with a conductivity probe and the height above the mudflat. Repeat along at least two more parallel transects, starting at random points along the shore, and average the cover at each distance so that one unusual line does not distort the results. Plot the results as a kite diagram and compare where each species grows with the salinity and height data to explain the zonation.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "transect at right angles across the gradient; quadrats at regular intervals (systematic); percentage cover; identify with a key; measure salinity and height; parallel transects averaged; kite diagram compared with abiotic data",
+            "requires": [
+              "at right angles",
+              "regular intervals",
+              "percentage cover",
+              "dichotomous key",
+              "salinity",
+              "parallel transects",
+              "kite diagram"
+            ],
+            "forbids": [
+              "Lincoln index"
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "id": "2-1-3-salt-marsh-kite",
+          "alt": "Kite diagram of percentage cover along a 50 m transect across an invented salt marsh, sampled every 10 m from the mudflat edge at 0 m to the upper marsh at 50 m. Glasswort is widest at the mudflat edge, 35% at 0 m, falls to 5% at 20 m and is absent from 30 m. Sea aster runs from 0 to 30 m and peaks at 25% at 20 m. Sea purslane runs from 10 to 40 m and peaks at 45% at 30 m. Red fescue is absent until 30 m, where it covers 20%, then rises to 85% at 50 m. Brackets mark the lower, middle and upper marsh. A scale bar shows the width of 50% cover.",
+          "caption": "Invented results of the transect: the width of each kite is proportional to that species' percentage cover."
+        },
+        {
+          "type": "text",
+          "text": "Read a kite diagram species by species. Glasswort, which tolerates salt and long flooding, is widest at the mudflat edge. Red fescue grows mainly on the upper marsh, flooded least often. Where the kites overlap, the zones grade into each other rather than having sharp edges."
+        },
+        {
+          "type": "check",
+          "id": "check-kite-interval",
+          "prompt": "Using the figure, the team now wants to find more precisely where red fescue first appears. Which change to the method helps most?",
+          "hint": "Find the two sampling points that bracket where fescue first appears, then ask what would give more information there.",
+          "options": [
+            {
+              "text": "place 20 extra quadrats at random over the marsh",
+              "correct": false
+            },
+            {
+              "text": "add quadrats at 2 m spacing from 20 m to 30 m",
+              "correct": true
+            },
+            {
+              "text": "use larger quadrats at the same six points",
+              "correct": false
+            },
+            {
+              "text": "repeat the transect at the same points next month",
+              "correct": false
+            }
+          ],
+          "explain": "Fescue covers 0% at 20 m and 20% at 30 m, so it starts somewhere in that 10 m gap: closer quadrats there find the edge. Random quadrats lose the link to distance, larger quadrats at the same points still leave the gap, and repeating checks reliability but not position.",
+          "verify": {
+            "kind": "choice",
+            "truth": "add quadrats at 2 m spacing from 20 m to 30 m"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadrats",
+      "heading": "Quadrats: density, percentage cover and frequency",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "A groundskeeper wants to know how many plantain rosettes are spreading across a mown sports field. Plants stay put, so you can count them where they grow."
+        },
+        {
+          "type": "definition",
+          "term": "quadrat",
+          "statement": "A frame of known area, usually square, placed on the ground to sample organisms that do not move, or move very little. It may be divided into a grid of smaller squares.",
+          "plain": "A square frame that marks out exactly what you count."
+        },
+        {
+          "type": "text",
+          "text": "1. Lay two tape measures along the edges of the site as axes, and use a random number generator to pick coordinates for each quadrat."
+        },
+        {
+          "type": "text",
+          "text": "2. Choose a quadrat size that suits the organism: about $0.25\\text{ m}^2$ for small herbs, much larger for shrubs. Count the individuals of the species inside each quadrat."
+        },
+        {
+          "type": "text",
+          "text": "3. Keep adding quadrats until the running mean stops changing much. The mean per quadrat, divided by the quadrat's area, gives the population density. Density times the site's area estimates the population size."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{population density} = \\dfrac{\\text{total number counted}}{\\text{total area of the quadrats}}, \\qquad \\text{population} \\approx \\text{density} \\times \\text{area of site}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-plantain-field",
+          "question": "Ten quadrats, each $0.25\\text{ m}^2$, are placed at random on an invented $6000\\text{ m}^2$ sports field. The numbers of ribwort plantain rosettes in them are: $\\begin{array}{cccccccccc} 3 & 0 & 5 & 2 & 1 & 4 & 0 & 2 & 6 & 1 \\end{array}$ Estimate the number of rosettes on the whole field. [3]",
+          "steps": [
+            "Total counted: $3 + 0 + 5 + 2 + 1 + 4 + 0 + 2 + 6 + 1 = 24$. Keep the zeros: they are real results.",
+            "Mean per quadrat: $24 \\div 10 = 2.4$ rosettes per $0.25\\text{ m}^2$.",
+            "Density: $2.4 \\div 0.25 = 9.6$ rosettes per $\\text{m}^2$. Forgetting this step would give $2.4 \\times 6000 = 14\\,400$, four times too few.",
+            "Population: $9.6 \\times 6000 = 57\\,600$ rosettes. It is an estimate: ten quadrats cover only $2.5\\text{ m}^2$ of the field."
+          ],
+          "answer": "$\\text{rosettes} = 57600$",
+          "video": null,
+          "verify": {
+            "kind": "exact",
+            "truth": "24/10/0.25*6000"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Many plants can't be counted. A grass sward or a mat of moss has no clear individuals. For these you measure abundance instead."
+        },
+        {
+          "type": "definition",
+          "term": "percentage cover",
+          "statement": "An estimate of the percentage of a quadrat's area covered by one species, seen from above.",
+          "plain": "How much of the frame the plant hides."
+        },
+        {
+          "type": "definition",
+          "term": "percentage frequency",
+          "statement": "The number of occurrences of a species divided by the number of possible occurrences, times 100: for example, the number of grid squares in which it occurs out of all the squares sampled.",
+          "plain": "How widespread the plant is."
+        },
+        {
+          "type": "text",
+          "text": "To estimate cover with a 100-square grid, count the squares at least half covered by the species: each is $1\\%$. Layered plants overlap, so the covers of all species in a quadrat can add up to more than $100\\%$."
+        },
+        {
+          "type": "text",
+          "text": "Percentage cover and percentage frequency estimate abundance, not population size. One large plant and fifty small ones can give the same cover."
+        },
+        {
+          "type": "check",
+          "id": "check-trefoil-frequency",
+          "prompt": "On an invented dune grassland, five $1\\text{ m}^2$ quadrats, each divided into 100 squares, are placed at random. Bird's-foot trefoil occurs in this many squares in each: $\\begin{array}{ccccc} 14 & 9 & 21 & 0 & 17 \\end{array}$ Calculate its percentage frequency across all the squares sampled, to 1 decimal place.",
+          "hint": "Use the definition: occurrences out of possible occurrences, times 100.",
+          "answer": {
+            "value": 12.2,
+            "tolerance": 0
+          },
+          "explain": "It occurs in $14 + 9 + 21 + 0 + 17 = 61$ of $5 \\times 100 = 500$ squares: $\\frac{61}{500} \\times 100 = 12.2\\%$. Dividing by 100 squares gives $61\\%$, as if all the hits were in one quadrat.",
+          "verify": {
+            "kind": "numeric",
+            "truth": "(14+9+21+0+17)/500*100",
+            "dp": 1
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-lawn-cover-frequency",
+          "prompt": "A survey of an invented lawn with 50 random quadrats gives: $\\begin{array}{lcc} \\text{Species} & \\text{Quadrats it occurs in (\\%)} & \\text{Mean cover where it occurs (\\%)} \\\\ \\hline \\text{moss} & 92 & 8 \\\\ \\text{white clover} & 24 & 45 \\end{array}$ Which conclusion do these data support?",
+          "hint": "Ask what each measure tells you: how widespread, how much ground, or how many plants.",
+          "options": [
+            {
+              "text": "moss covers more of the lawn than clover",
+              "correct": false
+            },
+            {
+              "text": "there are more moss plants than clover plants",
+              "correct": false
+            },
+            {
+              "text": "clover is spread thinly over the whole lawn",
+              "correct": false
+            },
+            {
+              "text": "clover grows in a few dense patches",
+              "correct": true
+            }
+          ],
+          "explain": "Clover occurs in only $24\\%$ of quadrats, but where it grows it covers $45\\%$ on average, so it grows in a few dense patches. Over the whole lawn moss covers about $0.92 \\times 8 \\approx 7\\%$, less than clover's $0.24 \\times 45 \\approx 11\\%$. Neither measure counts plants, so the data say nothing about which has more individuals.",
+          "verify": {
+            "kind": "choice",
+            "truth": "clover grows in a few dense patches"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lincoln",
+      "heading": "Mobile animals: capture–mark–release–recapture",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Butterflies in a meadow don't sit still in a quadrat: count them twice and you count different insects. For animals that move, you estimate the population from how many marked animals turn up again."
+        },
+        {
+          "type": "definition",
+          "term": "capture–mark–release–recapture",
+          "statement": "A method for estimating the size of a population of mobile animals: catch a sample, mark each one harmlessly, release them, catch a second sample after they have mixed back in, and count the marked individuals in it.",
+          "plain": "Mark some, let them mix, and see what share of a new catch is marked."
+        },
+        {
+          "type": "text",
+          "text": "The idea: once marked animals have mixed in, the share of the second catch that is marked should match the share of the whole population that is marked. If 1 in 5 of the second catch carries a mark, the population is about 5 times the number you marked."
+        },
+        {
+          "type": "definition",
+          "term": "Lincoln index",
+          "statement": "Population size estimate $= \\dfrac{M \\times N}{R}$, where $M$ is the number caught and marked in the first sample, $N$ is the total number caught in the second sample and $R$ is the number of marked individuals in the second sample.",
+          "plain": "Number marked times second catch, divided by marked ones found again."
+        },
+        {
+          "type": "formula",
+          "tex": "\\text{population size estimate} = \\dfrac{M \\times N}{R}",
+          "tag": "learn"
+        },
+        {
+          "type": "example",
+          "id": "ex-lincoln-butterflies",
+          "question": "In an invented meadow ringed by woodland, 72 meadow brown butterflies are netted, marked with a small dot of non-toxic ink under one hindwing and released. Two days later, 85 are netted, of which 14 are marked. Estimate the population, to the nearest whole number. [2]",
+          "steps": [
+            "Name the values: $M = 72$ marked first, $N = 85$ caught second, $R = 14$ marked in the second catch.",
+            "Substitute: $\\dfrac{72 \\times 85}{14} = \\dfrac{6120}{14} = 437.14\\ldots$",
+            "Round to whole butterflies: about 437.",
+            "Sense check: $14 \\div 85 \\approx 16.5\\%$ of the second catch is marked, and $72 \\div 437 \\approx 16.5\\%$ of the estimated population is marked."
+          ],
+          "answer": "$\\text{population} \\approx 437$",
+          "video": null,
+          "verify": {
+            "kind": "rounded",
+            "truth": "(72*85)/14",
+            "dp": 0
+          }
+        },
+        {
+          "type": "text",
+          "text": "The estimate is only fair if the method's assumptions hold. Between the two samples the population is closed: no births, deaths, immigration or emigration. Marks are not lost, and they don't change survival, behaviour or the chance of being caught. Marked animals mix evenly with the rest, so the second sample needs enough time for mixing, but not so long that the population changes."
+        },
+        {
+          "type": "example",
+          "id": "ex-shore-crab-method",
+          "question": "Outline how capture–mark–release–recapture could be used to estimate the population of shore crabs (Carcinus maenas) on an invented rocky shore. [4]",
+          "steps": [
+            "One marking point per sentence: how you catch, how you mark, when and how you sample again, and how you calculate."
+          ],
+          "answer": "At low tide, set baited traps in rock pools at randomly chosen points across the shore and count every crab caught: this is M. Mark each one with a small dot of waterproof, non-toxic paint on the back of its shell, in a dull colour that does not make it easier for gulls to spot, and release it where it was caught. After two days, long enough for marked crabs to mix back in but short enough that few have moulted their marked shells, died or moved away, set the same traps with the same bait at the same points. Count all the crabs in this second catch (N) and how many of them are marked (R), so both marked and unmarked crabs are recorded, then estimate the population as M × N ÷ R.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "random baited traps, count M; mark with waterproof non-toxic paint that does not raise predation, release; wait for mixing but not long enough to moult or change population; same traps again, count N and R; M × N ÷ R",
+            "requires": [
+              "randomly chosen",
+              "non-toxic",
+              "mix",
+              "marked and unmarked",
+              [
+                "M × N ÷ R",
+                "M × N / R"
+              ]
+            ],
+            "forbids": [
+              "quadrat"
+            ]
+          }
+        },
+        {
+          "type": "example",
+          "id": "ex-woodlice-rain",
+          "question": "In an invented walled garden, a student marks woodlice with dots of water-based paint and releases them. Heavy rain falls before the second sample. Explain how this is likely to affect the Lincoln index estimate. [3]",
+          "steps": [
+            "Follow the change through the formula: which of $M$, $N$ or $R$ is wrong, and in which direction?"
+          ],
+          "answer": "Rain washes the paint off some marked woodlice, so they are recorded as unmarked when caught again. The number of marked individuals recaptured, R, is therefore too small. Because R is the divisor in M × N ÷ R, the population is overestimated. A waterproof, non-toxic mark that lasts the whole study avoids this.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "marks lost, so marked animals recorded as unmarked; R too small; R is the divisor, so the estimate is too high",
+            "requires": [
+              "recorded as unmarked",
+              "too small",
+              "divisor",
+              "overestimated"
+            ],
+            "forbids": [
+              "underestimated"
+            ]
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-crayfish-reverse",
+          "prompt": "Signal crayfish in an invented stretch of stream are trapped, marked and released. A second trapping catches 45 crayfish, of which 12 are marked. The Lincoln index estimate is 180. How many crayfish were marked in the first sample?",
+          "hint": "Write the Lincoln index with the unknown in place, then rearrange.",
+          "options": [
+            {
+              "text": "$M = 675$",
+              "correct": false
+            },
+            {
+              "text": "$M = 3$",
+              "correct": false
+            },
+            {
+              "text": "$M = 135$",
+              "correct": false
+            },
+            {
+              "text": "$M = 48$",
+              "correct": true
+            }
+          ],
+          "explain": "$180 = \\frac{M \\times 45}{12}$, so $M = \\frac{180 \\times 12}{45} = 48$. Putting $N$ on top and $R$ underneath gives $\\frac{180 \\times 45}{12} = 675$, more marked crayfish than the whole population.",
+          "verify": {
+            "kind": "exact",
+            "truth": "180*12/45"
+          }
+        },
+        {
+          "type": "check",
+          "id": "check-voles-trap-happy",
+          "prompt": "Field voles in an invented fenced meadow are caught in baited live traps. Voles caught once learn that the traps hold food and enter them more readily afterwards. How does this affect the Lincoln index estimate?",
+          "hint": "Decide which count this behaviour changes, then where that count sits in the formula.",
+          "options": [
+            {
+              "text": "an overestimate, because R is too large",
+              "correct": false
+            },
+            {
+              "text": "an overestimate, because R is too small",
+              "correct": false
+            },
+            {
+              "text": "an underestimate, because R is too large",
+              "correct": true
+            },
+            {
+              "text": "no change, because each vole is still counted once",
+              "correct": false
+            }
+          ],
+          "explain": "Marked voles are more likely to be caught again, so too many marked ones appear in the second sample and $R$ is too large. Dividing by a larger $R$ gives a smaller estimate. Voles that became trap-shy would do the opposite.",
+          "verify": {
+            "kind": "choice",
+            "truth": "an underestimate, because R is too large"
+          }
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "heading": "Evaluate and decide: is marking animals worth it?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "For trapping and marking. It is cheap and works for any animal that can be caught. Handling also gives each animal's sex, age and condition, which a count alone cannot."
+        },
+        {
+          "type": "text",
+          "text": "Against. Handling stresses animals, traps left too long can kill small mammals, and a bright mark can catch a predator's eye. Any harm also breaks an assumption, so the estimate itself becomes biased."
+        },
+        {
+          "type": "text",
+          "text": "Non-invasive marks avoid handling: natural markings such as stripes, spots or fin notches in photographs, or DNA from hair or droppings. They cost more and work best for large, distinctive animals."
+        },
+        {
+          "type": "text",
+          "text": "It depends on the animal's size and natural markings, the budget, how accurate the number must be and how long the study runs."
+        },
+        {
+          "type": "text",
+          "text": "Values shape the choice. An ecocentric view puts each animal's welfare first and favours the least disturbance. An anthropocentric view wants accurate numbers to manage harvests and protect livelihoods, and accepts some handling. A technocentric view expects cameras, DNA and automated photo matching to make handling unnecessary."
+        },
+        {
+          "type": "example",
+          "id": "ex-model-marking-harm",
+          "question": "To what extent can the size of animal populations be estimated by capture–recapture without harming the animals? [9]",
+          "steps": [
+            "Plan. Definitions: capture–mark–release–recapture, non-invasive sampling. Claim: DNA from hair can act as the mark (grizzly bears, Montana, 2004). Counterclaim: many species must be handled and marked, and marks can harm them (flipper-banded king penguins, 2011). Judgement: possible for many large mammals, not most species, because it depends on size, natural marks and budget.",
+            "Claim (with example). The mark need not be put on the animal. In 2004, researchers in Montana's Northern Continental Divide Ecosystem collected grizzly bear hair from barbed-wire hair traps and from trees the bears rub against. DNA identified each bear, so a hair sample counted as a capture and a repeat match as a recapture. The estimate, 765 bears, was more than double the earlier figure based on sightings.",
+            "Counterclaim (with example). Small or plain animals, such as insects and voles, have no natural marks to photograph, so they must be caught and marked, and marks can harm them. A ten-year study of king penguins, published in 2011, found that birds with flipper bands had a survival rate 16 percentage points lower than unbanded birds and raised 41% fewer chicks. If marked animals die sooner, R falls and the estimate is too high."
+          ],
+          "answer": "Conclusion (judgement). Capture–recapture can avoid harm for many large or distinctively marked animals, because DNA and photographs can act as marks, but not for most small or plain species. So it is possible only to a limited extent. It depends on the species' size and natural markings, the budget for DNA work, and whether any physical mark is first tested for harm.",
+          "video": null,
+          "verify": {
+            "kind": "explanation",
+            "truth": "possible to a limited extent: large or patterned animals via DNA and photos, not most small species; depends on size, natural markings, budget and testing marks",
+            "requires": [
+              "to a limited extent",
+              "depends on",
+              "natural markings",
+              "budget"
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "text": "Markbands: knowledge and understanding, precise terminology, dated examples with figures, a balanced claim and counterclaim, and a supported conclusion."
+        },
+        {
+          "type": "check",
+          "id": "check-marigold-counterclaim",
+          "prompt": "A council plans to monitor marsh marigolds in an invented meadow by placing 20 quadrats at random coordinates each spring. Which statement is a counterclaim to this plan?",
+          "hint": "Sort each statement by whether it supports the plan or gives a reason it could fail.",
+          "options": [
+            {
+              "text": "random coordinates stop surveyors picking the best-looking patches",
+              "correct": false
+            },
+            {
+              "text": "twenty quadrats can be finished by two volunteers in one morning",
+              "correct": false
+            },
+            {
+              "text": "averages from random quadrats can be compared fairly between years",
+              "correct": false
+            },
+            {
+              "text": "the marigolds are confined to a narrow damp strip beside the stream",
+              "correct": true
+            }
+          ],
+          "explain": "A narrow strip is a small target: most random quadrats would land on bare meadow and the estimate would swing from year to year. A belt transect across the strip, or more quadrats inside it, would suit better. The other three are reasons for the plan: no bias, low cost and fair comparison.",
+          "verify": {
+            "kind": "choice",
+            "truth": "the marigolds are confined to a narrow damp strip beside the stream"
+          }
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "heading": "Key takeaways",
+      "blocks": [
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lincoln index: population size estimate $= \\dfrac{M \\times N}{R}$, where $M$ = number caught and marked in the first sample, $N$ = total caught in the second sample, $R$ = marked individuals in the second sample. Use it for mobile animals only."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Quadrats: population density = total number counted ÷ total area of the quadrats; population ≈ density × area of the site. Percentage frequency = occurrences ÷ possible occurrences × 100."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Random sampling suits a site where conditions are much the same throughout; systematic sampling along a transect suits a site where conditions change across it, such as a shore or a woodland edge."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Lincoln index assumptions: no births, deaths or migration between samples; marks are not lost and don't affect survival or the chance of capture; marked animals mix evenly. A too-small R gives an overestimate."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Percentage cover and percentage frequency estimate abundance, not population size: they don't count individuals."
+        },
+        {
+          "type": "fact",
+          "tag": "learn",
+          "cheatSheet": true,
+          "text": "Diagram: kite diagram. Distance along the transect on the horizontal axis, one kite per species with its width proportional to cover or abundance, each species named and a scale bar."
+        }
+      ]
+    }
+  ],
+  "mistakes": [
+    "Using the Lincoln index for plants, barnacles or corals. Marked individuals that never move can't mix, so count organisms that stay put in quadrats instead.",
+    "Swapping $N$ and $R$. The marked recaptures, $R$, always go on the bottom: the fewer marked animals you find again, the bigger the population must be.",
+    "Leaving out the quadrat's area. A mean of 3 per $0.5\\text{ m}^2$ quadrat is 6 per $\\text{m}^2$; scale to one square metre before multiplying by the site's area.",
+    "Recapturing too soon or too late. Within an hour, marked animals are still near the release point; after several weeks, births, deaths and migration have changed the population."
+  ],
+  "examTips": [
+    "\"Describe\" a method: give every step its own sentence, with what you do and why. The May 2025 Paper 2 mark scheme credited counting both marked and unmarked animals in the second sample, and entering the counts into the Lincoln index, as separate points.",
+    "When a question asks for population size, name a method that gives a number. The November 2021 Paper 2 mark scheme refused a total census and signs that give only relative abundance, such as droppings.",
+    "\"Calculate\" with the Lincoln index: write $M$, $N$ and $R$ with their values, substitute, and round to whole individuals."
+  ],
+  "readingMinutes": 28
+}
