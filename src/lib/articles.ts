@@ -22,6 +22,7 @@ import { MOCK_EXAM_GUIDES } from "@/lib/article-clusters/mock-exams-2026-12";
 import { PRICE_PAGES } from "@/lib/article-clusters/price-pages-2026-12";
 import { VS_PAGES_2026_12 } from "@/lib/article-clusters/vs-pages-2026-12";
 import { IB_COURSEWORK_GUIDES } from "@/lib/article-clusters/ib-coursework-2026-12";
+import { RIVAL_WATCH_2026_12_26 } from "@/lib/article-clusters/rival-watch-2026-12-26";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
 
 export type ArticleSection = {
@@ -85,6 +86,19 @@ export const ARTICLE_INDEX_DETAILS: Readonly<Record<string, ArticleIndexDetail>>
   "pastpaperprep-vs-revisiondojo": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
     { href: "/banks/ib-hl", label: "IB Maths AA HL" },
     { href: "/banks/ib-biology-hl", label: "IB Biology HL" },
+  ] },
+  "ib-new-syllabus-2027": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-psychology-hl", label: "IB Psychology HL" },
+    { href: "/banks/ib-computer-science-hl", label: "IB Computer Science HL" },
+    { href: "/banks/ib-history-hl", label: "IB History HL" },
+  ] },
+  "ib-maths-new-syllabus-2029": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
+    { href: "/banks/ib-hl", label: "IB Maths AA HL" },
+    { href: "/banks/ib-ai-hl", label: "IB Maths AI HL" },
+  ] },
+  "pastpaperprep-vs-sortmyprep": { difficulty: "Foundational", exam: "Cambridge IGCSE", practiceLinks: [
+    { href: "/banks/igcse", label: "IGCSE Maths 0580: all topics" },
+    { href: "/banks/igcse-chemistry-0620", label: "IGCSE Chemistry 0620: all topics" },
   ] },
   "pastpaperprep-vs-clastify": { difficulty: "Foundational", exam: "IB Diploma", practiceLinks: [
     { href: "/banks/ib-biology-hl", label: "IB Biology HL" },
@@ -1533,6 +1547,7 @@ export const ALL_ARTICLES: readonly Article[] = [
   ...PRICE_PAGES,
   ...VS_PAGES_2026_12,
   ...IB_COURSEWORK_GUIDES,
+  ...RIVAL_WATCH_2026_12_26,
   // CBSE guides follow the CBSE release gate (read at build): drafts, so off every public surface, until a CBSE bank is live.
   ...[...CBSE_GUIDES, ...CBSE_EXAM_SEASON_GUIDES, ...CBSE_REPEAT_GUIDES].map((article) => (cbseGuideLive(article) ? article : { ...article, draft: true })),
 ] as const;

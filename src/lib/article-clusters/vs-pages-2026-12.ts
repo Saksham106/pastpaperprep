@@ -11,6 +11,8 @@ import { getCatalogBanksForDisplay } from "@/lib/catalog";
  */
 
 const CHECKED = "checked 4 December 2026";
+/** RevisionDojo prices were re-read on 26 December 2026, after it cut list prices and added pay-once exam passes. */
+const RD_CHECKED = "checked 26 December 2026";
 
 const ib = getCatalogBanksForDisplay().filter((bank) => bank.qualification === "IB Diploma");
 const count = (slugs: readonly string[]) => ib.filter((bank) => slugs.includes(bank.slug)).reduce((sum, bank) => sum + bank.questionCount, 0);
@@ -20,10 +22,10 @@ const IB_SUBJECTS = [...new Set(ib.map((bank) => bank.subject.replace("Mathemati
 const BIOLOGY = fmt(count(["ib-biology-hl", "ib-biology-sl"]));
 const MATHS_AA = fmt(count(["ib-hl", "ib-sl"]));
 
-const OUR_PRICES = "Whole IB past papers with markschemes are free with no sign-up. The topic banks cost $6 a month ($48 a year) for one subject, from $10 a month for two to five subjects, $25 a month for every bank, or $299 once for Lifetime All Access.";
+const OUR_PRICES = "Whole IB past papers with markschemes are free with no sign-up. The topic banks cost $6 a month ($48 a year) for one subject, from $10 a month for two to five subjects, $25 a month for every bank, or one exam pass paid once until your exams (for May/June 2027, bought in late December 2026: $35 for one subject or $154 for every bank).";
 
 const RD = {
-  pricing: { href: "https://www.revisiondojo.com/pricing", label: "RevisionDojo: pricing, read 4 December 2026" },
+  pricing: { href: "https://www.revisiondojo.com/pricing", label: "RevisionDojo: pricing and IB exam passes, read 26 December 2026" },
   free: { href: "https://revisiondojo.com/help-center/whats-free", label: "RevisionDojo help centre: what's free (updated 2 October 2026)" },
   features: { href: "https://www.revisiondojo.com/features", label: "RevisionDojo: features" },
   schools: { href: "https://www.revisiondojo.com/schools", label: "RevisionDojo: schools (35,000+ questions claim)" },
@@ -67,25 +69,25 @@ const VS_REVISIONDOJO: Article = {
   slug: "pastpaperprep-vs-revisiondojo",
   title: "PastPaperPrep vs RevisionDojo: Real IB Past Papers or an All-in-One AI Platform?",
   seoTitle: "PastPaperPrep vs RevisionDojo for IB (2026)",
-  description: "PastPaperPrep vs RevisionDojo for IB: real past-paper questions vs an AI study platform. Prices, free plans, coursework tools and apps, checked 4 December 2026.",
+  description: "PastPaperPrep vs RevisionDojo for IB: real past-paper questions vs an AI study platform. Prices, exam passes, free plans and coursework tools, checked 26 December 2026.",
   eyebrow: "PastPaperPrep vs RevisionDojo",
-  answer: "RevisionDojo is an all-in-one IB and MYP platform: an AI tutor, notes, lessons, a large exam-style question bank and coursework feedback, with paid plans listed at $198 to $398 a month. PastPaperPrep is a bank of real IB past-paper questions sorted by topic, with the official markscheme under each one, from $6 a month and with whole papers free. Choose RevisionDojo if you want AI coursework feedback and a tutor in one place; choose PastPaperPrep if what you need is real exam practice at a low price.",
+  answer: "RevisionDojo is an all-in-one IB and MYP platform: an AI tutor, notes, lessons, a large exam-style question bank and coursework feedback, with paid plans listed at $99 to $199 a month, or $249 to $419 once for access to May 2027. PastPaperPrep is a bank of real IB past-paper questions sorted by topic, with the official markscheme under each one, from $6 a month and with whole papers free. Choose RevisionDojo if you want AI coursework feedback and a tutor in one place; choose PastPaperPrep if what you need is real exam practice at a low price.",
   answerLink: { href: "/past-papers/ib", label: "Open a free IB past paper" },
   publishedAt: "2026-12-04",
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-26",
   readingMinutes: 7,
   comparison: {
-    caption: `PastPaperPrep vs RevisionDojo, ${CHECKED} (US dollars)`,
+    caption: `PastPaperPrep vs RevisionDojo, ${RD_CHECKED} (US dollars)`,
     headings: ["Feature", "PastPaperPrep", "RevisionDojo"],
     rows: [
       { label: "Programmes", pastPaperPrep: "IB Diploma, Cambridge IGCSE and A Level, CBSE", competitor: "IB Diploma and MYP" },
       { label: "Questions", pastPaperPrep: `${IB_QUESTIONS} real IB past-paper questions with official markschemes`, competitor: "35,000+ exam-style questions it wrote; past papers on Pro and Ultra" },
       { label: "Free", pastPaperPrep: "Whole past papers, no sign-up; older years of each bank", competitor: "Free account: 10 energy a week, 3 notes, 3 lessons; marking costs energy" },
-      { label: "Monthly", pastPaperPrep: "$6 one subject; $25 every bank", competitor: "Lite $198, Pro $278, Ultra $398 (list prices)" },
-      { label: "Pay once", pastPaperPrep: "$299 Lifetime All Access", competitor: "To May 2027: Lite $502, Pro $688, Ultra $918" },
+      { label: "Monthly", pastPaperPrep: "$6 one subject; $25 every bank", competitor: "Lite $99, Pro $139, Ultra $199 (list prices)" },
+      { label: "Pay once to May/June 2027", pastPaperPrep: "Exam pass: $35 one subject; $154 every bank", competitor: "Exam pass: Lite $249, Pro $339, Ultra $419" },
       { label: "AI help", pastPaperPrep: "Pepper: hints, markscheme explanations, photo marking", competitor: "Jojo AI tutor, essay marker, voice tutor on Ultra" },
       { label: "IA / EE / TOK", pastPaperPrep: "Free guides; no coursework feedback", competitor: "AI coursework feedback and 5,100+ exemplars on Pro" },
-      { label: "Phone app", pastPaperPrep: "Works in the browser", competitor: "iOS app, 4.75 stars from 140 US ratings" },
+      { label: "Phone app", pastPaperPrep: "Works in the browser", competitor: "iOS app, 4.76 stars from 143 US ratings" },
     ],
   },
   sections: [
@@ -100,15 +102,16 @@ const VS_REVISIONDOJO: Article = {
       heading: "What RevisionDojo offers",
       paragraphs: [
         "RevisionDojo covers the IB Diploma and the MYP. Its features page lists a question bank of exam-style questions by topic, past papers with video walkthroughs, predicted papers, notes and lessons, flashcards, an AI tutor called Jojo, an essay marker and a coursework grader that gives criterion-level feedback on IA, EE and TOK drafts. Its schools page claims more than 35,000 exam-style IB questions.",
-        "Paid plans are Lite, Pro and Ultra. Past papers and predicted papers are limited or unavailable on Lite and start at Pro. Pro adds unlimited AI chat and grading, full coursework feedback and over 5,100 exemplars. Ultra adds voice tutoring and university-application tools. There is also an iOS app, rated 4.75 from 140 US ratings on 4 December 2026.",
+        "Paid plans are Lite, Pro and Ultra. Past papers and predicted papers are limited or unavailable on Lite and start at Pro. Pro adds unlimited AI chat and grading, full coursework feedback and over 5,100 exemplars. Ultra adds voice tutoring and university-application tools. There is also an iOS app, rated 4.76 from 143 US ratings on 21 December 2026.",
       ],
       links: [RD.features, RD.pricing],
     },
     {
       heading: "RevisionDojo's price and free account",
       paragraphs: [
-        "All RevisionDojo prices are in US dollars. Its list prices on 4 December 2026 were $198 a month for Lite, $278 for Pro and $398 for Ultra, or $502, $688 and $918 once for access through the May 2027 exams. Quarterly and six-monthly billing cost less per month.",
-        "Two caveats. RevisionDojo runs sales (it showed 50% off on 4 December), and its pricing code tests different prices on different visitors, so the figure you see may not match ours. Check the price at checkout.",
+        "All RevisionDojo prices are in US dollars. In December 2026 it roughly halved its list prices and added IB exam passes: you pay once, and access ends after the exam session you pick. On 26 December 2026 the passes listed Lite $249, Pro $339 and Ultra $419 for the May 2027 exams, rising to $499, $649 and $859 for May 2029. Monthly billing listed $99, $139 and $199, and 3-monthly and 6-monthly billing cost less per month.",
+        "Two caveats. RevisionDojo runs sales (10% off on 26 December), and its page says your account, location or a discount code can change the total, so the figure you see may not match ours. Check the price at checkout.",
+        "Our exam pass works the same way, for a lot less. For the May/June 2027 exams, bought in late December 2026, one subject is $35 and every bank is $154, paid once with no renewal.",
         "There is a free account that never expires. Its help centre lists 10 energy a week, 3 notes, 3 lessons and 5 flashcard decks a week, and 3 essay markings a month. The question bank and past papers are free to browse and answer; marking an answer costs energy.",
       ],
       links: [RD.free, { href: "/articles/revisiondojo-price-is-it-worth-it", label: "RevisionDojo price explained" }],
@@ -154,9 +157,10 @@ const VS_REVISIONDOJO: Article = {
   ],
   faqs: [
     { question: "Is RevisionDojo free?", answer: "It has a free account with weekly limits: 10 energy, 3 notes and 3 lessons a week, plus 3 essay markings a month (help centre, October 2026). Full access needs Lite, Pro or Ultra." },
-    { question: "How much does RevisionDojo cost a month?", answer: "Its list prices on 4 December 2026 were $198 for Lite, $278 for Pro and $398 for Ultra a month. Sales and price tests can show you a lower figure." },
+    { question: "How much does RevisionDojo cost a month?", answer: "Its list prices on 26 December 2026 were $99 for Lite, $139 for Pro and $199 for Ultra a month, down from $198 to $398 earlier in December. Sales can show you a lower figure." },
+    { question: "Does RevisionDojo have a one-time payment?", answer: "Yes. Its IB exam passes charge once and end after the session you pick: $249 to $419 for May 2027 (Lite to Ultra), checked 26 December 2026. A PastPaperPrep exam pass for May/June 2027 is $35 for one subject or $154 for every bank." },
     { question: "Does RevisionDojo use real IB past papers?", answer: "Its question bank is exam-style questions it wrote. It also offers real past papers with video walkthroughs from the Pro plan." },
-    { question: "Is PastPaperPrep cheaper than RevisionDojo?", answer: "Yes. One PastPaperPrep subject is $6 a month and every bank is $25 a month, and whole IB past papers are free." },
+    { question: "Is PastPaperPrep cheaper than RevisionDojo?", answer: "Yes. One PastPaperPrep subject is $6 a month and every bank is $25 a month, and whole IB past papers are free. Paying once to May/June 2027 costs $35 for one subject, against $249 for RevisionDojo Lite." },
     { question: "Does PastPaperPrep mark IAs or Extended Essays?", answer: "No. We publish free coursework guides and an IB points calculator, but we don't grade coursework." },
   ],
   relatedBanks: IB_BANK_LINKS,
@@ -263,10 +267,10 @@ const RD_VS_CLASTIFY: Article = {
   seoTitle: "RevisionDojo vs Clastify for IB (2026)",
   description: "RevisionDojo vs Clastify compared for IB students: coursework tools, question banks, AI, free plans and prices, checked 4 December 2026.",
   eyebrow: "RevisionDojo vs Clastify",
-  answer: "Both are IB platforms with AI coursework feedback, exemplars and an exam-style question bank. RevisionDojo is the bigger, pricier all-in-one: an AI tutor, notes and lessons, an iOS app and MYP, listed at $198 to $398 a month. Clastify is cheaper ($12.99 to $22.99 a month, less on annual billing), has more exemplars and sells human examiner reviews. Neither bank is made of real IB past papers, so pair either with real past-paper practice.",
+  answer: "Both are IB platforms with AI coursework feedback, exemplars and an exam-style question bank. RevisionDojo is the bigger, pricier all-in-one: an AI tutor, notes and lessons, an iOS app and MYP, listed at $99 to $199 a month (26 December 2026). Clastify is cheaper ($12.99 to $22.99 a month, less on annual billing), has more exemplars and sells human examiner reviews. Neither bank is made of real IB past papers, so pair either with real past-paper practice.",
   answerLink: { href: "/past-papers/ib", label: "Free real IB past papers" },
   publishedAt: "2026-12-04",
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-26",
   readingMinutes: 6,
   comparison: {
     caption: `RevisionDojo vs Clastify, ${CHECKED} (US dollars)`,
@@ -275,8 +279,8 @@ const RD_VS_CLASTIFY: Article = {
       { label: "Programmes", pastPaperPrep: "IB Diploma and MYP", competitor: "IB Diploma" },
       { label: "Question bank", pastPaperPrep: "35,000+ exam-style questions", competitor: "12,530 examiner-written questions" },
       { label: "Free", pastPaperPrep: "10 energy, 3 notes, 3 lessons a week", competitor: "30 credits a month" },
-      { label: "Monthly billing", pastPaperPrep: "Lite $198, Pro $278, Ultra $398", competitor: "Premium $12.99, Pro $22.99" },
-      { label: "Longer terms", pastPaperPrep: "Quarterly, six-monthly, or once to May 2027 ($502–$918)", competitor: "Six-monthly or yearly ($7.99–$15.99 a month)" },
+      { label: "Monthly billing", pastPaperPrep: "Lite $99, Pro $139, Ultra $199", competitor: "Premium $12.99, Pro $22.99" },
+      { label: "Longer terms", pastPaperPrep: "Quarterly, six-monthly, or an exam pass to May 2027 ($249–$419)", competitor: "Six-monthly or yearly ($7.99–$15.99 a month)" },
       { label: "Exemplars", pastPaperPrep: "5,100+ (Pro)", competitor: "10,000+" },
       { label: "Coursework feedback", pastPaperPrep: "AI feedback; Ultra IA/EE/TOK feedback", competitor: "AI grader (beta); human examiner review $44.99–$59.99" },
       { label: "Phone app", pastPaperPrep: "iOS, 4.75 stars (140 US ratings)", competitor: "No app found" },
@@ -309,7 +313,7 @@ const RD_VS_CLASTIFY: Article = {
     {
       heading: "Price",
       paragraphs: [
-        "This is the biggest gap. RevisionDojo lists $198 to $398 a month, or $502 to $918 once for access to May 2027, though it runs sales and tests prices. Clastify is $12.99 to $22.99 a month, or $7.99 to $13.99 a month billed yearly.",
+        "This is the biggest gap. RevisionDojo lists $99 to $199 a month, or $249 to $419 once for access to May 2027 (26 December 2026, after it halved its prices), and it runs sales. Clastify is $12.99 to $22.99 a month, or $7.99 to $13.99 a month billed yearly.",
         "Both have free tiers: RevisionDojo gives 10 energy a week plus some notes and lessons; Clastify gives 30 credits a month.",
       ],
       links: [{ href: "/articles/revisiondojo-price-is-it-worth-it", label: "RevisionDojo price explained" }],
@@ -324,7 +328,7 @@ const RD_VS_CLASTIFY: Article = {
     },
   ],
   faqs: [
-    { question: "Is RevisionDojo or Clastify cheaper?", answer: "Clastify, by a wide margin: $12.99 to $22.99 a month against RevisionDojo's listed $198 to $398 (4 December 2026)." },
+    { question: "Is RevisionDojo or Clastify cheaper?", answer: "Clastify, by a wide margin: $12.99 to $22.99 a month against RevisionDojo's listed $99 to $199 (26 December 2026)." },
     { question: "Which has better IA and EE help?", answer: "Clastify has more exemplars and sells human examiner reviews. RevisionDojo has AI feedback inside its Pro and Ultra plans." },
     { question: "Do either use real IB past papers?", answer: "Both question banks are newly written exam-style questions. RevisionDojo also offers real past papers from Pro upwards." },
     { question: "Is there a free alternative for IB past papers?", answer: "Yes. Whole IB past papers with markschemes are free on PastPaperPrep with no sign-up." },

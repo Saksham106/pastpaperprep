@@ -22,8 +22,8 @@ describe("article library", () => {
   it("keeps scheduled drafts out of public article collections", () => {
     expect(isPublicArticle({ draft: false })).toBe(true);
     expect(isPublicArticle({ draft: true })).toBe(false);
-    expect(ALL_ARTICLES).toHaveLength(114);
-    expect(ARTICLES).toHaveLength(93);
+    expect(ALL_ARTICLES).toHaveLength(117);
+    expect(ARTICLES).toHaveLength(96);
     expect(getArticle("how-to-mark-maths-past-paper-mistake-log")?.draft).toBe(false);
     expect(getArticle("topic-questions-vs-full-past-papers")?.draft).toBe(false);
     expect(getArticle("best-free-ib-maths-aa-hl-resources")?.draft).toBe(false);
@@ -90,8 +90,8 @@ describe("article library", () => {
       ["best-physics-and-maths-tutor-alternatives", "2026-11-08", "2026-11-08", false],
     ] as const;
 
-    expect(ALL_ARTICLES).toHaveLength(114);
-    expect(ARTICLES).toHaveLength(93);
+    expect(ALL_ARTICLES).toHaveLength(117);
+    expect(ARTICLES).toHaveLength(96);
     // The CBSE guides are drafts here because the CBSE release gate is off in tests (see cbse-guides.test.ts).
     expect(ALL_ARTICLES.filter(({ draft, slug }) => draft && !CBSE_SLUGS.has(slug))).toHaveLength(3);
 
@@ -218,9 +218,12 @@ describe("article library", () => {
   });
 
   it("ships an intentional public cluster with unique search-friendly URLs", () => {
-    expect(ARTICLES).toHaveLength(93);
+    expect(ARTICLES).toHaveLength(96);
     expect(new Set(ALL_ARTICLES.map(({ slug }) => slug)).size).toBe(ALL_ARTICLES.length);
     expect(ARTICLES.map(({ slug }) => slug)).toEqual([
+      "ib-new-syllabus-2027",
+      "ib-maths-new-syllabus-2029",
+      "pastpaperprep-vs-sortmyprep",
       "ib-may-2027-exam-schedule",
       "ib-mock-exams-past-papers",
       "igcse-mock-exams-past-papers",
