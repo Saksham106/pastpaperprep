@@ -1,9 +1,11 @@
 import { isIGCSEReleaseBank, isLocalEconomicsBank, type BankSlug } from "@/lib/banks";
 import { PUBLIC_BANK_INDEX_FILES } from "@/lib/bank-index-manifest";
-import type { QuestionRichDetails, QuestionSet, UnifiedQuestion } from "@/lib/questions";
+import type { QuestionSet, UnifiedQuestion } from "@/lib/questions";
 import { resolveCourseRoute } from "@/lib/course-route";
 import { cbseAlsoIn } from "@/lib/cbse-sets.mjs";
 import { bankAliasIds } from "@/lib/question-id-aliases";
+
+export { mergeQuestionRichDetails, publicMetadataToQuestion } from "@/lib/public-question";
 
 export const PUBLIC_BANK_INDEX_VERSION = 1 as const;
 
@@ -110,65 +112,6 @@ export function createPublicBankIndex(
       const trims = imageTrims?.(question.id, sizes);
       return toPublicQuestionMetadata({ ...question, ...(imageSizes ? { imageSizes: sizes } : {}), ...(trims ? { imageTrims: trims } : {}) });
     }),
-  };
-}
-
-export function publicQuestionSearchText(question: PublicQuestionMetadata): string {
-  return [
-    question.primaryTopic,
-    ...question.secondaryTopics,
-    ...question.skills,
-    ...question.subtopics,
-    ...(question.granularLabels ?? []),
-    ...(question.officialCodeRefs ?? []),
-    ...(question.retrievalFacets ?? []),
-    question.subject,
-    question.option,
-    question.zone,
-    question.component,
-    String(question.year),
-    question.session,
-    String(question.paper),
-    String(question.number),
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLocaleLowerCase();
-}
-
-export function publicMetadataToQuestion(question: PublicQuestionMetadata, bank: BankSlug): UnifiedQuestion {
-  return {
-    ...question,
-    courseEra: "",
-    secondarySubtopics: [],
-    syllabusRoute: resolveCourseRoute(bank, question.paper, question.syllabusRoute, question.primaryTopic),
-    bankSlug: bank,
-    officialCodeRefs: [...(question.officialCodeRefs ?? [])],
-    retrievalFacets: [...(question.retrievalFacets ?? [])],
-    summary: "",
-    accessibleText: "",
-    searchText: publicQuestionSearchText(question),
-    questionImages: [],
-    markschemeImages: [],
-    questionAssetPaths: [],
-    markschemeAssetPaths: [],
-    solution: null,
-    sourceQuestionUrl: null,
-    sourceMarkSchemeUrl: null,
-  };
-}
-
-export function mergeQuestionRichDetails(
-  question: UnifiedQuestion,
-  details: QuestionRichDetails,
-): UnifiedQuestion {
-  return {
-    ...question,
-    summary: details.summary,
-    accessibleText: details.accessibleText,
-    solution: details.solution,
-    sourceQuestionUrl: details.sourceQuestionUrl,
-    sourceMarkSchemeUrl: details.sourceMarkSchemeUrl,
   };
 }
 

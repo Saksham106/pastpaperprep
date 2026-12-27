@@ -21,7 +21,8 @@ export function BankQuestionExplorer({ slug, explorer, routePreset, fullPaperHre
   // Free questions get their image links from this static index. Fetching it while the scripts
   // load, instead of after hydration, takes a round trip off the first question image (LCP).
   // Same URL and credentials mode as the plain fetch() in signed-assets.ts, so the browser reuses it.
-  if (!localPreview && hasFreeTier(slug)) preload(freeAssetIndexPath(slug), { as: "fetch", crossOrigin: "anonymous" });
+  // Low priority: at High the browser fetches it ahead of the page's own scripts (Next's are Low).
+  if (!localPreview && hasFreeTier(slug)) preload(freeAssetIndexPath(slug), { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" });
   return (
     <QuestionExplorer
       questions={initialQuestions}

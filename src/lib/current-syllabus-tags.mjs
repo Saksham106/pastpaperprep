@@ -5,7 +5,7 @@
 // - IB Physics, IB Economics, IB Computer Science: current bank subtopic labels (and their bank topics) added to a row.
 // - IGCSE Economics 0455: the same, for 2019 (2017–2019 syllabus) rows and rows on content the 2027 syllabus moved;
 //   receipts in research/course-notes-0455/tagging (two blind passes + adjudication).
-// Read by src/lib/questions.ts, scripts/generate-bank-index.mjs and src/lib/igcse-0625-official.mjs; checked by
+// Read by src/lib/questions.ts, scripts/generate-bank-index.mjs and src/lib/igcse-0625-projection.mjs; checked by
 // src/lib/current-syllabus-tags.test.ts. Receipts: docs/audits/2026-12-09-notes-practice-tagging/.
 import aaTags from "../data/current-syllabus-tags/ib-math-aa.json" with { type: "json" };
 import physics0625Tags from "../data/current-syllabus-tags/igcse-physics-0625.json" with { type: "json" };

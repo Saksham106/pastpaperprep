@@ -38,7 +38,6 @@ import { bankYearFacts, feedTeaserPool, upgradeHref, yearRangeLabel, UPGRADE_PRI
 import { filterQuestions, routeZones } from "@/lib/question-filter";
 import { EXPLORER_PAGE_SIZE, MAX_SHARED_PAGES, parseExplorerState, serializeExplorerState, preserveClearedRoutePreset, stripRoutePreset, withRoutePreset, type ExplorerFilterKey, type ExplorerSearchParams, type ExplorerState } from "@/lib/explorer-state";
 import { encodeSharedSet, parseSharedSet } from "@/lib/shared-question-set";
-import { currentQuestionIds } from "@/lib/question-id-aliases";
 import { topicProgress, type TopicProgress } from "@/lib/practice-progress";
 import { TopicRing } from "@/components/TopicRing";
 import type { QuestionFilters, QuestionSort, UnifiedQuestion } from "@/lib/questions";
@@ -52,7 +51,8 @@ import { isFreePublicAssetUrl } from "@/lib/free-asset-index";
 import { pulseSuccess, shakeElement } from "@/lib/button-feedback";
 import { documentHasSupabaseAuthCookie, subscribeToSessionChanges } from "@/lib/supabase/auth-cookie";
 import { forgetAsset, readCachedAccess, readCachedAssets, rememberAssets, sessionFingerprint, sessionLifecycleOwner, writeCachedAccess } from "@/lib/member-session-cache";
-import { mergeQuestionRichDetails, publicMetadataToQuestion, type PublicBankIndex } from "@/lib/question-index";
+import { mergeQuestionRichDetails, publicMetadataToQuestion } from "@/lib/public-question";
+import type { PublicBankIndex } from "@/lib/question-index";
 import { defaultRouteSelection, matchesCourseRoute, readRememberedRoute, rememberRoute, routeConfigFor, supportsCourseRoute, type CourseRouteSelection } from "@/lib/course-route";
 import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { emptySubtopics, orderByAvailability, subtopicYearSpan } from "@/lib/subtopic-availability";
@@ -482,6 +482,8 @@ access: ExplorerAccess;
   const [shareStatus, setShareStatus] = useState("");
   const [sharedIds, setSharedIds] = useState<string[] | null>(null);
   const [sharedError, setSharedError] = useState("");
+  /** Looking up shared ids this bank doesn't list among the retired ones (question-id-aliases). */
+  const [sharedLookup, setSharedLookup] = useState<"idle" | "done" | "failed">("idle");
   const [resolvedAccess, setResolvedAccess] = useState(access);
   const [resolvedExportMarker, setResolvedExportMarker] = useState(exportMarker);
   const titleLookupRef = useRef(0);
@@ -692,7 +694,19 @@ access: ExplorerAccess;
     // The set's own order for everyone; locked questions are marked in place by the card, never moved.
     return sharedIds.flatMap((id) => { const question = byId.get(id); return question ? [question] : []; });
   }, [sharedIds, indexUrl, indexLoaded, indexError, bootstrapPending, catalogQuestions]);
-  const missingSharedCount = sharedIds && (!indexUrl || indexLoaded) && !indexError ? sharedIds.length - sharedSetQuestions.length : 0;
+  const missingSharedCount = sharedIds && (!indexUrl || indexLoaded) && !indexError && !bootstrapPending ? sharedIds.length - sharedSetQuestions.length : 0;
+  // The retired-id map is large and few links need it, so it loads only when a shared id is unknown here.
+  const sharedLookupPending = missingSharedCount > 0 && sharedLookup === "idle";
+  useEffect(() => {
+    if (!sharedLookupPending || !sharedIds) return;
+    let cancelled = false;
+    import("@/lib/question-id-aliases").then(({ currentQuestionIds }) => {
+      if (cancelled) return;
+      setSharedIds(currentQuestionIds(bank ?? "", sharedIds));
+      setSharedLookup("done");
+    }).catch(() => { if (!cancelled) setSharedLookup("failed"); });
+    return () => { cancelled = true; };
+  }, [sharedLookupPending, sharedIds, bank]);
   const savedSetQuestions = useMemo(() => {
     if (!worksheetReady || worksheetLoadFailed || bootstrapPending || !resolvedAccess.bankAccess) return [];
     const byId = new Map(catalogQuestions.map((question) => [question.id, question]));
@@ -759,7 +773,7 @@ access: ExplorerAccess;
   const topicFrequency = useTopicFrequency(bank, indexLoaded && !indexError ? catalogQuestions : null, filters, effectiveCourseRoute);
   // A worksheet or shared set still loading: its results keep a screen of room, so the page below
   // doesn't rise into view and drop back when the questions arrive.
-  const setViewPending = (sharedSetView && !sharedError && ((Boolean(indexUrl) && !indexLoaded) || bootstrapPending))
+  const setViewPending = (sharedSetView && !sharedError && ((Boolean(indexUrl) && !indexLoaded) || bootstrapPending || sharedLookupPending))
     || (savedWorksheetView && !worksheetLoadFailed && (!worksheetReady || bootstrapPending));
   const returnPath = hydrated ? `${window.location.pathname}${window.location.search}` : "/";
   // Signing up from a bank prompt brings the student back to the question they'd reached (`focus`, plus the page of
@@ -975,7 +989,7 @@ access: ExplorerAccess;
     }
     const next = parseExplorerState(routePreset && !locationParams.has("set") && !locationParams.has("worksheet") ? withRoutePreset(raw, routePreset) : raw, { defaultFreeOnly: !access.bankAccess && (bank ? hasFreeTier(bank as BankSlug) : true), defaultPartialTopics: Boolean(routePreset?.topic), bank, rememberedRoute: readRememberedRoute(bank) });
     if (locationParams.has("set") && !locationParams.has("worksheet")) {
-      try { setSharedIds(currentQuestionIds(bank ?? "", parseSharedSet(locationParams.get("set") ?? ""))); setSharedError(""); }
+      try { setSharedIds(parseSharedSet(locationParams.get("set") ?? "")); setSharedLookup("idle"); setSharedError(""); }
       catch { setSharedIds(null); setSharedError("This shared question link is invalid."); }
     }
     setSearch(next.search);
@@ -2081,7 +2095,8 @@ access: ExplorerAccess;
       {worksheetId && worksheetMode === "edit" && worksheetReady && !worksheetLoadFailed && <WorksheetEditCard title={worksheetName} ids={[...selectedIds]} content={pdfContent} adding={addingQuestions} busy={worksheetSaving} dirty={worksheetDirty} status={worksheetStatus} onTitle={setWorksheetName} onContent={setPdfContent} onMove={(id, direction) => setSelectedIds((current) => { const ids = [...current]; const index = ids.indexOf(id); const next = index + direction; if (index < 0 || next < 0 || next >= ids.length) return current; [ids[index], ids[next]] = [ids[next], ids[index]]; return new Set(ids); })} onRemove={(id) => setSelectedIds((current) => { const next = new Set(current); next.delete(id); return next; })} onAdd={() => { clearFilters(); setAddingQuestions(true); }} onDoneAdding={() => setAddingQuestions(false)} onSave={() => void saveWorksheet()} />}
       {worksheetId && worksheetLoadFailed && <div className="access-notice" role="alert" aria-label="Worksheet unavailable"><span>{worksheetStatus}</span><button className="button secondary" type="button" onClick={() => { setWorksheetStatus(""); setWorksheetLoadFailed(false); setWorksheetReady(false); }}>Retry loading worksheet</button></div>}
       {sharedSetView && <div className="worksheet-workspace"><div className="worksheet-workspace-heading"><div><h2>Shared question set</h2><span>Access depends on your bank plan. Free questions stay free.</span></div><a className="button secondary" href={`/banks/${bank}`}>Browse full bank</a></div></div>}
-      {sharedSetView && (sharedError || missingSharedCount > 0) && <div className="access-notice" role="alert">{sharedError || `${missingSharedCount} shared question${missingSharedCount === 1 ? " is" : "s are"} no longer available. The set cannot be shown in full.`}</div>}
+      {sharedSetView && (sharedError || (missingSharedCount > 0 && sharedLookup === "done")) && <div className="access-notice" role="alert">{sharedError || `${missingSharedCount} shared question${missingSharedCount === 1 ? " is" : "s are"} no longer available. The set cannot be shown in full.`}</div>}
+      {sharedSetView && !sharedError && missingSharedCount > 0 && sharedLookup === "failed" && <div className="access-notice" role="alert"><span>This question set could not load.</span><button className="text-button" type="button" onClick={() => setSharedLookup("idle")}>Try again</button></div>}
       {(!savedWorksheetView || worksheetLoadFailed) && !sharedSetView && <div className="explorer-toolbar">
         <label className="search-field">
           <span className="sr-only">Search questions</span>

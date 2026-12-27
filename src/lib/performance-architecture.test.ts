@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "@/proxy";
+import { CLIENT_SLICES } from "../../scripts/generate-client-taxonomy-slices.mjs";
 
 function source(path: string) {
   return readFileSync(join(process.cwd(), path), "utf8");
@@ -111,6 +112,12 @@ describe("serverless performance boundaries", () => {
     expect(source("src/components/BankQuestionExplorer.tsx")).toMatch(/for \(const origin of assetOriginsForBank\(slug\)\) preconnect\(origin/);
   });
 
+  it("preloads the free asset index at low priority with the fetch() credentials mode", () => {
+    expect(source("src/components/BankQuestionExplorer.tsx")).toContain(
+      'preload(freeAssetIndexPath(slug), { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" })',
+    );
+  });
+
   it("does not eagerly import every question bank into the shared question module", () => {
     const questions = source("src/lib/questions.ts");
     expect(questions).not.toContain("@/data/raw/");
@@ -159,7 +166,13 @@ describe("serverless performance boundaries", () => {
     const graph = clientImportGraph("src/components/QuestionExplorer.tsx");
     expect(graph).toContain("src/lib/taxonomy-router.ts");
     expect(graph).not.toContain("src/data/igcse-0580-section-retrieval-v3.json");
-    expect(graph).not.toContain("src/data/classification/igcse-biology-0610-official-taxonomy-v2.json");
+    // The browser gets each full file's slice (src/data/client), never the file itself.
+    expect(graph.filter((file) => CLIENT_SLICES.some(({ source: full }) => full === file))).toEqual([]);
+    // Per-question 0625 tags stay with the loader and the bank-index generator (igcse-0625-projection.mjs).
+    expect(graph.filter((file) => file.startsWith("src/data/current-syllabus-tags/"))).toEqual([]);
+    expect(graph).not.toContain("src/data/igcse-physics-0625-current-review-overlay.json");
+    // The retired-id map loads on demand, for shared links with ids the bank doesn't list.
+    expect(graph).not.toContain("src/data/question-id-aliases.json");
   });
 
   it("keeps PDF generation out of the cold explorer entry chunk", () => {

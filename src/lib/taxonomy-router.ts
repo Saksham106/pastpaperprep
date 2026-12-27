@@ -1,19 +1,19 @@
 import { canonicalBiology0610Topic } from "@/lib/biology-0610-topic-aliases";
 import { earlierOnlyLabels, earlierSyllabusFor } from "@/lib/earlier-syllabus";
 import { BIOLOGY_0610_EARLIER, BIOLOGY_0610_EARLIER_TOPIC, BIOLOGY_0610_SECTIONS, BIOLOGY_0610_TOPICS, display0610Sections } from "@/lib/igcse-0610-official.mjs";
-import economicsTaxonomy from "@/data/igcse-economics-0455-taxonomy.json";
-import computerScienceTaxonomy from "@/data/igcse-computer-science-0478-taxonomy.json";
-import ibComputerScienceTaxonomy from "@/data/ib-computer-science-taxonomy.json";
-import ibBusinessManagementTaxonomy from "@/data/ib-business-management-taxonomy.json";
-import ibPsychologyTaxonomy from "@/data/ib-psychology-taxonomy.json";
-import ibHistoryTaxonomy from "@/data/ib-history-taxonomy.json";
-import ibEssTaxonomy from "@/data/ib-ess-taxonomy.json";
+import economicsTaxonomy from "@/data/client/economics-0455-topics.json";
+import computerScienceTaxonomy from "@/data/client/computer-science-0478-topics.json";
+import ibComputerScienceTaxonomy from "@/data/client/ib-computer-science-topics.json";
+import ibBusinessManagementTaxonomy from "@/data/client/ib-business-management-topics.json";
+import ibPsychologyTaxonomy from "@/data/client/ib-psychology-topics.json";
+import ibHistoryTaxonomy from "@/data/client/ib-history-topics.json";
+import ibEssTaxonomy from "@/data/client/ib-ess-topics.json";
 import { ECONOMICS_0455_TOPICS, ECONOMICS_0455_SECTIONS, ECONOMICS_0455_EARLIER } from "@/lib/igcse-0455-official.mjs";
 import { OFFICIAL_0606_TOPICS, EARLIER_0606_TOPIC, EARLIER_0606_SUBTOPICS } from "@/lib/igcse-0606-official.mjs";
 import numbered0606 from "@/data/igcse-0606-numbered-subtopics.json";
 import { COORDINATED_0654_EARLIER, COORDINATED_0654_EARLIER_TOPIC, COORDINATED_0654_PRACTICAL_TOPIC, COORDINATED_0654_SECTIONS, COORDINATED_0654_TOPICS, display0654Sections } from "@/lib/igcse-0654-official.mjs";
 import aaTaxonomy from "@/data/aa-official-subtopics/taxonomy.json";
-import biologyOfficialTaxonomy from "@/data/ib-biology-official-subtopics/taxonomy.json";
+import biologyOfficialTaxonomy from "@/data/client/ib-biology-groups.json";
 import {
   getControlledSubtopics as getLegacyControlledSubtopics,
   getSubtopicGroups as getLegacySubtopicGroups,
