@@ -102,6 +102,10 @@ jobs:
       # Vercel's build machine has 8 GB; this runner has 16. scripts/next-build.mjs fails the build when its
       # processes together peak above this, so a release that would be killed on Vercel fails here first.
       NEXT_BUILD_MEMORY_BUDGET_MB: "7168"
+      # Type-check beside page generation; Vercel, with half the memory, runs them one after the other.
+      NEXT_BUILD_PARALLEL_TYPECHECK: "1"
+      # Four page workers on pull requests; main keeps Vercel's two, so it measures the real memory peak.
+      NEXT_BUILD_WORKERS: ${{ github.event_name == 'pull_request' && '4' || '2' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -10,6 +10,12 @@
 // compile step uses scripts/compile-adapter.mjs: Vercel's adapter without its build-complete hook, which needs the
 // finished output and runs at the end of step 3.
 //
+// CI's runner has the memory to spare, so there NEXT_BUILD_PARALLEL_TYPECHECK=1 runs steps 2 and 3 side by side. Memory is
+// still sampled per step, so the budget below compares the same number as Vercel's one-after-another build.
+// CI pull requests also set NEXT_BUILD_WORKERS=4 (read by next.config.ts): Next hands each worker one fixed run of pages,
+// so with two, one sits idle while the other finishes the slow pages. The sampled memory then counts only the two largest
+// workers, which is what Vercel runs. Pushes to main build with Vercel's two workers and measure the peak directly.
+//
 // Two heap limits travel in NODE_OPTIONS:
 // - --max-old-space-size (MAIN_HEAP_MB) for the main build process. When both flags are set, V8 uses this one.
 // - --max-heap-size (WORKER_HEAP_MB) for Next's static-generation workers. Next strips --max-old-space-size
@@ -29,7 +35,8 @@
 // shows how close it came. With NEXT_BUILD_MEMORY_BUDGET_MB set (CI), a peak above that budget fails the build.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { lstatSync } from "node:fs";
+import { lstatSync, statSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,6 +45,8 @@ export const WORKER_HEAP_MB = 2560;
 // The type check runs alone (step 2), so it can have more room than the main build process.
 export const TSC_HEAP_MB = 6144;
 const SAMPLE_MS = 2000;
+/** Page workers on Vercel's build machine (`cpus` in next.config.ts). */
+export const VERCEL_WORKERS = 2;
 
 // `next build` is always a production build, regardless of client flags or NODE_ENV.
 // Reject the whole local-fixture path (including symlinks) without deleting user data.
@@ -67,7 +76,8 @@ function acceptsInNodeOptions(option) {
 
 // Sums the resident memory of rootPid and every process below it, from `ps -A -o pid=,ppid=,rss=,comm=` output (RSS in
 // KB). `detail` lists each process's MB and command, largest first, so a peak can be traced to the process behind it.
-export function treeMemory(psOutput, rootPid) {
+// `extraWorkers` page workers beyond Vercel's two are left out: the largest childless processes after the first two.
+export function treeMemory(psOutput, rootPid, extraWorkers = 0) {
   const children = new Map();
   const rss = new Map();
   const names = new Map();
@@ -84,15 +94,17 @@ export function treeMemory(psOutput, rootPid) {
   let largestKb = 0;
   let processes = 0;
   const parts = [];
-  const queue = rss.has(rootPid) ? [rootPid] : [];
-  while (queue.length) {
-    const pid = queue.pop();
+  const tree = rss.has(rootPid) ? [rootPid] : [];
+  for (const pid of tree) tree.push(...(children.get(pid) ?? []));
+  const leaves = tree.filter((pid) => pid !== rootPid && !children.has(pid)).sort((a, b) => rss.get(b) - rss.get(a));
+  const leftOut = new Set(leaves.slice(VERCEL_WORKERS, VERCEL_WORKERS + extraWorkers));
+  for (const pid of tree) {
+    if (leftOut.has(pid)) continue;
     const kb = rss.get(pid) ?? 0;
     totalKb += kb;
     largestKb = Math.max(largestKb, kb);
     processes += 1;
     parts.push([kb, names.get(pid)]);
-    queue.push(...(children.get(pid) ?? []));
   }
   const detail = parts.sort((a, b) => b[0] - a[0]).map(([kb, name]) => `${Math.round(kb / 1024)} ${name}`).join(", ");
   return { totalMb: Math.round(totalKb / 1024), largestMb: Math.round(largestKb / 1024), processes, detail };
@@ -103,9 +115,9 @@ export function budgetFailure(peakMb, budgetMb) {
   return `next-build: peak memory ${peakMb} MB is over the ${budgetMb} MB budget (Vercel's build machine has 8 GB). Lower the build's memory before merging (see scripts/next-build.mjs).`;
 }
 
-function sampleTree(rootPid) {
+function sampleTree(rootPid, extraWorkers) {
   try {
-    return treeMemory(execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss=,comm="], { encoding: "utf8" }), rootPid);
+    return treeMemory(execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss=,comm="], { encoding: "utf8" }), rootPid, extraWorkers);
   } catch {
     return null;
   }
@@ -134,13 +146,35 @@ export function buildSteps(nextBin, tscBin, extraArgs = []) {
   ];
 }
 
+/** The steps in the order they run; steps in one group run side by side. Compile always finishes first: it writes the
+ * output page generation needs. */
+export function stepGroups(steps, parallelTypecheck) {
+  const [compile, ...rest] = steps;
+  return parallelTypecheck ? [[compile], rest] : steps.map((step) => [step]);
+}
+
+// `next build` writes these in this order as it starts, in generate mode too (next/dist/build/index.js,
+// "generate-route-types"), so once the last is new they all are.
+const LAST_ROUTE_TYPES_FILE = join(process.cwd(), ".next", "types", "root-params.d.ts");
+
+/** Resolves once `file` has been rewritten since `since` (ms) and left alone for a moment, or when `ended` says the
+ * writer has exited: the type check must not read route types while page generation is rewriting them. */
+export async function waitForRewrite(file, since, ended, settleMs = 1000) {
+  while (!ended()) {
+    const written = statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+    if (written >= since && Date.now() - written >= settleMs) return;
+    await sleep(100);
+  }
+}
+
 // Runs one step, sampling its process tree into `peak`; resolves with the exit code.
 function runStep(step, env, peak) {
+  const extraWorkers = step.label === "generate" ? Math.max(0, (Number(process.env.NEXT_BUILD_WORKERS) || VERCEL_WORKERS) - VERCEL_WORKERS) : 0;
   return new Promise((resolve) => {
     console.log(`next-build: ${step.label}`);
     const child = spawn(process.execPath, step.args, { env, stdio: "inherit" });
     const timer = setInterval(() => {
-      const now = sampleTree(child.pid);
+      const now = sampleTree(child.pid, extraWorkers);
       if (now && now.totalMb > peak.totalMb) Object.assign(peak, now, { step: step.label });
     }, SAMPLE_MS);
     child.on("exit", (code) => {
@@ -160,13 +194,21 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const tscBin = require.resolve("typescript/bin/tsc");
   const peak = { totalMb: 0, largestMb: 0, processes: 0, detail: "", step: "" };
   let code = 0;
-  for (const step of buildSteps(nextBin, tscBin, process.argv.slice(2))) {
-    const env = step.heap === "next" ? nextEnv : process.env;
-    code = await runStep(step, step.label === "compile" ? compileEnv(env, fileURLToPath(new URL("./compile-adapter.mjs", import.meta.url))) : env, peak);
-    if (code !== 0) {
-      console.error(`next-build: ${step.label} failed (exit ${code})`);
-      break;
-    }
+  const steps = buildSteps(nextBin, tscBin, process.argv.slice(2));
+  const compileAdapter = fileURLToPath(new URL("./compile-adapter.mjs", import.meta.url));
+  for (const group of stepGroups(steps, process.env.NEXT_BUILD_PARALLEL_TYPECHECK === "1")) {
+    const started = Date.now();
+    let generated = false;
+    const codes = await Promise.all(group.map(async (step) => {
+      if (group.length > 1 && step.label === "typecheck") await waitForRewrite(LAST_ROUTE_TYPES_FILE, started, () => generated);
+      const env = step.heap === "next" ? nextEnv : process.env;
+      const result = await runStep(step, step.label === "compile" ? compileEnv(env, compileAdapter) : env, peak);
+      if (step.label === "generate") generated = true;
+      return result;
+    }));
+    group.forEach((step, i) => { if (codes[i] !== 0) console.error(`next-build: ${step.label} failed (exit ${codes[i]})`); });
+    code = codes.find((value) => value !== 0) ?? 0;
+    if (code !== 0) break;
   }
   if (peak.totalMb) {
     console.log(`next-build: peak memory ${peak.totalMb} MB across ${peak.processes} processes (largest ${peak.largestMb} MB): ${peak.detail} [during ${peak.step}]`);

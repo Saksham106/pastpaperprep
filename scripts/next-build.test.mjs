@@ -1,7 +1,9 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, test } from "vitest";
-import { MAIN_HEAP_MB, TSC_HEAP_MB, WORKER_HEAP_MB, buildSteps, budgetFailure, compileEnv, withoutBuildComplete, heapOptions, treeMemory } from "./next-build.mjs";
+import { MAIN_HEAP_MB, TSC_HEAP_MB, WORKER_HEAP_MB, buildSteps, budgetFailure, compileEnv, withoutBuildComplete, heapOptions, stepGroups, treeMemory, waitForRewrite } from "./next-build.mjs";
 
 test("gives the main process and the page workers separate heap limits where the runtime accepts both", () => {
   expect(heapOptions(() => true)).toEqual([`--max-old-space-size=${MAIN_HEAP_MB}`, `--max-heap-size=${WORKER_HEAP_MB}`]);
@@ -33,6 +35,14 @@ test("sums memory over the build's process tree only", () => {
   expect(treeMemory(" 10 1 1024\n 11 10 2048", 10)).toMatchObject({ totalMb: 3, processes: 2 });
 });
 
+test("with extra CI page workers, counts only the two largest, as many as Vercel runs", () => {
+  const ps = [" 10 1 1024 node", " 11 10 2048 next-build", " 12 11 4096 w", " 13 11 3072 w", " 14 11 5120 w", " 15 11 1024 w"].join("\n");
+  expect(treeMemory(ps, 10).totalMb).toBe(16);
+  expect(treeMemory(ps, 10, 2)).toMatchObject({ totalMb: 12, processes: 4, detail: "5 w, 4 w, 2 next-build, 1 node" });
+  // Two workers or fewer: nothing is left out.
+  expect(treeMemory(" 10 1 1024 node\n 11 10 2048 w\n 12 10 3072 w", 10, 2).totalMb).toBe(6);
+});
+
 test("fails only when a budget is set and the peak is over it", () => {
   expect(budgetFailure(7000, 0)).toBeNull();
   expect(budgetFailure(7000, 7168)).toBeNull();
@@ -53,6 +63,27 @@ test("compiles, type-checks and generates pages in three separate processes, in 
   // Compile and generate modes skip Next's own type check, so the wrapper must run it.
   expect(steps[1].args).toEqual([`--max-old-space-size=${TSC_HEAP_MB}`, "tsc", "--noEmit"]);
   expect(TSC_HEAP_MB).toBeLessThanOrEqual(7 * 1024);
+});
+
+test("type-checks beside page generation only when asked, and always after compiling", () => {
+  const labels = (parallel) => stepGroups(buildSteps("next", "tsc"), parallel).map((group) => group.map((step) => step.label));
+  expect(labels(false)).toEqual([["compile"], ["typecheck"], ["generate"]]);
+  expect(labels(true)).toEqual([["compile"], ["typecheck", "generate"]]);
+});
+
+test("the side-by-side type check waits until page generation has rewritten the route types", async () => {
+  const file = join(mkdtempSync(join(tmpdir(), "route-types-")), "root-params.d.ts");
+  writeFileSync(file, "old");
+  utimesSync(file, new Date(1000), new Date(1000));
+  let ready = false;
+  const wait = waitForRewrite(file, Date.now(), () => false, 50).then(() => { ready = true; });
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  expect(ready).toBe(false);
+  writeFileSync(file, "new");
+  await wait;
+  expect(ready).toBe(true);
+  // A writer that exits without rewriting them doesn't leave the type check waiting for ever.
+  await waitForRewrite(file, Date.now() + 60_000, () => true, 50);
 });
 
 test("on Vercel, the compile step keeps the adapter's config changes but not its build-complete hook", () => {
