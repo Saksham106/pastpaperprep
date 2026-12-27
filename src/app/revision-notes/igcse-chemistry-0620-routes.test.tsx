@@ -123,7 +123,7 @@ describe("IGCSE Chemistry 0620 course", () => {
     // The static render shows the Extended view: 9.6 (50 questions) and 1.2 (one) have no free-year question there.
     const band = (item: string) => renderToStaticMarkup(<CourseNotesProvider course={clientCourse(course)}><PractiseBand practice={lessonPractice(course, item)!} bankPrefix={course.copy.bankPrefix} /></CourseNotesProvider>);
     const metals = lessonPractice(course, "9.6")!.freeTopic!.extension!;
-    expect(band("9.6")).toContain(`None are from the free years, so they open with a plan. Free to try: <a href="/banks/igcse-chemistry-0620?topic=Metals&amp;route=extended">Metals</a> (${metals.free} free)`);
+    expect(band("9.6")).toContain(`None are from the free years, so they open with a plan. Free to try: <a href="/banks/igcse-chemistry-0620?topic=Metals&amp;route=extended">Metals<span class="link-pending" aria-hidden="true"></span></a> (${metals.free} free)`);
     expect(band("1.2")).toContain("None is from the free years, so it opens with a plan.");
     // A set with free questions says nothing extra.
     const equilibrium = lessonPractice(course, "6.3")!;
