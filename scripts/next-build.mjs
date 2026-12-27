@@ -25,6 +25,10 @@
 // every process capped at 3 GB: workers peaked at 1.6 GB each, the main process at 2.2 GB (while compiling, ~100 MB
 // during page generation), the whole build at 3.0 GB, and it took 144 s. Uncapped, the same build peaked at 5.8 GB.
 //
+// Why it isn't smaller: with 7,258 pages a worker holds ~2.2 GB of live data (2026-12-26), so at 2560 MB V8 collected
+// garbage almost without pause. Same machine, back to back: 341 s -> 215 s and 259 s -> 167 s at 3072 MB, with page
+// generation peaking at 6.0 GB instead of 5.5 GB, no higher than the compile step.
+//
 // The wrapper also samples the build's memory (RSS of every build process) and prints the peak, so every build log
 // shows how close it came. With NEXT_BUILD_MEMORY_BUDGET_MB set (CI), a peak above that budget fails the build.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
@@ -34,7 +38,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const MAIN_HEAP_MB = 4096;
-export const WORKER_HEAP_MB = 2560;
+export const WORKER_HEAP_MB = 3072;
 // The type check runs alone (step 2), so it can have more room than the main build process.
 export const TSC_HEAP_MB = 6144;
 const SAMPLE_MS = 2000;
