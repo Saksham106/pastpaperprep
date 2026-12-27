@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { IntentPrefetchLink } from '@/components/IntentPrefetchLink';
 import { ArrowDown, ArrowLeft, ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { notesTopicLinksForBank } from '@/lib/course-notes/group-lessons';
@@ -102,10 +101,10 @@ export function PastPaperPaperPage({ view }: { view: PaperView }) {
     <JsonLd data={breadcrumbJsonLd(crumbs)} />
     <JsonLd data={paperJsonLd(bank, p, path, insertLabel)} />
     <nav aria-label="Breadcrumb" className={shell.crumbs}>
-      <Link href="/past-papers">Past papers</Link><span aria-hidden="true">/</span>
-      <Link href={qualification.path}>{qualification.name}</Link><span aria-hidden="true">/</span>
-      <Link href={`/past-papers/${subject}`}>{name}</Link><span aria-hidden="true">/</span>
-      <Link href={`/past-papers/${subject}/${p.year}`}>{p.year}</Link><span aria-hidden="true">/</span>
+      <IntentPrefetchLink href="/past-papers">Past papers</IntentPrefetchLink><span aria-hidden="true">/</span>
+      <IntentPrefetchLink href={qualification.path}>{qualification.name}</IntentPrefetchLink><span aria-hidden="true">/</span>
+      <IntentPrefetchLink href={`/past-papers/${subject}`}>{name}</IntentPrefetchLink><span aria-hidden="true">/</span>
+      <IntentPrefetchLink href={`/past-papers/${subject}/${p.year}`}>{p.year}</IntentPrefetchLink><span aria-hidden="true">/</span>
       <span>{label}</span>
     </nav>
     <header className={styles.head}>

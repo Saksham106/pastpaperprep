@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentPrefetchLink as Link } from "@/components/IntentPrefetchLink";
 import { useState } from "react";
 import { prevNext, type Neighbour } from "@/lib/course-notes/neighbours";
 import type { PracticeInfo } from "@/lib/course-notes/practice";

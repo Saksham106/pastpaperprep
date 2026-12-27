@@ -19,14 +19,14 @@ vi.mock('./PaperWorkspace', () => ({ PaperWorkspace: ({ children }: { children: 
 vi.mock('@/lib/product-analytics', () => ({ trackProductEvent: vi.fn() }));
 
 describe('repeated related navigation', () => {
-  it('defers year and paper browse links but leaves breadcrumbs unchanged', () => {
+  it('defers year and paper browse links but defers breadcrumbs too', () => {
     const { container } = render(<PastPaperListPage view={{ kind: 'subject', bank: getCatalogBank('igcse')!, papers: IGCSE_PAPERS, practice: false }} />);
     for (const name of ['Browse by year', 'Browse by paper']) {
       for (const link of container.querySelectorAll(`nav[aria-label="${name}"] a`)) expect(link).toHaveAttribute('data-prefetch', 'false');
     }
-    expect(container.querySelector('nav[aria-label="Breadcrumb"] a')).toHaveAttribute('data-prefetch', 'undefined');
+    expect(container.querySelector('nav[aria-label="Breadcrumb"] a')).toHaveAttribute('data-prefetch', 'false');
   });
-  it('defers repeated variant and session chips but leaves breadcrumbs unchanged', () => {
+  it('defers repeated variant and session chips but defers breadcrumbs too', () => {
     const summary = IGCSE_PAPERS[0];
     const sibling = { ...summary, id: 'sibling', variant: '3', component: '23' };
     const detail = { summary, version: 'v1', documents: {}, sources: {}, questions: [] } as unknown as WholePaperDetail;
@@ -34,7 +34,7 @@ describe('repeated related navigation', () => {
     const chips = container.querySelectorAll('nav[aria-label="Other variants"] a, nav[aria-label="Same session"] a');
     expect(chips.length).toBeGreaterThan(1);
     for (const link of chips) expect(link).toHaveAttribute('data-prefetch', 'false');
-    expect(container.querySelector('nav[aria-label="Breadcrumb"] a')).toHaveAttribute('data-prefetch', 'undefined');
+    expect(container.querySelector('nav[aria-label="Breadcrumb"] a')).toHaveAttribute('data-prefetch', 'false');
   });
 });
 
