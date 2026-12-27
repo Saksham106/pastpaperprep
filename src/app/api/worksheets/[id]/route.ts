@@ -12,10 +12,15 @@ async function handleGET(_request: Request, context: { params: Promise<{ id: str
   const { data: claims } = await client.auth.getClaims();
   const userId = typeof claims?.claims?.sub === "string" ? claims.claims.sub : null;
   if (!userId) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  // Start the access read now so it overlaps the worksheet read. Not Promise.all: access can retry
+  // for up to 3 s, which must not delay a quick 404/503. The no-op catch keeps an early return
+  // from leaving an unhandled rejection; the real result is still awaited below when needed.
+  const accessRead = fetchAccessEntitlements(client as never, userId);
+  accessRead.catch(() => {});
   const { data, error } = await client.from("saved_worksheets").select("id,bank_slug,title,question_ids,content_mode,revision,created_at,updated_at").eq("id", id).eq("user_id", userId).maybeSingle();
   if (error) return NextResponse.json({ error: "Worksheet unavailable" }, { status: 503 });
   if (!data) return NextResponse.json({ error: "Worksheet not found" }, { status: 404 });
-  const access = await fetchAccessEntitlements(client as never, userId);
+  const access = await accessRead;
   if (access.error) return NextResponse.json({ error: "Access could not be verified" }, { status: 503 });
   if (!hasBankAccess(data.bank_slug, access.rows as never)) return NextResponse.json({ error: "A current bank subscription is required" }, { status: 403 });
   return NextResponse.json({ worksheet: withCurrentQuestionIds(data) });
