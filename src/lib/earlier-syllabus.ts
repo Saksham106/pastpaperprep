@@ -1,5 +1,5 @@
 import type { BankSlug } from "@/lib/catalog";
-import currentLabelTags from "@/data/current-syllabus-tags/bank-labels.json";
+import currentLabelTags from "@/data/client/current-syllabus-bank-labels.json";
 
 /**
  * Where an earlier-syllabus subtopic went in the current syllabus:
