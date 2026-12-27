@@ -13,7 +13,8 @@ import { parseExplanation, type Explanation } from "@/lib/explanation-format";
 import { freeAssetIndexPath, isFreePublicAssetUrl, type FreeAssetIndex } from "@/lib/free-asset-index";
 
 const OUT = join(process.cwd(), "generated", "free-explanations");
-const CONCURRENCY = 32;
+// Across all banks, not per bank: a bank ends on a few slow stragglers, and small banks never fill the pool.
+const CONCURRENCY = 128;
 const MAX_LOSS = 0.02;
 
 async function fetchOne(url: string, bank: string, questionId: string): Promise<Explanation | null> {
@@ -33,24 +34,29 @@ await mkdir(OUT, { recursive: true });
 
 let wanted = 0, got = 0;
 const started = Date.now();
-for (const bank of getAvailableBanks()) {
+const banks = await Promise.all(getAvailableBanks().map(async (bank) => {
   const index = JSON.parse(await readFile(join(process.cwd(), "public", freeAssetIndexPath(bank.slug)), "utf8")) as FreeAssetIndex;
   const jobs = Object.entries(index.questions)
     .filter(([questionId, entry]) => isPreviewQuestion(bank.slug, questionId) && isFreePublicAssetUrl(entry.explanation?.urls[0]))
-    .map(([questionId, entry]) => ({ questionId, url: entry.explanation!.urls[0] }));
-  const results: Record<string, Explanation> = {};
-  let next = 0;
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, async () => {
-    while (next < jobs.length) {
-      const job = jobs[next++];
-      const explanation = await fetchOne(job.url, bank.slug, job.questionId);
-      if (explanation) results[job.questionId] = explanation;
-    }
-  }));
+    .map(([questionId, entry]) => ({ bank: bank.slug, questionId, url: entry.explanation!.urls[0] }));
+  return { slug: bank.slug, jobs, results: new Map<string, Explanation>() };
+}));
+const queue = banks.flatMap(({ jobs, results }) => jobs.map((job) => ({ ...job, results })));
+let next = 0;
+await Promise.all(Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
+  while (next < queue.length) {
+    const job = queue[next++];
+    const explanation = await fetchOne(job.url, job.bank, job.questionId);
+    if (explanation) job.results.set(job.questionId, explanation);
+  }
+}));
+for (const { slug, jobs, results } of banks) {
   wanted += jobs.length;
-  got += Object.keys(results).length;
-  await writeFile(join(OUT, `${bank.slug}.json`), JSON.stringify(results));
-  console.log(`${bank.slug}: ${Object.keys(results).length}/${jobs.length} free explanations`);
+  got += results.size;
+  // In index order, so the file doesn't depend on which download finished first.
+  const ordered = Object.fromEntries(jobs.flatMap(({ questionId }) => results.has(questionId) ? [[questionId, results.get(questionId)!]] : []));
+  await writeFile(join(OUT, `${slug}.json`), JSON.stringify(ordered));
+  console.log(`${slug}: ${results.size}/${jobs.length} free explanations`);
 }
 console.log(`free explanations: ${got}/${wanted} in ${((Date.now() - started) / 1000).toFixed(1)}s`);
 if (wanted && (wanted - got) / wanted > MAX_LOSS) throw new Error(`Only ${got} of ${wanted} free explanations downloaded; refusing to build pages without them`);
