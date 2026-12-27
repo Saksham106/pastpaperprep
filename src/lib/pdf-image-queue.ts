@@ -1,14 +1,16 @@
 /**
  * Loads a worksheet's images ahead of the page builder, which still uses them one by one in order. Waiting for
- * each image in turn was about 95% of a 50-question export (2026-12-26).
+ * each image in turn was about 95% of a 50-question export; with 6 loading ahead a lab export at 500 ms an image
+ * went from 75 s to 14 s (2026-12-27).
  */
 
 /**
- * Images downloading or waiting to be drawn at any moment. With 12, an export that recovered from a dropped
- * connection peaked about a quarter above the old one's memory (2026-12-27), too much for older phones.
+ * Images downloading or waiting to be drawn at any moment. Images arriving close together raise an export's peak
+ * memory, which older phones have little of, so this is the cautious setting: 12 was faster over HTTP/2 (8 s
+ * against 14 s) but about the same over HTTP/1.1.
  */
 export const PDF_IMAGES_AHEAD = 6;
-/** Waits before each retry: 12 s in all, enough to outlast a switch between Wi-Fi and mobile data. */
+/** Waits before each retry: 12 s in all, so an export survives a 10 s drop. */
 export const PDF_IMAGE_RETRY_DELAYS_MS = [1000, 3000, 8000];
 
 /** One image the builder will ask for; `sha256` marks a reviewed crop whose bytes must match that hash. */

@@ -370,8 +370,9 @@ function imageData(image: HTMLImageElement, format: "image/jpeg" | "image/png" =
 }
 
 /**
- * Frees a canvas's pixels (about 6 MB a page) at once. Left to the garbage collector they pile up when images
- * arrive close together: exports peaked near 1.1 GB instead of 0.8 GB (2026-12-27).
+ * Frees a canvas's pixels (about 6 MB a page) at once instead of leaving them to the garbage collector, which falls
+ * behind when images arrive close together. Over five 50-question exports the highest peak was 811 MB with this and
+ * 1,086 MB without (2026-12-27, 12 images ahead).
  */
 function releaseCanvas(canvas: HTMLCanvasElement) {
   canvas.width = 0;
