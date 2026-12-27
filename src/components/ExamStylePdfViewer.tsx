@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowsOut, ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 import { loadPaperPdfLibrary } from "@/lib/paper-pdf-library";
+import { PDFJS_WORKER_URL } from "@/lib/pdfjs-assets";
 
 /** Render pages ourselves rather than embedding Chrome's PDF plugin and its download toolbar. */
 export function ExamStylePdfViewer({ src, title, eyebrow, headingId }: { src: string; title: string; eyebrow: string; headingId: string }) {
@@ -69,7 +70,7 @@ export function ExamStylePdfViewer({ src, title, eyebrow, headingId }: { src: st
         if (disposed) return;
         const pdfjs = await loadPaperPdfLibrary();
         if (disposed) return;
-        pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
+        pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
         loadingTask = pdfjs.getDocument({ data: bytes });
         const pdf = await loadingTask.promise;
         if (disposed) { await pdf.destroy(); return; }

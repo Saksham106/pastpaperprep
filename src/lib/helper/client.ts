@@ -3,6 +3,7 @@ import type { HelperCredits } from "@/lib/helper/credits";
 import { HELPER_IMAGE_MAX_EDGE } from "@/lib/helper/config";
 import { cleanFileName, HELPER_MAX_FILES, HELPER_MAX_FILES_CHARS, HELPER_MAX_PDF_PAGES, type HelperFileKind } from "@/lib/helper/files";
 import { loadPaperPdfLibrary } from "@/lib/paper-pdf-library";
+import { PDFJS_WORKER_URL } from "@/lib/pdfjs-assets";
 
 export class HelperRequestError extends Error {
   /**
@@ -48,7 +49,7 @@ const readDataUrl = (file: File) => read<string>(file, "dataUrl");
 async function pdfPages(file: File): Promise<number | null> {
   try {
     const pdfjs = await loadPaperPdfLibrary();
-    pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
+    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
     const task = pdfjs.getDocument({ data: new Uint8Array(await read<ArrayBuffer>(file, "buffer")) });
     const document = await task.promise;
     const pages = document.numPages;

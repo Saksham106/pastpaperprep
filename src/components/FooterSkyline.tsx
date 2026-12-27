@@ -4,7 +4,7 @@
  */
 const BASE = 140;
 
-function skylinePaths(): { line: string; fill: string } {
+function skylinePath(): string {
   let x = 0;
   let d = "";
   const flat = (width: number, y: number) => { d += ` L${x} ${y} L${x + width} ${y}`; x += width; };
@@ -28,16 +28,14 @@ function skylinePaths(): { line: string; fill: string } {
   flat(54, 112); spire(44, 84, 20); crenel(70, 100); flat(36, 114); dome(120, 96); flat(36, 114);
   crenel(70, 100); spire(44, 84, 24); flat(54, 112); spire(26, 96, 60); crenel(80, 98); flat(40, 110);
   spire(34, 92, 42); crenel(60, 104); flat(1440 - x, 118);
-  // The outline traces only the rooftops; the fill closes down to the baseline.
-  const line = `M${d.trim().slice(1)}`;
-  return { line, fill: `${line} L1440 ${BASE} L0 ${BASE} Z` };
+  // The silhouette traces the rooftops and closes down to the baseline.
+  return `M${d.trim().slice(1)} L1440 ${BASE} L0 ${BASE} Z`;
 }
 
-const SKYLINE = skylinePaths();
+const SKYLINE = skylinePath();
 
 export function FooterSkyline() {
   return <svg className="footer-skyline" viewBox={`0 0 1440 ${BASE}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <path className="footer-skyline-fill" d={SKYLINE.fill} />
-    <path className="footer-skyline-line" d={SKYLINE.line} />
+    <path className="footer-skyline-fill" d={SKYLINE} />
   </svg>;
 }

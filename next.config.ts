@@ -4,6 +4,7 @@ import { getPostHogBuildConfig } from "@/lib/posthog-build-config";
 import { bankUrlAliases } from "@/lib/bank-url-aliases";
 import { cbsePaperPageRedirects } from "@/lib/cbse-paper-redirects.mjs";
 import { getCatalogBanksForDisplay } from "@/lib/catalog";
+import { PDFJS_LIBRARY_URL, PDFJS_WORKER_URL } from "@/lib/pdfjs-assets";
 
 /** Whether /banks/<slug> is built: the catalog display predicate the bank route uses. */
 const bankPageBuilt = (slug: string) => getCatalogBanksForDisplay().some((bank) => bank.slug === slug);
@@ -119,7 +120,22 @@ const nextConfig: NextConfig = {
       headers: [
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
       ],
-    }];
+    }, ...[PDFJS_LIBRARY_URL, PDFJS_WORKER_URL].map((source) => ({
+      // The PDF viewer's two files. Exact paths, not a pattern: on Vercel these rules also apply to 404s, so a
+      // pattern could keep a missing version cached as a 404 for a year.
+      source,
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+      ],
+    }))];
+  },
+  async rewrites() {
+    // The PDF viewer's addresses before they carried a hash, for tabs opened before that deploy.
+    // Headers match the requested address, so these keep the default revalidating Cache-Control.
+    return [
+      { source: "/pdfjs/pdf.min.mjs", destination: PDFJS_LIBRARY_URL },
+      { source: "/pdfjs/pdf.worker.min.mjs", destination: PDFJS_WORKER_URL },
+    ];
   },
   turbopack: {
     root: process.cwd(),

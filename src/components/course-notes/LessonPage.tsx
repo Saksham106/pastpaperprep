@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentPrefetchLink as Link } from "@/components/IntentPrefetchLink";
 import { bookletLabels } from "@/lib/course-notes/booklet-label";
 import { isExtension, lessonPath, topicPath, type Course } from "@/lib/course-notes/course";
 import { footerLessons } from "@/lib/course-notes/neighbours";

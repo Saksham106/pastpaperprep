@@ -93,6 +93,8 @@ function loadClient() {
           persistence: "memory",
           disable_cookie: true,
           disable_session_recording: true,
+          // The site has no surveys; this stops the SDK downloading its surveys script.
+          disable_surveys: true,
           // Keep remote collection configuration available for Web Vitals,
           // but do not evaluate feature flags or enable recording products.
           advanced_disable_flags: false,

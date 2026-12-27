@@ -1,6 +1,5 @@
 import { DashboardContent } from "@/components/DashboardContent";
 import { dashboardPractice, dashboardSubjectLines } from "@/lib/dashboard-practice";
-import { hasAnyPractice } from "@/lib/practice-progress-server";
 import { hasBankAccess } from "@/lib/access";
 import { getAvailableBanks, type BankSlug } from "@/lib/banks";
 import { AccessReadRecovery } from "@/components/AccessReadRecovery";
@@ -36,15 +35,15 @@ export default async function DashboardPage() {
   let shell: ShellState | null = null;
 
   if (typeof userId === "string") {
-    // One row is enough to know whether the strip opens on "Continue": only then does it wait for the practice read.
-    const [result, practice, pass, recent, ambassador] = await Promise.all([
+    const [result, pass, recent, ambassador] = await Promise.all([
       fetchAccessEntitlements(supabase as never, userId),
-      hasAnyPractice(supabase, userId),
       readPass(supabase, userId),
       recentBanks(supabase, userId),
       isAmbassador(supabase),
     ]);
-    hasPractice = practice;
+    // Any recent attempt, in any bank, means the strip opens on "Continue" and waits for the practice read.
+    // A failed read gives an empty list, so the strip is hidden for that load.
+    hasPractice = recent.length > 0;
     studied = recent;
     if (result.error) {
       if (isFutureIssuedJwtError(result.error)) {
