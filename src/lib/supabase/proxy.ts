@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseAuthCookieName } from "@/lib/supabase/auth-cookie";
+import { withShippedSigningKeys } from "@/lib/supabase/signing-keys";
 
 export function hasSupabaseAuthCookie(cookies: readonly { name: string }[]) {
   return cookies.some(({ name }) => isSupabaseAuthCookieName(name));
@@ -13,7 +14,7 @@ export async function updateSession(request: NextRequest) {
   // on public bank, pricing, login, and API traffic.
   if (!hasSupabaseAuthCookie(request.cookies.getAll())) return response;
 
-  const supabase = createServerClient(
+  const supabase = withShippedSigningKeys(createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
@@ -30,7 +31,7 @@ export async function updateSession(request: NextRequest) {
         },
       },
     },
-  );
+  ), process.env.NEXT_PUBLIC_SUPABASE_URL!);
 
   await supabase.auth.getClaims();
   return response;
