@@ -72,6 +72,45 @@ describe.skipIf(!python)("check-math.py verifies the published answer text", () 
   });
 });
 
+describe.skipIf(!python)("check-all-math.py runs every lesson and fails on any bad one", () => {
+  const runAll = resolve(process.cwd(), "scripts/notes/check-all-math.py");
+  // Two copies of the fixture lesson: 5-16 as written, 5-17 changed by `edit`.
+  const run = (edit: (text: string) => string, ...args: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), "all-math-"));
+    const lesson = readFileSync(join(fixture, "5-16.json"), "utf8");
+    writeFileSync(join(dir, "5-16.json"), lesson);
+    writeFileSync(join(dir, "5-17.json"), edit(lesson));
+    for (const item of ["5-16", "5-17"]) copyFileSync(join(fixture, "5-16.py"), join(dir, `${item}.py`));
+    return spawnSync(python!, [runAll, "--jobs", "2", ...args, "ib-math-aa"], { encoding: "utf8", env: { ...process.env, AA_NOTES_LESSONS_DIR: dir, AA_NOTES_SIDECARS_DIR: dir } });
+  };
+
+  it("passes good lessons, printing each one's log", () => {
+    const good = run((text) => text);
+    expect(good.stdout).toMatch(/== ib-math-aa 5\.16[\s\S]*exit 0\n== ib-math-aa 5\.17[\s\S]*exit 0\n2 lessons in 1 courses checked, 0 failed/);
+    expect(good.status).toBe(0);
+  });
+
+  it("fails on a wrong published answer and names only that lesson", () => {
+    const wrong = run((text) => text.replaceAll("{116}{15}", "{116}{16}"));
+    expect(wrong.stdout).toMatch(/Lessons with a failure:\nib-math-aa 5\.17\n2 lessons in 1 courses checked, 1 failed/);
+    expect(wrong.status).toBe(1);
+  });
+
+  it("splits lessons over shards so that each is checked exactly once", () => {
+    const wrong = (text: string) => text.replaceAll("{116}{15}", "{116}{16}");
+    const [first, second] = ["1/2", "2/2"].map((shard) => run(wrong, "--shard", shard));
+    expect(first.stdout).toMatch(/^== ib-math-aa 5\.16[\s\S]*1 lessons in 1 courses checked \(shard 1\/2\), 0 failed/);
+    expect(second.stdout).toMatch(/^== ib-math-aa 5\.17[\s\S]*1 lessons in 1 courses checked \(shard 2\/2\), 1 failed/);
+    expect([first.status, second.status, run(wrong, "--shard", "3/2").status]).toEqual([0, 1, 2]);
+  });
+
+  it("fails on a lesson whose check crashes", () => {
+    const broken = run(() => "{");
+    expect(broken.stdout).toMatch(/JSONDecodeError[\s\S]*Lessons with a failure:\nib-math-aa 5\.17/);
+    expect(broken.status).toBe(1);
+  });
+});
+
 describe.skipIf(!python)("mathparse.py helpers refuse to half-check an answer", () => {
   const probe = (code: string) => spawnSync(python!, ["-c", `import sys; sys.path.insert(0, ${JSON.stringify(resolve(process.cwd(), "scripts/notes"))}); from mathparse import *\n${code}`], { encoding: "utf8" });
   const value = (code: string) => {
