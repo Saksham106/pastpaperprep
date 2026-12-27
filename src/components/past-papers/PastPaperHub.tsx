@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { IntentPrefetchLink } from '@/components/IntentPrefetchLink';
 import { ArrowRight, CaretDown, FileText, Target, Timer } from '@phosphor-icons/react/dist/ssr';
 import { CourseIcon, type CourseTone } from '@/components/CourseIcon';
@@ -66,7 +65,7 @@ export function PastPaperHub({ banks, qualification, boards }: { banks: HubBank[
     <JsonLd data={collectionJsonLd(copy, path, banks.map(b => ({ name: `${b.name} past papers`, path: `/past-papers/${b.subjectSlug}` })), updated)} />
     {faq.length > 0 && <JsonLd data={faqJsonLd(faq)} />}
     {qualification && <RememberedBoardScope board={qualification} />}
-    {qualification && <nav aria-label="Breadcrumb" className={styles.crumbs}><Link href="/past-papers">Past papers</Link><span aria-hidden="true">/</span><span>{QUALIFICATION_NAME[qualification]}</span></nav>}
+    {qualification && <nav aria-label="Breadcrumb" className={styles.crumbs}><IntentPrefetchLink href="/past-papers">Past papers</IntentPrefetchLink><span aria-hidden="true">/</span><span>{QUALIFICATION_NAME[qualification]}</span></nav>}
     <header className={styles.hubHead}>
       <h1>{copy.h1}</h1>
       <p>{copy.answer}</p>
@@ -76,7 +75,7 @@ export function PastPaperHub({ banks, qualification, boards }: { banks: HubBank[
       </div>
     </header>
     {/* The header's "Full past papers" lands here for a CBSE student until CBSE has whole papers. */}
-    {!qualification && !available.has('cbse') && <Link className={styles.soonNote} href="/cbse">Full CBSE papers are coming soon. Practise CBSE by chapter <ArrowRight aria-hidden="true" weight="bold" /></Link>}
+    {!qualification && !available.has('cbse') && <IntentPrefetchLink className={styles.soonNote} href="/cbse">Full CBSE papers are coming soon. Practise CBSE by chapter <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
     <div className={styles.subjectGrid}>{GROUPS.map(([tone, name, matches]) => {
       const group = banks.filter(b => b.tone === tone && (!matches || matches(b)));
       return group.length > 0 && <section key={name} className={styles.subjectCard} data-subject-tone={tone} aria-label={name}>
@@ -92,8 +91,8 @@ export function PastPaperHub({ banks, qualification, boards }: { banks: HubBank[
       <h2>{GUIDE[qualification].title}</h2>
       <p>{GUIDE[qualification].body}</p>
     </section>}
-    {qualification && <Link className={styles.practice} href="/#question-banks">Practise past-paper questions by topic instead <ArrowRight aria-hidden="true" weight="bold" /></Link>}
-    {qualification && HUB_GUIDES[qualification]?.map(guide => <Link key={guide.href} className={styles.practice} href={guide.href}>{guide.label} <ArrowRight aria-hidden="true" weight="bold" /></Link>)}
+    {qualification && <IntentPrefetchLink className={styles.practice} href="/#question-banks">Practise past-paper questions by topic instead <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
+    {qualification && HUB_GUIDES[qualification]?.map(guide => <IntentPrefetchLink key={guide.href} className={styles.practice} href={guide.href}>{guide.label} <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>)}
     {faq.length > 0 && <section className={styles.faq} aria-labelledby="hub-faq">
       <h2 id="hub-faq">Questions</h2>
       {faq.map(item => <details key={item.q}><summary>{item.q}<CaretDown aria-hidden="true" /></summary><p>{item.a}</p></details>)}

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentPrefetchLink as Link } from "@/components/IntentPrefetchLink";
 import { useState, type CSSProperties } from "react";
 import type { CourseGroup } from "@/lib/course-notes/config";
 import { toneOf } from "@/lib/course-notes/tone";
@@ -182,7 +182,7 @@ export function CourseHomeView({ name, base, crumbs, guide, topics, items, group
         <div className={styles.courseTools}>
           <LessonSearch items={visible} />
           {next?.href ? (
-            <Link className={styles.continue} href={next.href}>
+            <Link eager className={styles.continue} href={next.href}>
               <span>
                 <small>Continue</small>
                 {next.item} {next.name}

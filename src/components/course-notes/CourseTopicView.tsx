@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentPrefetchLink as Link } from "@/components/IntentPrefetchLink";
 import { useId, useState, type CSSProperties } from "react";
 import type { StageLesson, TopicStage } from "@/lib/course-notes/practice";
 import type { PerView, ViewLevel } from "@/lib/course-notes/types";
@@ -101,7 +101,7 @@ export function CourseTopicView({ topic, courseHref, stages }: { topic: { n: num
           <div className={styles.tActions}>
             <LevelSwitch level={level} onChange={setLevel} />
             <Link className={styles.btnQuiet} href={topic.cheatSheetHref}>{topic.name} cheat sheet</Link>
-            {next?.href ? <Link className={styles.btnPrimary} href={next.href}>Continue: {next.item} →</Link> : null}
+            {next?.href ? <Link eager className={styles.btnPrimary} href={next.href}>Continue: {next.item} →</Link> : null}
           </div>
         </div>
       </div>
