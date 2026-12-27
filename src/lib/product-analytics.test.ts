@@ -87,6 +87,7 @@ describe("PostHog product analytics", () => {
       persistence: "memory",
       disable_cookie: true,
       disable_session_recording: true,
+      disable_surveys: true,
       advanced_disable_flags: false,
       advanced_disable_feature_flags: true,
       capture_exceptions: false,
