@@ -25,6 +25,6 @@ export async function exportWorksheetPdf({ bank, questions, title, marker, onPro
   assertCurrent();
   // Throwing from progress cancels a build whose image loads outlive the scope, before the final save.
   const progress = (complete: number, total: number) => { assertCurrent(); onProgress?.(complete, total); };
-  const { heldRows } = await downloadQuestionPdf(attachPdfAssetMetadata(records, assets), "both", progress, marker, answerPlacement, { title, bankSlug: bank });
+  const { heldRows } = await downloadQuestionPdf(attachPdfAssetMetadata(records, assets), "both", progress, marker, answerPlacement, { title, bankSlug: bank }, isCurrent);
   return { heldNotice: heldRows.length ? pdfHeldNotice(heldRows) : null };
 }

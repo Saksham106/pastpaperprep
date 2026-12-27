@@ -4,7 +4,7 @@ const { track } = vi.hoisted(() => ({ track: vi.fn() }));
 vi.mock("@/lib/product-analytics", () => ({ trackProductEvent: track }));
 
 import { loadAssetImage } from "@/lib/pdf-export";
-import { assetRelayPreferred, relayedAssetUrl, resetAssetRelayForTests } from "@/lib/asset-relay";
+import { assetRelayPreferred, confirmAssetRelay, relayedAssetUrl, resetAssetRelayForTests } from "@/lib/asset-relay";
 
 const R2 = "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/pastpaperprep-assets/0654/q1.webp?X-Amz-Signature=abc";
 
@@ -49,5 +49,26 @@ describe("PDF images from a blocked storage host", () => {
     expect(assetRelayPreferred()).toBe(false);
     await expect(loadAssetImage("https://free.pastpaperprep.com/q1.webp")).rejects.toThrow();
     expect(requested).toEqual([R2, relayedAssetUrl(R2), "https://free.pastpaperprep.com/q1.webp"]);
+  });
+
+  it("does not touch the relay or its preference when the export is cancelled mid-load", async () => {
+    const cancelled = new DOMException("PDF request scope expired", "AbortError");
+    const requested: string[] = [];
+    vi.stubGlobal("Image", class { set src(value: string) { requested.push(value); } });
+    const direct = new AbortController();
+    const load = loadAssetImage(R2, direct.signal);
+    direct.abort(cancelled);
+    await expect(load).rejects.toMatchObject({ name: "AbortError" });
+    // Clearing the source is what stops the browser's download.
+    expect(requested).toEqual([R2, ""]);
+
+    confirmAssetRelay("pdf", R2);
+    requested.length = 0;
+    const relayed = new AbortController();
+    const second = loadAssetImage(R2, relayed.signal);
+    relayed.abort(cancelled);
+    await expect(second).rejects.toMatchObject({ name: "AbortError" });
+    expect(requested).toEqual([relayedAssetUrl(R2), ""]);
+    expect(assetRelayPreferred()).toBe(true);
   });
 });

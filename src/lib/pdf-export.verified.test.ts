@@ -175,7 +175,7 @@ describe("real worksheet image placement", () => {
     expect(text).toHaveBeenCalledWith("Question 1", expect.any(Number), 15.2);
     expect(images[0][4] / (513 * 25.4 / 72)).toBeGreaterThan(0.98);
     expect(text).toHaveBeenCalledWith("Question 1 (continued)", expect.any(Number), expect.any(Number));
-    expect(verifyBytes).toHaveBeenCalledWith("https://signed.test/q11.webp", approved.entries["0606-2016-june-13-q11"].imageSha256);
+    expect(verifyBytes).toHaveBeenCalledWith("https://signed.test/q11.webp", approved.entries["0606-2016-june-13-q11"].imageSha256, expect.any(AbortSignal));
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:q11.webp");
   });
 
@@ -322,7 +322,7 @@ describe("real worksheet image placement", () => {
     expect(images.every((call) => Math.abs(call[4] - 513 * 25.4 / 72) < 1e-4)).toBe(true);
     expect(images.map((call) => call[5])).toEqual([expect.closeTo(735.43 * 25.4 / 72, 4), expect.closeTo(755.55 * 25.4 / 72, 4)]);
     expect(addPage).not.toHaveBeenCalledWith("a3", expect.anything());
-    expect(verifyBytes).toHaveBeenCalledWith("https://signed.test/0580-q11.webp", "d9019dbe02bcbd7beaa089dae81a933e429e10a164b2cf7719f96216710ed0e6");
+    expect(verifyBytes).toHaveBeenCalledWith("https://signed.test/0580-q11.webp", "d9019dbe02bcbd7beaa089dae81a933e429e10a164b2cf7719f96216710ed0e6", expect.any(AbortSignal));
     expect(text).toHaveBeenCalledWith("9 marks", expect.any(Number), expect.any(Number), { align: "right" });
   });
 
@@ -338,7 +338,7 @@ describe("real worksheet image placement", () => {
     await downloadQuestionPdf([middle], "questions");
     const images = addImage.mock.calls.filter((call) => call[1] === "JPEG");
     expect(images.map((call) => call[5])).toEqual([expect.closeTo(720 * 25.4 / 72, 4), expect.closeTo(720 * 25.4 / 72, 4)]);
-    expect(verifyBytes).toHaveBeenCalledWith("https://signed.test/middle-blank.webp", "a".repeat(64));
+    expect(verifyBytes).toHaveBeenCalledWith("https://signed.test/middle-blank.webp", "a".repeat(64), expect.any(AbortSignal));
   });
 
   it("keeps a multi-page question as one image when it already fits A4 at source size", async () => {

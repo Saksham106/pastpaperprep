@@ -48,6 +48,8 @@ describe("exportWorksheetPdf", () => {
     const progress = vi.fn();
     await expect(exportWorksheetPdf({ bank: "igcse", questions: [meta("a", 1)], title: "x", isCurrent: () => current, onProgress: progress })).rejects.toMatchObject({ name: "AbortError" });
     expect(progress).not.toHaveBeenCalled();
+    // The builder checks the same scope before every image it requests.
+    expect(downloadQuestionPdf.mock.calls[0][6]()).toBe(false);
   });
 
   it("returns the print-review notice when images were held", async () => {

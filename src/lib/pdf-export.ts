@@ -4,7 +4,8 @@ import { formatMcqAnswer, type McqAnswer } from "@/lib/mcq-answer";
 import type { SignedAsset } from "@/lib/signed-assets";
 import type { SourcePrintSegment } from "@/lib/print-geometry";
 import { fetchVerifiedImageBlob } from "@/lib/verified-asset-bytes";
-import { loadWithAssetRelay } from "@/lib/asset-relay";
+import { fetchWithAssetRelay, loadWithAssetRelay, signedLinkLapsed } from "@/lib/asset-relay";
+import { createPdfImageQueue, type PdfImageRequest } from "@/lib/pdf-image-queue";
 import { calculatorBadgeText } from "@/lib/calculator-policy.mjs";
 import { verify0606PdfMetadata } from "@/lib/verified-0606-client";
 import type { BankSlug } from "@/lib/catalog";
@@ -273,19 +274,89 @@ export function darkenPdfPixel(value: number): number {
   return Math.round(255 * Math.pow(bounded / 255, 1.35));
 }
 
-function loadImage(source: string): Promise<HTMLImageElement> {
+function loadImage(source: string, signal?: AbortSignal): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
+    signal?.throwIfAborted();
     const image = new window.Image();
+    const settle = () => { image.onload = null; image.onerror = null; signal?.removeEventListener("abort", stop); };
+    const stop = () => { settle(); image.src = ""; reject(signal!.reason); };
+    signal?.addEventListener("abort", stop, { once: true });
     image.crossOrigin = "anonymous";
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Could not load ${source}`));
+    image.onload = () => { settle(); resolve(image); };
+    image.onerror = () => { settle(); reject(new Error(`Could not load ${source}`)); };
     image.src = source;
   });
 }
 
 /** A signed question or mark-scheme image; one the storage host won't serve is tried through the same-site relay. */
-export function loadAssetImage(source: string): Promise<HTMLImageElement> {
-  return loadWithAssetRelay(source, loadImage);
+export function loadAssetImage(source: string, signal?: AbortSignal): Promise<HTMLImageElement> {
+  return loadWithAssetRelay(source, (src) => loadImage(src, signal));
+}
+
+async function loadImageBlob(blob: Blob, signal: AbortSignal): Promise<HTMLImageElement> {
+  const objectUrl = URL.createObjectURL(blob);
+  try { return await loadImage(objectUrl, signal); }
+  finally { URL.revokeObjectURL(objectUrl); }
+}
+
+/** Storage answered that it won't serve this image (missing or expired): trying again can't help. */
+class PdfImageRefusedError extends Error {}
+
+/** An image element can't say why it failed, so a retry fetches the image, which can. */
+async function refetchAssetImage(source: string, signal: AbortSignal): Promise<HTMLImageElement> {
+  let refused = false;
+  try {
+    const response = await fetchWithAssetRelay(source, { mode: "cors", signal });
+    if (response.ok) return await loadImageBlob(await response.blob(), signal);
+    refused = response.status >= 400 && response.status < 500 && response.status !== 408 && response.status !== 429;
+  } catch { signal.throwIfAborted(); }
+  const message = `Could not load ${source}`;
+  throw refused ? new PdfImageRefusedError(message) : new Error(message);
+}
+
+async function loadPdfImage({ source, sha256 }: PdfImageRequest, signal: AbortSignal, retry: number): Promise<HTMLImageElement> {
+  if (sha256) return loadImageBlob(await fetchVerifiedImageBlob(source, sha256, signal), signal);
+  return retry ? refetchAssetImage(source, signal) : loadAssetImage(source, signal);
+}
+
+/** Only a lost connection is worth another try; for a reviewed crop, a refusal or a wrong hash is final. */
+function canRetryPdfImage(error: unknown, { source, sha256 }: PdfImageRequest): boolean {
+  if (signedLinkLapsed(source)) return false;
+  return sha256 ? error instanceof TypeError : !(error instanceof PdfImageRefusedError);
+}
+
+/**
+ * How to load one crop. A crop with hidden parts must be bound to the exact bytes they were reviewed on;
+ * null when that binding is incomplete, which the page builder refuses to print.
+ */
+function pdfImageRequest(
+  source: string, physicalSizePt?: readonly [number, number] | null, sourceSegments?: readonly SourcePrintSegment[] | null,
+  expectedRaster?: readonly [number, number] | null,
+): PdfImageRequest | null {
+  const excluded = sourceSegments?.filter((part) => part.include === false) ?? [];
+  if (!excluded.length) return { source };
+  if (excluded.length === sourceSegments!.length || !physicalSizePt || !expectedRaster ||
+    excluded.some((part) => !part.imageSha256 || part.imageSha256 !== excluded[0].imageSha256)) return null;
+  return { source, sha256: excluded[0].imageSha256! };
+}
+
+/** Every image the jobs will print, in print order. */
+function pdfImageRequests(jobs: readonly PdfJob<PdfExportQuestion>[], stimulusSkips: ReadonlyMap<string, number>): PdfImageRequest[] {
+  return jobs.flatMap(({ question, kind }) => {
+    if (kind === "answer") {
+      if (question.mcqAnswer) return [];
+      return question.markschemeImages.map((source, index) => pdfImageRequest(source,
+        question.markschemePrintSizesPt?.[index], question.markschemePrintSegments?.[index], question.markschemeRasterSizesPx?.[index]));
+    }
+    return question.questionImages.map((source, index) => pdfImageRequest(source,
+      question.questionPrintSizesPt?.[index], question.questionPrintSegments?.[index], question.questionRasterSizesPx?.[index]))
+      .slice(skippedStimulusImages(question, stimulusSkips));
+  }).filter((request) => request !== null);
+}
+
+/** Leading case-study images this question leaves out; its own last image always prints. */
+function skippedStimulusImages(question: PdfExportQuestion, stimulusSkips: ReadonlyMap<string, number>): number {
+  return Math.max(0, Math.min(stimulusSkips.get(question.id) ?? 0, question.questionImages.length - 1));
 }
 
 function imageData(image: HTMLImageElement, format: "image/jpeg" | "image/png" = "image/jpeg"): { data: string; width: number; height: number } {
@@ -298,6 +369,16 @@ function imageData(image: HTMLImageElement, format: "image/jpeg" | "image/png" =
   return { data: canvas.toDataURL(format, 0.98), width: image.naturalWidth, height: image.naturalHeight };
 }
 
+/**
+ * Frees a canvas's pixels (about 6 MB a page) at once instead of leaving them to the garbage collector, which falls
+ * behind when images arrive close together. Over five 50-question exports the highest peak was 811 MB with this and
+ * 1,086 MB without (2026-12-27, 12 images ahead).
+ */
+function releaseCanvas(canvas: HTMLCanvasElement) {
+  canvas.width = 0;
+  canvas.height = 0;
+}
+
 /** The image's RGBA pixels on a white page, as the worksheet prints it. */
 function imagePixels(image: HTMLImageElement): Uint8ClampedArray {
   const canvas = document.createElement("canvas");
@@ -308,7 +389,9 @@ function imagePixels(image: HTMLImageElement): Uint8ClampedArray {
   context.fillStyle = "#ffffff";
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, 0, 0);
-  return context.getImageData(0, 0, canvas.width, canvas.height).data;
+  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+  releaseCanvas(canvas);
+  return data;
 }
 
 type PreparedPdfImage = {
@@ -354,6 +437,8 @@ export async function downloadQuestionPdf(
   accountMarker?: string,
   answerPlacement: PdfAnswerPlacement = "all-answers-last",
   cover?: PdfCover,
+  /** False once the export was cancelled or the account changed: no further image is requested. */
+  isCurrent?: () => boolean,
 ): Promise<{ heldRows: PdfHeldRow[] }> {
   const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF({ unit: "mm", format: "a4" });
@@ -474,6 +559,7 @@ export async function downloadQuestionPdf(
     drewContent = true;
     pdf.addImage(image.canvas.toDataURL("image/jpeg", 0.98), "JPEG",
       placement.xMm, nextImageY, placement.widthMm, placement.heightMm);
+    releaseCanvas(image.canvas);
     nextImageY += placement.heightMm + 4;
     if (placement.heldReason && placement.scale < PDF_REVIEW_SCALE) {
       heldRows.push({ questionId, kind, imageIndex, reason: placement.heldReason, scale: placement.scale });
@@ -567,19 +653,9 @@ export async function downloadQuestionPdf(
     tailTrim: "off" | "blank" | "blank-and-footer" = "off",
   ) => {
     const excluded = sourceSegments?.filter((part) => part.include === false) ?? [];
-    let loaded: HTMLImageElement;
-    if (excluded.length) {
-      if (excluded.length === sourceSegments!.length || !physicalSizePt || !expectedRaster ||
-        excluded.some((part) => !part.imageSha256 || part.imageSha256 !== excluded[0].imageSha256)) {
-        throw new Error("Reviewed furniture exclusion lacks a bound source image hash");
-      }
-      const blob = await fetchVerifiedImageBlob(source, excluded[0].imageSha256!);
-      const objectUrl = URL.createObjectURL(blob);
-      try { loaded = await loadImage(objectUrl); }
-      finally { URL.revokeObjectURL(objectUrl); }
-    } else {
-      loaded = await loadAssetImage(source);
-    }
+    const request = pdfImageRequest(source, physicalSizePt, sourceSegments, expectedRaster);
+    if (!request) throw new Error("Reviewed furniture exclusion lacks a bound source image hash");
+    const loaded = await images.take(request);
     if (expectedRaster && (loaded.naturalWidth !== expectedRaster[0] || loaded.naturalHeight !== expectedRaster[1])) {
       throw new Error("Signed image raster dimensions differ from verified source geometry");
     }
@@ -833,7 +909,8 @@ export async function downloadQuestionPdf(
   let completed = 0;
   const jobs = orderPdfJobs(questions, content, answerPlacement);
   const stimulusSkips = sharedStimulusSkips(jobs);
-  for (const { question, kind } of jobs) {
+  const images = createPdfImageQueue({ requests: pdfImageRequests(jobs, stimulusSkips), load: loadPdfImage, canRetry: canRetryPdfImage, isCurrent });
+  const printJob = async ({ question, kind }: PdfJob<PdfExportQuestion>) => {
     if (!(kind === "answer" && question.mcqAnswer)) flushMcqKey();
     if (content === "both" && answerPlacement === "all-answers-last" && kind === "answer" && currentSection !== "Answers") {
       currentSection = "Answers";
@@ -846,7 +923,7 @@ export async function downloadQuestionPdf(
     const label: PdfLabel = { heading: kind === "question" ? `Question ${position}` : `Question ${position} · Mark scheme`, source: pdfSourceLabel(question) };
     if (kind === "question") {
       if (!question.questionImages.length) throw new Error(`Question image is missing for ${question.id}`);
-      const skipped = Math.min(stimulusSkips.get(question.id) ?? 0, question.questionImages.length - 1);
+      const skipped = skippedStimulusImages(question, stimulusSkips);
       let firstRendered = true;
       for (const [index, source] of question.questionImages.entries()) {
         if (index < skipped) continue;
@@ -897,7 +974,9 @@ export async function downloadQuestionPdf(
       }
     }
     if (kind === "answer" || content === "questions") onProgress?.(++completed, total);
-  }
+  };
+  try { for (const job of jobs) await printJob(job); }
+  finally { images.close(); }
 
   flushMcqKey();
   if (pages === 0 || !drewContent) throw new Error("There is nothing to export");

@@ -180,7 +180,8 @@ export async function loadWithAssetRelay<T>(url: string, load: (src: string) => 
   if (assetRelayPreferred()) {
     try {
       return await load(relayedAssetUrl(url));
-    } catch {
+    } catch (error) {
+      if (isAbort(error)) throw error;
       // An image can't tell an expired link from a failed relay; an expired one fails direct too.
       if (!signedLinkLapsed(url)) abandonAssetRelay();
       return load(url);
@@ -189,12 +190,13 @@ export async function loadWithAssetRelay<T>(url: string, load: (src: string) => 
   try {
     return await load(url);
   } catch (error) {
-    if (!shouldTryAssetRelay(url)) throw error;
+    if (isAbort(error) || !shouldTryAssetRelay(url)) throw error;
     try {
       const loaded = await load(relayedAssetUrl(url));
       confirmAssetRelay("pdf", url);
       return loaded;
-    } catch {
+    } catch (relayError) {
+      if (isAbort(relayError)) throw relayError;
       abandonAssetRelay();
       throw error;
     }
