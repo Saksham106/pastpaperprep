@@ -23,6 +23,13 @@ Do not count a Google chooser or enabled-provider toggle as a completed login. A
 - Typed-code signup conversion uses the provider's confirmation-token verification boundary rather than a client form label. Supabase supports token-family aliases: invite confirmation codes can satisfy signup verification, and recovery codes can satisfy the combined email fallback. Do not describe these as strictly isolated provider flows. The existing Google first-signup classifier remains a two-minute provider-timestamp heuristic with stable event-key deduplication, not a new authoritative event ledger.
 - Explicit Google flows carry their own PKCE flow ID. Legacy callbacks and recovery starts retain their existing latest-verifier behavior; this is not a claim that all concurrent recovery starts are isolated.
 
+## Signing keys
+
+`src/lib/supabase/signing-keys.json` holds the production project's **public** signing keys, copied from `<project URL>/auth/v1/.well-known/jwks.json`. The proxy and server client check sessions against it without downloading anything. A key id that isn't in the file is downloaded as before, and other Supabase projects ignore the file. Never add a key with a private `d` field.
+
+- **Planned rotation:** create the standby key in Supabase, add its public key to the file and deploy, then rotate. If the file is late, sign-in still works; only the speed-up is lost. Once Supabase shows the old key as revoked, remove it from the file.
+- **Leaked or revoked key:** rotate and revoke it in Supabase, and at the same time remove it from the file and deploy. **Until that deploy is live, our own session checks still accept tokens signed with the revoked key**; without the file they would stop within about 10 minutes. Afterwards, don't roll back to a deployment that still ships the key.
+
 ## Microsoft sign-in
 
 "Continue with Microsoft" uses Supabase's `azure` provider with the `email` scope, the same PKCE callback as Google (`provider=microsoft` on `/auth/callback`), and `/login?error=microsoft` on failure. The button sends students straight to Supabase's `/authorize`, so **enable the provider before the code reaches production**. If Azure is off, Supabase rejects the request at `/authorize` before our callback runs. The student is left on a bare Supabase error page, and `/login?error=microsoft` never shows. If Azure is ever disabled, hide or revert the Microsoft button in the same release. Errors after Microsoft's consent screen (cancelled consent, an expired secret) do return through the callback to `/login?error=microsoft`.
