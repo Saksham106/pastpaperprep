@@ -5,12 +5,9 @@ import { getCatalogBanksForDisplay } from "@/lib/catalog";
 import { CookieSettingsLink } from "@/components/CookieSettingsLink";
 import { IB_BIOLOGY_NOTES_HREF, IB_BUSINESS_MANAGEMENT_NOTES_HREF, IB_CHEMISTRY_NOTES_HREF, IB_COMPUTER_SCIENCE_NOTES_HREF, IB_ECONOMICS_NOTES_HREF, IB_HISTORY_NOTES_HREF, IB_ESS_NOTES_HREF, IB_MATHS_AI_NOTES_HREF, IB_PHYSICS_NOTES_HREF, IB_PSYCHOLOGY_NOTES_HREF, IGCSE_ADDITIONAL_MATHS_NOTES_HREF, IGCSE_BIOLOGY_NOTES_HREF, IGCSE_CHEMISTRY_NOTES_HREF, IGCSE_COORDINATED_SCIENCES_NOTES_HREF, IGCSE_COMPUTER_SCIENCE_NOTES_HREF, IGCSE_ECONOMICS_NOTES_HREF, IGCSE_MATHS_NOTES_HREF, IGCSE_PHYSICS_NOTES_HREF, NOTES_INDEX_HREF, aaNotesVisible, ibBiologyNotesVisible, ibBusinessManagementNotesVisible, ibChemistryNotesVisible, ibComputerScienceNotesVisible, ibEconomicsNotesVisible, ibEssNotesVisible, ibHistoryNotesVisible, ibMathsAiNotesVisible, ibPhysicsNotesVisible, ibPsychologyNotesVisible, igcseAdditionalMathsNotesVisible, igcseBiologyNotesVisible, igcseChemistryNotesVisible, igcseCoordinatedSciencesNotesVisible, igcseComputerScienceNotesVisible, igcseEconomicsNotesVisible, igcseMathsNotesVisible, igcsePhysicsNotesVisible } from "@/lib/course-notes/visibility";
 import { pastPaperLinksEnabled } from "@/lib/past-paper-nav";
+import { FooterGroup } from "@/components/FooterGroup";
 import { FooterSkyline } from "@/components/FooterSkyline";
 import { GooglePreferredSourceButton } from "@/components/GooglePreferredSourceButton";
-
-function FooterGroup({ title, links }: { title: string; links: readonly (readonly [string, string])[] }) {
-  return <section className="footer-group"><h2>{title}</h2><div>{links.map(([href, label]) => <IntentPrefetchLink href={href} key={href}>{label}</IntentPrefetchLink>)}</div></section>;
-}
 
 export function SiteFooter() {
   const banks = getCatalogBanksForDisplay();
