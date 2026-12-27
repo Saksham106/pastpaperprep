@@ -7,7 +7,7 @@ import { getSubtopicGroups, getTopicOptions } from "@/lib/taxonomy-router";
 import { filterQuestions } from "@/lib/question-filter";
 import { displayedQuestionSubtopics } from "@/lib/presentation";
 import { metadataFromRaw } from "../../scripts/generate-bank-index.mjs";
-import { project0625Sections } from "@/lib/igcse-0625-official.mjs";
+import { project0625Sections } from "@/lib/igcse-0625-projection.mjs";
 
 type SourceRow = Parameters<typeof normalizeBankQuestions>[1][number] & { id: string; courseEra: string; primaryTopic: string | null; subtopics: string[] };
 const source = (JSON.parse(readFileSync(join(process.cwd(), "src/data/production/igcse-physics-0625.json"), "utf8")) as { questions: SourceRow[] }).questions;

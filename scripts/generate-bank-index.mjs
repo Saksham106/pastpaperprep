@@ -11,7 +11,7 @@ import { project0606Topics } from "../src/lib/igcse-0606-official.mjs";
 import { project0455Sections } from "../src/lib/igcse-0455-official.mjs";
 import { project0610Sections } from "../src/lib/igcse-0610-official.mjs";
 import { project0654Sections } from "../src/lib/igcse-0654-official.mjs";
-import { project0625Sections } from "../src/lib/igcse-0625-official.mjs";
+import { project0625Sections } from "../src/lib/igcse-0625-projection.mjs";
 import { project0620Sections } from "../src/lib/igcse-0620-official.mjs";
 import { currentLabelTags, legacyAaItems } from "../src/lib/current-syllabus-tags.mjs";
 import { applyIbChemistryLabels } from "../src/lib/ib-chemistry-labels.mjs";

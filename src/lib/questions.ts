@@ -35,7 +35,7 @@ import biologyOfficialOverlay from "@/data/ib-biology-official-subtopics/overlay
 import { resolveCourseRoute, type CourseRoute } from "@/lib/course-route";
 import { project0610Sections } from "@/lib/igcse-0610-official.mjs";
 import { project0654Sections } from "@/lib/igcse-0654-official.mjs";
-import { project0625Sections } from "@/lib/igcse-0625-official.mjs";
+import { project0625Sections } from "@/lib/igcse-0625-projection.mjs";
 import { project0620Sections } from "@/lib/igcse-0620-official.mjs";
 import { currentLabelTags, legacyAaItems } from "@/lib/current-syllabus-tags.mjs";
 import { ibChemistryExtensionLabels } from "@/lib/reviewed-ib-chemistry-labels";
