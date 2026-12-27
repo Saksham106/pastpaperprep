@@ -99,6 +99,18 @@ describe('production delivery from the public free bucket', () => {
     manifest(swapped);
     expect(await wholePaperArchiveEnabled()).toBe(false);
   });
+  it('checks the receipt and the set of manifests on every call, not only the first', async () => {
+    manifest();
+    const receipt = productionReceipt();
+    expect(await wholePaperArchiveEnabled()).toBe(true);
+    saveReceipt({ ...receipt, mappingSha256: 'b'.repeat(64) });
+    expect(await wholePaperArchiveEnabled()).toBe(false);
+    saveReceipt(receipt);
+    expect(await wholePaperArchiveEnabled()).toBe(true);
+    const other = fixture('ib-hl'); const bytes = Buffer.from('%PDF-1.7\nuncovered'); other.papers[0].documents.question = { sha256: hash(bytes), bytes: bytes.length, pages: 1 };
+    manifest(other);
+    expect(await wholePaperArchiveEnabled()).toBe(false);
+  });
 });
 
 function bindings(relativePath = 'paper.pdf') {

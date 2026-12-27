@@ -179,6 +179,19 @@ function committedManifests(): WholePaperManifest[] | null {
   }
   return manifests;
 }
+type Seals = { objectCount: number; objectsSha256: string; mappingSha256: string };
+let lastSeals: (Seals & { manifests: readonly WholePaperManifest[] }) | null = null;
+/** Whether the receipt covers exactly these manifests' documents. Digesting ~8,000 documents took most of every past-paper
+ * page's gate check, so the digests are kept while every manifest is the very object readManifest returned last time;
+ * a changed file is a new object (see MANIFESTS), so its digests are always made again. */
+function sealedBy(receipt: Seals, manifests: readonly WholePaperManifest[]): boolean {
+  let seals = lastSeals;
+  if (!seals || seals.manifests.length !== manifests.length || !manifests.every((manifest, i) => manifest === seals!.manifests[i])) {
+    const { sizes, refs } = approvedPapers(manifests);
+    lastSeals = seals = { manifests, objectCount: sizes.size, objectsSha256: paperObjectsDigest(sizes), mappingSha256: paperMappingDigest(refs) };
+  }
+  return seals.objectCount > 0 && receipt.objectCount === seals.objectCount && receipt.objectsSha256 === seals.objectsSha256 && receipt.mappingSha256 === seals.mappingSha256;
+}
 /** Production opens only when the committed receipt proves that every approved PDF was read back,
  * byte for byte, from free.pastpaperprep.com, and seals which PDF serves each bank/paper/role.
  * Any manifest change, including swapping two documents, closes it until a new readback. */
@@ -188,10 +201,7 @@ function productionEnabled(): boolean {
     const receipt: unknown = JSON.parse(checkedRead(join(process.cwd(), 'src/data/paper-archive-readback.json'), 64 * 1024).toString('utf8'));
     const manifests = committedManifests();
     if (!manifests || !validPublicReadback(receipt)) return false;
-    const { sizes, refs } = approvedPapers(manifests);
-    return sizes.size > 0 && receipt.objectCount === sizes.size
-      && receipt.objectsSha256 === paperObjectsDigest(sizes)
-      && receipt.mappingSha256 === paperMappingDigest(refs);
+    return sealedBy(receipt, manifests);
   } catch { return false; }
 }
 /** Metadata alone is not a production activation proof. Does not perform a network call. */
