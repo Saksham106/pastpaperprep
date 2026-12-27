@@ -13,6 +13,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Skips the jobs a pull request can't affect. If this fails, they run.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sql: ${{ steps.affected.outputs.sql }}
+      notes_math: ${{ steps.affected.outputs.notes_math }}
+    steps:
+      # Depth 2 has the base commit; the sparse checkout skips ~900 MB of files.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: scripts/ci-affected-jobs.mjs
+          sparse-checkout-cone-mode: false
+      - id: affected
+        run: node scripts/ci-affected-jobs.mjs | tee -a "$GITHUB_OUTPUT"
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,6 +61,8 @@ jobs:
 
   # Cheap, node-free check that every course lesson's published maths passes SymPy.
   notes-math:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.notes_math != 'false' }}
     runs-on: ubuntu-latest
     # Every lesson of every course, one process per CPU. Run one at a time, 13 courses (~900 lessons) passed 20 minutes.
     timeout-minutes: 30
@@ -124,6 +143,8 @@ jobs:
           NODE_ENV: production
 
   sql:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.sql != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
