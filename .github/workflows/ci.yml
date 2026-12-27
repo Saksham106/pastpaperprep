@@ -15,7 +15,34 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Both only read the checkout, so they run side by side; both always finish and report.
+      - name: Lint and typecheck
+        run: |
+          npm run lint > "$RUNNER_TEMP/lint.log" 2>&1 & lint=$!
+          npm run typecheck > "$RUNNER_TEMP/typecheck.log" 2>&1 & typecheck=$!
+          failed=0
+          wait "$lint" || { failed=1; echo "::error::Lint failed"; }
+          wait "$typecheck" || { failed=1; echo "::error::Typecheck failed"; }
+          for check in lint typecheck; do echo "::group::$check"; cat "$RUNNER_TEMP/$check.log"; echo "::endgroup::"; done
+          exit "$failed"
+
+  # The whole Vitest suite, split over runners by recorded file times (test/shard-sequencer.ts).
+  test:
+    name: test ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,19 +55,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: npm ci
       # The course-notes maths gate needs SymPy; its vitest tests fail on CI if no python is given.
-      - name: Install SymPy for the maths gate
+      - name: Install packages, and SymPy for the maths gate
         run: |
-          python -m venv "$RUNNER_TEMP/notes-venv"
-          "$RUNNER_TEMP/notes-venv/bin/pip" install sympy antlr4-python3-runtime==4.11
+          (
+            python -m venv "$RUNNER_TEMP/notes-venv" &&
+            "$RUNNER_TEMP/notes-venv/bin/pip" install sympy antlr4-python3-runtime==4.11
+          ) > "$RUNNER_TEMP/sympy.log" 2>&1 & sympy=$!
+          npm ci
+          wait "$sympy" || { cat "$RUNNER_TEMP/sympy.log"; exit 1; }
           echo "AA_NOTES_PYTHON=$RUNNER_TEMP/notes-venv/bin/python" >> "$GITHUB_ENV"
-      - name: Lint
-        run: npm run lint
-      - name: Typecheck
-        run: npm run typecheck
       - name: Test
-        run: npm test
+        run: npm test -- --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
   # Cheap, node-free check that every course lesson's published maths passes SymPy.
   notes-math:
