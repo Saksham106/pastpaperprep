@@ -28,6 +28,10 @@ spec = importlib.util.spec_from_file_location("check_math", HERE / "check-math.p
 check_math = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_math)
 
+# Started before the rest: this lesson alone takes ~2 minutes (the next slowest ~20 s), so started late it is all that a
+# runner still waits for. Only the order of work changes; logs keep course and file order.
+SLOWEST = {("ib-math-ai", "1.13")}
+
 
 def warm_parser():
     """Load the LaTeX grammar and fill the parser's lookahead tables, which only record how the fixed grammar reads."""
@@ -75,7 +79,8 @@ def finish(receiver, process):
 
 def run(lessons, jobs):
     """{lesson: (log, exit code)}. This process stays single-threaded, so forking it is safe."""
-    results, running, queue = {}, {}, list(reversed(lessons))
+    results, running = {}, {}
+    queue = sorted(reversed(lessons), key=SLOWEST.__contains__)  # taken from the end
     while queue or running:
         while queue and len(running) < jobs:
             lesson = queue.pop()
