@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run check-math.py over every lesson of every course (CI's notes-math job).
 
-Usage: check-all-math.py [--jobs N] [course ...]      (default: every course, one process per CPU)
+Usage: check-all-math.py [--jobs N] [--shard I/N] [course ...]      (default: every course, one process per CPU)
+--shard 1/2 checks every other lesson and 2/2 the rest, so runners can share the work.
 
 SymPy and its LaTeX parser take longer to load than most lessons take to check, so they are loaded once here and every
 lesson then runs in its own forked child. A child starts from this process's clean state and exits after one lesson,
@@ -86,10 +87,18 @@ def run(lessons, jobs):
     return results
 
 
+def shard(text):
+    index, _, count = text.partition("/")
+    if not (index.isdigit() and count.isdigit() and 1 <= int(index) <= int(count)):
+        raise argparse.ArgumentTypeError("use I/N, such as 1/2")
+    return int(index), int(count)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check the maths of every lesson of every course.")
     parser.add_argument("courses", nargs="*")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    parser.add_argument("--shard", type=shard, default=(1, 1), metavar="I/N")
     args = parser.parse_args()
     courses = args.courses or sorted(path.parent.name for path in NOTES.glob("*/course.json"))
     if not courses:
@@ -102,6 +111,8 @@ def main():
         lessons += [(course, item) for item in items]
         if not items:
             empty.append(course)
+    index, count = args.shard
+    lessons = lessons[index - 1 :: count]
     warm_parser()
     results = run(lessons, max(1, args.jobs))
     failed = []
@@ -114,7 +125,7 @@ def main():
         print(f"No lessons for {course}")
     if failed:
         print("Lessons with a failure:", *failed, sep="\n")
-    print(f"{len(lessons)} lessons in {len(courses)} courses checked, {len(failed)} failed")
+    print(f"{len(lessons)} lessons in {len(courses)} courses checked{f' (shard {index}/{count})' if count > 1 else ''}, {len(failed)} failed")
     return 1 if failed or empty else 0
 
 

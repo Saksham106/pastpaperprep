@@ -46,6 +46,11 @@ jobs:
   notes-math:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Two runners, because GitHub's machines vary: the same check took 203 s on one and 347 s on another.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       # Only the lessons and their checker: the whole repository is ~900 MB.
       - uses: actions/checkout@v4
@@ -58,8 +63,8 @@ jobs:
           python-version: '3.12'
       - run: pip install sympy==1.14.0 antlr4-python3-runtime==4.11
       # Loads SymPy once and forks a clean process per lesson, one per CPU (see the script).
-      - name: Check every lesson's maths, in every course
-        run: python scripts/notes/check-all-math.py
+      - name: Check every lesson's maths, in every course (this runner's half)
+        run: python scripts/notes/check-all-math.py --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
   build:
     runs-on: ubuntu-latest
