@@ -165,6 +165,8 @@ describe("serverless performance boundaries", () => {
     // Per-question 0625 tags stay with the loader and the bank-index generator (igcse-0625-projection.mjs).
     expect(graph.filter((file) => file.startsWith("src/data/current-syllabus-tags/"))).toEqual([]);
     expect(graph).not.toContain("src/data/igcse-physics-0625-current-review-overlay.json");
+    // The retired-id map loads on demand, for shared links with ids the bank doesn't list.
+    expect(graph).not.toContain("src/data/question-id-aliases.json");
   });
 
   it("keeps PDF generation out of the cold explorer entry chunk", () => {
