@@ -35,6 +35,14 @@ test("sums memory over the build's process tree only", () => {
   expect(treeMemory(" 10 1 1024\n 11 10 2048", 10)).toMatchObject({ totalMb: 3, processes: 2 });
 });
 
+test("with extra CI page workers, counts only the two largest, as many as Vercel runs", () => {
+  const ps = [" 10 1 1024 node", " 11 10 2048 next-build", " 12 11 4096 w", " 13 11 3072 w", " 14 11 5120 w", " 15 11 1024 w"].join("\n");
+  expect(treeMemory(ps, 10).totalMb).toBe(16);
+  expect(treeMemory(ps, 10, 2)).toMatchObject({ totalMb: 12, processes: 4, detail: "5 w, 4 w, 2 next-build, 1 node" });
+  // Two workers or fewer: nothing is left out.
+  expect(treeMemory(" 10 1 1024 node\n 11 10 2048 w\n 12 10 3072 w", 10, 2).totalMb).toBe(6);
+});
+
 test("fails only when a budget is set and the peak is over it", () => {
   expect(budgetFailure(7000, 0)).toBeNull();
   expect(budgetFailure(7000, 7168)).toBeNull();

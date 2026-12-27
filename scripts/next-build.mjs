@@ -12,6 +12,9 @@
 //
 // CI's runner has the memory to spare, so there NEXT_BUILD_PARALLEL_TYPECHECK=1 runs steps 2 and 3 side by side. Memory is
 // still sampled per step, so the budget below compares the same number as Vercel's one-after-another build.
+// CI pull requests also set NEXT_BUILD_WORKERS=4 (read by next.config.ts): Next hands each worker one fixed run of pages,
+// so with two, one sits idle while the other finishes the slow pages. The sampled memory then counts only the two largest
+// workers, which is what Vercel runs. Pushes to main build with Vercel's two workers and measure the peak directly.
 //
 // Two heap limits travel in NODE_OPTIONS:
 // - --max-old-space-size (MAIN_HEAP_MB) for the main build process. When both flags are set, V8 uses this one.
@@ -42,6 +45,8 @@ export const WORKER_HEAP_MB = 2560;
 // The type check runs alone (step 2), so it can have more room than the main build process.
 export const TSC_HEAP_MB = 6144;
 const SAMPLE_MS = 2000;
+/** Page workers on Vercel's build machine (`cpus` in next.config.ts). */
+export const VERCEL_WORKERS = 2;
 
 // `next build` is always a production build, regardless of client flags or NODE_ENV.
 // Reject the whole local-fixture path (including symlinks) without deleting user data.
@@ -71,7 +76,8 @@ function acceptsInNodeOptions(option) {
 
 // Sums the resident memory of rootPid and every process below it, from `ps -A -o pid=,ppid=,rss=,comm=` output (RSS in
 // KB). `detail` lists each process's MB and command, largest first, so a peak can be traced to the process behind it.
-export function treeMemory(psOutput, rootPid) {
+// `extraWorkers` page workers beyond Vercel's two are left out: the largest childless processes after the first two.
+export function treeMemory(psOutput, rootPid, extraWorkers = 0) {
   const children = new Map();
   const rss = new Map();
   const names = new Map();
@@ -88,15 +94,17 @@ export function treeMemory(psOutput, rootPid) {
   let largestKb = 0;
   let processes = 0;
   const parts = [];
-  const queue = rss.has(rootPid) ? [rootPid] : [];
-  while (queue.length) {
-    const pid = queue.pop();
+  const tree = rss.has(rootPid) ? [rootPid] : [];
+  for (const pid of tree) tree.push(...(children.get(pid) ?? []));
+  const leaves = tree.filter((pid) => pid !== rootPid && !children.has(pid)).sort((a, b) => rss.get(b) - rss.get(a));
+  const leftOut = new Set(leaves.slice(VERCEL_WORKERS, VERCEL_WORKERS + extraWorkers));
+  for (const pid of tree) {
+    if (leftOut.has(pid)) continue;
     const kb = rss.get(pid) ?? 0;
     totalKb += kb;
     largestKb = Math.max(largestKb, kb);
     processes += 1;
     parts.push([kb, names.get(pid)]);
-    queue.push(...(children.get(pid) ?? []));
   }
   const detail = parts.sort((a, b) => b[0] - a[0]).map(([kb, name]) => `${Math.round(kb / 1024)} ${name}`).join(", ");
   return { totalMb: Math.round(totalKb / 1024), largestMb: Math.round(largestKb / 1024), processes, detail };
@@ -107,9 +115,9 @@ export function budgetFailure(peakMb, budgetMb) {
   return `next-build: peak memory ${peakMb} MB is over the ${budgetMb} MB budget (Vercel's build machine has 8 GB). Lower the build's memory before merging (see scripts/next-build.mjs).`;
 }
 
-function sampleTree(rootPid) {
+function sampleTree(rootPid, extraWorkers) {
   try {
-    return treeMemory(execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss=,comm="], { encoding: "utf8" }), rootPid);
+    return treeMemory(execFileSync("ps", ["-A", "-o", "pid=,ppid=,rss=,comm="], { encoding: "utf8" }), rootPid, extraWorkers);
   } catch {
     return null;
   }
@@ -161,11 +169,12 @@ export async function waitForRewrite(file, since, ended, settleMs = 1000) {
 
 // Runs one step, sampling its process tree into `peak`; resolves with the exit code.
 function runStep(step, env, peak) {
+  const extraWorkers = step.label === "generate" ? Math.max(0, (Number(process.env.NEXT_BUILD_WORKERS) || VERCEL_WORKERS) - VERCEL_WORKERS) : 0;
   return new Promise((resolve) => {
     console.log(`next-build: ${step.label}`);
     const child = spawn(process.execPath, step.args, { env, stdio: "inherit" });
     const timer = setInterval(() => {
-      const now = sampleTree(child.pid);
+      const now = sampleTree(child.pid, extraWorkers);
       if (now && now.totalMb > peak.totalMb) Object.assign(peak, now, { step: step.label });
     }, SAMPLE_MS);
     child.on("exit", (code) => {
