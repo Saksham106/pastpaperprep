@@ -109,6 +109,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The ~16,700 free explanations the past-paper pages print (~130 s to download). A new key each week with no
+      # fallback, so they are all downloaded again weekly; questions added since are downloaded in the build step.
+      - name: Name this week's saved explanations
+        id: explanations
+        run: echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: generated/free-explanations
+          key: free-explanations-v1-${{ steps.explanations.outputs.week }}
       # Runs prebuild generation, next build and the postbuild private-sourcemap check.
       - name: Build
         run: npm run build
@@ -116,6 +125,7 @@ jobs:
           # Vercel builds with NODE_ENV=production; the IB Economics gate requires it.
           # Set here, not job-wide, so `npm ci` still installs devDependencies.
           NODE_ENV: production
+          REUSE_FREE_EXPLANATIONS: "1"
       # Every served bank has an asset manifest, search entries and a public bank index; staged (pending-storage,
       # src/lib/held-banks.mjs) banks have none of these and are absent from the bank index registry.
       - name: Every served bank has an asset manifest and search entries
