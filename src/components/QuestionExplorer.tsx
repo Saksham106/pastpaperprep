@@ -2027,6 +2027,7 @@ access: ExplorerAccess;
         resolvedExportMarker,
         answerPlacement,
         { title: worksheetName.trim() || suggestWorksheetTitle(exportQuestions), bankSlug: bank },
+        live,
       );
       if (!live()) return;
       setPdfStatusKind("success");
