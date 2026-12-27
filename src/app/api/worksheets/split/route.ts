@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { isPlainRecord, withPrivateNoStore } from "@/lib/private-response";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { createClient } from "@/lib/supabase/server";
-import { getBank, type BankSlug } from "@/lib/banks";
+import { getBank } from "@/lib/banks";
 import { hasBankAccess } from "@/lib/access";
+import { loadBankAssetManifest } from "@/lib/asset-manifest";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { validateWorksheet, withCurrentQuestionIds } from "@/lib/worksheets";
 import { MAX_SET_QUESTIONS, setPartTitle } from "@/lib/worksheet-split";
@@ -12,12 +13,6 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MAX_PARTS = 20;
 const FIELDS = ["id", "bank_slug", "title", "question_ids", "content_mode", "revision", "created_at", "updated_at"] as const;
 type Row = Record<(typeof FIELDS)[number], unknown> & { bank_slug: string; question_ids: string[] };
-
-// Loaded lazily, as in ../route.ts: only saves pay the loader's import cost.
-async function loadQuestions(bank: BankSlug) {
-  const { loadBankQuestions } = await import("@/lib/question-loader");
-  return loadBankQuestions(bank);
-}
 
 /**
  * Saves a selection bigger than one set as several sets in one all-or-nothing write. When `source` is given,
@@ -57,11 +52,12 @@ async function handlePOST(request: Request) {
   if (!userId) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   const bank = definitions[0].bank;
   if (!getBank(bank)) return NextResponse.json({ error: "Invalid bank" }, { status: 400 });
-  const [access, questions] = await Promise.all([fetchAccessEntitlements(client as never, userId), loadQuestions(bank)]);
+  const [access, manifest] = await Promise.all([fetchAccessEntitlements(client as never, userId), loadBankAssetManifest(bank).catch(() => null)]);
   if (access.error) return NextResponse.json({ error: "Access could not be verified" }, { status: 503 });
   if (!hasBankAccess(bank, access.rows as never)) return NextResponse.json({ error: "A current bank subscription is required" }, { status: 403 });
-  const canonical = new Set(questions.map((question) => question.id));
-  if (allIds.some((id) => !canonical.has(id))) return NextResponse.json({ error: "One or more questions are no longer available" }, { status: 400 });
+  // The manifest holds every live question id; the question loader would ship and parse the whole corpus for them.
+  if (!manifest) return NextResponse.json({ error: "Worksheets could not be saved" }, { status: 503 });
+  if (allIds.some((id) => !manifest.has(id))) return NextResponse.json({ error: "One or more questions are no longer available" }, { status: 400 });
 
   const { data, error } = await client.rpc("save_worksheet_split", {
     p_operation_id: body.operationId,

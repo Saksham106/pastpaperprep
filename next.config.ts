@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
     "/api/exam-style/worksheets/[course]/[slug]": ["./private/exam-style/**/*.pdf"],
     "/api/assets/sign": ["./generated/asset-manifest/**"],
     "/api/assets/free": ["./generated/asset-manifest/**"],
+    "/api/pdf/sign": ["./generated/asset-manifest/**"],
+    // Saves and edits check question ids against the manifest (`/**` also matches /api/worksheets itself).
+    "/api/worksheets/**": ["./generated/asset-manifest/**"],
     // A practice result also stores the question's main topic, read from the public bank index.
     "/api/study-state": ["./generated/asset-manifest/**", "./public/bank-index/*.json"],
     "/api/questions/search": ["./generated/question-search/**"],

@@ -14,6 +14,15 @@ vi.mock("@/lib/supabase/server", () => ({ createClient }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminClient: () => ({ storage: { from: () => ({ createSignedUrls }) } }) }));
 vi.mock("@aws-sdk/s3-request-presigner", () => ({ getSignedUrl }));
 
+// The production-mode manifest, built as prebuild builds it; CI's test job only generates the preview one.
+vi.mock("@/lib/asset-manifest", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@/lib/asset-manifest")>(),
+  loadBankAssetManifest: async (bank: BankSlug) => new Map(Object.entries(buildBankAssetManifest(await loadBankQuestions(bank)))),
+}));
+
+import { buildBankAssetManifest } from "@/lib/asset-manifest-build";
+import type { BankSlug } from "@/lib/banks";
+import { loadBankQuestions } from "@/lib/question-loader";
 import { POST } from "@/app/api/pdf/sign/route";
 
 function request(body: unknown) {

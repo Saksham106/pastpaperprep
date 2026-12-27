@@ -3,6 +3,7 @@ import { isPlainRecord, withPrivateNoStore } from "@/lib/private-response";
 import { withFailureReporting } from "@/lib/route-failure-reporting";
 import { createClient } from "@/lib/supabase/server";
 import { hasBankAccess } from "@/lib/access";
+import { loadBankAssetManifest } from "@/lib/asset-manifest";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { validateWorksheet, withCurrentQuestionIds } from "@/lib/worksheets";
 
@@ -54,10 +55,10 @@ async function handlePATCH(request: Request, context: { params: Promise<{ id: st
     const access = await fetchAccessEntitlements(client as never, userId);
     if (access.error) return NextResponse.json({ error: "Access could not be verified" }, { status: 503 });
     if (!hasBankAccess(definition.bank, access.rows as never)) return NextResponse.json({ error: "A current bank subscription is required" }, { status: 403 });
-    // Loaded lazily: its import cost only belongs on edits that change questions (see ../route.ts).
-    const { loadBankQuestions } = await import("@/lib/question-loader");
-    const canonical = new Set((await loadBankQuestions(definition.bank)).map((question) => question.id));
-    if (definition.questionIds.some((questionId) => !canonical.has(questionId))) return NextResponse.json({ error: "One or more questions are no longer available" }, { status: 400 });
+    // Live question ids, as in ../route.ts.
+    const manifest = await loadBankAssetManifest(definition.bank).catch(() => null);
+    if (!manifest) return NextResponse.json({ error: "Worksheet could not be updated" }, { status: 503 });
+    if (definition.questionIds.some((questionId) => !manifest.has(questionId))) return NextResponse.json({ error: "One or more questions are no longer available" }, { status: 400 });
   }
   const updates = { title: definition?.name ?? title, ...(definition ? { question_ids: definition.questionIds, content_mode: definition.contentMode } : {}), revision: Number(body.revision) + 1, updated_at: new Date().toISOString() };
   const { data, error } = await client.from("saved_worksheets").update(updates).eq("id", id).eq("user_id", userId).eq("revision", Number(body.revision)).select("id,bank_slug,title,question_ids,content_mode,revision,created_at,updated_at").maybeSingle();

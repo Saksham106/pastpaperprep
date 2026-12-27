@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
-import { withFailureReporting } from "@/lib/route-failure-reporting";
+import { annotateFailureResponse, withFailureReporting } from "@/lib/route-failure-reporting";
 import { canExportPdf, isPreviewQuestion } from "@/lib/access";
-import { authorizeAssetRequests, type AssetRequest, type AuthorizedAssetRequest } from "@/lib/asset-access";
+import type { AssetRequest } from "@/lib/asset-access";
+import { authorizeManifestAssetRequests, loadBankAssetManifest, type ManifestAuthorizedAssetRequest } from "@/lib/asset-manifest";
 import { getBank, type BankSlug } from "@/lib/banks";
 import { fetchAccessEntitlements } from "@/lib/custom-bundle-access";
 import { DAILY_DOWNLOAD_LIMIT_MESSAGE, MAX_PDF_QUESTIONS, pdfWeeklyLimitMessage } from "@/lib/export-limits";
 import { pdfExportKey } from "@/lib/pdf-export-key";
 import type { McqAnswer } from "@/lib/mcq-answer";
-import { loadBankMcqAnswers } from "@/lib/mcq-answer-letters";
 import { premiumAssetSignOptions, previewAssetSignOptions, signPrivateAssetUrls } from "@/lib/private-assets";
-import { loadBankQuestionMap } from "@/lib/question-loader";
 import { currentQuestionId, currentQuestionIds } from "@/lib/question-id-aliases";
 import { printGeometryForSignedAssets } from "@/lib/print-geometry";
 import { createClient } from "@/lib/supabase/server";
@@ -65,11 +64,15 @@ async function handlePOST(request: Request) {
   ) return NextResponse.json({ error: "Invalid PDF export request" }, { status: 400 });
 
   const bank = body.bank as BankSlug;
-  const [canonicalById, mcqAnswers] = await Promise.all([loadBankQuestionMap(bank), loadBankMcqAnswers(bank)]);
+  const manifest = await loadBankAssetManifest(bank).catch(() => null);
+  if (!manifest) return annotateFailureResponse(NextResponse.json({ error: "Private assets are temporarily unavailable" }, { status: 503 }), { bank, stage: "manifest", storage_provider: "local", error_code: "manifest_unavailable" });
   const questionIds = currentQuestionIds(bank, body.questionIds);
   // Answer under the id the client asked for, so a page opened before a question was retired accepts it.
   const requestedIds = new Map(body.questionIds.map((id) => [currentQuestionId(bank, id), id] as const).reverse());
-  const questions = questionIds.map((id) => canonicalById.get(id));
+  const questions = questionIds.map((id) => {
+    const entry = manifest.get(id);
+    return entry ? { id, entry } : undefined;
+  });
   if (questions.some((question) => !question)) {
     return NextResponse.json({ error: "Invalid PDF export request" }, { status: 400 });
   }
@@ -78,7 +81,7 @@ async function handlePOST(request: Request) {
     if (!question) return [];
     const requests: AssetRequest[] = [];
     if (body.content !== "answers") requests.push({ questionId: question.id, kind: "question" });
-    if (body.content !== "questions" && (question.markschemeAssetPaths.length > 0 || mcqAnswers.has(question.id))) {
+    if (body.content !== "questions" && (question.entry.markschemeAssetPaths.length > 0 || question.entry.mcqAnswer)) {
       requests.push({ questionId: question.id, kind: "answer" });
     }
     return requests;
@@ -96,13 +99,14 @@ async function handlePOST(request: Request) {
     return NextResponse.json({ error: "Paid access to this question bank is required for PDF export" }, { status: 403 });
   }
 
-  const authorized: AuthorizedAssetRequest[] = [];
+  const authorized: ManifestAuthorizedAssetRequest[] = [];
   try {
     for (let index = 0; index < assetRequests.length; index += AUTHORIZATION_BATCH_SIZE) {
-      authorized.push(...await authorizeAssetRequests(
+      authorized.push(...authorizeManifestAssetRequests(
         bank,
         assetRequests.slice(index, index + AUTHORIZATION_BATCH_SIZE),
         entitlements,
+        manifest,
       ));
     }
   } catch {

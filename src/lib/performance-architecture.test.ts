@@ -1,14 +1,17 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
+import type { NextConfig } from "next";
 import { describe, expect, it } from "vitest";
+import nextConfig from "../../next.config";
 import { config } from "@/proxy";
 
 function source(path: string) {
   return readFileSync(join(process.cwd(), path), "utf8");
 }
 
-/** Every file a module statically imports (value imports only), resolved like the app's aliases. */
-function clientImportGraph(entry: string) {
+/** Every file a module statically imports (value imports only; `lazy` adds `import()`), resolved like the app's aliases. */
+function clientImportGraph(entry: string, lazy = false) {
   const seen = new Set<string>();
   const resolveSpec = (from: string, spec: string) => {
     const base = spec.startsWith("@/") ? join(process.cwd(), "src", spec.slice(2)) : spec.startsWith(".") ? resolve(dirname(from), spec) : null;
@@ -19,7 +22,12 @@ function clientImportGraph(entry: string) {
     if (seen.has(file)) return;
     seen.add(file);
     if (!/\.(ts|tsx|mjs|js)$/.test(file)) return;
-    for (const match of readFileSync(file, "utf8").matchAll(/^\s*(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']/gm)) {
+    const text = readFileSync(file, "utf8");
+    if (lazy) for (const match of text.matchAll(/\bimport\(\s*["']([^"']+)["']\s*\)(?!\.[A-Z])/g)) {
+      const next = resolveSpec(file, match[1]);
+      if (next) walk(next);
+    }
+    for (const match of text.matchAll(/^\s*(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']/gm)) {
       const next = resolveSpec(file, match[1]);
       if (next) walk(next);
     }
@@ -117,12 +125,28 @@ describe("serverless performance boundaries", () => {
     expect(questions).not.toContain("const rawBanks");
   });
 
-  it("keeps the hot asset routes free of the full question corpus", () => {
-    for (const route of ["src/app/api/assets/sign/route.ts", "src/app/api/assets/free/route.ts", "src/app/api/study-state/route.ts"]) {
-      const graph = clientImportGraph(route);
+  const MANIFEST_ROUTES = ["assets/sign", "assets/free", "study-state", "pdf/sign", "worksheets", "worksheets/[id]", "worksheets/split"];
+
+  it("keeps the routes that read asset manifests free of the full question corpus", () => {
+    for (const route of MANIFEST_ROUTES.map((name) => `src/app/api/${name}/route.ts`)) {
+      // Lazy imports too: a corpus reached by `import()` still ships in the route's function.
+      const graph = clientImportGraph(route, true);
       expect(graph, route).toContain("src/lib/asset-manifest.ts");
       expect(graph, route).not.toContain("src/lib/question-loader.ts");
       expect(graph.some((file) => file.startsWith("src/data/raw/") || file.startsWith("src/data/production/")), route).toBe(false);
+    }
+  });
+
+  it("ships the asset manifests with every route that reads them", async () => {
+    // Without the entry a route can work locally and miss the files on Vercel. Matched as `next build` matches it.
+    const picomatch = createRequire(import.meta.url)("next/dist/compiled/picomatch") as (glob: string, options: object) => (route: string) => boolean;
+    // withPostHogConfig wraps the config in a phase function.
+    const exported = nextConfig as unknown;
+    const resolved = (typeof exported === "function" ? await exported("phase-production-build", { defaultConfig: {} }) : exported) as NextConfig;
+    const includes = Object.entries(resolved.outputFileTracingIncludes ?? {});
+    for (const route of MANIFEST_ROUTES.map((name) => `/api/${name}`)) {
+      const files = includes.filter(([glob]) => picomatch(glob, { dot: true, contains: true })(route)).flatMap(([, paths]) => paths);
+      expect(files, route).toContain("./generated/asset-manifest/**");
     }
   });
 
