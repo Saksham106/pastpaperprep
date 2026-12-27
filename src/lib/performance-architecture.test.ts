@@ -111,6 +111,12 @@ describe("serverless performance boundaries", () => {
     expect(source("src/components/BankQuestionExplorer.tsx")).toMatch(/for \(const origin of assetOriginsForBank\(slug\)\) preconnect\(origin/);
   });
 
+  it("preloads the free asset index at low priority with the fetch() credentials mode", () => {
+    expect(source("src/components/BankQuestionExplorer.tsx")).toContain(
+      'preload(freeAssetIndexPath(slug), { as: "fetch", crossOrigin: "anonymous", fetchPriority: "low" })',
+    );
+  });
+
   it("does not eagerly import every question bank into the shared question module", () => {
     const questions = source("src/lib/questions.ts");
     expect(questions).not.toContain("@/data/raw/");
