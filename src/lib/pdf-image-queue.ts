@@ -1,10 +1,13 @@
 /**
  * Loads a worksheet's images ahead of the page builder, which still uses them one by one in order. Waiting for
- * each image in turn was about 95% of a 50-question export (2026-12-26: 74 s, 12 s with 12 loading ahead).
+ * each image in turn was about 95% of a 50-question export (2026-12-26).
  */
 
-/** Images downloading or waiting to be drawn at any moment. */
-export const PDF_IMAGES_AHEAD = 12;
+/**
+ * Images downloading or waiting to be drawn at any moment. With 12, an export that recovered from a dropped
+ * connection peaked about a quarter above the old one's memory (2026-12-27), too much for older phones.
+ */
+export const PDF_IMAGES_AHEAD = 6;
 /** Waits before each retry: 12 s in all, enough to outlast a switch between Wi-Fi and mobile data. */
 export const PDF_IMAGE_RETRY_DELAYS_MS = [1000, 3000, 8000];
 

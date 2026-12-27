@@ -119,8 +119,7 @@ describe("worksheet PDF images loading ahead", () => {
     const expected = [...paper(20).map((item) => item.questionImages[0]), ...paper(20).map((item) => item.markschemeImages[0])];
     expect(drawn).toEqual(expected);
     expect(imageRequests()).toEqual(expected);
-    expect(peak).toBeGreaterThan(4);
-    expect(peak).toBeLessThanOrEqual(12);
+    expect(peak).toBe(6);
     expect(save).toHaveBeenCalledOnce();
     // Every page's pixels are freed once drawn; waiting for the garbage collector pushed the peak past 1 GB.
     const pages = canvases.filter(({ url }) => url.startsWith("https:"));
