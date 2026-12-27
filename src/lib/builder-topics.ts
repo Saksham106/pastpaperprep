@@ -1,7 +1,7 @@
 import type { BankSlug } from "@/lib/catalog";
 import { EARLIER_MATHS_TOPIC, getMathsPickerGroups, getMathsPickerTopics, isCleanMathsBank, isMathsEarlierToken, mathsPickerLabel } from "@/lib/maths-picker";
 import { formatPublicLabel } from "@/lib/presentation";
-import { filterQuestions, isMainTopic } from "@/lib/question-filter";
+import { filterQuestions, filterableSubtopics, filterableTopics, isMainTopic } from "@/lib/question-filter";
 import type { PublicQuestionMetadata } from "@/lib/question-index";
 import type { UnifiedQuestion } from "@/lib/questions";
 import { getControlledSubtopics, getTopicOptions } from "@/lib/taxonomy-router";
@@ -29,11 +29,26 @@ const asFilterable = (question: BuilderQuestion) => ({
   ...question, skills: question.skills ?? [], secondarySubtopics: [], courseEra: "", searchText: "",
 }) as unknown as UnifiedQuestion;
 
+/** Questions grouped by every label they are listed under, so a tree node looks its questions up instead of filtering the bank. */
+function groupByLabel(questions: readonly UnifiedQuestion[], labelsOf: (question: UnifiedQuestion) => string[]): Map<string, UnifiedQuestion[]> {
+  const groups = new Map<string, UnifiedQuestion[]>();
+  for (const question of questions) {
+    for (const label of new Set(labelsOf(question))) {
+      const group = groups.get(label);
+      if (group) group.push(question); else groups.set(label, [question]);
+    }
+  }
+  return groups;
+}
+
 /** The bank page's own topics and subtopics, so both pages agree on what a topic contains. */
 export function buildTopicIndex(questions: readonly BuilderQuestion[], bank: BankSlug): TopicIndex {
   const filterable = questions.map(asFilterable);
   const maths = isCleanMathsBank(bank);
   const topics = maths ? getMathsPickerTopics(filterable) : getTopicOptions(filterable);
+  const ordered = filterQuestions(filterable, {});
+  const byTopic = groupByLabel(ordered, filterableTopics);
+  const bySubtopic = groupByLabel(ordered, filterableSubtopics);
   const keysById = new Map<string, string[]>();
   const mainKeysById = new Map<string, string[]>();
   const add = (key: string, topic: string, matching: readonly UnifiedQuestion[]) => {
@@ -46,8 +61,8 @@ export function buildTopicIndex(questions: readonly BuilderQuestion[], bank: Ban
   };
   const tree: TopicNode[] = [];
   for (const topic of topics) {
-    const topicMatches = filterQuestions(filterable, { topics: [topic] });
-    if (!topicMatches.length) continue;
+    const topicMatches = byTopic.get(topic);
+    if (!topicMatches) continue;
     add(topicKey(topic), topic, topicMatches);
     // Maths: earlier-syllabus aliases sit only under "Earlier syllabus", as on the bank page.
     const values = maths
@@ -55,8 +70,8 @@ export function buildTopicIndex(questions: readonly BuilderQuestion[], bank: Ban
       : [...getControlledSubtopics(bank, topic)];
     const subtopics: TopicNode["subtopics"] = [];
     for (const value of new Set(values)) {
-      const matching = filterQuestions(filterable, { subtopics: [value] });
-      if (!matching.length) continue;
+      const matching = bySubtopic.get(value);
+      if (!matching) continue;
       const key = subtopicKey(topic, value);
       add(key, topic, matching);
       subtopics.push({ key, label: maths ? mathsPickerLabel(bank, value) : value });

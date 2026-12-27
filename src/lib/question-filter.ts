@@ -4,7 +4,7 @@ import { matchesAllWords, matchesPaper, normalizeSearchText, parseSearchQuery } 
 import { isLocalEconomicsBank } from "@/lib/banks";
 import { routeConfigFor, routePapers, type CourseRouteSelection } from "@/lib/course-route";
 import { AA_BANK_SLUGS } from "@/lib/aa-item-ids";
-import { EARLIER_MATHS_TOPIC, isCleanMathsBank, isEarlierMathsQuestion, mathsSubtopicMatches } from "@/lib/maths-picker";
+import { EARLIER_MATHS_TOPIC, canonicalMathsLabel, isCleanMathsBank, isEarlierMathsQuestion, mathsSubtopicLabels } from "@/lib/maths-picker";
 import { BIOLOGY_0610_EARLIER, BIOLOGY_0610_SECTIONS, display0610Sections } from "@/lib/igcse-0610-official.mjs";
 import { COORDINATED_0654_EARLIER, COORDINATED_0654_SECTIONS, display0654Sections } from "@/lib/igcse-0654-official.mjs";
 import { PHYSICS_0625_EARLIER, PHYSICS_0625_REVIEW, PHYSICS_0625_SECTIONS, display0625Sections } from "@/lib/igcse-0625-official.mjs";
@@ -12,18 +12,27 @@ import { CHEMISTRY_0620_EARLIER, CHEMISTRY_0620_REVIEW, CHEMISTRY_0620_SECTIONS,
 
 /** Reused across sorts so topic sorting does not build a fresh collator per comparison. */
 const topicCollator = new Intl.Collator(undefined, { numeric: true });
-const biology0610CurrentHeadings = new Set<string>([...BIOLOGY_0610_SECTIONS.map((section) => section.title), BIOLOGY_0610_EARLIER]);
-const coordinated0654Headings = new Set<string>([...COORDINATED_0654_SECTIONS.map((section) => section.studentTitle), COORDINATED_0654_EARLIER]);
-const physics0625Headings = new Set<string>([...PHYSICS_0625_SECTIONS.map((section) => section.title), PHYSICS_0625_EARLIER, PHYSICS_0625_REVIEW]);
-const chemistry0620Headings = new Map<string, string>(CHEMISTRY_0620_SECTIONS.map((section) => [section.title, section.code]));
-chemistry0620Headings.set(CHEMISTRY_0620_EARLIER, "earlier:content");
-chemistry0620Headings.set(CHEMISTRY_0620_REVIEW, "unresolved:current");
+
+type OfficialSections = { headings: ReadonlySet<string>; shown: (refs: string[]) => string[] };
+const chemistry0620Titles = new Map<string, string>(CHEMISTRY_0620_SECTIONS.map((section) => [section.code, section.title]));
+/** Banks whose official headings list a question by its section codes, never by a stored label of the same name. */
+const OFFICIAL_SECTIONS: Readonly<Record<string, OfficialSections>> = {
+  "igcse-biology-0610": { headings: new Set([...BIOLOGY_0610_SECTIONS.map((section) => section.title), BIOLOGY_0610_EARLIER]), shown: display0610Sections },
+  "igcse-coordinated-sciences-0654": { headings: new Set([...COORDINATED_0654_SECTIONS.map((section) => section.studentTitle), COORDINATED_0654_EARLIER]), shown: display0654Sections },
+  "igcse-physics-0625": { headings: new Set([...PHYSICS_0625_SECTIONS.map((section) => section.title), PHYSICS_0625_EARLIER, PHYSICS_0625_REVIEW]), shown: display0625Sections },
+  "igcse-chemistry-0620": {
+    headings: new Set([...CHEMISTRY_0620_SECTIONS.map((section) => section.title), CHEMISTRY_0620_EARLIER, CHEMISTRY_0620_REVIEW]),
+    // A question also filed under a second current section carries it as an alias, which the filter finds too.
+    shown: (refs) => [...display0620Sections(refs), ...refs.flatMap((ref) => ref.startsWith("alias_current:") ? chemistry0620Titles.get(ref.slice("alias_current:".length)) ?? [] : [])],
+  },
+};
 
 function includesAny(selected: string[] | undefined, values: string[]): boolean {
   return !selected?.length || selected.some((value) => values.includes(value));
 }
 
-function filterableTopics(question: UnifiedQuestion): string[] {
+/** Every topic the topic filter lists this question under (may repeat). */
+export function filterableTopics(question: UnifiedQuestion): string[] {
   const topics = [question.primaryTopic, ...question.secondaryTopics];
   if (isEarlierMathsQuestion(question)) return [...topics, EARLIER_MATHS_TOPIC];
   // 0610's 2026–28 wording supersedes two older labels. Keep the stored
@@ -51,10 +60,21 @@ export function isMainTopic(question: Pick<UnifiedQuestion, "bankSlug" | "primar
   return main.some((value) => value === topic || (question.bankSlug === "igcse-biology-0610" && canonicalBiology0610Topic(value) === topic));
 }
 
-function filterableSubtopics(question: UnifiedQuestion): string[] {
-  return isLocalEconomicsBank(question.bankSlug)
-    ? [...new Set(question.subtopics)]
-    : [...new Set([...question.subtopics, ...question.skills])];
+/**
+ * Every label the subtopic filter lists this question under (may repeat): the one place each bank's own rules live, so
+ * the filter, the greyed-out subtopics and the paper builder's topic tree can't disagree.
+ */
+export function filterableSubtopics(question: UnifiedQuestion): string[] {
+  if (isLocalEconomicsBank(question.bankSlug)) return question.subtopics;
+  if (isCleanMathsBank(question.bankSlug)) return mathsSubtopicLabels(question);
+  // `skills` is the canonical filterable classification vocabulary. Keep
+  // accepting legacy `subtopics`, but never let a correctly classified
+  // secondary skill disappear because an older bank omitted it there.
+  const stored = [...question.subtopics, ...question.skills];
+  const official = OFFICIAL_SECTIONS[question.bankSlug];
+  return official
+    ? [...stored.filter((label) => !official.headings.has(label)), ...official.shown(question.officialCodeRefs ?? [])]
+    : stored;
 }
 
 export function questionZoneValue(question: UnifiedQuestion): string {
@@ -110,36 +130,13 @@ export function filterQuestions(questions: UnifiedQuestion[], filters: QuestionF
     : filters.topic
       ? [filters.topic]
       : undefined;
+  const selectedSubtopics = filters.subtopics?.map(canonicalMathsLabel);
   const filtered = questions.filter((question) => {
     if (filters.year && question.year !== Number(filters.year)) return false;
     if (filters.paper && question.paper !== Number(filters.paper)) return false;
     if (!includesAny(selectedTopics, filterableTopics(question))) return false;
     if (filters.mainTopicOnly && selectedTopics && !selectedTopics.some((topic) => isMainTopic(question, topic))) return false;
-    // `skills` is the canonical filterable classification vocabulary. Keep
-    // accepting legacy `subtopics`, but never let a correctly classified
-    // secondary skill disappear because an older bank omitted it there.
-    if (filters.subtopics?.length && question.bankSlug === "igcse-biology-0610") {
-      const visible = display0610Sections(question.officialCodeRefs ?? []);
-      const aliases = filterableSubtopics(question);
-      if (!filters.subtopics.some((label) => biology0610CurrentHeadings.has(label) ? visible.includes(label) : aliases.includes(label))) return false;
-    } else if (filters.subtopics?.length && question.bankSlug === "igcse-coordinated-sciences-0654") {
-      const visible = display0654Sections(question.officialCodeRefs ?? []);
-      const aliases = filterableSubtopics(question);
-      if (!filters.subtopics.some((label) => coordinated0654Headings.has(label) ? visible.includes(label) : aliases.includes(label))) return false;
-    } else if (filters.subtopics?.length && question.bankSlug === "igcse-physics-0625") {
-      const visible = display0625Sections(question.officialCodeRefs ?? []);
-      const aliases = filterableSubtopics(question);
-      if (!filters.subtopics.some((label) => physics0625Headings.has(label) ? visible.includes(label) : aliases.includes(label))) return false;
-    } else if (filters.subtopics?.length && question.bankSlug === "igcse-chemistry-0620") {
-      const visible = display0620Sections(question.officialCodeRefs ?? []);
-      const aliases = filterableSubtopics(question);
-      if (!filters.subtopics.some((label) => {
-        const code = chemistry0620Headings.get(label);
-        return code ? visible.includes(label) || (code !== "earlier:content" && code !== "unresolved:current" && question.officialCodeRefs?.includes(`alias_current:${code}`)) : aliases.includes(label);
-      })) return false;
-    } else if (filters.subtopics?.length && isCleanMathsBank(question.bankSlug)) {
-      if (!filters.subtopics.some(value => mathsSubtopicMatches(question, value))) return false;
-    } else if (!includesAny(filters.subtopics, filterableSubtopics(question))) return false;
+    if (selectedSubtopics?.length && !includesAny(selectedSubtopics, filterableSubtopics(question))) return false;
     if (!includesAny(filters.granularLabels, question.granularLabels ?? [])) return false;
     if (!includesAny(filters.officialCodeRefs, question.officialCodeRefs ?? [])) return false;
     if (filters.officialItems?.length && AA_BANK_SLUGS.has(question.bankSlug) && !includesAny(filters.officialItems, question.officialItems ?? [])) return false;
