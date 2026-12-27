@@ -160,6 +160,8 @@ describe("serverless performance boundaries", () => {
     expect(graph).toContain("src/lib/taxonomy-router.ts");
     expect(graph).not.toContain("src/data/igcse-0580-section-retrieval-v3.json");
     expect(graph).not.toContain("src/data/classification/igcse-biology-0610-official-taxonomy-v2.json");
+    // The retired-id map loads on demand, for shared links with ids the bank doesn't list.
+    expect(graph).not.toContain("src/data/question-id-aliases.json");
   });
 
   it("keeps PDF generation out of the cold explorer entry chunk", () => {
