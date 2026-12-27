@@ -70,18 +70,18 @@ async function handlePOST(request: Request) {
     const cleared = await clearPracticeResult({ userId, bank, questionId, grade: body.grade as Grade, stamp: body.stamp as string | undefined });
     if (!cleared.ok) return NextResponse.json({ error: "Study progress could not be updated" }, { status: 503 });
     return NextResponse.json({ saved: false, attempted: true, result: cleared.result });
-  } else {
-    // A grade is given after a reveal, so it also counts as practised (the reveal's own write may still be in flight).
+  } else if (body.action === "attempt") {
     ({ error } = await supabase.from("attempts").upsert(record, {
       onConflict: "user_id,bank_slug,question_id",
       ignoreDuplicates: true,
     }));
-    if (!error && isGrade(body.grade)) {
-      const saved = await recordPracticeResult({ userId, bank, questionId, source: "self", grade: body.grade });
-      if (!saved) error = { message: "result" };
-      // Send back the saved row (with its stamp, so the pick can be cleared later); the tap itself if that read fails.
-      else graded = await currentPracticeResult({ userId, bank, questionId }).catch(() => null);
-    }
+  } else if (isGrade(body.grade)) {
+    // No separate attempts upsert: public.record_practice_result already inserts the attempt (on conflict do nothing)
+    // in the same transaction, so a grade still counts as practised.
+    const saved = await recordPracticeResult({ userId, bank, questionId, source: "self", grade: body.grade });
+    if (!saved) error = { message: "result" };
+    // Send back the saved row (with its stamp, so the pick can be cleared later); the tap itself if that read fails.
+    else graded = await currentPracticeResult({ userId, bank, questionId }).catch(() => null);
   }
 
   if (error) return NextResponse.json({ error: "Study progress could not be updated" }, { status: 503 });
