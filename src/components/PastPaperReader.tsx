@@ -6,6 +6,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import { PaperAttemptTimer } from "./PaperAttemptTimer";
 import { PastPaperPdfPage } from "./PastPaperPdfPage";
 import { loadPaperPdfLibrary } from "../lib/paper-pdf-library";
+import { PDFJS_WORKER_URL } from "../lib/pdfjs-assets";
 import { trackProductEvent } from "../lib/product-analytics";
 import styles from "./PastPaperReader.module.css";
 
@@ -148,7 +149,7 @@ function PastPaperReaderSession({ paper, kind: controlledKind, onKindChange, ana
         if (disposed) return;
         const pdfjs = await loadPaperPdfLibrary();
         if (disposed) return;
-        pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
+        pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
         task = pdfjs.getDocument({ data });
         const document = await task.promise;
         if (disposed) return;
