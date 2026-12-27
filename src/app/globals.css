@@ -2612,7 +2612,6 @@ main { min-height: 72vh; }
 
 /* Footer art: a hand-drawn skyline along the top edge and an oversized wordmark that the page edge crops. */
 .footer-skyline-fill { fill: color-mix(in srgb, currentColor 5%, transparent); }
-.footer-skyline-line { fill: none; stroke: color-mix(in srgb, currentColor 32%, transparent); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .footer-wordmark { grid-column: 1 / -1; margin: 12px 0 -.2em; color: transparent; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 16%, transparent), color-mix(in srgb, var(--ink) 4%, transparent)); -webkit-background-clip: text; background-clip: text; font: 400 clamp(2.8rem, 11.6vw, 10.4rem)/.82 var(--font-serif); letter-spacing: -.04em; text-align: center; white-space: nowrap; user-select: none; pointer-events: none; }
 .footer-base { position: relative; z-index: 1; }
 .footer-mark { grid-column: 1 / -1; position: relative; margin-top: 40px; padding-top: 110px; display: grid; align-items: end; font: 400 clamp(2.8rem, 11.6vw, 10.4rem)/.82 var(--font-serif); pointer-events: none; }
@@ -2620,8 +2619,7 @@ main { min-height: 72vh; }
    baseline, .128em below the wordmark box. The ground's height follows whichever of height or width scales the drawing. */
 .footer-mark { --sky-h: 300px; }
 .footer-mark .footer-skyline { position: absolute; z-index: 0; left: 50%; bottom: calc(-.128em - max(var(--sky-h) * 22 / 140, 100vw * 22 / 1440)); width: 100vw; height: var(--sky-h); margin: 0; border: 0; transform: translateX(-50%); }
-/* A soft solid silhouette reads as a campus behind the sign; a hairline outline fought the letters. */
-.footer-mark .footer-skyline-line { display: none; }
+/* A soft solid silhouette reads as a campus behind the sign. */
 .footer-mark .footer-skyline-fill { fill: color-mix(in srgb, var(--ink) 5%, transparent); }
 .footer-mark .footer-wordmark { position: relative; z-index: 1; margin: 0 0 -.2em; color: color-mix(in srgb, var(--ink) 17%, var(--paper-warm)); background: none; }
 @media (max-width: 1100px) { .footer-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

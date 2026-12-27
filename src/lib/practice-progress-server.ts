@@ -47,17 +47,6 @@ export async function practiceTimeZone(): Promise<string> {
   }
 }
 
-/** Whether the account has practised anything; any failure is "no" (it only decides whether to hold space). */
-export async function hasAnyPractice(supabase: unknown, userId: string): Promise<boolean> {
-  try {
-    const { data, error } = await (supabase as { from(table: "attempts"): { select(columns: string): { eq(column: string, value: string): { limit(count: number): PromiseLike<{ data: unknown[] | null; error: unknown }> } } } })
-      .from("attempts").select("question_id").eq("user_id", userId).limit(1);
-    return !error && Array.isArray(data) && data.length > 0;
-  } catch {
-    return false;
-  }
-}
-
 type PracticeTable = "attempts" | "practice_results";
 
 /**

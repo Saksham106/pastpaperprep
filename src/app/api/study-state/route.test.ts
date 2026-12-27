@@ -62,8 +62,17 @@ describe("POST /api/study-state", () => {
     // If the saved row can't be read back, the tap itself is returned.
     currentPracticeResult.mockRejectedValueOnce(new Error("read"));
     expect(await (await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "got" }))).json()).toEqual({ saved: false, attempted: true, result: { grade: "got", source: "self" } });
-    expect(attemptUpsert).toHaveBeenCalledWith({ user_id: "user-id", bank_slug: "ib-sl", question_id: "2026-may-p1-tz1-q1" }, expect.anything());
+    // The SQL function already records the attempt in the same transaction, so the route doesn't upsert it again.
+    expect(attemptUpsert).not.toHaveBeenCalled();
     expect(recordPracticeResult).toHaveBeenCalledWith({ userId: "user-id", bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", source: "self", grade: "partly" });
+  });
+
+  it("makes two database calls per grade: the result function and the read-back", async () => {
+    currentPracticeResult.mockResolvedValueOnce({ grade: "got", source: "self" });
+    await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "got" }));
+
+    expect(from).not.toHaveBeenCalled();
+    expect(attemptUpsert.mock.calls.length + recordPracticeResult.mock.calls.length + currentPracticeResult.mock.calls.length).toBe(2);
   });
 
   it("takes back the student's own pick and returns the result now shown", async () => {
@@ -96,6 +105,7 @@ describe("POST /api/study-state", () => {
     expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "perfect" }))).status).toBe(400);
     recordPracticeResult.mockResolvedValueOnce(false);
     expect((await POST(request({ bank: "ib-sl", questionId: "2026-may-p1-tz1-q1", action: "grade", grade: "got" }))).status).toBe(503);
+    expect(attemptUpsert).not.toHaveBeenCalled();
   });
 
   it("rejects unknown questions before authentication", async () => {

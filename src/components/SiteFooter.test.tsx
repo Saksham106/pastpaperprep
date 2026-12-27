@@ -315,7 +315,8 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: /ib chemistry hl/i })).toHaveAttribute("href", "/banks/ib-chemistry-hl");
     const skyline = container.querySelector("svg.footer-skyline");
     expect(skyline).toHaveAttribute("aria-hidden", "true");
-    expect(skyline?.querySelector("path")?.getAttribute("d")?.length).toBeGreaterThan(100);
+    expect(skyline?.querySelectorAll("path")).toHaveLength(1);
+    expect(skyline?.querySelector("path.footer-skyline-fill")?.getAttribute("d")?.length).toBeGreaterThan(100);
     expect(container.querySelector(".footer-wordmark")).toHaveAttribute("aria-hidden", "true");
     const mark = container.querySelector(".footer-mark");
     expect(mark).toContainElement(skyline as HTMLElement);
@@ -333,7 +334,7 @@ describe("SiteFooter", () => {
 
   it("draws the skyline as a soft solid silhouette behind solid letters", () => {
     const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
-    expect(css).toMatch(/\.footer-mark \.footer-skyline-line \{[^}]*display: none/);
+    expect(css).not.toContain("footer-skyline-line");
     expect(css).toMatch(/\.footer-mark \.footer-skyline-fill \{[^}]*fill: color-mix\(in srgb, var\(--ink\) 5%, transparent\)/);
     const wordmark = css.match(/\.footer-mark \.footer-wordmark \{([^}]*)\}/)?.[1] ?? "";
     expect(wordmark).toMatch(/color: color-mix\(in srgb, var\(--ink\) 17%, var\(--paper-warm\)\)/);

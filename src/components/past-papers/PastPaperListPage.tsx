@@ -143,9 +143,9 @@ export function PastPaperListPage({ view }: { view: ListView }) {
     <JsonLd data={collectionJsonLd(copy, here?.path ?? subjectPath, listed, updated)} />
     {faq.length > 0 && <JsonLd data={faqJsonLd(faq)} />}
     <nav aria-label="Breadcrumb" className={styles.crumbs}>
-      <Link href="/past-papers">Past papers</Link><span aria-hidden="true">/</span>
-      <Link href={qualification.path}>{qualification.name}</Link><span aria-hidden="true">/</span>
-      {here ? <><Link href={subjectPath}>{name}</Link><span aria-hidden="true">/</span><span>{here.name}</span></> : <span>{name}</span>}
+      <IntentPrefetchLink href="/past-papers">Past papers</IntentPrefetchLink><span aria-hidden="true">/</span>
+      <IntentPrefetchLink href={qualification.path}>{qualification.name}</IntentPrefetchLink><span aria-hidden="true">/</span>
+      {here ? <><IntentPrefetchLink href={subjectPath}>{name}</IntentPrefetchLink><span aria-hidden="true">/</span><span>{here.name}</span></> : <span>{name}</span>}
     </nav>
     <header className={styles.listHead}>
       <span className={styles.iconTile}><CourseIcon tone={tone} /></span>
@@ -158,18 +158,18 @@ export function PastPaperListPage({ view }: { view: ListView }) {
     {view.kind === 'year' && <YearPapers view={view} subject={subject} />}
     {view.kind === 'subject' && <SubjectSummary view={view} subject={subject} />}
     {view.kind === 'year' && <nav aria-label="Neighbouring years" className={styles.pager}>
-      {previous ? <Link href={`${subjectPath}/${previous}`}><ArrowLeft aria-hidden="true" /><span>Previous year: {previous}</span></Link> : <span />}
-      {next ? <Link href={`${subjectPath}/${next}`}><span>Next year: {next}</span><ArrowRight aria-hidden="true" /></Link> : <span />}
+      {previous ? <IntentPrefetchLink href={`${subjectPath}/${previous}`}><ArrowLeft aria-hidden="true" /><span>Previous year: {previous}</span></IntentPrefetchLink> : <span />}
+      {next ? <IntentPrefetchLink href={`${subjectPath}/${next}`}><span>Next year: {next}</span><ArrowRight aria-hidden="true" /></IntentPrefetchLink> : <span />}
     </nav>}
     <div className={styles.browse}>
       <nav aria-label="Browse by year"><h2>Browse by year</h2><div>{years.map(y => <IntentPrefetchLink key={y} href={`${subjectPath}/${y}`} aria-current={view.kind === 'year' && view.year === y ? 'page' : undefined}>{y}</IntentPrefetchLink>)}</div></nav>
       <nav aria-label="Browse by paper"><h2>Browse by paper</h2><div>{columns.map(c => <IntentPrefetchLink key={c.paper} href={c.href} aria-current={view.kind === 'paperNumber' && view.paper === c.paper ? 'page' : undefined}>{c.label}{c.note && <small>{c.note}</small>}</IntentPrefetchLink>)}</div></nav>
     </div>
     {view.practice && <IntentPrefetchLink className={styles.practice} href={`/banks/${bank.slug}`}>Practise {name} questions by topic <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
-    {getGradeThresholds(subject) && <Link className={styles.practice} href={`/grade-thresholds/${subject}`}>{name} grade thresholds <ArrowRight aria-hidden="true" weight="bold" /></Link>}
-    {courseNotesVisible(subject) && <Link className={styles.practice} href={`/revision-notes/${subject}`}>{name} revision notes <ArrowRight aria-hidden="true" weight="bold" /></Link>}
-    {view.kind === 'subject' && articlesForBank(bank.slug).map(guide => <Link key={guide.href} className={styles.practice} href={guide.href}>{guide.title} <ArrowRight aria-hidden="true" weight="bold" /></Link>)}
-    {view.kind === 'subject' && aLevelSuccessors(bank.slug).map((next, _, all) => { const partner = takenAlongside(next.slug, all); return <Link key={next.slug} className={styles.practice} href={`/past-papers/${subjectSlugForBank(next.slug)}`}>{partner ? `Taken alongside ${subjectSearchName(partner)}: ` : 'Next step: '}{subjectSearchName(next)} past papers <ArrowRight aria-hidden="true" weight="bold" /></Link>; })}
+    {getGradeThresholds(subject) && <IntentPrefetchLink className={styles.practice} href={`/grade-thresholds/${subject}`}>{name} grade thresholds <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
+    {courseNotesVisible(subject) && <IntentPrefetchLink className={styles.practice} href={`/revision-notes/${subject}`}>{name} revision notes <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>}
+    {view.kind === 'subject' && articlesForBank(bank.slug).map(guide => <IntentPrefetchLink key={guide.href} className={styles.practice} href={guide.href}>{guide.title} <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>)}
+    {view.kind === 'subject' && aLevelSuccessors(bank.slug).map((next, _, all) => { const partner = takenAlongside(next.slug, all); return <IntentPrefetchLink key={next.slug} className={styles.practice} href={`/past-papers/${subjectSlugForBank(next.slug)}`}>{partner ? `Taken alongside ${subjectSearchName(partner)}: ` : 'Next step: '}{subjectSearchName(next)} past papers <ArrowRight aria-hidden="true" weight="bold" /></IntentPrefetchLink>; })}
     {faq.length > 0 && <section className={styles.faq} aria-labelledby="past-paper-faq">
       <h2 id="past-paper-faq">Questions</h2>
       {faq.map(item => <details key={item.q}><summary>{item.q}<CaretDown aria-hidden="true" /></summary><p>{item.a}</p></details>)}
