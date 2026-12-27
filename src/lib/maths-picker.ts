@@ -22,11 +22,19 @@ export function mathsPickerLabel(bank:string,value:string):string{
 export function mathsTopicMatches(q:MathsQuestionSummary,value:string):boolean{
  return value===EARLIER_MATHS_TOPIC?isEarlierMathsQuestion(q):q.primaryTopic===value||Boolean(q.secondaryTopics?.includes(value));
 }
+/** An earlier-syllabus token in the exact form mathsSubtopicLabels writes; every other label unchanged. */
+export function canonicalMathsLabel(value:string):string{
+ if(!isMathsEarlierToken(value))return value;
+ const bank=value.split(':')[1];const label=earlierLabel(bank,value);
+ return label===null?value:mathsEarlierToken(bank,label);
+}
+/** Every picker label that lists this question: its own names, plus their earlier-only tokens on an earlier-syllabus question. */
+export function mathsSubtopicLabels(q:MathsQuestionSummary):string[]{
+ const own=[...q.subtopics,...(q.skills??[])].filter(v=>!isMathsEarlierToken(v));
+ return isEarlierMathsQuestion(q)?[...own,...q.subtopics.map(v=>mathsEarlierToken(q.bankSlug,v))]:own;
+}
 export function mathsSubtopicMatches(q:MathsQuestionSummary,value:string):boolean{
- const oldLabel=earlierLabel(q.bankSlug,value);
- if(oldLabel!==null)return isEarlierMathsQuestion(q)&&q.subtopics.includes(oldLabel);
- if(isMathsEarlierToken(value))return false;
- return q.subtopics.includes(value)||Boolean(q.skills?.includes(value));
+ return mathsSubtopicLabels(q).includes(canonicalMathsLabel(value));
 }
 export function getMathsPickerTopics(questions:readonly MathsQuestionSummary[]):string[]{
  const bank=questions[0]?.bankSlug??'';return [...new Set(getMathsPickerSections(bank).map(s=>s.topic)),...(questions.some(isEarlierMathsQuestion)?[EARLIER_MATHS_TOPIC]:[])];

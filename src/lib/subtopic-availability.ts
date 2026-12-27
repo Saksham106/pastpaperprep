@@ -1,10 +1,12 @@
-import { filterQuestions } from "@/lib/question-filter";
+import { canonicalMathsLabel } from "@/lib/maths-picker";
+import { filterQuestions, filterableSubtopics } from "@/lib/question-filter";
 import type { QuestionFilters, UnifiedQuestion } from "@/lib/questions";
 
 /**
  * Subtopics that no question matches once every other filter (years, papers, topics, levels…) is applied,
  * so the picker can grey them out and move them down instead of letting a student build an empty list.
- * Matching goes through filterQuestions, so each bank's own subtopic rules (official headings, aliases) apply.
+ * One pass crosses off the labels each question is listed under (the filter's own rules, filterableSubtopics) and stops
+ * once none are left: this runs on every filter click, and a filter per label froze the largest banks.
  */
 export function emptySubtopics(
   questions: UnifiedQuestion[],
@@ -14,7 +16,12 @@ export function emptySubtopics(
 ): Set<string> {
   if (!values.length) return new Set();
   const base = filterQuestions(questions, { ...filters, subtopics: [], search: undefined, sort: undefined, mainTopicOnly });
-  return new Set(values.filter((value) => !filterQuestions(base, { subtopics: [value] }).length));
+  const unmatched = new Set(values.map(canonicalMathsLabel));
+  for (const question of base) {
+    for (const label of filterableSubtopics(question)) unmatched.delete(label);
+    if (!unmatched.size) break;
+  }
+  return new Set(values.filter((value) => unmatched.has(canonicalMathsLabel(value))));
 }
 
 /** "2017–2020" (or "2019") for the exam years carrying any of these subtopics; null when none do. */
