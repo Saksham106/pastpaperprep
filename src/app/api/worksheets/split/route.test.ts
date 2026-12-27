@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { createClient, getClaims, from, rpc, loadBankQuestions } = vi.hoisted(() => ({ createClient: vi.fn(), getClaims: vi.fn(), from: vi.fn(), rpc: vi.fn(), loadBankQuestions: vi.fn() }));
+const { createClient, getClaims, from, rpc, loadBankAssetManifest } = vi.hoisted(() => ({ createClient: vi.fn(), getClaims: vi.fn(), from: vi.fn(), rpc: vi.fn(), loadBankAssetManifest: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
-vi.mock("@/lib/question-loader", () => ({ loadBankQuestions }));
+vi.mock("@/lib/asset-manifest", () => ({ loadBankAssetManifest }));
 import { POST } from "./route";
 
 const ids = Array.from({ length: 60 }, (_, index) => `2017-may-p1-tz1-q${index + 1}`);
@@ -19,7 +19,7 @@ function setup({ userId = "user-id", entitlements = [{ product_id: "bundle_all",
   // The access read also uses rpc; only the split call gets the scripted result.
   rpc.mockImplementation(async (name: string) => name === "save_worksheet_split" ? result : { data: [], error: null });
   createClient.mockResolvedValue({ auth: { getClaims }, from, rpc });
-  loadBankQuestions.mockResolvedValue(ids.map((id) => ({ id })));
+  loadBankAssetManifest.mockResolvedValue(new Map(ids.map((id) => [id, {}])));
 }
 
 describe("POST /api/worksheets/split", () => {
@@ -67,7 +67,15 @@ describe("POST /api/worksheets/split", () => {
   it("requires sign-in, current access and questions from the current bank", async () => {
     setup({ userId: "" }); expect((await POST(req(body))).status).toBe(401);
     setup({ entitlements: [] }); expect((await POST(req(body))).status).toBe(403);
-    setup(); loadBankQuestions.mockResolvedValue(ids.slice(1).map((id) => ({ id }))); expect((await POST(req(body))).status).toBe(400);
+    setup(); loadBankAssetManifest.mockResolvedValue(new Map(ids.slice(1).map((id) => [id, {}]))); expect((await POST(req(body))).status).toBe(400);
+    expect(splitCalls()).toHaveLength(0);
+  });
+
+  it("saves no set when the bank's manifest can't be read", async () => {
+    loadBankAssetManifest.mockRejectedValue(new Error("ENOENT"));
+    const response = await POST(req(body));
+    expect(response.status).toBe(503);
+    await expect(response.json()).resolves.toEqual({ error: "Worksheets could not be saved" });
     expect(splitCalls()).toHaveLength(0);
   });
 

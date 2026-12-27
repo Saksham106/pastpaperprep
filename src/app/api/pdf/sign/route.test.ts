@@ -15,21 +15,24 @@ vi.mock("@/lib/supabase/admin", () => ({ createAdminClient }));
 // No live question is solution-only since the official May 2026 AA papers replaced the donated
 // reconstructions, so the answer-only path is exercised with a copy that has no mark-scheme images.
 const SOLUTION_ONLY = "2026-may-p1-tz1-q99";
-vi.mock("@/lib/question-loader", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/question-loader")>();
-  return {
-    ...actual,
-    loadBankQuestionMap: async (bank: Parameters<typeof actual.loadBankQuestionMap>[0]) => {
-      const map = new Map(await actual.loadBankQuestionMap(bank));
-      const base = bank === "ib-sl" ? map.get("2026-may-p1-tz1-q1") : undefined;
-      if (base) map.set(SOLUTION_ONLY, { ...base, id: SOLUTION_ONLY, markschemeImages: [], markschemeImageCount: 0, markschemeAssetPaths: [] });
-      return map;
-    },
-  };
-});
+// Built here as prebuild builds it (letters included), so these cases hold whichever runtime mode CI generated.
+const { loadBankAssetManifest } = vi.hoisted(() => ({ loadBankAssetManifest: vi.fn() }));
+vi.mock("@/lib/asset-manifest", async (importOriginal) => ({ ...await importOriginal<typeof import("@/lib/asset-manifest")>(), loadBankAssetManifest }));
 
 import { POST } from "./route";
+import { buildBankAssetManifest } from "@/lib/asset-manifest-build";
+import type { AssetManifest } from "@/lib/asset-manifest";
+import type { BankSlug } from "@/lib/banks";
+import { loadBankMcqAnswers } from "@/lib/mcq-answer-letters";
+import { loadBankQuestions } from "@/lib/question-loader";
 import reviewed0606 from "@/data/reviewed-blank-tails-0606.json";
+
+async function builtManifest(bank: BankSlug): Promise<AssetManifest> {
+  const manifest = new Map(Object.entries(buildBankAssetManifest(await loadBankQuestions(bank), await loadBankMcqAnswers(bank))));
+  const base = bank === "ib-sl" ? manifest.get("2026-may-p1-tz1-q1") : undefined;
+  if (base) manifest.set(SOLUTION_ONLY, { ...base, markschemeAssetPaths: [] });
+  return manifest;
+}
 
 function request(body: unknown) {
   return new Request("https://pastpaperprep.com/api/pdf/sign", {
@@ -42,6 +45,7 @@ function request(body: unknown) {
 describe("POST /api/pdf/sign", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    loadBankAssetManifest.mockImplementation(builtManifest);
     vi.stubEnv("SUPABASE_SECRET_KEY", "test-server-secret");
     getClaims.mockResolvedValue({ data: { claims: { sub: "user-id" } } });
     const entitlementQuery = {
@@ -83,6 +87,40 @@ describe("POST /api/pdf/sign", () => {
     expect(body.assets.every((asset: { kind: string }) => asset.kind === "question")).toBe(true);
     expect(createSignedUrls.mock.calls[0][0].every((path: string) => path.endsWith(".webp"))).toBe(true);
     expect(rpc).not.toHaveBeenCalledWith("consume_explanation_allowance", expect.anything());
+  });
+
+  it("signs and charges nothing when the bank's manifest is missing or unusable", async () => {
+    const body = { bank: "ib-sl", questionIds: ["2026-may-p2-tz1-q2"], content: "both" };
+    loadBankAssetManifest.mockRejectedValueOnce(new Error("ENOENT"));
+    const missing = await POST(request(body));
+    expect(missing.status).toBe(503);
+    await expect(missing.json()).resolves.toEqual({ error: "Private assets are temporarily unavailable" });
+    loadBankAssetManifest.mockResolvedValueOnce(new Map());
+    expect((await POST(request(body))).status).toBe(400);
+    // An entry without its paths is a broken file, not a question without images.
+    loadBankAssetManifest.mockResolvedValueOnce(new Map([["2026-may-p2-tz1-q2", {}]]));
+    await expect(POST(request(body))).rejects.toThrow();
+    expect(createSignedUrls).not.toHaveBeenCalled();
+    expect(rpc).not.toHaveBeenCalledWith("consume_pdf_export_allowance", expect.anything());
+  });
+
+  it("rejects unknown and repeated ids before authentication", async () => {
+    for (const questionIds of [["nope"], ["__proto__"], ["2026-may-p2-tz1-q2", "nope"], ["2026-may-p2-tz1-q2", "2026-may-p2-tz1-q2"]]) {
+      const response = await POST(request({ bank: "ib-sl", questionIds, content: "both" }));
+      expect(response.status, questionIds.join()).toBe(400);
+      await expect(response.json()).resolves.toEqual({ error: "Invalid PDF export request" });
+    }
+    expect(createClient).not.toHaveBeenCalled();
+  });
+
+  it("charges a full 50-question worksheet under one key however often it is retried", async () => {
+    const questionIds = [...(await builtManifest("ib-sl")).keys()].slice(-50);
+    const replies = await Promise.all([0, 1, 2].map(async () => (await POST(request({ bank: "ib-sl", questionIds, content: "both" }))).text()));
+    expect(new Set(replies).size).toBe(1);
+    const charges = rpc.mock.calls.filter(([name]) => name === "consume_pdf_export_allowance").map(([, args]) => JSON.stringify(args));
+    expect(charges).toHaveLength(3);
+    expect(new Set(charges).size).toBe(1);
+    expect(JSON.parse(charges[0]).p_pdf_question_count).toBe(50);
   });
 
   it("requires authentication", async () => {

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-const { createClient, getClaims, from, loadBankQuestions } = vi.hoisted(() => ({ createClient: vi.fn(), getClaims: vi.fn(), from: vi.fn(), loadBankQuestions: vi.fn() }));
+const { createClient, getClaims, from, loadBankAssetManifest } = vi.hoisted(() => ({ createClient: vi.fn(), getClaims: vi.fn(), from: vi.fn(), loadBankAssetManifest: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
-vi.mock("@/lib/question-loader", () => ({ loadBankQuestions }));
+vi.mock("@/lib/asset-manifest", () => ({ loadBankAssetManifest }));
 import { DELETE, GET, PATCH } from "./route";
 const id = "worksheet-id";
 const savedRow = { id, bank_slug: "ib-sl", title: "Old", question_ids: ["q1"], content_mode: "questions", revision: 4, created_at: "created", updated_at: "updated" };
@@ -15,7 +15,7 @@ function setup({ userId = "user-id", row: current = savedRow as typeof savedRow 
  from.mockImplementation((table: string) => table === "entitlements" ? { select: () => ({ eq: async () => ({ data: entitlements, error: null }) }) } : (savedQueryCount++ === 0 ? q : q));
  q.maybeSingle.mockImplementation(async () => ({ data: current, error: null }));
  q.select.mockImplementation(() => q); q.eq.mockImplementation(() => q);
- createClient.mockResolvedValue({ auth: { getClaims }, from, rpc: vi.fn().mockResolvedValue({ data: [], error: null }) }); loadBankQuestions.mockResolvedValue([{ id: "q1" }]);
+ createClient.mockResolvedValue({ auth: { getClaims }, from, rpc: vi.fn().mockResolvedValue({ data: [], error: null }) }); loadBankAssetManifest.mockResolvedValue(new Map([["q1", {}]]));
  // Last maybeSingle is the update's readback; override by counting calls.
  q.maybeSingle.mockImplementation(async () => ({ data: current, error: null }));
  return q;
@@ -26,6 +26,18 @@ describe("worksheet item routes", () => {
  it("returns 404 for an unknown or foreign-owned worksheet", async () => { setup({ row: null }); expect((await GET(new Request("https://example.test"), ctx)).status).toBe(404); });
  it("rejects changing the worksheet bank", async () => { setup({ row: { ...savedRow, bank_slug: "ib-sl" } }); expect((await PATCH(request({ ...editBody, bank: "ib-hl" }), ctx)).status).toBe(400); });
  it("denies edits after bank entitlement lapses", async () => { setup({ entitlements: [] }); expect((await PATCH(request(editBody), ctx)).status).toBe(403); });
+ it("rejects question IDs absent from the current bank", async () => { const q = setup(); loadBankAssetManifest.mockResolvedValue(new Map()); expect((await PATCH(request(editBody), ctx)).status).toBe(400); expect(q.update).not.toHaveBeenCalled(); });
+ it("changes nothing when the bank's manifest can't be read, but still renames", async () => {
+   const q = setup();
+   loadBankAssetManifest.mockRejectedValue(new Error("ENOENT"));
+   const failed = await PATCH(request(editBody), ctx);
+   expect(failed.status).toBe(503);
+   await expect(failed.json()).resolves.toEqual({ error: "Worksheet could not be updated" });
+   expect(q.update).not.toHaveBeenCalled();
+   loadBankAssetManifest.mockClear();
+   expect((await PATCH(request({ name: "Renamed", revision: 4 }), ctx)).status).toBe(200);
+   expect(loadBankAssetManifest).not.toHaveBeenCalled();
+ });
  it("allows owner to rename after access lapses without changing content", async () => {
    const q = setup({ entitlements: [] });
    q.maybeSingle.mockResolvedValueOnce({ data: savedRow, error: null }).mockResolvedValueOnce({ data: { ...savedRow, title: "Renamed", revision: 5 }, error: null });
